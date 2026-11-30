@@ -84,6 +84,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.</trans
         <source>License</source>
         <translation>Llicència</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto i col·laboradors</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Avisos de tercers</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -849,7 +861,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -955,7 +967,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -965,7 +977,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -975,7 +987,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -985,7 +997,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -1100,7 +1112,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="939"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="1027"/>
@@ -1256,7 +1268,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="842"/>
         <source>Ctrl+Shift+K</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+K</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="851"/>
@@ -1357,7 +1369,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1372,7 +1384,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1387,7 +1399,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="691"/>
         <source>Del</source>
-        <translation></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="696"/>
@@ -1447,7 +1459,7 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
@@ -1513,6 +1525,10 @@ el gestor de fitxers predeterminat.</translation>
     <message>
         <source>Mostrar</source>
         <translation>Mostra</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2098,6 +2114,14 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <source>Ver mais</source>
         <translation>Mostra'n més</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Basat en PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>No disponible: no s'ha trobat l'ajudant «menu-cached» de libmenu-cache</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2178,6 +2202,34 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
     <message>
         <source>Escuro</source>
         <translation>Fosc</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>El canvi s'aplicarà la propera vegada que s'obri.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>La variable d'entorn EXPLORERQT_LANG està definida (%1) i preval sobre aquesta opció en aquesta sessió.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (integrat, segueix l'esquema clar/fosc)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Reinicia ara</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>El tema d'icones integrat sempre s'utilitza i no es pot canviar aquí. Trieu entre les icones d'estil Windows i les Fluent a Opcions de carpeta &gt; General.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Les traduccions a altres idiomes que no siguin l'anglès, el portuguès (Brasil) i l'anglès (Regne Unit) han estat generades per un model d'IA i no han estat revisades per parlants natius. Les correccions són benvingudes.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Estil Windows, redibuixades (integrat, segueix l'esquema clar/fosc; Fluent per a les icones que encara no s'han redibuixat)</translation>
     </message>
 </context>
 <context>
@@ -3257,6 +3309,14 @@ Al terminal: %1   Espera el final: %2
         <source>Início</source>
         <translation>Inici</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 element</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3439,6 +3499,26 @@ Al terminal: %1   Espera el final: %2
     <message>
         <source>Licenças</source>
         <translation>Llicències</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Les traduccions a altres idiomes que no siguin l'anglès, el portuguès (Brasil) i l'anglès (Regne Unit) han estat generades per un model d'IA i no han estat revisades per parlants natius. Les correccions són benvingudes.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3625,6 +3705,10 @@ Al terminal: %1   Espera el final: %2
         <source>Menos detalhes</source>
         <translation>Menys detalls</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3722,6 +3806,50 @@ Al terminal: %1   Espera el final: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Fitxers: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>Fitxer %1</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Carpeta comprimida</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Data de modificació</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fitxer</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Carpeta de fitxers</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Mida</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Document de text</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Aquesta carpeta és buida.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipus</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
     </message>
 </context>
 <context>
@@ -4081,6 +4209,10 @@ Reordena, afegeix entrades i subentrades amb les teves pròpies ordres, exporta 
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Activat: la vista (Icones, Llista, Detalls…) i l'ordenació triades a cada carpeta tornen en obrir-la de nou.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4272,6 +4404,18 @@ Encara voleu combinar aquesta carpeta</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Els elements als quals ja s'ha canviat el nom conserven els noms nous.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 byte</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4438,6 +4582,14 @@ Encara voleu combinar aquesta carpeta</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Necessiteu permís per fer aquesta acció.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4492,6 +4644,10 @@ Encara voleu combinar aquesta carpeta</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Temps restant: aproximadament %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 element</translation>
     </message>
 </context>
 <context>
@@ -4551,6 +4707,10 @@ Encara voleu combinar aquesta carpeta</translation>
     <message>
         <source>Locais</source>
         <translation>Llocs</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Baixades</translation>
     </message>
 </context>
 <context>
@@ -4868,6 +5028,10 @@ Voleu suprimir-lo definitivament?</translation>
         <source>Excluir</source>
         <translation>Suprimeix</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4895,6 +5059,10 @@ Voleu suprimir-lo definitivament?</translation>
         <source>Armazenado localmente</source>
         <translation>Emmagatzemat localment</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Baixades</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4917,6 +5085,22 @@ Voleu suprimir-lo definitivament?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Filtra per tipus de fitxer</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5151,6 +5335,10 @@ Voleu suprimir-lo definitivament?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Les icones baixades no han superat la verificació i s'han suprimit (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6349,6 +6537,14 @@ Si apliqueu ara, aquests canvis es perdran.</translation>
         <source>Separador</source>
         <translation>Separador</translation>
     </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Submenú</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6477,6 +6673,10 @@ Si apliqueu ara, aquests canvis es perdran.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 ordres fan servir l'intèrpret d'ordres.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6598,6 +6798,14 @@ Si apliqueu ara, aquests canvis es perdran.</translation>
     <message>
         <source>%1 livres</source>
         <translation>%1 lliures</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 element</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
     </message>
 </context>
 <context>
@@ -6864,6 +7072,10 @@ Si apliqueu ara, aquests canvis es perdran.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Amaga els detalls</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7413,6 +7625,14 @@ Els elements tenen estats diferents: no canvia res fins que marqueu o desmarqueu
         <source>Cancelando…</source>
         <translation>Cancel·lant…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7479,6 +7699,10 @@ Els elements tenen estats diferents: no canvia res fins que marqueu o desmarqueu
         <source>Cancelar</source>
         <translation>Cancel·la</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7520,6 +7744,34 @@ Els elements tenen estats diferents: no canvia res fins que marqueu o desmarqueu
     <message>
         <source>Abrir com</source>
         <translation>Obre amb</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>El selector d'aplicacions no està disponible</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Trieu una aplicació</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Cap aplicació associada</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>No hi ha cap aplicació associada a aquest tipus de fitxer.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>La vista Aplicacions no està disponible en aquest entorn (no s'ha trobat l'ajudant «menu-cached» de libmenu-cache).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>El selector d'aplicacions no està disponible en aquest entorn (no s'ha trobat l'ajudant «menu-cached» de libmenu-cache).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Feu servir «Obre amb» per triar una aplicació.</translation>
     </message>
 </context>
 <context>
@@ -7632,6 +7884,20 @@ Els elements tenen estats diferents: no canvia res fins que marqueu o desmarqueu
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Arrossega i deixa anar</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Sortida</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Sortida</translation>
     </message>
 </context>
 </TS>

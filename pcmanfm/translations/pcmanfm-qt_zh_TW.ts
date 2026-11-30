@@ -84,6 +84,18 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</translation>
     </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto 與貢獻者</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>協力廠商聲明</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -819,7 +831,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="309"/>
@@ -904,7 +916,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="363"/>
         <source>Ctrl+N</source>
-        <translation></translation>
+        <translation>Ctrl+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
@@ -914,7 +926,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="374"/>
         <source>Ctrl+H</source>
-        <translation></translation>
+        <translation>Ctrl+H</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="383"/>
@@ -1119,7 +1131,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="760"/>
         <source>Ctrl+Q</source>
-        <translation></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="782"/>
@@ -1129,12 +1141,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
         <source>Ctrl+Alt+N</source>
-        <translation></translation>
+        <translation>Ctrl+Alt+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="899"/>
@@ -1220,7 +1232,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="834"/>
         <source>Ctrl+B</source>
-        <translation></translation>
+        <translation>Ctrl+B</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="839"/>
@@ -1290,7 +1302,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="879"/>
         <source>Ctrl+M</source>
-        <translation></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="888"/>
@@ -1316,7 +1328,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="481"/>
         <source>Ctrl+X</source>
-        <translation></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="490"/>
@@ -1326,7 +1338,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="493"/>
         <source>Ctrl+C</source>
-        <translation></translation>
+        <translation>Ctrl+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="502"/>
@@ -1336,7 +1348,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="505"/>
         <source>Ctrl+V</source>
-        <translation></translation>
+        <translation>Ctrl+V</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="514"/>
@@ -1366,7 +1378,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="517"/>
         <source>Ctrl+A</source>
-        <translation></translation>
+        <translation>Ctrl+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="164"/>
@@ -1386,7 +1398,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="641"/>
         <source>Ctrl+T</source>
-        <translation></translation>
+        <translation>Ctrl+T</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="650"/>
@@ -1401,7 +1413,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1416,12 +1428,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="691"/>
         <source>Del</source>
-        <translation></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="703"/>
@@ -1431,7 +1443,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="715"/>
         <source>Ctrl+W</source>
-        <translation></translation>
+        <translation>Ctrl+W</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="727"/>
@@ -1512,6 +1524,10 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <source>Mostrar</source>
         <translation>顯示</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2096,6 +2112,14 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>查看更多</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>基於 PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>無法使用：找不到 libmenu-cache 輔助程式「menu-cached」</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2176,6 +2200,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Escuro</source>
         <translation>深色</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>變更將在下次開啟時生效。</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>已設定環境變數 EXPLORERQT_LANG（%1），在此工作階段中其優先於此選項。</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent（內建，跟隨淺色/深色配色）</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>立即重新啟動</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>一律使用內建圖示主題，無法在此變更。請在「資料夾選項 &gt; 一般」中選擇 Windows 樣式或 Fluent 圖示。</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>除英文、葡萄牙文（巴西）及英文（英國）以外的翻譯均由 AI 模型產生，尚未經母語人士審閱。歡迎提供更正。</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows 樣式，重新繪製（內建，跟隨淺色/深色配色；尚未重新繪製的圖示使用 Fluent）</translation>
     </message>
 </context>
 <context>
@@ -3249,6 +3301,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Início</source>
         <translation>首頁</translation>
     </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 個項目</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3431,6 +3491,26 @@ Em terminal: %1   Esperar o fim: %2
     <message>
         <source>Licenças</source>
         <translation>授權</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>提交</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>除英文、葡萄牙文（巴西）及英文（英國）以外的翻譯均由 AI 模型產生，尚未經母語人士審閱。歡迎提供更正。</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3617,6 +3697,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Menos detalhes</source>
         <translation>較少詳細資料</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3714,6 +3798,50 @@ Em terminal: %1   Esperar o fim: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>檔案：%1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1 檔案</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 位元組</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>壓縮的資料夾</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>修改日期</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>檔案</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>檔案資料夾</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名稱</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>文字文件</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>這個資料夾是空的。</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>類型</translation>
     </message>
 </context>
 <context>
@@ -4073,6 +4201,10 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>開啟：在每個資料夾中選擇的檢視 (圖示、清單、詳細資料…) 和排序，會在再次開啟該資料夾時恢復。</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4264,6 +4396,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>已重新命名的項目會保留其新名稱。</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 位元組</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 位元組</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4430,6 +4574,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>您需要權限才能執行此動作。</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4484,6 +4636,10 @@ Ainda deseja mesclar esta pasta</source>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>剩餘時間：約 %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 個項目</translation>
     </message>
 </context>
 <context>
@@ -4543,6 +4699,10 @@ Ainda deseja mesclar esta pasta</source>
     <message>
         <source>Locais</source>
         <translation>位置</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>下載</translation>
     </message>
 </context>
 <context>
@@ -4860,6 +5020,10 @@ Deseja excluí-lo permanentemente?</source>
         <source>Excluir</source>
         <translation>刪除</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4887,6 +5051,10 @@ Deseja excluí-lo permanentemente?</source>
         <source>Armazenado localmente</source>
         <translation>儲存在本機</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>下載</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4909,6 +5077,22 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>依檔案類型篩選</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5143,6 +5327,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>下載的圖示驗證失敗，已刪除 (%1)。</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6341,6 +6529,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Separador</source>
         <translation>分隔線</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
+    </message>
+    <message>
+        <source>Submenu</source>
+        <translation>子功能表</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6469,6 +6665,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 個命令使用 shell。</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6590,6 +6790,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>%1 livres</source>
         <translation>可用 %1</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 位元組</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 個項目</translation>
     </message>
 </context>
 <context>
@@ -6856,6 +7064,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Ocultar detalhes</source>
         <translation>隱藏詳細資料</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
     </message>
 </context>
 <context>
@@ -7405,6 +7617,14 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Cancelando…</source>
         <translation>正在取消…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7471,6 +7691,10 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Cancelar</source>
         <translation>取消</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7512,6 +7736,34 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Abrir com</source>
         <translation>開啟檔案</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>無法使用應用程式選擇器</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>選擇應用程式</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>沒有關聯的應用程式</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>沒有任何應用程式與此檔案類型相關聯。</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>此環境中無法使用「應用程式」檢視（找不到 libmenu-cache 輔助程式「menu-cached」）。</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>此環境中無法使用應用程式選擇器（找不到 libmenu-cache 輔助程式「menu-cached」）。</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>請使用「開啟方式」來選擇應用程式。</translation>
     </message>
 </context>
 <context>
@@ -7624,6 +7876,20 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>拖放</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>輸出</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>輸出</translation>
     </message>
 </context>
 </TS>

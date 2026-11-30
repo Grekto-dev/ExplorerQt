@@ -84,6 +84,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
         <source>License</source>
         <translation>Licence</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto un līdzautori</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Trešo pušu paziņojumi</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -841,7 +853,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -891,7 +903,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="363"/>
         <source>Ctrl+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
@@ -901,7 +913,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="374"/>
         <source>Ctrl+H</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+H</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="383"/>
@@ -946,7 +958,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -956,7 +968,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -966,7 +978,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -976,7 +988,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -986,7 +998,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="481"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="490"/>
@@ -996,7 +1008,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="493"/>
         <source>Ctrl+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="502"/>
@@ -1006,7 +1018,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="505"/>
         <source>Ctrl+V</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+V</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="514"/>
@@ -1016,7 +1028,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="517"/>
         <source>Ctrl+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="522"/>
@@ -1026,7 +1038,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="525"/>
         <source>Ctrl+D</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+D</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="530"/>
@@ -1091,7 +1103,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="939"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="1027"/>
@@ -1116,7 +1128,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="679"/>
         <source>Ctrl+Shift+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
@@ -1136,7 +1148,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="760"/>
         <source>Ctrl+Q</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="782"/>
@@ -1171,7 +1183,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="950"/>
         <source>Ctrl+I</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+I</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="958"/>
@@ -1196,7 +1208,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="976"/>
         <source>Ctrl+Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="987"/>
@@ -1237,7 +1249,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="834"/>
         <source>Ctrl+B</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+B</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="839"/>
@@ -1247,7 +1259,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="842"/>
         <source>Ctrl+Shift+K</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+K</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="851"/>
@@ -1307,7 +1319,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="879"/>
         <source>Ctrl+M</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="888"/>
@@ -1333,7 +1345,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="641"/>
         <source>Ctrl+T</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+T</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="650"/>
@@ -1348,7 +1360,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1363,7 +1375,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1378,7 +1390,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="691"/>
         <source>Del</source>
-        <translation type="unfinished"></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="696"/>
@@ -1398,7 +1410,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="715"/>
         <source>Ctrl+W</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+W</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="724"/>
@@ -1438,12 +1450,12 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
         <source>Ctrl+Alt+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Alt+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="816"/>
@@ -1504,6 +1516,10 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <source>Mostrar</source>
         <translation>Rādīt</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2089,6 +2105,14 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>Skatīt vairāk</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Balstīts uz PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Nav pieejams: libmenu-cache palīgprogramma “menu-cached” netika atrasta</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2169,6 +2193,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Escuro</source>
         <translation>Tumša</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Izmaiņas stāsies spēkā nākamajā atvēršanas reizē.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>Ir iestatīts vides mainīgais EXPLORERQT_LANG (%1), un šajā sesijā tas ir svarīgāks par šo izvēli.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (iebūvēta, seko gaišajai/tumšajai shēmai)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Pārstartēt tūlīt</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Vienmēr tiek izmantota iebūvētā ikonu tēma, un to šeit nevar mainīt. Izvēlieties starp Windows stila un Fluent ikonām sadaļā Mapes opcijas &gt; Vispārīgi.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Tulkojumus citās valodās, izņemot angļu, portugāļu (Brazīlija) un angļu (Apvienotā Karaliste), ir izveidojis MI modelis, un tos nav pārskatījuši dzimtās valodas runātāji. Labojumi ir laipni gaidīti.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows stila, pārzīmētas (iebūvēta, seko gaišajai/tumšajai shēmai; Fluent ikonām, kas vēl nav pārzīmētas)</translation>
     </message>
 </context>
 <context>
@@ -3240,6 +3292,14 @@ Terminālī: %1   Gaidīt beigas: %2
         <source>Início</source>
         <translation>Sākums</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 vienums</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3422,6 +3482,26 @@ Terminālī: %1   Gaidīt beigas: %2
     <message>
         <source>Licenças</source>
         <translation>Licences</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Tulkojumus citās valodās, izņemot angļu, portugāļu (Brazīlija) un angļu (Apvienotā Karaliste), ir izveidojis MI modelis, un tos nav pārskatījuši dzimtās valodas runātāji. Labojumi ir laipni gaidīti.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3608,6 +3688,10 @@ Terminālī: %1   Gaidīt beigas: %2
         <source>Menos detalhes</source>
         <translation>Mazāk detaļu</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3705,6 +3789,50 @@ Terminālī: %1   Gaidīt beigas: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Faili: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1 fails</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 baiti</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Saspiesta mape</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Modificēšanas datums</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fails</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Failu mape</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nosaukums</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Izmērs</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Teksta dokuments</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Šī mape ir tukša.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tips</translation>
     </message>
 </context>
 <context>
@@ -4064,6 +4192,10 @@ Pārkārtojiet, pievienojiet ierakstus un apakšierakstus ar savām komandām, e
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Ieslēgts: katrā mapē izvēlētais skats (Ikonas, Saraksts, Detaļas…) un kārtojums atgriežas, kad mape tiek atvērta vēlreiz.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4255,6 +4387,18 @@ Vai tomēr vēlaties apvienot šo mapi</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Vienumi, kas jau pārsaukti, saglabā jaunos nosaukumus.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 baiti</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 baits</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4421,6 +4565,14 @@ Vai tomēr vēlaties apvienot šo mapi</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Lai veiktu šo darbību, nepieciešama atļauja.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4475,6 +4627,10 @@ Vai tomēr vēlaties apvienot šo mapi</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Atlikušais laiks: aptuveni %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>Vienumi: %1</translation>
     </message>
 </context>
 <context>
@@ -4534,6 +4690,10 @@ Vai tomēr vēlaties apvienot šo mapi</translation>
     <message>
         <source>Locais</source>
         <translation>Vietas</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Lejupielādes</translation>
     </message>
 </context>
 <context>
@@ -4851,6 +5011,10 @@ Vai vēlaties to neatgriezeniski izdzēst?</translation>
         <source>Excluir</source>
         <translation>Dzēst</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4878,6 +5042,10 @@ Vai vēlaties to neatgriezeniski izdzēst?</translation>
         <source>Armazenado localmente</source>
         <translation>Glabāts lokāli</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Lejupielādes</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4900,6 +5068,22 @@ Vai vēlaties to neatgriezeniski izdzēst?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Filtrēt pēc faila tipa</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5134,6 +5318,10 @@ Vai vēlaties to neatgriezeniski izdzēst?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Lejupielādētās ikonas neizturēja pārbaudi un tika izdzēstas (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6520,14 @@ Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
         <source>Separador</source>
         <translation>Atdalītājs</translation>
     </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Apakšizvēlne</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6460,6 +6656,10 @@ Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>Komandu, kas izmanto čaulu: %1.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6581,6 +6781,14 @@ Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
     <message>
         <source>%1 livres</source>
         <translation>Brīvs: %1</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 baiti</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 vienums</translation>
     </message>
 </context>
 <context>
@@ -6847,6 +7055,10 @@ Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Slēpt detaļas</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7396,6 +7608,14 @@ Netiks mainīti vienumi: %1 no %2 (%3)</translation>
         <source>Cancelando…</source>
         <translation>Atceļ…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7462,6 +7682,10 @@ Netiks mainīti vienumi: %1 no %2 (%3)</translation>
         <source>Cancelar</source>
         <translation>Atcelt</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7503,6 +7727,34 @@ Netiks mainīti vienumi: %1 no %2 (%3)</translation>
     <message>
         <source>Abrir com</source>
         <translation>Atvērt ar</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Lietojumprogrammas atlasītājs nav pieejams</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Izvēlieties lietojumprogrammu</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Nav piesaistīta lietojumprogramma</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Šim failu tipam nav piesaistīta neviena lietojumprogramma.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Skats Lietojumprogrammas šajā vidē nav pieejams (libmenu-cache palīgprogramma “menu-cached” netika atrasta).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Lietojumprogrammas atlasītājs šajā vidē nav pieejams (libmenu-cache palīgprogramma “menu-cached” netika atrasta).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Lai izvēlētos lietojumprogrammu, izmantojiet “Atvērt ar”.</translation>
     </message>
 </context>
 <context>
@@ -7615,6 +7867,20 @@ Netiks mainīti vienumi: %1 no %2 (%3)</translation>
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Vilkšana un nomešana</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Izvade</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Izvade</translation>
     </message>
 </context>
 </TS>

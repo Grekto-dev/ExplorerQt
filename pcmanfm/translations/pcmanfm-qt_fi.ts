@@ -84,6 +84,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
         <source>License</source>
         <translation>Lisenssi</translation>
     </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto ja avustajat</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Kolmannen osapuolen ilmoitukset</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -848,7 +860,7 @@ klikattiin, vaikka se ei olisi oletustiedostonhallintaohjelma.</translation>
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -1098,7 +1110,7 @@ klikattiin, vaikka se ei olisi oletustiedostonhallintaohjelma.</translation>
     <message>
         <location filename="../main-win.ui" line="939"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="1027"/>
@@ -1123,7 +1135,7 @@ klikattiin, vaikka se ei olisi oletustiedostonhallintaohjelma.</translation>
     <message>
         <location filename="../main-win.ui" line="679"/>
         <source>Ctrl+Shift+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
@@ -1203,7 +1215,7 @@ klikattiin, vaikka se ei olisi oletustiedostonhallintaohjelma.</translation>
     <message>
         <location filename="../main-win.ui" line="976"/>
         <source>Ctrl+Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="987"/>
@@ -1254,7 +1266,7 @@ klikattiin, vaikka se ei olisi oletustiedostonhallintaohjelma.</translation>
     <message>
         <location filename="../main-win.ui" line="842"/>
         <source>Ctrl+Shift+K</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+K</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="851"/>
@@ -1355,7 +1367,7 @@ klikattiin, vaikka se ei olisi oletustiedostonhallintaohjelma.</translation>
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1370,7 +1382,7 @@ klikattiin, vaikka se ei olisi oletustiedostonhallintaohjelma.</translation>
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1445,7 +1457,7 @@ klikattiin, vaikka se ei olisi oletustiedostonhallintaohjelma.</translation>
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
@@ -1511,6 +1523,10 @@ klikattiin, vaikka se ei olisi oletustiedostonhallintaohjelma.</translation>
     <message>
         <source>Mostrar</source>
         <translation>Näytä</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2096,6 +2112,14 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <source>Ver mais</source>
         <translation>Näytä lisää</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Perustuu PCManFM-Qt:hen %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Ei käytettävissä: libmenu-cache-apuohjelmaa ”menu-cached” ei löytynyt</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2176,6 +2200,34 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
     <message>
         <source>Escuro</source>
         <translation>Tumma</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Muutos tulee voimaan seuraavalla käynnistyskerralla.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>Ympäristömuuttuja EXPLORERQT_LANG on asetettu (%1), ja se ohittaa tämän valinnan tässä istunnossa.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (sisäänrakennettu, noudattaa vaaleaa/tummaa teemaa)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Käynnistä uudelleen nyt</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Sisäänrakennettua kuvaketeemaa käytetään aina, eikä sitä voi vaihtaa tässä. Valitse Windows-tyylisten ja Fluent-kuvakkeiden välillä kohdassa Kansion asetukset &gt; Yleiset.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Muut käännökset kuin englanti, portugali (Brasilia) ja englanti (Britannia) on tehnyt tekoälymalli, eikä äidinkielenään puhuvat ole tarkistaneet niitä. Korjaukset ovat tervetulleita.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows-tyylinen, piirretty uudelleen (sisäänrakennettu, noudattaa vaaleaa/tummaa teemaa; Fluent kuvakkeille, joita ei ole vielä piirretty uudelleen)</translation>
     </message>
 </context>
 <context>
@@ -3253,6 +3305,14 @@ Päätteessä: %1   Odota valmistumista: %2
         <source>Início</source>
         <translation>Koti</translation>
     </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 kohde</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3435,6 +3495,26 @@ Päätteessä: %1   Odota valmistumista: %2
     <message>
         <source>Licenças</source>
         <translation>Lisenssit</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Muut käännökset kuin englanti, portugali (Brasilia) ja englanti (Britannia) on tehnyt tekoälymalli, eikä äidinkielenään puhuvat ole tarkistaneet niitä. Korjaukset ovat tervetulleita.</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3621,6 +3701,10 @@ Päätteessä: %1   Odota valmistumista: %2
         <source>Menos detalhes</source>
         <translation>Vähemmän tietoja</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3718,6 +3802,50 @@ Päätteessä: %1   Odota valmistumista: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Tiedostoja: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1-tiedosto</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 tavua</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Pakattu kansio</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Muokkauspäivämäärä</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Tiedosto</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Tiedostokansio</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nimi</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Koko</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Tekstiasiakirja</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Tämä kansio on tyhjä.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tyyppi</translation>
     </message>
 </context>
 <context>
@@ -4077,6 +4205,10 @@ Järjestä uudelleen, lisää kohtia ja alikohtia omilla komennoillasi, vie ja t
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Päällä: kussakin kansiossa valittu näkymä (Kuvakkeet, Luettelo, Tiedot…) ja lajittelu palautuvat, kun kansio avataan uudelleen.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4268,6 +4400,18 @@ Haluatko silti yhdistää tämän kansion</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Jo uudelleennimetyt kohteet säilyttävät uudet nimensä.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 tavua</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 tavu</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4434,6 +4578,14 @@ Haluatko silti yhdistää tämän kansion</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Tarvitset luvan tämän toiminnon suorittamiseen.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4488,6 +4640,10 @@ Haluatko silti yhdistää tämän kansion</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Aikaa jäljellä: noin %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 kohde</translation>
     </message>
 </context>
 <context>
@@ -4547,6 +4703,10 @@ Haluatko silti yhdistää tämän kansion</translation>
     <message>
         <source>Locais</source>
         <translation>Sijainnit</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Lataukset</translation>
     </message>
 </context>
 <context>
@@ -4864,6 +5024,10 @@ Haluatko poistaa sen pysyvästi?</translation>
         <source>Excluir</source>
         <translation>Poista</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4891,6 +5055,10 @@ Haluatko poistaa sen pysyvästi?</translation>
         <source>Armazenado localmente</source>
         <translation>Tallennettu paikallisesti</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Lataukset</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4913,6 +5081,22 @@ Haluatko poistaa sen pysyvästi?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Suodata tiedostotyypin mukaan</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5147,6 +5331,10 @@ Haluatko poistaa sen pysyvästi?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Ladatut kuvakkeet eivät läpäisseet tarkistusta ja ne poistettiin (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6345,6 +6533,14 @@ Jos otat käyttöön nyt, nuo muutokset menetetään.</translation>
         <source>Separador</source>
         <translation>Erotin</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Alivalikko</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6473,6 +6669,10 @@ Jos otat käyttöön nyt, nuo muutokset menetetään.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>Komentoja, jotka käyttävät komentotulkkia: %1.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6594,6 +6794,14 @@ Jos otat käyttöön nyt, nuo muutokset menetetään.</translation>
     <message>
         <source>%1 livres</source>
         <translation>%1 vapaana</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 tavua</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 kohde</translation>
     </message>
 </context>
 <context>
@@ -6860,6 +7068,10 @@ Jos otat käyttöön nyt, nuo muutokset menetetään.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Piilota tiedot</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7409,6 +7621,14 @@ Kohteilla on eri tilat: mikään ei muutu, ennen kuin valitset tai poistat valin
         <source>Cancelando…</source>
         <translation>Peruutetaan…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7475,6 +7695,10 @@ Kohteilla on eri tilat: mikään ei muutu, ennen kuin valitset tai poistat valin
         <source>Cancelar</source>
         <translation>Peruuta</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7516,6 +7740,34 @@ Kohteilla on eri tilat: mikään ei muutu, ennen kuin valitset tai poistat valin
     <message>
         <source>Abrir com</source>
         <translation>Avaa sovelluksella</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Sovelluksen valinta ei ole käytettävissä</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Valitse sovellus</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Ei liitettyä sovellusta</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Tähän tiedostotyyppiin ei ole liitetty sovellusta.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Sovellukset-näkymä ei ole käytettävissä tässä ympäristössä (libmenu-cache-apuohjelmaa ”menu-cached” ei löytynyt).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Sovelluksen valinta ei ole käytettävissä tässä ympäristössä (libmenu-cache-apuohjelmaa ”menu-cached” ei löytynyt).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Valitse sovellus toiminnolla ”Avaa sovelluksella”.</translation>
     </message>
 </context>
 <context>
@@ -7628,6 +7880,20 @@ Kohteilla on eri tilat: mikään ei muutu, ennen kuin valitset tai poistat valin
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Vetäminen ja pudottaminen</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Tuloste</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Tuloste</translation>
     </message>
 </context>
 </TS>

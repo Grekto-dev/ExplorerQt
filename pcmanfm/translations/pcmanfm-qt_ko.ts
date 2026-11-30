@@ -80,6 +80,18 @@ Fifth Floor, Boston, MA 02110-1301, USA 로 서면 문의하십시오.</translat
         <source>License</source>
         <translation>라이선스</translation>
     </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto 및 기여자</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>타사 고지 사항</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -846,7 +858,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -896,7 +908,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="363"/>
         <source>Ctrl+N</source>
-        <translation></translation>
+        <translation>Ctrl+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
@@ -906,7 +918,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="374"/>
         <source>Ctrl+H</source>
-        <translation></translation>
+        <translation>Ctrl+H</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="383"/>
@@ -991,7 +1003,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="481"/>
         <source>Ctrl+X</source>
-        <translation></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="490"/>
@@ -1001,7 +1013,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="493"/>
         <source>Ctrl+C</source>
-        <translation></translation>
+        <translation>Ctrl+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="502"/>
@@ -1011,7 +1023,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="505"/>
         <source>Ctrl+V</source>
-        <translation></translation>
+        <translation>Ctrl+V</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="514"/>
@@ -1021,7 +1033,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="517"/>
         <source>Ctrl+A</source>
-        <translation></translation>
+        <translation>Ctrl+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="522"/>
@@ -1141,7 +1153,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="760"/>
         <source>Ctrl+Q</source>
-        <translation></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="782"/>
@@ -1176,7 +1188,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="950"/>
         <source>Ctrl+I</source>
-        <translation></translation>
+        <translation>Ctrl+I</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="958"/>
@@ -1201,7 +1213,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="976"/>
         <source>Ctrl+Shift+C</source>
-        <translation></translation>
+        <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="987"/>
@@ -1242,7 +1254,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="834"/>
         <source>Ctrl+B</source>
-        <translation></translation>
+        <translation>Ctrl+B</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="839"/>
@@ -1252,7 +1264,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="842"/>
         <source>Ctrl+Shift+K</source>
-        <translation></translation>
+        <translation>Ctrl+Shift+K</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="851"/>
@@ -1312,7 +1324,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="879"/>
         <source>Ctrl+M</source>
-        <translation></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="888"/>
@@ -1338,7 +1350,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="641"/>
         <source>Ctrl+T</source>
-        <translation></translation>
+        <translation>Ctrl+T</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="650"/>
@@ -1353,7 +1365,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1368,7 +1380,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1383,7 +1395,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="691"/>
         <source>Del</source>
-        <translation></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="696"/>
@@ -1403,7 +1415,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="715"/>
         <source>Ctrl+W</source>
-        <translation></translation>
+        <translation>Ctrl+W</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="724"/>
@@ -1443,12 +1455,12 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
         <source>Ctrl+Alt+N</source>
-        <translation></translation>
+        <translation>Ctrl+Alt+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="816"/>
@@ -1509,6 +1521,10 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <source>Mostrar</source>
         <translation>표시</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2093,6 +2109,14 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>더 보기</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>PCManFM-Qt %1 기반</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>사용할 수 없음: libmenu-cache 도우미 “menu-cached”를 찾을 수 없음</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2173,6 +2197,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Escuro</source>
         <translation>어둡게</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>변경 사항은 다음에 열 때 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>환경 변수 EXPLORERQT_LANG이(가) 설정되어 있어(%1) 이번 세션에서는 이 선택보다 우선합니다.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent(내장, 밝은/어두운 테마를 따름)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>지금 다시 시작</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>내장 아이콘 테마가 항상 사용되며 여기서 변경할 수 없습니다. 폴더 옵션 &gt; 일반에서 Windows 스타일 아이콘과 Fluent 아이콘 중에서 선택하세요.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>영어, 포르투갈어(브라질), 영어(영국) 이외의 번역은 AI 모델이 생성했으며 원어민의 검토를 거치지 않았습니다. 수정 제안을 환영합니다.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows 스타일, 다시 그림(내장, 밝은/어두운 테마를 따름. 아직 다시 그리지 않은 아이콘은 Fluent)</translation>
     </message>
 </context>
 <context>
@@ -3246,6 +3298,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Início</source>
         <translation>홈</translation>
     </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1개 항목</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3428,6 +3488,26 @@ Em terminal: %1   Esperar o fim: %2
     <message>
         <source>Licenças</source>
         <translation>라이선스</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>커밋</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>영어, 포르투갈어(브라질), 영어(영국) 이외의 번역은 AI 모델이 생성했으며 원어민의 검토를 거치지 않았습니다. 수정 제안을 환영합니다.</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3614,6 +3694,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Menos detalhes</source>
         <translation>간단히</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3711,6 +3795,50 @@ Em terminal: %1   Esperar o fim: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>파일: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1 파일</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1바이트</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>압축 폴더</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>수정한 날짜</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>파일</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>파일 폴더</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>크기</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>텍스트 문서</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>이 폴더는 비어 있습니다.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>유형</translation>
     </message>
 </context>
 <context>
@@ -4070,6 +4198,10 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>켜짐: 각 폴더에서 선택한 보기(아이콘, 목록, 자세히…)와 정렬이 폴더를 다시 열 때 복원됩니다.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4261,6 +4393,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>이미 이름이 바뀐 항목은 새 이름이 유지됩니다.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1바이트</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1바이트</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4427,6 +4571,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>이 작업을 수행하려면 권한이 필요합니다.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4481,6 +4633,10 @@ Ainda deseja mesclar esta pasta</source>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>남은 시간: 약 %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1개 항목</translation>
     </message>
 </context>
 <context>
@@ -4540,6 +4696,10 @@ Ainda deseja mesclar esta pasta</source>
     <message>
         <source>Locais</source>
         <translation>위치</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>다운로드</translation>
     </message>
 </context>
 <context>
@@ -4857,6 +5017,10 @@ Deseja excluí-lo permanentemente?</source>
         <source>Excluir</source>
         <translation>삭제</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4884,6 +5048,10 @@ Deseja excluí-lo permanentemente?</source>
         <source>Armazenado localmente</source>
         <translation>로컬에 저장됨</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>다운로드</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4906,6 +5074,22 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>파일 형식으로 필터링</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5140,6 +5324,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>다운로드한 아이콘이 검증에 실패하여 삭제되었습니다(%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6338,6 +6526,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Separador</source>
         <translation>구분선</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Submenu</source>
+        <translation>하위 메뉴</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6466,6 +6662,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>%1 comando(s) usam o shell.</source>
         <translation>명령 %1개가 셸을 사용합니다.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6587,6 +6787,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>%1 livres</source>
         <translation>%1 사용 가능</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1바이트</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1개 항목</translation>
     </message>
 </context>
 <context>
@@ -6853,6 +7061,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Ocultar detalhes</source>
         <translation>자세히 숨기기</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
     </message>
 </context>
 <context>
@@ -7402,6 +7614,14 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Cancelando…</source>
         <translation>취소하는 중…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7468,6 +7688,10 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Cancelar</source>
         <translation>취소</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7509,6 +7733,34 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Abrir com</source>
         <translation>연결 프로그램</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>응용 프로그램 선택기를 사용할 수 없음</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>응용 프로그램 선택</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>연결된 응용 프로그램 없음</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>이 파일 형식에 연결된 응용 프로그램이 없습니다.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>이 환경에서는 응용 프로그램 보기를 사용할 수 없습니다(libmenu-cache 도우미 “menu-cached”를 찾을 수 없음).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>이 환경에서는 응용 프로그램 선택기를 사용할 수 없습니다(libmenu-cache 도우미 “menu-cached”를 찾을 수 없음).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>“연결 프로그램”을 사용하여 응용 프로그램을 선택하세요.</translation>
     </message>
 </context>
 <context>
@@ -7621,6 +7873,20 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>끌어서 놓기</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>출력</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>출력</translation>
     </message>
 </context>
 </TS>

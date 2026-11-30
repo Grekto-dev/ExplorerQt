@@ -84,6 +84,18 @@ Z pewnością wraz z niniejszym programem otrzymałeś też egzemplarz Powszechn
 Licencji Publicznej GNU; jeśli nie - napisz do Free Software 
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto i współautorzy</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Informacje o składnikach innych firm</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -818,7 +830,7 @@ są klikane lewym przyciskiem, nawet jeśli nie jest to domyślny menedżer plik
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="309"/>
@@ -1360,7 +1372,7 @@ są klikane lewym przyciskiem, nawet jeśli nie jest to domyślny menedżer plik
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1375,7 +1387,7 @@ są klikane lewym przyciskiem, nawet jeśli nie jest to domyślny menedżer plik
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="691"/>
@@ -1511,6 +1523,10 @@ są klikane lewym przyciskiem, nawet jeśli nie jest to domyślny menedżer plik
     <message>
         <source>Mostrar</source>
         <translation>Pokaż</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2097,6 +2113,14 @@ Mogą się one przydać, jeśli te katalogi zostaną stworzone ponownie.</transl
         <source>Ver mais</source>
         <translation>Zobacz więcej</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Na podstawie PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Niedostępne: nie znaleziono programu pomocniczego libmenu-cache „menu-cached”</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2177,6 +2201,34 @@ Mogą się one przydać, jeśli te katalogi zostaną stworzone ponownie.</transl
     <message>
         <source>Escuro</source>
         <translation>Ciemny</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Zmiana zacznie obowiązywać przy następnym otwarciu.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>Zmienna środowiskowa EXPLORERQT_LANG jest ustawiona (%1) i ma w tej sesji pierwszeństwo przed tym wyborem.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (wbudowany, zgodny z jasnym/ciemnym motywem)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Uruchom ponownie teraz</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Wbudowany motyw ikon jest zawsze używany i nie można go tutaj zmienić. Wybierz między ikonami w stylu Windows a Fluent w sekcji Opcje folderów &gt; Ogólne.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Tłumaczenia inne niż angielski, portugalski (Brazylia) i angielski (Wielka Brytania) zostały wygenerowane przez model AI i nie zostały sprawdzone przez rodzimych użytkowników języka. Poprawki są mile widziane.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>W stylu Windows, przerysowane (wbudowane, zgodne z jasnym/ciemnym motywem; Fluent dla ikon jeszcze nieprzerysowanych)</translation>
     </message>
 </context>
 <context>
@@ -3258,6 +3310,14 @@ W terminalu: %1   Czekaj na zakończenie: %2
         <source>Início</source>
         <translation>Strona główna</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 element</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3440,6 +3500,26 @@ W terminalu: %1   Czekaj na zakończenie: %2
     <message>
         <source>Licenças</source>
         <translation>Licencje</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Tłumaczenia inne niż angielski, portugalski (Brazylia) i angielski (Wielka Brytania) zostały wygenerowane przez model AI i nie zostały sprawdzone przez rodzimych użytkowników języka. Poprawki są mile widziane.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3626,6 +3706,10 @@ W terminalu: %1   Czekaj na zakończenie: %2
         <source>Menos detalhes</source>
         <translation>Mniej szczegółów</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3723,6 +3807,50 @@ W terminalu: %1   Czekaj na zakończenie: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Pliki: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>Plik %1</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bajtów</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Folder skompresowany</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Data modyfikacji</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Plik</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Folder plików</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nazwa</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Rozmiar</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Dokument tekstowy</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Ten folder jest pusty.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
     </message>
 </context>
 <context>
@@ -4082,6 +4210,10 @@ Zmieniaj kolejność, dodawaj pozycje i podpozycje z własnymi poleceniami, eksp
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Włączone: widok (Ikony, Lista, Szczegóły…) i sortowanie wybrane w każdym folderze wracają po jego ponownym otwarciu.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4273,6 +4405,18 @@ Czy nadal chcesz scalić ten folder</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Elementy, których nazwy już zmieniono, zachowują nowe nazwy.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bajtów</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 bajt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4439,6 +4583,14 @@ Czy nadal chcesz scalić ten folder</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Potrzebujesz uprawnień do wykonania tej akcji.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4493,6 +4645,10 @@ Czy nadal chcesz scalić ten folder</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Pozostały czas: około %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>Elementy: %1</translation>
     </message>
 </context>
 <context>
@@ -4552,6 +4708,10 @@ Czy nadal chcesz scalić ten folder</translation>
     <message>
         <source>Locais</source>
         <translation>Miejsca</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Pobrane</translation>
     </message>
 </context>
 <context>
@@ -4869,6 +5029,10 @@ Czy chcesz go trwale usunąć?</translation>
         <source>Excluir</source>
         <translation>Usuń</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4896,6 +5060,10 @@ Czy chcesz go trwale usunąć?</translation>
         <source>Armazenado localmente</source>
         <translation>Przechowywane lokalnie</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Pobrane</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4918,6 +5086,22 @@ Czy chcesz go trwale usunąć?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Filtruj według typu pliku</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5152,6 +5336,10 @@ Czy chcesz go trwale usunąć?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Pobrane ikony nie przeszły weryfikacji i zostały usunięte (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6350,6 +6538,14 @@ Jeśli zastosujesz teraz, te zmiany zostaną utracone.</translation>
         <source>Separador</source>
         <translation>Separator</translation>
     </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Podmenu</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6478,6 +6674,10 @@ Jeśli zastosujesz teraz, te zmiany zostaną utracone.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>Poleceń używających powłoki: %1.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6599,6 +6799,14 @@ Jeśli zastosujesz teraz, te zmiany zostaną utracone.</translation>
     <message>
         <source>%1 livres</source>
         <translation>Wolne: %1</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bajtów</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 element</translation>
     </message>
 </context>
 <context>
@@ -6865,6 +7073,10 @@ Jeśli zastosujesz teraz, te zmiany zostaną utracone.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Ukryj szczegóły</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7414,6 +7626,14 @@ Niezmienione elementy: %1 z %2 (%3)</translation>
         <source>Cancelando…</source>
         <translation>Anulowanie…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7480,6 +7700,10 @@ Niezmienione elementy: %1 z %2 (%3)</translation>
         <source>Cancelar</source>
         <translation>Anuluj</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7521,6 +7745,34 @@ Niezmienione elementy: %1 z %2 (%3)</translation>
     <message>
         <source>Abrir com</source>
         <translation>Otwórz za pomocą</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Wybór aplikacji jest niedostępny</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Wybierz aplikację</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Brak skojarzonej aplikacji</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Z tym typem pliku nie jest skojarzona żadna aplikacja.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Widok Aplikacje jest niedostępny w tym środowisku (nie znaleziono programu pomocniczego libmenu-cache „menu-cached”).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Okno wyboru aplikacji jest niedostępne w tym środowisku (nie znaleziono programu pomocniczego libmenu-cache „menu-cached”).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Użyj polecenia „Otwórz za pomocą”, aby wybrać aplikację.</translation>
     </message>
 </context>
 <context>
@@ -7633,6 +7885,20 @@ Niezmienione elementy: %1 z %2 (%3)</translation>
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Przeciągnij i upuść</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Dane wyjściowe</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Dane wyjściowe</translation>
     </message>
 </context>
 </TS>

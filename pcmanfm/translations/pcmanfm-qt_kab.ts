@@ -68,6 +68,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
         <source>License</source>
         <translation>Turagt</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto d imttekkiyen</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -1977,6 +1981,10 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
         <source>Ver mais</source>
         <translation>Wali ugar</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Yebna ɣef PCManFM-Qt %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2966,6 +2974,10 @@ lxsudo dbus-run-session -- %s</translation>
         <source>Início</source>
         <translation>Agejdan</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 aferdis</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3327,6 +3339,26 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Arquivos: %1</source>
         <translation>Ifuyla: %1</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Azemz n usnifel</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Afaylu</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Akaram n yifuyla</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Isem</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Anaw</translation>
     </message>
 </context>
 <context>
@@ -3806,6 +3838,10 @@ lxsudo dbus-run-session -- %s</translation>
         <source>%1 e %2</source>
         <translation>%1 d %2</translation>
     </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 n yiferdisen</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -3852,6 +3888,10 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Locais</source>
         <translation>Imukan</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Isidar</translation>
     </message>
 </context>
 <context>
@@ -4103,6 +4143,10 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Armazenado localmente</source>
         <translation>Yettwaḥrez deg wudem adigan</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Isidar</translation>
     </message>
 </context>
 <context>
@@ -4866,6 +4910,10 @@ lxsudo dbus-run-session -- %s</translation>
         <source>%1 livres</source>
         <translation>%1 d ilelli</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 aferdis</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerNavMenu</name>
@@ -5486,6 +5534,20 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Zuɣer sakkin eǧǧ</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Tuffɣa</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Tuffɣa</translation>
     </message>
 </context>
 </TS>

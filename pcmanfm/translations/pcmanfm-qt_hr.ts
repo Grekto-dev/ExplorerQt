@@ -84,6 +84,18 @@ Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</translation
         <source>License</source>
         <translation>Licenca</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto i suradnici</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Obavijesti trećih strana</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -909,7 +921,7 @@ upravljač datoteka.</translation>
     <message>
         <location filename="../main-win.ui" line="374"/>
         <source>Ctrl+H</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+H</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="383"/>
@@ -1124,7 +1136,7 @@ upravljač datoteka.</translation>
     <message>
         <location filename="../main-win.ui" line="679"/>
         <source>Ctrl+Shift+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
@@ -1204,7 +1216,7 @@ upravljač datoteka.</translation>
     <message>
         <location filename="../main-win.ui" line="976"/>
         <source>Ctrl+Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="987"/>
@@ -1315,7 +1327,7 @@ upravljač datoteka.</translation>
     <message>
         <location filename="../main-win.ui" line="879"/>
         <source>Ctrl+M</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="888"/>
@@ -1512,6 +1524,10 @@ upravljač datoteka.</translation>
     <message>
         <source>Mostrar</source>
         <translation>Prikaži</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2098,6 +2114,14 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <source>Ver mais</source>
         <translation>Prikaži više</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Temeljeno na PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Nedostupno: pomoćni program libmenu-cache „menu-cached” nije pronađen</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2178,6 +2202,34 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
     <message>
         <source>Escuro</source>
         <translation>Tamna</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Promjena vrijedi od sljedećeg pokretanja.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>Postavljena je varijabla okruženja EXPLORERQT_LANG (%1) i u ovoj sesiji ima prednost pred ovim odabirom.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (ugrađeno, prati svijetlu/tamnu shemu)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Ponovno pokreni sada</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Uvijek se koristi ugrađena tema ikona i ovdje se ne može promijeniti. Odaberite između ikona u stilu sustava Windows i ikona Fluent u izborniku Mogućnosti mape &gt; Općenito.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Prijevode na jezike osim engleskog, portugalskog (Brazil) i engleskog (UK) izradio je AI model, a izvorni govornici ih nisu pregledali. Ispravci su dobrodošli.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>U stilu sustava Windows, ponovno iscrtane (ugrađeno, prati svijetlu/tamnu shemu; Fluent za ikone koje još nisu ponovno iscrtane)</translation>
     </message>
 </context>
 <context>
@@ -3259,6 +3311,14 @@ U terminalu: %1   Čekaj završetak: %2
         <source>Início</source>
         <translation>Početna</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 stavka</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3441,6 +3501,26 @@ U terminalu: %1   Čekaj završetak: %2
     <message>
         <source>Licenças</source>
         <translation>Licencije</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Prijevode na jezike osim engleskog, portugalskog (Brazil) i engleskog (UK) izradio je AI model, a izvorni govornici ih nisu pregledali. Ispravci su dobrodošli.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3627,6 +3707,10 @@ U terminalu: %1   Čekaj završetak: %2
         <source>Menos detalhes</source>
         <translation>Manje pojedinosti</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3724,6 +3808,50 @@ U terminalu: %1   Čekaj završetak: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Datoteke: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>Datoteka %1</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bajtova</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Komprimirana mapa</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Datum izmjene</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Datoteka</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Mapa datoteka</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Naziv</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Veličina</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Tekstni dokument</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Ova je mapa prazna.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Vrsta</translation>
     </message>
 </context>
 <context>
@@ -4083,6 +4211,10 @@ Promijenite redoslijed, dodajte unose i podunose s vlastitim naredbama, izvezite
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Uključeno: prikaz (Ikone, Popis, Pojedinosti…) i razvrstavanje odabrani u svakoj mapi vraćaju se kad se ponovno otvori.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4274,6 +4406,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Stavke koje su već preimenovane zadržavaju nove nazive.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bajtova</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 bajt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4440,6 +4584,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Potrebno vam je dopuštenje za izvođenje ove radnje.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4494,6 +4646,10 @@ Ainda deseja mesclar esta pasta</source>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Preostalo vrijeme: otprilike %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>Stavki: %1</translation>
     </message>
 </context>
 <context>
@@ -4553,6 +4709,10 @@ Ainda deseja mesclar esta pasta</source>
     <message>
         <source>Locais</source>
         <translation>Mjesta</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Preuzimanja</translation>
     </message>
 </context>
 <context>
@@ -4870,6 +5030,10 @@ Deseja excluí-lo permanentemente?</source>
         <source>Excluir</source>
         <translation>Izbriši</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4897,6 +5061,10 @@ Deseja excluí-lo permanentemente?</source>
         <source>Armazenado localmente</source>
         <translation>Pohranjeno lokalno</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Preuzimanja</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4919,6 +5087,22 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Filtriraj prema vrsti datoteke</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5153,6 +5337,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Preuzete ikone nisu prošle provjeru i izbrisane su (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6351,6 +6539,14 @@ Ako sada primijenite, te će se promjene izgubiti.</translation>
         <source>Separador</source>
         <translation>Razdjelnik</translation>
     </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Podizbornik</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6479,6 +6675,10 @@ Ako sada primijenite, te će se promjene izgubiti.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>Naredbi koje koriste ljusku: %1.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6600,6 +6800,14 @@ Ako sada primijenite, te će se promjene izgubiti.</translation>
     <message>
         <source>%1 livres</source>
         <translation>Slobodno: %1</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bajtova</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 stavka</translation>
     </message>
 </context>
 <context>
@@ -6866,6 +7074,10 @@ Ako sada primijenite, te će se promjene izgubiti.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Sakrij pojedinosti</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7415,6 +7627,14 @@ Neće se promijeniti stavki: %1 od %2 (%3)</translation>
         <source>Cancelando…</source>
         <translation>Otkazivanje…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7481,6 +7701,10 @@ Neće se promijeniti stavki: %1 od %2 (%3)</translation>
         <source>Cancelar</source>
         <translation>Odustani</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7522,6 +7746,34 @@ Neće se promijeniti stavki: %1 od %2 (%3)</translation>
     <message>
         <source>Abrir com</source>
         <translation>Otvori pomoću</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Odabir aplikacije nije dostupan</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Odaberite aplikaciju</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Nema pridružene aplikacije</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Nijedna aplikacija nije pridružena ovoj vrsti datoteke.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Prikaz Aplikacije nije dostupan u ovom okruženju (pomoćni program libmenu-cache „menu-cached” nije pronađen).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Odabir aplikacije nije dostupan u ovom okruženju (pomoćni program libmenu-cache „menu-cached” nije pronađen).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Upotrijebite „Otvori pomoću” za odabir aplikacije.</translation>
     </message>
 </context>
 <context>
@@ -7634,6 +7886,20 @@ Neće se promijeniti stavki: %1 od %2 (%3)</translation>
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Povuci i ispusti</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Izlaz</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Izlaz</translation>
     </message>
 </context>
 </TS>

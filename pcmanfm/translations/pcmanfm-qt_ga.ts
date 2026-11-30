@@ -74,6 +74,18 @@ mar atá foilsithe ag Free Software Foundation;</translation>
         <source>License</source>
         <translation>Ceadúnas</translation>
     </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto agus rannpháirtithe</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Fógraí tríú páirtí</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -830,7 +842,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -880,7 +892,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="363"/>
         <source>Ctrl+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="371"/>
@@ -890,7 +902,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="374"/>
         <source>Ctrl+H</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+H</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="383"/>
@@ -935,7 +947,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -945,7 +957,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -955,7 +967,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -965,7 +977,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -975,7 +987,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="481"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="490"/>
@@ -985,7 +997,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="493"/>
         <source>Ctrl+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="502"/>
@@ -995,7 +1007,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="505"/>
         <source>Ctrl+V</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+V</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="514"/>
@@ -1005,7 +1017,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="517"/>
         <source>Ctrl+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="522"/>
@@ -1015,7 +1027,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="525"/>
         <source>Ctrl+D</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+D</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="530"/>
@@ -1080,7 +1092,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="939"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="1027"/>
@@ -1105,7 +1117,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="679"/>
         <source>Ctrl+Shift+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
@@ -1125,7 +1137,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="760"/>
         <source>Ctrl+Q</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="782"/>
@@ -1160,7 +1172,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="950"/>
         <source>Ctrl+I</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+I</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="958"/>
@@ -1185,7 +1197,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="976"/>
         <source>Ctrl+Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="987"/>
@@ -1226,7 +1238,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="834"/>
         <source>Ctrl+B</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+B</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="839"/>
@@ -1236,7 +1248,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="842"/>
         <source>Ctrl+Shift+K</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+K</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="851"/>
@@ -1296,7 +1308,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="879"/>
         <source>Ctrl+M</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="888"/>
@@ -1322,7 +1334,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="641"/>
         <source>Ctrl+T</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+T</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="650"/>
@@ -1337,7 +1349,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1352,7 +1364,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="676"/>
@@ -1367,7 +1379,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="691"/>
         <source>Del</source>
-        <translation type="unfinished"></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="696"/>
@@ -1387,7 +1399,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="715"/>
         <source>Ctrl+W</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+W</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="724"/>
@@ -1427,12 +1439,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
         <source>Ctrl+Alt+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Alt+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="816"/>
@@ -1493,6 +1505,10 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <source>Mostrar</source>
         <translation>Taispeáin</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2078,6 +2094,14 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>Féach ar thuilleadh</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Bunaithe ar PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Níl ar fáil: níor aimsíodh cúntóir libmenu-cache &quot;menu-cached&quot;</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2158,6 +2182,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Escuro</source>
         <translation>Dorcha</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Beidh éifeacht leis an athrú an chéad uair eile a osclófar é.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>Tá an athróg thimpeallachta EXPLORERQT_LANG socraithe (%1) agus tá tosaíocht aici ar an roghnú seo sa seisiún seo.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (ionsuite, leanann an scéim sholas/dorcha)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Atosaigh anois</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Úsáidtear an téama deilbhíní ionsuite i gcónaí agus ní féidir é a athrú anseo. Roghnaigh idir deilbhíní i stíl Windows agus deilbhíní Fluent in Roghanna Fillteáin &gt; Ginearálta.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Ghin samhail AI na haistriúcháin seachas Béarla, Portaingéilis (an Bhrasaíl) agus Béarla (an Ríocht Aontaithe), agus níor athbhreithnigh cainteoirí dúchais iad. Tá fáilte roimh cheartúcháin.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Stíl Windows, athdhearadh (ionsuite, leanann an scéim sholas/dorcha; Fluent do dheilbhíní nár athdhearadh go fóill)</translation>
     </message>
 </context>
 <context>
@@ -3228,6 +3280,14 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <source>Início</source>
         <translation>Baile</translation>
     </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 mhír</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3410,6 +3470,26 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
     <message>
         <source>Licenças</source>
         <translation>Ceadúnais</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Ghin samhail AI na haistriúcháin seachas Béarla, Portaingéilis (an Bhrasaíl) agus Béarla (an Ríocht Aontaithe), agus níor athbhreithnigh cainteoirí dúchais iad. Tá fáilte roimh cheartúcháin.</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3596,6 +3676,10 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <source>Menos detalhes</source>
         <translation>Níos lú sonraí</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3693,6 +3777,50 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Comhaid: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>Comhad %1</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bheart</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Fillteán comhbhrúite</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Dáta modhnaithe</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Comhad</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Fillteán comhad</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Ainm</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Méid</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Cáipéis Téacs</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Tá an fillteán seo folamh.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Cineál</translation>
     </message>
 </context>
 <context>
@@ -4052,6 +4180,10 @@ Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpó
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Air: filleann an t-amharc (Deilbhíní, Liosta, Sonraí…) agus an tsórtáil a roghnaíodh i ngach fillteán nuair a osclaítear arís é.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4243,6 +4375,18 @@ An mian leat an fillteán seo a chumasc fós</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Coinníonn míreanna a athainmníodh cheana a n-ainmneacha nua.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bheart</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 bheart</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4409,6 +4553,14 @@ An mian leat an fillteán seo a chumasc fós</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Teastaíonn cead uait chun an gníomh seo a dhéanamh.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4463,6 +4615,10 @@ An mian leat an fillteán seo a chumasc fós</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>An t-am atá fágtha: thart ar %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 mír</translation>
     </message>
 </context>
 <context>
@@ -4522,6 +4678,10 @@ An mian leat an fillteán seo a chumasc fós</translation>
     <message>
         <source>Locais</source>
         <translation>Áiteanna</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Íoslódálacha</translation>
     </message>
 </context>
 <context>
@@ -4839,6 +4999,10 @@ Ar mhaith leat é a scriosadh go buan?</translation>
         <source>Excluir</source>
         <translation>Scrios</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4866,6 +5030,10 @@ Ar mhaith leat é a scriosadh go buan?</translation>
         <source>Armazenado localmente</source>
         <translation>Stóráilte go háitiúil</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Íoslódálacha</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4888,6 +5056,22 @@ Ar mhaith leat é a scriosadh go buan?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Scag de réir cineál comhaid</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5122,6 +5306,10 @@ Ar mhaith leat é a scriosadh go buan?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Theip ar fhíorú na ndeilbhíní íoslódáilte agus scriosadh iad (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6320,6 +6508,14 @@ Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
         <source>Separador</source>
         <translation>Scaradóir</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Fo-roghchlár</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6448,6 +6644,10 @@ Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>Orduithe a úsáideann an shell: %1.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6569,6 +6769,14 @@ Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
     <message>
         <source>%1 livres</source>
         <translation>%1 saor</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bheart</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 mhír</translation>
     </message>
 </context>
 <context>
@@ -6835,6 +7043,10 @@ Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Folaigh sonraí</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7384,6 +7596,14 @@ Ní athrófar míreanna: %1 as %2 (%3)</translation>
         <source>Cancelando…</source>
         <translation>Á chealú…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7450,6 +7670,10 @@ Ní athrófar míreanna: %1 as %2 (%3)</translation>
         <source>Cancelar</source>
         <translation>Cealaigh</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7491,6 +7715,34 @@ Ní athrófar míreanna: %1 as %2 (%3)</translation>
     <message>
         <source>Abrir com</source>
         <translation>Oscail le</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Níl roghnóir an iarratais ar fáil</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Roghnaigh iarratas</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Níl aon iarratas bainteach</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Níl aon iarratas bainteach leis an gcineál comhaid seo.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Níl an radharc Iarratais ar fáil sa timpeallacht seo (níor aimsíodh cúntóir libmenu-cache &quot;menu-cached&quot;).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Níl roghnóir an iarratais ar fáil sa timpeallacht seo (níor aimsíodh cúntóir libmenu-cache &quot;menu-cached&quot;).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Úsáid &quot;Oscail le&quot; chun iarratas a roghnú.</translation>
     </message>
 </context>
 <context>
@@ -7603,6 +7855,20 @@ Ní athrófar míreanna: %1 as %2 (%3)</translation>
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Tarraing agus scaoil</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Aschur</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Aschur</translation>
     </message>
 </context>
 </TS>

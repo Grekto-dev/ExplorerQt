@@ -68,6 +68,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
         <source>License</source>
         <translation>Lizentzia</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto eta laguntzaileak</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Hirugarrenen oharrak</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -934,7 +946,7 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -944,7 +956,7 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -954,7 +966,7 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -964,7 +976,7 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -1492,6 +1504,10 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
     <message>
         <source>Mostrar</source>
         <translation>Erakutsi</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2076,6 +2092,14 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>Ikusi gehiago</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>PCManFM-Qt %1 oinarrituta</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Ez dago erabilgarri: libmenu-cache-ren &quot;menu-cached&quot; laguntzailea ez da aurkitu</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2156,6 +2180,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Escuro</source>
         <translation>Iluna</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Aldaketa hurrengo irekieran izango da eraginkor.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>EXPLORERQT_LANG ingurune-aldagaia ezarrita dago (%1) eta saio honetan aukera honen gainetik dago.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (integratua, kolore-eskema argia/iluna jarraitzen du)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Berrabiarazi orain</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Integratutako ikono-gaia erabiltzen da beti, eta ezin da hemen aldatu. Aukeratu Windows estiloko eta Fluent ikonoen artean Karpeta-aukerak &gt; Orokorra atalean.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Ingelesez, portugesez (Brasil) eta ingelesez (Erresuma Batua) kanpoko itzulpenak IA eredu batek sortu ditu eta jatorrizko hiztunek ez dituzte berrikusi. Zuzenketak ongi etorriak dira.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows estiloa, berriro marraztua (integratua, kolore-eskema argia/iluna jarraitzen du; Fluent oraindik berriro marraztu gabeko ikonoetarako)</translation>
     </message>
 </context>
 <context>
@@ -3224,6 +3276,14 @@ Terminalean: %1   Itxaron amaitu arte: %2
         <source>Início</source>
         <translation>Hasiera</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 elementu</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3406,6 +3466,26 @@ Terminalean: %1   Itxaron amaitu arte: %2
     <message>
         <source>Licenças</source>
         <translation>Lizentziak</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Ingelesez, portugesez (Brasil) eta ingelesez (Erresuma Batua) kanpoko itzulpenak IA eredu batek sortu ditu eta jatorrizko hiztunek ez dituzte berrikusi. Zuzenketak ongi etorriak dira.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3592,6 +3672,10 @@ Terminalean: %1   Itxaron amaitu arte: %2
         <source>Menos detalhes</source>
         <translation>Xehetasun gutxiago</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3689,6 +3773,50 @@ Terminalean: %1   Itxaron amaitu arte: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Fitxategiak: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1 fitxategia</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 byte</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Karpeta konprimitua</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Aldatze-data</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fitxategia</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Fitxategi-karpeta</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Izena</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamaina</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Testu-dokumentua</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Karpeta hau hutsik dago.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Mota</translation>
     </message>
 </context>
 <context>
@@ -4048,6 +4176,10 @@ Berrantolatu, gehitu sarrerak eta azpisarrerak zure komandoekin, esportatu eta i
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Aktibatuta: karpeta bakoitzean aukeratutako ikuspegia (Ikonoak, Zerrenda, Xehetasunak…) eta ordena berriro irekitzean itzultzen dira.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4239,6 +4371,18 @@ Nahi duzu hala ere karpeta hau bateratu</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Izena aldatuta duten elementuek izen berriak mantentzen dituzte.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 byte</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 byte</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4405,6 +4549,14 @@ Nahi duzu hala ere karpeta hau bateratu</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Baimena behar duzu ekintza hau egiteko.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4459,6 +4611,10 @@ Nahi duzu hala ere karpeta hau bateratu</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Geratzen den denbora: %1 inguru</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 elementu</translation>
     </message>
 </context>
 <context>
@@ -4518,6 +4674,10 @@ Nahi duzu hala ere karpeta hau bateratu</translation>
     <message>
         <source>Locais</source>
         <translation>Lekuak</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Deskargak</translation>
     </message>
 </context>
 <context>
@@ -4835,6 +4995,10 @@ Betiko ezabatu nahi duzu?</translation>
         <source>Excluir</source>
         <translation>Ezabatu</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4862,6 +5026,10 @@ Betiko ezabatu nahi duzu?</translation>
         <source>Armazenado localmente</source>
         <translation>Lokalean gordeta</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Deskargak</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4884,6 +5052,22 @@ Betiko ezabatu nahi duzu?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Iragazi fitxategi motaren arabera</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5118,6 +5302,10 @@ Betiko ezabatu nahi duzu?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Deskargatutako ikonoek egiaztapena huts egin zuten eta ezabatu egin dira (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6316,6 +6504,14 @@ Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
         <source>Separador</source>
         <translation>Bereizlea</translation>
     </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Azpimenua</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6444,6 +6640,10 @@ Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 komandok shell-a erabiltzen dute.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6565,6 +6765,14 @@ Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
     <message>
         <source>%1 livres</source>
         <translation>%1 libre</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 byte</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 elementu</translation>
     </message>
 </context>
 <context>
@@ -6831,6 +7039,10 @@ Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Ezkutatu xehetasunak</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7380,6 +7592,14 @@ Elementuek egoera desberdinak dituzte: ez da ezer aldatzen hautatu edo hautapena
         <source>Cancelando…</source>
         <translation>Bertan behera uzten…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7446,6 +7666,10 @@ Elementuek egoera desberdinak dituzte: ez da ezer aldatzen hautatu edo hautapena
         <source>Cancelar</source>
         <translation>Utzi</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7487,6 +7711,34 @@ Elementuek egoera desberdinak dituzte: ez da ezer aldatzen hautatu edo hautapena
     <message>
         <source>Abrir com</source>
         <translation>Ireki honekin</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Aplikazio-hautatzailea ez dago erabilgarri</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Aukeratu aplikazio bat</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Ez dago aplikaziorik elkartuta</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>Ez dago aplikaziorik elkartuta fitxategi mota honekin.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Aplikazioen bista ez dago erabilgarri ingurune honetan (libmenu-cache-ren &quot;menu-cached&quot; laguntzailea ez da aurkitu).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Aplikazio-hautatzailea ez dago erabilgarri ingurune honetan (libmenu-cache-ren &quot;menu-cached&quot; laguntzailea ez da aurkitu).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Erabili &quot;Ireki honekin&quot; aplikazio bat aukeratzeko.</translation>
     </message>
 </context>
 <context>
@@ -7599,6 +7851,20 @@ Elementuek egoera desberdinak dituzte: ez da ezer aldatzen hautatu edo hautapena
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Arrastatu eta jaregin</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Irteera</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Irteera</translation>
     </message>
 </context>
 </TS>

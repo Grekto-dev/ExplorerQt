@@ -84,6 +84,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
         <source>License</source>
         <translation>බලපත්‍ර</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto සහ දායකයින්</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>තෙවන පාර්ශ්ව දැන්වීම්</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -947,7 +959,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -957,7 +969,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -967,7 +979,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -977,7 +989,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -1505,6 +1517,10 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <source>Mostrar</source>
         <translation>පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2089,6 +2105,14 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>තවත් බලන්න</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>PCManFM-Qt %1 මත පදනම්ව</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>ලබා ගත නොහැක: libmenu-cache සහායක &quot;menu-cached&quot; සොයා ගත නොහැකි විය</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2169,6 +2193,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Escuro</source>
         <translation>අඳුරු</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>වෙනස ඊළඟ වරට විවෘත කළ විට බලපැවැත්වේ.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>EXPLORERQT_LANG පරිසර විචල්‍යය සකසා ඇති අතර (%1) මෙම සැසියේදී මෙම තේරීමට වඩා ප්‍රමුඛ වේ.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (ඇතුළත් කළ, ආලෝක/අඳුරු යෝජනා ක්‍රමය අනුගමනය කරයි)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>දැන් නැවත ආරම්භ කරන්න</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>ඇතුළත් කළ නිරූපක තේමාව සැමවිටම භාවිතා වන අතර මෙහි වෙනස් කළ නොහැක. ෆෝල්ඩර විකල්ප &gt; පොදු හි Windows-ශෛලියේ සහ Fluent නිරූපක අතරින් තෝරන්න.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>ඉංග්‍රීසි, පෘතුගීසි (බ්‍රසීලය) සහ ඉංග්‍රීසි (එක්සත් රාජධානිය) හැර අනෙක් පරිවර්තන AI ආකෘතියක් මගින් ජනනය කරන ලද අතර ස්වදේශික කථිකයන් විසින් සමාලෝචනය කර නොමැත. නිවැරදි කිරීම් සාදරයෙන් පිළිගනිමු.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Windows-ශෛලිය, යළි ඇඳ ඇත (ඇතුළත් කළ, ආලෝක/අඳුරු යෝජනා ක්‍රමය අනුගමනය කරයි; තවමත් යළි ඇඳ නැති නිරූපක සඳහා Fluent)</translation>
     </message>
 </context>
 <context>
@@ -3236,6 +3288,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Início</source>
         <translation>මුල් පිටුව</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>අයිතම 1</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3418,6 +3478,26 @@ Em terminal: %1   Esperar o fim: %2
     <message>
         <source>Licenças</source>
         <translation>බලපත්‍ර</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>ඉංග්‍රීසි, පෘතුගීසි (බ්‍රසීලය) සහ ඉංග්‍රීසි (එක්සත් රාජධානිය) හැර අනෙක් පරිවර්තන AI ආකෘතියක් මගින් ජනනය කරන ලද අතර ස්වදේශික කථිකයන් විසින් සමාලෝචනය කර නොමැත. නිවැරදි කිරීම් සාදරයෙන් පිළිගනිමු.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3604,6 +3684,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Menos detalhes</source>
         <translation>අඩු විස්තර</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3701,6 +3785,50 @@ Em terminal: %1   Esperar o fim: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>ගොනු: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1 ගොනුව</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>බයිට් %1</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>සම්පීඩිත ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>වෙනස් කළ දිනය</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>ගොනුව</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>ගොනු ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>නම</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>ප්‍රමාණය</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>පෙළ ලේඛනය</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>මෙම ෆෝල්ඩරය හිස්ය.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>වර්ගය</translation>
     </message>
 </context>
 <context>
@@ -4060,6 +4188,10 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>සක්‍රිය: සෑම ෆෝල්ඩරයකම තෝරාගත් දසුන (නිරූපක, ලැයිස්තුව, විස්තර…) සහ අනුපිළිවෙල නැවත විවෘත කළ විට ආපසු පැමිණේ.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4251,6 +4383,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>දැනටමත් නැවත නම් කළ අයිතම ඒවායේ නව නම් රඳවා ගනී.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>බයිට් %1</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>බයිට් 1</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4417,6 +4561,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>මෙම ක්‍රියාව සිදු කිරීමට ඔබට අවසරයක් අවශ්‍යය.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4471,6 +4623,10 @@ Ainda deseja mesclar esta pasta</source>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>ඉතිරි කාලය: ආසන්න වශයෙන් %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>අයිතම %1</translation>
     </message>
 </context>
 <context>
@@ -4530,6 +4686,10 @@ Ainda deseja mesclar esta pasta</source>
     <message>
         <source>Locais</source>
         <translation>ස්ථාන</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>බාගැනීම්</translation>
     </message>
 </context>
 <context>
@@ -4847,6 +5007,10 @@ Deseja excluí-lo permanentemente?</source>
         <source>Excluir</source>
         <translation>මකන්න</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4874,6 +5038,10 @@ Deseja excluí-lo permanentemente?</source>
         <source>Armazenado localmente</source>
         <translation>දේශීයව ගබඩා කළ</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>බාගැනීම්</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4896,6 +5064,22 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>ගොනු වර්ගය අනුව පෙරන්න</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5130,6 +5314,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>බාගත කළ නිරූපක සත්‍යාපනයේදී අසාර්ථක වී මකා දමන ලදී (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6328,6 +6516,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Separador</source>
         <translation>වෙන්කරු</translation>
     </message>
+    <message>
+        <source>Submenu</source>
+        <translation>උප මෙනුව</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6456,6 +6652,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>%1 comando(s) usam o shell.</source>
         <translation>විධාන %1ක් ෂෙල් එක භාවිතා කරයි.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6577,6 +6777,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>%1 livres</source>
         <translation>%1ක් නිදහස්</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>බයිට් %1</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>අයිතම 1</translation>
     </message>
 </context>
 <context>
@@ -6843,6 +7051,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Ocultar detalhes</source>
         <translation>විස්තර සඟවන්න</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7392,6 +7604,14 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Cancelando…</source>
         <translation>අවලංගු කරමින්…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7458,6 +7678,10 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Cancelar</source>
         <translation>අවලංගු කරන්න</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7499,6 +7723,34 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Abrir com</source>
         <translation>සමඟ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>යෙදුම් තෝරකය ලබා ගත නොහැක</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>යෙදුමක් තෝරන්න</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>යෙදුමක් සම්බන්ධ කර නැත</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>මෙම ගොනු වර්ගය සමඟ කිසිදු යෙදුමක් සම්බන්ධ කර නැත.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>මෙම පරිසරයේ යෙදුම් දසුන ලබා ගත නොහැක (libmenu-cache සහායක &quot;menu-cached&quot; සොයා ගත නොහැකි විය).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>මෙම පරිසරයේ යෙදුම් තෝරකය ලබා ගත නොහැක (libmenu-cache සහායක &quot;menu-cached&quot; සොයා ගත නොහැකි විය).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>යෙදුමක් තේරීමට &quot;සමඟ විවෘත කරන්න&quot; භාවිතා කරන්න.</translation>
     </message>
 </context>
 <context>
@@ -7611,6 +7863,20 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>ඇදගෙන ගොස් දමන්න</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>ප්‍රතිදානය</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>ප්‍රතිදානය</translation>
     </message>
 </context>
 </TS>

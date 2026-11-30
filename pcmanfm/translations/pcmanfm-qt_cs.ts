@@ -84,6 +84,18 @@ Společně s touto aplikací byste měli obdržet kopii
 GNU obecné veřejné licence, pokud tomu tak není, napište do nadace Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</translation>
     </message>
+    <message>
+        <source>Grekto and contributors</source>
+        <translation>Grekto a přispěvatelé</translation>
+    </message>
+    <message>
+        <source>Third-party notices</source>
+        <translation>Oznámení třetích stran</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -818,7 +830,7 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="309"/>
@@ -1355,7 +1367,7 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
     <message>
         <location filename="../main-win.ui" line="656"/>
         <source>Alt+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="665"/>
@@ -1370,7 +1382,7 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
     <message>
         <location filename="../main-win.ui" line="671"/>
         <source>Alt+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="691"/>
@@ -1511,6 +1523,10 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
     <message>
         <source>Mostrar</source>
         <translation>Zobrazit</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2097,6 +2113,14 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
         <source>Ver mais</source>
         <translation>Zobrazit více</translation>
     </message>
+    <message>
+        <source>Based on PCManFM-Qt %1</source>
+        <translation>Založeno na PCManFM-Qt %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
+        <translation>Nedostupné: pomocný program libmenu-cache „menu-cached“ nebyl nalezen</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2177,6 +2201,34 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
     <message>
         <source>Escuro</source>
         <translation>Tmavý</translation>
+    </message>
+    <message>
+        <source>A mudança vale na próxima abertura.</source>
+        <translation>Změna se projeví při příštím spuštění.</translation>
+    </message>
+    <message>
+        <source>A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.</source>
+        <translation>Je nastavena proměnná prostředí EXPLORERQT_LANG (%1), která má v této relaci přednost před touto volbou.</translation>
+    </message>
+    <message>
+        <source>Fluent (built-in, follows the light/dark scheme)</source>
+        <translation>Fluent (vestavěné, řídí se světlým/tmavým schématem)</translation>
+    </message>
+    <message>
+        <source>Reiniciar agora</source>
+        <translation>Restartovat nyní</translation>
+    </message>
+    <message>
+        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
+        <translation>Vždy se používá vestavěná sada ikon a nelze ji zde změnit. Mezi ikonami ve stylu Windows a ikonami Fluent vyberete v nabídce Možnosti složky &gt; Obecné.</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Překlady do jiných jazyků než angličtiny, portugalštiny (Brazílie) a angličtiny (Spojené království) vytvořil model umělé inteligence a rodilí mluvčí je nekontrolovali. Opravy jsou vítány.</translation>
+    </message>
+    <message>
+        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
+        <translation>Ve stylu Windows, překreslené (vestavěné, řídí se světlým/tmavým schématem; Fluent pro dosud nepřekreslené ikony)</translation>
     </message>
 </context>
 <context>
@@ -3258,6 +3310,14 @@ V terminálu: %1   Počkat na dokončení: %2
         <source>Início</source>
         <translation>Domů</translation>
     </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 položka</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3440,6 +3500,26 @@ V terminálu: %1   Počkat na dokončení: %2
     <message>
         <source>Licenças</source>
         <translation>Licence</translation>
+    </message>
+    <message>
+        <source>Translations other than English, Portuguese (Brazil) and English (UK) were generated by an AI model and have not been reviewed by native speakers. Corrections are welcome.</source>
+        <translation>Překlady do jiných jazyků než angličtiny, portugalštiny (Brazílie) a angličtiny (Spojené království) vytvořil model umělé inteligence a rodilí mluvčí je nekontrolovali. Opravy jsou vítány.</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
     </message>
 </context>
 <context>
@@ -3626,6 +3706,10 @@ V terminálu: %1   Počkat na dokončení: %2
         <source>Menos detalhes</source>
         <translation>Méně podrobností</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictListDialog</name>
@@ -3723,6 +3807,50 @@ V terminálu: %1   Počkat na dokončení: %2
     <message>
         <source>Arquivos: %1</source>
         <translation>Souborů: %1</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>Soubor %1</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bajtů</translation>
+    </message>
+    <message>
+        <source>Compressed folder</source>
+        <translation>Komprimovaná složka</translation>
+    </message>
+    <message>
+        <source>Date modified</source>
+        <translation>Datum změny</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Soubor</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>Složka souborů</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Název</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Velikost</translation>
+    </message>
+    <message>
+        <source>Text Document</source>
+        <translation>Textový dokument</translation>
+    </message>
+    <message>
+        <source>This folder is empty.</source>
+        <translation>Tato složka je prázdná.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
     </message>
 </context>
 <context>
@@ -4082,6 +4210,10 @@ Změna pořadí, přidání položek a podpoložek s vlastními příkazy, expor
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Zapnuto: zobrazení (Ikony, Seznam, Podrobnosti…) a řazení vybrané v každé složce se vrátí při jejím dalším otevření.</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4273,6 +4405,18 @@ Chcete přesto tuto složku sloučit</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Již přejmenované položky si ponechají nové názvy.</translation>
     </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bajtů</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 bajt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4439,6 +4583,14 @@ Chcete přesto tuto složku sloučit</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>K provedení této akce potřebujete oprávnění.</translation>
     </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4493,6 +4645,10 @@ Chcete přesto tuto složku sloučit</translation>
     <message>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Zbývající čas: přibližně %1</translation>
+    </message>
+    <message>
+        <source>%1 item</source>
+        <translation>Položek: %1</translation>
     </message>
 </context>
 <context>
@@ -4552,6 +4708,10 @@ Chcete přesto tuto složku sloučit</translation>
     <message>
         <source>Locais</source>
         <translation>Místa</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Stažené soubory</translation>
     </message>
 </context>
 <context>
@@ -4869,6 +5029,10 @@ Chcete ho trvale odstranit?</translation>
         <source>Excluir</source>
         <translation>Odstranit</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4896,6 +5060,10 @@ Chcete ho trvale odstranit?</translation>
         <source>Armazenado localmente</source>
         <translation>Uloženo místně</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Stažené soubory</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4918,6 +5086,22 @@ Chcete ho trvale odstranit?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>Filtrovat podle typu souboru</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -5152,6 +5336,10 @@ Chcete ho trvale odstranit?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Stažené ikony neprošly ověřením a byly odstraněny (%1).</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -6350,6 +6538,14 @@ Pokud použijete nyní, tyto změny se ztratí.</translation>
         <source>Separador</source>
         <translation>Oddělovač</translation>
     </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Podnabídka</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6478,6 +6674,10 @@ Pokud použijete nyní, tyto změny se ztratí.</translation>
         <source>%1 comando(s) usam o shell.</source>
         <translation>Příkazů používajících shell: %1.</translation>
     </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuStore</name>
@@ -6599,6 +6799,14 @@ Pokud použijete nyní, tyto změny se ztratí.</translation>
     <message>
         <source>%1 livres</source>
         <translation>Volných %1</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bajtů</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 položka</translation>
     </message>
 </context>
 <context>
@@ -6865,6 +7073,10 @@ Pokud použijete nyní, tyto změny se ztratí.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Skrýt podrobnosti</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7414,6 +7626,14 @@ Položky mají různé stavy: nic se nezmění, dokud políčko nezaškrtnete ne
         <source>Cancelando…</source>
         <translation>Rušení…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7480,6 +7700,10 @@ Položky mají různé stavy: nic se nezmění, dokud políčko nezaškrtnete ne
         <source>Cancelar</source>
         <translation>Storno</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerTransient</name>
@@ -7521,6 +7745,34 @@ Položky mají různé stavy: nic se nezmění, dokud políčko nezaškrtnete ne
     <message>
         <source>Abrir com</source>
         <translation>Otevřít v programu</translation>
+    </message>
+    <message>
+        <source>Application chooser unavailable</source>
+        <translation>Výběr aplikace není k dispozici</translation>
+    </message>
+    <message>
+        <source>Choose an application</source>
+        <translation>Vyberte aplikaci</translation>
+    </message>
+    <message>
+        <source>No application associated</source>
+        <translation>Není přiřazena žádná aplikace</translation>
+    </message>
+    <message>
+        <source>No application is associated with this file type.</source>
+        <translation>K tomuto typu souboru není přiřazena žádná aplikace.</translation>
+    </message>
+    <message>
+        <source>The Applications view is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Zobrazení Aplikace není v tomto prostředí k dispozici (pomocný program libmenu-cache „menu-cached“ nebyl nalezen).</translation>
+    </message>
+    <message>
+        <source>The application chooser is not available in this environment (the libmenu-cache helper &quot;menu-cached&quot; was not found).</source>
+        <translation>Výběr aplikace není v tomto prostředí k dispozici (pomocný program libmenu-cache „menu-cached“ nebyl nalezen).</translation>
+    </message>
+    <message>
+        <source>Use &quot;Open with&quot; to choose an application.</source>
+        <translation>Aplikaci vyberete pomocí příkazu „Otevřít v programu“.</translation>
     </message>
 </context>
 <context>
@@ -7633,6 +7885,20 @@ Položky mají různé stavy: nic se nezmění, dokud políčko nezaškrtnete ne
     <message>
         <source>Operação de arrastar e soltar</source>
         <translation>Přetažení</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Výstup</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Výstup</translation>
     </message>
 </context>
 </TS>
