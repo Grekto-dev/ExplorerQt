@@ -242,6 +242,6 @@ class FileDialogCliInXephyr(unittest.TestCase):
 if __name__ == '__main__':
     program = unittest.main(verbosity=2, exit=False)
     res = program.result
-    if res.wasSuccessful() and res.testsRun and len(res.skipped) == res.testsRun:
+    if res.wasSuccessful() and res.skipped and res.testsRun - len(res.skipped) <= 0:   # (a class-level skip counts as 1 skipped and 0 run)
         sys.exit(SKIP)   # ctest SKIP_RETURN_CODE: no host display / no Xephyr
     sys.exit(0 if res.wasSuccessful() else 1)

@@ -776,6 +776,7 @@ private Q_SLOTS:
             owner.setStyleSheet(PCManFM::explorerStyleSheet(darkApp));
             owner.show();
             for(const Case& c : cases()) {
+                if(c.name.startsWith(QLatin1String("explorerfd"))) continue;   // the common dialog has FIXED measured widths (buttons 88, columns...): its text-fit matrix (font 120 / 150 %) belongs to FD-4 (filedialog-look), see docs/fidelity/file-dialog-compare.md
                 if(c.name == QLatin1String("color") || c.name == QLatin1String("font") || c.name == QLatin1String("filedialog") || c.name == QLatin1String("savedialog")) {
                     // Qt's own dialogs: audited too, but they are Qt's text (not translated by the app)
                 }
