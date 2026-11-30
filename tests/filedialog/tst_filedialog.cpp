@@ -1,19 +1,836 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// FD-2a (dialog shell, API / states): L0 scaffold. The batch writes its RED slots here BEFORE pcmanfm/explorerfiledialog.cpp.
+// FD-2a (dialog shell): the QFileDialog-compatible API, modes and states, the window (measured size / minimum / position / owner / memory by an
+// explicit key), Esc / X / Alt+F4, the 400 ms input shield, focus / Tab order, the live theme, DPR 1 and 2 (QT_SCALE_FACTOR, CTest entry
+// filedialog-api-dpr2). The children (footer / parts) are driven through their real signals; slots that need the real footer or parts SKIP while
+// those are still stubs (nameCombo() == nullptr).
+#include "explorerdialogchrome.h"
+#include "explorerdialogskin.h"
+#include "explorerfdcore.h"
+#include "explorerfdfooter.h"
+#include "explorerfdparts.h"
 #include "explorerfiledialog.h"
+#include "explorerframeddialog.h"
 
+#include <QAbstractButton>
+#include <QApplication>
+#include <QComboBox>
+#include <QDir>
+#include <QDirIterator>
+#include <QFile>
+#include <QFileInfo>
+#include <QLineEdit>
+#include <QPalette>
+#include <QPushButton>
+#include <QScreen>
+#include <QSignalSpy>
+#include <QTemporaryDir>
+#include <QWindow>
 #include <QtTest>
+
+#include <functional>
+
+using namespace Qt::StringLiterals;
+
+namespace {
+QPalette appPalette(bool dark) {
+    QPalette p;
+    const QColor window = dark ? QColor(0x20, 0x20, 0x20) : QColor(0xf3, 0xf3, 0xf3), text = dark ? QColor(0xf5, 0xf5, 0xf5) : QColor(Qt::black);
+    const QColor base = dark ? QColor(0x2b, 0x2b, 0x2b) : QColor(Qt::white), button = dark ? QColor(0x33, 0x33, 0x33) : QColor(0xfd, 0xfd, 0xfd);
+    p.setColor(QPalette::Window, window); p.setColor(QPalette::WindowText, text); p.setColor(QPalette::Base, base); p.setColor(QPalette::AlternateBase, base);
+    p.setColor(QPalette::Text, text); p.setColor(QPalette::Button, button); p.setColor(QPalette::ButtonText, text); p.setColor(QPalette::BrightText, Qt::white);
+    p.setColor(QPalette::ToolTipBase, base); p.setColor(QPalette::ToolTipText, text);
+    return p;
+}
+
+bool showAndWait(QWidget* w) {
+    w->show();
+    const bool ok = QTest::qWaitForWindowExposed(w);
+    QCoreApplication::processEvents();
+    return ok;
+}
+
+QStringList treeOf(const QString& root) {
+    QStringList out;
+    QDirIterator it(root, QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden, QDirIterator::Subdirectories);
+    while(it.hasNext()) out << it.next();
+    out.sort();
+    return out;
+}
+
+QString rs(const QRect& r) { return u"%1,%2 %3x%4"_s.arg(r.x()).arg(r.y()).arg(r.width()).arg(r.height()); }
+
+// Runs the statics through the script hook, restoring it afterwards.
+struct ScriptScope {
+    explicit ScriptScope(std::function<void(ExplorerFileDialog&)> f) { ExplorerFileDialog::setScriptForTesting(std::move(f)); }
+    ~ScriptScope() { ExplorerFileDialog::setScriptForTesting({}); }
+};
+
+// Counts (and swallows, so that the dialog never acts on them) the activation keys and presses that reach the dialog widget.
+struct Probe : QObject {
+    int returns = 0, spaces = 0, letters = 0, presses = 0, escapes = 0;
+    bool eventFilter(QObject*, QEvent* e) override {
+        if(e->type() == QEvent::KeyPress) {
+            const int k = static_cast<QKeyEvent*>(e)->key();
+            if(k == Qt::Key_Return || k == Qt::Key_Enter) { ++returns; return true; }
+            if(k == Qt::Key_Space) { ++spaces; return true; }
+            if(k == Qt::Key_Escape) { ++escapes; return false; }
+            ++letters;
+            return true;
+        }
+        if(e->type() == QEvent::MouseButtonPress) { ++presses; return true; }
+        return false;
+    }
+};
+}  // namespace
 
 class TstFileDialog : public QObject {
     Q_OBJECT
+    QPalette oldPalette_;
+    QTemporaryDir home_{QDir::tempPath() + u"/fda-XXXXXX"_s};
+    QTemporaryDir storage_{QDir::tempPath() + u"/fds-XXXXXX"_s};
+
+    static bool realFooter(ExplorerFileDialog& d) { return d.footer() && d.footer()->nameCombo() && d.footer()->acceptButton() && d.footer()->cancelButton() && d.footer()->typeCombo(); }
+    static void acceptWith(ExplorerFileDialog& d, const QStringList& paths) { Q_EMIT d.footer()->acceptRequested(paths); }
+    static int margin(ExplorerFileDialog& d) { auto* c = ExplorerDialogSkin::chromeOf(&d); return c ? c->margin() : 0; }
+
 private Q_SLOTS:
-    void scaffoldLinks() {
-        ExplorerFileDialog dlg(nullptr, QStringLiteral("t"));
-        dlg.setFileMode(QFileDialog::ExistingFile);
+    void initTestCase() {
+        QVERIFY(home_.isValid());
+        QVERIFY(storage_.isValid());
+        qputenv("EXPLORER_DIALOG_CHROME", "translucent");
+        qputenv("EXPLORER_DIALOG_SHADOW", "0");
+        ExplorerDialogSkin::install(qApp);
+        oldPalette_ = QApplication::palette();
+        ExplorerFd::Environment env;
+        env.homeDir = home_.path();
+        env.storageDir = storage_.path();
+        ExplorerFd::setEnvironment(env);
+        ExplorerFileDialog::setInputShieldMsForTesting(0);
+    }
+    void init() {
+        ExplorerDialogSkin::setEnabled(true);
+        QApplication::setPalette(appPalette(false));
+        ExplorerFileDialog::setInputShieldMsForTesting(0);
+    }
+    void cleanup() {
+        ExplorerFileDialog::setScriptForTesting({});
+        QApplication::setPalette(oldPalette_);
+        for(QWidget* w : QApplication::topLevelWidgets()) if(w->isVisible() && qobject_cast<QDialog*>(w)) w->hide();
+    }
+
+    // ---- API: defaults, state, titles ---------------------------------------------------------------------------------------------
+    void defaultsAndProperty() {
+        ExplorerFileDialog dlg;
         QCOMPARE(dlg.property("explorerFileDialog").toBool(), true);
-        QCOMPARE(dlg.exec(), int(QDialog::Rejected));
-        QVERIFY(ExplorerFileDialog::getOpenFileName().isEmpty());
+        QCOMPARE(int(dlg.fileMode()), int(QFileDialog::AnyFile));
+        QCOMPARE(int(dlg.acceptMode()), int(QFileDialog::AcceptOpen));
+        QVERIFY(dlg.options() == ExplorerFileDialog::Options());
+        QVERIFY(dlg.confirmOverwrite());
+        QCOMPARE(dlg.supportedSchemes(), QStringList{u"file"_s});
+        QVERIFY(dlg.isModal());
+        QVERIFY(dlg.selectedFiles().isEmpty());
+        QVERIFY(dlg.selectedUrls().isEmpty());
+        QVERIFY(dlg.selectedNameFilter().isEmpty());
+        QVERIFY(dlg.nameFilters().isEmpty());
+        QVERIFY(dlg.parts());
+        QVERIFY(dlg.footer());
+        QCOMPARE(dlg.directoryPath(), home_.path());   // no memory of a last folder: the default is the home folder
+    }
+    void titleFollowsTheModeUntilTheCallerSetsOne() {
+        ExplorerFileDialog dlg;
+        QCOMPARE(dlg.windowTitle(), u"Abrir"_s);
+        dlg.setAcceptMode(QFileDialog::AcceptSave);
+        QCOMPARE(dlg.windowTitle(), u"Salvar como"_s);
+        dlg.setFileMode(QFileDialog::Directory);
+        dlg.setAcceptMode(QFileDialog::AcceptOpen);
+        QCOMPARE(dlg.windowTitle(), u"Selecionar pasta"_s);
+        ExplorerFileDialog named(nullptr, u"Exportar menu"_s);
+        named.setAcceptMode(QFileDialog::AcceptSave);
+        QCOMPARE(named.windowTitle(), u"Exportar menu"_s);   // the caller's caption wins over the mode's
+        dlg.setWindowTitle(u"Meu título"_s);
+        dlg.setAcceptMode(QFileDialog::AcceptSave);
+        QCOMPARE(dlg.windowTitle(), u"Meu título"_s);
+    }
+    void optionsAndConfirmOverwrite() {
+        ExplorerFileDialog dlg;
+        dlg.setOption(QFileDialog::DontConfirmOverwrite);
+        QVERIFY(!dlg.confirmOverwrite());
+        QVERIFY(dlg.testOption(QFileDialog::DontConfirmOverwrite));
+        dlg.setConfirmOverwrite(true);
+        QVERIFY(dlg.confirmOverwrite());
+        QVERIFY(!dlg.testOption(QFileDialog::DontConfirmOverwrite));
+        dlg.setOptions(QFileDialog::DontConfirmOverwrite | QFileDialog::ReadOnly);
+        QVERIFY(!dlg.confirmOverwrite());   // setOptions keeps the two in step too
+        dlg.setOptions({});
+        QVERIFY(dlg.confirmOverwrite());
+    }
+    void nameFiltersAndSelection() {
+        ExplorerFileDialog dlg(nullptr, u"t"_s, QString(), u"Texto (*.txt *.md);;Todos (*)"_s);
+        QCOMPARE(dlg.nameFilters(), (QStringList{u"Texto (*.txt *.md)"_s, u"Todos (*)"_s}));
+        QCOMPARE(dlg.selectedNameFilter(), u"Texto (*.txt *.md)"_s);   // the first one is selected, like QFileDialog
+        QSignalSpy spy(&dlg, &ExplorerFileDialog::filterSelected);
+        dlg.selectNameFilter(u"Todos (*)"_s);
+        QCOMPARE(dlg.selectedNameFilter(), u"Todos (*)"_s);
+        QCOMPARE(spy.count(), 1);
+        dlg.selectNameFilter(u"não existe (*.zzz)"_s);   // unknown: ignored
+        QCOMPARE(dlg.selectedNameFilter(), u"Todos (*)"_s);
+        dlg.setNameFilters({u"A (*.a)"_s, u"B (*.b)"_s});   // a new list selects its first filter
+        QCOMPARE(dlg.selectedNameFilter(), u"A (*.a)"_s);
+        dlg.setNameFilter(u"C (*.c);;D (*.d);;E (*.e)"_s);   // ";;" in one string
+        QCOMPARE(dlg.nameFilters().size(), 3);
+        dlg.setNameFilter(QString());
+        QVERIFY(dlg.nameFilters().isEmpty());
+        QVERIFY(dlg.selectedNameFilter().isEmpty());
+    }
+    void nameFilterReachesTheChildren() {
+        ExplorerFileDialog dlg(nullptr, u"t"_s, QString(), u"Texto (*.txt);;Todos (*)"_s);
+        dlg.selectNameFilter(u"Todos (*)"_s);
+        QCOMPARE(dlg.footer()->currentFilter(), 1);
+        // the footer is what the user changes: its signal drives the dialog and the public signal
+        QSignalSpy spy(&dlg, &ExplorerFileDialog::filterSelected);
+        Q_EMIT dlg.footer()->filterChanged(0);
+        QCOMPARE(dlg.selectedNameFilter(), u"Texto (*.txt)"_s);
+        QCOMPARE(spy.count(), 1);
+        QCOMPARE(spy.value(0).value(0).toString(), u"Texto (*.txt)"_s);
+        Q_EMIT dlg.footer()->filterChanged(7);   // out of range: ignored
+        QCOMPARE(dlg.selectedNameFilter(), u"Texto (*.txt)"_s);
+        Q_EMIT dlg.footer()->filterChanged(-1);
+        QCOMPARE(dlg.selectedNameFilter(), u"Texto (*.txt)"_s);
+    }
+    void labelsAndSuffixReachTheFooter() {
+        ExplorerFileDialog dlg;
+        dlg.setLabelText(QFileDialog::Accept, u"Importar"_s);
+        QCOMPARE(dlg.labelText(QFileDialog::Accept), u"Importar"_s);
+        dlg.setDefaultSuffix(u"json"_s);
+        QCOMPARE(dlg.defaultSuffix(), u"json"_s);
+        dlg.setSupportedSchemes({u"file"_s, u"sftp"_s});
+        QCOMPARE(dlg.supportedSchemes(), (QStringList{u"file"_s, u"sftp"_s}));
+        if(!realFooter(dlg)) QSKIP("the footer is still a stub");
+        QCOMPARE(dlg.footer()->acceptButton()->text().remove(u'&'), u"Importar"_s);
+    }
+
+    // ---- directory, selectFile ------------------------------------------------------------------------------------------------------
+    void directoryIsNormalisedAndReachesTheChildren() {
+        QDir(home_.path()).mkpath(u"a/b"_s);
+        ExplorerFileDialog dlg;
+        dlg.setDirectory(home_.path() + u"/a/b/../b/"_s);
+        QCOMPARE(dlg.directoryPath(), home_.path() + u"/a/b"_s);
+        QCOMPARE(dlg.directoryUrl(), QUrl::fromLocalFile(home_.path() + u"/a/b"_s));
+        QCOMPARE(dlg.footer()->directory(), home_.path() + u"/a/b"_s);
+        dlg.setDirectory(QUrl::fromLocalFile(home_.path() + u"/a"_s));
+        QCOMPARE(dlg.directoryPath(), home_.path() + u"/a"_s);
+        dlg.setDirectory(QUrl(u"sftp://host.invalid/x"_s));   // phase 1: only local folders
+        QCOMPARE(dlg.directoryPath(), home_.path() + u"/a"_s);
+        const QString before = QDir::currentPath();
+        dlg.setDirectory(u"a/b"_s);   // relative: against the working folder, never a surprise
+        QCOMPARE(dlg.directoryPath(), QDir::cleanPath(before + u"/a/b"_s));
+    }
+    void aFilePathAsTheStartingPointSelectsTheName() {
+        QFile f(home_.path() + u"/menu.json"_s);
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.close();
+        {   // existing file
+            ExplorerFileDialog dlg(nullptr, u"t"_s, home_.path() + u"/menu.json"_s);
+            QCOMPARE(dlg.directoryPath(), home_.path());
+            QCOMPARE(dlg.footer()->fileName(), u"menu.json"_s);
+        }
+        {   // a name that does not exist yet in an existing folder (the menu editor's export)
+            ExplorerFileDialog dlg(nullptr, u"t"_s, home_.path() + u"/novo.json"_s);
+            QCOMPARE(dlg.directoryPath(), home_.path());
+            QCOMPARE(dlg.footer()->fileName(), u"novo.json"_s);
+        }
+        {   // a folder: enter it, no name
+            QDir(home_.path()).mkpath(u"pasta"_s);
+            ExplorerFileDialog dlg(nullptr, u"t"_s, home_.path() + u"/pasta"_s);
+            QCOMPARE(dlg.directoryPath(), home_.path() + u"/pasta"_s);
+            QVERIFY(dlg.footer()->fileName().isEmpty());
+        }
+        {   // nothing sensible (the parent does not exist): the home folder
+            ExplorerFileDialog dlg(nullptr, u"t"_s, u"/nao/existe/mesmo/x.txt"_s);
+            QCOMPARE(dlg.directoryPath(), home_.path());
+        }
+    }
+    void selectFileAndSelectUrl() {
+        QDir(home_.path()).mkpath(u"sel"_s);
+        ExplorerFileDialog dlg;
+        dlg.selectFile(home_.path() + u"/sel/x.txt"_s);
+        QCOMPARE(dlg.directoryPath(), home_.path() + u"/sel");
+        QCOMPARE(dlg.footer()->fileName(), u"x.txt"_s);
+        dlg.selectFile(u"y.txt"_s);   // a bare name: in the current folder
+        QCOMPARE(dlg.directoryPath(), home_.path() + u"/sel");
+        QCOMPARE(dlg.footer()->fileName(), u"y.txt"_s);
+        dlg.selectUrl(QUrl::fromLocalFile(home_.path() + u"/z.txt"_s));
+        QCOMPARE(dlg.directoryPath(), home_.path());
+        QCOMPARE(dlg.footer()->fileName(), u"z.txt"_s);
+        dlg.selectUrl(QUrl(u"https://example.invalid/w.txt"_s));   // not local: nothing changes
+        QCOMPARE(dlg.footer()->fileName(), u"z.txt"_s);
+    }
+
+    // ---- modes reach the children ---------------------------------------------------------------------------------------------------
+    void modesConfigureTheChildren() {
+        ExplorerFileDialog dlg;
+        dlg.setFileMode(QFileDialog::Directory);
+        QVERIFY(dlg.parts()->showOnlyDirs());   // the folder picker lists only folders (Windows: even without ShowDirsOnly)
+        dlg.setFileMode(QFileDialog::ExistingFiles);
+        QVERIFY(!dlg.parts()->showOnlyDirs());
+        dlg.setFileMode(QFileDialog::Directory);
+        QCOMPARE(int(dlg.fileMode()), int(QFileDialog::Directory));
+        QVERIFY(dlg.parts()->showOnlyDirs());
+    }
+
+    // ---- results: the footer says what was chosen ---------------------------------------------------------------------------------
+    void footerAcceptFinishesTheDialog() {
+        ExplorerFileDialog dlg;
+        dlg.setFileMode(QFileDialog::ExistingFiles);
+        QSignalSpy one(&dlg, &ExplorerFileDialog::fileSelected), many(&dlg, &ExplorerFileDialog::filesSelected);
+        const QStringList paths{home_.path() + u"/b.txt"_s, home_.path() + u"/a.txt"_s};
+        acceptWith(dlg, paths);
+        QCOMPARE(dlg.result(), int(QDialog::Accepted));
+        QCOMPARE(dlg.selectedFiles(), paths);   // the order the footer gave
+        QCOMPARE(dlg.selectedUrls(), (QList<QUrl>{QUrl::fromLocalFile(paths[0]), QUrl::fromLocalFile(paths[1])}));
+        QCOMPARE(many.count(), 1);
+        QCOMPARE(one.count(), 0);   // like QFileDialog: fileSelected only for exactly one file
+        ExplorerFileDialog single;
+        QSignalSpy one2(&single, &ExplorerFileDialog::fileSelected);
+        acceptWith(single, {paths[0]});
+        QCOMPARE(one2.count(), 1);
+        QCOMPARE(one2.value(0).value(0).toString(), paths[0]);
+    }
+    void aSingleModeKeepsOnlyTheFirstPath() {
+        for(auto mode : {QFileDialog::AnyFile, QFileDialog::ExistingFile, QFileDialog::Directory}) {
+            ExplorerFileDialog dlg;
+            dlg.setFileMode(mode);
+            acceptWith(dlg, {home_.path() + u"/1"_s, home_.path() + u"/2"_s});
+            QCOMPARE(dlg.selectedFiles(), QStringList{home_.path() + u"/1"_s});
+        }
+    }
+    void nothingIsAcceptedWithoutAnAbsolutePath() {   // security: a footer bug (or a hostile signal) never produces a relative or empty answer
+        ExplorerFileDialog dlg;
+        acceptWith(dlg, {});
+        QCOMPARE(dlg.result(), int(QDialog::Rejected));
+        acceptWith(dlg, {QString()});
+        QCOMPARE(dlg.result(), int(QDialog::Rejected));
+        acceptWith(dlg, {u"relativo/x.txt"_s});
+        QCOMPARE(dlg.result(), int(QDialog::Rejected));
+        acceptWith(dlg, {home_.path() + u"/ok.txt"_s, u"relativo"_s});
+        QCOMPARE(dlg.result(), int(QDialog::Rejected));
+        QVERIFY(dlg.selectedFiles().isEmpty());
+        QVERIFY(dlg.selectedUrls().isEmpty());
+    }
+    void rejectClearsTheAnswer() {
+        ExplorerFileDialog dlg;
+        acceptWith(dlg, {home_.path() + u"/x"_s});
+        QVERIFY(!dlg.selectedFiles().isEmpty());
+        dlg.reject();
+        QVERIFY(dlg.selectedFiles().isEmpty());
+        QCOMPARE(dlg.result(), int(QDialog::Rejected));
+        ExplorerFileDialog dlg2;
+        QSignalSpy rejected(&dlg2, &QDialog::rejected);
+        Q_EMIT dlg2.footer()->rejectRequested();
+        QCOMPARE(rejected.count(), 1);
+    }
+    void folderModeAcceptsTheCurrentFolderWhenTheFieldIsEmpty() {
+        QDir(home_.path()).mkpath(u"fold"_s);
+        ExplorerFileDialog dlg(nullptr, QString(), home_.path() + u"/fold"_s);
+        dlg.setFileMode(QFileDialog::Directory);
+        dlg.accept();   // Windows: "Selecionar pasta" with an empty field picks the folder being shown
+        QCOMPARE(dlg.result(), int(QDialog::Accepted));
+        QCOMPARE(dlg.selectedFiles(), QStringList{home_.path() + u"/fold"_s});
+    }
+    void staticsRunTheScriptAndReturnTheAnswer() {
+        const QString file = home_.path() + u"/chosen.txt"_s;
+        {
+            ScriptScope s([&](ExplorerFileDialog& d) {
+                QCOMPARE(int(d.fileMode()), int(QFileDialog::ExistingFile));
+                QCOMPARE(int(d.acceptMode()), int(QFileDialog::AcceptOpen));
+                QCOMPARE(d.windowTitle(), u"Abrir isto"_s);
+                QCOMPARE(d.selectedNameFilter(), u"Texto (*.txt)"_s);
+                d.selectNameFilter(u"Todos (*)"_s);
+                acceptWith(d, {file});
+            });
+            QString filter = u"Texto (*.txt)"_s;
+            QCOMPARE(ExplorerFileDialog::getOpenFileName(nullptr, u"Abrir isto"_s, home_.path(), u"Texto (*.txt);;Todos (*)"_s, &filter), file);
+            QCOMPARE(filter, u"Todos (*)"_s);
+        }
+        {
+            ScriptScope s([&](ExplorerFileDialog& d) { QCOMPARE(int(d.fileMode()), int(QFileDialog::ExistingFiles)); acceptWith(d, {file, file + u"2"_s}); });
+            QCOMPARE(ExplorerFileDialog::getOpenFileNames(), (QStringList{file, file + u"2"_s}));
+        }
+        {
+            ScriptScope s([&](ExplorerFileDialog& d) {
+                QCOMPARE(int(d.fileMode()), int(QFileDialog::AnyFile));
+                QCOMPARE(int(d.acceptMode()), int(QFileDialog::AcceptSave));
+                QVERIFY(!d.confirmOverwrite());
+                acceptWith(d, {file});
+            });
+            QCOMPARE(ExplorerFileDialog::getSaveFileName(nullptr, QString(), QString(), QString(), nullptr, QFileDialog::DontConfirmOverwrite), file);
+        }
+        {
+            ScriptScope s([&](ExplorerFileDialog& d) {
+                QCOMPARE(int(d.fileMode()), int(QFileDialog::Directory));
+                QVERIFY(d.testOption(QFileDialog::ShowDirsOnly));
+                QCOMPARE(d.windowTitle(), u"Selecionar pasta"_s);
+                d.accept();
+            });
+            QCOMPARE(ExplorerFileDialog::getExistingDirectory(nullptr, QString(), home_.path()), home_.path());
+        }
+        {
+            ScriptScope s([&](ExplorerFileDialog& d) { acceptWith(d, {file}); });
+            QCOMPARE(ExplorerFileDialog::getOpenFileUrl(nullptr, QString(), QUrl::fromLocalFile(home_.path())), QUrl::fromLocalFile(file));
+            QCOMPARE(ExplorerFileDialog::getSaveFileUrl(), QUrl::fromLocalFile(file));
+            QCOMPARE(ExplorerFileDialog::getOpenFileUrls(), QList<QUrl>{QUrl::fromLocalFile(file)});
+        }
+        {
+            ScriptScope s([&](ExplorerFileDialog& d) { acceptWith(d, {home_.path()}); });
+            QCOMPARE(ExplorerFileDialog::getExistingDirectoryUrl(), QUrl::fromLocalFile(home_.path()));
+        }
+    }
+    void cancelReturnsTheCancelledValueAndLeavesTheFilter() {
+        ScriptScope s([&](ExplorerFileDialog& d) { d.selectNameFilter(u"B (*.b)"_s); d.reject(); });
+        QString filter = u"A (*.a)"_s;
+        QVERIFY(ExplorerFileDialog::getOpenFileName(nullptr, QString(), QString(), u"A (*.a);;B (*.b)"_s, &filter).isEmpty());
+        QCOMPARE(filter, u"A (*.a)"_s);
+        QVERIFY(ExplorerFileDialog::getOpenFileNames().isEmpty());
+        QVERIFY(ExplorerFileDialog::getSaveFileName().isEmpty());
+        QVERIFY(ExplorerFileDialog::getExistingDirectory().isEmpty());
+        QVERIFY(ExplorerFileDialog::getOpenFileUrl().isEmpty());
+        QVERIFY(ExplorerFileDialog::getOpenFileUrls().isEmpty());
+        QVERIFY(ExplorerFileDialog::getSaveFileUrl().isEmpty());
+        QVERIFY(ExplorerFileDialog::getExistingDirectoryUrl().isEmpty());
+    }
+    void staticsPassTheParentToTheDialog() {   // the "Abrir com" chooser closes when the focus leaves its own chain: the file dialog must be ITS child
+        QWidget owner;
+        QWidget* seen = nullptr;
+        ScriptScope s([&](ExplorerFileDialog& d) { seen = d.parentWidget(); d.reject(); });
+        ExplorerFileDialog::getOpenFileName(&owner);
+        QCOMPARE(seen, &owner);
+    }
+
+    // ---- navigation signals from the children --------------------------------------------------------------------------------------
+    void navigationFromThePartsAndTheFooter() {
+        QDir(home_.path()).mkpath(u"nav/sub"_s);
+        ExplorerFileDialog dlg(nullptr, QString(), home_.path() + u"/nav"_s);
+        QSignalSpy entered(&dlg, &ExplorerFileDialog::directoryEntered);
+        Q_EMIT dlg.parts()->directoryChanged(home_.path() + u"/nav/sub"_s);
+        QCOMPARE(dlg.directoryPath(), home_.path() + u"/nav/sub"_s);
+        QCOMPARE(dlg.footer()->directory(), home_.path() + u"/nav/sub"_s);   // the footer resolves typed names against the folder shown
+        QCOMPARE(entered.count(), 1);
+        QCOMPARE(entered.value(0).value(0).toString(), home_.path() + u"/nav/sub"_s);
+        Q_EMIT dlg.parts()->directoryChanged(home_.path() + u"/nav/sub"_s);   // the same folder again: no second signal
+        QCOMPARE(entered.count(), 1);
+        Q_EMIT dlg.footer()->directoryChanged(home_.path() + u"/nav"_s);   // a typed folder: the pane goes there
+        QCOMPARE(dlg.directoryPath(), home_.path() + u"/nav"_s);
+        QCOMPARE(entered.count(), 2);
+    }
+    void activatingAFolderEntersItAndAFileIsSubmitted() {
+        QDir(home_.path()).mkpath(u"act/inner"_s);
+        ExplorerFileDialog dlg(nullptr, QString(), home_.path() + u"/act"_s);
+        dlg.setAcceptMode(QFileDialog::AcceptSave);
+        dlg.setFileMode(QFileDialog::AnyFile);
+        Q_EMIT dlg.parts()->activated(home_.path() + u"/act/inner"_s, true);
+        QCOMPARE(dlg.directoryPath(), home_.path() + u"/act/inner"_s);
+        QVERIFY(dlg.result() != QDialog::Accepted);   // never accepted by entering a folder
+        if(!realFooter(dlg)) QSKIP("the footer is still a stub (the file half needs its setSelectionFromView / submit)");
+        Q_EMIT dlg.parts()->activated(home_.path() + u"/act/inner/f.txt"_s, false);
+        // a file: its name goes to the footer, which decides (a new name in Save mode is accepted at once)
+        const bool named = dlg.footer()->fileName() == u"f.txt"_s;
+        const bool done = dlg.result() == QDialog::Accepted && dlg.selectedFiles() == QStringList{home_.path() + u"/act/inner/f.txt"_s};
+        QVERIFY(named || done);
+    }
+    void currentChangedFollowsTheSelection() {
+        ExplorerFileDialog dlg;
+        QSignalSpy spy(&dlg, &ExplorerFileDialog::currentChanged);
+        dlg.footer()->setFileName(u"digitado.txt"_s);
+        Q_EMIT dlg.parts()->selectionChanged();   // an empty selection: the typed text is not wiped
+        QCOMPARE(dlg.footer()->fileName(), u"digitado.txt"_s);
+        QVERIFY(spy.count() >= 1);
+    }
+
+    // ---- window: frame, size, minimum, owner, position -------------------------------------------------------------------------------
+    void theWindowHasTheMeasuredFrame() {
+        ExplorerFileDialog dlg(nullptr, u"Abrir"_s);
+        QVERIFY(showAndWait(&dlg));
+        QVERIFY2(ExplorerDialogSkin::isDressed(&dlg), qPrintable(ExplorerDialogSkin::notDressedReason(&dlg)));
+        auto* c = ExplorerDialogSkin::chromeOf(&dlg);
+        QVERIFY(c);
+        QCOMPARE(dlg.visibleSize(), QSize(ExplorerFileDialog::kVisibleWidth, ExplorerFileDialog::kVisibleHeight));
+        QCOMPARE(c->visibleSize(), QSize(706, 473));
+        QCOMPARE(dlg.size(), QSize(706, 473) + QSize(2 * c->margin(), 2 * c->margin()));
+        QCOMPARE(c->caption(), ExplorerDialogChrome::Caption::CloseOnly);
+        QVERIFY(c->closeButton()->isVisible());
+        QVERIFY(!c->minimizeButton()->isVisible());   // only the X: no minimise / maximise
+        QCOMPARE(ExplorerDialogChrome::kTitleHeight, 31);
+        QVERIFY(dlg.windowFlags() & Qt::FramelessWindowHint);
+        QVERIFY(ExplorerDialogSkin::resizableOf(&dlg));
+        QVERIFY(dlg.isModal());
+        QCOMPARE(dlg.windowModality(), Qt::ApplicationModal);
+        QCOMPARE(dlg.windowType(), Qt::Dialog);
+        QVERIFY(!(dlg.windowFlags() & Qt::WindowMinMaxButtonsHint));
+    }
+    void theMinimumIsMeasuredAndEnforced() {
+        ExplorerFileDialog dlg;
+        QVERIFY(showAndWait(&dlg));
+        const int m = margin(dlg);
+        QCOMPARE(dlg.minimumSize(), QSize(611 + 2 * m, 299 + 2 * m));
+        dlg.resize(100, 100);
+        QTRY_COMPARE(dlg.size(), QSize(611 + 2 * m, 299 + 2 * m));
+        QCOMPARE(dlg.visibleSize(), QSize(611, 299));
+        dlg.resize(900 + 2 * m, 600 + 2 * m);
+        QTRY_COMPARE(dlg.visibleSize(), QSize(900, 600));   // bigger is allowed
+    }
+    void aWindowOwnerPlacesTheDialogAtItsCornerPlus8And31() {
+        QWidget owner;
+        owner.setGeometry(100, 80, 500, 400);
+        QVERIFY(showAndWait(&owner));
+        ExplorerFileDialog dlg(&owner);
+        QVERIFY(showAndWait(&dlg));
+        QCOMPARE(dlg.visibleFrameGlobal().topLeft(), owner.frameGeometry().topLeft() + QPoint(8, 31));
+        QCOMPARE(dlg.parentWidget(), &owner);
+        QVERIFY(dlg.windowHandle());
+        QVERIFY(owner.windowHandle());
+        QCOMPARE(dlg.windowHandle()->transientParent(), owner.windowHandle());   // the window manager keeps it over the owner, and off the taskbar
+        QVERIFY(owner.isVisible());   // the owner is blocked, neither hidden nor closed
+        QCOMPARE(QApplication::activeModalWidget(), &dlg);
+    }
+    void theDialogMovesToFitTheScreen() {
+        QScreen* screen = QGuiApplication::primaryScreen();
+        const QRect avail = screen->availableGeometry();
+        QWidget owner;
+        owner.setGeometry(avail.right() - 150, avail.bottom() - 120, 200, 100);
+        QVERIFY(showAndWait(&owner));
+        ExplorerFileDialog dlg(&owner);
+        QVERIFY(showAndWait(&dlg));
+        const QRect vis = dlg.visibleFrameGlobal();
+        QVERIFY2(avail.contains(vis), qPrintable(rs(vis) + u" not inside "_s + rs(avail)));
+        QCOMPARE(vis.right() + 1, avail.right() + 1);   // flush with the right edge, like Windows (rect right = 1440)
+    }
+    void withoutAnOwnerTheDialogIsCentredOnTheScreen() {
+        // (unmeasured: Windows put the corner at the screen's 0,0 with no owner in one pass and at a position it may have remembered in another;
+        // a Linux dialog in the corner would look broken, so: centred on the screen under the pointer, documented in the header)
+        ExplorerFileDialog dlg;
+        QVERIFY(showAndWait(&dlg));
+        const QRect avail = dlg.screen()->availableGeometry();
+        const QRect vis = dlg.visibleFrameGlobal();
+        QVERIFY(avail.contains(vis));
+        QVERIFY(qAbs(vis.center().x() - avail.center().x()) <= 2);
+        QVERIFY(qAbs(vis.center().y() - avail.center().y()) <= 2);
+        QVERIFY(!dlg.windowHandle()->transientParent());
+    }
+    void aCallerPositionIsRespected() {
+        ExplorerFileDialog dlg;
+        dlg.move(333, 222);
+        QVERIFY(showAndWait(&dlg));
+        QCOMPARE(dlg.pos(), QPoint(333, 222));
+    }
+
+    // ---- memory by an explicit key ---------------------------------------------------------------------------------------------------
+    void sizeAndPositionAreRememberedOnlyUnderAnExplicitKey() {
+        const QString file = storage_.path() + u"/file-dialog-windows.json"_s;
+        QFile::remove(file);
+        const QStringList before = treeOf(storage_.path());
+        QRect saved;
+        {
+            ExplorerFileDialog dlg;   // no key: nothing is written
+            QVERIFY(showAndWait(&dlg));
+            const int m = margin(dlg);
+            dlg.resize(820 + 2 * m, 560 + 2 * m);
+            dlg.move(70, 60);
+            QCoreApplication::processEvents();
+            dlg.reject();
+        }
+        QCOMPARE(treeOf(storage_.path()), before);
+        QVERIFY(!QFileInfo::exists(file));
+        const QString key = u"{3f2504e0-4f89-11d3-9a0c-0305e82c3301}"_s;
+        {
+            ExplorerFileDialog dlg;
+            dlg.setRememberKey(key);
+            QCOMPARE(dlg.rememberKey(), key);
+            QVERIFY(showAndWait(&dlg));
+            QCOMPARE(dlg.visibleSize(), QSize(706, 473));   // first time under this key: the default
+            const int m = margin(dlg);
+            dlg.resize(820 + 2 * m, 560 + 2 * m);
+            dlg.move(70, 60);
+            QCoreApplication::processEvents();
+            saved = dlg.visibleFrameGlobal();
+            dlg.reject();   // Windows remembers even when cancelled
+        }
+        QVERIFY(QFileInfo::exists(file));
+        constexpr auto others = QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ExeGroup | QFileDevice::ReadOther | QFileDevice::WriteOther | QFileDevice::ExeOther;
+        QCOMPARE(QFile::permissions(file) & others, QFileDevice::Permissions());
+        QCOMPARE(treeOf(storage_.path()), before + QStringList{file});   // one file, nothing else (no history, no recent names)
+        {
+            ExplorerFileDialog dlg;
+            dlg.setRememberKey(key);
+            QVERIFY(showAndWait(&dlg));
+            QCOMPARE(dlg.visibleSize(), QSize(820, 560));
+            QCOMPARE(dlg.visibleFrameGlobal(), saved);
+            dlg.reject();
+        }
+        {
+            ExplorerFileDialog dlg;   // another key and no key: the default
+            dlg.setRememberKey(u"{other}"_s);
+            QVERIFY(showAndWait(&dlg));
+            QCOMPARE(dlg.visibleSize(), QSize(706, 473));
+        }
+        {
+            ExplorerFileDialog dlg;
+            QVERIFY(showAndWait(&dlg));
+            QCOMPARE(dlg.visibleSize(), QSize(706, 473));
+        }
+    }
+    void anInvalidKeyOrNoStorageRemembersNothing() {
+        const QStringList before = treeOf(storage_.path());
+        const QStringList keys{u"../x"_s, u"a/b"_s, u"x y"_s, QString(81, u'k'), u"ç"_s, u"a\nb"_s};
+        for(const QString& key : keys) {
+            ExplorerFileDialog dlg;
+            dlg.setRememberKey(key);
+            QVERIFY2(dlg.rememberKey().isEmpty(), qPrintable(key));
+            QVERIFY(showAndWait(&dlg));
+            const int m = margin(dlg);
+            dlg.resize(900 + 2 * m, 700 + 2 * m);
+            dlg.reject();
+        }
+        ExplorerFd::Environment env = ExplorerFd::environment();
+        const QString keep = env.storageDir;
+        env.storageDir.clear();   // no storage folder: remember nothing, whatever the key
+        ExplorerFd::setEnvironment(env);
+        {
+            ExplorerFileDialog dlg;
+            dlg.setRememberKey(u"{valid}"_s);
+            QVERIFY(showAndWait(&dlg));
+            dlg.reject();
+        }
+        env.storageDir = keep;
+        ExplorerFd::setEnvironment(env);
+        QCOMPARE(treeOf(storage_.path()), before);
+        QFile f(storage_.path() + u"/file-dialog-windows.json"_s);
+        if(f.open(QIODevice::ReadOnly)) QVERIFY(!f.readAll().contains("valid"));
+    }
+    void aRememberedPositionOffTheScreenFallsBack() {
+        QFile f(storage_.path() + u"/file-dialog-windows.json"_s);
+        QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        f.write("[{\"key\":\"{offscreen}\",\"x\":99999,\"y\":-99999,\"w\":800,\"h\":500},{\"key\":\"{huge}\",\"x\":0,\"y\":0,\"w\":99999,\"h\":99999},{\"key\":\"{tiny}\",\"x\":0,\"y\":0,\"w\":10,\"h\":10}]");
+        f.close();
+        ExplorerFileDialog dlg;
+        dlg.setRememberKey(u"{offscreen}"_s);
+        QVERIFY(showAndWait(&dlg));
+        const QRect avail = dlg.screen()->availableGeometry();
+        QVERIFY(avail.contains(dlg.visibleFrameGlobal()));
+        QCOMPARE(dlg.visibleSize(), QSize(800, 500));   // the size is kept, the position falls back to the default
+        dlg.hide();
+        ExplorerFileDialog huge;
+        huge.setRememberKey(u"{huge}"_s);
+        QVERIFY(showAndWait(&huge));
+        QVERIFY(avail.contains(huge.visibleFrameGlobal()));   // never bigger than the screen
+        huge.hide();
+        ExplorerFileDialog tiny;
+        tiny.setRememberKey(u"{tiny}"_s);
+        QVERIFY(showAndWait(&tiny));
+        QCOMPARE(tiny.visibleSize(), QSize(611, 299));   // never under the minimum
+        tiny.hide();
+        QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));   // garbage must not break anything
+        f.write("not json at all \x01\x02");
+        f.close();
+        ExplorerFileDialog junk;
+        junk.setRememberKey(u"{offscreen}"_s);
+        QVERIFY(showAndWait(&junk));
+        QCOMPARE(junk.visibleSize(), QSize(706, 473));
+        junk.hide();
+    }
+
+    // ---- Esc / X / Alt+F4 ---------------------------------------------------------------------------------------------------------
+    void escapeRejectsAndNeverAccepts() {
+        ExplorerFileDialog dlg;
+        QVERIFY(showAndWait(&dlg));
+        QSignalSpy rejected(&dlg, &QDialog::rejected), accepted(&dlg, &QDialog::accepted);
+        QTest::keyClick(&dlg, Qt::Key_Escape);
+        QCOMPARE(rejected.count(), 1);
+        QCOMPARE(accepted.count(), 0);
+        QVERIFY(!dlg.isVisible());
+        QVERIFY(dlg.selectedFiles().isEmpty());
+    }
+    void theCloseButtonAndAWindowCloseReject() {
+        {
+            ExplorerFileDialog dlg;
+            QVERIFY(showAndWait(&dlg));
+            QSignalSpy rejected(&dlg, &QDialog::rejected);
+            auto* c = ExplorerDialogSkin::chromeOf(&dlg);
+            QVERIFY(c);
+            Q_EMIT c->closeRequested();   // the X of the title strip
+            QCOMPARE(rejected.count(), 1);
+            QVERIFY(!dlg.isVisible());
+        }
+        {
+            ExplorerFileDialog dlg;
+            QVERIFY(showAndWait(&dlg));
+            QSignalSpy rejected(&dlg, &QDialog::rejected), accepted(&dlg, &QDialog::accepted);
+            QVERIFY(dlg.windowHandle()->close());   // what Alt+F4 / the window manager's close asks for
+            QTRY_COMPARE(rejected.count(), 1);
+            QCOMPARE(accepted.count(), 0);
+            QVERIFY(!dlg.isVisible());
+        }
+    }
+    void escapeWithTheTypeComboFocusedStillCloses() {   // measured on Windows: Esc in the Type combo closes the dialog
+        ExplorerFileDialog dlg(nullptr, u"t"_s, QString(), u"A (*.a);;B (*.b)"_s);
+        QVERIFY(showAndWait(&dlg));
+        if(!realFooter(dlg)) QSKIP("the footer is still a stub");
+        dlg.footer()->typeCombo()->setFocus();
+        QSignalSpy rejected(&dlg, &QDialog::rejected);
+        QTest::keyClick(dlg.footer()->typeCombo(), Qt::Key_Escape);
+        QCOMPARE(rejected.count(), 1);
+    }
+
+    // ---- input shield ----------------------------------------------------------------------------------------------------------------
+    void theInputShieldSwallowsActivationRightAfterTheShow() {
+        Probe probe;
+        ExplorerFileDialog::setInputShieldMsForTesting(400);
+        QCOMPARE(ExplorerFileDialog::inputShieldMs(), 400);
+        ExplorerFileDialog dlg;
+        dlg.installEventFilter(&probe);
+        QVERIFY(showAndWait(&dlg));
+        QVERIFY(dlg.inputShielded());
+        QTest::keyClick(&dlg, Qt::Key_Return);
+        QTest::keyClick(&dlg, Qt::Key_Space);
+        QTest::keyClick(&dlg, Qt::Key_A);   // a letter the user is typing is NOT swallowed
+        QTest::mouseClick(&dlg, Qt::LeftButton, {}, QPoint(dlg.width() / 2, dlg.height() / 2));
+        QCOMPARE(probe.returns, 0);
+        QCOMPARE(probe.spaces, 0);
+        QCOMPARE(probe.letters, 1);
+        QCOMPARE(probe.presses, 0);
+        QTest::keyClick(&dlg, Qt::Key_Escape);   // Esc only cancels: never held back
+        QCOMPARE(probe.escapes, 1);
+        QVERIFY(!dlg.isVisible());
+        dlg.show();   // a second show starts the clock again
+        QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+        QVERIFY(dlg.inputShielded());
+        QTRY_VERIFY_WITH_TIMEOUT(!dlg.inputShielded(), 1500);
+        QTest::keyClick(&dlg, Qt::Key_Return);
+        QTest::keyClick(&dlg, Qt::Key_Space);
+        QCOMPARE(probe.returns, 1);
+        QCOMPARE(probe.spaces, 1);
+        QTest::mouseClick(&dlg, Qt::LeftButton, {}, QPoint(dlg.width() / 2, dlg.height() / 2));
+        QCOMPARE(probe.presses, 1);
+        dlg.hide();
+    }
+    void aShieldOfZeroMillisecondsIsOff() {
+        ExplorerFileDialog::setInputShieldMsForTesting(0);
+        ExplorerFileDialog dlg;
+        QVERIFY(showAndWait(&dlg));
+        QVERIFY(!dlg.inputShielded());
+    }
+
+    // ---- the chooser's focus-loss close ---------------------------------------------------------------------------------------------
+    void theOwnerThatClosesOnFocusLossSurvivesItsFileDialogChild() {
+        ExplorerFramedDialog owner(nullptr, u"Abrir com"_s, ExplorerDialogTheme::of(false));
+        owner.setCloseOnDeactivate(true);
+        owner.setClientSize(QSize(300, 200));
+        QVERIFY(showAndWait(&owner));
+        owner.activateWindow();
+        QTRY_VERIFY(owner.isActiveWindow());
+        ExplorerFileDialog dlg(&owner);   // exactly what explorerchooser.cpp does
+        QVERIFY(showAndWait(&dlg));
+        dlg.activateWindow();
+        QTest::qWait(300);
+        QVERIFY(owner.isVisible());
+        QVERIFY(dlg.isVisible());
+        dlg.reject();
+    }
+
+    // ---- focus and Tab order (need the real footer / parts) ----------------------------------------------------------------------
+    void initialFocusIsTheNameField_data() {
+        QTest::addColumn<int>("accept");
+        QTest::addColumn<int>("mode");
+        QTest::newRow("open") << int(QFileDialog::AcceptOpen) << int(QFileDialog::ExistingFile);
+        QTest::newRow("save") << int(QFileDialog::AcceptSave) << int(QFileDialog::AnyFile);
+        QTest::newRow("folder") << int(QFileDialog::AcceptOpen) << int(QFileDialog::Directory);
+    }
+    void initialFocusIsTheNameField() {
+        QFETCH(int, accept);
+        QFETCH(int, mode);
+        ExplorerFileDialog dlg;
+        dlg.setAcceptMode(ExplorerFileDialog::AcceptMode(accept));
+        dlg.setFileMode(ExplorerFileDialog::FileMode(mode));
+        if(!realFooter(dlg)) QSKIP("the footer is still a stub");
+        QVERIFY(showAndWait(&dlg));
+        dlg.activateWindow();
+        QTRY_VERIFY(dlg.focusWidget());
+        QWidget* fw = dlg.focusWidget();
+        QVERIFY2(fw == dlg.footer()->nameCombo() || dlg.footer()->nameCombo()->isAncestorOf(fw), fw->metaObject()->className());
+        QVERIFY(dlg.footer()->acceptButton()->isDefault());   // the default button is the accept one (blue ring), in every mode
+    }
+    void aSuggestedNameIsSelectedWholeIncludingTheExtension() {
+        ExplorerFileDialog dlg;
+        dlg.setAcceptMode(QFileDialog::AcceptSave);
+        dlg.selectFile(u"relatorio-novo.txt"_s);
+        if(!realFooter(dlg)) QSKIP("the footer is still a stub");
+        QVERIFY(showAndWait(&dlg));
+        auto* edit = dlg.footer()->nameCombo()->lineEdit();
+        QVERIFY(edit);
+        QCOMPARE(edit->selectedText(), u"relatorio-novo.txt"_s);
+    }
+    void tabOrderIsTheMeasuredOne() {
+        ExplorerFileDialog dlg;
+        if(!realFooter(dlg) || !dlg.parts()->view()) QSKIP("the footer / parts are still stubs");
+        QVERIFY(showAndWait(&dlg));
+        // measured (round2/F): Nome -> Tipo -> Abrir -> Cancelar -> the address bar and the rest of the upper part (list last)
+        QList<QWidget*> chain;
+        QWidget* start = dlg.footer()->nameCombo()->lineEdit() ? static_cast<QWidget*>(dlg.footer()->nameCombo()->lineEdit()) : dlg.footer()->nameCombo();
+        QWidget* w = start;
+        do {
+            if(w->isVisibleTo(&dlg) && w->isEnabled() && (w->focusPolicy() & Qt::TabFocus) && !(qobject_cast<QLineEdit*>(w) && qobject_cast<QComboBox*>(w->parentWidget()) && w != start))
+                chain << w;
+            w = w->nextInFocusChain();
+        } while(w != start && chain.size() < 200);
+        QVERIFY(chain.size() >= 6);
+        QCOMPARE(chain[0], start);
+        QVERIFY(chain[1] == dlg.footer()->typeCombo() || dlg.footer()->typeCombo()->isAncestorOf(chain[1]));
+        QCOMPARE(chain[2], static_cast<QWidget*>(dlg.footer()->acceptButton()));
+        QCOMPARE(chain[3], static_cast<QWidget*>(dlg.footer()->cancelButton()));
+        QVERIFY(dlg.parts()->isAncestorOf(chain[4]));
+        QVERIFY(dlg.parts()->isAncestorOf(chain.last()));
+    }
+
+    // ---- live theme: the frame, the footer band --------------------------------------------------------------------------------------
+    void theFooterBandFollowsTheThemeLive() {
+        ExplorerFileDialog dlg;
+        QVERIFY(showAndWait(&dlg));
+        QVERIFY(!ExplorerDialogSkin::darkOf(&dlg));
+        auto band = [&]() {
+            QTest::qWait(60);
+            const QImage img = dlg.grab().toImage();
+            const qreal dpr = img.devicePixelRatio();
+            const QRect fr = ExplorerDialogSkin::chromeOf(&dlg)->frameRect();
+            // the bottom strip of the frame (above the 1 px border): footer band colour, measured #F0F0F0 light / #383838 dark
+            return QColor(img.pixel(qRound((fr.x() + 6) * dpr), qRound((fr.bottom() - 3) * dpr)));
+        };
+        QCOMPARE(band(), QColor(0xf0, 0xf0, 0xf0));
+        QApplication::setPalette(appPalette(true));
+        QTRY_VERIFY(ExplorerDialogSkin::darkOf(&dlg));
+        QCOMPARE(band(), QColor(0x38, 0x38, 0x38));
+        QApplication::setPalette(appPalette(false));
+        QTRY_VERIFY(!ExplorerDialogSkin::darkOf(&dlg));
+        QCOMPARE(band(), QColor(0xf0, 0xf0, 0xf0));
+    }
+    void theFrameEdgesAreExactlyTheMeasuredSize() {
+        for(bool dark : {false, true}) {
+            QApplication::setPalette(appPalette(dark));
+            ExplorerFileDialog dlg(nullptr, u"Abrir"_s);
+            QVERIFY(showAndWait(&dlg));
+            auto* c = ExplorerDialogSkin::chromeOf(&dlg);
+            QVERIFY(c);
+            const QImage img = dlg.grab().toImage();
+            const qreal dpr = img.devicePixelRatio();
+            const QRect fr = c->frameRect();
+            QCOMPARE(fr.size(), QSize(706, 473));
+            // 706 x 473 logical: the frame edge is drawn (the 1 px border differs from the pixel 3 px inside it) on the four sides
+            const auto px = [&](int x, int y) { return QColor::fromRgba(img.pixel(qBound(0, qRound(x * dpr), img.width() - 1), qBound(0, qRound(y * dpr), img.height() - 1))); };
+            QCOMPARE(px(fr.x() + 300, fr.y() + 15).alpha(), 255);   // title strip
+            QVERIFY(px(fr.x(), fr.y() + 200) != px(fr.x() + 3, fr.y() + 200));
+            QVERIFY(px(fr.x() + fr.width() - 1, fr.y() + 200) != px(fr.x() + fr.width() - 4, fr.y() + 200));
+            QVERIFY(px(fr.x() + 300, fr.y() + fr.height() - 1) != px(fr.x() + 300, fr.y() + fr.height() - 4));
+            dlg.hide();
+        }
     }
 };
 
