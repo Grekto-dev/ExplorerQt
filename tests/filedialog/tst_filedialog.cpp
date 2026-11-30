@@ -222,6 +222,10 @@ private Q_SLOTS:
         QCOMPARE(dlg.directoryPath(), home_.path() + u"/a"_s);
         dlg.setDirectory(QUrl(u"sftp://host.invalid/x"_s));   // phase 1: only local folders
         QCOMPARE(dlg.directoryPath(), home_.path() + u"/a"_s);
+        dlg.setDirectory(QUrl(u"file://host/share/x"_s));   // a UNC / host form is not a silent network access
+        QCOMPARE(dlg.directoryPath(), home_.path() + u"/a"_s);
+        dlg.selectUrl(QUrl(u"file://host/share/x.txt"_s));
+        QVERIFY(dlg.footer()->fileName().isEmpty());
         const QString before = QDir::currentPath();
         dlg.setDirectory(u"a/b"_s);   // relative: against the working folder, never a surprise
         QCOMPARE(dlg.directoryPath(), QDir::cleanPath(before + u"/a/b"_s));
@@ -826,9 +830,15 @@ private Q_SLOTS:
             // 706 x 473 logical: the frame edge is drawn (the 1 px border differs from the pixel 3 px inside it) on the four sides
             const auto px = [&](int x, int y) { return QColor::fromRgba(img.pixel(qBound(0, qRound(x * dpr), img.width() - 1), qBound(0, qRound(y * dpr), img.height() - 1))); };
             QCOMPARE(px(fr.x() + 300, fr.y() + 15).alpha(), 255);   // title strip
-            QVERIFY(px(fr.x(), fr.y() + 200) != px(fr.x() + 3, fr.y() + 200));
-            QVERIFY(px(fr.x() + fr.width() - 1, fr.y() + 200) != px(fr.x() + fr.width() - 4, fr.y() + 200));
-            QVERIFY(px(fr.x() + 300, fr.y() + fr.height() - 1) != px(fr.x() + 300, fr.y() + fr.height() - 4));
+            // the crisp 1 device-pixel border sits on the LAST device pixel of each side: it differs from the pixel 3 logical px inside
+            const auto dev = [&](int x, int y) { return QColor::fromRgba(img.pixel(qBound(0, x, img.width() - 1), qBound(0, y, img.height() - 1))); };
+            const int left = qRound(fr.x() * dpr), right = qRound((fr.x() + fr.width()) * dpr) - 1, top = qRound(fr.y() * dpr), bottom = qRound((fr.y() + fr.height()) * dpr) - 1;
+            const int inset = qRound(3 * dpr), midY = qRound((fr.y() + 200) * dpr), midX = qRound((fr.x() + 300) * dpr);
+            QVERIFY(dev(left, midY) != dev(left + inset, midY));
+            QVERIFY(dev(right, midY) != dev(right - inset, midY));
+            QVERIFY(dev(midX, bottom) != dev(midX, bottom - inset));
+            QCOMPARE(dev(right + 1, midY).alpha() < 255 || right + 1 >= img.width(), true);   // nothing painted outside the 706 px
+            QVERIFY(top < bottom);
             dlg.hide();
         }
     }
