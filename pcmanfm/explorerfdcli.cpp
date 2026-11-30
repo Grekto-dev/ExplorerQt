@@ -11,6 +11,9 @@
 #include "explorerdialogskin.h"
 #include "explorerfdcore.h"
 #include "explorerfiledialog.h"
+#include "explorericons.h"
+#include "explorericontheme.h"
+#include "explorerwindowsicons.h"
 #include "explorerlanguage.h"
 #include "explorermessagebox.h"
 #include "explorersafetext.h"
@@ -21,12 +24,14 @@
 
 #include <memory>
 #include <QDir>
+#include <QEventLoop>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QGuiApplication>
 #include <QLocale>
+#include <QTimer>
 #include <QTranslator>
 #include <QWindow>
 
@@ -417,6 +422,26 @@ Outcome runRealDialog(const Request& rq) {
         }
     }
     Outcome o;
+#ifdef EXPLORER_TEST_HOOKS
+    // Test builds only: EXPLORERQT_FD_TEST_GRAB=<file.png> shows the REAL dialog, waits EXPLORERQT_FD_TEST_GRAB_MS (default 1500) for the lists to fill,
+    // writes a picture of it plus <file.png>.json (icon theme state in this process) and exits as if cancelled: the icon tests look at the pixels.
+    if(const QByteArray grab = qgetenv("EXPLORERQT_FD_TEST_GRAB"); !grab.isEmpty()) {
+        dlg.show();
+        QEventLoop wait;
+        QTimer::singleShot(qMax(100, qEnvironmentVariableIntValue("EXPLORERQT_FD_TEST_GRAB_MS") ? qEnvironmentVariableIntValue("EXPLORERQT_FD_TEST_GRAB_MS") : 1500), &wait, &QEventLoop::quit);
+        wait.exec();
+        const QString png = QFile::decodeName(grab);
+        dlg.grab().save(png, "PNG");
+        QJsonObject state;
+        state.insert(QStringLiteral("windowsActive"), PCManFM::ExplorerIcons::windowsSetActive());
+        state.insert(QStringLiteral("iconSet"), PCManFM::ExplorerIcons::iconSetName());
+        state.insert(QStringLiteral("themeName"), QIcon::themeName());
+        state.insert(QStringLiteral("fallbackThemeName"), QIcon::fallbackThemeName());
+        QFile f(png + QStringLiteral(".json"));
+        if(f.open(QIODevice::WriteOnly | QIODevice::Truncate)) f.write(QJsonDocument(state).toJson(QJsonDocument::Compact));
+        return o;
+    }
+#endif
     if(dlg.exec() == QDialog::Accepted) {
         o.accepted = true;
         o.files = dlg.selectedFiles();
@@ -609,6 +634,24 @@ int runFileDialogCli(int& argc, char** argv) {
         return Cancelled;
     }
 #endif
+    // Icons, like the app: the theme chosen there ([Appearance] IconTheme of the same profile; Windows = Hayden where the user's verified download has
+    // the role, our redraw where not, Fluent last). Read only, never downloads: an invalid / absent cache is Fluent.
+#ifdef EXPLORER_TEST_HOOKS
+    // Test builds only: EXPLORERQT_FD_TEST_ICONMANIFEST=<manifest.json> replaces the compiled-in manifest (the tests' SYNTHETIC icons have other hashes);
+    // every file is still verified against it.
+    if(const QByteArray mf = qgetenv("EXPLORERQT_FD_TEST_ICONMANIFEST"); !mf.isEmpty()) {
+        QFile file(QFile::decodeName(mf));
+        if(file.open(QIODevice::ReadOnly)) {
+            const PCManFM::WindowsIcons::Manifest m = PCManFM::WindowsIcons::parseManifest(file.readAll());
+            if(m.valid()) PCManFM::WindowsIcons::setManifestForTest(m);
+        }
+    }
+#endif
+    {
+        QString iconWhy;
+        const bool windowsIcons = PCManFM::ExplorerIconTheme::applyForDialog(profileArgs, &iconWhy);
+        Q_UNUSED(windowsIcons);
+    }
     installFdEnvironment();
     // The parts of the dialog (Fm::FolderView / PathBar / places) need libfm-qt initialised in THIS process (the main window gets it from
     // PCManFM::Application): its icon theme, MIME data, translator and the GIO glue. Created only when a real window will be shown.

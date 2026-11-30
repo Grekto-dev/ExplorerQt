@@ -51,3 +51,19 @@ foreach(_fd_dpr IN ITEMS 1 1.5 2)
     endforeach()
 endforeach()
 fd_add_test(tst_fdcallers fd-callers)   # FD-3: every real caller opens ExplorerFileDialog (menu editor, shortcut dialog, "Abrir com" picker) + EXPLORER_FILE_DIALOG=qt
+
+# W31-icons: the dialog follows the icon theme chosen in the app, inside the app and through the real `explorerqt --file-dialog` process (private HOME, private
+# settings.conf, SYNTHETIC Windows icons served through the test hooks). Needs EXPLORER_TEST_HOOKS; not EXPLORER_ICON_SET (the profile decides).
+if(EXPLORER_TEST_HOOKS)
+    add_executable(tst_fdicons tst_fdicons.cpp)
+    target_compile_options(tst_fdicons PRIVATE -fexceptions)
+    set_target_properties(tst_fdicons PROPERTIES AUTOUIC OFF)
+    target_include_directories(tst_fdicons PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
+    target_link_libraries(tst_fdicons PRIVATE pcmanfm-core Qt6::Test Qt6::Network)
+    target_compile_definitions(tst_fdicons PRIVATE EXPLORERQT_BINARY="$<TARGET_FILE:explorerqt>"
+        WINDOWS_ICONS_MANIFEST_JSON="${PROJECT_SOURCE_DIR}/pcmanfm/data/windows-icons-manifest.json")
+    add_dependencies(tst_fdicons explorerqt)
+    add_test(NAME fd-icons COMMAND tst_fdicons)
+    set_tests_properties(fd-icons PROPERTIES TIMEOUT 600
+        ENVIRONMENT "QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr1.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=1")
+endif()
