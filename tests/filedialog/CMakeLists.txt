@@ -17,6 +17,7 @@ function(fd_add_test target ctest_name)
 endfunction()
 
 fd_add_test(tst_fdcore fd-core)
+fd_add_test(tst_fdcli fd-cli)   # FD-5: argv parsing / formats / exit codes of `--file-dialog` (the real process: tests/test_cli.py)
 fd_add_test(tst_filedialog filedialog-api)
 fd_add_test(tst_fdparts fd-parts)
 fd_add_test(tst_fdfooter fd-footer)

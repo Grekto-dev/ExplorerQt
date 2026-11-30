@@ -46,6 +46,16 @@ Open new window
 .TP
 \fB\-f\fR, \fB\-\-find\-files\fR
 Open Find Files utility
+.SS "File dialog (does not start the file manager):"
+.TP
+\fB\-\-file\-dialog\fR \fIopen\fR|\fIopen\-multiple\fR|\fIsave\fR|\fIfolder\fR
+Show only the common Open / Save as / Select folder dialog and print the choice. Options
+(\fB\-\-opt\fR \fIvalue\fR or \fB\-\-opt\fR=\fIvalue\fR): \fB\-\-title\fR, \fB\-\-dir\fR, \fB\-\-name\fR,
+\fB\-\-filter\fR "Text (*.txt *.md);;All (*)", \fB\-\-selected\-filter\fR, \fB\-\-default\-suffix\fR,
+\fB\-\-no\-confirm\-overwrite\fR, \fB\-\-hide\-filter\-details\fR, \fB\-\-accept\-label\fR,
+\fB\-\-parent\-xid\fR, \fB\-\-multiple\fR, \fB\-\-print0\fR (paths separated by NUL), \fB\-\-json\fR.
+One path per line on standard output. Exit status: 0 a choice was made, 1 cancelled, 2 usage error.
+It never contacts a running ExplorerQt and writes no profile, history or list of recent files.
 .SH "AUTHORS"
 .B ExplorerQt
 is derived from PCManFM-Qt, which was primarily written by Hong Jen Yee (PCMan) <pcman.tw@gmail.com>.

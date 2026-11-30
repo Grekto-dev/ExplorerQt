@@ -2,18 +2,303 @@
 // Copyright (C) 2026 Grekto
 #include "explorerfdcli.h"
 
+// FD-5: `explorerqt --file-dialog open|open-multiple|save|folder [options]` (docs/fidelity/file-dialog-design.md 4.1, docs/fidelity/file-dialog-core.md).
+// The process never starts the Application: no main window, no D-Bus service, no forwarding to a primary instance, no profile / history / recent
+// files. It builds a plain QApplication with the look of the app (style, dialog skin, message boxes, catalogue) and shows ONE dialog.
+
+#include "application.h"
+#include "explorerbreadcrumb.h"
+#include "explorerdialogskin.h"
+#include "explorerfdcore.h"
+#include "explorerfiledialog.h"
+#include "explorerlanguage.h"
+#include "explorermessagebox.h"
+#include "explorersafetext.h"
+
+#include <QApplication>
+#include <QDir>
+#include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QGuiApplication>
+#include <QLocale>
+#include <QTranslator>
+#include <QWindow>
+
 #include <cstdio>
 #include <cstring>
-
-// L0 SCAFFOLD (batch FD-5 fills this file).
+#include <time.h>
 
 namespace ExplorerFdCli {
 
-Parsed parseArguments(const QStringList&) {
+namespace {
+
+constexpr int kMaxArguments = 64;
+constexpr int kMaxTitle = 1024, kMaxLabel = 128, kMaxSuffix = 32, kMaxSelectedFilter = 1024;
+constexpr int kMaxDirBytes = 4096, kMaxNameBytes = 4096, kMaxFilterBytes = 16384;
+
+DialogRunner& runnerHook() {
+    static DialogRunner r;
+    return r;
+}
+
+struct Option {
+    const char* name;
+    bool takesValue;
+};
+const Option kOptions[] = {
+    {"--title", true},         {"--dir", true},          {"--name", true},        {"--filter", true},    {"--selected-filter", true},
+    {"--default-suffix", true}, {"--accept-label", true}, {"--parent-xid", true}, {"--no-confirm-overwrite", false},
+    {"--hide-filter-details", false}, {"--print0", false}, {"--json", false},     {"--multiple", false}, {"--help", false},
+};
+
+bool isMode(const QString& s, Mode* mode) {
+    if(s == QLatin1String("open")) {
+        *mode = Mode::Open;
+    }
+    else if(s == QLatin1String("open-multiple")) {
+        *mode = Mode::OpenMultiple;
+    }
+    else if(s == QLatin1String("save")) {
+        *mode = Mode::Save;
+    }
+    else if(s == QLatin1String("folder")) {
+        *mode = Mode::Folder;
+    }
+    else {
+        return false;
+    }
+    return true;
+}
+
+Parsed fail(const QString& message) {
     Parsed p;
     p.ok = false;
-    p.error = QStringLiteral("--file-dialog: not implemented");
+    p.error = message;
     return p;
+}
+
+bool hasControl(const QString& s) {
+    for(const QChar c : s) {
+        if(c.unicode() < 0x20 || c.unicode() == 0x7f) {
+            return true;
+        }
+    }
+    return false;
+}
+
+QString quotedForMessage(const QString& s) {   // an argument shown in an error: short, one line, no control characters
+    QString t = s.left(60);
+    for(QChar& c : t) {
+        if(c.unicode() < 0x20 || c.unicode() == 0x7f) {
+            c = QLatin1Char('?');
+        }
+    }
+    return QLatin1Char('"') + t + (s.size() > 60 ? QStringLiteral("...\"") : QStringLiteral("\""));
+}
+
+}  // namespace
+
+QString usageText() {
+    return QStringLiteral(
+        "Usage: explorerqt --file-dialog open|open-multiple|save|folder [options]\n"
+        "\n"
+        "  --title T               window title\n"
+        "  --dir D                 folder to start in\n"
+        "  --name N                suggested / selected file name\n"
+        "  --filter F              name filters, e.g. \"Text (*.txt *.md);;All (*)\"\n"
+        "  --selected-filter F     the filter selected at the start (one of the --filter texts)\n"
+        "  --default-suffix S      extension added to a new file name that has none (save)\n"
+        "  --no-confirm-overwrite  do not ask before replacing an existing file (save)\n"
+        "  --hide-filter-details   show \"Text\" instead of \"Text (*.txt *.md)\"\n"
+        "  --accept-label L        text of the accept button\n"
+        "  --parent-xid N          X11 window the dialog is transient for (decimal or 0x...)\n"
+        "  --multiple              several files (same as the mode open-multiple)\n"
+        "  --print0                one path per NUL instead of per line\n"
+        "  --json                  {\"accepted\":true,\"files\":[...],\"filter\":\"...\"}\n"
+        "  --help                  this text\n"
+        "\n"
+        "Options also take the form --opt=value. Output: one path per line (--print0, --json: see above).\n"
+        "Exit code: 0 chosen, 1 cancelled, 2 usage error. Nothing is written (no profile, history or recent files).\n");
+}
+
+Parsed parseArguments(const QStringList& args) {
+    if(args.isEmpty()) {
+        return fail(QStringLiteral("--file-dialog expected"));
+    }
+    if(args.size() > kMaxArguments) {
+        return fail(QStringLiteral("too many arguments (the limit is %1)").arg(kMaxArguments));
+    }
+    for(const QString& a : args) {
+        if(a.contains(QChar(0))) {
+            return fail(QStringLiteral("an argument contains a NUL"));
+        }
+    }
+    Parsed out;
+    Request& rq = out.request;
+    Mode mode = Mode::Open;
+    bool haveMode = false, multiple = false, help = false, haveJson = false, havePrint0 = false;
+    QStringList seen;
+    int i = 0;
+    const QString first = args.at(0);
+    if(first == QLatin1String("--file-dialog")) {
+        i = 1;
+        if(i < args.size() && !args.at(i).startsWith(QLatin1Char('-'))) {
+            if(!isMode(args.at(i), &mode)) {
+                return fail(QStringLiteral("unknown mode %1 (open, open-multiple, save, folder)").arg(quotedForMessage(args.at(i))));
+            }
+            haveMode = true;
+            ++i;
+        }
+    }
+    else if(first.startsWith(QLatin1String("--file-dialog="))) {
+        if(!isMode(first.mid(14), &mode)) {
+            return fail(QStringLiteral("unknown mode %1 (open, open-multiple, save, folder)").arg(quotedForMessage(first.mid(14))));
+        }
+        haveMode = true;
+        i = 1;
+    }
+    else {
+        return fail(QStringLiteral("--file-dialog expected"));
+    }
+
+    for(; i < args.size(); ++i) {
+        const QString arg = args.at(i);
+        if(arg == QLatin1String("--")) {
+            return fail(QStringLiteral("unexpected \"--\": the options take their values after the option name"));
+        }
+        if(!arg.startsWith(QLatin1String("--"))) {
+            return fail(QStringLiteral("unexpected argument %1").arg(quotedForMessage(arg)));
+        }
+        const int eq = arg.indexOf(QLatin1Char('='));
+        const QString name = eq < 0 ? arg : arg.left(eq);
+        const Option* opt = nullptr;
+        for(const Option& o : kOptions) {
+            if(name == QLatin1String(o.name)) {
+                opt = &o;
+                break;
+            }
+        }
+        if(!opt) {
+            return fail(QStringLiteral("unknown option %1").arg(quotedForMessage(name)));
+        }
+        if(seen.contains(name)) {
+            return fail(QStringLiteral("%1 given twice").arg(name));
+        }
+        seen << name;
+        QString value;
+        if(opt->takesValue) {
+            if(eq >= 0) {
+                value = arg.mid(eq + 1);
+            }
+            else if(i + 1 < args.size()) {
+                value = args.at(++i);   // ALWAYS the next argument, even if it looks like an option
+            }
+            else {
+                return fail(QStringLiteral("%1 needs a value").arg(name));
+            }
+        }
+        else if(eq >= 0) {
+            return fail(QStringLiteral("%1 takes no value").arg(name));
+        }
+
+        auto tooLong = [&](int limit, bool bytes) {
+            return bytes ? value.toUtf8().size() > limit : value.size() > limit;
+        };
+        if(name == QLatin1String("--title")) {
+            if(tooLong(kMaxTitle, false)) {
+                return fail(QStringLiteral("--title is longer than %1 characters").arg(kMaxTitle));
+            }
+            rq.title = value;
+        }
+        else if(name == QLatin1String("--dir")) {
+            if(tooLong(kMaxDirBytes, true)) {
+                return fail(QStringLiteral("--dir is longer than %1 bytes").arg(kMaxDirBytes));
+            }
+            rq.dir = value;
+        }
+        else if(name == QLatin1String("--name")) {
+            if(tooLong(kMaxNameBytes, true)) {
+                return fail(QStringLiteral("--name is longer than %1 bytes").arg(kMaxNameBytes));
+            }
+            rq.name = value;
+        }
+        else if(name == QLatin1String("--filter")) {
+            if(tooLong(kMaxFilterBytes, true)) {
+                return fail(QStringLiteral("--filter is longer than %1 bytes").arg(kMaxFilterBytes));
+            }
+            rq.filter = value;
+        }
+        else if(name == QLatin1String("--selected-filter")) {
+            if(tooLong(kMaxSelectedFilter, false)) {
+                return fail(QStringLiteral("--selected-filter is longer than %1 characters").arg(kMaxSelectedFilter));
+            }
+            rq.selectedFilter = value;
+        }
+        else if(name == QLatin1String("--default-suffix")) {
+            if(tooLong(kMaxSuffix, false) || value.contains(QLatin1Char('/')) || hasControl(value)) {
+                return fail(QStringLiteral("--default-suffix must be a short extension without '/' or control characters"));
+            }
+            rq.defaultSuffix = value;
+        }
+        else if(name == QLatin1String("--accept-label")) {
+            if(tooLong(kMaxLabel, false)) {
+                return fail(QStringLiteral("--accept-label is longer than %1 characters").arg(kMaxLabel));
+            }
+            rq.acceptLabel = value;
+        }
+        else if(name == QLatin1String("--parent-xid")) {
+            bool ok = false;
+            const qulonglong xid = value.toULongLong(&ok, 0);   // decimal, 0x hex or 0 octal
+            if(!ok || xid == 0 || xid > 0xFFFFFFFFull) {
+                return fail(QStringLiteral("--parent-xid must be a window id between 1 and 4294967295"));
+            }
+            rq.parentXid = xid;
+        }
+        else if(name == QLatin1String("--no-confirm-overwrite")) {
+            rq.noConfirmOverwrite = true;
+        }
+        else if(name == QLatin1String("--hide-filter-details")) {
+            rq.hideFilterDetails = true;
+        }
+        else if(name == QLatin1String("--print0")) {
+            havePrint0 = true;
+        }
+        else if(name == QLatin1String("--json")) {
+            haveJson = true;
+        }
+        else if(name == QLatin1String("--multiple")) {
+            multiple = true;
+        }
+        else if(name == QLatin1String("--help")) {
+            help = true;
+        }
+    }
+    if(help) {
+        out.ok = true;
+        out.help = true;
+        out.error = usageText();
+        return out;
+    }
+    if(!haveMode) {
+        return fail(QStringLiteral("a mode is required: open, open-multiple, save or folder"));
+    }
+    if(haveJson && havePrint0) {
+        return fail(QStringLiteral("--json and --print0 cannot be used together"));
+    }
+    if(multiple) {
+        if(mode == Mode::Open) {
+            mode = Mode::OpenMultiple;
+        }
+        else if(mode != Mode::OpenMultiple) {
+            return fail(QStringLiteral("--multiple only goes with open"));
+        }
+    }
+    rq.mode = mode;
+    rq.format = haveJson ? OutputFormat::Json : (havePrint0 ? OutputFormat::Print0 : OutputFormat::Lines);
+    out.ok = true;
+    return out;
 }
 
 bool wantsFileDialog(int argc, char** argv) {
@@ -28,16 +313,264 @@ bool wantsFileDialog(int argc, char** argv) {
     return false;
 }
 
-QByteArray formatResult(const Request&, bool, const QStringList&, const QString&) { return QByteArray(); }
+bool linesModeCanCarry(const QStringList& files) {
+    for(const QString& f : files) {
+        if(f.contains(QLatin1Char('\n')) || f.contains(QLatin1Char('\r'))) {
+            return false;
+        }
+    }
+    return true;
+}
 
-int runFileDialogCli(const QStringList&) {
-    std::fputs("explorerqt: --file-dialog: not implemented\n", stderr);
+QByteArray formatResult(const Request& request, bool accepted, const QStringList& files, const QString& selectedFilter) {
+    if(request.format == OutputFormat::Json) {
+        QJsonArray arr;
+        if(accepted) {
+            for(const QString& f : files) {
+                arr.append(f);
+            }
+        }
+        QJsonObject o;
+        o.insert(QStringLiteral("accepted"), accepted);
+        o.insert(QStringLiteral("files"), arr);
+        o.insert(QStringLiteral("filter"), accepted ? selectedFilter : QString());
+        return QJsonDocument(o).toJson(QJsonDocument::Compact) + '\n';
+    }
+    if(!accepted) {
+        return QByteArray();
+    }
+    if(request.format == OutputFormat::Lines && !linesModeCanCarry(files)) {
+        return QByteArray();
+    }
+    const char sep = request.format == OutputFormat::Print0 ? '\0' : '\n';
+    QByteArray out;
+    for(const QString& f : files) {
+        out += QFile::encodeName(f);
+        out += sep;
+    }
+    return out;
+}
+
+void setDialogRunnerForTesting(DialogRunner runner) { runnerHook() = std::move(runner); }
+
+namespace {
+
+// The environment of the core, filled by the process (no Application here): section 3.2 of the design.
+void installFdEnvironment() {
+    ExplorerFd::Environment env;
+    env.homeDir = QDir::homePath();
+    env.safeText = [](const QString& s) { return PCManFM::explorerSafeText(s); };
+    env.isRemoteMount = [](const QString& path) { return PCManFM::CrumbIO::isRemoteMountCached(QFile::encodeName(path)); };
+    env.rememberLastFolderPerCaller = false;   // decision 3 of section 9; nothing is stored by the CLI (storageDir stays empty)
+    ExplorerFd::setEnvironment(env);
+}
+
+Outcome runRealDialog(const Request& rq) {
+    ExplorerFileDialog dlg(nullptr, rq.title, rq.dir, rq.filter);
+    switch(rq.mode) {
+    case Mode::Open:
+        dlg.setFileMode(QFileDialog::ExistingFile);
+        dlg.setAcceptMode(QFileDialog::AcceptOpen);
+        break;
+    case Mode::OpenMultiple:
+        dlg.setFileMode(QFileDialog::ExistingFiles);
+        dlg.setAcceptMode(QFileDialog::AcceptOpen);
+        break;
+    case Mode::Save:
+        dlg.setFileMode(QFileDialog::AnyFile);
+        dlg.setAcceptMode(QFileDialog::AcceptSave);
+        break;
+    case Mode::Folder:
+        dlg.setFileMode(QFileDialog::Directory);
+        dlg.setAcceptMode(QFileDialog::AcceptOpen);
+        dlg.setOption(QFileDialog::ShowDirsOnly, true);
+        break;
+    }
+    dlg.setOption(QFileDialog::DontConfirmOverwrite, rq.noConfirmOverwrite);
+    dlg.setOption(QFileDialog::HideNameFilterDetails, rq.hideFilterDetails);
+    if(!rq.dir.isEmpty()) {
+        dlg.setDirectory(rq.dir);
+    }
+    if(!rq.selectedFilter.isEmpty()) {
+        dlg.selectNameFilter(rq.selectedFilter);
+    }
+    if(!rq.defaultSuffix.isEmpty()) {
+        dlg.setDefaultSuffix(rq.defaultSuffix);
+    }
+    if(!rq.acceptLabel.isEmpty()) {
+        dlg.setLabelText(QFileDialog::Accept, rq.acceptLabel);
+    }
+    if(!rq.name.isEmpty() && rq.mode != Mode::Folder) {
+        dlg.selectFile(rq.name);
+    }
+    if(rq.parentXid != 0 && QGuiApplication::platformName() == QLatin1String("xcb")) {
+        // transient for a window of ANOTHER process (QWindow::fromWinId): the window manager keeps the dialog over its owner
+        if(QWindow* foreign = QWindow::fromWinId(WId(rq.parentXid))) {
+            dlg.winId();
+            if(QWindow* handle = dlg.windowHandle()) {
+                handle->setTransientParent(foreign);
+            }
+        }
+    }
+    Outcome o;
+    if(dlg.exec() == QDialog::Accepted) {
+        o.accepted = true;
+        o.files = dlg.selectedFiles();
+        o.selectedFilter = dlg.selectedNameFilter();
+    }
+    return o;
+}
+
+#ifdef EXPLORER_TEST_HOOKS
+// Test builds only (EXPLORER_TEST_HOOKS): EXPLORERQT_FD_TEST_SCRIPT = {"action":"accept","files":[...],"filter":"..."} | {"action":"cancel"} |
+// {"action":"wait","ms":N} answers WITHOUT creating any GUI; EXPLORERQT_FD_TEST_DUMP=<file> receives the parsed request as JSON.
+bool scriptedOutcome(const Request& rq, Outcome* out, bool* handled) {
+    *handled = false;
+    const QByteArray script = qgetenv("EXPLORERQT_FD_TEST_SCRIPT");
+    if(script.isEmpty()) {
+        return false;
+    }
+    const QByteArray dumpPath = qgetenv("EXPLORERQT_FD_TEST_DUMP");
+    if(!dumpPath.isEmpty()) {
+        QJsonObject o;
+        o.insert(QStringLiteral("mode"), int(rq.mode));
+        o.insert(QStringLiteral("title"), rq.title);
+        o.insert(QStringLiteral("dir"), rq.dir);
+        o.insert(QStringLiteral("name"), rq.name);
+        o.insert(QStringLiteral("filter"), rq.filter);
+        o.insert(QStringLiteral("selectedFilter"), rq.selectedFilter);
+        o.insert(QStringLiteral("defaultSuffix"), rq.defaultSuffix);
+        o.insert(QStringLiteral("acceptLabel"), rq.acceptLabel);
+        o.insert(QStringLiteral("noConfirmOverwrite"), rq.noConfirmOverwrite);
+        o.insert(QStringLiteral("hideFilterDetails"), rq.hideFilterDetails);
+        o.insert(QStringLiteral("parentXid"), QString::number(rq.parentXid));
+        o.insert(QStringLiteral("format"), int(rq.format));
+        QFile f(QFile::decodeName(dumpPath));
+        if(f.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+            f.write(QJsonDocument(o).toJson(QJsonDocument::Compact));
+        }
+    }
+    const QJsonObject s = QJsonDocument::fromJson(script).object();
+    const QString action = s.value(QStringLiteral("action")).toString();
+    if(action == QLatin1String("wait")) {
+        const int ms = s.value(QStringLiteral("ms")).toInt(2000);
+        struct timespec ts = {ms / 1000, long(ms % 1000) * 1000000L};
+        nanosleep(&ts, nullptr);
+    }
+    out->accepted = action == QLatin1String("accept");
+    if(out->accepted) {
+        for(const QJsonValue& v : s.value(QStringLiteral("files")).toArray()) {
+            out->files << v.toString();
+        }
+        out->selectedFilter = s.value(QStringLiteral("filter")).toString();
+    }
+    *handled = true;
+    return true;
+}
+#endif
+
+void put(QByteArray* sink, FILE* stream, const QByteArray& bytes) {
+    if(sink) {
+        sink->append(bytes);
+    }
+    else if(!bytes.isEmpty()) {
+        std::fwrite(bytes.constData(), 1, size_t(bytes.size()), stream);
+        std::fflush(stream);
+    }
+}
+
+int finish(const Request& rq, const Outcome& o, QByteArray* so, QByteArray* se) {
+    if(o.accepted && rq.format == OutputFormat::Lines && !linesModeCanCarry(o.files)) {
+        put(se, stderr, QByteArrayLiteral("explorerqt: --file-dialog: a chosen path contains a newline; use --print0 or --json\n"));
+        return UsageError;
+    }
+    put(so, stdout, formatResult(rq, o.accepted, o.files, o.selectedFilter));
+    return o.accepted ? Accepted : Cancelled;
+}
+
+bool isHelp(const Parsed& p) { return p.ok && p.help; }
+
+int reportUsage(const Parsed& p, QByteArray* so, QByteArray* se) {
+    if(isHelp(p)) {
+        put(so, stdout, p.error.toUtf8());
+        return Accepted;
+    }
+    put(se, stderr, QByteArrayLiteral("explorerqt: --file-dialog: ") + p.error.toUtf8() + QByteArrayLiteral("\nTry: explorerqt --file-dialog --help\n"));
     return UsageError;
 }
 
-int runFileDialogCli(int&, char**) {
-    std::fputs("explorerqt: --file-dialog: not implemented\n", stderr);
-    return UsageError;
+}  // namespace
+
+int runFileDialogCli(const QStringList& args, QByteArray* stdoutBytes, QByteArray* stderrBytes) {
+    const Parsed p = parseArguments(args);
+    if(!p.ok || isHelp(p)) {
+        return reportUsage(p, stdoutBytes, stderrBytes);
+    }
+    if(!ExplorerFd::environment().safeText) {
+        installFdEnvironment();   // inside an existing QApplication whose owner did not fill it
+    }
+    Outcome o;
+    if(runnerHook()) {
+        o = runnerHook()(p.request);
+    }
+    else {
+        o = runRealDialog(p.request);
+    }
+    return finish(p.request, o, stdoutBytes, stderrBytes);
+}
+
+int runFileDialogCli(const QStringList& args) { return runFileDialogCli(args, nullptr, nullptr); }
+
+int runFileDialogCli(int& argc, char** argv) {
+    QStringList args;
+    for(int i = 1; i < argc; ++i) {
+        args << QString::fromLocal8Bit(argv[i]);
+    }
+    // from the first `--file-dialog` on (anything before it, such as an option of the Qt platform, is not ours)
+    int start = 0;
+    while(start < args.size() && args.at(start) != QLatin1String("--file-dialog") && !args.at(start).startsWith(QLatin1String("--file-dialog="))) {
+        ++start;
+    }
+    const QStringList ours = args.mid(start);
+    const Parsed p = parseArguments(ours);   // before ANY Qt object: a usage error never opens a display
+    if(!p.ok || isHelp(p)) {
+        return reportUsage(p, nullptr, nullptr);
+    }
+#ifdef EXPLORER_TEST_HOOKS
+    {
+        Outcome scripted;
+        bool handled = false;
+        scriptedOutcome(p.request, &scripted, &handled);
+        if(handled) {
+            return finish(p.request, scripted, nullptr, nullptr);
+        }
+    }
+#endif
+    QApplication app(argc, argv);
+    QCoreApplication::setApplicationName(QStringLiteral("explorerqt"));
+    QCoreApplication::setOrganizationName(QString());
+    QGuiApplication::setApplicationDisplayName(QStringLiteral("ExplorerQt"));
+    QApplication::setStyle(new PCManFM::ProxyStyle());
+    ExplorerMessageBoxFilter::install(&app);
+    ExplorerDialogSkin::install(&app);
+    ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);
+    // language: EXPLORERQT_LANG, else English (the app's default); only the app's own catalogue (pt-BR is the source language of the strings)
+    const QString choice = PCManFM::ExplorerLanguage::effective(QString());
+    const QString locale = PCManFM::ExplorerLanguage::localeName(choice);
+    QTranslator translator;
+    if(!locale.startsWith(QLatin1String("pt")) &&   // pt* is the source language of the strings
+       PCManFM::Application::loadCatalogue(translator, QStringLiteral("pcmanfm-qt"), locale, PCManFM::Application::translationDirs())) {
+        app.installTranslator(&translator);
+    }
+    installFdEnvironment();
+    Outcome o;
+    if(runnerHook()) {
+        o = runnerHook()(p.request);
+    }
+    else {
+        o = runRealDialog(p.request);
+    }
+    return finish(p.request, o, nullptr, nullptr);
 }
 
 }  // namespace ExplorerFdCli
