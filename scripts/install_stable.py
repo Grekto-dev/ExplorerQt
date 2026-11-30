@@ -187,6 +187,23 @@ def private_env(home):
             'XDG_DATA_HOME': f'{home}/data', 'XDG_RUNTIME_DIR': str(home), 'QT_QPA_PLATFORM': 'offscreen', 'LANG': 'C.UTF-8'}
 
 
+HOST_ROOTS = ('home', 'root', 'mnt', 'media', 'srv', 'Users', 'workspace')   # not 'data': /data/... is a Qt resource path
+
+
+def host_paths_utf16(artifact, package_root):
+    """Host paths held as UTF-16 (QStringLiteral/QLatin1String literals, e.g. a compiled-in data dir) outside `package_root`;
+    check-private-libfm-runtime.py only reads the 8-bit encoding."""
+    pat = b'|'.join(re.escape(r.encode('utf-16-le')) for r in HOST_ROOTS)
+    rx = re.compile(rb'/\x00(?:' + pat + rb')(?:/\x00(?:[\x21-\x7e]\x00)+)+')
+    root = str(Path(package_root).resolve())
+    out = set()
+    for m in rx.finditer(Path(artifact).read_bytes()):
+        text = m.group(0).decode('utf-16-le', 'replace')
+        if not (text == root or text.startswith(root + '/')):
+            out.add(text)
+    return sorted(out)
+
+
 def validate_prefix(prefix, expect_version):
     """Everything that must hold for an installed copy; raises Fail. Returns report lines."""
     prefix = Path(prefix)
@@ -203,7 +220,7 @@ def validate_prefix(prefix, expect_version):
     import runpy
     chk = runpy.run_path(str(REPO / 'scripts/fidelity/check-private-libfm-runtime.py'))
     for artifact in [binary] + fm:
-        foreign = chk['embedded_foreign_paths'](artifact, prefix.resolve())
+        foreign = chk['embedded_foreign_paths'](artifact, prefix.resolve()) + host_paths_utf16(artifact, prefix)
         if foreign:
             raise Fail(f'{artifact.name} embeds paths outside the package: {foreign[:3]}')
     rep.append('no host/worktree path embedded in libexec/explorerqt and libfm-qt6')

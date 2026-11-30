@@ -49,7 +49,9 @@ for elf in "$ex/opt/explorerqt/libexec/explorerqt" "$ex"/opt/explorerqt/lib/libf
     /usr/bin/python3 - "$elf" "$ex/opt/explorerqt" <<'PY' || pyres=1
 import os, runpy, sys
 chk = runpy.run_path(os.environ['VERIFY_DEB_REPO'] + '/scripts/fidelity/check-private-libfm-runtime.py')
-found = chk['embedded_foreign_paths'](sys.argv[1], sys.argv[2])
+sys.path.insert(0, os.environ['VERIFY_DEB_REPO'] + '/scripts')
+import install_stable   # host_paths_utf16: the same scan for UTF-16 literals (QStringLiteral)
+found = chk['embedded_foreign_paths'](sys.argv[1], sys.argv[2]) + install_stable.host_paths_utf16(sys.argv[1], sys.argv[2])
 if found:
     print('embedded host paths in', os.path.basename(sys.argv[1]), found[:3]); sys.exit(1)
 PY

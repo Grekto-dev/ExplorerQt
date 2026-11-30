@@ -89,8 +89,13 @@ if [[ ! -f "$overlay_source/core/filetransferjob.h" || ! -f "$overlay_prefix/inc
     exit 1
 fi
 mkdir -p -- "$build_dir" "$install_dir"
+# CMAKE_INSTALL_PREFIX is compiled into the binary (PCMANFM_DATA_DIR, the last-resort data path). A Release is meant to leave the
+# build machine, so it is configured for the prefix the .deb installs to and merely STAGED into $install_dir (cmake --install
+# --prefix): no worktree / runner path is embedded. Debug/RelWithDebInfo keep the install dir as the prefix (run.sh relies on it).
+configure_prefix="$install_dir"
+[[ "$build_type" = Release ]] && configure_prefix=/opt/explorerqt
 if ! "$cmake_cmd" -S "$repo" -B "$build_dir" -DCMAKE_BUILD_TYPE="$build_type" \
-    -DCMAKE_INSTALL_PREFIX="$install_dir" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON \
+    -DCMAKE_INSTALL_PREFIX="$configure_prefix" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON \
     -DCMAKE_PREFIX_PATH="$overlay_prefix;${SDK_PREFIX:-};${QT_ROOT:-}" \
     -DCMAKE_MODULE_PATH="${SDK_PREFIX:-}/share/cmake/lxqt2-build-tools/find-modules" \
     -DXKB_INCLUDE_DIR="${SYSROOT:-$repo/.deps/sysroot}/usr/include" \
@@ -107,5 +112,5 @@ if ! "$cmake_cmd" --build "$build_dir" --parallel "$jobs" ${targets:+--target $t
     printf 'Build failed; see docs/BUILDING.md for SDK requirements.\n' >&2
     exit 1
 fi
-"$cmake_cmd" --install "$build_dir"
+"$cmake_cmd" --install "$build_dir" --prefix "$install_dir"
 printf 'Built (%s) and installed only to %s (libfm-qt overlay: %s)\n' "$build_type" "$install_dir" "$overlay_prefix"
