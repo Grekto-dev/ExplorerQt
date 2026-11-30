@@ -189,6 +189,25 @@ private Q_SLOTS:
         // the search box tells where it looks (the folder's name, as the Windows hint)
         QCOMPARE(parts.searchBox()->placeholderText(), u"Pesquisar em sub"_s);
     }
+    void theViewModeButtonSitsNearTheRightEdgeButNotOnIt() {
+        // The Windows preview-pane and help buttons (not built here) used to leave a 73 px gap; the view-mode button now sits 8 px from the edge
+        // (mirrored in RTL), at every width of the dialog.
+        for(const auto dir : {Qt::LeftToRight, Qt::RightToLeft}) {
+            Fixture fx; fx.mkdir(u"sub"_s);
+            ExplorerFdParts parts;
+            parts.setLayoutDirection(dir);
+            showAndActivate(parts);
+            load(parts, fx.path(u"sub"_s));
+            for(const int w : {704, 800, 1000}) {
+                parts.resize(w, parts.height());
+                QTRY_COMPARE(parts.commandBar()->width(), w);
+                const QRect r = parts.viewModeButton()->geometry();
+                const int gap = dir == Qt::LeftToRight ? parts.commandBar()->width() - (r.x() + r.width()) : r.x();
+                QCOMPARE(gap, 8);
+                QCOMPARE(r.width(), 55);
+            }
+        }
+    }
     void detailsRowsHeaderAndColumnsAreMeasured() {
         Fixture fx; fx.mkdir(u"pasta"_s); touch(fx.path(u"a.txt"_s), 10); touch(fx.path(u"b.log"_s), 2000);
         ExplorerFdParts parts;

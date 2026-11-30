@@ -858,7 +858,7 @@ void ExplorerFdParts::Private::buildCommandBar() {
         const int organizeW = qMax(95, organize->sizeHint().width()), newFolderW = qMax(89, newFolder->sizeHint().width());
         organize->setGeometry(mirrored(command, 3, organizeW), 2, organizeW, 26);
         newFolder->setGeometry(mirrored(command, 3 + organizeW, newFolderW), 2, newFolderW, 26);
-        viewButton->setGeometry(mirrored(command, command->width() - 128, 55), 2, 55, 26);   // Windows keeps the preview-pane and help buttons to its right (not built)
+        viewButton->setGeometry(mirrored(command, command->width() - 55 - 8, 55), 2, 55, 26);   // 8 px from the right edge: Windows keeps the preview-pane and help buttons to its right (not built here, so the gap they left, 73 px, was dropped at the user's request)
     });
     refreshOrganize();
 }
