@@ -60,6 +60,16 @@ set(pcmanfm_CORE_SRCS
     explorerneterrors.cpp
     explorerneterrors.h
     explorerconflictdialog.cpp
+    explorerfdcore.cpp
+    explorerfdcore.h
+    explorerfiledialog.cpp
+    explorerfiledialog.h
+    explorerfdparts.cpp
+    explorerfdparts.h
+    explorerfdfooter.cpp
+    explorerfdfooter.h
+    explorerfdcli.cpp
+    explorerfdcli.h
     tabpage.cpp
     tabbar.cpp
     statusbar.cpp
