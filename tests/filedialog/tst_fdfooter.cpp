@@ -21,6 +21,7 @@
 #include <QImage>
 #include <QLabel>
 #include <QLineEdit>
+#include <QPainter>
 #include <QPalette>
 #include <QPointer>
 #include <QScreen>
@@ -357,6 +358,16 @@ private Q_SLOTS:
         const double dpr = img.devicePixelRatio();
         auto px = [&](double x, double y) { return QColor(img.pixel(int((x + 0.5) * dpr), int((y + 0.5) * dpr))); };
         QCOMPARE(hex(px(5, 5)), u"#383838"_s);
+        {   // the name field is a plain fill drawn by the footer, whatever the palette's Base is (#202020 here)
+            const QRect nm = rel(*f, f->nameCombo());
+            QCOMPARE(hex(px(nm.x() + 100, nm.y() + 12)), u"#333333"_s);          // idle (INFERRED: the combos' fill)
+            f->nameCombo()->lineEdit()->setFocus();
+            QTest::qWait(30);
+            const QImage focused = f->grab().toImage();
+            QCOMPARE(hex(QColor(focused.pixel(int((nm.x() + 100.5) * dpr), int((nm.y() + 12.5) * dpr)))), u"#383838"_s);   // measured
+            f->typeCombo()->setFocus();
+            QTest::qWait(30);
+        }
         const QRect ok = rel(*f, f->acceptButton());
         QCOMPARE(hex(px(ok.x() + 4, ok.y() + 13)), u"#333333"_s);
         if(dpr == 1.0) {
@@ -1022,6 +1033,38 @@ private Q_SLOTS:
         f->submit();
         QVERIFY2(t.elapsed() >= 400, "an early key answered the box");
         QCOMPARE(accepted.count(), 1);
+    }
+    void captureForReview() {   // FDFOOTER_SHOTS=<dir>: PNGs of the footer in every mode / theme, for the visual review against the VM captures
+        const QString out = qEnvironmentVariable("FDFOOTER_SHOTS");
+        if(out.isEmpty()) QSKIP("set FDFOOTER_SHOTS to write the captures");
+        QDir().mkpath(out);
+        struct Case { const char* name; FileMode fm; AcceptMode am; bool dark; bool popup; };
+        for(const Case c : {Case{"open-light", FileMode::ExistingFile, AcceptMode::AcceptOpen, false, false}, Case{"open-dark", FileMode::ExistingFile, AcceptMode::AcceptOpen, true, false},
+                            Case{"save-light", FileMode::AnyFile, AcceptMode::AcceptSave, false, false}, Case{"save-dark", FileMode::AnyFile, AcceptMode::AcceptSave, true, false},
+                            Case{"folder-light", FileMode::Directory, AcceptMode::AcceptOpen, false, false}, Case{"open-dark-popup", FileMode::ExistingFile, AcceptMode::AcceptOpen, true, true}}) {
+            QApplication::setPalette(makePalette(c.dark));
+            auto f = make(c.fm, c.am);
+            QVERIFY(f);
+            if(c.popup) {
+                QTest::keyClicks(f->nameCombo()->lineEdit(), u"l"_s);
+                QTRY_VERIFY(f->suggestionsOpen());
+                QTest::keyClick(f->nameCombo()->lineEdit(), Qt::Key_Down);
+            }
+            if(c.am == AcceptMode::AcceptSave) f->setFileName(u"relatorio-novo.txt"_s);
+            QTest::qWait(60);
+            QImage img = f->grab().toImage();
+            if(c.popup) {
+                QImage pop = f->suggestionPopup()->grab().toImage();
+                QImage both(img.width(), img.height() + pop.height(), QImage::Format_ARGB32);
+                both.fill(Qt::white);
+                QPainter p(&both);
+                p.drawImage(0, 0, img);
+                p.drawImage(int(4 * img.devicePixelRatio()), int(img.height() * 0.0 + 28 * img.devicePixelRatio()), pop);
+                p.end();
+                img = both;
+            }
+            QVERIFY(img.save(out + u"/"_s + QString::fromLatin1(c.name) + u".png"_s));
+        }
     }
     void noHistoryIsWrittenAnywhere() {
         auto snapshot = [] {

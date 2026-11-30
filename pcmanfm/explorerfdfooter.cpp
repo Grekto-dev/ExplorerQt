@@ -575,6 +575,15 @@ public:
         pal = palFor(ExplorerDialogTheme::paletteIsDark());
         // sheet first, the rest after (a new sheet re-polishes the widget and restores what was saved before the old one)
         q->setStyleSheet(sheetFor(pal));
+        {   // the field paints its own fill (FdCombo::paintEvent): the line edit inside it must not paint the palette's Base over it
+            QPalette pl = edit()->palette();
+            pl.setColor(QPalette::Base, Qt::transparent);
+            pl.setColor(QPalette::Text, pal.text);
+            pl.setColor(QPalette::Highlight, pal.selection);
+            pl.setColor(QPalette::HighlightedText, pal.selectionText);
+            edit()->setPalette(pl);
+            edit()->setAutoFillBackground(false);
+        }
         for(FdCombo* c : {name, type}) c->pal = &pal;
         for(FdButton* b : {accept, cancel}) b->pal = &pal;
         if(popup) popup->pal = &pal;
