@@ -14,13 +14,13 @@ First public release. Forked from PCManFM-Qt 2.4.1 (see [docs/ORIGIN.md](docs/OR
 - **Light and dark themes** that follow the desktop setting live, or can be pinned in Preferences. Colors, spacing, hover states, scroll bars, focus rings and window corners were measured against a Windows 11 reference.
 - **Views**: details (resizable, sortable columns whose widths persist per folder and globally), list, tiles, and four icon sizes; inline rename; a details pane.
 - **Home page** (Quick access, Recent, Favorites, Shared) and a **This PC page** with drives and display modes.
-- **Copy, move and delete dialogs** with progress, a speed graph, pause/resume, conflict resolution and clear error messages, built on a patched libfm-qt (5 local patches, `patches/libfm-qt/`).
+- **Copy, move and delete dialogs** with progress, a speed graph, pause/resume, conflict resolution and clear error messages, built on a patched libfm-qt (6 local patches, `patches/libfm-qt/`).
 - **Properties window** (General, Details, Security) including file attributes and the "allow executing as a program" switch.
 - **Folder Options** dialog, delete-confirmation preferences and a **customizable context menu**.
 - **Drag and drop** between tabs, windows and folders with the Explorer's drop menu and animations.
 - **Icon themes**: Fluent (MIT, built in, default) and an optional Windows theme made of icons downloaded on demand after a notice plus the project's own redrawn icons (see the README).
 - **Selawik** (SIL OFL) as the interface font and Fluent UI System Icons (MIT) as the default icons.
-- **53 translations** (machine-generated, not reviewed) and an English default; the About page lists the origin of the code and the credits.
+- **52 translations** (48 complete and 4 partial: fil, ie, kab, lg; machine-generated, not reviewed; Mapudungun `arn` has none yet), a language selector in Preferences and English as the default; the About page lists the origin of the code and the credits.
 - **Packaging**: a self-contained per-user prefix (`scripts/make-portable-prefix.sh`, `scripts/install-user.sh`) and a `.deb` for Ubuntu 24.04 / Linux Mint 22 (amd64) with Qt 6.8 and the patched libfm-qt under `/opt/explorerqt`.
 - **Test suite**: 235 CTest entries (Qt Test and Python) covering behavior, pixels, translations, licenses, naming and packaging.
 

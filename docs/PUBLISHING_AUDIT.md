@@ -41,7 +41,7 @@ This is a technical inventory for the owner, **not legal advice**.
 3. **Redrawn icons ("layer 2").** `icons/clean` (300+ SVGs) is hand-drawn from screenshots in the style of the Windows 11 icons, with a clean-room process and a provenance file (colors measured from references). A drawing very close to Microsoft's art can be considered derivative or confusingly similar even without copying files. The owner accepted this risk explicitly (see `docs/fidelity/icons-clean.md`, end). The icons ship in every binary and are used only by the optional Windows theme.
 4. **Fluent and Selawik** are Microsoft releases under open licenses (MIT, OFL); the attribution and license texts are shipped. The OFL reserved name "Selawik" is respected (no modified font).
 5. **Windows UI screenshots** in `docs/fidelity/` (see above).
-6. **Machine-generated translations.** 53 translations are unreviewed; this is disclosed in the README and release notes.
+6. **Machine-generated translations.** 52 translations (48 complete, 4 partial) are unreviewed; this is disclosed in the README and release notes.
 
 ## Public-facing checks
 
