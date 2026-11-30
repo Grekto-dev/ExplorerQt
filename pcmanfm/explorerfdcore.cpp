@@ -35,7 +35,7 @@ namespace {
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
 // messages: the SOURCE language of the dialogs is Portuguese (pt-BR); the texts of the Windows dialog are the MEDIDO ones (round2/C-mensagens-salvar).
-// One function per text so lupdate sees a literal at every call site (QCoreApplication::translate("ExplorerFileDialog", "...")).
+// One function per text so lupdate sees a literal at every call site (a translate() call of the ExplorerFileDialog context with the sentence).
 // ---------------------------------------------------------------------------------------------------------------------------------------
 QString msgInvalidName() { return QCoreApplication::translate("ExplorerFileDialog", "O nome do arquivo não é válido."); }
 QString msgBadSyntax() {

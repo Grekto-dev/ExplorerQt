@@ -238,7 +238,7 @@ public:
     }
     void reparse() {
         QStringList src = rawFilters;
-        if(src.isEmpty()) src << tr_("Todos os arquivos (*)");
+        if(src.isEmpty()) src << QCoreApplication::translate("ExplorerFileDialog", "Todos os arquivos (*)");
         parsed = ExplorerFd::parseNameFilters(src, options.testFlag(QFileDialog::HideNameFilterDetails));
     }
     void pushFilters() {

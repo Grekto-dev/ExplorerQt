@@ -13,7 +13,7 @@ import sys
 from xml.sax.saxutils import escape as _escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from en_catalog import E  # noqa: E402
+from en_catalog import E, GB  # noqa: E402
 
 def escape(t):
     return _escape(t, {'"': "&quot;"})  # as lupdate writes it
@@ -55,9 +55,14 @@ def fill(text, table):
 
 
 def main(paths):
-    table = {(escape(c), escape_source(s)): (tuple(escape(x) for x in e) if isinstance(e, tuple) else escape(e)) for c, s, e in E if e is not None}
+    def build(rows):
+        return {(escape(c), escape_source(s)): (tuple(escape(x) for x in e) if isinstance(e, tuple) else escape(e)) for c, s, e in rows if e is not None}
+    base = build(E)
+    gb = dict(base)
+    gb.update(build(GB))   # en_GB: the en text, with the British spellings of en_catalog.GB on top
     bad = 0
     for p in paths:
+        table = gb if os.path.basename(p).endswith("_en_GB.ts") else base
         text = open(p, encoding="utf-8").read()
         new, used = fill(text, table)
         missing = sorted(set(table) - used)
