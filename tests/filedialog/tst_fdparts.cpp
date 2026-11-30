@@ -642,6 +642,28 @@ private Q_SLOTS:
         QTest::qWait(80);
         cut(u"a long pinned label"_s);
     }
+    // FD-10: the owner widens the window by what the pane needs beyond the measured 154 px, so the parts report that extra and announce each change
+    void thePartsReportHowMuchWiderThePaneIsThanMeasured() {
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        QTRY_VERIFY(parts.navTree() != nullptr);
+        QTRY_COMPARE(parts.navExtraWidth(), parts.navPane()->width() - 154);
+        QVERIFY(parts.navExtraWidth() >= 0);
+        auto* model = qobject_cast<QStandardItemModel*>(parts.navTree()->model());
+        QVERIFY(model);
+        QSignalSpy spy(&parts, &ExplorerFdParts::navExtraWidthChanged);
+        const int before = parts.navExtraWidth();
+        for(int r = 0; r < model->rowCount(); ++r)
+            if(model->item(r)->data(Qt::UserRole + 101).toBool()) { model->item(r)->setText(u"Uma pasta fixada de nome muito, muito mais longo que o painel"_s); break; }
+        QTRY_VERIFY(!spy.isEmpty());
+        QVERIFY(parts.navExtraWidth() > before);
+        QCOMPARE(spy.last().at(0).toInt(), parts.navExtraWidth());
+        QCOMPARE(parts.navPane()->width() - 154, parts.navExtraWidth());
+        parts.setNavigationPaneVisible(false);
+        QCOMPARE(parts.navExtraWidth(), 0);
+        parts.setNavigationPaneVisible(true);
+        QVERIFY(parts.navExtraWidth() > before);
+    }
     void navigationPaneItemNavigatesTheList() {
         ExplorerFdParts parts;
         showAndActivate(parts);

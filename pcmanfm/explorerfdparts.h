@@ -134,6 +134,9 @@ public:
     QWidget* addressRow() const;
     QWidget* commandBar() const;
     QWidget* navPane() const;
+    // How many px the pane is wider than the measured 154 (pt-BR labels, a scroll bar, a bigger font): the dialog grows by the same amount so the
+    // LIST keeps the measured width. 0 while the pane or the browser is hidden.
+    int navExtraWidth() const;
     QTreeView* navTree() const;           // the Windows-like places tree (null until the first event-loop turn)
     Fm::PathBar* pathBar() const;
     QToolButton* backButton() const;
@@ -152,6 +155,7 @@ Q_SIGNALS:
     void currentPathEdited(const QString& text);            // the address bar was edited by hand
     void directoryChanged(const QString& path);             // navigation finished (also when the footer asked for it)
     void selectionChanged();
+    void navExtraWidthChanged(int extra);                   // the pane needs more / less room than before (see navExtraWidth)
 
 protected:
     void changeEvent(QEvent* event) override;

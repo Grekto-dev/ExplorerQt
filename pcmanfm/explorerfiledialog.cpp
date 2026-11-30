@@ -35,6 +35,7 @@
 #include <QPointer>
 #include <QPushButton>
 #include <QSaveFile>
+#include <QTimer>
 #include <QScreen>
 #include <QVBoxLayout>
 #include <QWindow>
@@ -211,6 +212,11 @@ public:
     bool explicitTitle = false, settingTitle = false, placed = false, typedFilterActive = false;
     bool foldersHidden = false;      // Save as: "Ocultar pastas" used (the window is the short one)
     QSize restoreVisible;            // the visible size to go back to when the folders are shown again
+    // FD-10: the measured width (706 / 611) is for a 154 px nav pane. A pane that needs more room (pt-BR labels, a scroll bar) widens the window by
+    // the same amount, so the LIST keeps its measured width (Nome 272 / Data 144 / Tipo 120). The minimum always follows; the opening width follows while
+    // the places fill in (followNav), until the user's own sizing (hiding the folders) or the settle timer ends it.
+    bool followNav = false;
+    int navExtraApplied = 0;
 
     // what was last pushed to the children (they may do real work on a setter: only changes go through)
     struct Pushed { int fileMode = -1, acceptMode = -1, filter = -2; bool dirsOnly = false, multi = false, readOnly = false, confirm = true, haveBool = false; QString suffix; } pushed;
@@ -309,6 +315,7 @@ public:
         if(hidden == foldersHidden) return;
         const QSize before = visibleNow();
         foldersHidden = hidden;
+        followNav = false;   // the user decides the width from here on
         parts->setBrowserHidden(hidden);
         if(hidden) restoreVisible = before;
         if(!placed) return;
@@ -361,7 +368,7 @@ public:
     // footer, a pane that widens, a taller footer) makes the minimum grow, so nothing ever overlaps or is cut.
     QSize minimumVisible() const {
         const QSize partsMin = parts->minimumSizeHint(), footerMin = footer->minimumSizeHint();
-        const int w = std::max({int(kMinimumVisibleWidth), std::max(partsMin.width(), footerMin.width()) + 2});
+        const int w = std::max({int(kMinimumVisibleWidth) + parts->navExtraWidth(), std::max(partsMin.width(), footerMin.width()) + 2});
         const int need = ExplorerDialogChrome::kTitleHeight + partsMin.height() + footer->heightNow() + 1;
         const int h = foldersHidden ? need : std::max(int(kMinimumVisibleHeight), need);   // hidden folders: the short window (address row + footer)
         return QSize(w, h);
@@ -401,6 +408,12 @@ public:
             }
         }
         const QSize minVis = minimumVisible();
+        if(!haveRemembered) {   // the default opens as wide as the measured size PLUS what the pane needs beyond its measured 154 px (the places may still fill in: followNav)
+            navExtraApplied = parts->navExtraWidth();
+            vis.setWidth(vis.width() + navExtraApplied);
+            followNav = true;
+            QTimer::singleShot(2500, q, [this] { followNav = false; });
+        }
         vis = QSize(std::min(vis.width(), std::max(minVis.width(), avail.width())), std::min(vis.height(), std::max(minVis.height(), avail.height()))).expandedTo(minVis);   // never under the minimum, never bigger than the screen
         q->setMinimumSize(outerFor(minVis));
         q->resize(outerFor(vis).expandedTo(outerFor(minVis)));
@@ -458,6 +471,14 @@ ExplorerFileDialog::ExplorerFileDialog(QWidget* parent, const QString& caption, 
     layout->addWidget(d->band, 0);
     d->shield = new Shield(this);
 
+    connect(d->parts, &ExplorerFdParts::navExtraWidthChanged, this, [this](int extra) {
+        if(!d->placed) return;
+        d->updateMinimum();
+        if(!d->followNav || d->foldersHidden || isMaximized() || isFullScreen()) return;
+        const int delta = extra - d->navExtraApplied;
+        d->navExtraApplied = extra;
+        if(delta != 0) resize(qMax(minimumWidth(), width() + delta), height());
+    });
     connect(d->parts, &ExplorerFdParts::directoryChanged, this, [this](const QString& path) {
         const QString p = d->normalised(path);
         if(p.isEmpty() || p == d->directory) return;

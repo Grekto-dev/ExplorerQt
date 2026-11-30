@@ -24,7 +24,9 @@
 #include <QPushButton>
 #include <QScreen>
 #include <QSignalSpy>
+#include <QScopeGuard>
 #include <QTemporaryDir>
+#include <QTranslator>
 #include <QToolButton>
 #include <QHeaderView>
 #include <QScrollBar>
@@ -94,6 +96,7 @@ class TstFileDialog : public QObject {
     Q_OBJECT
     QPalette oldPalette_;
     QTemporaryDir home_{QDir::tempPath() + u"/fda-XXXXXX"_s};
+    QTranslator english_;
     QTemporaryDir storage_{QDir::tempPath() + u"/fds-XXXXXX"_s};
 
     static bool realFooter(ExplorerFileDialog& d) { return d.footer() && d.footer()->nameCombo() && d.footer()->acceptButton() && d.footer()->cancelButton() && d.footer()->typeCombo(); }
@@ -102,6 +105,10 @@ class TstFileDialog : public QObject {
 
 private Q_SLOTS:
     void initTestCase() {
+        // The measured geometry (706x473, minimum 611x299, the 154 px pane) is the ENGLISH dialog; pt-BR labels widen the pane and the window with it
+        // (tst_fdlook theListKeepsTheMeasuredWidthInEveryLanguage). Only the nav pane's labels are English here: the slots do not read the other texts.
+        QVERIFY(english_.load(u"pcmanfm-qt_en"_s, QStringLiteral(EXPLORER_QM_DIR)));
+        QVERIFY(QCoreApplication::installTranslator(&english_));
         QVERIFY(home_.isValid());
         QVERIFY(storage_.isValid());
         qputenv("EXPLORER_DIALOG_CHROME", "translucent");
@@ -144,6 +151,8 @@ private Q_SLOTS:
         QCOMPARE(dlg.directoryPath(), home_.path());   // no memory of a last folder: the default is the home folder
     }
     void titleFollowsTheModeUntilTheCallerSetsOne() {
+        QCoreApplication::removeTranslator(&english_);   // this slot reads the Portuguese titles of the source
+        const auto englishBack = qScopeGuard([this] { QCoreApplication::installTranslator(&english_); });
         ExplorerFileDialog dlg;
         QCOMPARE(dlg.windowTitle(), u"Abrir"_s);
         dlg.setAcceptMode(QFileDialog::AcceptSave);
@@ -349,6 +358,8 @@ private Q_SLOTS:
         QCOMPARE(dlg.selectedFiles(), QStringList{home_.path() + u"/fold"_s});
     }
     void staticsRunTheScriptAndReturnTheAnswer() {
+        QCoreApplication::removeTranslator(&english_);   // this slot reads the Portuguese titles of the source
+        const auto englishBack = qScopeGuard([this] { QCoreApplication::installTranslator(&english_); });
         const QString file = home_.path() + u"/chosen.txt"_s;
         {
             ScriptScope s([&](ExplorerFileDialog& d) {

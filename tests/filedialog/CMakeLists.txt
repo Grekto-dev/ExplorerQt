@@ -19,6 +19,7 @@ endfunction()
 fd_add_test(tst_fdcore fd-core)
 fd_add_test(tst_fdcli fd-cli)   # FD-5: argv parsing / formats / exit codes of `--file-dialog` (the real process: tests/test_cli.py)
 fd_add_test(tst_filedialog filedialog-api)
+target_compile_definitions(tst_filedialog PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")   # FD-10: the measured geometry is the English dialog
 # FD-2a: the same binary at DPR 2 (QT_SCALE_FACTOR; the 3840x2160 device screen of the textfit offscreen config is 1920x1080 logical)
 add_test(NAME filedialog-api-dpr2 COMMAND tst_filedialog)
 set_tests_properties(filedialog-api-dpr2 PROPERTIES TIMEOUT 600
@@ -35,6 +36,7 @@ foreach(_fd_dpr 1.5 2)
 endforeach()
 fd_add_test(tst_fdfooter fd-footer)
 fd_add_test(tst_fdlook filedialog-look)
+target_compile_definitions(tst_fdlook PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")   # FD-10: the real en / pt_BR / de catalogues
 # FD-4: the same binary across DPR x font scale (QT_SCALE_FACTOR / TEXTFIT_FONT_SCALE, as dialogskin-*): every slot per DPR, and the text-fit + overlap +
 # longer-translation + RTL sweep per DPR x font 100 / 120 / 150 %. TIMEOUT 600 (item 37(h): a loaded machine takes minutes over many qWait).
 foreach(_fd_dpr IN ITEMS 1 1.5 2)

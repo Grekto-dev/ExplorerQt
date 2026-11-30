@@ -365,7 +365,13 @@ void ExplorerFdView::dress() {
             dateText = qMax(dateText, fm.horizontalAdvance(PCManFM::explorerDateText(qint64(when.toSecsSinceEpoch()))));
         const int dateW = qMax(kColDate, dateText + 20);
         const int sizeW = qMax(kColSize, fm.horizontalAdvance(QStringLiteral("888,8 KB")) + 20);
-        setCustomColumnWidths({kColName, dateW, kColType, sizeW, 0, 0, 0, 0});
+        // The type text the dialog meets most (a folder, a text document) in the language of the UI: "Documento de Texto" needs more than the measured 120
+        // px in some fonts. The column grows with it (the Size column, mostly out of view at the measured width, moves right); any other type that is
+        // still wider is elided in the middle with its full text as tooltip.
+        int typeText = 0;
+        for(const QString& type : {PCManFM::explorerTypeText(QStringLiteral("x"), true), PCManFM::explorerTypeText(QStringLiteral("x.txt"), false)}) typeText = qMax(typeText, fm.horizontalAdvance(type));
+        const int typeW = qMax(kColType, typeText + 20);
+        setCustomColumnWidths({kColName, dateW, typeW, sizeW, 0, 0, 0, 0});
     }
 }
 
@@ -507,6 +513,7 @@ public:
     std::function<void()> relayout;               // the layout of the parts (the resize hook runs it)
     QPointer<QAbstractItemModel> navModelHooked;
     bool relayoutQueued = false;
+    int lastNavExtra = 0;   // the value navExtraWidthChanged last announced
     void hookNavModel();                          // the pane's rows arrive after the first layout (and change with the places): widen again then
     void refreshOrganize();
     void tryPendingEdit();
@@ -909,6 +916,10 @@ void ExplorerFdParts::Private::hookNavModel() {
     if(tree->verticalScrollBar()) QObject::connect(tree->verticalScrollBar(), &QAbstractSlider::rangeChanged, q, again);   // a scroll bar takes 16 px of the pane
     again();
 }
+int ExplorerFdParts::navExtraWidth() const {
+    if(!d->navVisible || d->browserHidden) return 0;
+    return qMax(0, d->navWidthNow() - kNavPaneWidth);
+}
 // What the parts need to show everything without overlap: the address row (buttons + a 100 px crumb box + the search box), and the pane + 240 px of list.
 QSize ExplorerFdParts::minimumSizeHint() const {
     const int row = 4 + 96 + 36 + 1 + 100 + 11 + kSearchWidth + 11;
@@ -955,6 +966,7 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
         if(d->navVisible) { d->nav->setFixedWidth(navW); d->nav->setGeometry(mirrored(this, 2, navW), top, navW, qMax(0, h - top)); }
         const int left = d->navVisible ? navW + 6 : 2;   // 160 at the measured 154 px pane
         d->view->setGeometry(mirrored(this, left, qMax(0, w - left)), top, qMax(0, w - left), qMax(0, h - top));
+        if(const int extra = navExtraWidth(); extra != d->lastNavExtra) { d->lastNavExtra = extra; Q_EMIT navExtraWidthChanged(extra); }   // the owner widens the window by it
     };
     new ResizeHook(this, [this] { d->relayout(); });
 

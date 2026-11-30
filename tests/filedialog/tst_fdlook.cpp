@@ -36,6 +36,9 @@
 #include <QScreen>
 #include <QTemporaryDir>
 #include <QToolButton>
+#include <QToolTip>
+#include <QScrollBar>
+#include <QHelpEvent>
 #include <QTranslator>
 #include <QtTest>
 
@@ -462,9 +465,80 @@ private Q_SLOTS:
         QVERIFY(sawMarkup);
     }
 
+
+    // ---- the window grows with the nav pane: the LIST keeps the measured width in every language (FD-10) ---------------------------------------------------
+    // The measured Windows dialog is 706 px wide with a 154 px pane; a language whose pane labels need more (pt-BR "Área de Trabalho" pinned,
+    // "Este Computador") makes the pane wider, and the opening width and the minimum grow by the SAME amount, so the list stays 544 px (Nome 272 /
+    // Data 144 / Tipo 120). At 100 % of the font no label of the pane and no Date / Type cell is elided; at a bigger font the elision that remains is declared.
+    void theListKeepsTheMeasuredWidthInEveryLanguage() {
+        struct Lang { const char* name; const char* qm; };
+        const Lang langs[] = {{"en", "pcmanfm-qt_en"}, {"pt_BR", "pcmanfm-qt_pt_BR"}, {"de", "pcmanfm-qt_de"}};
+        QStringList problems;
+        QWidget owner;
+        owner.show();
+        for(const Lang& l : langs) {
+            QTranslator qm;
+            QVERIFY2(qm.load(QString::fromLatin1(l.qm), QStringLiteral(EXPLORER_QM_DIR)), l.qm);
+            QVERIFY(QCoreApplication::installTranslator(&qm));
+            for(const Mode& m : modes()) {
+                if(m.name == u"folder"_s) continue;   // no list of files in the folder picker's width contract
+                const QString tag = u"%1 %2"_s.arg(QString::fromLatin1(l.name), m.name);
+                std::unique_ptr<ExplorerFileDialog> d(m.make(&owner));
+                if(!showAndWait(d.get())) { problems << tag + u" not exposed"_s; continue; }
+                QTest::qWait(250);   // the places fill in and the pane settles
+                QTreeView* nav = d->parts()->navTree();
+                if(!nav) { problems << tag + u" no nav tree"_s; continue; }
+                const int navW = d->parts()->navPane()->width();
+                const int extra = navW - 154;
+                QVERIFY2(extra >= 0, qPrintable(tag));
+                const QSize vis = d->visibleSize();
+                const QSize minVis = d->minimumSize() - (d->size() - d->visibleSize());
+                if(fontScale() == 1.0) {
+                    if(vis.width() != 706 + extra) problems << u"%1: opens %2 px wide, expected 706 + %3 (pane %4)"_s.arg(tag).arg(vis.width()).arg(extra).arg(navW);
+                    if(minVis.width() < 611 + extra) problems << u"%1: minimum %2 px, expected >= 611 + %3"_s.arg(tag).arg(minVis.width()).arg(extra);
+                    if(d->parts()->view()->width() != 544) problems << u"%1: list %2 px, measured 544"_s.arg(tag).arg(d->parts()->view()->width());
+                    if(extra == 0 && vis != QSize(706, 473)) problems << u"%1: %2x%3 instead of the measured 706x473"_s.arg(tag).arg(vis.width()).arg(vis.height());
+                }
+                // nothing elided at 100 %: the pane's rows (tooltip only on an elided label) and every Date / Type cell (tooltip only on a cut cell)
+                QStringList cut;
+                std::function<void(const QModelIndex&)> walk = [&](const QModelIndex& p) {
+                    for(int r = 0; r < nav->model()->rowCount(p); ++r) {
+                        const QModelIndex i = nav->model()->index(r, 0, p);
+                        if(!p.isValid()) nav->scrollTo(i);   // a top-level row only: scrollTo on a child would expand its parent
+                        const QRect rc = nav->visualRect(i);
+                        if(rc.isValid() && !rc.isEmpty()) {
+                            QToolTip::hideText();
+                            QHelpEvent he(QEvent::ToolTip, rc.center(), nav->viewport()->mapToGlobal(rc.center()));
+                            QApplication::sendEvent(nav->viewport(), &he);
+                            if(QToolTip::isVisible() && QToolTip::text() == i.data(Qt::DisplayRole).toString()) cut << u"pane \"%1\""_s.arg(i.data(Qt::DisplayRole).toString());
+                            QToolTip::hideText();
+                        }
+                        if(nav->isExpanded(i)) walk(i);
+                    }
+                };
+                walk(QModelIndex());
+                if(QAbstractItemView* list = d->parts()->view()->childView(); list && list->model()) {
+                    for(int r = 0; r < list->model()->rowCount(); ++r)
+                        for(int c : {1, 2}) {   // the logical Type and Date columns
+                            const QModelIndex i = list->model()->index(r, c);
+                            const QString shown = i.data(Qt::DisplayRole).toString(), tip = i.data(Qt::ToolTipRole).toString();
+                            if(!tip.isEmpty() && tip == shown) cut << u"\"%1\" (%2)"_s.arg(shown, list->model()->headerData(c, Qt::Horizontal).toString());
+                        }
+                }
+                if(fontScale() == 1.0 && !cut.isEmpty()) problems << u"%1: elided at 100 %: %2"_s.arg(tag, cut.join(u" | "_s));
+            }
+            QCoreApplication::removeTranslator(&qm);
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
+
     // ---- the measured geometry stays at the measured font; it only grows with a bigger one --------------------------------------------------------------
     void measuredSizeAtTheMeasuredFont() {
         if(fontScale() != 1.0) QSKIP("measured at 100 % of the font");
+        QTranslator en;   // the measured Windows dialog is the English one (a 154 px pane); pt-BR / de are in theListKeepsTheMeasuredWidthInEveryLanguage
+        QVERIFY(en.load(u"pcmanfm-qt_en"_s, QStringLiteral(EXPLORER_QM_DIR)));
+        QVERIFY(QCoreApplication::installTranslator(&en));
+        struct Remove { QTranslator* t; ~Remove() { QCoreApplication::removeTranslator(t); } } remove{&en};
         QWidget owner;
         owner.show();
         for(const Mode& m : modes()) {
