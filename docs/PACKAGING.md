@@ -49,6 +49,9 @@ O que foi provado aqui e o que só o runner do GitHub pode provar está em «Pro
   `dpkg-shlibdeps` não serve (as `.so` privadas não são de nenhum pacote): a lista é explícita e **conferida**: `verify-deb.sh` extrai o pacote, roda `ldd` limpo em cada ELF,
   mapeia cada biblioteca de sistema ao pacote (`dpkg -S`) e exige que esteja na **união recursiva** de `Depends` (`apt-cache depends --recurse`);
   o teste `DebPackage` confere que todo nome existe no `apt-cache`. `Recommends: libgtk-3-0t64, libjpeg-turbo8, gvfs`.
+- **Backend de portal (opt-in do usuário):** `/opt/explorerqt/libexec/explorerqt-portal` + dois arquivos **inertes** `/usr/share/xdg-desktop-portal/portals/explorerqt.portal` e
+  `/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service` (`Exec=/opt/explorerqt/libexec/explorerqt-portal --backend`), **sem** scripts de manutenção, `portals.conf`, `/etc` ou unit do systemd:
+  só o usuário os liga (`explorerqt-portal --enable`). `verify-deb.sh` confere o conteúdo e a ausência do resto. Detalhes: `docs/fidelity/file-dialog-portal.md`.
 - **Conteúdo extra:** `.desktop` (`Exec=/opt/explorerqt/bin/explorerqt %U`, `MimeType=inode/directory;` só para «Abrir com», **não** vira padrão), ícone SVG original do projeto,
   **man page** `explorerqt.1.gz` (gerada de `explorerqt.1.in`), `copyright` no formato Debian (`packaging/debian-copyright`) e os textos de licença em `/usr/share/doc/explorerqt/`:
   GPL-2 do app, LGPL-2.1 da libfm-qt, LGPL-3/GPL-3 do Qt, ICU, **Fluent UI System Icons (MIT)**, **Selawik (SIL OFL 1.1)**, BSD-3 das traduções do Qt e `THIRD_PARTY_NOTICES.md`.
