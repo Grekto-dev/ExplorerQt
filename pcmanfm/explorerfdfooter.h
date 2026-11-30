@@ -4,8 +4,16 @@
 // File dialog, footer: "File name" (editable combo) + "Type" (filters) + Open / Save / Select folder and Cancel buttons + autocomplete + boxes
 // (docs/fidelity/file-dialog-design.md 3.2, FD-2c).
 //
-// L0 SCAFFOLD: interface only (batch FD-2c fills explorerfdfooter.cpp). The footer turns what the user typed into ExplorerFd::Resolved
-// (explorerfdcore.h), shows the ExplorerMessageBox of overwrite / not found / invalid name, and only then emits acceptRequested.
+// The footer turns what the user typed into ExplorerFd::Resolved (explorerfdcore.h), shows the ExplorerMessageBox of overwrite / not found /
+// invalid name, and only then emits acceptRequested. What it returns is the REAL name (the paths of the core's Resolved); only what it SHOWS
+// (the field filled from the view, the boxes) goes through explorerSafeText.
+//
+// Geometry (logical px at 100 %, measured on Windows 11 pt-BR): the footer is as wide as the dialog's client area and heightFor(mode, accept)
+// high: 82 (Open and Select folder: one strip #F0F0F0 / #383838) or 158 (Save: the Name / Type rows on the upper block, 58 px of button
+// strip below). The owner gives it that height (setFixedHeight is applied by the footer itself when the mode changes).
+//
+// Additions to the L0 interface (all compatible): heightFor, typedFilter + wildcardApplied (a typed "*.txt" + Enter is NOT one of the
+// combo's filters, so filterChanged(index) cannot carry it), the suggestion accessors and the test seams at the end.
 #include "explorerfdcore.h"
 
 #include <QFileDialog>
@@ -37,7 +45,9 @@ public:
     void setDefaultSuffix(const QString& suffix);
     void setConfirmOverwrite(bool on);
     void setPolicy(const ExplorerFd::Policy& policy);
-    void setFs(const ExplorerFd::Fs* fs);                   // null = ExplorerFd::Fs::real(); the seam of the tests
+    // null = ExplorerFd::Fs::real(); the seam of the tests. The object must outlive the footer AND the completion workers it started
+    // (a worker may be stuck in a hung folder: it is abandoned, never killed).
+    void setFs(const ExplorerFd::Fs* fs);
     void setLabelText(QFileDialog::DialogLabel label, const QString& text);   // PlainText
     void setSelectionFromView(const QStringList& absolutePaths);   // fills "File name" (several names between quotes)
 
@@ -48,12 +58,37 @@ public:
 
     void submit();                                          // what Enter / the accept button do: resolve, ask, then acceptRequested
 
+    // Height the footer has in this mode (82 / 158 logical px).
+    static int heightFor(ExplorerFd::FileMode mode, ExplorerFd::AcceptMode accept);
+    QString typedFilter() const;                            // the last typed wildcard ("*.log"), empty when none
+    QSize sizeHint() const override;
+
+    // Autocomplete popup (tests and the owner's focus rules).
+    bool suggestionsOpen() const;
+    QStringList suggestions() const;                        // the names listed (display text, without the folder part typed)
+    int suggestionRow() const;                              // highlighted row, -1 = none
+    QWidget* suggestionPopup() const;                       // null until the first one opened
+
+    // Test seams.
+    static void setBoxShieldMsForTesting(int ms);           // input shield of the boxes, default 400 ms (0 = off)
+    static int boxShieldMs();
+    static void setCompletionTimeoutMsForTesting(int ms);   // a folder that does not list within this is given up (default 4000)
+
 Q_SIGNALS:
     void acceptRequested(const QStringList& paths);         // final, confirmed, in return order
     void rejectRequested();
     void directoryChanged(const QString& path);             // a typed folder was resolved: navigate there
-    void filterChanged(int index);                          // the "Type" combo, or a typed wildcard
+    void filterChanged(int index);                          // the "Type" combo (a user choice)
+    void wildcardApplied(const QString& pattern);           // a typed "*.txt" + Enter: filter the list with it (the field keeps the text, selected)
     void typedTextChanged(const QString& text);
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
+    void changeEvent(QEvent* event) override;
+    bool event(QEvent* event) override;   // ApplicationPaletteChange does not reach changeEvent()
+    bool eventFilter(QObject* watched, QEvent* event) override;
+    void hideEvent(QHideEvent* event) override;
 
 private:
     class Private;
