@@ -2,10 +2,14 @@
 // Copyright (C) 2026 Grekto
 #include "explorertheme.h"
 #include "explorerdialogskin.h"
+#include "explorerlanguage.h"
+#include "settings.h"
 
 #include <QApplication>
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QPalette>
+#include <QSettings>
 #include <QStyleHints>
 
 namespace PCManFM {
@@ -25,6 +29,14 @@ QString toString(ThemePreference pref) {
     case ThemePreference::System: break;
     }
     return QStringLiteral("system");
+}
+
+ThemePreference savedForDialog(const QStringList& arguments) {
+    const QString file = Settings::profileDir(ExplorerLanguage::profileFromArguments(arguments), true) + QStringLiteral("/settings.conf");
+    if(!QFileInfo(file).isFile()) return ThemePreference::System;   // a fifo must never be opened, a folder cannot be read
+    QSettings settings(file, QSettings::IniFormat);
+    settings.beginGroup(QStringLiteral("Appearance"));
+    return fromString(settings.value(QStringLiteral("Theme")).toString());
 }
 
 static bool sForced = false;   // an explicit Light/Dark is in force: only then does System have anything to undo

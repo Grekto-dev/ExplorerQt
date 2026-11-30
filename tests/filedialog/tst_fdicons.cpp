@@ -252,6 +252,25 @@ private Q_SLOTS:
         const Child unsafe = cli(u"open"_s, u"../visual-preview"_s);   // an unsafe name is the default profile, as in the app
         QVERIFY2(!unsafe.shot.isNull() && hasNoSyntheticColour(unsafe.shot), qPrintable(unsafe.err));
     }
+    // The same `[Appearance]` section holds the light / dark choice ([Appearance] Theme): the dialog of another application follows it too.
+    void theCommandLineDialogFollowsTheSavedLightOrDarkChoiceToo() {
+        const auto meanLuma = [](const QImage& shot) {
+            double sum = 0; int n = 0;
+            for(int y = 0; y < shot.height(); y += 3) for(int x = 0; x < shot.width(); x += 3) { sum += shot.pixelColor(x, y).lightnessF(); ++n; }
+            return sum / n;
+        };
+        for(const QString& theme : {u"dark"_s, u"light"_s, u"system"_s}) {
+            writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\nTheme="_s + theme + u"\n"_s);
+            const Child c = cli(u"open"_s, QString());
+            QVERIFY2(!c.shot.isNull() && hasEveryHaydenRole(c.shot), qPrintable(theme + u": "_s + c.err + report(c.shot)));
+            QCOMPARE(c.state.value(u"dark"_s).toBool(), theme == u"dark"_s);
+            if(theme == u"dark"_s) QVERIFY2(meanLuma(c.shot) < 0.45, qPrintable(QString::number(meanLuma(c.shot))));
+            else QVERIFY2(meanLuma(c.shot) > 0.8, qPrintable(theme + u" "_s + QString::number(meanLuma(c.shot))));
+        }
+        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=fluent\nTheme=dark\n"_s);   // the two choices are independent
+        const Child dark = cli(u"open"_s, QString());
+        QVERIFY2(!dark.shot.isNull() && hasNoSyntheticColour(dark.shot) && dark.state.value(u"dark"_s).toBool(), qPrintable(dark.err));
+    }
     void theEnvironmentVariableBeatsTheSavedChoiceLikeInTheApp() {
         writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\n"_s);
         const Child fluent = cli(u"open"_s, QString(), {{u"EXPLORER_ICON_SET"_s, u"fluent"_s}});

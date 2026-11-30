@@ -7,6 +7,7 @@
 // files. It builds a plain QApplication with the look of the app (style, dialog skin, message boxes, catalogue) and shows ONE dialog.
 
 #include "application.h"
+#include "exploreranimation.h"
 #include "explorerbreadcrumb.h"
 #include "explorerdialogskin.h"
 #include "explorerfdcore.h"
@@ -17,6 +18,7 @@
 #include "explorerlanguage.h"
 #include "explorermessagebox.h"
 #include "explorersafetext.h"
+#include "explorertheme.h"
 
 #include <libfm-qt6/libfmqt.h>
 
@@ -435,6 +437,7 @@ Outcome runRealDialog(const Request& rq) {
         QJsonObject state;
         state.insert(QStringLiteral("windowsActive"), PCManFM::ExplorerIcons::windowsSetActive());
         state.insert(QStringLiteral("iconSet"), PCManFM::ExplorerIcons::iconSetName());
+        state.insert(QStringLiteral("dark"), PCManFM::ExplorerAnimation::darkMode());
         state.insert(QStringLiteral("themeName"), QIcon::themeName());
         state.insert(QStringLiteral("fallbackThemeName"), QIcon::fallbackThemeName());
         QFile f(png + QStringLiteral(".json"));
@@ -634,6 +637,8 @@ int runFileDialogCli(int& argc, char** argv) {
         return Cancelled;
     }
 #endif
+    // Light / dark, like the app ([Appearance] Theme of the same profile; "system" leaves Qt in charge), before the icons: they pick their scheme from it.
+    PCManFM::ExplorerTheme::apply(PCManFM::ExplorerTheme::savedForDialog(profileArgs));
     // Icons, like the app: the theme chosen there ([Appearance] IconTheme of the same profile; Windows = Hayden where the user's verified download has
     // the role, our redraw where not, Fluent last). Read only, never downloads: an invalid / absent cache is Fluent.
 #ifdef EXPLORER_TEST_HOOKS
