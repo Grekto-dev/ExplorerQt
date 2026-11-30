@@ -19,5 +19,14 @@ endfunction()
 fd_add_test(tst_fdcore fd-core)
 fd_add_test(tst_filedialog filedialog-api)
 fd_add_test(tst_fdparts fd-parts)
+# FD-2b: tst_fdparts defines g_file_query_info (a folder that does not answer) and must export it so that libfm-qt6.so binds to it; the same binary also
+# runs at DPR 1.5 and 2 (geometry and pixel slots; the mouse slots skip themselves there: the offscreen screen is 800x600 device pixels).
+set_target_properties(tst_fdparts PROPERTIES ENABLE_EXPORTS ON)
+foreach(_fd_dpr 1.5 2)
+    string(REPLACE "." "" _fd_tag "${_fd_dpr}")
+    add_test(NAME fd-parts-dpr${_fd_tag} COMMAND tst_fdparts)
+    set_tests_properties(fd-parts-dpr${_fd_tag} PROPERTIES TIMEOUT 600
+        ENVIRONMENT "${_fd_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_fd_dpr}.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_fd_dpr}")
+endforeach()
 fd_add_test(tst_fdfooter fd-footer)
 fd_add_test(tst_fdlook filedialog-look)

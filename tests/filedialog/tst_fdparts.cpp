@@ -31,13 +31,47 @@
 #include <QTreeView>
 #include <QtTest>
 
+#include <dlfcn.h>
+#include <gio/gio.h>
 #include <unistd.h>
 
+#include <atomic>
+#include <cstring>
 #include <ctime>
 #include <functional>
 #include <stdexcept>
 
 using namespace Qt::StringLiterals;
+
+// ---- a folder that does not answer (item 37(a) of the build skill) -----------------------------------------------------------------------------
+// The test executable defines g_file_query_info (exported: ENABLE_EXPORTS + default visibility, otherwise libfm-qt6.so never binds to it). For a path
+// that contains the marker the call waits on a semaphore for at most 3.5 s (a regression shows up as a measured delay, not as a hung CTest) and
+// counts how many times the GUI thread was the one waiting. Every other call goes to the real function.
+namespace HungFolder {
+std::atomic<bool> armed{false};
+std::atomic<int> guiCalls{0}, otherCalls{0};
+QSemaphore gate;
+QThread* guiThread = nullptr;
+const char* marker = "fdp-hung";
+}
+
+extern "C" __attribute__((visibility("default"))) GFileInfo* g_file_query_info(GFile* file, const char* attributes, GFileQueryInfoFlags flags, GCancellable* cancellable, GError** error) {
+    using Fn = GFileInfo* (*)(GFile*, const char*, GFileQueryInfoFlags, GCancellable*, GError**);
+    static const Fn real = reinterpret_cast<Fn>(dlsym(RTLD_NEXT, "g_file_query_info"));
+    thread_local bool inside = false;
+    if(HungFolder::armed.load() && !inside) {
+        inside = true;
+        char* path = g_file_get_path(file);
+        const bool hung = path && std::strstr(path, HungFolder::marker);
+        g_free(path);
+        if(hung) {
+            if(QThread::currentThread() == HungFolder::guiThread) ++HungFolder::guiCalls; else ++HungFolder::otherCalls;
+            HungFolder::gate.tryAcquire(1, 3500);
+        }
+        inside = false;
+    }
+    return real(file, attributes, flags, cancellable, error);
+}
 
 namespace {
 
@@ -177,6 +211,7 @@ private Q_SLOTS:
         auto* t = tree(parts);
         QTRY_COMPARE(t->model()->rowCount(), 3);
         const qreal dpr = t->devicePixelRatioF();
+        qInfo("colours at DPR %.2f", dpr);
         const QModelIndex i0 = t->model()->index(0, 0), i2 = t->model()->index(2, 0);
         const int x = 405;                                                  // right of the date text of a folder row (Data column 272..416): only the plate
         auto sample = [&](const QModelIndex& idx, int px, int dy) { return pixelAt(t->viewport()->grab().toImage(), QPointF(px, t->visualRect(idx).top() + dy), dpr); };
@@ -596,6 +631,64 @@ private Q_SLOTS:
         QCOMPARE(tree(parts)->selectionMode(), QAbstractItemView::ExtendedSelection);
         tree(parts)->selectAll();
         QTRY_COMPARE(parts.selection().size(), 3);
+    }
+
+
+    // ---- a folder that hangs (§6.5): the GUI thread is never the one that waits ----
+    void aFolderThatDoesNotAnswerNeverBlocksTheGuiThread() {
+        Fixture fx; fx.mkdir(u"fdp-hung-pasta/sub"_s); fx.mkdir(u"ok"_s);
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        load(parts, fx.path(u"ok"_s));
+        HungFolder::guiThread = QThread::currentThread();
+        HungFolder::guiCalls = 0; HungFolder::otherCalls = 0;
+        while(HungFolder::gate.tryAcquire()) {}
+        HungFolder::armed = true;
+        struct Disarm { ~Disarm() { HungFolder::armed = false; HungFolder::gate.release(100); } } disarm;
+        // wall time of the GUI thread across the navigation + one second of event loop; a stat on the GUI thread would sit here for 3.5 s
+        double lastCpu = threadCpuMs(), maxSlice = 0;
+        QTimer beat; beat.setInterval(5);
+        QObject::connect(&beat, &QTimer::timeout, &beat, [&] { const double now = threadCpuMs(); maxSlice = qMax(maxSlice, now - lastCpu); lastCpu = now; });
+        beat.start();
+        QElapsedTimer clock; clock.start();
+        parts.setDirectory(fx.path(u"fdp-hung-pasta"_s));
+        qint64 beats = 0;
+        QTimer count; count.setInterval(10);
+        QObject::connect(&count, &QTimer::timeout, &count, [&] { ++beats; });
+        count.start();
+        QTest::qWait(1000);
+        const qint64 wall = clock.elapsed();
+        QVERIFY2(HungFolder::otherCalls.load() > 0, "the hook never saw the folder: it is not bound to libfm's calls");   // libfm did ask the hung folder...
+        QCOMPARE(HungFolder::guiCalls.load(), 0);                           // ... from a worker, never from the GUI thread
+        QVERIFY2(wall < 2500, qPrintable(u"GUI thread was held %1 ms"_s.arg(wall)));
+        QVERIFY2(beats >= 30, qPrintable(u"the event loop ticked only %1 times in 1 s"_s.arg(beats)));   // 10 ms timer: ~100 expected
+        QCOMPARE(parts.directory(), fx.path(u"fdp-hung-pasta"_s));          // the bar already shows where we are going
+        QVERIFY(parts.isLoading());                                         // ... and says it is still loading
+        QVERIFY(parts.backButton()->isEnabled());                           // Back works while the folder hangs
+        parts.backButton()->click();
+        QTRY_COMPARE(parts.directory(), fx.path(u"ok"_s));
+        qInfo("hung folder: gui calls %d, worker calls %d, longest GUI slice %.0f ms", HungFolder::guiCalls.load(), HungFolder::otherCalls.load(), maxSlice);
+    }
+    void remotePlacesAreRefusedWithoutTouchingThem() {
+        Fixture fx; fx.mkdir(u"ok"_s); fx.mkdir(u"remoto/sub"_s);
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        load(parts, fx.path(u"ok"_s));
+        ExplorerFd::Environment env;
+        const QString remote = fx.path(u"remoto"_s);
+        env.isRemoteMount = [remote](const QString& p) { return p.startsWith(remote); };
+        ExplorerFd::setEnvironment(env);
+        parts.setDirectory(fx.path(u"remoto/sub"_s));
+        QCOMPARE(parts.directory(), fx.path(u"ok"_s));                      // refused: nothing was opened, the list is the old one
+        QVERIFY(!parts.canGoBack());
+        // an address typed by hand that is not a local folder never navigates either
+        parts.pathBar()->openEditor();
+        auto* edit = parts.pathBar()->findChild<QLineEdit*>();
+        QVERIFY(edit);
+        edit->setText(u"sftp://host.invalid/x"_s);
+        QTest::keyClick(edit, Qt::Key_Return);
+        QTest::qWait(100);
+        QCOMPARE(parts.directory(), fx.path(u"ok"_s));
     }
 
     // A picture of the parts for the reviewer (only when FDPARTS_SHOTS names a folder): light and dark, with a selection and a hover.
