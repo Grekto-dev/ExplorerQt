@@ -561,6 +561,9 @@ int runFileDialogCli(int& argc, char** argv) {
     // language: EXPLORERQT_LANG, else English (the app's default); only the app's own catalogue (pt-BR is the source language of the strings)
     const QString choice = PCManFM::ExplorerLanguage::effective(QString());
     const QString locale = PCManFM::ExplorerLanguage::localeName(choice);
+    if(choice != PCManFM::ExplorerLanguage::systemCode()) {
+        QLocale::setDefault(QLocale(locale));   // dates and numbers follow the chosen language, as in the main window (not the desktop's)
+    }
     QTranslator translator;
     // The catalogue is loaded for pt* too: the dialog's own strings are pt-BR in the source (no entry: they stay), but the list texts (columns, "File folder",
     // \"Text Document\") are English in the source and have their pt_BR entries (the main window loads it the same way).
