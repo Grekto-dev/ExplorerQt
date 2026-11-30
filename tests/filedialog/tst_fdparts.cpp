@@ -758,6 +758,12 @@ private Q_SLOTS:
             QTest::mouseMove(t->viewport(), QPoint(300, t->visualRect(t->model()->index(3, 0)).top() + 14));
             QTest::qWait(300);
             QVERIFY(parts.grab().save(out + (dark ? u"/parts-dark.png"_s : u"/parts-light.png"_s)));
+            if(dark) continue;
+            for(const auto& [mode, name] : {std::pair{ExplorerFdParts::ViewMode::List, u"list"_s}, std::pair{ExplorerFdParts::ViewMode::Icons, u"icons"_s}}) {
+                parts.setViewMode(mode);
+                QTest::qWait(300);
+                QVERIFY(parts.grab().save(out + u"/parts-light-"_s + name + u".png"_s));
+            }
         }
     }
 
