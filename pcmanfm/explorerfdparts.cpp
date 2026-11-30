@@ -251,8 +251,11 @@ public:
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override {
         if(index.isValid() && (index.column() == Fm::FolderModel::ColumnFileName || index.column() == Fm::FolderModel::ColumnFileType)) {
             if(role == PCManFM::kTextFitElidableRole) return true;
+            // what a name SHOWS is cleaned (a direction override or a line break must not spoof it: "x<RLO>exe.txt"); the real name is what the file has
+            if(role == Qt::DisplayRole && index.column() == Fm::FolderModel::ColumnFileName)
+                return PCManFM::explorerSafeText(PCManFM::ExplorerFolderProxy::data(index, Qt::DisplayRole).toString());
             if(role == Qt::ToolTipRole && isCut) {
-                const QString text = PCManFM::ExplorerFolderProxy::data(index, Qt::DisplayRole).toString();
+                const QString text = data(index, Qt::DisplayRole).toString();
                 if(!text.isEmpty() && isCut(index, text)) return text;
             }
         }

@@ -31,6 +31,7 @@
 #include <QPushButton>
 #include <QLineEdit>
 #include <QPalette>
+#include <QTimer>
 #include <QPushButton>
 #include <QScreen>
 #include <QTemporaryDir>
@@ -39,6 +40,7 @@
 #include <QtTest>
 
 #include <cmath>
+#include <ctime>
 #include <functional>
 
 using namespace Qt::StringLiterals;
@@ -376,6 +378,69 @@ private Q_SLOTS:
         QCOMPARE(QApplication::focusWidget(), static_cast<QWidget*>(d.footer()->foldersLink()));
         QTest::keyClick(QApplication::focusWidget(), Qt::Key_Tab);
         QCOMPARE(QApplication::focusWidget(), static_cast<QWidget*>(d.footer()->acceptButton()));
+    }
+
+    // ---- robustness of the WHOLE dialog (parts + footer + shell, as merged): 50 000 items, typing in Name / search, hostile names ---------------------------
+    void fiftyThousandNamesAndHostileOnesThroughTheWholeDialog() {
+        if(QApplication::primaryScreen()->devicePixelRatio() != 1.0 || qEnvironmentVariable("TEXTFIT_FONT_SCALE", u"1"_s) != u"1"_s) QSKIP("CPU budget: measured once, at the plain scale");
+        QTemporaryDir big;
+        QVERIFY(big.isValid());
+        for(int i = 0; i < 50000; ++i) {
+            QFile f(big.path() + u"/arquivo-%1.txt"_s.arg(i, 5, 10, QLatin1Char('0')));
+            QVERIFY(f.open(QIODevice::WriteOnly));
+        }
+        const QStringList hostile{u"<b>x&amp;.txt"_s, u"x\u202Eexe.txt"_s, u"linha\nquebrada.txt"_s, u"arq<i>ui.txt"_s};
+        for(const QString& n : hostile) { QFile f(big.path() + u"/"_s + n); QVERIFY(f.open(QIODevice::WriteOnly)); }
+        QApplication::setPalette(appPalette(false));
+        const auto cpuMs = [] { timespec ts; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts); return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6; };
+        ExplorerFileDialog d(nullptr, u"Abrir"_s, big.path());
+        d.setFileMode(QFileDialog::ExistingFile);
+        QVERIFY(showAndWait(&d));
+        d.activateWindow();
+        double last = cpuMs(), maxSlice = 0;
+        QTimer beat; beat.setInterval(5);
+        QObject::connect(&beat, &QTimer::timeout, &beat, [&] { const double now = cpuMs(); maxSlice = std::max(maxSlice, now - last); last = now; });
+        beat.start();
+        QTRY_VERIFY2_WITH_TIMEOUT(!d.parts()->isLoading() && d.parts()->itemCount() == 50000 + hostile.size(), "the folder did not load", 120000);
+        // typing in the Name field (suggestions: bounded, from a worker) and in the search box (debounced O(n) filter)
+        QLineEdit* name = d.footer()->nameCombo()->lineEdit();
+        QTRY_VERIFY(name->hasFocus());
+        last = cpuMs(); maxSlice = 0;
+        double best = 1e9;
+        for(int round = 0; round < 3; ++round) {
+            name->clear();
+            const double t0 = cpuMs();
+            QTest::keyClicks(name, u"arq"_s);
+            QTRY_VERIFY_WITH_TIMEOUT(d.footer()->suggestionsOpen(), 30000);
+            QVERIFY(d.footer()->suggestions().size() <= 200);
+            QTest::keyClick(name, Qt::Key_Down);
+            best = std::min(best, cpuMs() - t0);
+        }
+        QVERIFY2(best < 250.0, qPrintable(u"Name typing: GUI thread CPU %1 ms"_s.arg(best)));
+        // the hostile names are listed as plain text: no direction override, no markup
+        name->clear();
+        QTest::keyClicks(name, u"<b"_s);
+        QTRY_VERIFY_WITH_TIMEOUT(d.footer()->suggestionsOpen(), 30000);
+        QVERIFY2(d.footer()->suggestions().contains(u"<b>x&amp;.txt"_s), qPrintable(d.footer()->suggestions().join(u"|"_s)));
+        name->clear();
+        d.footer()->nameCombo()->hidePopup();
+        const double f0 = cpuMs();
+        for(const QString& text : {u"a"_s, u"ar"_s, u"arq"_s, u"arqu"_s, u"arquivo-4999"_s}) { d.parts()->searchBox()->setText(text); QTest::qWait(1); }
+        QTRY_COMPARE_WITH_TIMEOUT(d.parts()->itemCount(), 10, 60000);
+        QVERIFY2(cpuMs() - f0 < 6000, qPrintable(u"search typing: GUI thread CPU %1 ms"_s.arg(cpuMs() - f0)));
+        QVERIFY2(maxSlice < 2500, qPrintable(u"longest GUI slice %1 ms"_s.arg(maxSlice)));
+        d.parts()->setSearchText(QString());
+        QTRY_COMPARE_WITH_TIMEOUT(d.parts()->itemCount(), 50000 + hostile.size(), 60000);
+        // what the list SHOWS of the hostile names: no U+202E / control characters, and the markup stays text
+        QAbstractItemModel* m = d.parts()->view()->childView()->model();
+        bool sawMarkup = false;
+        for(int r = 0; r < m->rowCount(); ++r) {
+            const QString shown = m->index(r, 0).data(Qt::DisplayRole).toString();
+            if(shown.size() > 30 || shown.startsWith(u"arquivo-"_s)) continue;
+            for(const QChar c : shown) QVERIFY2(c.unicode() != 0x202E && c.unicode() != u'\n' && c.unicode() >= 0x20, qPrintable(shown));
+            if(shown.contains(u"<b>x&amp;"_s)) sawMarkup = true;
+        }
+        QVERIFY(sawMarkup);
     }
 
     // ---- the measured geometry stays at the measured font; it only grows with a bigger one --------------------------------------------------------------
