@@ -898,7 +898,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>隠しアイテムを表示(&amp;H)</translation>
+        <translation>隠し項目(&amp;I)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1013,47 +1013,47 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>名前順(&amp;B)</translation>
+        <translation>名前(&amp;N)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>更新日時順(&amp;M)</translation>
+        <translation>更新日時(&amp;M)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>作成日時順(&amp;R)</translation>
+        <translation>作成日時(&amp;R)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>削除日時順(&amp;N)</translation>
+        <translation>削除日時(&amp;T)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>種類順(&amp;T)</translation>
+        <translation>種類(&amp;Y)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>作者順(&amp;O)</translation>
+        <translation>所有者(&amp;O)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>グループ順(&amp;G)</translation>
+        <translation>グループ(&amp;G)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>フォルダーを最初に(&amp;F)</translation>
+        <translation>フォルダーを先に(&amp;F)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>隠しアイテムを最後に(&amp;H)</translation>
+        <translation>隠し項目を最後に(&amp;L)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1103,12 +1103,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>大文字と小文字の区別(&amp;C)</translation>
+        <translation>大文字と小文字を区別(&amp;S)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>サイズ順(&amp;S)</translation>
+        <translation>サイズ(&amp;Z)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1168,12 +1168,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>サムネイルを表示(&amp;N)</translation>
+        <translation>縮小版(&amp;N)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>サムネイルを表示</translation>
+        <translation>縮小版</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1445,7 +1445,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>ターミナルを開く(&amp;T)</translation>
+        <translation>ターミナルで開く(&amp;T)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1507,6 +1507,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="215"/>
         <source>&amp;Go</source>
         <translation>移動(&amp;G)</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>表示</translation>
     </message>
 </context>
 <context>
@@ -1609,6 +1613,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>ターミナルエミュレーターが設定されていません。</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>ダウンロードした Windows アイコンは検証に失敗したため削除されました。Fluent テーマを使用しています。</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows アイコンを使う</translation>
     </message>
 </context>
 <context>
@@ -1887,6 +1899,202 @@ They might be useful if those folders are created again.</source>
         <translation>存在しないフォルダーの設定を削除しますか？
 それらのフォルダーが再度作成される場合に便利です。</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>ZIP ファイルを作成できませんでした</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>zip プログラムが見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>同じフォルダー内のローカル項目を選択してください。</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>選択した名前のいずれかをローカル プロセスで表現できません。</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>%1 には既に項目があります。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>%1 に一時ファイルを作成できませんでした。</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>zip プログラムはファイルを作成せずに終了しました。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>既存の項目を置き換えずに %1 を書き込めませんでした。</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 の検索</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>ごみ箱に移動</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>戻る</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>進む</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>1 つ上のレベルへ</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>最新の情報に更新</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>このフォルダー</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>このフォルダー内のファイルを絞り込む</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>このフォルダー内を名前でローカルに絞り込みます。再帰検索には、詳細メニューの「ファイルの検索」を使用してください。</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>新規</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>切り取り</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>貼り付け</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>名前の変更</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>共有</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>共有 (このバージョンでは利用できません)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>並べ替え</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>表示</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>詳細メニュー</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>ZIP ファイルに圧縮する</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>クイック アクセスにピン留めする</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>お気に入りに追加</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>ファイルのお気に入りはまだ利用できません。</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>パスのコピー</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>すべて選択</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>選択解除</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>選択の切り替え</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>プロパティ</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>オプション</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>詳細ウィンドウを表示または非表示にします。</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>アドレス バー</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>特大アイコン</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>大アイコン</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>中アイコン</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>小アイコン</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>リスト</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>タイル</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>コンテンツ</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>もっと見る</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1919,6 +2127,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>ユーザー定義リストを開く</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>自動マウントとメディアの自動実行は、このアプリケーションではなくシステムが担当します。</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>削除の確認で [はい] を既定のボタンにする</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>オフ (安全な既定): 最初のフォーカスと Enter キーは [いいえ] になります。オン: Windows と同様に [はい] になります。Esc、×、Alt+F4 は常に [いいえ] と答えます。</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>アイコン テーマ:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>ホーム</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>このフォルダー</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ ボタン、Ctrl+T、およびタブ バーのダブルクリックで開くもの: ホーム ページ、または現在のタブのフォルダー。Alt+Home は常にホームを開きます。</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>新しいタブで開く場所:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>テーマ:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>システムの設定を使う</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>ライト</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>ダーク</translation>
     </message>
 </context>
 <context>
@@ -1991,6 +2247,14 @@ They might be useful if those folders are created again.</source>
             <numerusform>%n 個のアイテムを選択しています</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>PC</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>ホーム</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2009,12 +2273,12 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>新しいタブで開く(&amp;T)</translation>
+        <translation>新しいタブで開く(&amp;B)</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>新しいウィンドウで開く(&amp;D)</translation>
+        <translation>新しいウィンドウで開く(&amp;W)</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
@@ -2625,6 +2889,4740 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>管理者として開けません。</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>ファイル システムのルート</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>PC</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>消去</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>フィルターをクリア</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>切り取り</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>名前の変更</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>隠れている親フォルダー</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>パスの末尾までスクロール</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>ショートカットの作成</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>次へのショートカットを作成できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>デスクトップ (ショートカットを作成)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>ドキュメント</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>圧縮フォルダー</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - ショートカット</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>開く(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>プログラムから開く(&amp;H)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>新しいタブで開く(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>新しいウィンドウで開く(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>ターミナルで開く(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>すべて展開(&amp;X)…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>ここに展開(&amp;E)</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>切り取り(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>コピー(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>貼り付け(&amp;P)</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>削除(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>元に戻す(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>名前の変更(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>プロパティ(&amp;R)</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>新規作成(&amp;E)</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>クイック アクセスからピン留めを外す(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>クイック アクセスにピン留めする(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>テキスト エディターで編集(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>既定のテキスト エディターで開きます: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>パスのコピー(&amp;A)</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>送る(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>ショートカットの作成(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>並べ替え(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>隠しファイル、隠しフォルダー、および隠しドライブを表示する(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>すべて選択(&amp;A)</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>表示(&amp;V)</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>最新の情報に更新(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>ショートカット</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ファイル</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 ファイル</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>1 つのファイルを選択すると、詳細情報の表示とクラウド コンテンツの共有ができます。</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 個の項目</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 個の項目を選択</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ごみ箱</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>ネットワーク</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>ファイルの場所</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>更新日時</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>種類</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ファイル フォルダー</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>サイズ</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>使用領域</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>空き領域</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>合計サイズ</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>ファイル システム</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>共有</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>プロパティ</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>共有 (このバージョンでは利用できません)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>大きさ</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>はい</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>エントリ: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] 「プログラム」フィールドはシェル スクリプト (/bin/sh -c) です。実行されるだけでなく、解釈されます。
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] «%1» は埋め込みコード (-c、-e...) を受け取り、スクリプトとして解釈します。
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>シェル スクリプト:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>プログラム: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>引数 (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ 引数 %1 は %2 文字です (長い行): 以下に全文を表示します</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>作業フォルダー: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(表示中のフォルダー)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+ターミナル内: %1   終了を待つ: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>表示対象: %1 · メニュー: %2%3 · 選択: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>すべての種類</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>クラシック</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>、モダン</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>モダン</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>対象を限定: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>除外: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>同等のコマンド ライン: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>ホーム</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt は独立したプロジェクトであり、Microsoft とは一切関係がなく、Microsoft による後援や承認も受けていません。「Windows」および「Explorer」は Microsoft Corporation の商標であり、このプログラムがどのデザインを模倣しているかを示す目的でのみ記載しています。</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>既定のフォルダー ハンドラーとして自身を登録せず、サービスもインストールせず、セッション開始時に起動することもありません。</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>バージョン</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (使用中)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>プロジェクト ページ</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>元のプロジェクト</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>ライブラリ</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows アイコン</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows アイコンは ExplorerQt の一部ではなく、どのパッケージにも含まれていません。設定の「Windows」テーマは、通知に同意した後にのみ、お使いのコンピューターにダウンロードします (サードパーティのリポジトリから約 40 個の .ico ファイル)。このテーマでは、ダウンロードされなかったものはプロジェクト独自のアイコンで描画されます。これらは Windows から何も複製せず手作業で作成したものです。既定のテーマは Fluent アイコンのみを使用します。</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>このコードの由来</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt は、LXQt プロジェクトのファイル マネージャーである PCManFM-Qt %1 の派生版 (フォーク) で、libfm-qt をライブラリとして使用しています。PCManFM-Qt は Hong Jen Yee (PCMan) によって作成され、LXQt チームによって保守されており、tsujan、Alf Gaida、Luís Pereira、Jerome Leclanche、Palo Kisa をはじめ多くの人々のコードが含まれています。基点までの git 履歴には %2 個の異なる作者名が記録されています (AUTHORS ファイルも参照してください)。</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>変更の規模 (測定値)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>アプリケーション コード (pcmanfm/ の .cpp、.h、.ui ファイル。ツール tools/origin_stats.py、git blame -w -M -C、コミット %1 で、PCManFM-Qt %3 のコミット %2 を基点として測定): 現在は %5 ファイルで %4 行です。そのうち %6 % が新規で、%7 % は今も PCManFM-Qt に由来します。逆に見ると、基点時の PCManFM-Qt の %9 行のうち %8 % が今もコードに残っています。</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>実際にコンパイルされるもの (%1 ファイル、%2 行) では、%3 % の行が新規です。新規ファイルは %4 個、半分以上書き直された PCManFM-Qt のファイルは %5 個、削除されたものは %6 個、手つかずのものは %7 個です。このほかにテスト ファイルが %8 個 (%9 行)、CTest エントリが %10 件あります。PCManFM-Qt には自動テストがありませんでした。</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>要するに、ExplorerQt は書き直したコードよりずっと多くのコードを追加しました。手法と正確な数値は docs/ORIGIN.md にあります。</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt、LGPL-2.1 以降、バージョン 2.4.0) をライブラリとして使用しています。%1 個のローカル パッチ (+%2 −%3 行) を適用してビルドしています:</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: 任意の進行状況ウィンドウ。ExplorerQt が独自のコピー ウィンドウを表示できるようにします。</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: ローカル ファイルのコピー中の協調的な一時停止。</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: ファイル操作でのデータの安全性 (一時ファイル経由のコピー、自分たちのものではないものは削除しない、エラーの表示)。</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: ごみ箱が応答しないとき、サイド ペインが起動時にハングしなくなりました。</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: ライブラリのデータ ファイルを .so ファイル自体から見つけるため、パッケージを移動できます。</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>その他の使用物</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) がインターフェイスの基盤です。既定のテーマは Fluent System Icons (MIT、Copyright Microsoft) を使用し、プログラムは Selawik フォント (SIL OFL 1.1、Microsoft) を埋め込んでいます。ページ: %1、%2、%3。</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>元のプロジェクト:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>ライブラリ:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt はフリー ソフトウェアです。Free Software Foundation が公表した GNU 一般公衆利用許諾契約書 (GPL) のバージョン 2、または (任意で) それ以降のバージョン (GPL-2.0-or-later) の条件に従って、PCManFM-Qt と同様に再配布および改変できます。本文は LICENSE ファイルおよび %1 にあります。</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>このプログラムは役に立つことを願って配布されていますが、いかなる保証もありません。商品性や特定目的への適合性の黙示の保証もありません。</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>コンポーネント</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>基本コード</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>ライブラリ (ローカル パッチ付き)</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>ライブラリ (動的リンク)</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>既定のテーマのアイコン</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>埋め込みフォント</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>パッケージの Qt に付属</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>全文とサードパーティの通知は THIRD_PARTY_NOTICES.md にあります (パッケージ内の /usr/share/doc/explorerqt/ にあります)。</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>商標</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows、Explorer、Segoe、Fluent は Microsoft Corporation の商標または名称であり、同社に帰属します。ExplorerQt は独立しており、Microsoft とは一切関係がありません。</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>ExplorerQt について</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt アイコン</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>バージョン %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>バージョン %1 (コミット %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Windows 11 のエクスプローラーのインターフェイスを備えた、Linux 用のネイティブ ファイル マネージャーです。Qt Widgets で構築されています。</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>情報</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>由来と謝辞</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>ライセンス</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>アプリ</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>このファイルの種類に対応していると宣言しているインストール済みのアプリはありません。</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>その他のアプリを表示</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>この PC でアプリを選ぶ</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>常に使う</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>既定に設定</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>1 回のみ</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>このファイルの種類の既定のアプリを選択してください</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>%1 ファイルの既定のアプリを選択してください</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>これらのファイルを開くアプリを選択してください</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>このファイルを開くアプリを選択してください</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>この %1 ファイルを開くアプリを選択してください</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>アプリを選択</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>既定のアプリを設定できませんでした。</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>%1 ファイルの既定のアプリを選択してください</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>このファイルは汎用の種類 (%1) です。既定のアプリを選択すると、その種類のすべてのファイルのアプリが変更されます。「1 回のみ」を使用してください。</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>種類が %1 のすべてのファイルに適用されます</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>ローカル ディスク</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>リムーバブル ディスク</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD ドライブ</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>ネットワーク ドライブ</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>切断されたネットワーク ドライブ</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%2 中 %1 が空き</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>ファイル システム</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>ドライブは使用できなくなりました。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>ファイルの置換またはスキップ</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>コピー先に &quot;%1&quot; という名前のファイルが既にあります</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>コピー先のファイルを置き換える</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>このファイルをスキップする</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>両方のファイルの情報を比較する</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>同じ名前のファイルが %1 個以上あります</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>同じ名前のファイルが %1 個以上あります</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>コピー先に同じ名前のファイルが %1 個あります</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>コピー先に同じ名前のファイルが %1 個あります</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>コピー先のファイルを置き換える</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>これらのファイルをスキップする</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>ファイルごとに選択する</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>種類: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>サイズ: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>更新日時: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>再試行</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>スキップ</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>簡易表示</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>コピー元フォルダー %1 個</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>コピー先フォルダー %1 個</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>ファイルの競合 1 件</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>ファイルの競合 合計 %1 件</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>どのファイルを残しますか?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>両方のバージョンを選択した場合、コピーしたファイルの名前に番号が追加されます。</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>コピー元:</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>既にあるフォルダー:</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>%1 のファイル</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>%1 に既にあるファイル</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>ファイルの競合の一覧</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>日付とサイズが同じ %1 個のファイルをスキップ</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>続行</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>作成日時: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>空のフォルダー</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>項目の種類: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>種類: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>大きさ: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>サイズ: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>更新日時: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>フォルダー: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>ファイル: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>閉じる</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>フォルダー オプション</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>全般</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>表示</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>適用</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>既定値に戻す</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>エクスプローラーで開く場所:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>エクスプローラーで開く場所</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>ホーム フォルダー</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Windows のホームと PC のページは、このアプリケーションでは起動オプションではありません。</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>フォルダーの参照</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>同じウィンドウでフォルダーを開く</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>異なるウィンドウでフォルダーを開く</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>一覧のフォルダー項目を開くときに適用されます。アドレス バー、サイドバー、「新しいタブで開く」、およびコンテキスト メニューの「開く」は、このオプションに従いません。</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>項目のクリック方法</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>シングル クリックで項目を開く</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>ポイントしたときに選択するまでの遅延は、設定で指定します。</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>ポイントしたときのみアイコンのタイトルに下線を付ける</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>ポイント時の選択は設定できますが、タイトルの下線表示はサポートされていません。</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>ダブル クリックで項目を開く</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>プライバシー</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>よく使うフォルダーを表示する</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>アカウント ベースのおすすめを表示する</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive および Microsoft アカウントのおすすめは利用できません。</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>最近使ったファイルと検索履歴を消去する</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>消去</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>アプリケーションの最近使ったファイルと検索履歴を消去します。消去は [適用] または [OK] をクリックしたときに確定されます。システムの履歴には影響しません。</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>ステータス バーに項目数と空き領域を表示する</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>フォルダー内の項目数と、そのフォルダーがあるドライブの空き領域を、ステータス バーの中央に表示します (例: &quot;9 個の項目、空き領域 52.5 GB&quot;)。オフにすると、バーの左側に項目数のみが表示されます。PC などの仮想フォルダーでは空き領域は表示されません。</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>クラシックなコンテキスト メニューを使う
+(Windows 10 スタイル)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>カスタマイズ…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>コンテキスト メニューのカスタマイズ…
+並べ替え、独自のコマンドによるエントリやサブエントリの追加、エクスポートとインポート。</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>コンテキスト メニューのカスタマイズ</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>右クリックで、Windows 11 のメニューではなくクラシック メニューを直接開きます。開いているすべてのウィンドウに適用されます。</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>フォルダー ビュー</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>フォルダーに適用</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>フォルダーをリセット</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>詳細設定:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>ファイルとフォルダー</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>暗号化または圧縮された NTFS ファイルをカラーで表示する</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>このオプションは Windows の NTFS 統合に依存します。</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>同期プロバイダーの通知を表示する</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive やその他の Windows クラウド プロバイダーは統合されていません。</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>保護されたオペレーティング システム ファイルを表示しない</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windows のシステム ファイルの保護は、ここでは構成されていません。</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>隠しファイルおよび隠しフォルダー</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>隠しファイル、隠しフォルダー、および隠しドライブを表示する</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>隠しファイル、隠しフォルダー、および隠しドライブを表示しない</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>カスタム ビューのないフォルダーの既定を設定します。</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>常にアイコンを表示し、縮小版は表示しない</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>ログオン時に前のフォルダー ウィンドウを復元する</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>アプリケーションはログオンを制御しません。自身のタブの再オープンは設定のオプションです。</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Windows のライブラリを表示する</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows のライブラリは利用できません。</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>検索方法</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>バーのボックスは、現在のフォルダー内のみを名前で絞り込みます。別途検索するには、ファイル検索 (Ctrl+F) を使用してください。</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Windows Search のインデックスを使う</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>このアプリケーションは Windows Search も Windows のインデクサーも使用しません。</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>ファイルを検索するとき (インデックスなし)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>サブフォルダーも検索する</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>隠しファイルおよび隠しフォルダーを含める</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>圧縮ファイルの中も検索する (ZIP、CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>検索は圧縮ファイルの中を読み取りません。</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Cortana と OneDrive で検索する</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>検索は Cortana、OneDrive、クラウド アカウント サービスを使用しません。</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>保留中</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>設定を保存できませんでした。変更はこのセッションにのみ適用されます。構成フォルダーのアクセス許可を確認して、もう一度 [適用] を試してください。</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>アイコン テーマ:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>アイコン テーマ</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Fluent テーマに戻り、ダウンロードした Windows アイコンを削除します。</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>アプリの設定</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>アプリの動作、表示、ユーザー インターフェイス、縮小版、音量、その他の詳細設定。</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>設定を開く…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>このウィンドウの上に設定ウィンドウを開きます。ここで行った変更は、[適用] または [OK] をクリックするまで保留されます。</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>最近使ったファイルを表示する</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>新しいタブで開く場所:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>新しいタブで開く場所</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>ホーム</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>このフォルダー</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ ボタン、Ctrl+T、およびタブ バーのダブルクリックで開くもの: ホーム ページ、または現在のタブのフォルダー。Alt+Home は常にホームを開きます。</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>現在のビューをすべてのフォルダーに使用し、各フォルダーに記憶されているビューと並べ替えを破棄します。保存された列は消去されません。</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>既定のビューを復元し、各フォルダーに記憶されているビューと並べ替えを破棄します。</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>各フォルダーのビュー設定を記憶する</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>オン: 各フォルダーで選択したビュー (アイコン、リスト、詳細…) と並べ替えが、再び開いたときに復元されます。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>新しいフォルダー</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>新しいテキスト ドキュメント</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ファイル フォルダー</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>はい(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>いいえ(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>名前の変更</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>ファイル名の拡張子を変更すると、ファイルが使えなくなる可能性があります。</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>変更しますか?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>フォルダー名の変更</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>ファイル名の変更</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>&quot;%1&quot; の名前を &quot;%2&quot; に変更しますか?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>この場所には同じ名前のフォルダーが既にあります。</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>この場所には同じ名前のファイルが既にあります。</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>フォルダーの置換の確認</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>このコピー先には、'%1' という名前のフォルダーが既に含まれています。</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>同じ名前のファイルがある場合は、置き換えるかどうかを確認します。
+
+このフォルダーを、</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>作成日時: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>こちらのフォルダーと結合しますか?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>再試行(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>フォルダーは使用中です</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>ファイルは使用中です</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>フォルダーまたはその中のファイルが別のプログラムで開かれているため、操作を完了できません。</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>フォルダーまたはファイルを閉じてから、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>ファイルが別のプログラムで開かれているため、操作を完了できません。</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>ファイルが %1 で開かれているため、操作を完了できません。</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>ファイルを閉じてから、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>種類: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>サイズ: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>更新日時: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>コピー先フォルダーへのアクセスが拒否されました</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>フォルダーへのアクセスが拒否されました</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>ファイルへのアクセスが拒否されました</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>この操作を実行するにはアクセス許可が必要です</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>ファイル名が長すぎます。</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>項目が見つかりませんでした。項目の場所を確認して、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>この操作を完了するのに十分なディスク領域がありません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>操作を完了できませんでした。</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>新規</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>ファイル名には次の文字は使えません:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>新規 %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>すべての項目の名前が変更されたわけではありません (%2 個中 %1 個)。</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>名前を変更できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>ほか %1 個</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>未実行: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>既に名前が変更された項目は、新しい名前のままになります。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>転送速度のグラフ</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>一時停止中</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>速度: 計算中…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>コピー中</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>移動中</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>リンクを作成中:</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>ごみ箱に移動中</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>削除中</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>復元中</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>属性を変更中:</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>項目を検出中</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% 完了</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>一時停止</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>操作を一時停止</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>簡易表示</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>ごみ箱に移動</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>%2 から %1 する準備中</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%3 から %4 へ %2 を%1</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%3 から %2 を%1</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>名前: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>残り時間:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>残り項目: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>残り項目: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% 完了</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>キャンセルしています - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>一時停止中 - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>一時停止しています - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>一時停止しています…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>再開</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>操作を再開</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>エラー</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>操作を完了できませんでした。</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>ファイルは使用中です</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>ファイルが別のプログラムで開かれているため、操作を完了できません。</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>ファイルを閉じてから、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>アクセス許可が必要です</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>この操作を実行するにはアクセス許可が必要です。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>速度: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>速度: %1 項目/秒</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>速度: %1 項目/秒</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 個の項目</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 分</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 分</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 時間</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 時間</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 と %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>残り時間: 計算中…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>残り時間: 約 %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>読み込み中…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>一覧にないフォルダーがさらにあります (上限 %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>フォルダーを開けませんでした</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>フォルダーが応答しませんでした (タイムアウト)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>ホーム</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>PC</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>デスクトップ</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>ドキュメント</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>ピクチャ</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>ミュージック</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>ビデオ</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>ネットワーク</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ごみ箱</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>場所</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>デバイスとドライブ</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>ネットワークの場所</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>開く(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>新しいタブで開く(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>新しいウィンドウで開く(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>クイック アクセスからピン留めを外す(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>クイック アクセスにピン留めする(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>切断(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>取り出し(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>プロパティ(&amp;R)</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>表示(&amp;V)</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>並べ替え(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>昇順</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>降順</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>グループで表示(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>種類</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(なし)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>最新の情報に更新(&amp;F)</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>貼り付け(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>ネットワークの場所を追加(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>このフォルダーは空です。</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>検索条件に一致する項目はありません。</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>特大アイコン</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>大アイコン</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>中アイコン</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>小アイコン</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>リスト</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>タイル</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>コンテンツ</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>合計サイズ</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>空き領域</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>更新日時</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>作成日時</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>削除日時</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>サイズ</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>種類</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>所有者</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>グループ</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>昇順</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>降順</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>フォルダーを先に</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>隠し項目を最後に</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>大文字と小文字を区別</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>詳細ウィンドウ</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>フォルダーの削除</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>ファイルの削除</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>このフォルダーをごみ箱に移動しますか?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>このファイルをごみ箱に移動しますか?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>このフォルダーを完全に削除しますか?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>このファイルを完全に削除しますか?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>作成日時: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>更新日時: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>種類: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>サイズ: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>元の場所:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>複数の項目の削除</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>これら %1 個の項目をごみ箱に移動しますか?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>これら %1 個の項目を完全に削除しますか?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>ごみ箱内のすべての項目を完全に削除しますか?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>はい(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>いいえ(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>このフォルダーをごみ箱に移動できるかどうか確認できませんでした。完全に削除しますか?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>このファイルをごみ箱に移動できるかどうか確認できませんでした。完全に削除しますか?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>これら %1 個の項目をごみ箱に移動できるかどうか確認できませんでした。完全に削除しますか?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>ごみ箱を空にする</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>このフォルダーはごみ箱に入れるには大きすぎます。
+
+完全に削除しますか?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>このファイルはごみ箱に入れるには大きすぎます。
+
+完全に削除しますか?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>ほか %1 個</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>回答後に項目が変更されたため、削除されませんでした:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>回答後に項目が変更されたため、削除されませんでした:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>削除</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>デスクトップ</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>ドキュメント</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>ピクチャ</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>ミュージック</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>ビデオ</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>ローカルに保存</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>すべてのファイルの種類</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>画像</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>ビデオ</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>フィルター</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>ファイルの種類で絞り込む</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>ホーム</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>最近使用した項目</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>お気に入り</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>共有</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>最近のアクティビティを表示できません</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>最近使ったファイルがここに表示されます。</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>お気に入りがここに表示されます。</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>共有ファイルはまだありません</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>検索条件に一致する項目はありません。</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>最近使ったファイルをここに表示するには、エクスプローラーにアクセス許可が必要です。</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>開いたファイルがここに表示され、すばやくアクセスできます。</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>ファイルを選択して [お気に入りに追加] を選択すると、ここからアクセスできます。</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>ファイルがあなたのアカウントと共有されると、ここからすばやくアクセスできます。</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>フォルダー オプションでプライバシー設定を開く</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>ピン留め済み</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>パス: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>ファイルの場所を開く</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>このファイルのその他の操作を表示</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>表示(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>タイル</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>コンテンツ</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>並べ替え(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>グループで表示(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>最新の情報に更新(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>貼り付け(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>開く(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>新しいタブで開く(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>新しいウィンドウで開く(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>クイック アクセスからピン留めを外す(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>クイック アクセスにピン留めする(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>クイック アクセスから削除(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>パスのコピー(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>コピー(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>プロパティ(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>お気に入りから削除(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>お気に入りに追加(&amp;A)</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>一覧から削除(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>ファイルの場所を開く(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>クイック アクセス</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>アクセス日時</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>アクティビティ</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows アイコンを使う</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>アイコンをダウンロードしています…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>アイコンを検証して適用しています…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>アイコンをダウンロードしています… (%2 個中 %1 個)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent テーマを引き続き使用しています。</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windows アイコンをインターネットからダウンロードします。続行する前にお読みください。</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• これらのアイコンは Microsoft の財産です。このソフトウェアの一部ではなく、このソフトウェアによって配布されるものでもありません。
+• アイコンは、ライセンスを宣言しておらず、このプロジェクトや Microsoft とも無関係なサードパーティのリポジトリ (%1、バージョン %2) からダウンロードされます。
+• 使用は自己責任で、個人使用に限られます。Microsoft の使用条件およびお住まいの国の法律で許可されているかご確認ください。
+• あなたに関する情報は一切送信されません。アイコン ファイルのみがダウンロードされます。
+• いつでも Fluent テーマに戻り、ダウンロードしたアイコンを削除できます。</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Windows アイコンは、確認後にダウンロードされます。</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>ダウンロードしたアイコンを削除</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (既定)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>ダウンロードして使用(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>ダウンロードしたアイコンは検証に失敗したため削除されました (%1)。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>末尾に不要な「%」があります。文字どおりの % には %% を使用してください。</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>ここでは %1 は使用できません。</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 は複数の引数に展開されるため、単独の引数にする必要があります。</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>不明なプレースホルダー %1。</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>プレースホルダー (それぞれ個別の引数になり、シェル テキストにはなりません):
+  %f  最初の項目のパス
+  %F  すべての項目のパス (引数として単独で)
+  %n  最初の項目の名前
+  %N  すべての項目の名前 (引数として単独で)
+      (引数の先頭にある名前は ./name として渡されるため、オプション、コマンド、オプション ファイルとして解釈されることはありません)
+  %d  表示中のフォルダー
+  %p  最初の項目を含むフォルダー
+  %u  最初の項目の URL
+  %U  すべての項目の URL (引数として単独で)
+  %%  文字どおりの %
+フォルダーの背景メニューでは、「項目」はフォルダー自体を指します。</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>パターンが空です。</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>パターンが長すぎます (最大 %1)。</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>制御文字または不可視文字は使用できません。</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>パターン内のアスタリスクが多すぎます (最大 %1)。各 «*» は名前の照合の作業量を増大させます。</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>パターン内の疑問符が多すぎます (最大 %1)。</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>パターン内の «[...]» クラスが多すぎます (最大 %1)。</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>無効な MIME タイプです (例: image/*、text/plain)。</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>プログラムを空にすることはできません。</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>プログラムに null 文字が含まれています。</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>プログラムに制御文字または不可視文字 (たとえば文字方向の文字) が含まれています。動作が隠される可能性があります。</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>シェル テキストが長すぎます。</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>プログラムが長すぎます。</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>プログラムは絶対パス (/usr/bin/x) または名前のみ (x、PATH から検索) にする必要があります。«%1» のような相対パスは現在のフォルダーに依存してしまいます。</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>プログラムにはプレースホルダーを含められません (パスが実行可能ファイルになることはありません)。文字どおりの % には %% を使用してください。</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>引数が多すぎます (最大 %1)。</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>引数 %1 が長すぎます。</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>引数 %1 に null 文字が含まれています。</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>引数 %1 に制御文字または不可視文字 (たとえば文字方向の文字) が含まれています。</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>引数 %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>作業ディレクトリが無効です。</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>作業ディレクトリ: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>作業ディレクトリは絶対パス (または %d か %p で始まるもの) にする必要があります。</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[ターミナル内] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>識別子が無効です (英字、数字、および . _ : - を使用し、最大 %1 文字)。</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>サブメニューだけが子を持てます。</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>識別子 «%1» は標準項目用に予約されています。</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>識別子 «%1» は標準の区切り線用に予約されています。</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>ラベルを空にすることはできません。</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>ラベルが長すぎます (最大 %1)。</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>ラベルには制御文字や不可視文字 (文字方向の文字を含む) は使用できません。</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>ラベル «%1» は標準のメニュー項目と同じです。メニューを使う人が混乱しないよう、別のものを選んでください。</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>アイコン名が長すぎます。</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>テーマ アイコンの名前を使用してください (英字、数字、. _ -)。</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>不明な種類 «%1» (file、folder、drive、background)。</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>種類 «%1» はこのメニューにはありません。</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>パターンが多すぎます (リストごとに最大 %1)。</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>許可された範囲外です。</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>最小値が最大値より大きくなっています。</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>このエントリは (クラシック/モダンの) どのメニューにも表示されません。</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>サブメニューの入れ子が深すぎます (最大 %1 レベル)。</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>標準項目はメニューの最上位にのみ置けます。</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>バージョン %1 は現在のバージョン (%2) ではありません。</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>不明な標準項目 «%1»。</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>標準項目 «%1» が重複しています。</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>識別子 «%1» が重複しています。</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>エントリが多すぎます (最大 %1)。</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>エントリ «%1» は無効です (エディターで修正してください): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>ファイルが大きすぎます (%1 バイト、最大 %2)。</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>無効な JSON (位置 %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>ドキュメントは JSON オブジェクトである必要があります。</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>バージョンなし: 下書き (バージョン 0) として扱います。</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>負でない整数である必要があります。</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>将来のバージョン (%1): このバージョンのアプリケーションは %2 まで対応しています。</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>バージョン %1 のドキュメントを %2 に移行しました。</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>«explorerqt.context-menu» が必要です。</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>必須フィールドです。</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>オブジェクトである必要があります。</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>不明な標準項目 «%1» は無視されました。</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» は標準項目であるため、最上位に戻されました。</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» が重複していたため、コピーは無視されました。</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>識別子 «%1» が重複しているか無効なため、再生成されました。</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>標準項目 «%1» が見つからなかったため、既定の位置に再挿入されました。</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 個の標準項目が見つからなかったため、既定の位置に再挿入されました: %2。</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>項目が選択されていません。</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>項目名が有効な UTF-8 ではないため、コマンドに安全に渡せません。</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>項目はローカル ファイルではありません (%f)。</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>項目はローカル ファイルではありません (%p)。</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>項目に URL がありません (%u)。</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>現在のフォルダーが不明です (%d)。</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>フォルダー名が有効な UTF-8 ではないため、コマンドに安全に渡せません。</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>いずれかの項目の名前が有効な UTF-8 ではないため、コマンドに安全に渡せません。</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>いずれかの項目がローカル ファイルではありません (%F)。</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>いずれかの項目に URL がありません (%U)。</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>ターミナルで実行するには、プログラム «%1» が絶対パスである必要があります。</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>ターミナル エミュレーターが構成されていません (設定 &gt; 詳細)。</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal はコマンドを単一のテキスト (-e) としてしか受け取らないため、ファイル名があると安全ではありません。設定 &gt; 詳細で別のエミュレーター (xterm、konsole、xfce4-terminal、gnome-terminal...) を選んでください。</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» は順序に含まれていなかったため、末尾に追加されました。</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>一部のカスタム エントリのフィルターは、この選択に対して処理が多すぎるため、このメニューでは非表示になりました。</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[終了しました。終了コード %1。Enter キーを押すと閉じます]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>不明なキーです。</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>必須フィールドです。</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>文字列である必要があります。</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>true または false である必要があります。</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>0 から %1 までの整数である必要があります。</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>文字列のリストである必要があります。</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>リストが長すぎます (最大 %1)。</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>オブジェクトである必要があります。</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>不明なコンテキスト «%1» です (classic または modern を使用してください)。</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>シェルで実行: プログラムのテキストは /bin/sh によって解釈されます。</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>エントリが多すぎます (最大 %1)。</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>不明な種類 «%1» です (builtin、custom、submenu、separator)。</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>サブメニューの入れ子が深すぎます (最大 %1 レベル)。</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>リストである必要があります。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>コンテキスト メニューのカスタマイズ</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>構成ファイルに関する警告</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>カスタマイズするメニュー</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>ファイル、フォルダー、ドライブ</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>フォルダーの背景</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>上へ移動(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>エントリを 1 つ上へ移動します (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>下へ移動(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>エントリを 1 つ下へ移動します (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>インデント解除(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>エントリをサブメニューから外に出します (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>インデント(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>エントリを直前のサブメニューの中に入れます (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>エントリを追加(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>コマンド付きの新しいエントリ (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>サブメニューを追加(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>新しいサブメニュー</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>サブエントリを追加(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>選択したサブメニュー内に新しいエントリを作成します</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>区切り線を追加(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>区切り線</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>複製(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>カスタム エントリのコピー (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>削除(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>カスタム エントリを削除します (Delete)。標準項目は削除できません。</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>元に戻す(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>直前の変更を元に戻します (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>やり直し(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>元に戻した変更をやり直します (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>メニュー エントリ</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>コンテキスト メニューのエントリの一覧。錠前マークの付いた項目は標準で、並べ替えのみ可能です。</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>エントリ</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>種類</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>プロパティとプレビュー</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>プロパティ(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>プレビュー対象</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ファイル</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>フォルダー</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>ドライブ</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>選択した項目の数</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>1 個の項目</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>複数の項目 (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>メニュー スタイル</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>クラシック</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>モダン</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>サンプル名</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME タイプはサンプル名の拡張子から決まります。</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>メニューの対象(&amp;M):</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>選択(&amp;S):</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>スタイル(&amp;T):</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>サンプル名(&amp;N):</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>結果のメニュー</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>プレビューは実際のメニューと同じエンジンを使用し、この種類の項目で表示される内容を示します。</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>プレビュー(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>既定値に戻す(&amp;D)…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>出荷時のメニューに戻します (確認が表示されます)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>インポート(&amp;I)…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>JSON ファイルを読み込みます。インポートされる内容を表示し、変更の前に確認します。</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>エクスポート(&amp;X)…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>メニューを JSON ファイルに保存します</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>適用(&amp;A)</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>フォルダー</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>ローカル ディスク</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>現在のフォルダー</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>ラベル</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>エントリのテキスト。ショートカット文字の前に &amp; を付けます。</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>アイコン</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>アイコン テーマ内の名前 (省略可)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>有効(&amp;B) (メニューに表示)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>ラベル(&amp;L):</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>アイコン(&amp;I):</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>コマンド</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>例: /usr/bin/convert または eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>引数 (1 行に 1 つ)</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>1 行に 1 つの引数、例:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+各行が 1 つの引数です (引用符なし、シェルなし)。改行には \n を、バックスラッシュには \\ を使用します。</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>プレースホルダー: %f %F ファイル · %n %N 名前 · %d フォルダー · %p 項目のフォルダー · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>作業フォルダー</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>空 = 表示中のフォルダー、絶対パス、%d、または %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>ターミナルで実行(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>終了を待って失敗を表示(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>オフにすると、プログラムは起動後に切り離されます (ブロックせず、終了エラーも表示されません)。</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>シェルで実行 (危険)(&amp;S)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>[プログラム] フィールドのテキストが /bin/sh スクリプトになり、引数は $1、$2… として渡されます (&quot;$@&quot; を使用してください)。スクリプト内で %f を使ってコマンドを組み立てないでください。</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>警告: シェル モードでは、プログラムのテキストは /bin/sh によって解釈されます。ファイルは常にパラメーター ($1、$@) として渡され、テキスト内には入りません。</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>プログラム(&amp;G):</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>引数(&amp;U):</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>作業フォルダー(&amp;K):</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>表示される場所</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>対象を限定 (名前と MIME タイプ)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>例: *.png; *.jpg; image/*  (空 = すべて)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>; で区切ったパターン。名前 (*.png、report*) または MIME タイプ (image/*、text/plain)。複数の項目を選択した場合、すべてが一致する必要があります。</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>除外 (名前と MIME タイプ)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>例: *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>選択した項目のいずれかがこれらのパターンのいずれかに一致すると、エントリは表示されません。</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>選択する項目の最小数</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>最小なし</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>選択する項目の最大数</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>最大なし</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>クラシック メニュー</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>モダン メニュー</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>種類(&amp;T):</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>対象を限定(&amp;O):</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>除外(&amp;V):</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>最小項目数(&amp;I):</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>最大項目数(&amp;X):</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>メニュー スタイル:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>エントリの問題</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>まだ適用されていない変更を破棄しますか?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>標準項目はメニューの最上位にのみ置けます。</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>エントリはそれ自身の中に移動できません。</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>サブメニューの入れ子が深すぎます (最大 %1 レベル)。</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>新しいエントリ</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>新しいサブエントリ</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (コピー)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>標準項目は削除できません。並べ替えのみ可能です。</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>既定値に戻す</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>すべてのカスタム エントリを削除して、コンテキスト メニューを出荷時の順序に戻しますか? 変更は [適用] 後にのみ有効になり、それまでは元に戻せます。</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>既定のメニューに戻しました (未適用)。</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>適用できません: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>適用を取り消しました。このエディターが読み込んだ後に、メニュー ファイルが別のウィンドウまたはプログラムによって変更されました。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>構成を保存できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>適用しました。すべてのウィンドウで、次のコンテキスト メニューから有効になります。</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>このエディターで開いた後に、コンテキスト メニューのファイルが別のウィンドウまたはプログラムによって変更されました。
+
+今すぐ適用すると、それらの変更は失われます。</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>ファイルから再読み込み (自分の変更を破棄)(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>ここの内容で上書き(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>ファイルから再読み込みしました。このエディター外で行われた変更が読み込まれ、あなたの変更は破棄されました。</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>はい</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>エクスポートできませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>%1 にエクスポートしました</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>メニューのエクスポート</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>何をエクスポートしますか?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>すべて (標準 + カスタム)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>カスタム エントリのみ</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>コンテキスト メニューのエクスポート</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>コンテキスト メニュー (*.json);;すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>コンテキスト メニューのインポート</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>%1 を読み取れませんでした: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: ファイルが大きすぎます (最大 %2 KiB)。</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>インポートが拒否されました</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>ファイル %1 はインポートされませんでした。検証に合格しませんでした。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>パスごとのエラー</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>インポートが拒否されました: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>インポートしました (カスタム エントリは合計 %1 個)。まだ適用されていません。</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>標準のメニュー項目: 並べ替えはできますが、削除や変更はできません。</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  区切り線  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>標準の区切り線: 移動または削除できます。</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>カスタム エントリを削除します (Delete)。</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>一覧でエントリを選択するか、[エントリを追加] を使用してください。</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» は標準のコンテキスト メニュー項目です。移動 (上へ移動、下へ移動、ドラッグ) はできますが、削除、名前の変更、変更はできません。</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>区切り線: エントリのグループ間の線。移動、複製、削除できます。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>適用する前に修正が必要な問題が %n 件あります。最初の問題: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>例</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(その他のシステム項目)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>開く</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>新しいタブで開く</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>新しいウィンドウで開く</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>クイック アクセスにピン留めする</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>テキスト エディターで編集</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>ターミナルで開く</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>プログラムから開く</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>すべて展開…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>ここに展開</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>パスのコピー</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>その他のシステム項目</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>送る</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>新規</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>切り取り</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>貼り付け</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>取り出し</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>元に戻す</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>ショートカットの作成</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>名前の変更</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>プロパティ</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>表示</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>並べ替え</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>グループで表示</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>最新の情報に更新</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>すべて選択</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>隠しファイルを表示</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>ネットワークの場所を追加</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>既定</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>区切り線</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>プログラム «%1» が PATH に見つかりません («.» や空などの相対エントリは無視されます)。</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>プログラム «%1» は絶対パスではありません。相対パスは作業フォルダーに依存してしまいます。</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» が存在しないか、実行可能ではありません。</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>標準エントリ «%1» は計画に含まれていなかったため、末尾に戻されました。</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>コンテキスト メニュー: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>作業フォルダー «%1» が存在しません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>起動できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>コマンドはコード %1 で終了しました。</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>コマンドが中断されました。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>コンテキスト メニューのインポート</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>ファイル: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>警告: このファイルには %n 個のコマンドが含まれています。コマンドはメニューに残り、実行すると、あなたのアクセス許可で実行されます。今は何も実行されませんが、信頼できる人のファイルだけをインポートしてください。以下の一覧を確認してください。</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>インポートされるコマンド</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>場所</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>エントリ</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>コマンド</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[非 ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[長い行] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>各コマンドの全文 (省略はありません。強調表示: 非 ASCII 文字、改行とエスケープ、長い行):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>コマンドの全文</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>これらのコマンドが実行される可能性があることを理解したうえで、インポートします</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>インポート方法</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>結合(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>ファイルのカスタム エントリを既存のものに追加します。標準項目の順序はそのままです。</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>置換(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>ファイルの順序とエントリを使用します。標準項目はメニューに残り、消えることはありません。</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>インポート(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>コマンド %1 個、サブメニュー %2 個、独自の区切り線 %3 個、標準項目 %4 個の位置。</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 個のコマンドがシェルを使用します。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>ファイルはシンボリック リンクのため、使用 (および変更) されません。通常のファイルをここに置いてください。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>ファイルを読み取れませんでした: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>パスが通常のファイルではなく (フォルダー、パイプ、デバイス)、使用されません。</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>ファイルは別のユーザー (uid %1) の所有であるため、管理者であっても使用されません。</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>ファイルは他のユーザーが変更でき、制限することもできませんでした (%1)。</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>ファイルのフォルダーは他のユーザーが変更でき、制限することもできませんでした。</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>コンテキスト メニューのカスタマイズ ファイルを使用できなかったため、既定のメニューを使用しています。復旧できるようファイルは保持されています: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>ファイルが大きすぎます。</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>パスが空です。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>構成フォルダーを作成できませんでした。</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>構成ファイルはシンボリック リンクです。適用するには、削除するか通常のファイルに置き換えてください。</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>構成ファイルのパスが通常のファイルではありません。適用するには削除してください。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>バックアップのために現在のファイルを読み取れませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>現在のファイルのバックアップを作成できませんでした: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>ナビゲーション ウィンドウ</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>ピン留めされた場所、PC、ネットワーク</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>ホーム</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ごみ箱</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>PC</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>ネットワーク</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>デスクトップ</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>ドキュメント</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>ピクチャ</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>ミュージック</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>ビデオ</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 個の項目</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 個の項目を選択</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 個の項目を選択</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>空き領域 %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>折りたたむ(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>展開(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>新しいプロセスで開く(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>新しいタブで開く(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>新しいウィンドウで開く(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>現在のフォルダーをクイック アクセスにピン留めする</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>クイック アクセスからピン留めを外す(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>クイック アクセスにピン留めする</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>クイック アクセスにピン留めする(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>クイック アクセスから削除(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>ターミナルで開く(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>ここに PowerShell ウィンドウを開く(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Microsoft Defender でスキャンする...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>BitLocker を有効にする(&amp;K)</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>アクセスを許可する(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>以前のバージョンに戻す(&amp;V)</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>ライブラリに追加(&amp;I)</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>スタートにピン留めする(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>パスのコピー(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>送る(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>切り取り(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>コピー(&amp;C)</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>削除(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>名前の変更(&amp;M)</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>新規作成(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>プロパティ(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>フォーマット(&amp;M)...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>取り出し(&amp;E)</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>切断(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>管理(&amp;G)</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>ネットワーク ドライブの割り当て(&amp;D)...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>ネットワーク ドライブの切断(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>ネットワークの場所を追加(&amp;L)</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>ごみ箱を空にする(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>既定のライブラリを復元(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>ナビゲーション ウィンドウに表示しない</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>ライブラリを表示(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>すべてのフォルダーを展開(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>現在のフォルダーまで展開(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>フォルダー(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>マウント(&amp;M)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>エクスプローラー</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows は '%1' を見つけられません。スペルを確認して、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>現在、このフォルダーにアクセスするアクセス許可がありません。</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>[続行] をクリックして、このフォルダーへのアクセス権を永続的に取得します。</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>続行</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>ネットワーク エラー</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows は %1 にアクセスできません</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>名前のスペルを確認してください。それでも解決しない場合は、ネットワークに問題がある可能性があります。ネットワークの問題を特定して解決するには、[診断] をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>エラー コード: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>ネットワーク名が見つかりません。</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>ネットワーク パスが見つかりません。</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>診断</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>フォルダーは使用中です</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>フォルダーまたはその中のファイルが別のプログラムで開かれているため、操作を完了できません。</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>フォルダーまたはファイルを閉じてから、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>再試行</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>USB 大容量記憶装置の取り出し中に問題が発生しました</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>このデバイスは現在使用中です。デバイスを使用している可能性のあるプログラム、ウィンドウ、他のタブを閉じてから、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>場所は利用できません</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 にアクセスできません。</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows は '%1' にアクセスできません。</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>詳細を表示</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>詳細を非表示</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>項目の情報を読み取れませんでした。</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>シンボリック リンクには独自のアクセス許可がありません。リンク先ファイルのプロパティを開いてください。</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>フォルダーはプログラムとして実行されません。フォルダーでは、システムの実行権限はフォルダーへのアクセスを意味します (編集…)。</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>通常のファイルのみプログラムとして実行できます。</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>この項目のファイル システムは読み取り専用です。</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>アクセス許可を変更できるのは、所有者または管理者のみです。</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>シンボリック リンクのため、アクセス許可はリンク先ファイルに属します</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>通常のファイルではありません</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>ファイル システムは変更を受け付けましたが、実行権限は適用されませんでした (vfat、ntfs、およびすべてのファイルに固定のモードを使う一部の FUSE ファイル システムでよくあります)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>アクセス許可を変更できませんでした: /proc がマウントされていません (シンボリック リンクをたどらずにファイルを変更するために必要です)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>ファイル名は空にしたり、&quot;/&quot; を含めたりすることはできません。</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>&quot;%1&quot; という名前の項目は、このフォルダーに既にあります。</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>名前を変更できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>はい</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>プロパティ</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ファイル フォルダー</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ファイル</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>ファイルの種類:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>プログラム:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>ディスク上のサイズ:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>更新日時:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>アクセス日時:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>作成日時:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>属性:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>内容:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 個の項目</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 のプロパティ</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>全般</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>セキュリティ</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>適用</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>種類:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>変更…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>場所:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>サイズ:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>読み取り専用</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>隠しファイル</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linux では、項目を隠すかどうかは名前 (ドットで始まる) で決まります。変更するには項目の名前を変更してください。</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>すべて種類が %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>複数の種類</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>すべて %1 内</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>複数の場所</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>計算中…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>属性を変更できるのはローカルの項目のみです。</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 個のファイル</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 個のファイル</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 個のフォルダー</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 個のフォルダー</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(アプリケーションなし)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>実行</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>ファイルをプログラムとして実行できるようにする</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>選択した項目には、プログラムとしての実行の変更を許可するものがありません。</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>オン: 所有者、グループ、およびファイルを読み取れるその他のユーザーも実行できるようになります。オフ: 誰も実行できなくなります。</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+項目の状態が異なります。オンまたはオフにするまで何も変わりません。</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%2 個中 %1 個の項目は変更されません (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>複数の項目を選択しています。所有者、グループ、その他のアクセス許可は 1 項目ずつ編集します。下のオプションは、選択内のすべての通常のファイルに適用されます。</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>オブジェクト名:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>グループ名またはユーザー名:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (所有者)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (グループ)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>その他</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>編集…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>アクセス許可を変更するには、[編集] をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>%1
+のアクセス許可</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>許可</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>拒否</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>上のアクセス許可は、ファイル システムのアクセス ビット (所有者、グループ、その他) です。「拒否」は、ビットが設定されていないことを意味します。</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>読み取り</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>書き込み</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>フォルダーへのアクセス (実行)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>実行</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>所有者</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>グループ</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>アクセス許可の変更</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>&quot;%1&quot; のアクセス許可を %2 から %3 に変更しますか?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>プロパティ</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>値</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>説明</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>タイトル</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>サブタイトル</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>評価</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>タグ</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>コメント</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>イメージ</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>大きさ</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>幅</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>高さ</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>水平方向の解像度</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>垂直方向の解像度</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>ビットの深さ</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>項目の種類</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>フォルダー パス</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>作成日時</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>更新日時</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>アクセス日時</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>サイズ</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>所有者</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>%1 のアクセス許可</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>属性を適用しています</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>項目を数えています…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>キャンセルしても、既に変更された内容は変更されたままです。変更は元に戻されません。</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 個の項目が見つかりました</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 個の項目が見つかりました</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 個中 1 個の項目</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%2 個中 %1 個の項目</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>読み取り専用に設定しています…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>読み取り専用の設定を解除しています…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>操作はキャンセルされました</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>属性は適用されましたが、失敗がありました</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>属性を適用しました</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 個の項目を変更しました</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 個の項目を変更しました</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>失敗 %1 件</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>失敗 %1 件</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 個の項目は既にこの属性を持っていました。</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 個の項目は既にこの属性を持っていました。</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 個のシンボリック リンクはそのままにしました (リンクはたどりません)。</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 個のシンボリック リンクはそのままにしました (リンクはたどりません)。</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 個のフォルダーには入りませんでした (別のマウント ポイント、または %2 階層より深い場所)。</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 個のフォルダーには入りませんでした (別のマウント ポイント、または %2 階層より深い場所)。</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>操作はキャンセルされました。処理済みの項目は変更されたままです。変更は元に戻されません。</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>一部の項目を変更できませんでした。その他の項目は変更されたままです。変更は元に戻されません。</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… ほか %1 個は一覧にありません。</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… ほか %1 個は一覧にありません。</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>失敗:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>入らなかったフォルダー:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>キャンセルしています…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>別のマウント ポイント (入りませんでした)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>%1 階層より深い場所 (入りませんでした)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc がマウントされていません (シンボリック リンクをたどらずにファイルを変更するために必要です)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>ファイル システムは変更を受け付けましたが、適用されませんでした (vfat、ntfs、一部の FUSE マウントでよくあります)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>フォルダーを開けませんでした: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>フォルダーを読み取れませんでした: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>アクセス許可を変更できません (シンボリック リンク)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>属性の変更の確認</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>読み取り専用に設定</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>読み取り専用を解除</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>次の属性の変更を行うことを選択しました:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>この変更をこのフォルダーのみに適用しますか? それとも、すべてのサブフォルダーとファイルにも適用しますか?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>この変更をこのフォルダーのみに適用する</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>この変更をこのフォルダー、サブフォルダー、ファイルに適用する</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>ここにコピー(&amp;C)</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>ここに移動(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>ここにショートカットを作成(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>キャンセル(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>タブを閉じる</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>ほかのタブを閉じる</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>右側のタブを閉じる</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>タブを複製</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>プログラムから開く</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>大アイコン</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>新しいタブ</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>最小化</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>最大化</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>元に戻す</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>データ フォルダー</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>ダウンロードはキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>インターネットに接続できませんでした。接続を確認して、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>ダウンロードに時間がかかりすぎたため、停止されました。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>ファイル %1 はリポジトリに存在しなくなりました。リポジトリはサードパーティのもので、変更または削除された可能性があります。</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>%2 のダウンロード中にサーバーがエラー (%1) を返しました。</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>ダウンロード アドレスが許可リストにないため、拒否されました。</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>サーバーがダウンロードを別のアドレスにリダイレクトしようとしました。安全のため拒否されました。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>ファイル %1 は許可された上限を超えているため、拒否されました。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>ファイル %1 は有効なアイコン (.ico) ではないため、拒否されました。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>ファイル %1 は、このプログラムに固定された検証 (sha256) と一致しないため、拒否されました。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>アイコンをデータ フォルダーに書き込めませんでした。</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>このプログラムのアイコン リストが無効です。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>%1 に移動</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>%1 にコピー</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>%1 にリンクを作成</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>フォルダー &quot;%1&quot; を、それ自身またはそのサブフォルダー内に移動またはコピーすることはできません。</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>ドラッグ アンド ドロップ</translation>
     </message>
 </context>
 </TS>

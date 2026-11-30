@@ -903,7 +903,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>Vis &amp;skjulte</translation>
+        <translation>Skjulte &amp;elementer</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1048,52 +1048,52 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation>S&amp;ynkende</translation>
+        <translation>&amp;Synkende</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>Etter fil&amp;navn</translation>
+        <translation>&amp;Navn</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>Etter &amp;endringstid</translation>
+        <translation>Endrings&amp;dato</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>Etter &amp;opprettelsestid</translation>
+        <translation>Opprettelses&amp;dato</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>Etter &amp;tid slettet</translation>
+        <translation>Slette&amp;tidspunkt</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>Etter fil&amp;type</translation>
+        <translation>T&amp;ype</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>Etter &amp;eier</translation>
+        <translation>&amp;Eier</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>Etter &amp;gruppe</translation>
+        <translation>&amp;Gruppe</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>&amp;Mapper først</translation>
+        <translation>Mapper &amp;først</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>&amp;Skjult sist</translation>
+        <translation>Skjulte &amp;sist</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1128,12 +1128,12 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>&amp;Forskjell på STORE og små bokstaver</translation>
+        <translation>&amp;Skill mellom store og små bokstaver</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>Etter fil&amp;størrelse</translation>
+        <translation>St&amp;ørrelse</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1208,12 +1208,12 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>Vis mini&amp;bilder</translation>
+        <translation>Minia&amp;tyrbilder</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Vis minibilder</translation>
+        <translation>Miniatyrbilder</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1430,7 +1430,7 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Åpne &amp;terminal</translation>
+        <translation>Åpne i &amp;Terminal</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1507,6 +1507,10 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Hovedverktøylinje</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Vis</translation>
     </message>
 </context>
 <context>
@@ -1609,6 +1613,14 @@ venstreklikkes, selv når det ikke er forvalgt filbehandler.</translation>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>Terminalemulator er ikke stilt inn.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>De nedlastede Windows-ikonene bestod ikke verifiseringen og ble slettet. Fluent-temaet er i bruk.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Bruk Windows-ikoner</translation>
     </message>
 </context>
 <context>
@@ -1888,6 +1900,202 @@ They might be useful if those folders are created again.</source>
         <translation>Vil du fjerne innstillinger for ikke-eksisterende mapper?
 De kan være nyttige hvis disse mappene opprettes igjen.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Kunne ikke opprette ZIP-filen</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Programmet zip ble ikke funnet.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Velg lokale elementer fra samme mappe.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Ett av de valgte navnene kan ikke representeres i den lokale prosessen.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Et element finnes allerede på %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Kunne ikke opprette en midlertidig fil i %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Programmet zip ble avsluttet uten å opprette filen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Kunne ikke skrive %1 uten å erstatte et eksisterende element.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Søk i %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Flytt til Papirkurv</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Slett</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Tilbake</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Fremover</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Opp ett nivå</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Oppdater</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>denne mappen</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filtrer filer i denne mappen</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Lokalt filter på navn i denne mappen. For et rekursivt søk, bruk Finn filer i den avanserte menyen.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Ny</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Klipp ut</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopier</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Lim inn</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Gi nytt navn</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Del</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Del (ikke tilgjengelig i denne versjonen)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Sorter</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Visning</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Avansert meny</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Komprimer til ZIP-fil</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Fest til Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Legg til i favoritter</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Filfavoritter er ikke tilgjengelige ennå.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Kopier bane</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Merk alt</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Velg ingen</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Inverter utvalg</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Egenskaper</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Alternativer</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaljer</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Viser eller skjuler detaljruten.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adressefelt</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ekstra store ikoner</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Store ikoner</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Middels store ikoner</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Små ikoner</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Liste</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Fliser</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Innhold</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Se mer</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1920,6 +2128,54 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Automatisk montering og automatisk kjøring av medier er fortsatt systemets ansvar, ikke dette programmets.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Bruk «Ja» som standardknapp i slettebekreftelser</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Av (den trygge standarden): startfokus og Enter-tasten er på «Nei». På: de er på «Ja», som i Windows. Esc, X og Alt+F4 svarer alltid «Nei».</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Ikontema:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hjem</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Denne mappen</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Det +-knappen, Ctrl+T og dobbeltklikk på fanelinjen åpner: Hjem-siden eller mappen i gjeldende fane. Alt+Home åpner alltid Hjem.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Åpne nye faner i:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Bruk systeminnstilling</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Lyst</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Mørkt</translation>
     </message>
 </context>
 <context>
@@ -1995,6 +2251,14 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
             <numerusform>%n valgte elementer</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Denne PC-en</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hjem</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2014,7 +2278,7 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Åpne i ny f&amp;ane</translation>
+        <translation>Åpne i ny fa&amp;ne</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
@@ -2025,7 +2289,7 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Åpne i termina&amp;l</translation>
+        <translation>Åpne i Termina&amp;l</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2625,6 +2889,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>Kan ikke åpnes som Admin.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Filsystemets rot</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Denne PC-en</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Fjern filter</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Klipp ut</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopier</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Gi nytt navn</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Slett</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Skjulte overordnede mapper</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Rull til slutten av banen</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Opprett snarvei</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Kunne ikke opprette snarveien til: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Skrivebord (opprett snarvei)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenter</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Komprimert mappe</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Snarvei</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Åpne</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Åpne &amp;med</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Åpne i ny fa&amp;ne</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Åpne i nytt &amp;vindu</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Åpne i Termina&amp;l</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Pakk &amp;ut alle…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Pakk ut he&amp;r</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>Kli&amp;pp ut</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Kopier</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>L&amp;im inn</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Slett</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Gjenopprett</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Gi nytt &amp;navn</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>E&amp;genskaper</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>N&amp;y</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Løsne fra Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Fest til &amp;Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>Re&amp;diger i tekstredigering</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Åpnes i standard tekstredigering: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopier som &amp;bane</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>Se&amp;nd til</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Opprett &amp;snarvei</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>S&amp;orter etter</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Vis skjulte filer og &amp;mapper</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Merk &amp;alt</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vis</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Oppdater</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Snarvei</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fil</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1-fil</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Velg én enkelt fil for å få mer informasjon og dele skyinnholdet.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementer</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 elementer valgt</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Papirkurv</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Nettverk</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Filplassering</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Endringsdato</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Filmappe</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Størrelse</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Brukt plass</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Ledig plass</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Total størrelse</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Filsystem</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Del</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaljer</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Egenskaper</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Del (ikke tilgjengelig i denne versjonen)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensjoner</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>ja</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>nei</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Oppføring: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SKALL] «Program»-feltet er et skallskript (/bin/sh -c): det tolkes, ikke bare kjøres.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SKALL] «%1» mottar innebygd kode (-c, -e...) og tolker den som et skript.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Skallskript:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Program: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumenter (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ argument %1 har %2 tegn (lang linje): vist i sin helhet nedenfor</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Arbeidsmappe: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(mappen som vises)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+I terminal: %1   Vent til slutt: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Vises for: %1 · menyer: %2%3 · utvalg: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>alle typer</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klassisk</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, moderne</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>moderne</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Bare for: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Aldri for: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Tilsvarende kommandolinje: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hjem</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt er et uavhengig prosjekt, uten tilknytning til, sponsing fra eller godkjenning av Microsoft. «Windows» og «Explorer» er varemerker for Microsoft Corporation, nevnt her bare for å si hvilket utseende dette programmet etterligner.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Det registrerer seg ikke som standardbehandler for mapper, installerer ingen tjenester og starter ikke sammen med økten din.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Versjon</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (i bruk)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Prosjektside</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Opprinnelig prosjekt</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Bibliotek</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows-ikoner</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows-ikonene er ikke en del av ExplorerQt og ligger ikke i noen pakke. «Windows»-temaet i Innstillinger laster dem ned bare til datamaskinen din og bare etter en melding du godtar (omtrent 40 .ico-filer fra et tredjepartslager). I det temaet tegnes alt som ikke er lastet ned med prosjektets egne ikoner, laget for hånd uten å kopiere noe fra Windows; standardtemaet bruker bare Fluent-ikonene.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Hvor denne koden kommer fra</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt er en avledning (fork) av PCManFM-Qt %1, filbehandleren i LXQt-prosjektet, og bruker libfm-qt som bibliotek. PCManFM-Qt ble laget av Hong Jen Yee (PCMan) og vedlikeholdes av LXQt-teamet, med kode fra tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa og mange andre: git-historikken fram til grunnlaget har %2 ulike forfatternavn (se også filen AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Hvor mye som er endret (målt)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>I programkoden (filene .cpp, .h og .ui i pcmanfm/; verktøyet tools/origin_stats.py, git blame -w -M -C, målt ved commit %1 med commit %2 av PCManFM-Qt %3 som grunnlag): i dag er det %4 linjer i %5 filer. %6 % av dem er nye og %7 % kommer fortsatt fra PCManFM-Qt. Sett fra den andre siden er %8 % av de %9 linjene PCManFM-Qt hadde i grunnlaget fortsatt i koden.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>I det som faktisk kompileres (%1 filer, %2 linjer) er %3 % av linjene nye. Det er %4 nye filer, %5 PCManFM-Qt-filer skrevet om i mer enn halvparten, %6 fjernet og %7 urørt. Det er også %8 testfiler (%9 linjer) og %10 CTest-oppføringer; PCManFM-Qt hadde ingen automatiske tester.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Kort sagt: ExplorerQt la til mye mer kode enn den skrev om. Metoden og de nøyaktige tallene står i docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 eller nyere, versjon 2.4.0) brukes som bibliotek, bygd med %1 lokale patcher (+%2 −%3 linjer):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: et valgfritt fremdriftsvindu, slik at ExplorerQt kan vise sitt eget kopieringsvindu.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: samarbeidende pause ved kopiering av en lokal fil.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: datasikkerhet i filoperasjoner (kopiering via en midlertidig fil, ingenting slettes som ikke er vårt, feil vises).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: sidepanelet henger ikke lenger ved oppstart når Papirkurv ikke svarer.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: bibliotekets datafiler finnes ut fra selve .so-filen, slik at pakken kan flyttes.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Brukes også</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) er grunnlaget for grensesnittet. Standardtemaet bruker Fluent System Icons (MIT, Copyright Microsoft), og programmet bygger inn skriften Selawik (SIL OFL 1.1, Microsoft). Sider: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Opprinnelig prosjekt:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Bibliotek:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt er fri programvare: du kan redistribuere den og endre den under vilkårene i GNU General Public License (GPL) utgitt av Free Software Foundation, versjon 2 eller, etter eget valg, en senere versjon (GPL-2.0-or-later), som PCManFM-Qt. Teksten ligger i filen LICENSE og på %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Dette programmet distribueres i håp om at det vil være nyttig, men UTEN NOEN GARANTI; uten engang den underforståtte garantien om SALGBARHET eller EGNETHET FOR ET BESTEMT FORMÅL.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Komponenter</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>basiskode</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>bibliotek, med lokale patcher</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>bibliotek, dynamisk lenket</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>ikoner i standardtemaet</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>innebygd skrift</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>følger med pakkens Qt</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>De fullstendige tekstene og tredjepartsmeldingene står i THIRD_PARTY_NOTICES.md (i pakken, under /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Varemerker</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe og Fluent er varemerker eller navn som tilhører Microsoft Corporation. ExplorerQt er uavhengig og har ingen tilknytning til Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Om ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt-ikon</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Versjon %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Versjon %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>En innebygd filbehandler for Linux med grensesnittet til Filutforsker i Windows 11, bygd med Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Om</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Opprinnelse og anerkjennelser</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Lisenser</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Apper</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Ingen installert app oppgir støtte for denne filtypen.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Vis flere apper</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Velg en app på denne PC-en</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Alltid</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Angi som standard</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Bare én gang</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Velg en standardapp for denne filtypen</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Velg en standardapp for %1-filer</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Velg en app for å åpne disse filene</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Velg en app for å åpne denne filen</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Velg en app for å åpne denne %1-filen</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Velg en app</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Kunne ikke angi standardappen.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Velg en standardapp for %1-filer</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Denne filen har en generell type (%1): å velge en standardapp ville endre appen for alle filer av den typen. Bruk «Bare én gang».</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Gjelder alle filer av typen %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Lokal disk</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Flyttbar disk</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD-stasjon</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Nettverksstasjon</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Frakoblet nettverksstasjon</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 ledig av %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Filsystem</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Stasjonen er ikke lenger tilgjengelig.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Erstatt eller hopp over filer</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Målet har allerede en fil som heter «%1»</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Erstatt filen i målet</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Hopp over denne filen</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Sammenlign informasjon om begge filene</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Det finnes minst %1 fil med samme navn</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Det finnes minst %1 filer med samme navn</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Målet har %1 fil med samme navn</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Målet har %1 filer med samme navn</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Erstatt filene i målet</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Hopp over disse filene</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>La meg avgjøre for hver fil</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Type: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Størrelse: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Endringsdato: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Prøv igjen</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Hopp over</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Færre detaljer</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 kildemapper</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 målmapper</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 filkonflikt</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>%1 filkonflikter totalt</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Hvilke filer vil du beholde?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Hvis du velger begge versjonene, legges det et tall til i navnet på den kopierte filen.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Filer fra</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Filer som allerede er i</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Filer fra %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Filer som allerede er i %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Liste over filkonflikter</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Hopp over %1 filer med samme dato og størrelse</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Fortsett</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Opprettelsesdato: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Tom mappe</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Elementtype: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Type: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Dimensjoner: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Størrelse: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Endringsdato: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Mapper: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Filer: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Lukk</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Mappealternativer</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Generelt</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Visning</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Søk</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Bruk</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Gjenopprett standard</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Åpne Filutforsker for:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Åpne Filutforsker for</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Hjem-mappe</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Sidene Windows Hjem og Denne PC-en er ikke oppstartsalternativer i dette programmet.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Bla gjennom mapper</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Åpne hver mappe i samme vindu</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Åpne hver mappe i sitt eget vindu</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Når et mappeelement åpnes i listen. Adressefeltet, sidepanelet, Åpne i ny fane og Åpne-oppføringen i hurtigmenyen følger ikke dette alternativet.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Klikk på elementer slik</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Enkeltklikk for å åpne et element</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Forsinkelsen for å merke ved pekerhold angis i Innstillinger.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Understrek ikontitler når jeg peker på dem</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Merking ved pekerhold kan konfigureres, men understreking av titler støttes ikke.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Dobbeltklikk for å åpne et element</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Personvern</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Vis ofte brukte mapper</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Vis anbefalinger basert på kontoen</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Anbefalinger fra OneDrive og Microsoft-kontoen er ikke tilgjengelige.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Fjern nylige filer og søk</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Fjerner appens nylige filer og søk. Fjerningen bekreftes når du klikker Bruk eller OK; den påvirker ikke systemets historikk.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Vis antall elementer og ledig plass i statuslinjen</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Viser, sentrert i statuslinjen, antall elementer i mappen og ledig plass på stasjonen den ligger på (for eksempel «9 elementer, 52,5 GB ledig»). Når det er avmerket, viser linjen bare antall elementer, til venstre. Virtuelle mapper, som Denne PC-en, viser ikke ledig plass.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Bruk klassiske hurtigmenyer
+(Windows 10-stil)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Tilpass…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Tilpass hurtigmenyen…
+Endre rekkefølge, legg til oppføringer og underoppføringer med dine egne kommandoer, eksporter og importer.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Tilpass hurtigmenyen</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Åpner den klassiske menyen direkte ved høyreklikk, i stedet for Windows 11-menyen. Gjelder alle åpne vinduer.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Mappevisninger</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Bruk på mapper</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Tilbakestill mapper</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Avanserte innstillinger:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Filer og mapper</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Vis krypterte eller komprimerte NTFS-filer i farger</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Alternativet avhenger av Windows' NTFS-integrasjon.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Vis varsler fra synkroniseringsleverandør</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive og andre Windows-skyleverandører er ikke integrert.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Skjul beskyttede operativsystemfiler</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Beskyttelse av Windows-systemfiler er ikke konfigurert her.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Skjulte filer og mapper</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Vis skjulte filer og mapper</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Ikke vis skjulte filer og mapper</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Angir standard for mapper uten egendefinert visning.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Vis alltid ikoner, aldri miniatyrbilder</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Gjenopprett forrige mappevinduer ved pålogging</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Programmet styrer ikke pålogging; å åpne sine egne faner på nytt er et alternativ i Innstillinger.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Vis Windows-biblioteker</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows-biblioteker er ikke tilgjengelige.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Hvordan søke</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Boksen i linjen filtrerer etter navn bare i gjeldende mappe. Bruk Finn filer (Ctrl+F) for et eget søk.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Bruk Windows Search-indeksen</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Programmet bruker verken Windows Search eller Windows-indekseringen.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Ved søk etter filer (uten indeks)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Søk også i undermapper</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Ta med skjulte filer og mapper</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Søk inni komprimerte filer (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Søket leser ikke inni komprimerte filer.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Søk med Cortana og OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Søket bruker ikke Cortana, OneDrive eller skykontotjenester.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Venter</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Kunne ikke lagre innstillingene. Endringene gjelder bare denne økten; sjekk tillatelsene til konfigurasjonsmappen og prøv Bruk igjen.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Ikontema:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Ikontema</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Går tilbake til Fluent-temaet og sletter de nedlastede Windows-ikonene.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Innstillinger</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Appinnstillinger</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Oppførsel, visning, brukergrensesnitt, miniatyrbilder, volum og de andre avanserte innstillingene i appen.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Åpne Innstillinger…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Åpner Innstillinger-vinduet over dette. Endringer som gjøres her blir ventende til Bruk eller OK.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Vis nylig brukte filer</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Åpne nye faner i:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Åpne nye faner i</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hjem</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Denne mappen</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Det +-knappen, Ctrl+T og dobbeltklikk på fanelinjen åpner: Hjem-siden eller mappen i gjeldende fane. Alt+Home åpner alltid Hjem.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Bruk gjeldende visning for alle mapper og glem visningen og sorteringen som er husket for hver enkelt. Lagrede kolonner slettes ikke.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Gjenoppretter standardvisningen og glemmer visningen og sorteringen som er husket for hver mappe.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Husk visningsinnstillingene for hver mappe</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>På: visningen (Ikoner, Liste, Detaljer…) og sorteringen som er valgt i hver mappe kommer tilbake når den åpnes igjen.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Ny mappe</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Nytt tekstdokument</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Filmappe</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ja</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nei</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Gi nytt navn</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Hvis du endrer filtypen i et filnavn, kan filen bli ubrukelig.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Er du sikker på at du vil endre det?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Gi mappen nytt navn</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Gi filen nytt navn</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Vil du gi «%1» nytt navn til «%2»?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Det finnes allerede en mappe med samme navn på dette stedet.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Det finnes allerede en fil med samme navn på dette stedet.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Bekreft erstatting av mappe</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Dette målet inneholder allerede en mappe som heter «%1».</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Hvis noen filer har samme navn, blir du spurt om du vil erstatte dem.
+
+Vil du likevel slå sammen denne mappen</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Opprettelsesdato: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>med denne?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Prøv igjen</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Mappen er i bruk</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Filen er i bruk</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Handlingen kan ikke fullføres fordi mappen eller en fil i den er åpen i et annet program.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Lukk mappen eller filen og prøv igjen.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Handlingen kan ikke fullføres fordi filen er åpen i et annet program.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Handlingen kan ikke fullføres fordi filen er åpen i %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Lukk filen og prøv igjen.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Type: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Størrelse: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Endringsdato: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Ingen tilgang til målmappen</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Ingen tilgang til mappen</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Ingen tilgang til filen</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Du trenger tillatelse for å utføre denne handlingen</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Filnavnet er for langt.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Elementet ble ikke funnet. Sjekk plasseringen til elementet og prøv igjen.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Det er ikke nok diskplass til å fullføre denne operasjonen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Operasjonen kunne ikke fullføres.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Ny</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Et filnavn kan ikke inneholde noen av disse tegnene:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Ny %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Ikke alle elementer fikk nytt navn (%1 av %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Kunne ikke gi nytt navn: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>og %1 til</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Ikke forsøkt: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Elementer som allerede har fått nytt navn, beholder de nye navnene.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Graf over overføringshastighet</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Satt på pause</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Hastighet: beregner…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Kopierer</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Flytter</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Oppretter lenker til</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Flytter til Papirkurv</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Sletter</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Gjenoppretter</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Endrer attributter for</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Finner elementer</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0 % fullført</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Flere detaljer</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Sett operasjonen på pause</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Færre detaljer</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>flytte til Papirkurv</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>slette</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Forbereder å %1 fra %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 fra %3 til %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 fra %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Navn: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Tid igjen:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Elementer igjen: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Elementer igjen: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1 % fullført</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Avbryter - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>På pause - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Setter på pause - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Setter på pause…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Fortsett</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Fortsett operasjonen</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Feil</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Operasjonen kunne ikke fullføres.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Filen er i bruk</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Handlingen kan ikke fullføres fordi filen er åpen i et annet program.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Lukk filen og prøv igjen.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Du trenger tillatelse</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Du trenger tillatelse for å utføre denne handlingen.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Hastighet: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Hastighet: %1 element/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Hastighet: %1 elementer/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementer</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 sekund</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 sekunder</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 minutt</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 minutter</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 time</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 timer</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 og %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Tid igjen: Beregner…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Tid igjen: Omtrent %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Laster inn…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Flere mapper vises ikke (grense på %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Kunne ikke åpne mappen</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Mappen svarte ikke (tidsavbrudd)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hjem</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Denne PC-en</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Skrivebord</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenter</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Bilder</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musikk</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoer</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Nettverk</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Papirkurv</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Steder</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Enheter og stasjoner</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Nettverksplasseringer</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Åpne</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Åpne i ny &amp;fane</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Åpne i nytt &amp;vindu</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Løsne fra Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Fest til &amp;Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Koble fra</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Løs ut</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>E&amp;genskaper</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vis</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>S&amp;orter etter</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Stigende</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Synkende</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>Gr&amp;upper etter</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Ingen)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;Oppdater</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>L&amp;im inn</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Legg til en nettverks&amp;plassering</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Denne mappen er tom.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Ingen elementer samsvarer med søket.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ekstra store ikoner</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Store ikoner</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Middels store ikoner</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Små ikoner</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Liste</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaljer</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Fliser</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Innhold</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Total størrelse</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Ledig plass</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Endringsdato</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Opprettelsesdato</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Slettedato</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Størrelse</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Eier</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Gruppe</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Stigende</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Synkende</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Mapper først</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Skjulte sist</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Skill mellom store og små bokstaver</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Detaljruten</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Slett mappe</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Slett fil</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Er du sikker på at du vil flytte denne mappen til Papirkurv?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Er du sikker på at du vil flytte denne filen til Papirkurv?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Er du sikker på at du vil slette denne mappen permanent?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Er du sikker på at du vil slette denne filen permanent?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Opprettelsesdato: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Endringsdato: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Type: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Størrelse: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Opprinnelig plassering:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Slett flere elementer</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Er du sikker på at du vil flytte disse %1 elementene til Papirkurv?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Er du sikker på at du vil slette disse %1 elementene permanent?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Er du sikker på at du vil slette alle elementene i Papirkurv permanent?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ja</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nei</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Kunne ikke bekrefte at denne mappen kan flyttes til Papirkurv. Er du sikker på at du vil slette den permanent?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Kunne ikke bekrefte at denne filen kan flyttes til Papirkurv. Er du sikker på at du vil slette den permanent?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Kunne ikke bekrefte at disse %1 elementene kan flyttes til Papirkurv. Er du sikker på at du vil slette dem permanent?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Tøm Papirkurv</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Denne mappen er for stor for Papirkurv.
+
+Vil du slette den permanent?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Denne filen er for stor for Papirkurv.
+
+Vil du slette den permanent?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>og %1 til</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Elementet endret seg etter at du svarte og ble ikke slettet:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Elementene endret seg etter at du svarte og ble ikke slettet:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Slett</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Skrivebord</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenter</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Bilder</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musikk</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoer</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Lagret lokalt</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Alle filtyper</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Bilder</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoer</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filtrer etter filtype</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Hjem</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Nylige</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Favoritter</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Delt</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Kan ikke vise nylig aktivitet</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>De nylige filene dine vises her.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Favorittene dine vises her.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Ingen delte filer ennå</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Ingen elementer samsvarer med søket.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Filutforsker trenger tillatelse til å vise de nylig brukte filene dine her.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Filer du åpner, vises her for rask tilgang.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Velg en fil og velg Legg til i favoritter for å få tilgang til den her.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Når en fil deles med kontoen din, kan du raskt få tilgang til den her.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Åpne personverninnstillinger i Mappealternativer</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Festet</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Bane: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Åpne filplassering</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Se flere handlinger for denne filen</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vis</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Fliser</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Innhold</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Sorter &amp;etter</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Grupper &amp;etter</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Oppdater</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>L&amp;im inn</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Åpne</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Åpne i ny &amp;fane</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Åpne i nytt &amp;vindu</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Løsne fra Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Fest til &amp;Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Fjern fra Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopier som &amp;bane</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopier</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>E&amp;genskaper</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Fjern fra &amp;favoritter</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Legg til i favoritter</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Fjern fra listen</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Åpne &amp;filplassering</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Tilgangsdato</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Aktivitet</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Bruk Windows-ikoner</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Laster ned ikonene…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Verifiserer og tar i bruk ikonene…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Laster ned ikonene… (%1 av %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent-temaet er fortsatt i bruk.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windows-ikonene lastes nå ned fra internett. Les dette før du fortsetter.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Ikonene tilhører Microsoft. De er IKKE en del av denne programvaren og distribueres ikke av den.
+• De lastes ned fra et tredjepartslager (%1, versjon %2) som ikke oppgir noen lisens og ikke har tilknytning til dette prosjektet eller til Microsoft.
+• Du bruker dem på eget ansvar og kun til personlig bruk. Sjekk at dette er tillatt etter Microsofts vilkår og lovene i landet ditt.
+• Ingenting om deg sendes; bare ikonfilene lastes ned.
+• Du kan når som helst gå tilbake til Fluent-temaet og slette de nedlastede ikonene.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Windows-ikonene lastes ned etter at du bekrefter.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Fjern nedlastede ikoner</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (standard)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Last ned og bruk</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>De nedlastede ikonene bestod ikke verifiseringen og ble slettet (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Løs «%» på slutten; bruk %% for en bokstavelig %.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 kan ikke brukes her.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 utvides til flere argumenter og må være et eget argument.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Ukjent plassholder %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Plassholdere (hver blir egne argumenter, aldri skalltekst):
+  %f  bane til det første elementet
+  %F  baner til alle elementer (alene i argumentet)
+  %n  navn på det første elementet
+  %N  navn på alle elementer (alene i argumentet)
+      (et navn i starten av argumentet sendes som ./navn, så det aldri leses som alternativ, kommando eller alternativfil)
+  %d  mappen som vises
+  %p  mappen som inneholder det første elementet
+  %u  URL til det første elementet
+  %U  URL-er til alle elementer (alene i argumentet)
+  %%  en bokstavelig %
+I menyen for mappebakgrunnen er «elementet» selve mappen.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Tomt mønster.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Mønsteret er for langt (maks. %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Kontrolltegn eller usynlige tegn er ikke tillatt.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>For mange stjerner i mønsteret (maks. %1): hver «*» øker arbeidet med å matche navnet.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>For mange spørsmålstegn i mønsteret (maks. %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>For mange «[...]»-klasser i mønsteret (maks. %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Ugyldig MIME-type (eksempler: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Programmet kan ikke være tomt.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Programmet inneholder et nulltegn.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Programmet inneholder et kontrolltegn eller usynlig tegn (for eksempel et tekstretningstegn), som kan skjule hva det gjør.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Skallteksten er for lang.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Programmet er for langt.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Programmet må være en absolutt bane (/usr/bin/x) eller bare navnet (x, slått opp i PATH): en relativ bane som «%1» ville avhenge av gjeldende mappe.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Programmet kan ikke inneholde plassholdere (en bane blir aldri den kjørbare filen); bruk %% for en bokstavelig %.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>For mange argumenter (maks. %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Argument %1 er for langt.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Argument %1 inneholder et nulltegn.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Argument %1 inneholder et kontrolltegn eller usynlig tegn (for eksempel et tekstretningstegn).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argument %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Ugyldig arbeidsmappe.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Arbeidsmappe: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Arbeidsmappen må være en absolutt bane (eller starte med %d eller %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[i terminal] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Ugyldig identifikator (bruk bokstaver, sifre og . _ : -, opptil %1 tegn).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Bare undermenyer har underelementer.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Identifikatoren «%1» er reservert for et standardelement.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Identifikatoren «%1» er reservert for en standardskillelinje.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Etiketten kan ikke være tom.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Etiketten er for lang (maks. %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Kontrolltegn eller usynlige tegn (inkludert tekstretningstegn) er ikke tillatt i etiketten.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Etiketten «%1» er den samme som et standard menyelement; velg en annen for ikke å forvirre dem som bruker menyen.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Ikonnavnet er for langt.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Bruk navnet på et temaikon (bokstaver, sifre, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Ukjent type «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Typen «%1» finnes ikke i denne menyen.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>For mange mønstre (maks. %1 per liste).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Utenfor tillatt område.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Minimum er større enn maksimum.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Oppføringen ville ikke vises i noen meny (klassisk/moderne).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Undermenyer er nøstet for dypt (maks. %1 nivåer).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standardelementer kan bare ligge på rotnivået i menyen.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Versjon %1 er ikke den gjeldende (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Ukjent standardelement «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Standardelementet «%1» er gjentatt.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Duplisert identifikator «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>For mange oppføringer (maks. %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Oppføringen «%1» er deaktivert (rett den i redigeringen): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Filen er for stor (%1 byte; maks. %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Ugyldig JSON (posisjon %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Dokumentet må være et JSON-objekt.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Ingen versjon: behandlet som et utkast (versjon 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Må være et ikke-negativt heltall.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Fremtidig versjon (%1): denne versjonen av programmet forstår opptil %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Dokument i versjon %1 migrert til %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Forventet «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Obligatorisk felt.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Må være et objekt.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Ukjent standardelement «%1» ignorert.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» er et standardelement og ble flyttet tilbake til rotnivået.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» var gjentatt; kopien ble ignorert.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Identifikatoren «%1» er gjentatt eller ugyldig; fornyet.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Standardelementet «%1» manglet og ble satt inn igjen på standardposisjonen.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 standardelementer manglet og ble satt inn igjen på standardposisjonen: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Ingen elementer er valgt.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Elementnavnet er ikke gyldig UTF-8 og kan ikke sendes trygt til kommandoen.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Elementet er ikke en lokal fil (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Elementet er ikke en lokal fil (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Elementet har ingen URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Gjeldende mappe er ukjent (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Mappenavnet er ikke gyldig UTF-8 og kan ikke sendes trygt til kommandoen.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Navnet på ett av elementene er ikke gyldig UTF-8 og kan ikke sendes trygt til kommandoen.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Ett av elementene er ikke en lokal fil (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Ett av elementene har ingen URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Programmet «%1» må være en absolutt bane for å kjøres i terminalen.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Ingen terminalemulator er konfigurert (Innstillinger &gt; Avansert).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal mottar bare kommandoen som én enkelt tekst (-e), noe som ikke er trygt med filnavn. Velg en annen emulator i Innstillinger &gt; Avansert (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» var ikke i rekkefølgen og ble lagt til på slutten.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Filtrene til noen egendefinerte oppføringer krever for mye arbeid for dette utvalget; de ble skjult i denne menyen.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Ferdig, avslutningskode %1. Trykk Enter for å lukke]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Ukjent nøkkel.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Obligatorisk felt.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Må være en streng.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Må være true eller false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Må være et heltall mellom 0 og %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Må være en liste med strenger.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Listen er for lang (maks. %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Må være et objekt.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Ukjent kontekst «%1» (bruk classic eller modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Kjører i skallet: programteksten tolkes av /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>For mange oppføringer (maks. %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Ukjent type «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Undermenyer er nøstet for dypt (maks. %1 nivåer).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Må være en liste.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Tilpass hurtigmenyen</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Advarsler om konfigurasjonsfilen</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Meny som skal tilpasses</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Filer, mapper og stasjoner</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Mappebakgrunn</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Flytt &amp;opp</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Flytter oppføringen én posisjon opp (Alt+Opp)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Flytt &amp;ned</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Flytter oppføringen én posisjon ned (Alt+Ned)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>Reduser inn&amp;rykk</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Tar oppføringen ut av undermenyen (Alt+Venstre)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>Øk &amp;innrykk</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Legger oppføringen inni den forrige undermenyen (Alt+Høyre)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Legg til &amp;oppføring</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Ny oppføring med en kommando (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Legg til under&amp;meny</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Ny undermeny</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Legg til unde&amp;roppføring</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Ny oppføring inni den valgte undermenyen</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Legg til skil&amp;lelinje</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Skillelinje</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>D&amp;upliser</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Kopi av den egendefinerte oppføringen (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>Fje&amp;rn</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Fjerner den egendefinerte oppføringen (Delete). Standardelementer kan ikke fjernes.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Angre</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Angrer siste endring (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Gjør om</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Gjør om den angrede endringen (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Menyoppføringer</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Liste over oppføringene i hurtigmenyen. Elementer med hengelås er standard og kan bare endres i rekkefølge.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Oppføring</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Egenskaper og forhåndsvisning</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Egenskaper</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Forhåndsvisning for</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fil</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Mappe</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Stasjon</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Antall valgte elementer</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Ett element</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Flere elementer (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Menystil</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klassisk</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Moderne</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Eksempelnavn</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME-typen kommer fra filtypen i eksempelnavnet.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Meny for:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Utvalg:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>S&amp;til:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Eksempel&amp;navn:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Resulterende meny</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Forhåndsvisningen bruker samme motor som den virkelige menyen og viser hva som vises for denne typen element.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Forhånds&amp;visning</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Melding</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Gjenopprett &amp;standard…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Går tilbake til fabrikkmenyen (ber om bekreftelse)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Importer…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Leser en JSON-fil. Viser hva som skal importeres og ber om bekreftelse før noen endring.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;ksporter…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Lagrer menyen i en JSON-fil</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Bruk</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>mappe</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Lokal disk</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>gjeldende mappe</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>eksempel.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Etikett</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Tekst for oppføringen. Bruk &amp; foran snarveisbokstaven.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Ikon</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>navn i ikontemaet (valgfritt)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>Akti&amp;vert (vises i menyen)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Etikett:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Ikon:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Kommando</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>f.eks. /usr/bin/convert eller eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumenter, ett per linje</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>ett argument per linje, f.eks.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Hver linje er ett argument (uten anførselstegn, uten skall). Bruk \n for linjeskift og \\ for omvendt skråstrek.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Plassholdere: %f %F fil(er) · %n %N navn · %d mappe · %p elementets mappe · %u %U URL-er · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Arbeidsmappe</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>tom = mappen som vises; absolutt bane, %d eller %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Kjør i &amp;terminal</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Vent til den er ferdig og vis feil</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Når det ikke er avmerket, startes programmet og slippes (det blokkerer ikke, og ingen avslutningsfeil vises).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Kjør i &amp;skallet (farlig)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Teksten i Program-feltet blir et /bin/sh-skript; argumentene kommer som $1, $2… (bruk &quot;$@&quot;). Ikke bygg kommandoer med %f inni skriptet.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Advarsel: i skallmodus tolkes programteksten av /bin/sh. Filene kommer fortsatt som parametere ($1, $@), aldri inni teksten.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;gram:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;umenter:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Arbeids&amp;mappe:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Hvor den vises</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Bare for (navn og MIME-typer)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>f.eks. *.png; *.jpg; image/*  (tom = alle)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Mønstre atskilt med ;. Navn (*.png, rapport*) eller MIME-typer (image/*, text/plain). Når flere elementer er valgt, må alle samsvare.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Aldri for (navn og MIME-typer)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>f.eks. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Hvis noe valgt element samsvarer med ett av disse mønstrene, vises ikke oppføringen.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Minste antall valgte elementer</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>ingen minimum</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Største antall valgte elementer</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>ingen maksimum</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Klassisk meny</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Moderne meny</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Typer:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Bare for:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>Al&amp;dri for:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>M&amp;inste antall:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Ma&amp;ks. antall:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Menystil:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Problemer med oppføringen</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Forkaste endringene som ennå ikke er tatt i bruk?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standardelementer kan bare ligge på rotnivået i menyen.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>En oppføring kan ikke flyttes inn i seg selv.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Undermenyer er nøstet for dypt (maks. %1 nivåer).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Ny oppføring</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Ny underoppføring</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (kopi)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Standardelementer kan ikke fjernes; bare endres i rekkefølge.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Gjenopprett standard</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Fjerne alle egendefinerte oppføringer og gå tilbake til fabrikkrekkefølgen i hurtigmenyen? Endringen trer først i kraft etter Bruk, og kan angres før det.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Standardmenyen er gjenopprettet (ikke tatt i bruk ennå).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Kan ikke bruke: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Bruk avbrutt: menyfilen ble endret av et annet vindu eller program etter at denne redigeringen leste den.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Kunne ikke lagre konfigurasjonen: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Tatt i bruk. Gjelder fra neste hurtigmeny i alle vinduer.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Hurtigmenyfilen ble endret av et annet vindu eller program etter at denne redigeringen åpnet den.
+
+Hvis du bruker nå, går disse endringene tapt.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Last inn på nytt fra filen (forkaster mine endringer)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Overskriv med det som er her</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Lastet inn på nytt fra filen: endringene gjort utenfor denne redigeringen ble lastet inn, og dine ble forkastet.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Nei</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Kunne ikke eksportere: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Eksportert til %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Eksporter meny</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Hva skal eksporteres?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Alt (standard + egendefinert)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Bare egendefinerte oppføringer</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Eksporter hurtigmeny</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Hurtigmeny (*.json);;Alle filer (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importer hurtigmeny</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Kunne ikke lese %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: filen er for stor (maks. %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Import avvist</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Filen %1 ble ikke importert: den besto ikke valideringen. Ingenting ble endret.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Feil etter bane</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Import avvist: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Importert (%1 egendefinerte oppføringer totalt); ikke tatt i bruk ennå.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Standard menyelement: det kan endres i rekkefølge, men ikke fjernes eller endres.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  skillelinje  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Standard skillelinje: den kan flyttes eller fjernes.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Fjerner den egendefinerte oppføringen (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Velg en oppføring i listen, eller bruk Legg til oppføring.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» er et standardelement i hurtigmenyen. Det kan flyttes (Flytt opp, Flytt ned, dra), men ikke fjernes, gis nytt navn eller endres.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Skillelinje: en strek mellom grupper av oppføringer. Den kan flyttes, dupliseres eller fjernes.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n problem å rette før bruk. Første: %1</numerusform><numerusform>%n problemer å rette før bruk. Første: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>eksempel</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(andre systemelementer)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Åpne</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Åpne i ny fane</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Åpne i nytt vindu</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Fest til Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Rediger i tekstredigering</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Åpne i Terminal</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Åpne med</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Pakk ut alle…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Pakk ut her</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Kopier som bane</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Andre systemelementer</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Send til</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Ny</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Klipp ut</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopier</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Lim inn</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Løs ut</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Gjenopprett</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Opprett snarvei</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Slett</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Gi nytt navn</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Egenskaper</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Visning</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Sorter etter</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Grupper etter</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Oppdater</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Merk alt</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Vis skjulte filer</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Legg til en nettverksplassering</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Skillelinje</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Programmet «%1» ble ikke funnet i PATH (relative oppføringer, som «.» eller tomme, ignoreres).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Programmet «%1» er ikke en absolutt bane; en relativ bane ville avhenge av arbeidsmappen.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» finnes ikke eller er ikke kjørbar.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Standardoppføringen «%1» var ikke i planen og ble satt tilbake på slutten.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Hurtigmeny: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Arbeidsmappen «%1» finnes ikke.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Kunne ikke starte: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Kommandoen ble avsluttet med kode %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Kommandoen ble avbrutt.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importer hurtigmeny</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Fil: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>ADVARSEL: denne filen inneholder %n kommando. Den blir værende i menyen og kjører med tillatelsene dine når du utløser den. Ingenting kjøres nå, men importer bare filer fra folk du stoler på. Sjekk listen nedenfor.</numerusform><numerusform>ADVARSEL: denne filen inneholder %n kommandoer. De blir værende i menyen og kjører med tillatelsene dine når du utløser dem. Ingenting kjøres nå, men importer bare filer fra folk du stoler på. Sjekk listen nedenfor.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Kommandoer som blir importert</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Plassering</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Oppføring</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Kommando</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[IKKE-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[LANG LINJE] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Hver kommando i sin helhet (ingenting forkortes; utheves: ikke-ASCII-tegn, linjeskift og escape-sekvenser, lange linjer):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Kommandoer i sin helhet</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Jeg forstår at disse kommandoene kan bli kjørt, og jeg vil importere dem</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Hvordan importere</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Slå sammen</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Legger de egendefinerte oppføringene i filen til de eksisterende. Rekkefølgen på standardelementene forblir som den er.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Erstatt</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Bruker rekkefølgen og oppføringene fra filen. Standardelementene blir i menyen: de forsvinner aldri.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Importer</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 kommando(er), %2 undermeny(er), %3 egen(e) skillelinje(r); posisjon for %4 standardelement(er).</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 kommando(er) bruker skallet.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Filen er en symbolsk lenke og brukes ikke (eller endres); legg en vanlig fil her.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Kunne ikke lese filen: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Banen er ikke en vanlig fil (mappe, rør eller enhet) og brukes ikke.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Filen tilhører en annen bruker (uid %1) og brukes ikke, ikke engang av administratoren.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Filen kan endres av andre brukere og kunne ikke begrenses (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Filens mappe kan endres av andre brukere og kunne ikke begrenses.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Filen for tilpasning av hurtigmenyen kunne ikke brukes; standardmenyen er i bruk. Filen ble beholdt slik at du kan gjenopprette den: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Filen er for stor.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Tom bane.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Kunne ikke opprette konfigurasjonsmappen.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Konfigurasjonsfilen er en symbolsk lenke; fjern den eller bytt den ut med en vanlig fil for å ta i bruk.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Banen til konfigurasjonsfilen er ikke en vanlig fil; fjern den for å ta i bruk.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Kunne ikke lese gjeldende fil for sikkerhetskopien: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Kunne ikke opprette sikkerhetskopi av gjeldende fil: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigasjonsrute</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Festede steder, Denne PC-en og Nettverk</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hjem</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Papirkurv</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Denne PC-en</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Nettverk</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Skrivebord</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenter</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Bilder</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musikk</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoer</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementer</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 element valgt</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 elementer valgt</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 ledig</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>Skj&amp;ul</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>Utvi&amp;d</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Åpne i ny &amp;prosess</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Åpne i ny &amp;fane</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Åpne i nytt &amp;vindu</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Fest gjeldende mappe til Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>Løsne fra &amp;Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Fest til Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Fest til &amp;Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>Fje&amp;rn fra Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Åpne i &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Åpne Power&amp;Shell-vindu her</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Skann med Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Slå på BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Gi &amp;tilgang til</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Gjenopprett &amp;tidligere versjoner</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Ta med i bibliotek</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Fest til &amp;Start</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Kopier &amp;som bane</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>Se&amp;nd til</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>Kli&amp;pp ut</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopier</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Slett</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Gi nytt &amp;navn</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>N&amp;y</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>E&amp;genskaper</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>For&amp;mater...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Løs ut</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Koble fra</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>Ad&amp;ministrer</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Koble til nettverks&amp;stasjon...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Koble fra nettverks&amp;stasjon...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Legg til en nettverks&amp;plassering</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Tøm &amp;Papirkurv</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Gjenopprett standardbiblioteker</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Ikke vis i navigasjonsruten</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Vis &amp;biblioteker</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Utvid &amp;alle mapper</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Utvid til gjeldende &amp;mappe</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mappe</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Monter</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Filutforsker</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows finner ikke «%1». Sjekk stavemåten og prøv igjen.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Du har for øyeblikket ikke tillatelse til å åpne denne mappen.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Klikk Fortsett for å få permanent tilgang til denne mappen.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Fortsett</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Nettverksfeil</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows har ikke tilgang til %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Sjekk stavemåten på navnet. Ellers kan det være et problem med nettverket. Klikk Diagnostiser for å prøve å identifisere og løse nettverksproblemer.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Feilkode: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Finner ikke nettverksnavnet.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Finner ikke nettverksbanen.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnostiser</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Mappen er i bruk</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Handlingen kan ikke fullføres fordi mappen eller en fil i den er åpen i et annet program.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Lukk mappen eller filen og prøv igjen.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Prøv igjen</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problem med å løse ut USB-masselagringsenheten</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Denne enheten er i bruk. Lukk alle programmer, vinduer eller andre faner som kan bruke enheten, og prøv igjen.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Plasseringen er ikke tilgjengelig</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 er ikke tilgjengelig.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows har ikke tilgang til «%1».</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Se detaljer</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Skjul detaljer</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Kunne ikke lese informasjonen om elementet.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>En symbolsk lenke har ingen egne tillatelser: åpne egenskapene til målfilen.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Mapper kjøres ikke som programmer. For en mappe er systemets kjøretillatelse tilgang til den (Rediger…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Bare vanlige filer kan kjøres som program.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Filsystemet til dette elementet er skrivebeskyttet.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Bare eieren eller en administrator kan endre tillatelser.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>det er en symbolsk lenke; tillatelsen tilhører målfilen</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>det er ikke en vanlig fil</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>filsystemet godtok endringen, men tok ikke i bruk kjøretillatelsen (vanlig på vfat, ntfs og noen FUSE-filsystemer, som har én fast modus for alle filer)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>kunne ikke endre tillatelsen: /proc er ikke montert (den trengs for å endre filen uten å følge symbolske lenker)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Filnavnet kan ikke være tomt eller inneholde «/».</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Et element som heter «%1» finnes allerede i denne mappen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Kunne ikke gi nytt navn: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Nei</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Egenskaper</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopier</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Filmappe</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fil</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Filtype:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Åpnes med:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Størrelse på disk:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Endret:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Åpnet:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Opprettet:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Attributter:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Inneholder:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementer</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Egenskaper for %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Generelt</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Sikkerhet</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaljer</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Bruk</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Type:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Endre…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Plassering:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Størrelse:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Skrivebeskyttet</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Skjult</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>I Linux handler skjuling av et element om navnet (som starter med punktum). Gi elementet nytt navn for å endre det.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Alle av typen %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Flere typer</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Alle i %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Flere plasseringer</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Beregner…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Attributter kan bare endres på lokale elementer.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1-fil</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1-filer</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1-mappe</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1-mapper</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(ingen app)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Kjør</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Tillat å kjøre filen som program</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Ingen av de valgte elementene tillater endring av kjøring som program.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Avmerket: eieren, gruppen og andre som kan lese filen, vil også kunne kjøre den. Ikke avmerket: ingen vil kunne kjøre den.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Elementene har ulik tilstand: ingenting endres før du merker av eller fjerner avmerkingen.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 av %2 elementer blir ikke endret (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Flere elementer valgt: tillatelsene for eier, gruppe og andre redigeres ett element om gangen. Alternativet nedenfor gjelder alle vanlige filer i utvalget.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Objektnavn:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Gruppe- eller brukernavn:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (eier)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (gruppe)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Andre</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Rediger…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Klikk Rediger for å endre tillatelser.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Tillatelser for
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Tillat</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Nekt</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Tillatelsene ovenfor er tilgangsbitene i filsystemet (eier, gruppe og andre). «Nekt» betyr at biten ikke er satt.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Les</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Skriv</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Åpne mappe (kjør)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Kjør</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Eier</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Gruppe</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Endre tillatelser</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Endre tillatelsene til «%1» fra %2 til %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Egenskap</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Verdi</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Beskrivelse</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Tittel</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Emne</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Vurdering</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Koder</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Kommentarer</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Bilde</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensjoner</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Bredde</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Høyde</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Horisontal oppløsning</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Vertikal oppløsning</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bitdybde</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Elementtype</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Mappebane</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Opprettelsesdato</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Endringsdato</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Tilgangsdato</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Størrelse</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Attributter</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Eier</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Tillatelser for %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Tar i bruk attributter</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Teller elementer…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Hvis du avbryter, forblir det som allerede er endret endret: endringene angres ikke.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 element funnet</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 elementer funnet</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 av 1 element</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 av %2 elementer</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Angir som skrivebeskyttet…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Fjerner skrivebeskyttelsen…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Operasjonen ble avbrutt</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Attributter tatt i bruk med feil</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Attributter tatt i bruk</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 element endret</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 elementer endret</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 feil</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 feil</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 element hadde allerede dette attributtet.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 elementer hadde allerede dette attributtet.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 symbolsk lenke ble latt være som den er (lenker følges aldri).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 symbolske lenker ble latt være som de er (lenker følges aldri).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 mappe ble ikke åpnet (et annet monteringspunkt eller dypere enn %2 nivåer).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 mapper ble ikke åpnet (et annet monteringspunkt eller dypere enn %2 nivåer).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Operasjonen ble avbrutt. Elementene som allerede er behandlet, forblir endret; endringene angres ikke.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Noen elementer kunne ikke endres. De andre forblir endret; endringene angres ikke.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… og %1 til som ikke er oppført.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… og %1 til som ikke er oppført.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Feil:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Mapper som ikke ble åpnet:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Avbryter…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>et annet monteringspunkt (ikke åpnet)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>dypere enn %1 nivåer (ikke åpnet)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc er ikke montert (den trengs for å endre filen uten å følge symbolske lenker)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>filsystemet godtok endringen, men tok den ikke i bruk (vanlig på vfat, ntfs og noen FUSE-monteringer)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>kunne ikke åpne mappen: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>kunne ikke lese mappen: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>tillatelser kan ikke endres (symbolsk lenke)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Bekreft attributtendringer</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>angi som skrivebeskyttet</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>fjern skrivebeskyttelse</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Du har valgt å gjøre følgende attributtendringer:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Vil du bruke denne endringen bare på denne mappen, eller også på alle undermapper og filer?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Bruk endringene bare på denne mappen</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Bruk endringene på denne mappen, undermapper og filer</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Kopier hit</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Flytt hit</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Opprett &amp;snarveier her</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>A&amp;vbryt</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Lukk fane</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Lukk andre faner</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Lukk faner til høyre</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Dupliser fane</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Åpne med</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaljer</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Store ikoner</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Ny fane</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Minimer</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Maksimer</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Gjenopprett</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>datamappe</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Nedlastingen ble avbrutt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Kunne ikke nå internett. Sjekk tilkoblingen og prøv igjen.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Nedlastingen tok for lang tid og ble stoppet.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Filen %1 finnes ikke lenger i lageret. Lageret tilhører en tredjepart og kan ha blitt endret eller fjernet.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Tjeneren svarte med en feil (%1) under nedlasting av %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Nedlastingsadressen står ikke på den tillatte listen og ble avvist.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Tjeneren prøvde å omdirigere nedlastingen til en annen adresse. Av sikkerhetshensyn ble dette avvist.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Filen %1 er større enn den tillatte grensen og ble avvist.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Filen %1 er ikke et gyldig ikon (.ico) og ble avvist.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Filen %1 samsvarer ikke med verifiseringen (sha256) som er festet i dette programmet, og ble avvist.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Kunne ikke skrive ikonene til datamappen din.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Ikonlisten i dette programmet er ugyldig.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Flytt til %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Kopier til %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Opprett lenke i %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Du kan ikke flytte eller kopiere mappen «%1» inn i seg selv eller inn i en av undermappene.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Dra og slipp</translation>
     </message>
 </context>
 </TS>

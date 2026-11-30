@@ -903,7 +903,7 @@ sunt apăsate stânga, chiar și atunci când nu este managerul de fișiere impl
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>Arătați &amp;Ascunse</translation>
+        <translation>Elemente as&amp;cunse</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1053,47 +1053,47 @@ sunt apăsate stânga, chiar și atunci când nu este managerul de fișiere impl
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>&amp;După Numele Fișierelor</translation>
+        <translation>&amp;Nume</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>După &amp;Timpul Modificării</translation>
+        <translation>Data &amp;modificării</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>După T&amp;impul Creeării</translation>
+        <translation>Data c&amp;reării</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>După Timp&amp;ul Ștergerii</translation>
+        <translation>Ora ș&amp;tergerii</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>După Tipul &amp;Fișierului</translation>
+        <translation>T&amp;ip</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>După &amp;Deținător</translation>
+        <translation>&amp;Proprietar</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>După &amp;Grup</translation>
+        <translation>&amp;Grup</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>&amp;Folderele Primele</translation>
+        <translation>Foldere &amp;primele</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>&amp;Cele Ascune Ultimele</translation>
+        <translation>Ascunse &amp;la sfârșit</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1128,12 +1128,12 @@ sunt apăsate stânga, chiar și atunci când nu este managerul de fișiere impl
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>&amp;Case Sensitive</translation>
+        <translation>Distinge &amp;majusculele</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>După Fișier și &amp;Mărime</translation>
+        <translation>Di&amp;mensiune</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1208,12 +1208,12 @@ sunt apăsate stânga, chiar și atunci când nu este managerul de fișiere impl
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>Arată Pictogr&amp;ame</translation>
+        <translation>&amp;Miniaturi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Arată Pictograme</translation>
+        <translation>Miniaturi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1430,7 +1430,7 @@ sunt apăsate stânga, chiar și atunci când nu este managerul de fișiere impl
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Deschide &amp;Terminal-ul</translation>
+        <translation>Deschidere în &amp;Terminal</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1507,6 +1507,10 @@ sunt apăsate stânga, chiar și atunci când nu este managerul de fișiere impl
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Bara de instrumente Principală</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Afișare</translation>
     </message>
 </context>
 <context>
@@ -1609,6 +1613,14 @@ sunt apăsate stânga, chiar și atunci când nu este managerul de fișiere impl
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>Emulatorul de Terminal nu este setat.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Pictogramele Windows descărcate nu au trecut verificarea și au fost șterse. Se folosește tema Fluent.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Utilizează pictogramele Windows</translation>
     </message>
 </context>
 <context>
@@ -1889,6 +1901,202 @@ They might be useful if those folders are created again.</source>
         <translation>Doriți să ștergeți setările folderelor inexistente?
 Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Nu s-a putut crea fișierul ZIP</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Programul zip nu a fost găsit.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Selectați elemente locale din același folder.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Unul dintre numele selectate nu poate fi reprezentat în procesul local.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Există deja un element la %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Nu s-a putut crea un fișier temporar în %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Programul zip s-a încheiat fără a crea fișierul.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Nu s-a putut scrie %1 fără a înlocui un element existent.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Căutare în %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Mutare în Coșul de reciclare</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ștergere</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Înapoi</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Înainte</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Un nivel mai sus</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Reîmprospătare</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>acest folder</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filtrare fișiere din acest folder</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Filtru local după nume în acest folder. Pentru o căutare recursivă, folosiți Găsire fișiere din meniul avansat.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nou</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Decupare</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiere</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Lipire</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Redenumire</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Partajare</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Partajare (indisponibilă în această versiune)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Sortare</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Vizualizare</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Meniu avansat</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Comprimare în fișier ZIP</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Fixare la Acces rapid</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Adăugare la preferate</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Preferatele de fișiere nu sunt încă disponibile.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Copiere cale</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Selectare totală</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Fără selecție</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Inversare selecție</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Proprietăți</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opțiuni</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalii</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Afișează sau ascunde panoul de detalii.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Bara de adrese</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Pictograme foarte mari</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Pictograme mari</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Pictograme medii</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Pictograme mici</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Listă</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Dale</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Conținut</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Mai multe</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1921,6 +2129,54 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>Deschide lista definită de utilizator</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Montarea automată și rularea automată a mediilor rămân în responsabilitatea sistemului, nu a acestei aplicații.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Folosește „Da” ca buton implicit în confirmările de ștergere</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Dezactivat (valoarea implicită sigură): focalizarea inițială și tasta Enter sunt pe „Nu”. Activat: sunt pe „Da”, ca în Windows. Esc, X și Alt+F4 răspund întotdeauna „Nu”.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Tema pictogramelor:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Acasă</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Acest folder</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Ce deschid butonul +, Ctrl+T și dublu clic pe bara de file: pagina Acasă sau folderul filei curente. Alt+Home deschide întotdeauna Acasă.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Deschide filele noi în:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Temă:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Folosește setarea sistemului</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Luminoasă</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Întunecată</translation>
     </message>
 </context>
 <context>
@@ -1999,6 +2255,14 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
             <numerusform>%n obiecte selectate</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Acest PC</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Acasă</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2019,18 +2283,18 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Deschide într-o filă n&amp;ouă</translation>
+        <translation>Deschidere într-o fi&amp;lă nouă</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>Deschide într-o fereastră no&amp;uă</translation>
+        <translation>Deschidere într-o &amp;fereastră nouă</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Deschide în Termina&amp;l</translation>
+        <translation>Deschidere în Termina&amp;l</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2625,6 +2889,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Rădăcina sistemului de fișiere</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Acest PC</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Ștergere</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Ștergere filtru</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Decupare</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiere</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Redenumire</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ștergere</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Foldere părinte ascunse</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Derulare la sfârșitul căii</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Creare comandă rapidă</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Nu s-a putut crea comanda rapidă către: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Desktop (creare comandă rapidă)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documente</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Folder comprimat</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Comandă rapidă</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Deschidere</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Deschidere c&amp;u</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Deschidere într-o fi&amp;lă nouă</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Deschidere într-o &amp;fereastră nouă</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Deschidere în Termina&amp;l</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>E&amp;xtragere totală…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Extragere ai&amp;ci</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>De&amp;cupare</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Copiere</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Lipire</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Ștergere</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Restabilire</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Re&amp;denumire</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>P&amp;roprietăți</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>N&amp;ou</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Anulare fixare din Acces rapid</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Fixare la &amp;Acces rapid</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>Ed&amp;itare în editorul de text</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Se deschide în editorul de text implicit: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Copiere &amp;ca cale</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>Tri&amp;mitere la</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Creare &amp;comandă rapidă</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>S&amp;ortare după</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Afișare fișiere și fol&amp;dere ascunse</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Selectare &amp;totală</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vizualizare</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>Re&amp;împrospătare</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Comandă rapidă</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fișier</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>Fișier %1</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Selectați un singur fișier pentru a obține mai multe informații și a partaja conținutul său din cloud.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elemente: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Elemente selectate: %1</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Coșul de reciclare</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Rețea</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Locația fișierului</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Data modificării</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Folder de fișiere</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Dimensiune</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Spațiu utilizat</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Spațiu liber</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Dimensiune totală</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Sistem de fișiere</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Partajare</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalii</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Proprietăți</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Partajare (indisponibilă în această versiune)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensiuni</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>da</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>nu</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Intrare: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] câmpul «Program» este un script shell (/bin/sh -c): este interpretat, nu doar rulat.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] «%1» primește cod încorporat (-c, -e...) și îl interpretează ca script.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Script shell:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Program: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumente (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ argumentul %1 are %2 caractere (linie lungă): afișat integral mai jos</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Folder de lucru: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(folderul afișat)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+În terminal: %1   Așteptare până la final: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Apare pentru: %1 · meniuri: %2%3 · selecție: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>toate tipurile</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>clasic</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, modern</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>modern</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Numai pentru: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Niciodată pentru: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Linia de comandă echivalentă: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Acasă</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt este un proiect independent, fără afiliere, sponsorizare sau aprobare din partea Microsoft. „Windows” și „Explorer” sunt mărci comerciale ale Microsoft Corporation, menționate aici doar pentru a spune ce aspect imită acest program.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Nu se înregistrează ca gestionar implicit de foldere, nu instalează servicii și nu pornește odată cu sesiunea.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Versiune</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (în uz)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Pagina proiectului</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Proiectul original</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Bibliotecă</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Pictograme Windows</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Pictogramele Windows nu fac parte din ExplorerQt și nu se află în niciun pachet. Tema „Windows” din Preferințe le descarcă numai pe computerul dvs. și numai după o notificare pe care o acceptați (aproximativ 40 de fișiere .ico dintr-un depozit terț). În acea temă, ce nu a fost descărcat este desenat cu pictogramele proprii ale proiectului, create manual, fără a copia nimic din Windows; tema implicită folosește doar pictogramele Fluent.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>De unde provine acest cod</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt este o derivare (fork) a PCManFM-Qt %1, managerul de fișiere al proiectului LXQt, și folosește libfm-qt ca bibliotecă. PCManFM-Qt a fost creat de Hong Jen Yee (PCMan) și este întreținut de echipa LXQt, cu cod de la tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa și multe alte persoane: istoricul git până la bază înregistrează %2 nume distincte de autori (vedeți și fișierul AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Cât s-a schimbat (măsurat)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>În codul aplicației (fișierele .cpp, .h și .ui din pcmanfm/; instrumentul tools/origin_stats.py, git blame -w -M -C, măsurat la commitul %1, cu commitul %2 din PCManFM-Qt %3 ca bază): astăzi sunt %4 linii în %5 fișiere. %6 % dintre ele sunt noi, iar %7 % provin încă din PCManFM-Qt. Văzut din cealaltă parte, %8 % din cele %9 linii pe care PCManFM-Qt le avea la bază sunt încă în cod.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>În ceea ce se compilează efectiv (%1 fișiere, %2 linii), %3 % dintre linii sunt noi. Există %4 fișiere noi, %5 fișiere PCManFM-Qt rescrise în proporție de peste jumătate, %6 eliminate și %7 neatinse. Există și %8 fișiere de test (%9 linii) și %10 intrări CTest; PCManFM-Qt nu avea teste automate.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Pe scurt: ExplorerQt a adăugat mult mai mult cod decât a rescris. Metoda și cifrele exacte se află în docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 sau ulterioară, versiunea 2.4.0) este folosită ca bibliotecă, compilată cu %1 petice locale (+%2 −%3 linii):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: o fereastră de progres opțională, pentru ca ExplorerQt să își poată afișa propria fereastră de copiere.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: pauză cooperativă la copierea unui fișier local.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: siguranța datelor în operațiile cu fișiere (copiere printr-un fișier temporar, nu se șterge nimic ce nu este al nostru, erorile sunt afișate).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: panoul lateral nu mai se blochează la pornire când Coșul de reciclare nu răspunde.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: fișierele de date ale bibliotecii sunt găsite pornind de la fișierul .so însuși, astfel încât pachetul poate fi mutat.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Folosite de asemenea</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) este baza interfeței. Tema implicită folosește Fluent System Icons (MIT, Copyright Microsoft), iar programul încorporează fontul Selawik (SIL OFL 1.1, Microsoft). Pagini: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Proiectul original:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Biblioteca:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt este software liber: îl puteți redistribui și modifica în conformitate cu termenii Licenței Publice Generale GNU (GPL) publicate de Free Software Foundation, versiunea 2 sau, la alegerea dvs., orice versiune ulterioară (GPL-2.0-or-later), la fel ca PCManFM-Qt. Textul se află în fișierul LICENSE și la %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Acest program este distribuit în speranța că va fi util, dar FĂRĂ NICIO GARANȚIE; nici măcar garanția implicită de COMERCIALIZARE sau de POTRIVIRE PENTRU UN ANUMIT SCOP.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Componente</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>cod de bază</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>bibliotecă, cu petice locale</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>bibliotecă, legată dinamic</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>pictogramele temei implicite</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>font încorporat</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>vine cu Qt din pachet</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Textele complete și notificările terților se află în THIRD_PARTY_NOTICES.md (în pachet, la /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Mărci comerciale</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe și Fluent sunt mărci comerciale sau denumiri ale Microsoft Corporation și îi aparțin. ExplorerQt este independent și nu are nicio afiliere cu Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Despre ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Pictograma ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Versiunea %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Versiunea %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Un manager de fișiere nativ pentru Linux, cu interfața Explorerului de fișiere din Windows 11, construit cu Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Despre</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Origine și mulțumiri</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Licențe</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Aplicații</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Nicio aplicație instalată nu declară suport pentru acest tip de fișier.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Afișați mai multe aplicații</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Alegeți o aplicație de pe computer</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Întotdeauna</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Setați ca implicită</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Doar o dată</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Selectați o aplicație implicită pentru acest tip de fișier</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Selectați o aplicație implicită pentru fișierele %1</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Selectați o aplicație pentru a deschide aceste fișiere</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Selectați o aplicație pentru a deschide acest fișier</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Selectați o aplicație pentru a deschide acest fișier %1</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Alegeți o aplicație</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Nu s-a putut seta aplicația implicită.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Selectați o aplicație implicită pentru fișierele %1</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Acest fișier este de un tip generic (%1): alegerea unei aplicații implicite ar schimba aplicația tuturor fișierelor de acest tip. Folosiți „Doar o dată”.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Se aplică tuturor fișierelor de tipul %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Disc local</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Disc amovibil</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>Unitate CD</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Unitate de rețea</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Unitate de rețea deconectată</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>Liber: %1 din %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Sistem de fișiere</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Unitatea nu mai este disponibilă.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Înlocuire sau omitere fișiere</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Destinația are deja un fișier numit „%1”</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Înlocuiți fișierul din destinație</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Omiteți acest fișier</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Comparați informațiile pentru ambele fișiere</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Există cel puțin %1 fișier cu același nume</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Fișiere cu aceleași nume (cel puțin): %1</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Destinația are %1 fișier cu același nume</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Fișiere cu aceleași nume în destinație: %1</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Înlocuiți fișierele din destinație</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Omiteți aceste fișiere</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Lăsați-mă să decid pentru fiecare fișier</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tip: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Dimensiune: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Data modificării: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Reîncercați</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Omitere</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Mai puține detalii</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>Foldere sursă: %1</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>Foldere destinație: %1</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 conflict de fișiere</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Total conflicte de fișiere: %1</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Ce fișiere doriți să păstrați?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Dacă selectați ambele versiuni, se va adăuga un număr la numele fișierului copiat.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Fișiere din</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Fișiere deja în</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Fișiere din %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Fișiere deja în %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Lista conflictelor de fișiere</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Omiteți fișierele cu aceeași dată și dimensiune (%1)</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Continuare</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Data creării: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Folder gol</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Tip element: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tip: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Dimensiuni: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Dimensiune: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Data modificării: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Foldere: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Fișiere: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Închidere</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Opțiuni folder</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Vizualizare</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Căutare</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Aplicare</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Restabilire valori implicite</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Deschide Explorerul de fișiere la:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Deschide Explorerul de fișiere la</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Folderul de acasă</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Paginile Acasă din Windows și Acest PC nu sunt opțiuni de pornire în această aplicație.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Răsfoire foldere</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Deschide fiecare folder în aceeași fereastră</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Deschide fiecare folder în propria fereastră</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>La deschiderea unui element de tip folder din listă. Bara de adrese, bara laterală, Deschidere într-o filă nouă și elementul Deschidere din meniul contextual nu urmează această opțiune.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Clic pe elemente după cum urmează</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Clic simplu pentru a deschide un element</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Întârzierea pentru selectarea la trecerea cursorului se setează în Preferințe.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Subliniază titlurile pictogramelor când indic spre ele</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Selectarea la trecerea cursorului poate fi configurată, dar sublinierea titlurilor nu este acceptată.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Dublu clic pentru a deschide un element</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Confidențialitate</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Afișează folderele utilizate frecvent</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Afișează recomandări bazate pe cont</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Recomandările OneDrive și ale contului Microsoft nu sunt disponibile.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Ștergeți fișierele și căutările recente</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Ștergere</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Șterge fișierele și căutările recente ale aplicației. Ștergerea este confirmată când faceți clic pe Aplicare sau OK; nu afectează istoricul sistemului.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Afișează numărul de elemente și spațiul liber în bara de stare</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Afișează, centrat în bara de stare, numărul de elemente din folder și spațiul liber al unității pe care se află (de exemplu, „9 elemente, 52,5 GB liberi”). Când este debifat, bara afișează doar numărul de elemente, în stânga. Folderele virtuale, precum Acest PC, nu afișează spațiul liber.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Utilizează meniuri contextuale clasice
+(stil Windows 10)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Particularizare…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Particularizare meniu contextual…
+Reordonați, adăugați intrări și subintrări cu propriile comenzi, exportați și importați.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Particularizare meniu contextual</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Deschide direct meniul clasic la clic dreapta, în loc de meniul Windows 11. Se aplică tuturor ferestrelor deschise.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Vizualizări folder</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Aplicare la foldere</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Resetare foldere</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Setări avansate:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Fișiere și foldere</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Afișează în culori fișierele NTFS criptate sau comprimate</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Opțiunea depinde de integrarea NTFS din Windows.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Afișează notificările furnizorului de sincronizare</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive și ceilalți furnizori cloud Windows nu sunt integrați.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Ascunde fișierele de sistem de operare protejate</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Protecția fișierelor de sistem Windows nu este configurată aici.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Fișiere și foldere ascunse</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Afișează fișierele și folderele ascunse</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Nu afișa fișierele și folderele ascunse</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Stabilește valoarea implicită pentru folderele fără o vizualizare personalizată.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Afișează întotdeauna pictograme, niciodată miniaturi</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Restabilește ferestrele de foldere anterioare la conectare</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Aplicația nu controlează conectarea; redeschiderea propriilor file este o opțiune în Preferințe.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Afișează bibliotecile Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Bibliotecile Windows nu sunt disponibile.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Cum se caută</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Caseta din bară filtrează după nume doar în folderul curent. Folosiți Găsire fișiere (Ctrl+F) pentru o căutare separată.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Utilizează indexul Windows Search</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Aplicația nu folosește nici Windows Search, nici indexatorul Windows.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>La căutarea fișierelor (fără index)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Caută și în subfoldere</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Include fișierele și folderele ascunse</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Caută în interiorul fișierelor comprimate (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Căutarea nu citește în interiorul fișierelor comprimate.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Caută cu Cortana și OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Căutarea nu folosește Cortana, OneDrive sau servicii de conturi cloud.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>În așteptare</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Nu s-au putut salva setările. Modificările se aplică doar acestei sesiuni; verificați permisiunile folderului de configurare și încercați din nou Aplicare.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Tema pictogramelor:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Tema pictogramelor</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Revine la tema Fluent și șterge pictogramele Windows descărcate.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Preferințe</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Preferințele aplicației</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Comportament, afișare, interfața cu utilizatorul, miniaturi, volum și celelalte setări avansate ale aplicației.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Deschide Preferințele…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Deschide fereastra Preferințe peste aceasta. Modificările făcute aici rămân în așteptare până la Aplicare sau OK.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Afișează fișierele utilizate recent</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Deschide filele noi în:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Deschide filele noi în</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Acasă</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Acest folder</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Ce deschid butonul +, Ctrl+T și dublu clic pe bara de file: pagina Acasă sau folderul filei curente. Alt+Home deschide întotdeauna Acasă.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Folosește vizualizarea curentă pentru toate folderele și uită vizualizarea și sortarea memorate pentru fiecare. Nu șterge coloanele salvate.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Restabilește vizualizarea implicită și uită vizualizarea și sortarea memorate pentru fiecare folder.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Memorează setările de vizualizare ale fiecărui folder</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Activat: vizualizarea (Pictograme, Listă, Detalii…) și sortarea alese în fiecare folder revin când acesta este deschis din nou.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Folder nou</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Document text nou</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Folder de fișiere</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Da</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nu</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Redenumire</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Dacă schimbați extensia unui nume de fișier, este posibil ca fișierul să devină inutilizabil.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Sigur doriți să îl modificați?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Redenumire folder</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Redenumire fișier</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Doriți să redenumiți „%1” în „%2”?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Există deja un folder cu același nume în această locație.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Există deja un fișier cu același nume în această locație.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Confirmare înlocuire folder</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Această destinație conține deja un folder numit „%1”.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Dacă vreun fișier are același nume, veți fi întrebat dacă doriți să îl înlocuiți.
+
+Doriți totuși să îmbinați acest folder</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Data creării: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>cu acesta?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Reîncercați</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Folder în uz</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Fișier în uz</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Acțiunea nu poate fi finalizată deoarece folderul sau un fișier din el este deschis în alt program.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Închideți folderul sau fișierul și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Acțiunea nu poate fi finalizată deoarece fișierul este deschis în alt program.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Acțiunea nu poate fi finalizată deoarece fișierul este deschis în %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Închideți fișierul și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tip: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Dimensiune: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Data modificării: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Acces refuzat la folderul de destinație</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Acces refuzat la folder</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Acces refuzat la fișier</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Aveți nevoie de permisiune pentru a efectua această acțiune</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Numele fișierului este prea lung.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Elementul nu a fost găsit. Verificați locația elementului și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Nu există suficient spațiu pe disc pentru a finaliza această operațiune.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Operațiunea nu a putut fi finalizată.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nou</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Un nume de fișier nu poate conține niciunul dintre următoarele caractere:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>%1 nou</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Nu toate elementele au fost redenumite (%1 din %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Nu s-a putut redenumi: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>și încă %1</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Neîncercat: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Elementele care au fost deja redenumite își păstrează noile nume.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Grafic viteză de transfer</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Întrerupt</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Viteză: se calculează…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Se copiază</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Se mută</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Se creează legături către</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Se trimite în Coșul de reciclare</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Se șterge</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Se restabilește</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Se modifică atributele pentru</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Se descoperă elemente</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% finalizat</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Mai multe detalii</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Pauză</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Întrerupeți operațiunea</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Mai puține detalii</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>trimiteți în Coșul de reciclare</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>ștergeți</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Se pregătește: %1 din %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 din %3 în %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 din %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Nume: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Timp rămas:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Elemente rămase: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Elemente rămase: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% finalizat</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Se anulează - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Întrerupt - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Se întrerupe - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Se întrerupe…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Reluare</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Reluați operațiunea</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Eroare</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Operațiunea nu a putut fi finalizată.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Fișier în uz</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Acțiunea nu poate fi finalizată deoarece fișierul este deschis în alt program.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Închideți fișierul și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Aveți nevoie de permisiune</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Aveți nevoie de permisiune pentru a efectua această acțiune.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Viteză: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Viteză: %1 elem./s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Viteză: %1 elem./s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elemente: %1</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 h</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 h</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 și %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Timp rămas: se calculează…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Timp rămas: aproximativ %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Se încarcă…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Alte foldere nu sunt afișate (limită: %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Nu s-a putut deschide folderul</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Folderul nu a răspuns (timp expirat)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Acasă</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Acest PC</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documente</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Imagini</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muzică</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoclipuri</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Rețea</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Coșul de reciclare</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Locații</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Dispozitive și unități</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Locații de rețea</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Deschidere</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Deschidere într-o &amp;filă nouă</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Deschidere într-o &amp;fereastră nouă</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Anulare fixare din Acces rapid</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Fixare la &amp;Acces rapid</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Deconectare</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Scoatere</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>P&amp;roprietăți</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vizualizare</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>S&amp;ortare după</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Ascendent</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Descendent</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;Grupare după</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Niciunul)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>Re&amp;împrospătare</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Lipire</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Adăugare &amp;locație de rețea</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Acest folder este gol.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Niciun element nu corespunde căutării.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Pictograme foarte mari</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Pictograme mari</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Pictograme medii</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Pictograme mici</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Listă</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalii</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Dale</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Conținut</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nume</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Dimensiune totală</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Spațiu liber</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Nume</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Data modificării</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Data creării</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Data ștergerii</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Dimensiune</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Proprietar</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grup</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Ascendent</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Descendent</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Foldere primele</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Ascunse la sfârșit</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Distinge majusculele</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Panou de detalii</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Ștergere folder</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Ștergere fișier</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Sigur doriți să mutați acest folder în Coșul de reciclare?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Sigur doriți să mutați acest fișier în Coșul de reciclare?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Sigur doriți să ștergeți definitiv acest folder?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Sigur doriți să ștergeți definitiv acest fișier?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Data creării: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Data modificării: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tip: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Dimensiune: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Locația inițială:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Ștergere mai multe elemente</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Sigur doriți să mutați în Coșul de reciclare elementele selectate (%1)?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Sigur doriți să ștergeți definitiv elementele selectate (%1)?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Sigur doriți să ștergeți definitiv toate elementele din Coșul de reciclare?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Da</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nu</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Nu s-a putut verifica dacă acest folder poate fi mutat în Coșul de reciclare. Sigur doriți să îl ștergeți definitiv?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Nu s-a putut verifica dacă acest fișier poate fi mutat în Coșul de reciclare. Sigur doriți să îl ștergeți definitiv?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Nu s-a putut verifica dacă elementele selectate (%1) pot fi mutate în Coșul de reciclare. Sigur doriți să le ștergeți definitiv?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Golire Coș de reciclare</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Acest folder este prea mare pentru Coșul de reciclare.
+
+Doriți să îl ștergeți definitiv?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Acest fișier este prea mare pentru Coșul de reciclare.
+
+Doriți să îl ștergeți definitiv?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>și încă %1</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Elementul s-a modificat după răspunsul dvs. și nu a fost șters:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Elementele s-au modificat după răspunsul dvs. și nu au fost șterse:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ștergere</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documente</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Imagini</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muzică</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoclipuri</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Stocat local</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Toate tipurile de fișiere</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Imagini</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoclipuri</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filtrare</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filtrare după tipul de fișier</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Acasă</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Recente</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Preferate</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Partajate</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Nu se poate afișa activitatea recentă</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Fișierele dvs. recente vor apărea aici.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Preferatele dvs. vor apărea aici.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Încă nu există fișiere partajate</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Niciun element nu corespunde căutării.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Explorerul de fișiere are nevoie de permisiune pentru a afișa aici fișierele utilizate recent.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Fișierele pe care le deschideți vor apărea aici pentru acces rapid.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Selectați un fișier și alegeți Adăugare la Preferate pentru a-l accesa aici.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Când un fișier este partajat cu contul dvs., îl veți putea accesa rapid aici.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Deschideți setările de confidențialitate din Opțiuni folder</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Fixate</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Cale: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Deschidere locație fișier</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Vedeți mai multe acțiuni pentru acest fișier</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vizualizare</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Dale</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Conținut</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Sortare &amp;după</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Grupare &amp;după</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Reîmprospătare</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Lipire</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Deschidere</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Deschidere într-o &amp;filă nouă</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Deschidere într-o &amp;fereastră nouă</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Anulare fixare din Acces rapid</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Fixare la &amp;Acces rapid</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Eliminare din Acces rapid</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Copiere ca &amp;cale</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Copiere</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>P&amp;roprietăți</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Eliminare din &amp;Preferate</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Adăugare la Preferate</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Eliminare din listă</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Deschidere &amp;locație fișier</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Acces rapid</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nume</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Data accesării</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Activitate</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Utilizează pictogramele Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Se descarcă pictogramele…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Se verifică și se aplică pictogramele…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Se descarcă pictogramele… (%1 din %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Tema Fluent este în continuare în uz.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Pictogramele Windows vor fi descărcate acum de pe internet. Citiți aceasta înainte de a continua.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Pictogramele sunt proprietatea Microsoft. NU fac parte din acest software și nu sunt distribuite de acesta.
+• Vor fi descărcate dintr-un depozit terț (%1, versiunea %2) care nu declară nicio licență și nu are legătură cu acest proiect sau cu Microsoft.
+• Le folosiți pe propriul risc și doar în scop personal. Verificați dacă acest lucru este permis de termenii Microsoft și de legea țării dvs.
+• Nu se trimite nimic despre dvs.; se descarcă doar fișierele de pictograme.
+• Puteți reveni la tema Fluent și șterge pictogramele descărcate oricând doriți.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Pictogramele Windows sunt descărcate după ce confirmați.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Eliminare pictograme descărcate</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (implicit)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Descărcare și utilizare</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Pictogramele descărcate nu au trecut verificarea și au fost șterse (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>«%» rătăcit la sfârșit; folosiți %% pentru un % literal.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 nu poate fi folosit aici.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 se extinde în mai multe argumente și trebuie să fie un argument de sine stătător.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Substituent necunoscut %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Substituenți (fiecare devine argumente separate, niciodată text de shell):
+  %f  calea primului element
+  %F  căile tuturor elementelor (singure în argument)
+  %n  numele primului element
+  %N  numele tuturor elementelor (singure în argument)
+      (un nume la începutul argumentului este transmis ca ./nume, deci nu este citit niciodată ca opțiune, comandă sau fișier de opțiuni)
+  %d  folderul afișat
+  %p  folderul care conține primul element
+  %u  URL-ul primului element
+  %U  URL-urile tuturor elementelor (singure în argument)
+  %%  un % literal
+În meniul fundalului folderului, „elementul” este folderul însuși.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Model gol.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Model prea lung (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Caracterele de control sau invizibile nu sunt permise.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Prea multe asteriscuri în model (maximum %1): fiecare «*» multiplică efortul de potrivire a numelui.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Prea multe semne de întrebare în model (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Prea multe clase «[...]» în model (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Tip MIME nevalid (exemple: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Programul nu poate fi gol.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Programul conține un caracter nul.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Programul conține un caracter de control sau invizibil (de exemplu, unul de direcție a textului), care ar putea ascunde ce face.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Textul shell este prea lung.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Programul este prea lung.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Programul trebuie să fie o cale absolută (/usr/bin/x) sau doar numele (x, căutat în PATH): o cale relativă precum «%1» ar depinde de folderul curent.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Programul nu poate conține substituenți (o cale nu devine niciodată executabilul); folosiți %% pentru un % literal.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Prea multe argumente (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Argumentul %1 este prea lung.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Argumentul %1 conține un caracter nul.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Argumentul %1 conține un caracter de control sau invizibil (de exemplu, unul de direcție a textului).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argumentul %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Director de lucru nevalid.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Director de lucru: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Directorul de lucru trebuie să fie o cale absolută (sau să înceapă cu %d ori %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[în terminal] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Identificator nevalid (folosiți litere, cifre și . _ : -, până la %1 caractere).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Numai submeniurile au elemente copil.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Identificatorul «%1» este rezervat pentru un element standard.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Identificatorul «%1» este rezervat pentru un separator standard.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Eticheta nu poate fi goală.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Etichetă prea lungă (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Caracterele de control sau invizibile (inclusiv cele de direcție a textului) nu sunt permise în etichetă.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Eticheta «%1» este la fel cu a unui element de meniu standard; alegeți alta pentru a nu deruta persoanele care folosesc meniul.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Numele pictogramei este prea lung.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Folosiți numele unei pictograme din temă (litere, cifre, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Tip necunoscut «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Tipul «%1» nu există în acest meniu.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Prea multe modele (maximum %1 pe listă).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>În afara intervalului permis.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Minimul este mai mare decât maximul.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Intrarea nu ar apărea în niciun meniu (clasic/modern).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submeniuri imbricate prea adânc (maximum %1 niveluri).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Elementele standard pot fi doar la nivelul rădăcină al meniului.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Versiunea %1 nu este cea curentă (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Element standard necunoscut «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Element standard «%1» repetat.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Identificator duplicat «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Prea multe intrări (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Intrarea «%1» este dezactivată (corectați-o în editor): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Fișier prea mare (%1 octeți; maximum %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>JSON nevalid (poziția %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Documentul trebuie să fie un obiect JSON.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Fără versiune: tratat ca ciornă (versiunea 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Trebuie să fie un număr întreg nenegativ.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Versiune viitoare (%1): această versiune a aplicației înțelege până la %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Documentul versiunii %1 a fost migrat la %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Se aștepta «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Câmp obligatoriu.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Trebuie să fie un obiect.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Elementul standard necunoscut «%1» a fost ignorat.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» este un element standard și a revenit la nivelul rădăcină.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» era repetat; copia a fost ignorată.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Identificatorul «%1» este repetat sau nevalid; a fost reînnoit.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Elementul standard «%1» lipsea și a fost reinserat în poziția sa implicită.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>Elemente standard lipsă (%1) au fost reinserate în poziția lor implicită: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Niciun element nu este selectat.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Numele elementului nu este UTF-8 valid și nu poate fi transmis în siguranță comenzii.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Elementul nu este un fișier local (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Elementul nu este un fișier local (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Elementul nu are URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Folderul curent este necunoscut (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Numele folderului nu este UTF-8 valid și nu poate fi transmis în siguranță comenzii.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Numele unuia dintre elemente nu este UTF-8 valid și nu poate fi transmis în siguranță comenzii.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Unul dintre elemente nu este un fișier local (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Unul dintre elemente nu are URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Programul «%1» trebuie să fie o cale absolută pentru a rula în terminal.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Nu este configurat niciun emulator de terminal (Preferințe &gt; Avansat).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal primește comanda doar ca un singur text (-e), ceea ce nu este sigur cu nume de fișiere. Alegeți alt emulator în Preferințe &gt; Avansat (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» nu era în ordine și a fost adăugat la sfârșit.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Filtrele unor intrări personalizate necesită prea mult efort pentru această selecție; au fost ascunse în acest meniu.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Terminat, cod de ieșire %1. Apăsați Enter pentru a închide]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Cheie necunoscută.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Câmp obligatoriu.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Trebuie să fie un șir de caractere.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Trebuie să fie true sau false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Trebuie să fie un număr întreg între 0 și %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Trebuie să fie o listă de șiruri de caractere.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Listă prea lungă (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Trebuie să fie un obiect.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Context necunoscut «%1» (folosiți classic sau modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Rulează în shell: textul programului este interpretat de /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Prea multe intrări (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Tip necunoscut «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submeniuri imbricate prea adânc (maximum %1 niveluri).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Trebuie să fie o listă.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Particularizare meniu contextual</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Avertismente despre fișierul de configurare</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Meniu de particularizat</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Fișiere, foldere și unități</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Fundalul folderului</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Mutare în s&amp;us</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Mută intrarea o poziție mai sus (Alt+Sus)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Mutare în &amp;jos</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Mută intrarea o poziție mai jos (Alt+Jos)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>Reducere &amp;indentare</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Scoate intrarea din submeniu (Alt+Stânga)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>Creștere i&amp;ndentare</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Pune intrarea în submeniul anterior (Alt+Dreapta)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Adăugare &amp;intrare</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Intrare nouă cu o comandă (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Adăugare sub&amp;meniu</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Submeniu nou</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Adăugare su&amp;bintrare</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Intrare nouă în submeniul selectat</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Adăugare sepa&amp;rator</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Linie de separare</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>D&amp;uplicare</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Copie a intrării personalizate (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>Eli&amp;minare</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Elimină intrarea personalizată (Delete). Elementele standard nu pot fi eliminate.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Anulare</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Anulează ultima modificare (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>Re&amp;facere</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Refă modificarea anulată (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Intrări de meniu</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Lista intrărilor din meniul contextual. Elementele cu lacăt sunt standard și pot fi doar reordonate.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Intrare</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Proprietăți și previzualizare</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Proprietăți</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Previzualizare pentru</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fișier</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Unitate</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Numărul de elemente selectate</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Un element</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Mai multe elemente (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Stilul meniului</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Clasic</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Nume exemplu</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>Tipul MIME provine din extensia numelui exemplu.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Meniul pentru:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Selecție:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>S&amp;til:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>&amp;Nume exemplu:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Meniul rezultat</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Previzualizarea folosește același motor ca meniul real și arată ce apare pentru acest fel de element.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Pre&amp;vizualizare</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Restabilire valori &amp;implicite…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Revine la meniul din fabrică (cere confirmare)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Import…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Citește un fișier JSON. Arată ce va fi importat și cere confirmare înainte de orice modificare.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;xport…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Salvează meniul într-un fișier JSON</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Aplicare</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>folder</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Disc local</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>folderul curent</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>exemplu.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Etichetă</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Textul intrării. Folosiți &amp; înaintea literei de acces rapid.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Pictogramă</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>nume din tema de pictograme (opțional)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>Acti&amp;vată (apare în meniu)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Etichetă:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Pictogramă:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Comandă</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>ex. /usr/bin/convert sau eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumente, câte unul pe linie</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>câte un argument pe linie, ex.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Fiecare linie este un argument (fără ghilimele, fără shell). Folosiți \n pentru o linie nouă și \\ pentru o bară oblică inversă.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Substituenți: %f %F fișier(e) · %n %N nume · %d folder · %p folderul elementului · %u %U URL-uri · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Folder de lucru</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>gol = folderul afișat; cale absolută, %d sau %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Rulare în &amp;terminal</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Așteaptă finalizarea și afișează erorile</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Când este debifat, programul este pornit și lăsat să ruleze (nu blochează și nu apare nicio eroare de ieșire).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Rulare în &amp;shell (periculos)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Textul câmpului Program devine un script /bin/sh; argumentele ajung ca $1, $2… (folosiți &quot;$@&quot;). Nu construiți comenzi cu %f în interiorul scriptului.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Avertisment: în modul shell, textul programului este interpretat de /bin/sh. Fișierele ajung în continuare ca parametri ($1, $@), niciodată în interiorul textului.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;gram:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;umente:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Folder de &amp;lucru:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Unde apare</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Numai pentru (nume și tipuri MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>ex. *.png; *.jpg; image/*  (gol = toate)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Modele separate prin ;. Nume (*.png, raport*) sau tipuri MIME (image/*, text/plain). Cu mai multe elemente selectate, toate trebuie să se potrivească.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Niciodată pentru (nume și tipuri MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>ex. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Dacă vreun element selectat se potrivește cu unul dintre aceste modele, intrarea nu apare.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Numărul minim de elemente selectate</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>fără minim</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Numărul maxim de elemente selectate</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>fără maxim</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Meniu clasic</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Meniu modern</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Tipuri:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Numai pentru:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>Ni&amp;ciodată pentru:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>Minim &amp;elemente:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Ma&amp;xim elemente:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Stilul meniului:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Probleme cu intrarea</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Renunțați la modificările care nu au fost încă aplicate?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Elementele standard pot fi doar la nivelul rădăcină al meniului.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>O intrare nu poate fi mutată în ea însăși.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submeniuri imbricate prea adânc (maximum %1 niveluri).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Intrare nouă</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Subintrare nouă</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (copie)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Elementele standard nu pot fi eliminate; pot fi doar reordonate.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restabilire valori implicite</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Eliminați toate intrările personalizate și reveniți la ordinea din fabrică a meniului contextual? Modificarea are efect doar după Aplicare și poate fi anulată înainte de aceasta.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Meniul implicit a fost restabilit (încă neaplicat).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Nu se poate aplica: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Aplicare anulată: fișierul meniului a fost modificat de altă fereastră sau de alt program de când l-a citit acest editor.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Nu s-a putut salva configurația: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Aplicat. Are efect începând cu următorul meniu contextual din toate ferestrele.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Fișierul meniului contextual a fost modificat de altă fereastră sau de alt program după ce acest editor l-a deschis.
+
+Dacă aplicați acum, acele modificări se vor pierde.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Reîncărcare din fișier (renunță la modificările mele)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Suprascrie cu ce este aici</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Reîncărcat din fișier: modificările făcute în afara acestui editor au fost încărcate, iar ale dvs. au fost eliminate.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Da</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Nu</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Nu s-a putut exporta: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Exportat în %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Exportare meniu</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Ce se exportă?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Tot (standard + personalizat)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Doar intrările personalizate</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Exportare meniu contextual</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Meniu contextual (*.json);;Toate fișierele (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importare meniu contextual</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Nu s-a putut citi %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: fișier prea mare (maximum %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Import refuzat</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Fișierul %1 nu a fost importat: nu a trecut validarea. Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Erori pe cale</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Import refuzat: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Importat (total intrări personalizate: %1); încă neaplicat.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Element de meniu standard: poate fi reordonat, dar nu eliminat sau modificat.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  separator  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Separator standard: poate fi mutat sau eliminat.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Elimină intrarea personalizată (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Selectați o intrare din listă sau folosiți Adăugare intrare.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» este un element standard al meniului contextual. Poate fi mutat (Mutare în sus, Mutare în jos, tragere), dar nu poate fi eliminat, redenumit sau modificat.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Separator: o linie între grupuri de intrări. Poate fi mutat, duplicat sau eliminat.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n problemă de rezolvat înainte de aplicare. Prima: %1</numerusform><numerusform>%n probleme de rezolvat înainte de aplicare. Prima: %1</numerusform><numerusform>%n de probleme de rezolvat înainte de aplicare. Prima: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>exemplu</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(alte elemente de sistem)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Deschidere</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Deschidere într-o filă nouă</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Deschidere într-o fereastră nouă</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Fixare la Acces rapid</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Editare în editorul de text</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Deschidere în Terminal</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Deschidere cu</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Extragere totală…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Extragere aici</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Copiere ca cale</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Alte elemente de sistem</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Trimitere la</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nou</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Decupare</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiere</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Lipire</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Scoatere</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restabilire</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Creare comandă rapidă</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ștergere</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Redenumire</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Proprietăți</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Vizualizare</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Sortare după</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Grupare după</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Reîmprospătare</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Selectare totală</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Afișare fișiere ascunse</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Adăugare locație de rețea</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Închidere</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Implicit</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Separator</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Programul «%1» nu a fost găsit în PATH (intrările relative, precum «.» sau cele goale, sunt ignorate).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Programul «%1» nu este o cale absolută; o cale relativă ar depinde de folderul de lucru.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» nu există sau nu este executabil.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Intrarea standard «%1» nu era în plan și a fost pusă la loc la sfârșit.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Meniu contextual: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Folderul de lucru «%1» nu există.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Nu s-a putut porni: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Comanda s-a încheiat cu codul %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Comanda a fost întreruptă.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importare meniu contextual</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Fișier: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>AVERTISMENT: acest fișier aduce %n comandă. Rămâne în meniu și rulează cu permisiunile dvs. când o declanșați. Nu se rulează nimic acum, dar importați doar fișiere de la persoane în care aveți încredere. Verificați lista de mai jos.</numerusform><numerusform>AVERTISMENT: acest fișier aduce %n comenzi. Rămân în meniu și rulează cu permisiunile dvs. când le declanșați. Nu se rulează nimic acum, dar importați doar fișiere de la persoane în care aveți încredere. Verificați lista de mai jos.</numerusform><numerusform>AVERTISMENT: acest fișier aduce %n de comenzi. Rămân în meniu și rulează cu permisiunile dvs. când le declanșați. Nu se rulează nimic acum, dar importați doar fișiere de la persoane în care aveți încredere. Verificați lista de mai jos.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Comenzi care vor fi importate</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Locație</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Intrare</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Comandă</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NON-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[LINIE LUNGĂ] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Fiecare comandă în întregime (nimic nu este prescurtat; evidențiate: caractere non-ASCII, întreruperi de linie și secvențe escape, linii lungi):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Comenzi complete</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Înțeleg că aceste comenzi pot fi rulate și vreau să le import</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Cum se importă</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Îmbinare</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Adaugă intrările personalizate din fișier la cele existente. Ordinea elementelor standard rămâne neschimbată.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Înlocuire</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Folosește ordinea și intrările din fișier. Elementele standard rămân în meniu: nu dispar niciodată.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Import</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>Comenzi: %1, submeniuri: %2, separatori proprii: %3; poziția a %4 elemente standard.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>Comenzi care folosesc shell-ul: %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Fișierul este o legătură simbolică și nu este folosit (nici modificat); puneți aici un fișier obișnuit.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Nu s-a putut citi fișierul: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Calea nu este un fișier obișnuit (folder, canal sau dispozitiv) și nu este folosită.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Fișierul aparține altui utilizator (uid %1) și nu este folosit, nici măcar de administrator.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Fișierul poate fi modificat de alți utilizatori și nu a putut fi restricționat (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Folderul fișierului poate fi modificat de alți utilizatori și nu a putut fi restricționat.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Fișierul de particularizare a meniului contextual nu a putut fi folosit; se folosește meniul implicit. Fișierul a fost păstrat pentru a-l putea recupera: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Fișier prea mare.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Cale goală.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Nu s-a putut crea folderul de configurare.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Fișierul de configurare este o legătură simbolică; eliminați-l sau înlocuiți-l cu un fișier obișnuit pentru a aplica.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Calea fișierului de configurare nu este un fișier obișnuit; eliminați-o pentru a aplica.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Nu s-a putut citi fișierul curent pentru copia de rezervă: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Nu s-a putut crea copia de rezervă a fișierului curent: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Panou de navigare</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Locații fixate, Acest PC și Rețea</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Acasă</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Coșul de reciclare</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Acest PC</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Rețea</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documente</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Imagini</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muzică</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoclipuri</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elemente: %1</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 element selectat</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Elemente selectate: %1</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>Liber: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>Co&amp;lapsare</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>E&amp;xpandare</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Deschidere într-un &amp;proces nou</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Deschidere într-o &amp;filă nouă</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Deschidere într-o &amp;fereastră nouă</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Fixare folder curent la Acces rapid</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>Anulare fixare din &amp;Acces rapid</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Fixare la Acces rapid</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Fixare la &amp;Acces rapid</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>Eli&amp;minare din Acces rapid</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Deschidere în &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Deschidere fereastră Power&amp;Shell aici</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Scanare cu Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Activare BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Acordare &amp;acces la</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Restabilire &amp;versiuni anterioare</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Includere în bibliotecă</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Fixare la &amp;Start</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Copiere &amp;ca cale</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>Tri&amp;mitere la</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>De&amp;cupare</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Copiere</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Ștergere</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Re&amp;denumire</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Nou</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>P&amp;roprietăți</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>For&amp;matare...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Scoatere</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Deconectare</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>Ges&amp;tionare</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Con&amp;ectare unitate de rețea...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Deconectare unitate de re&amp;țea...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Adăugare &amp;locație de rețea</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Golire &amp;Coș de reciclare</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Restabilire biblioteci implicite</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Nu afișa în panoul de navigare</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Afișare &amp;biblioteci</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Expandare &amp;toate folderele</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Expandare până la &amp;folderul curent</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Folder</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Montare</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Explorer de fișiere</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows nu poate găsi „%1”. Verificați ortografia și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>În prezent nu aveți permisiunea de a accesa acest folder.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Faceți clic pe Continuare pentru a obține acces permanent la acest folder.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Continuare</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Eroare de rețea</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows nu poate accesa %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Verificați ortografia numelui. În caz contrar, poate exista o problemă cu rețeaua. Pentru a încerca să identificați și să rezolvați problemele de rețea, faceți clic pe Diagnosticare.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Cod de eroare: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Numele de rețea nu poate fi găsit.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Calea de rețea nu a fost găsită.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnosticare</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Folder în uz</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Acțiunea nu poate fi finalizată deoarece folderul sau un fișier din el este deschis în alt program.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Închideți folderul sau fișierul și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Reîncercați</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problemă la scoaterea dispozitivului de stocare în masă USB</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Acest dispozitiv este în uz în prezent. Închideți programele, ferestrele sau alte file care l-ar putea folosi, apoi încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Locația nu este disponibilă</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 nu este accesibil.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows nu poate accesa „%1”.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Afișare detalii</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Ascundere detalii</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Nu s-au putut citi informațiile elementului.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>O legătură simbolică nu are permisiuni proprii: deschideți proprietățile fișierului țintă.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Folderele nu sunt rulate ca programe. Pentru un folder, permisiunea de execuție din sistem este accesul la el (Editare…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Numai fișierele obișnuite pot fi rulate ca program.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Sistemul de fișiere al acestui element este doar în citire.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Numai proprietarul sau un administrator poate schimba permisiunile.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>este o legătură simbolică; permisiunea aparține fișierului țintă</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>nu este un fișier obișnuit</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>sistemul de fișiere a acceptat modificarea, dar nu a aplicat permisiunea de execuție (frecvent în vfat, ntfs și unele sisteme de fișiere FUSE, care au un mod fix pentru toate fișierele)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>nu s-a putut schimba permisiunea: /proc nu este montat (este necesar pentru a modifica fișierul fără a urma legături simbolice)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Numele fișierului nu poate fi gol sau conține „/”.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Un element numit „%1” există deja în acest folder.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Nu s-a putut redenumi: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Da</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Nu</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Proprietăți</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiere</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Folder de fișiere</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fișier</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Tip de fișier:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Se deschide cu:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Dimensiune pe disc:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Modificat:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Accesat:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Creat:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Atribute:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Conține:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Închidere</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elemente: %1</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Proprietăți %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Securitate</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalii</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Aplicare</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tip:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Modificare…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Locație:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Dimensiune:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Numai în citire</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Ascuns</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>În Linux, ascunderea unui element ține de numele său (care începe cu un punct). Redenumiți elementul pentru a o schimba.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Toate de tipul %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Mai multe tipuri</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Toate din %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Mai multe locații</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Se calculează…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Atributele pot fi modificate doar pentru elemente locale.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>Fișier %1</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>Fișiere %1</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>Folder %1</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>Foldere %1</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(nicio aplicație)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Execuție</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Permite executarea fișierului ca program</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Niciunul dintre elementele selectate nu permite schimbarea execuției ca program.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Bifat: proprietarul, grupul și ceilalți care pot citi fișierul vor putea să îl și ruleze. Debifat: nimeni nu va putea să îl ruleze.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Elementele au stări diferite: nu se schimbă nimic până când nu bifați sau debifați.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+Elemente care nu vor fi modificate: %1 din %2 (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Mai multe elemente selectate: permisiunile pentru proprietar, grup și ceilalți se editează pe rând, pentru fiecare element. Opțiunea de mai jos se aplică tuturor fișierelor obișnuite din selecție.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Numele obiectului:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Nume de grupuri sau utilizatori:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (proprietar)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (grup)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Alții</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Editare…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Pentru a schimba permisiunile, faceți clic pe Editare.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Permisiuni pentru
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Permite</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Refuză</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Permisiunile de mai sus sunt biții de acces ai sistemului de fișiere (proprietar, grup și ceilalți). „Refuză” înseamnă că bitul nu este setat.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Citire</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Scriere</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Acces la folder (execuție)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Execuție</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Proprietar</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grup</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Schimbare permisiuni</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Schimbați permisiunile pentru „%1” de la %2 la %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Proprietate</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Valoare</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Descriere</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Titlu</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Subiect</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Evaluare</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Etichete</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Comentarii</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Imagine</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensiuni</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Lățime</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Înălțime</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Rezoluție orizontală</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Rezoluție verticală</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Adâncime de biți</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nume</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Tip element</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Calea folderului</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Data creării</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Data modificării</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Data accesării</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Dimensiune</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Atribute</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Proprietar</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Permisiuni pentru %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Se aplică atributele</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Se numără elementele…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Dacă anulați, ce a fost deja modificat rămâne modificat: modificările nu sunt anulate.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>Elemente găsite: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>Elemente găsite: %1</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 din 1 element</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 din %2 elemente</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Se setează ca doar în citire…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Se elimină setarea doar în citire…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Operațiune anulată</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Atribute aplicate cu erori</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Atribute aplicate</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>Elemente modificate: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>Elemente modificate: %1</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>Eșecuri: %1</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>Eșecuri: %1</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>Elemente care aveau deja acest atribut: %1.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>Elemente care aveau deja acest atribut: %1.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>Legături simbolice lăsate neschimbate: %1 (legăturile nu sunt urmate niciodată).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>Legături simbolice lăsate neschimbate: %1 (legăturile nu sunt urmate niciodată).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Foldere neparcurse: %1 (alt punct de montare sau mai adânc de %2 niveluri).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Foldere neparcurse: %1 (alt punct de montare sau mai adânc de %2 niveluri).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Operațiunea a fost anulată. Elementele deja procesate rămân modificate; modificările nu sunt anulate.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Unele elemente nu au putut fi modificate. Celelalte rămân modificate; modificările nu sunt anulate.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… și încă %1 care nu este listat.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… și încă %1 care nu sunt listate.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Eșecuri:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Foldere neparcurse:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Se anulează…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>alt punct de montare (neparcurs)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>mai adânc de %1 niveluri (neparcurs)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc nu este montat (este necesar pentru a modifica fișierul fără a urma legături simbolice)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>sistemul de fișiere a acceptat modificarea, dar nu a aplicat-o (frecvent în vfat, ntfs și unele montări FUSE)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>nu s-a putut deschide folderul: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>nu s-a putut citi folderul: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>permisiunile nu pot fi modificate (legătură simbolică)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Confirmare modificări atribute</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>setare doar în citire</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>eliminare doar în citire</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Ați ales să faceți următoarele modificări de atribute:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Doriți să aplicați această modificare numai acestui folder sau tuturor subfolderelor și fișierelor?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Aplică modificările numai acestui folder</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Aplică modificările acestui folder, subfolderelor și fișierelor</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Copiere aici</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Mutare aici</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Creare &amp;comenzi rapide aici</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>A&amp;nulare</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Închidere filă</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Închidere alte file</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Închidere file din dreapta</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Duplicare filă</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Deschidere cu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalii</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Pictograme mari</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Filă nouă</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Minimizare</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Maximizare</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Închidere</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restabilire</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>folder de date</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Descărcarea a fost anulată.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Nu s-a putut accesa internetul. Verificați conexiunea și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Descărcarea a durat prea mult și a fost oprită.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Fișierul %1 nu mai există în depozit. Depozitul aparține unui terț și poate fi modificat sau eliminat.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Serverul a răspuns cu o eroare (%1) la descărcarea %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Adresa de descărcare nu se află pe lista permisă și a fost refuzată.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Serverul a încercat să redirecționeze descărcarea către altă adresă. Din motive de siguranță, aceasta a fost refuzată.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Fișierul %1 este mai mare decât limita permisă și a fost refuzat.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Fișierul %1 nu este o pictogramă (.ico) validă și a fost refuzat.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Fișierul %1 nu corespunde verificării (sha256) fixate în acest program și a fost refuzat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Nu s-au putut scrie pictogramele în folderul dvs. de date.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Lista de pictograme a acestui program nu este validă.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Mutare în %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Copiere în %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Creare legătură în %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Nu puteți muta sau copia folderul „%1” în el însuși sau într-unul dintre subfolderele sale.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Tragere și plasare</translation>
     </message>
 </context>
 </TS>

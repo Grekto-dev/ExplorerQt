@@ -904,7 +904,7 @@ olarak seçilmese bile sol tıklandığında PCManFM-Qt&apos;de açılır.</tran
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>&amp;Gizli Dosyaları Göster</translation>
+        <translation>Gizli &amp;öğeler</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1054,47 +1054,47 @@ olarak seçilmese bile sol tıklandığında PCManFM-Qt&apos;de açılır.</tran
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>&amp;Dosya Adına Göre</translation>
+        <translation>&amp;Ad</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>&amp;Değiştirme Zamanına Göre</translation>
+        <translation>&amp;Değiştirme tarihi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>&amp;Oluşturma Zamanına Göre</translation>
+        <translation>&amp;Oluşturma tarihi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>Silinme Zamanı&amp;na Göre</translation>
+        <translation>Silme &amp;zamanı</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>&amp;Dosya Türüne Göre</translation>
+        <translation>&amp;Tür</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>&amp;Sahibine Göre</translation>
+        <translation>S&amp;ahip</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>&amp;Gruba Göre</translation>
+        <translation>&amp;Grup</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>&amp;Önce Dizin</translation>
+        <translation>Önce &amp;klasörler</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>&amp;Gizli Son</translation>
+        <translation>Gizliler &amp;sonda</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1129,12 +1129,12 @@ olarak seçilmese bile sol tıklandığında PCManFM-Qt&apos;de açılır.</tran
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>&amp;Büyük/Küçük Harf Duyarlı</translation>
+        <translation>Büyük/küçük &amp;harfe duyarlı</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>Dosya &amp;Boyutuna Göre</translation>
+        <translation>&amp;Boyut</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1209,12 +1209,12 @@ olarak seçilmese bile sol tıklandığında PCManFM-Qt&apos;de açılır.</tran
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>Ö&amp;nizlemeleri Göster</translation>
+        <translation>&amp;Küçük resimler</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Önizlemeleri Göster</translation>
+        <translation>Küçük resimler</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1431,7 +1431,7 @@ olarak seçilmese bile sol tıklandığında PCManFM-Qt&apos;de açılır.</tran
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Uçbirimi &amp;Aç</translation>
+        <translation>&amp;Terminalde aç</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1508,6 +1508,10 @@ olarak seçilmese bile sol tıklandığında PCManFM-Qt&apos;de açılır.</tran
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Ana Araç Çubuğu</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Göster</translation>
     </message>
 </context>
 <context>
@@ -1610,6 +1614,14 @@ olarak seçilmese bile sol tıklandığında PCManFM-Qt&apos;de açılır.</tran
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>Uçbirim öykünücüsü ayarlanmadı.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>İndirilen Windows simgeleri doğrulamadan geçemedi ve silindi. Fluent teması kullanılıyor.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows simgelerini kullan</translation>
     </message>
 </context>
 <context>
@@ -1888,6 +1900,202 @@ They might be useful if those folders are created again.</source>
         <translation>Var olmayan klasörlerin ayarlarını kaldırmak istiyor musunuz?
 Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>ZIP dosyası oluşturulamadı</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>zip programı bulunamadı.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Aynı klasörden yerel öğeler seçin.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Seçilen adlardan biri yerel işlemde temsil edilemiyor.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>%1 konumunda zaten bir öğe var.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>%1 içinde geçici dosya oluşturulamadı.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>zip programı dosyayı oluşturmadan bitti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Var olan bir öğeyi değiştirmeden %1 yazılamadı.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 içinde ara</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Geri Dönüşüm Kutusu'na taşı</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Geri</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>İleri</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Bir üst düzey</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Yenile</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>bu klasör</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Bu klasördeki dosyaları süz</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Bu klasörde ada göre yerel süzme. Özyinelemeli bir arama için gelişmiş menüdeki Dosya bul'u kullanın.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Yeni</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Kes</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Yapıştır</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Yeniden adlandır</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Paylaş</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Paylaş (bu sürümde kullanılamıyor)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Sırala</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Görünüm</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Gelişmiş menü</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>ZIP dosyasına sıkıştır</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Hızlı erişime sabitle</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Sık kullanılanlara ekle</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Dosya sık kullanılanları henüz kullanılamıyor.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Yolu kopyala</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Tümünü seç</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Hiçbirini seçme</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Seçimi ters çevir</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Özellikler</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Seçenekler</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ayrıntılar</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Ayrıntılar bölmesini göster veya gizle.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adres çubuğu</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Çok büyük simgeler</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Büyük simgeler</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Orta boyutlu simgeler</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Küçük simgeler</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Liste</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Kutucuklar</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>İçerik</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Daha fazla gör</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1920,6 +2128,54 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>&quot;Kullanıcı tarafından belirlenmiş&quot; listesini aç</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Otomatik bağlama ve ortam otomatik çalıştırma, bu uygulamanın değil sistemin sorumluluğunda kalır.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Silme onaylarında varsayılan düğme olarak &quot;Evet&quot;i kullan</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Kapalı (güvenli varsayılan): ilk odak ve Enter tuşu &quot;Hayır&quot;dadır. Açık: Windows'taki gibi &quot;Evet&quot;tedir. Esc, X ve Alt+F4 her zaman &quot;Hayır&quot; yanıtını verir.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Simge teması:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Ana Sayfa</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Bu klasör</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ düğmesi, Ctrl+T ve sekme şeridine çift tıklama şunu açar: Ana Sayfa veya geçerli sekmenin klasörü. Alt+Home her zaman Ana Sayfa'yı açar.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Yeni sekmeleri şurada aç:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Sistem ayarını kullan</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Açık</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Koyu</translation>
     </message>
 </context>
 <context>
@@ -1992,6 +2248,14 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
             <numerusform>%n nesne seçildi</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Bu bilgisayar</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Ana Sayfa</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2010,18 +2274,18 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Yeni S&amp;ekmede Aç</translation>
+        <translation>Yeni sek&amp;mede aç</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>Yeni Pen&amp;cerede Aç</translation>
+        <translation>Yeni &amp;pencerede aç</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Uçbirim&amp;de Aç</translation>
+        <translation>&amp;Terminalde aç</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2626,6 +2890,4740 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>Yönetici olarak açılamıyor.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Dosya sistemi kökü</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Bu bilgisayar</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Temizle</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Süzgeci temizle</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Kes</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Yeniden adlandır</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Gizli üst klasörler</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Yolun sonuna kaydır</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Kısayol oluştur</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Şuraya kısayol oluşturulamadı: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Masaüstü (kısayol oluştur)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Belgeler</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Sıkıştırılmış klasör</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Kısayol</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Aç</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Birlikte a&amp;ç</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Yeni sek&amp;mede aç</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Yeni &amp;pencerede aç</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;Terminalde aç</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Tümünü a&amp;yıkla…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Bura&amp;ya ayıkla</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;Kes</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Kopyala</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Yapıştır</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Sil</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Geri yükle</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Yeniden ad&amp;landır</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>Ö&amp;zellikler</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>Ye&amp;ni</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>Hızlı erişimden &amp;sabitlemeyi kaldır</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>&amp;Hızlı erişime sabitle</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>Metin düzenleyicide dü&amp;zenle</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Varsayılan metin düzenleyicide açılır: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Yol olarak k&amp;opyala</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;Gönder</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;Kısayol oluştur</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>Sı&amp;rala</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Gizli dosya ve klas&amp;örleri göster</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>&amp;Tümünü seç</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Görünüm</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Yenile</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Kısayol</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Dosya</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 dosyası</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Daha fazla bilgi almak ve bulut içeriğini paylaşmak için tek bir dosya seçin.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 öğe</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 öğe seçildi</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Geri Dönüşüm Kutusu</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Ağ</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Dosya konumu</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Değiştirme tarihi</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tür</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Dosya klasörü</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Boyut</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Kullanılan alan</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Boş alan</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Toplam boyut</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Dosya sistemi</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Paylaş</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ayrıntılar</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Özellikler</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Paylaş (bu sürümde kullanılamıyor)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Boyutlar</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>evet</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>hayır</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Girdi: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[KABUK] «Program» alanı bir kabuk betiğidir (/bin/sh -c): yalnızca çalıştırılmaz, yorumlanır.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[KABUK] «%1» gömülü kod (-c, -e...) alır ve bunu betik olarak yorumlar.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Kabuk betiği:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Program: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Bağımsız değişkenler (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ %1 bağımsız değişkeni %2 karakter (uzun satır): aşağıda tam olarak gösterilir</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Çalışma klasörü: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(görüntülenen klasör)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Terminalde: %1   Bitmesini bekle: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Şunlar için görünür: %1 · menüler: %2%3 · seçim: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>tüm türler</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klasik</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, modern</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>modern</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Yalnızca şunlar için: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Asla şunlar için değil: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Eşdeğer komut satırı: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Ana Sayfa</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt bağımsız bir projedir; Microsoft ile bir bağlantısı yoktur, Microsoft tarafından desteklenmez veya onaylanmaz. “Windows” ve “Explorer”, Microsoft Corporation'ın ticari markalarıdır ve burada yalnızca bu programın hangi görünümü taklit ettiğini belirtmek için anılır.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Kendini varsayılan klasör işleyicisi olarak kaydetmez, hiçbir hizmet kurmaz ve oturumunuzla birlikte başlamaz.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Sürüm</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (kullanımda)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Proje sayfası</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Özgün proje</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Kitaplık</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows simgeleri</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows simgeleri ExplorerQt'nin parçası değildir ve hiçbir pakette yer almaz. Tercihler'deki “Windows” teması bunları yalnızca bilgisayarınıza ve yalnızca kabul ettiğiniz bir bildirimden sonra indirir (üçüncü taraf bir depodan yaklaşık 40 .ico dosyası). Bu temada indirilmeyenler, Windows'tan hiçbir şey kopyalanmadan elle yapılmış projenin kendi simgeleriyle çizilir; varsayılan tema yalnızca Fluent simgelerini kullanır.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Bu kodun kaynağı</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt, LXQt projesinin dosya yöneticisi olan PCManFM-Qt %1'in bir türevidir (fork) ve libfm-qt'yi kitaplık olarak kullanır. PCManFM-Qt'yi Hong Jen Yee (PCMan) oluşturmuştur ve LXQt ekibi tarafından sürdürülmektedir; tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa ve daha birçok kişinin kodu vardır: tabana kadarki git geçmişinde %2 farklı yazar adı kayıtlıdır (AUTHORS dosyasına da bakın).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Ne kadar değişti (ölçülen)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Uygulama kodunda (pcmanfm/ içindeki .cpp, .h ve .ui dosyaları; tools/origin_stats.py aracı, git blame -w -M -C, taban olarak PCManFM-Qt %3'ün %2 işlemesi alınarak %1 işlemesinde ölçüldü): bugün %5 dosyada %4 satır var. Bunların %6 %'si yeni ve %7 %'si hâlâ PCManFM-Qt'den geliyor. Öbür taraftan bakıldığında, PCManFM-Qt'nin tabanda sahip olduğu %9 satırın %8 %'si hâlâ kodda duruyor.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Gerçekte derlenen kısımda (%1 dosya, %2 satır), satırların %3 %'si yeni. %4 yeni dosya var, PCManFM-Qt'nin yarıdan fazlası yeniden yazılan %5 dosyası, %6 kaldırılan ve %7 dokunulmayan dosya var. Ayrıca %8 test dosyası (%9 satır) ve %10 CTest girdisi var; PCManFM-Qt'nin otomatik testi yoktu.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Kısacası: ExplorerQt yeniden yazdığından çok daha fazla kod ekledi. Yöntem ve kesin sayılar docs/ORIGIN.md içindedir.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 veya sonrası, sürüm 2.4.0) kitaplık olarak kullanılır ve %1 yerel yamayla derlenir (+%2 −%3 satır):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: isteğe bağlı bir ilerleme penceresi; böylece ExplorerQt kendi kopyalama penceresini gösterebilir.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: yerel bir dosya kopyalanırken işbirlikçi duraklatma.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: dosya işlemlerinde veri güvenliği (geçici dosya üzerinden kopyalama, bize ait olmayan hiçbir şeyin silinmemesi, hataların gösterilmesi).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: Geri Dönüşüm Kutusu yanıt vermediğinde yan bölme artık açılışta donmaz.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: kitaplığın veri dosyaları doğrudan .so dosyasından bulunur; böylece paket taşınabilir.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Ayrıca kullanılanlar</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) arayüzün temelidir. Varsayılan tema Fluent System Icons simgelerini (MIT, Telif Hakkı Microsoft) kullanır ve program Selawik yazı tipini (SIL OFL 1.1, Microsoft) gömülü olarak içerir. Sayfalar: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Özgün proje:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Kitaplık:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt özgür bir yazılımdır: Özgür Yazılım Vakfı tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GPL) 2. sürümünün veya sizin tercihinize göre daha sonraki herhangi bir sürümünün (GPL-2.0-or-later) koşulları altında, PCManFM-Qt gibi, yeniden dağıtabilir ve değiştirebilirsiniz. Metin LICENSE dosyasında ve %1 adresinde bulunur.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Bu program yararlı olması umuduyla dağıtılmaktadır, ancak HİÇBİR GARANTİ VERİLMEZ; satılabilirlik veya belirli bir amaca uygunluk için zımni garanti dahi verilmez.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Bileşenler</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>temel kod</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>kitaplık, yerel yamalarla</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>kitaplık, dinamik olarak bağlı</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>varsayılan temanın simgeleri</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>gömülü yazı tipi</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>paketin Qt'siyle birlikte gelir</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Tam metinler ve üçüncü taraf bildirimleri THIRD_PARTY_NOTICES.md dosyasındadır (pakette, /usr/share/doc/explorerqt/ altında).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Ticari markalar</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe ve Fluent, Microsoft Corporation'a ait ticari markalar veya adlardır. ExplorerQt bağımsızdır ve Microsoft ile hiçbir bağlantısı yoktur.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>ExplorerQt Hakkında</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt simgesi</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Sürüm %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Sürüm %1 (işleme %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Windows 11 Dosya Gezgini arayüzüne sahip, Qt Widgets ile geliştirilmiş Linux için yerel bir dosya yöneticisi.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Hakkında</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Köken ve katkılar</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Lisanslar</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Uygulamalar</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Yüklü hiçbir uygulama bu dosya türünü desteklediğini bildirmiyor.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Daha fazla uygulama göster</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Bilgisayarınızda bir uygulama seçin</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Her zaman</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Varsayılan yap</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Yalnızca bir kez</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Bu dosya türü için varsayılan bir uygulama seçin</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>%1 dosyaları için varsayılan bir uygulama seçin</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Bu dosyaları açmak için bir uygulama seçin</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Bu dosyayı açmak için bir uygulama seçin</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Bu %1 dosyasını açmak için bir uygulama seçin</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Bir uygulama seçin</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Varsayılan uygulama ayarlanamadı.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>%1 dosyaları için varsayılan bir uygulama seçin</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Bu dosya genel bir türdedir (%1): varsayılan uygulama seçmek, bu türdeki tüm dosyaların uygulamasını değiştirir. “Yalnızca bir kez” seçeneğini kullanın.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>%1 türündeki tüm dosyalar için geçerlidir</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Yerel Disk</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Çıkarılabilir Disk</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD Sürücüsü</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Ağ Sürücüsü</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Bağlantısı Kesilmiş Ağ Sürücüsü</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%2 üzerinde %1 boş</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Dosya sistemi</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Sürücü artık kullanılamıyor.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Dosyaları Değiştir veya Atla</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Hedefte &quot;%1&quot; adlı bir dosya zaten var</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Hedefteki dosyayı değiştir</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Bu dosyayı atla</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>İki dosyanın bilgilerini karşılaştır</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Aynı ada sahip en az %1 dosya var</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Aynı adlara sahip en az %1 dosya var</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Hedefte aynı ada sahip %1 dosya var</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Hedefte aynı adlara sahip %1 dosya var</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Hedefteki dosyaları değiştir</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Bu dosyaları atla</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Her dosya için ben karar vereyim</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tür: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Boyut: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Değiştirme tarihi: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Yeniden Dene</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Atla</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Daha az ayrıntı</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 kaynak klasör</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 hedef klasör</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 Dosya Çakışması</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Toplam %1 Dosya Çakışması</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Hangi dosyaları tutmak istiyorsunuz?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Her iki sürümü de seçerseniz, kopyalanan dosyanın adına bir sayı eklenir.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Şuradaki dosyalar:</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Zaten şurada bulunan dosyalar:</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>%1 içindeki dosyalar</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Zaten %1 içinde bulunan dosyalar</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Dosya çakışması listesi</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Tarihi ve boyutu aynı olan %1 dosyayı atla</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Devam</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Oluşturma tarihi: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Boş klasör</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Öğe türü: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tür: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Boyutlar: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Boyut: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Değiştirme tarihi: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Klasörler: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Dosyalar: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Kapat</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Klasör Seçenekleri</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Genel</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Görünüm</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Ara</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Uygula</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Varsayılanları Geri Yükle</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Dosya Gezgini'ni şurada aç:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Dosya Gezgini'ni şurada aç</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Ana klasör</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Windows Ana Sayfa ve Bu bilgisayar sayfaları bu uygulamada başlangıç seçeneği değildir.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Klasörlere göz at</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Her klasörü aynı pencerede aç</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Her klasörü kendi penceresinde aç</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Listede bir klasör öğesi açılırken. Adres çubuğu, kenar çubuğu, Yeni sekmede aç ve bağlam menüsündeki Aç öğesi bu seçeneği izlemez.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Öğelere şu şekilde tıkla</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Bir öğeyi açmak için tek tıkla</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Üzerine gelince seçme gecikmesi Tercihler'de ayarlanır.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Simge başlıklarının altını işaret ettiğimde çiz</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Üzerine gelince seçme yapılandırılabilir, ancak başlıkların altını çizmek desteklenmez.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Bir öğeyi açmak için çift tıkla</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Gizlilik</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Sık kullanılan klasörleri göster</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Hesap tabanlı önerileri göster</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive ve Microsoft hesabı önerileri kullanılamıyor.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Son dosyaları ve aramaları temizle</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Temizle</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Uygulamanın son dosyalarını ve aramalarını temizler. Temizleme, Uygula veya Tamam'a tıkladığınızda onaylanır; sistem geçmişini etkilemez.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Durum çubuğunda öğe sayısını ve boş alanı göster</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Durum çubuğunun ortasında klasördeki öğe sayısını ve bulunduğu sürücünün boş alanını gösterir (örneğin, “9 öğe, 52,5 GB boş”). İşaret kaldırıldığında çubuk yalnızca öğe sayısını, solda gösterir. Bu bilgisayar gibi sanal klasörler boş alanı göstermez.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Klasik bağlam menülerini kullan
+(Windows 10 stili)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Özelleştir…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Bağlam menüsünü özelleştir…
+Girdileri yeniden sıralayın, kendi komutlarınızla girdi ve alt girdi ekleyin, dışa ve içe aktarın.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Bağlam menüsünü özelleştir</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Sağ tıklamada Windows 11 menüsü yerine klasik menüyü doğrudan açar. Tüm açık pencereler için geçerlidir.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Klasör görünümleri</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Klasörlere Uygula</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Klasörleri Sıfırla</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Gelişmiş ayarlar:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Dosyalar ve Klasörler</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Şifrelenmiş veya sıkıştırılmış NTFS dosyalarını renkli göster</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Bu seçenek Windows NTFS tümleştirmesine bağlıdır.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Eşitleme sağlayıcısı bildirimlerini göster</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive ve diğer Windows bulut sağlayıcıları tümleşik değildir.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Korumalı işletim sistemi dosyalarını gizle</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windows sistem dosyası koruması burada yapılandırılmaz.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Gizli dosya ve klasörler</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Gizli dosya ve klasörleri göster</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Gizli dosya ve klasörleri gösterme</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Özel görünümü olmayan klasörler için varsayılanı belirler.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Her zaman simgeleri göster, küçük resimleri hiçbir zaman gösterme</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Oturum açılışında önceki klasör pencerelerini geri yükle</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Uygulama oturum açmayı denetlemez; kendi sekmelerini yeniden açmak Tercihler'de bir seçenektir.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Windows kitaplıklarını göster</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows kitaplıkları kullanılamıyor.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Nasıl aranır</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Çubuktaki kutu yalnızca geçerli klasörde ada göre süzer. Ayrı bir arama için Dosya Bul'u (Ctrl+F) kullanın.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Windows Arama dizinini kullan</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Uygulama ne Windows Arama'yı ne de Windows dizinleyicisini kullanır.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Dosya ararken (dizinsiz)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Alt klasörlerde de ara</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Gizli dosya ve klasörleri dahil et</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Sıkıştırılmış dosyaların içinde ara (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Arama sıkıştırılmış dosyaların içini okumaz.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Cortana ve OneDrive ile ara</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Arama Cortana'yı, OneDrive'ı veya bulut hesabı hizmetlerini kullanmaz.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Bekliyor</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Ayarlar kaydedilemedi. Değişiklikler yalnızca bu oturum için geçerlidir; yapılandırma klasörünün izinlerini denetleyin ve Uygula'yı yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Simge teması:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Simge teması</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Fluent temasına geri döner ve indirilen Windows simgelerini siler.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Tercihler</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Uygulama tercihleri</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Uygulamanın davranışı, görüntüsü, kullanıcı arayüzü, küçük resimleri, birim ve diğer gelişmiş ayarları.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Tercihler'i aç…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Tercihler penceresini bunun üzerinde açar. Burada yapılan değişiklikler Uygula veya Tamam'a kadar beklemede kalır.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Son kullanılan dosyaları göster</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Yeni sekmeleri şurada aç:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Yeni sekmeleri şurada aç</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Ana Sayfa</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Bu klasör</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ düğmesi, Ctrl+T ve sekme şeridine çift tıklama şunu açar: Ana Sayfa veya geçerli sekmenin klasörü. Alt+Home her zaman Ana Sayfa'yı açar.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Geçerli görünümü tüm klasörler için kullan ve her biri için hatırlanan görünümü ve sıralamayı unut. Kaydedilmiş sütunları silmez.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Varsayılan görünümü geri yükler ve her klasör için hatırlanan görünümü ve sıralamayı unutur.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Her klasörün görünüm ayarlarını hatırla</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Açık: her klasörde seçilen görünüm (Simgeler, Liste, Ayrıntılar…) ve sıralama, klasör yeniden açıldığında geri gelir.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Yeni klasör</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Yeni Metin Belgesi</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Dosya klasörü</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Evet</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Hayır</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Yeniden adlandır</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Bir dosya adı uzantısını değiştirirseniz dosya kullanılamaz hale gelebilir.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Değiştirmek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Klasörü Yeniden Adlandır</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Dosyayı Yeniden Adlandır</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>&quot;%1&quot; öğesini &quot;%2&quot; olarak yeniden adlandırmak istiyor musunuz?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Bu konumda aynı ada sahip bir klasör zaten var.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Bu konumda aynı ada sahip bir dosya zaten var.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Klasör Değiştirmeyi Onayla</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Bu hedef zaten '%1' adlı bir klasör içeriyor.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Aynı ada sahip dosyalar varsa bunları değiştirmek isteyip istemediğiniz sorulur.
+
+Bu klasörü yine de birleştirmek istiyor musunuz</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Oluşturma tarihi: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>bununla?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Yeniden Dene</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Klasör Kullanımda</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Dosya Kullanımda</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Klasör veya içindeki bir dosya başka bir programda açık olduğundan eylem tamamlanamıyor.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Klasörü veya dosyayı kapatıp yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Dosya başka bir programda açık olduğundan eylem tamamlanamıyor.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Dosya %1 içinde açık olduğundan eylem tamamlanamıyor.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Dosyayı kapatıp yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tür: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Boyut: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Değiştirme tarihi: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Hedef Klasöre Erişim Engellendi</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Klasöre Erişim Engellendi</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Dosyaya Erişim Engellendi</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Bu eylemi gerçekleştirmek için izne ihtiyacınız var</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Dosya adı çok uzun.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Öğe bulunamadı. Öğenin konumunu denetleyip yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Bu işlemi tamamlamak için yeterli disk alanı yok.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>İşlem tamamlanamadı.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Yeni</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Dosya adı aşağıdaki karakterlerden hiçbirini içeremez:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Yeni %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Tüm öğeler yeniden adlandırılmadı (%2 öğeden %1).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Yeniden adlandırılamadı: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>ve %1 öğe daha</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Denenmedi: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Zaten yeniden adlandırılmış öğeler yeni adlarını korur.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Aktarım hızı grafiği</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Duraklatıldı</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Hız: hesaplanıyor…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Kopyalanıyor</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Taşınıyor</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Bağlantılar oluşturuluyor: hedef</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Geri Dönüşüm Kutusu'na taşınıyor</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Siliniyor</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Geri yükleniyor</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Öznitelikler değiştiriliyor:</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Öğeler bulunuyor</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% tamamlandı</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Daha fazla ayrıntı</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Duraklat</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>İşlemi duraklat</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Daha az ayrıntı</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>geri dönüşüme gönder</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>sil</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>%2 konumundan %1 için hazırlanıyor</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2: %3 konumundan %4 konumuna</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2: %3 konumundan</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Ad: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Kalan süre:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Kalan öğe: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Kalan öğe: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% tamamlandı</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>İptal ediliyor - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Duraklatıldı - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Duraklatılıyor - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Duraklatılıyor…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Sürdür</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>İşleme devam et</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Hata</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>İşlem tamamlanamadı.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Dosya Kullanımda</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Dosya başka bir programda açık olduğundan eylem tamamlanamıyor.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Dosyayı kapatıp yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>İzin gerekli</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Bu eylemi gerçekleştirmek için izne ihtiyacınız var.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Hız: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Hız: %1 öğe/sn</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Hız: %1 öğe/sn</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 öğe</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 saniye</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 saniye</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 dakika</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 dakika</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 saat</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 saat</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 ve %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Kalan süre: Hesaplanıyor…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Kalan süre: Yaklaşık %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Yükleniyor…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Listelenmeyen başka klasörler var (sınır: %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Klasör açılamadı</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Klasör yanıt vermedi (zaman aşımı)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Ana Sayfa</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Bu bilgisayar</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Masaüstü</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Belgeler</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Resimler</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Müzik</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videolar</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Ağ</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Geri Dönüşüm Kutusu</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Konumlar</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Aygıtlar ve sürücüler</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Ağ konumları</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Aç</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Yeni &amp;sekmede aç</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Yeni &amp;pencerede aç</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>Hızlı erişimden &amp;sabitlemeyi kaldır</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;Hızlı erişime sabitle</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>Bağlantıyı &amp;kes</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>Çı&amp;kar</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>Ö&amp;zellikler</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Görünüm</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>Sı&amp;rala</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Artan</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Azalan</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>G&amp;rupla</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tür</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Yok)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;Yenile</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Yapıştır</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Bir ağ &amp;konumu ekle</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Bu klasör boş.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Aramanızla eşleşen öğe yok.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Çok büyük simgeler</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Büyük simgeler</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Orta boyutlu simgeler</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Küçük simgeler</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Liste</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ayrıntılar</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Kutucuklar</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>İçerik</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Ad</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Toplam boyut</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Boş alan</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Ad</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Değiştirme tarihi</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Oluşturma tarihi</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Silme tarihi</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Boyut</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tür</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Sahip</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grup</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Artan</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Azalan</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Önce klasörler</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Gizliler sonda</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Büyük/küçük harfe duyarlı</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Ayrıntılar bölmesi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Klasörü Sil</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Dosyayı Sil</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Bu klasörü Geri Dönüşüm Kutusu'na taşımak istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Bu dosyayı Geri Dönüşüm Kutusu'na taşımak istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Bu klasörü kalıcı olarak silmek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Bu dosyayı kalıcı olarak silmek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Oluşturma tarihi: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Değiştirme tarihi: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tür: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Boyut: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Özgün konum:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Birden Çok Öğeyi Sil</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Bu %1 öğeyi Geri Dönüşüm Kutusu'na taşımak istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Bu %1 öğeyi kalıcı olarak silmek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Geri Dönüşüm Kutusu'ndaki tüm öğeleri kalıcı olarak silmek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Evet</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Hayır</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Bu klasörün Geri Dönüşüm Kutusu'na taşınabileceği doğrulanamadı. Kalıcı olarak silmek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Bu dosyanın Geri Dönüşüm Kutusu'na taşınabileceği doğrulanamadı. Kalıcı olarak silmek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Bu %1 öğenin Geri Dönüşüm Kutusu'na taşınabileceği doğrulanamadı. Kalıcı olarak silmek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Geri Dönüşüm Kutusu'nu Boşalt</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Bu klasör Geri Dönüşüm Kutusu için çok büyük.
+
+Kalıcı olarak silmek istiyor musunuz?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Bu dosya Geri Dönüşüm Kutusu için çok büyük.
+
+Kalıcı olarak silmek istiyor musunuz?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>ve %1 öğe daha</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Öğe, siz yanıtladıktan sonra değişti ve silinmedi:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Öğeler, siz yanıtladıktan sonra değişti ve silinmedi:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Sil</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Masaüstü</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Belgeler</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Resimler</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Müzik</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videolar</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Yerel olarak depolandı</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Tüm Dosya Türleri</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Resimler</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videolar</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Süz</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Dosya türüne göre süz</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Ana Sayfa</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Son</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Sık Kullanılanlar</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Paylaşılan</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Son etkinlik gösterilemiyor</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Son dosyalarınız burada görünecek.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Sık kullanılanlarınız burada görünecek.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Henüz paylaşılan dosya yok</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Aramanızla eşleşen öğe yok.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Dosya Gezgini'nin son kullandığınız dosyaları burada göstermek için izne ihtiyacı var.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Açtığınız dosyalar hızlı erişim için burada görünecek.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Bir dosya seçin ve ona buradan erişmek için Sık Kullanılanlara Ekle'yi seçin.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Bir dosya hesabınızla paylaşıldığında ona buradan hızla erişebileceksiniz.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Klasör Seçenekleri'nde gizlilik ayarlarını aç</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Sabitlenenler</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Yol: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Dosya konumunu aç</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Bu dosya için diğer eylemleri gör</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Görünüm</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Kutucuklar</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>İçerik</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>&amp;Sırala</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>&amp;Grupla</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Yenile</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Yapıştır</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Aç</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Yeni &amp;sekmede aç</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Yeni &amp;pencerede aç</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>Hızlı erişimden &amp;sabitlemeyi kaldır</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;Hızlı erişime sabitle</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>Hızlı erişimden &amp;kaldır</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>&amp;Yol olarak kopyala</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopyala</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>Ö&amp;zellikler</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>&amp;Sık Kullanılanlardan kaldır</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Sık Kullanılanlara ekle</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>Listeden &amp;kaldır</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Dosya &amp;konumunu aç</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Hızlı erişim</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Ad</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Erişim tarihi</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Etkinlik</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows simgelerini kullan</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Simgeler indiriliyor…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Simgeler doğrulanıyor ve uygulanıyor…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Simgeler indiriliyor… (%1/%2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent teması hâlâ kullanılıyor.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windows simgeleri şimdi internetten indirilecek. Devam etmeden önce bunu okuyun.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Simgeler Microsoft'un mülkiyetindedir. Bu yazılımın parçası DEĞİLDİR ve bu yazılım tarafından dağıtılmaz.
+• Lisans belirtmeyen ve bu projeyle ya da Microsoft ile bağlantısı olmayan üçüncü taraf bir depodan (%1, sürüm %2) indirilecektir.
+• Bunları kendi sorumluluğunuzda ve yalnızca kişisel kullanım için kullanırsınız. Bunun Microsoft'un şartları ve ülkenizin yasalarınca izinli olup olmadığını denetleyin.
+• Hakkınızda hiçbir şey gönderilmez; yalnızca simge dosyaları indirilir.
+• İstediğiniz zaman Fluent temasına dönebilir ve indirilen simgeleri silebilirsiniz.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Windows simgeleri siz onayladıktan sonra indirilir.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>İndirilen simgeleri kaldır</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (varsayılan)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;İndir ve kullan</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>İndirilen simgeler doğrulamadan geçemedi ve silindi (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Sonda başıboş bir «%» var; düz % için %% kullanın.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 burada kullanılamaz.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 birkaç bağımsız değişkene genişler ve tek başına bir bağımsız değişken olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Bilinmeyen yer tutucu %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Yer tutucular (her biri ayrı bağımsız değişkenler olur, asla kabuk metni olmaz):
+  %f  ilk öğenin yolu
+  %F  tüm öğelerin yolları (bağımsız değişkende tek başına)
+  %n  ilk öğenin adı
+  %N  tüm öğelerin adları (bağımsız değişkende tek başına)
+      (bağımsız değişkenin başındaki bir ad ./ad olarak iletilir; böylece asla seçenek, komut veya seçenek dosyası olarak okunmaz)
+  %d  görüntülenen klasör
+  %p  ilk öğeyi içeren klasör
+  %u  ilk öğenin URL'si
+  %U  tüm öğelerin URL'leri (bağımsız değişkende tek başına)
+  %%  düz bir %
+Klasör arka planı menüsünde “öğe” klasörün kendisidir.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Boş desen.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Desen çok uzun (en fazla %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Denetim veya görünmez karakterlere izin verilmez.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Desende çok fazla yıldız var (en fazla %1): her «*» ad eşleştirme işini katlar.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Desende çok fazla soru işareti var (en fazla %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Desende çok fazla «[...]» sınıfı var (en fazla %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Geçersiz MIME türü (örnekler: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Program boş olamaz.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Program bir null karakter içeriyor.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Program, ne yaptığını gizleyebilecek bir denetim veya görünmez karakter içeriyor (örneğin, metin yönü karakteri).</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Kabuk metni çok uzun.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Program çok uzun.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Program mutlak bir yol (/usr/bin/x) veya yalnızca ad (x, PATH içinde aranır) olmalıdır: «%1» gibi göreli bir yol geçerli klasöre bağlı olurdu.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Program yer tutucu içeremez (bir yol asla çalıştırılabilir dosya olmaz); düz % için %% kullanın.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Çok fazla bağımsız değişken (en fazla %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>%1 bağımsız değişkeni çok uzun.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>%1 bağımsız değişkeni bir null karakter içeriyor.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>%1 bağımsız değişkeni bir denetim veya görünmez karakter içeriyor (örneğin, metin yönü karakteri).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Bağımsız değişken %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Geçersiz çalışma dizini.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Çalışma dizini: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Çalışma dizini mutlak bir yol olmalıdır (veya %d ya da %p ile başlamalıdır).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[terminalde] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Geçersiz tanımlayıcı (harf, rakam ve . _ : - kullanın, en fazla %1 karakter).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Yalnızca alt menülerin alt öğeleri olur.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>«%1» tanımlayıcısı standart bir öğe için ayrılmıştır.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>«%1» tanımlayıcısı standart bir ayırıcı için ayrılmıştır.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Etiket boş olamaz.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Etiket çok uzun (en fazla %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Etikette denetim veya görünmez karakterlere (metin yönü karakterleri dahil) izin verilmez.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>«%1» etiketi standart bir menü öğesiyle aynı; menüyü kullananların kafası karışmasın diye başka bir tane seçin.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Simge adı çok uzun.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Bir tema simgesinin adını kullanın (harf, rakam, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Bilinmeyen tür «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>«%1» türü bu menüde yok.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Çok fazla desen (liste başına en fazla %1).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>İzin verilen aralığın dışında.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>En küçük değer en büyük değerden büyük.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Girdi hiçbir menüde görünmezdi (klasik/modern).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Alt menüler çok derin iç içe (en fazla %1 düzey).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standart öğeler yalnızca menünün kök düzeyinde olabilir.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>%1 sürümü geçerli sürüm değil (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Bilinmeyen standart öğe «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>«%1» standart öğesi yinelenmiş.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Yinelenen tanımlayıcı «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Çok fazla girdi (en fazla %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>«%1» girdisi devre dışı (düzenleyicide düzeltin): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Dosya çok büyük (%1 bayt; en fazla %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Geçersiz JSON (konum %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Belge bir JSON nesnesi olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Sürüm yok: taslak olarak ele alınır (sürüm 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Negatif olmayan bir tamsayı olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Gelecek sürüm (%1): uygulamanın bu sürümü %2 sürümüne kadar anlar.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>%1 sürümündeki belge %2 sürümüne taşındı.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>«explorerqt.context-menu» bekleniyordu.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Zorunlu alan.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Bir nesne olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Bilinmeyen standart öğe «%1» yok sayıldı.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» standart bir öğedir ve kök düzeye geri döndü.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» yinelenmişti; kopya yok sayıldı.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>«%1» tanımlayıcısı yinelenmiş veya geçersiz; yenilendi.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>«%1» standart öğesi eksikti ve varsayılan konumuna yeniden eklendi.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 standart öğe eksikti ve varsayılan konumlarına yeniden eklendi: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Hiçbir öğe seçilmedi.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Öğe adı geçerli bir UTF-8 değil ve komuta güvenle aktarılamaz.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Öğe yerel bir dosya değil (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Öğe yerel bir dosya değil (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Öğenin URL'si yok (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Geçerli klasör bilinmiyor (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Klasör adı geçerli bir UTF-8 değil ve komuta güvenle aktarılamaz.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Öğelerden birinin adı geçerli bir UTF-8 değil ve komuta güvenle aktarılamaz.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Öğelerden biri yerel bir dosya değil (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Öğelerden birinin URL'si yok (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>«%1» programı terminalde çalışması için mutlak bir yol olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Hiçbir terminal öykünücüsü yapılandırılmamış (Tercihler &gt; Gelişmiş).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal komutu yalnızca tek bir metin olarak alır (-e); bu dosya adlarıyla güvenli değildir. Tercihler &gt; Gelişmiş bölümünde başka bir öykünücü seçin (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» sırada yoktu ve sona eklendi.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Bazı özel girdilerin süzgeçleri bu seçim için çok fazla iş gerektiriyor; bu menüde gizlendiler.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Bitti, çıkış kodu %1. Kapatmak için Enter'a basın]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Bilinmeyen anahtar.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Zorunlu alan.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Bir dize olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>true veya false olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>0 ile %1 arasında bir tamsayı olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Dizelerin listesi olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Liste çok uzun (en fazla %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Bir nesne olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Bilinmeyen bağlam «%1» (classic veya modern kullanın).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Kabukta çalışır: program metni /bin/sh tarafından yorumlanır.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Çok fazla girdi (en fazla %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Bilinmeyen tür «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Alt menüler çok derin iç içe (en fazla %1 düzey).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Bir liste olmalıdır.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Bağlam menüsünü özelleştir</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Yapılandırma dosyasıyla ilgili uyarılar</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Özelleştirilecek menü</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Dosyalar, klasörler ve sürücüler</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Klasör arka planı</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Y&amp;ukarı taşı</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Girdiyi bir konum yukarı taşır (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>&amp;Aşağı taşı</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Girdiyi bir konum aşağı taşır (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>Girinti&amp;yi azalt</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Girdiyi alt menüden çıkarır (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Girintile</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Girdiyi önceki alt menünün içine koyar (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>&amp;Girdi ekle</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Komutlu yeni girdi (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>&amp;Alt menü ekle</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Yeni alt menü</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Alt gi&amp;rdi ekle</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Seçili alt menünün içinde yeni girdi</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>&amp;Ayırıcı ekle</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Ayırıcı çizgi</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>Ç&amp;oğalt</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Özel girdinin kopyası (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Kaldır</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Özel girdiyi kaldırır (Delete). Standart öğeler kaldırılamaz.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Geri al</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Son değişikliği geri alır (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>Y&amp;inele</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Geri alınan değişikliği yeniden yapar (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Menü girdileri</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Bağlam menüsü girdilerinin listesi. Asma kilitli öğeler standarttır ve yalnızca yeniden sıralanabilir.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Girdi</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tür</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Özellikler ve önizleme</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>Ö&amp;zellikler</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Önizleme:</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Dosya</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Klasör</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Sürücü</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Seçili öğe sayısı</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Bir öğe</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Birkaç öğe (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Menü stili</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klasik</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Örnek ad</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME türü örnek adın uzantısından gelir.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Menü:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Seçim:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Stil:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Örnek &amp;ad:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Ortaya çıkan menü</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Önizleme gerçek menüyle aynı altyapıyı kullanır ve bu tür öğe için görünenleri gösterir.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Ön&amp;izleme</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>İleti</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>&amp;Varsayılanı geri yükle…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Fabrika menüsüne döner (onay ister)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;İçe aktar…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Bir JSON dosyası okur. İçe aktarılacakları gösterir ve herhangi bir değişiklikten önce onay ister.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>Dışa a&amp;ktar…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Menüyü bir JSON dosyasına kaydeder</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Uygula</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>klasör</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Yerel disk</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>geçerli klasör</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>ornek.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Etiket</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Girdinin metni. Kısayol harfinden önce &amp; kullanın.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Simge</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>simge temasındaki ad (isteğe bağlı)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Etkin (menüde görünür)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Etiket:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Simge:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Komut</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>örn. /usr/bin/convert veya eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Bağımsız değişkenler, her satıra bir tane</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>her satıra bir bağımsız değişken, örn.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Her satır bir bağımsız değişkendir (tırnak yok, kabuk yok). Satır sonu için \n, ters eğik çizgi için \\ kullanın.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Yer tutucular: %f %F dosya(lar) · %n %N ad(lar) · %d klasör · %p öğenin klasörü · %u %U URL(ler) · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Çalışma klasörü</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>boş = görüntülenen klasör; mutlak yol, %d veya %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>&amp;Terminalde çalıştır</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Bitmesini bekle ve hataları göster</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>İşaret kaldırıldığında program başlatılır ve bırakılır (engellemez ve çıkış hatası görünmez).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>&amp;Kabukta çalıştır (tehlikeli)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Program alanının metni bir /bin/sh betiği olur; bağımsız değişkenler $1, $2… olarak gelir (&quot;$@&quot; kullanın). Betiğin içinde %f ile komut oluşturmayın.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Uyarı: kabuk kipinde program metni /bin/sh tarafından yorumlanır. Dosyalar yine de parametre olarak ($1, $@) gelir, asla metnin içinde değil.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;gram:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Bağımsız &amp;değişkenler:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Ça&amp;lışma klasörü:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Nerede görünür</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Yalnızca şunlar için (adlar ve MIME türleri)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>örn. *.png; *.jpg; image/*  (boş = tümü)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>; ile ayrılmış desenler. Adlar (*.png, rapor*) veya MIME türleri (image/*, text/plain). Birden çok öğe seçiliyken hepsinin eşleşmesi gerekir.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Asla şunlar için değil (adlar ve MIME türleri)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>örn. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Seçili öğelerden herhangi biri bu desenlerden biriyle eşleşirse girdi görünmez.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Seçili öğelerin en az sayısı</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>alt sınır yok</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Seçili öğelerin en çok sayısı</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>üst sınır yok</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Klasik menü</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Modern menü</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Türler:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Yalnızca şunlar için:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>Şunlar için as&amp;la:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>En a&amp;z öğe:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>En ç&amp;ok öğe:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Menü stili:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Girdiyle ilgili sorunlar</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Henüz uygulanmamış değişiklikler silinsin mi?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standart öğeler yalnızca menünün kök düzeyinde olabilir.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Bir girdi kendi içine taşınamaz.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Alt menüler çok derin iç içe (en fazla %1 düzey).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Yeni girdi</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Yeni alt girdi</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (kopya)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Standart öğeler kaldırılamaz; yalnızca yeniden sıralanabilir.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Varsayılanı geri yükle</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Tüm özel girdiler kaldırılsın ve bağlam menüsü fabrika sırasına döndürülsün mü? Değişiklik yalnızca Uygula'dan sonra geçerli olur ve ondan önce geri alınabilir.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Varsayılan menü geri yüklendi (henüz uygulanmadı).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Uygulanamıyor: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Uygulama iptal edildi: menü dosyası, bu düzenleyici onu okuduğundan beri başka bir pencere veya program tarafından değiştirildi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Yapılandırma kaydedilemedi: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Uygulandı. Tüm pencerelerde bir sonraki bağlam menüsünden itibaren geçerli olur.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Bağlam menüsü dosyası, bu düzenleyici açıldıktan sonra başka bir pencere veya program tarafından değiştirildi.
+
+Şimdi uygularsanız bu değişiklikler kaybolur.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Dosyadan yeniden yükle (değişikliklerimi siler)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>Buradakilerle &amp;üzerine yaz</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Dosyadan yeniden yüklendi: bu düzenleyicinin dışında yapılan değişiklikler yüklendi ve sizinkiler silindi.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Evet</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Hayır</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Dışa aktarılamadı: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>%1 konumuna aktarıldı</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Menüyü dışa aktar</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Ne dışa aktarılsın?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Her şey (standart + özel)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Yalnızca özel girdiler</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Bağlam menüsünü dışa aktar</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Bağlam menüsü (*.json);;Tüm dosyalar (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Bağlam menüsünü içe aktar</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>%1 okunamadı: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: dosya çok büyük (en fazla %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>İçe aktarma reddedildi</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>%1 dosyası içe aktarılmadı: doğrulamayı geçemedi. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Yola göre hatalar</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>İçe aktarma reddedildi: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>İçe aktarıldı (toplam %1 özel girdi); henüz uygulanmadı.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Standart menü öğesi: yeniden sıralanabilir, ancak kaldırılamaz veya değiştirilemez.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  ayırıcı  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Standart ayırıcı: taşınabilir veya kaldırılabilir.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Özel girdiyi kaldırır (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Listeden bir girdi seçin veya Girdi ekle'yi kullanın.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» standart bir bağlam menüsü öğesidir. Taşınabilir (Yukarı taşı, Aşağı taşı, sürükleme), ancak kaldırılamaz, yeniden adlandırılamaz veya değiştirilemez.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Ayırıcı: girdi grupları arasında bir çizgi. Taşınabilir, çoğaltılabilir veya kaldırılabilir.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>Uygulamadan önce düzeltilmesi gereken %n sorun var. İlki: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>örnek</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(diğer sistem öğeleri)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Aç</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Yeni sekmede aç</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Yeni pencerede aç</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Hızlı erişime sabitle</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Metin düzenleyicide düzenle</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Terminalde aç</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Birlikte aç</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Tümünü Ayıkla…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Buraya ayıkla</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Yol olarak kopyala</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Diğer sistem öğeleri</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Gönder</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Yeni</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Kes</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Yapıştır</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Çıkar</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Geri yükle</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Kısayol oluştur</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Yeniden adlandır</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Özellikler</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Görünüm</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Sırala</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Grupla</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Yenile</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Tümünü seç</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Gizli dosyaları göster</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Ağ konumu ekle</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Varsayılan</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Ayırıcı</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>«%1» programı PATH içinde bulunamadı (göreli girdiler, örneğin «.» veya boş olanlar yok sayılır).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>«%1» programı mutlak bir yol değil; göreli bir yol çalışma klasörüne bağlı olurdu.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» yok veya çalıştırılabilir değil.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>«%1» standart girdisi planda yoktu ve sona geri konuldu.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Bağlam menüsü: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>«%1» çalışma klasörü yok.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Başlatılamadı: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Komut %1 koduyla sona erdi.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Komut kesintiye uğradı.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Bağlam menüsünü içe aktar</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Dosya: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>UYARI: bu dosya %n komut getiriyor. Menüde kalır ve tetiklediğinizde sizin izinlerinizle çalışır. Şimdi hiçbir şey çalıştırılmaz, ancak yalnızca güvendiğiniz kişilerin dosyalarını içe aktarın. Aşağıdaki listeyi denetleyin.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>İçe aktarılacak komutlar</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Konum</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Girdi</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Komut</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[ASCII DIŞI] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[UZUN SATIR] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Her komut tam olarak (hiçbir şey kısaltılmaz; vurgulananlar: ASCII dışı karakterler, satır sonları ve kaçış dizileri, uzun satırlar):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Tam olarak komutlar</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Bu komutların çalıştırılabileceğini anlıyorum ve bunları içe aktarmak istiyorum</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Nasıl içe aktarılır</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Birleştir</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Dosyadaki özel girdileri var olanlara ekler. Standart öğelerin sırası olduğu gibi kalır.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Değiştir</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Dosyanın sırasını ve girdilerini kullanır. Standart öğeler menüde kalır: asla kaybolmazlar.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;İçe aktar</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 komut, %2 alt menü, %3 kendi ayırıcısı; %4 standart öğenin konumu.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 komut kabuğu kullanıyor.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Dosya bir sembolik bağlantıdır ve kullanılmaz (değiştirilmez de); buraya normal bir dosya koyun.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Dosya okunamadı: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Yol normal bir dosya değil (klasör, boru veya aygıt) ve kullanılmaz.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Dosya başka bir kullanıcıya ait (uid %1) ve yönetici tarafından bile kullanılmaz.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Dosya diğer kullanıcılar tarafından değiştirilebilir ve kısıtlanamadı (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Dosyanın klasörü diğer kullanıcılar tarafından değiştirilebilir ve kısıtlanamadı.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Bağlam menüsü özelleştirme dosyası kullanılamadı; varsayılan menü kullanımda. Kurtarabilmeniz için dosya saklandı: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Dosya çok büyük.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Boş yol.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Yapılandırma klasörü oluşturulamadı.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Yapılandırma dosyası bir sembolik bağlantı; uygulamak için kaldırın veya normal bir dosyayla değiştirin.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Yapılandırma dosyası yolu normal bir dosya değil; uygulamak için kaldırın.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Yedekleme için geçerli dosya okunamadı: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Geçerli dosyanın yedeği oluşturulamadı: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Gezinti bölmesi</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Sabitlenmiş konumlar, Bu bilgisayar ve Ağ</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Ana Sayfa</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Geri Dönüşüm Kutusu</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Bu bilgisayar</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Ağ</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Masaüstü</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Belgeler</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Resimler</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Müzik</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videolar</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 öğe</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 öğe seçildi</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 öğe seçildi</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 boş</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Daralt</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Genişlet</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Yeni &amp;işlemde aç</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Yeni &amp;sekmede aç</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Yeni &amp;pencerede aç</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Geçerli klasörü Hızlı erişime sabitle</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Hızlı erişimden sabitlemeyi kaldır</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Hızlı erişime sabitle</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;Hızlı erişime sabitle</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>Hızlı erişimden &amp;kaldır</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;Terminalde aç</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Buradan Power&amp;Shell penceresi aç</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Microsoft Defender ile tara...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>BitLoc&amp;ker'ı aç</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Erişim &amp;ver</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Önceki sürümleri geri &amp;yükle</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>Kitaplığa &amp;ekle</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>&amp;Başlangıç'a sabitle</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Yol olarak ko&amp;pyala</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;Gönder</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;Kes</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopyala</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Sil</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Yeniden ad&amp;landır</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>Ye&amp;ni</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>Ö&amp;zellikler</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>Biçi&amp;mlendir...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>Çı&amp;kar</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>Bağlantıyı &amp;kes</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;Yönet</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Ağ sürücüsü &amp;ata...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Ağ &amp;sürücüsü bağlantısını kes...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Bir ağ &amp;konumu ekle</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Geri Dönüşüm Kutusu'nu &amp;Boşalt</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Varsayılan kitaplıkları geri yükle</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Gezinti bölmesinde gösterme</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>&amp;Kitaplıkları göster</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>&amp;Tüm klasörleri genişlet</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Geçerli &amp;klasöre kadar genişlet</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Klasör</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Bağla</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Dosya Gezgini</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows '%1' öğesini bulamıyor. Yazımı denetleyip yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Şu anda bu klasöre erişim izniniz yok.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Bu klasöre kalıcı olarak erişim sağlamak için Devam'a tıklayın.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Devam</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Ağ Hatası</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows %1 öğesine erişemiyor</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Adın yazımını denetleyin. Aksi hâlde ağınızda bir sorun olabilir. Ağ sorunlarını belirlemeyi ve çözmeyi denemek için Tanıla'ya tıklayın.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Hata kodu: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Ağ adı bulunamıyor.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Ağ yolu bulunamadı.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Tanıla</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Klasör Kullanımda</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Klasör veya içindeki bir dosya başka bir programda açık olduğundan eylem tamamlanamıyor.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Klasörü veya dosyayı kapatıp yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Yeniden Dene</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>USB Yığın Depolama Aygıtı Çıkarılırken Sorun Oluştu</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Bu aygıt şu anda kullanımda. Aygıtı kullanıyor olabilecek programları, pencereleri veya diğer sekmeleri kapatın ve yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Konum kullanılamıyor</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 erişilebilir değil.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows '%1' öğesine erişemiyor.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Ayrıntıları gör</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Ayrıntıları gizle</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Öğenin bilgileri okunamadı.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Sembolik bağlantının kendine ait izinleri yoktur: hedef dosyanın özelliklerini açın.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Klasörler program olarak çalıştırılmaz. Bir klasör için sistem yürütme izni, ona erişimdir (Düzenle…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Yalnızca normal dosyalar program olarak çalıştırılabilir.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Bu öğenin dosya sistemi salt okunur.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>İzinleri yalnızca sahibi veya bir yönetici değiştirebilir.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>bir sembolik bağlantıdır; izin hedef dosyaya aittir</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>normal bir dosya değil</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>dosya sistemi değişikliği kabul etti ancak yürütme iznini uygulamadı (tüm dosyalar için tek bir sabit kipi olan vfat, ntfs ve bazı FUSE dosya sistemlerinde yaygındır)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>izin değiştirilemedi: /proc bağlı değil (dosyayı sembolik bağlantıları izlemeden değiştirmek için gereklidir)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Dosya adı boş olamaz veya “/” içeremez.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Bu klasörde “%1” adlı bir öğe zaten var.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Yeniden adlandırılamadı: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Evet</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Hayır</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Özellikler</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Dosya klasörü</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Dosya</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Dosya türü:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Şununla açılır:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Diskteki boyutu:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Değiştirme:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Erişim:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Oluşturma:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Öznitelikler:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>İçerik:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 öğe</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 Özellikleri</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Genel</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Güvenlik</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ayrıntılar</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Uygula</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tür:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Değiştir…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Konum:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Boyut:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Salt okunur</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Gizli</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linux'ta bir öğeyi gizlemek adıyla ilgilidir (nokta ile başlar). Değiştirmek için öğeyi yeniden adlandırın.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>%1 türündeki tümü</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Birden çok tür</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>%1 içindeki tümü</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Birden çok konum</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Hesaplanıyor…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Öznitelikler yalnızca yerel öğelerde değiştirilebilir.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 Dosya</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 Dosya</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 Klasör</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 Klasör</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(uygulama yok)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Yürüt</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Dosyanın program olarak yürütülmesine izin ver</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Seçili öğelerin hiçbiri program olarak yürütmenin değiştirilmesine izin vermiyor.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>İşaretli: sahibi, grubu ve dosyayı okuyabilen diğerleri de onu çalıştırabilir. İşaretsiz: hiç kimse çalıştıramaz.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Öğelerin durumları farklı: siz işaretleyene veya işaretini kaldırana kadar hiçbir şey değişmez.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%2 öğeden %1 tanesi değiştirilmeyecek (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Birden çok öğe seçildi: sahip, grup ve diğerleri izinleri her seferinde bir öğe için düzenlenir. Aşağıdaki seçenek seçimdeki tüm normal dosyalara uygulanır.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Nesne adı:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Grup veya kullanıcı adları:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Sahip)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Grup)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Diğerleri</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Düzenle…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>İzinleri değiştirmek için Düzenle'ye tıklayın.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>İzinler:
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>İzin ver</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Reddet</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Yukarıdaki izinler dosya sistemi erişim bitleridir (sahip, grup ve diğerleri). “Reddet”, bitin ayarlanmadığı anlamına gelir.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Okuma</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Yazma</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Klasöre eriş (yürüt)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Yürüt</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Sahip</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grup</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>İzinleri değiştir</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>“%1” öğesinin izinleri %2 değerinden %3 değerine değiştirilsin mi?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Özellik</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Değer</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Açıklama</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Başlık</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Konu</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Derecelendirme</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Etiketler</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Açıklamalar</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Resim</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Boyutlar</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Genişlik</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Yükseklik</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Yatay çözünürlük</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Dikey çözünürlük</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bit derinliği</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Ad</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Öğe türü</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Klasör yolu</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Oluşturma tarihi</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Değiştirme tarihi</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Erişim tarihi</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Boyut</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Öznitelikler</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Sahip</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>%1 için izinler</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Öznitelikler uygulanıyor</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Öğeler sayılıyor…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>İptal ederseniz zaten değiştirilenler değiştirilmiş olarak kalır: değişiklikler geri alınmaz.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 öğe bulundu</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 öğe bulundu</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 öğenin 1'i</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%2 öğenin %1'i</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Salt okunur olarak ayarlanıyor…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Salt okunur ayarı temizleniyor…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>İşlem iptal edildi</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Öznitelikler hatalarla uygulandı</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Öznitelikler uygulandı</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 öğe değiştirildi</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 öğe değiştirildi</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 hata</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 hata</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 öğe zaten bu özniteliğe sahipti.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 öğe zaten bu özniteliğe sahipti.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 sembolik bağlantı olduğu gibi bırakıldı (bağlantılar asla izlenmez).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 sembolik bağlantı olduğu gibi bırakıldı (bağlantılar asla izlenmez).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 klasöre girilmedi (başka bir bağlama noktası veya %2 düzeyden daha derin).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 klasöre girilmedi (başka bir bağlama noktası veya %2 düzeyden daha derin).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>İşlem iptal edildi. Zaten işlenen öğeler değişmiş olarak kalır; değişiklikler geri alınmaz.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Bazı öğeler değiştirilemedi. Diğerleri değişmiş olarak kalır; değişiklikler geri alınmaz.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… ve listelenmeyen %1 tane daha.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… ve listelenmeyen %1 tane daha.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Hatalar:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Girilmeyen klasörler:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>İptal ediliyor…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>başka bir bağlama noktası (girilmedi)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>%1 düzeyden daha derin (girilmedi)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc bağlı değil (dosyayı sembolik bağlantıları izlemeden değiştirmek için gereklidir)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>dosya sistemi değişikliği kabul etti ancak uygulamadı (vfat, ntfs ve bazı FUSE bağlamalarında yaygındır)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>klasör açılamadı: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>klasör okunamadı: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>izinler değiştirilemez (sembolik bağlantı)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Öznitelik Değişikliklerini Onayla</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>salt okunur yap</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>salt okunur ayarını temizle</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Aşağıdaki öznitelik değişikliklerini yapmayı seçtiniz:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Bu değişikliği yalnızca bu klasöre mi, yoksa tüm alt klasörlere ve dosyalara da mı uygulamak istiyorsunuz?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Değişiklikleri yalnızca bu klasöre uygula</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Değişiklikleri bu klasöre, alt klasörlere ve dosyalara uygula</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Buraya kopyala</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Buraya taşı</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Buraya &amp;kısayollar oluştur</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>İ&amp;ptal</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Sekmeyi kapat</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Diğer sekmeleri kapat</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Sağdaki sekmeleri kapat</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Sekmeyi çoğalt</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Birlikte aç</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ayrıntılar</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Büyük simgeler</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Yeni sekme</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Simge durumuna küçült</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Ekranı kapla</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Geri yükle</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>veri klasörü</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>İndirme iptal edildi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>İnternete ulaşılamadı. Bağlantınızı denetleyip yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>İndirme çok uzun sürdü ve durduruldu.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>%1 dosyası artık depoda yok. Depo üçüncü bir tarafa aittir ve değiştirilmiş veya kaldırılmış olabilir.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Sunucu, %2 indirilirken bir hatayla yanıt verdi (%1).</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>İndirme adresi izin verilenler listesinde değil ve reddedildi.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Sunucu indirmeyi başka bir adrese yönlendirmeye çalıştı. Güvenlik için bu reddedildi.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>%1 dosyası izin verilen sınırdan büyük ve reddedildi.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>%1 dosyası geçerli bir simge (.ico) değil ve reddedildi.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>%1 dosyası bu programa sabitlenmiş doğrulamayla (sha256) eşleşmiyor ve reddedildi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Simgeler veri klasörünüze yazılamadı.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Bu programın simge listesi geçersiz.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>%1 konumuna taşı</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>%1 konumuna kopyala</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>%1 konumunda bağlantı oluştur</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>&quot;%1&quot; klasörünü kendi içine veya alt klasörlerinden birine taşıyamaz veya kopyalayamazsınız.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Sürükle ve bırak</translation>
     </message>
 </context>
 </TS>

@@ -1527,3 +1527,11 @@ add("PCManFM::ExplorerDnd", [
     ("Não é possível mover ou copiar a pasta \"%1\" para dentro dela mesma ou de uma de suas subpastas.",
      "You can't move or copy the folder \"%1\" into itself or into one of its subfolders."),
 ])
+
+# w29: Preferences > Idioma / Language (docs/fidelity/i18n-l7.md). The AI-translation notice is an English source (no entry here; pt_BR translates it).
+add("PCManFM::PreferencesDialog", [
+    ("A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.",
+     "The EXPLORERQT_LANG environment variable is set (%1) and takes precedence over this choice in this session."),
+    ("A mudança vale na próxima abertura.", "The change takes effect the next time the app opens."),
+    ("Reiniciar agora", "Restart now"),
+])

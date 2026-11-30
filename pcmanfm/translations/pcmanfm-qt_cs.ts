@@ -898,7 +898,7 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>Zobrazit &amp;skryté soubory a složky</translation>
+        <translation>Skryté &amp;položky</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1013,47 +1013,47 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>&amp;Podle názvu souboru</translation>
+        <translation>&amp;Název</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>Podle oka&amp;mžiku změny</translation>
+        <translation>Datum &amp;změny</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>Podle času vy&amp;tvoření</translation>
+        <translation>Datum v&amp;ytvoření</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>Podle okamžiku smazá&amp;ní</translation>
+        <translation>Čas od&amp;stranění</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>Podle &amp;typu souboru</translation>
+        <translation>&amp;Typ</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>P&amp;odle vlastníka</translation>
+        <translation>&amp;Vlastník</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>Podle s&amp;kupiny</translation>
+        <translation>&amp;Skupina</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>&amp;Složky jako první</translation>
+        <translation>Složky &amp;první</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>&amp;Skryté poslední</translation>
+        <translation>Skryté &amp;poslední</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1103,12 +1103,12 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>&amp;Rozlišovat malá/VELKÁ písmena</translation>
+        <translation>Rozlišovat &amp;velikost písmen</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>Podle veliko&amp;sti souboru</translation>
+        <translation>V&amp;elikost</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1168,12 +1168,12 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>Zobrazit &amp;náhledy</translation>
+        <translation>&amp;Miniatury</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Zobrazit náhledy</translation>
+        <translation>Miniatury</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1445,7 +1445,7 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Otevřít &amp;terminál</translation>
+        <translation>Otevřít v &amp;terminálu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1507,6 +1507,10 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
         <location filename="../main-win.ui" line="215"/>
         <source>&amp;Go</source>
         <translation>Pře&amp;jít na</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Zobrazit</translation>
     </message>
 </context>
 <context>
@@ -1609,6 +1613,14 @@ kliknete levým tlačítkem, i když to není výchozí správce souborů.</tran
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>Není nastaven emulátor terminálu.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Stažené ikony Windows neprošly ověřením a byly odstraněny. Používá se motiv Fluent.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Používat ikony Windows</translation>
     </message>
 </context>
 <context>
@@ -1889,6 +1901,202 @@ They might be useful if those folders are created again.</source>
         <translation>Opravdu chcete odebrat nastavení neexistujících složek?
 Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Soubor ZIP se nepodařilo vytvořit</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Program zip nebyl nalezen.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Vyberte místní položky ze stejné složky.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Jeden z vybraných názvů nelze v místním procesu reprezentovat.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Na %1 už položka existuje.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>V %1 se nepodařilo vytvořit dočasný soubor.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Program zip skončil, aniž by soubor vytvořil.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>%1 nelze zapsat bez nahrazení existující položky.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Hledat: %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Přesunout do Koše</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Odstranit</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Zpět</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Vpřed</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>O úroveň výš</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Aktualizovat</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>tato složka</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filtrovat soubory v této složce</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Místní filtr podle názvu v této složce. Pro rekurzivní hledání použijte Najít soubory v rozšířené nabídce.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nový</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Vyjmout</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopírovat</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Vložit</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Přejmenovat</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Sdílet</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Sdílet (v této verzi není k dispozici)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Seřadit</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Zobrazit</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Rozšířená nabídka</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Komprimovat do souboru ZIP</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Připnout na Rychlý přístup</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Přidat do oblíbených</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Oblíbené soubory zatím nejsou k dispozici.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Kopírovat cestu</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Vybrat vše</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Nevybírat nic</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Invertovat výběr</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Vlastnosti</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Možnosti</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Zobrazit nebo skrýt podokno podrobností.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Panel adresy</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra velké ikony</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Velké ikony</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Střední ikony</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Malé ikony</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Seznam</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Dlaždice</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Obsah</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Zobrazit více</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1921,6 +2129,54 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>Otevřít seznam definovaný uživatelem</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Automatické připojování a automatické spouštění médií zůstává v odpovědnosti systému, ne této aplikace.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Použít „Ano“ jako výchozí tlačítko v potvrzeních odstranění</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Vypnuto (bezpečná výchozí hodnota): počáteční fokus a klávesa Enter jsou na „Ne“. Zapnuto: jsou na „Ano“, jako ve Windows. Esc, X a Alt+F4 vždy odpovídají „Ne“.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Motiv ikon:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domů</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Tato složka</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Co otevře tlačítko +, Ctrl+T a dvojité kliknutí na řádek karet: stránku Domů nebo složku aktuální karty. Alt+Home vždy otevře Domů.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Otevřít nové karty v umístění:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Motiv:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Použít nastavení systému</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Světlý</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Tmavý</translation>
     </message>
 </context>
 <context>
@@ -1999,6 +2255,14 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
             <numerusform>vybráno %n položek</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Tento počítač</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domů</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2019,7 +2283,7 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Otevřít v novém p&amp;anelu</translation>
+        <translation>Otevřít na nové kar&amp;tě</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
@@ -2030,7 +2294,7 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Otevřít v terminá&amp;lu</translation>
+        <translation>Otevřít v termin&amp;álu</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2635,6 +2899,4740 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>Nelze otevřít jako správce.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Kořen systému souborů</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Tento počítač</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Vymazat</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Vymazat filtr</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Vyjmout</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopírovat</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Přejmenovat</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Odstranit</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Skryté nadřazené složky</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Přejít na konec cesty</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Vytvořit zástupce</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Zástupce se nepodařilo vytvořit pro: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Plocha (vytvořit zástupce)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenty</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Komprimovaná složka</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 – zástupce</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Otevřít</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Otevřít v &amp;programu</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Otevřít na nové kar&amp;tě</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Otevřít v novém &amp;okně</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Otevřít v termin&amp;álu</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>E&amp;xtrahovat vše…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Extrahovat &amp;sem</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>Vyj&amp;mout</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Kopírovat</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>Vlo&amp;žit</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Odstranit</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Obnovit</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Přej&amp;menovat</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Vlastnosti</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>No&amp;vý</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Odepnout z Rychlého přístupu</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Připnout na &amp;Rychlý přístup</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>&amp;Upravit v textovém editoru</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Otevře se ve výchozím textovém editoru: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopírovat jako &amp;cestu</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>Ode&amp;slat</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Vytvořit &amp;zástupce</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Seřadit podle</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Zobrazit skryté soubory a &amp;složky</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Vybrat &amp;vše</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Zobrazit</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Aktualizovat</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Zástupce</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Soubor</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>Soubor %1</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Vyberte jeden soubor, abyste získali další informace a mohli sdílet jeho cloudový obsah.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Položek: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Vybrané položky: %1</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Koš</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Síť</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Umístění souboru</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Datum změny</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Složka souborů</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Velikost</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Využité místo</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Volné místo</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Celková velikost</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Systém souborů</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Sdílet</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Vlastnosti</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Sdílet (v této verzi není k dispozici)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Rozměry</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>ano</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>ne</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Položka: „</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] pole „Program“ je skript shellu (/bin/sh -c): vykládá se, nejen spouští.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] „%1“ přijímá vložený kód (-c, -e...) a vykládá jej jako skript.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Skript shellu:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Program: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumenty (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ argument %1 má %2 znaků (dlouhý řádek): zobrazen celý níže</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Pracovní složka: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(zobrazená složka)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+V terminálu: %1   Počkat na dokončení: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Zobrazuje se pro: %1 · nabídky: %2%3 · výběr: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>všechny typy</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klasická</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, moderní</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>moderní</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Pouze pro: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Nikdy pro: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Ekvivalentní příkazový řádek: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domů</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt je nezávislý projekt, bez příslušnosti k společnosti Microsoft, bez jejího sponzorství či schválení. „Windows“ a „Explorer“ jsou ochranné známky společnosti Microsoft Corporation, uvedené zde jen proto, aby bylo zřejmé, jaký vzhled tento program napodobuje.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Neregistruje se jako výchozí správce složek, neinstaluje žádné služby a nespouští se spolu s vaší relací.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Verze</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (používaná)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Stránka projektu</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Původní projekt</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Knihovna</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Ikony Windows</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Ikony Windows nejsou součástí ExplorerQt a nejsou v žádném balíčku. Motiv „Windows“ v Předvolbách je stáhne pouze do vašeho počítače a až po upozornění, které potvrdíte (asi 40 souborů .ico z úložiště třetí strany). V tomto motivu se vše, co nebylo staženo, kreslí vlastními ikonami projektu, vytvořenými ručně bez kopírování čehokoli z Windows; výchozí motiv používá pouze ikony Fluent.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Odkud tento kód pochází</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt je odvozený projekt (fork) PCManFM-Qt %1, správce souborů projektu LXQt, a jako knihovnu používá libfm-qt. PCManFM-Qt vytvořil Hong Jen Yee (PCMan) a udržuje ho tým LXQt, s kódem od tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa a mnoha dalších: historie gitu až po základ eviduje %2 různých jmen autorů (viz také soubor AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Kolik se změnilo (naměřeno)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>V kódu aplikace (soubory .cpp, .h a .ui v pcmanfm/; nástroj tools/origin_stats.py, git blame -w -M -C, měřeno na commitu %1 se základem commit %2 projektu PCManFM-Qt %3): dnes je to %4 řádků v %5 souborech. %6 % z nich je nových a %7 % stále pochází z PCManFM-Qt. Z druhé strany: %8 % z %9 řádků, které PCManFM-Qt měl na základu, je stále v kódu.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>V tom, co se skutečně kompiluje (%1 souborů, %2 řádků), je %3 % řádků nových. Je tam %4 nových souborů, %5 souborů PCManFM-Qt přepsaných z více než poloviny, %6 odstraněných a %7 nedotčených. Dále je tam %8 testovacích souborů (%9 řádků) a %10 položek CTest; PCManFM-Qt automatické testy neměl.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Stručně: ExplorerQt přidal mnohem více kódu, než přepsal. Metoda a přesná čísla jsou v docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 nebo novější, verze 2.4.0) se používá jako knihovna, sestavená s %1 místními záplatami (+%2 −%3 řádků):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: volitelné okno průběhu, aby ExplorerQt mohl zobrazit vlastní okno kopírování.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: kooperativní pozastavení při kopírování místního souboru.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: bezpečnost dat při souborových operacích (kopírování přes dočasný soubor, nic se nemaže, co není naše, chyby se zobrazují).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: boční panel se už při spuštění nezasekává, když Koš neodpovídá.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: datové soubory knihovny se hledají podle samotného souboru .so, takže balíček lze přesunout.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Rovněž použito</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) je základem rozhraní. Výchozí motiv používá Fluent System Icons (MIT, Copyright Microsoft) a program obsahuje vestavěné písmo Selawik (SIL OFL 1.1, Microsoft). Stránky: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Původní projekt:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Knihovna:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt je svobodný software: můžete jej šířit a upravovat podle podmínek Obecné veřejné licence GNU (GPL) vydané Free Software Foundation, verze 2 nebo, podle vašeho uvážení, libovolné pozdější verze (GPL-2.0-or-later), stejně jako PCManFM-Qt. Text je v souboru LICENSE a na adrese %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Tento program je šířen v naději, že bude užitečný, ale BEZ JAKÉKOLI ZÁRUKY; dokonce i bez předpokládané záruky OBCHODOVATELNOSTI nebo VHODNOSTI PRO URČITÝ ÚČEL.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Součásti</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>základní kód</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>knihovna s místními záplatami</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>knihovna, dynamicky linkovaná</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>ikony výchozího motivu</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>vestavěné písmo</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>součást Qt z balíčku</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Úplná znění a oznámení třetích stran jsou v THIRD_PARTY_NOTICES.md (v balíčku, v /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Ochranné známky</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe a Fluent jsou ochranné známky nebo názvy společnosti Microsoft Corporation a patří jí. ExplorerQt je nezávislý a nemá s Microsoftem žádnou příslušnost.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>O aplikaci ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Ikona ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Verze %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Verze %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Nativní správce souborů pro Linux s rozhraním Průzkumníka souborů Windows 11, vytvořený pomocí Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>O aplikaci</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Původ a poděkování</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Licence</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Aplikace</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Žádná nainstalovaná aplikace nedeklaruje podporu tohoto typu souboru.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Zobrazit další aplikace</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Vybrat aplikaci v tomto počítači</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Vždy</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Nastavit jako výchozí</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Pouze jednou</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Vyberte výchozí aplikaci pro tento typ souboru</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Vyberte výchozí aplikaci pro soubory %1</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Vyberte aplikaci pro otevření těchto souborů</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Vyberte aplikaci pro otevření tohoto souboru</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Vyberte aplikaci pro otevření tohoto souboru %1</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Vyberte aplikaci</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Výchozí aplikaci se nepodařilo nastavit.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Vyberte výchozí aplikaci pro soubory %1</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Tento soubor je obecného typu (%1): výběr výchozí aplikace by změnil aplikaci všech souborů tohoto typu. Použijte „Pouze jednou“.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Platí pro všechny soubory typu %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Místní disk</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Vyjímatelný disk</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>Jednotka CD</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Síťová jednotka</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Odpojená síťová jednotka</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>Volných %1 z %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Systém souborů</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Jednotka již není k dispozici.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Nahradit nebo přeskočit soubory</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>V cíli už existuje soubor s názvem „%1“</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Nahradit soubor v cíli</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Přeskočit tento soubor</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Porovnat informace o obou souborech</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Existuje alespoň %1 soubor se stejným názvem</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Počet souborů se stejným názvem je alespoň: %1</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>V cíli je %1 soubor se stejným názvem</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Počet souborů se stejným názvem v cíli: %1</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Nahradit soubory v cíli</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Přeskočit tyto soubory</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Rozhodnu o každém souboru zvlášť</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Typ: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Velikost: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Datum změny: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Zkusit znovu</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Přeskočit</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Méně podrobností</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>Zdrojových složek: %1</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>Cílových složek: %1</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 konflikt souborů</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Konfliktů souborů celkem: %1</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Které soubory chcete zachovat?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Pokud vyberete obě verze, k názvu zkopírovaného souboru se přidá číslo.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Soubory z</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Soubory, které už jsou v</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Soubory z %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Soubory, které už jsou v %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Seznam konfliktů souborů</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Přeskočit soubory se stejným datem a velikostí: %1</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Pokračovat</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Datum vytvoření: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Prázdná složka</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Typ položky: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Typ: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Rozměry: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Velikost: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Datum změny: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Složek: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Souborů: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Zavřít</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Možnosti složky</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Obecné</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Zobrazení</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Hledání</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Použít</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Obnovit výchozí</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Otevřít Průzkumníka souborů v umístění:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Otevřít Průzkumníka souborů v umístění</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Domovská složka</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Stránky Domů a Tento počítač ve Windows nejsou v této aplikaci možnostmi spuštění.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Procházení složek</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Otevřít každou složku ve stejném okně</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Otevřít každou složku ve vlastním okně</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Při otevření položky složky v seznamu. Panel adresy, boční panel, Otevřít na nové kartě a položka Otevřít kontextové nabídky tuto možnost nedodržují.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Kliknutí na položky</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Otevřít položku jedním kliknutím</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Prodleva výběru při najetí myší se nastavuje v Předvolbách.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Podtrhnout názvy ikon při najetí myší</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Výběr při najetí lze nastavit, ale podtrhávání názvů není podporováno.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Otevřít položku dvojitým kliknutím</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Soukromí</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Zobrazit často používané složky</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Zobrazit doporučení založená na účtu</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Doporučení OneDrive a účtu Microsoft nejsou k dispozici.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Vymazat nedávné soubory a hledání</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Vymazat</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Vymaže nedávné soubory a hledání aplikace. Vymazání se potvrdí kliknutím na Použít nebo OK; historii systému neovlivní.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Zobrazit počet položek a volné místo ve stavovém řádku</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Zobrazí uprostřed stavového řádku počet položek ve složce a volné místo na jednotce, na které se nachází (například „9 položek, 52,5 GB volných“). Když je vypnuto, řádek zobrazuje pouze počet položek, vlevo. Virtuální složky, například Tento počítač, volné místo nezobrazují.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Používat klasické kontextové nabídky
+(styl Windows 10)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Přizpůsobit…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Přizpůsobit kontextovou nabídku…
+Změna pořadí, přidání položek a podpoložek s vlastními příkazy, export a import.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Přizpůsobení kontextové nabídky</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Otevře klasickou nabídku přímo po kliknutí pravým tlačítkem místo nabídky Windows 11. Platí pro všechna otevřená okna.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Zobrazení složek</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Použít pro složky</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Obnovit složky</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Upřesňující nastavení:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Soubory a složky</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Zobrazit šifrované nebo komprimované soubory NTFS barevně</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Možnost závisí na integraci NTFS ve Windows.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Zobrazit oznámení poskytovatele synchronizace</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive a další cloudoví poskytovatelé Windows nejsou integrováni.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Skrýt chráněné soubory operačního systému</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Ochrana systémových souborů Windows se zde nenastavuje.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Skryté soubory a složky</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Zobrazit skryté soubory a složky</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Nezobrazovat skryté soubory a složky</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Nastaví výchozí hodnotu pro složky bez vlastního zobrazení.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Vždy zobrazovat ikony, nikdy miniatury</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Při přihlášení obnovit předchozí okna složek</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Aplikace nemá kontrolu nad přihlášením; opětovné otevření vlastních karet je možnost v Předvolbách.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Zobrazit knihovny Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Knihovny Windows nejsou k dispozici.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Jak hledat</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Pole v panelu filtruje podle názvu pouze v aktuální složce. Pro samostatné hledání použijte Najít soubory (Ctrl+F).</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Použít index Windows Search</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Aplikace nepoužívá ani Windows Search, ani indexer Windows.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Při hledání souborů (bez indexu)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Hledat také v podsložkách</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Zahrnout skryté soubory a složky</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Hledat uvnitř komprimovaných souborů (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Hledání nečte uvnitř komprimovaných souborů.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Hledat pomocí Cortany a OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Hledání nepoužívá Cortanu, OneDrive ani služby cloudového účtu.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Čeká</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Nastavení se nepodařilo uložit. Změny platí jen pro tuto relaci; zkontrolujte oprávnění složky konfigurace a zkuste znovu Použít.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Motiv ikon:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Motiv ikon</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Vrátí se k motivu Fluent a odstraní stažené ikony Windows.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Předvolby</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Předvolby aplikace</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Chování, zobrazení, uživatelské rozhraní, miniatury, svazek a další pokročilá nastavení aplikace.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Otevřít Předvolby…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Otevře okno Předvolby nad tímto oknem. Zde provedené změny zůstanou čekat do Použít nebo OK.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Zobrazit nedávno použité soubory</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Otevřít nové karty v umístění:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Otevřít nové karty v umístění</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domů</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Tato složka</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Co otevře tlačítko +, Ctrl+T a dvojité kliknutí na řádek karet: stránku Domů nebo složku aktuální karty. Alt+Home vždy otevře Domů.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Použít aktuální zobrazení pro všechny složky a zapomenout zobrazení a řazení zapamatované pro každou z nich. Uložené sloupce se nemažou.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Obnoví výchozí zobrazení a zapomene zobrazení a řazení zapamatované pro každou složku.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Pamatovat si nastavení zobrazení každé složky</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Zapnuto: zobrazení (Ikony, Seznam, Podrobnosti…) a řazení vybrané v každé složce se vrátí při jejím dalším otevření.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Nová složka</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Nový textový dokument</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Složka souborů</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ano</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Přejmenovat</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Pokud změníte příponu názvu souboru, soubor může být nepoužitelný.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Opravdu to chcete změnit?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Přejmenovat složku</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Přejmenovat soubor</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Chcete přejmenovat „%1“ na „%2“?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>V tomto umístění už existuje složka se stejným názvem.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>V tomto umístění už existuje soubor se stejným názvem.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Potvrzení nahrazení složky</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Tento cíl už obsahuje složku s názvem „%1“.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Pokud mají některé soubory stejné názvy, budete dotázáni, zda je chcete nahradit.
+
+Chcete přesto tuto složku sloučit</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Datum vytvoření: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>s touto?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Zkusit znovu</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Složka se používá</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Soubor se používá</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Akci nelze dokončit, protože složka nebo soubor v ní je otevřen v jiném programu.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Zavřete složku nebo soubor a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Akci nelze dokončit, protože soubor je otevřen v jiném programu.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Akci nelze dokončit, protože soubor je otevřen v programu %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Zavřete soubor a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Typ: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Velikost: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Datum změny: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Přístup do cílové složky byl odepřen</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Přístup do složky byl odepřen</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Přístup k souboru byl odepřen</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>K provedení této akce potřebujete oprávnění</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Název souboru je příliš dlouhý.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Položku se nepodařilo najít. Zkontrolujte umístění položky a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Pro dokončení této operace není na disku dost místa.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Operaci se nepodařilo dokončit.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nový</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Název souboru nesmí obsahovat žádný z následujících znaků:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Nový: %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Nebyly přejmenovány všechny položky (%1 z %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Nelze přejmenovat: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>a dalších %1</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Nezkoušeno: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Již přejmenované položky si ponechají nové názvy.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Graf rychlosti přenosu</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Pozastaveno</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Rychlost: výpočet…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Kopírování</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Přesouvání</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Vytváření odkazů na</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Přesouvání do Koše</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Odstraňování</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Obnovování</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Změna atributů</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Zjišťování položek</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>Dokončeno 0 %</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Další podrobnosti</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Pozastavit</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Pozastavit operaci</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Méně podrobností</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>přesunutí do Koše</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>odstranění</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Příprava: %1 z umístění %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 z %3 do %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 z %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Název: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Zbývající čas:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Zbývající položky: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Zbývající položky: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>Dokončeno %1 %</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Rušení – %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Pozastaveno – %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Pozastavování – %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Pozastavování…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Pokračovat</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Pokračovat v operaci</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Chyba</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Operaci se nepodařilo dokončit.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Soubor se používá</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Akci nelze dokončit, protože soubor je otevřen v jiném programu.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Zavřete soubor a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Potřebujete oprávnění</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>K provedení této akce potřebujete oprávnění.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Rychlost: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Rychlost: %1 položek/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Rychlost: %1 položek/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Položek: %1</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 h</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 h</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 a %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Zbývající čas: výpočet…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Zbývající čas: přibližně %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Načítání…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Další složky nejsou uvedeny (limit %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Složku se nepodařilo otevřít</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Složka neodpověděla (vypršel časový limit)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domů</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Tento počítač</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Plocha</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenty</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Obrázky</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Hudba</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videa</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Síť</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Koš</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Místa</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Zařízení a jednotky</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Síťová umístění</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Otevřít</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Otevřít na nové &amp;kartě</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Otevřít v novém &amp;okně</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Odepnout z Rychlého přístupu</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Připnout na &amp;Rychlý přístup</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Odpojit</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Vysunout</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Vlastnosti</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Zobrazit</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Seřadit podle</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Vzestupně</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Sestupně</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>Se&amp;skupit podle</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Žádné)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;Aktualizovat</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>Vlo&amp;žit</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Přidat &amp;síťové umístění</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Tato složka je prázdná.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Vašemu hledání neodpovídají žádné položky.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra velké ikony</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Velké ikony</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Střední ikony</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Malé ikony</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Seznam</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Dlaždice</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Obsah</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Název</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Celková velikost</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Volné místo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Název</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Datum změny</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Datum vytvoření</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Datum odstranění</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Velikost</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Vlastník</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Skupina</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Vzestupně</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Sestupně</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Složky první</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Skryté poslední</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Rozlišovat velikost písmen</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Podokno podrobností</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Odstranit složku</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Odstranit soubor</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Opravdu chcete přesunout tuto složku do Koše?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Opravdu chcete přesunout tento soubor do Koše?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Opravdu chcete tuto složku trvale odstranit?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Opravdu chcete tento soubor trvale odstranit?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Datum vytvoření: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Datum změny: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Typ: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Velikost: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Původní umístění:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Odstranit více položek</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Opravdu chcete přesunout tyto položky (%1) do Koše?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Opravdu chcete tyto položky (%1) trvale odstranit?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Opravdu chcete trvale odstranit všechny položky v Koši?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ano</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Nepodařilo se ověřit, že lze tuto složku přesunout do Koše. Opravdu ji chcete trvale odstranit?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Nepodařilo se ověřit, že lze tento soubor přesunout do Koše. Opravdu ho chcete trvale odstranit?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Nepodařilo se ověřit, že lze tyto položky (%1) přesunout do Koše. Opravdu je chcete trvale odstranit?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Vysypat Koš</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Tato složka je pro Koš příliš velká.
+
+Chcete ji trvale odstranit?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Tento soubor je pro Koš příliš velký.
+
+Chcete ho trvale odstranit?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>a dalších %1</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Položka se po vaší odpovědi změnila a nebyla odstraněna:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Položky se po vaší odpovědi změnily a nebyly odstraněny:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Odstranit</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Plocha</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenty</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Obrázky</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Hudba</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videa</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Uloženo místně</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Všechny typy souborů</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Obrázky</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videa</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filtr</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filtrovat podle typu souboru</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Domů</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Nedávné</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Oblíbené</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Sdílené</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Nelze zobrazit nedávnou aktivitu</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Zde se zobrazí vaše nedávné soubory.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Zde se zobrazí vaše oblíbené položky.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Zatím žádné sdílené soubory</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Vašemu hledání neodpovídají žádné položky.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Průzkumník souborů potřebuje oprávnění k zobrazení nedávno použitých souborů.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Soubory, které otevřete, se zde zobrazí pro rychlý přístup.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Vyberte soubor a zvolte Přidat do oblíbených, aby byl zde dostupný.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Když s vámi bude sdílen soubor, budete k němu mít zde rychlý přístup.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Otevřít nastavení soukromí v Možnostech složky</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Připnuté</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Cesta: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Otevřít umístění souboru</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Zobrazit další akce pro tento soubor</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Zobrazit</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Dlaždice</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Obsah</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Seřadit &amp;podle</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Seskupit po&amp;dle</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Aktualizovat</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>Vlo&amp;žit</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Otevřít</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Otevřít na nové &amp;kartě</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Otevřít v novém &amp;okně</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Odepnout z Rychlého přístupu</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Připnout na &amp;Rychlý přístup</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Odebrat z Rychlého přístupu</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopírovat jako &amp;cestu</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopírovat</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Vlastnosti</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Odebrat z &amp;oblíbených</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Přidat do oblíbených</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Odebrat ze seznamu</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Otevřít &amp;umístění souboru</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Rychlý přístup</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Název</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Datum přístupu</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Aktivita</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Používat ikony Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Stahování ikon…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Ověřování a použití ikon…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Stahování ikon… (%1 z %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Stále se používá motiv Fluent.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Ikony Windows se nyní stáhnou z internetu. Před pokračováním si to přečtěte.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Ikony jsou majetkem společnosti Microsoft. NEJSOU součástí tohoto softwaru a nejsou jím distribuovány.
+• Budou staženy z úložiště třetí strany (%1, verze %2), které neuvádí žádnou licenci a nemá žádnou souvislost s tímto projektem ani s Microsoftem.
+• Používáte je na vlastní riziko a pouze pro osobní použití. Ověřte si, že to dovolují podmínky Microsoftu a zákony vaší země.
+• Nic o vás se neodesílá; stahují se pouze soubory ikon.
+• Kdykoli se můžete vrátit k motivu Fluent a stažené ikony odstranit.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Ikony Windows se stáhnou po vašem potvrzení.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Odebrat stažené ikony</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (výchozí)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Stáhnout a použít</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Stažené ikony neprošly ověřením a byly odstraněny (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Osamocené „%“ na konci; pro doslovné % použijte %%.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 zde nelze použít.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 se rozbalí na několik argumentů a musí být samostatným argumentem.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Neznámý zástupný symbol %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Zástupné symboly (každý se stane samostatnými argumenty, nikdy textem shellu):
+  %f  cesta první položky
+  %F  cesty všech položek (samostatně v argumentu)
+  %n  název první položky
+  %N  názvy všech položek (samostatně v argumentu)
+      (název na začátku argumentu se předává jako ./název, takže se nikdy nevyloží jako volba, příkaz nebo soubor voleb)
+  %d  zobrazená složka
+  %p  složka obsahující první položku
+  %u  URL první položky
+  %U  URL všech položek (samostatně v argumentu)
+  %%  doslovné %
+V nabídce pozadí složky je „položkou“ samotná složka.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Prázdný vzor.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Vzor je příliš dlouhý (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Řídicí nebo neviditelné znaky nejsou povoleny.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Příliš mnoho hvězdiček ve vzoru (maximum %1): každá „*“ znásobuje práci s porovnáním názvu.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Příliš mnoho otazníků ve vzoru (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Příliš mnoho tříd „[...]“ ve vzoru (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Neplatný typ MIME (příklady: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Program nesmí být prázdný.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Program obsahuje nulový znak.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Program obsahuje řídicí nebo neviditelný znak (například znak směru textu), který by mohl skrýt, co dělá.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Text shellu je příliš dlouhý.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Program je příliš dlouhý.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Program musí být absolutní cesta (/usr/bin/x) nebo jen název (x, hledá se v PATH): relativní cesta jako „%1“ by závisela na aktuální složce.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Program nesmí obsahovat zástupné symboly (cesta se nikdy nestane spustitelným souborem); pro doslovné % použijte %%.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Příliš mnoho argumentů (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Argument %1 je příliš dlouhý.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Argument %1 obsahuje nulový znak.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Argument %1 obsahuje řídicí nebo neviditelný znak (například znak směru textu).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argument %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Neplatná pracovní složka.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Pracovní složka: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Pracovní složka musí být absolutní cesta (nebo začínat %d či %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[v terminálu] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Neplatný identifikátor (použijte písmena, číslice a . _ : -, nejvýše %1 znaků).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Pouze podnabídky mají potomky.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Identifikátor „%1“ je vyhrazen pro standardní položku.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Identifikátor „%1“ je vyhrazen pro standardní oddělovač.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Popisek nesmí být prázdný.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Popisek je příliš dlouhý (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Řídicí nebo neviditelné znaky (včetně znaků směru textu) nejsou v popisku povoleny.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Popisek „%1“ je stejný jako standardní položka nabídky; zvolte jiný, aby se uživatelé nabídky nemátli.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Název ikony je příliš dlouhý.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Použijte název ikony z motivu (písmena, číslice, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Neznámý typ „%1“ (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Typ „%1“ v této nabídce neexistuje.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Příliš mnoho vzorů (maximum %1 na seznam).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Mimo povolený rozsah.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Minimum je větší než maximum.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Položka by se nezobrazila v žádné nabídce (klasické/moderní).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Podnabídky jsou vnořeny příliš hluboko (maximum %1 úrovní).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standardní položky mohou být jen na kořenové úrovni nabídky.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Verze %1 není aktuální (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Neznámá standardní položka „%1“.</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Standardní položka „%1“ se opakuje.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Duplicitní identifikátor „%1“.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Příliš mnoho položek (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Položka „%1“ je vypnuta (opravte ji v editoru): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Soubor je příliš velký (%1 bajtů; maximum %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Neplatný JSON (pozice %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Dokument musí být objekt JSON.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Bez verze: považuje se za koncept (verze 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Musí být nezáporné celé číslo.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Budoucí verze (%1): tato verze aplikace rozumí nejvýše verzi %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Dokument verze %1 byl převeden na %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Očekáváno „explorerqt.context-menu“.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Povinné pole.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Musí být objekt.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Neznámá standardní položka „%1“ byla ignorována.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>„%1“ je standardní položka a byla vrácena na kořenovou úroveň.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>„%1“ se opakovala; kopie byla ignorována.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Identifikátor „%1“ je opakovaný nebo neplatný; byl obnoven.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Standardní položka „%1“ chyběla a byla znovu vložena na výchozí pozici.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>Standardní položky (%1) chyběly a byly znovu vloženy na výchozí pozici: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Není vybrána žádná položka.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Název položky není platný UTF-8 a nelze jej bezpečně předat příkazu.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Položka není místní soubor (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Položka není místní soubor (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Položka nemá URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Aktuální složka není známa (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Název složky není platný UTF-8 a nelze jej bezpečně předat příkazu.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Název jedné z položek není platný UTF-8 a nelze jej bezpečně předat příkazu.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Jedna z položek není místní soubor (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Jedna z položek nemá URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Program „%1“ musí mít absolutní cestu, aby šel spustit v terminálu.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Není nastaven žádný emulátor terminálu (Předvolby &gt; Pokročilé).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal přijímá příkaz jen jako jediný text (-e), což není bezpečné s názvy souborů. Zvolte jiný emulátor v Předvolbách &gt; Pokročilé (xterm, konsole, xfce4-terminal, gnome-terminal…).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>„%1“ nebylo v pořadí a bylo přidáno na konec.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Filtry některých vlastních položek vyžadují pro tento výběr příliš mnoho práce; v této nabídce byly skryty.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Dokončeno, návratový kód %1. Zavřete stisknutím Enter]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Neznámý klíč.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Povinné pole.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Musí být řetězec.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Musí být true nebo false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Musí být celé číslo od 0 do %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Musí být seznam řetězců.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Seznam je příliš dlouhý (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Musí být objekt.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Neznámý kontext „%1“ (použijte classic nebo modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Spouští se v shellu: text programu vykládá /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Příliš mnoho položek (maximum %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Neznámý typ „%1“ (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Podnabídky jsou vnořeny příliš hluboko (maximum %1 úrovní).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Musí být seznam.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Přizpůsobení kontextové nabídky</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Upozornění k souboru konfigurace</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Nabídka k přizpůsobení</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Soubory, složky a jednotky</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Pozadí složky</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Posunout &amp;nahoru</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Posune položku o jednu pozici nahoru (Alt+Nahoru)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Posunout &amp;dolů</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Posune položku o jednu pozici dolů (Alt+Dolů)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;Vyjmout z podnabídky</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Vyjme položku z podnabídky (Alt+Doleva)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Odsadit</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Vloží položku do předchozí podnabídky (Alt+Doprava)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Přidat &amp;položku</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Nová položka s příkazem (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Přidat pod&amp;nabídku</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Nová podnabídka</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Přidat po&amp;dpoložku</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Nová položka uvnitř vybrané podnabídky</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Přidat odd&amp;ělovač</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Oddělovací čára</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Duplikovat</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Kopie vlastní položky (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Odebrat</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Odebere vlastní položku (Delete). Standardní položky nelze odebrat.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Zpět</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Vrátí poslední změnu (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Znovu</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Provede znovu vrácenou změnu (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Položky nabídky</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Seznam položek kontextové nabídky. Položky se zámkem jsou standardní a lze je pouze přeřadit.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Položka</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Vlastnosti a náhled</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Vlastnosti</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Náhled pro</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Soubor</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Složka</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Jednotka</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Počet vybraných položek</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Jedna položka</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Několik položek (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Styl nabídky</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klasická</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Moderní</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Ukázkový název</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>Typ MIME se odvozuje z přípony ukázkového názvu.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Nabídka pro:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Výběr:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>S&amp;tyl:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Ukázkový &amp;název:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Výsledná nabídka</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Náhled používá stejný mechanismus jako skutečná nabídka a ukazuje, co se zobrazí pro tento druh položky.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;Náhled</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Zpráva</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Obnovit &amp;výchozí…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Vrátí původní nabídku (vyžádá si potvrzení)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Importovat…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Načte soubor JSON. Zobrazí, co se importuje, a před jakoukoli změnou si vyžádá potvrzení.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;xportovat…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Uloží nabídku do souboru JSON</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Použít</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>složka</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Místní disk</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>aktuální složka</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Popisek</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Text položky. Před písmeno zkratky vložte &amp;.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Ikona</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>název v motivu ikon (volitelné)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Povoleno (zobrazuje se v nabídce)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Popisek:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Ikona:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Příkaz</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>např. /usr/bin/convert nebo eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumenty, jeden na řádek</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>jeden argument na řádek, např.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Každý řádek je jeden argument (bez uvozovek, bez shellu). Pro zalomení řádku použijte \n a pro zpětné lomítko \\.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Zástupné symboly: %f %F soubor(y) · %n %N název/názvy · %d složka · %p složka položky · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Pracovní složka</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>prázdné = zobrazená složka; absolutní cesta, %d nebo %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Spustit v &amp;terminálu</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Počkat na dokončení a zobrazit selhání</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Když není zaškrtnuto, program se spustí a uvolní (neblokuje a nezobrazí se chyba ukončení).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Spustit v &amp;shellu (nebezpečné)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Text pole Program se stane skriptem /bin/sh; argumenty přicházejí jako $1, $2… (použijte &quot;$@&quot;). Nesestavujte příkazy s %f uvnitř skriptu.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Upozornění: v režimu shellu je text programu vykládán /bin/sh. Soubory stále přicházejí jako parametry ($1, $@), nikdy uvnitř textu.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>&amp;Program:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>&amp;Argumenty:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Pr&amp;acovní složka:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Kde se zobrazuje</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Pouze pro (názvy a typy MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>např. *.png; *.jpg; image/*  (prázdné = vše)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Vzory oddělené znakem ;. Názvy (*.png, report*) nebo typy MIME (image/*, text/plain). Při výběru více položek musí odpovídat všechny.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Nikdy pro (názvy a typy MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>např. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Pokud některá vybraná položka odpovídá jednomu z těchto vzorů, položka se nezobrazí.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Minimální počet vybraných položek</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>bez minima</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Maximální počet vybraných položek</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>bez maxima</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Klasická nabídka</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Moderní nabídka</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Typy:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Pouze pro:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>&amp;Nikdy pro:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>M&amp;inimum položek:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Ma&amp;ximum položek:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Styl nabídky:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Problémy s položkou</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Zahodit změny, které ještě nebyly použity?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standardní položky mohou být jen na kořenové úrovni nabídky.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Položku nelze přesunout do sebe samé.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Podnabídky jsou vnořeny příliš hluboko (maximum %1 úrovní).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Nová položka</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Nová podpoložka</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (kopie)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Standardní položky nelze odebrat, pouze přeřadit.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Obnovit výchozí</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Odebrat všechny vlastní položky a vrátit původní pořadí kontextové nabídky? Změna se projeví až po Použít a do té doby ji lze vrátit zpět.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Výchozí nabídka obnovena (zatím nepoužita).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Nelze použít: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Použití zrušeno: soubor nabídky byl od načtení v tomto editoru změněn jiným oknem nebo programem.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Konfiguraci se nepodařilo uložit: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Použito. Projeví se od další kontextové nabídky ve všech oknech.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Soubor kontextové nabídky byl po otevření v tomto editoru změněn jiným oknem nebo programem.
+
+Pokud použijete nyní, tyto změny se ztratí.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Znovu načíst ze souboru (zahodí mé změny)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Přepsat tím, co je zde</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Znovu načteno ze souboru: změny provedené mimo tento editor byly načteny a vaše byly zahozeny.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ano</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Export se nezdařil: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Exportováno do %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Export nabídky</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Co exportovat?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Vše (standardní + vlastní)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Pouze vlastní položky</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Export kontextové nabídky</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Kontextová nabídka (*.json);;Všechny soubory (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Import kontextové nabídky</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Nelze přečíst %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: soubor je příliš velký (maximum %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Import odmítnut</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Soubor %1 nebyl importován: neprošel ověřením. Nic se nezměnilo.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Chyby podle cesty</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Import odmítnut: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Importováno (vlastních položek celkem: %1); zatím nepoužito.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Standardní položka nabídky: lze ji přeřadit, ale ne odebrat ani změnit.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  oddělovač  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Standardní oddělovač: lze jej přesunout nebo odebrat.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Odebere vlastní položku (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Vyberte položku v seznamu nebo použijte Přidat položku.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>„%1“ je standardní položka kontextové nabídky. Lze ji přesunout (Posunout nahoru, Posunout dolů, přetažení), ale nelze ji odebrat, přejmenovat ani změnit.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Oddělovač: čára mezi skupinami položek. Lze jej přesunout, duplikovat nebo odebrat.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n problém k opravě před použitím. První: %1</numerusform><numerusform>%n problémy k opravě před použitím. První: %1</numerusform><numerusform>%n problémů k opravě před použitím. První: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>příklad</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(další systémové položky)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Otevřít</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Otevřít na nové kartě</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Otevřít v novém okně</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Připnout na Rychlý přístup</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Upravit v textovém editoru</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Otevřít v terminálu</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Otevřít v programu</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Extrahovat vše…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Extrahovat sem</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Kopírovat jako cestu</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Další systémové položky</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Odeslat</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nový</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Vyjmout</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopírovat</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Vložit</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Vysunout</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Obnovit</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Vytvořit zástupce</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Odstranit</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Přejmenovat</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Vlastnosti</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Zobrazit</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Seřadit podle</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Seskupit podle</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Aktualizovat</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Vybrat vše</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Zobrazit skryté soubory</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Přidat síťové umístění</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Oddělovač</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Program „%1“ nebyl nalezen v PATH (relativní záznamy, například „.“ nebo prázdné, se ignorují).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Program „%1“ není absolutní cesta; relativní cesta by závisela na pracovní složce.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>„%1“ neexistuje nebo není spustitelný.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Standardní položka „%1“ nebyla v plánu a byla vrácena na konec.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Kontextová nabídka: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Pracovní složka „%1“ neexistuje.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Nelze spustit: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Příkaz skončil s kódem %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Příkaz byl přerušen.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Import kontextové nabídky</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Soubor: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>UPOZORNĚNÍ: tento soubor přináší %n příkaz. Zůstane v nabídce a spustí se s vašimi oprávněními, když ho vyvoláte. Nyní se nic nespouští, ale importujte pouze soubory od lidí, kterým důvěřujete. Zkontrolujte seznam níže.</numerusform><numerusform>UPOZORNĚNÍ: tento soubor přináší %n příkazy. Zůstanou v nabídce a spustí se s vašimi oprávněními, když je vyvoláte. Nyní se nic nespouští, ale importujte pouze soubory od lidí, kterým důvěřujete. Zkontrolujte seznam níže.</numerusform><numerusform>UPOZORNĚNÍ: tento soubor přináší %n příkazů. Zůstanou v nabídce a spustí se s vašimi oprávněními, když je vyvoláte. Nyní se nic nespouští, ale importujte pouze soubory od lidí, kterým důvěřujete. Zkontrolujte seznam níže.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Příkazy, které se importují</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Umístění</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Položka</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Příkaz</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NE-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[DLOUHÝ ŘÁDEK] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Každý příkaz celý (nic se nezkracuje; zvýrazněno: znaky mimo ASCII, zalomení řádků a escape sekvence, dlouhé řádky):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Příkazy celé</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Rozumím, že tyto příkazy mohou být spuštěny, a chci je importovat</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Způsob importu</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Sloučit</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Přidá vlastní položky ze souboru k existujícím. Pořadí standardních položek zůstane zachováno.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Nahradit</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Použije pořadí a položky ze souboru. Standardní položky zůstanou v nabídce: nikdy nezmizí.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Importovat</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>Příkazů: %1, podnabídek: %2, vlastních oddělovačů: %3; pozice standardních položek: %4.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>Příkazů používajících shell: %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Soubor je symbolický odkaz a nepoužívá se (ani se nemění); umístěte sem běžný soubor.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Soubor se nepodařilo přečíst: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Cesta není běžný soubor (složka, roura nebo zařízení) a nepoužívá se.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Soubor patří jinému uživateli (uid %1) a nepoužívá se, ani správcem.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Soubor mohou měnit jiní uživatelé a nepodařilo se jej omezit (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Složku souboru mohou měnit jiní uživatelé a nepodařilo se ji omezit.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Soubor s přizpůsobením kontextové nabídky nešlo použít; používá se výchozí nabídka. Soubor byl zachován, abyste ho mohli obnovit: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Soubor je příliš velký.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Prázdná cesta.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Složku konfigurace se nepodařilo vytvořit.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Konfigurační soubor je symbolický odkaz; odeberte jej nebo nahraďte běžným souborem, aby bylo možné použít.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Cesta konfiguračního souboru není běžný soubor; odeberte ji, aby bylo možné použít.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Aktuální soubor se nepodařilo přečíst pro zálohu: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Zálohu aktuálního souboru se nepodařilo vytvořit: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigační podokno</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Připnutá umístění, Tento počítač a Síť</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domů</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Koš</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Tento počítač</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Síť</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Plocha</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenty</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Obrázky</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Hudba</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videa</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Položek: %1</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>Vybrána 1 položka</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Vybrané položky: %1</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>Volných %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Sbalit</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Rozbalit</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Otevřít v novém &amp;procesu</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Otevřít na nové &amp;kartě</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Otevřít v novém &amp;okně</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Připnout aktuální složku na Rychlý přístup</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Odepnout z Rychlého přístupu</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Připnout na Rychlý přístup</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Připnout na &amp;Rychlý přístup</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>Odeb&amp;rat z Rychlého přístupu</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Otevřít v &amp;terminálu</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Otevřít okno Power&amp;Shell zde</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Prohledat pomocí Microsoft Defenderu...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Zapnout BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Povolit &amp;přístup</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Obnovit &amp;předchozí verze</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Zahrnout do knihovny</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Připnout na &amp;Start</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Kopírovat jako &amp;cestu</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>Ode&amp;slat</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>Vyj&amp;mout</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopírovat</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Odstranit</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Přej&amp;menovat</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>No&amp;vý</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Vlastnosti</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>For&amp;mátovat...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Vysunout</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Odpojit</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;Spravovat</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Připojit síťovou &amp;jednotku...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Odpojit síťovou j&amp;ednotku...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Přidat &amp;síťové umístění</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Vysypat &amp;Koš</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>Obnovit &amp;výchozí knihovny</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Nezobrazovat v navigačním podokně</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Zobrazit &amp;knihovny</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Rozbalit &amp;všechny složky</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Rozbalit na &amp;aktuální složku</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Složka</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Připojit</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Průzkumník souborů</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows nemůže najít „%1“. Zkontrolujte pravopis a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Aktuálně nemáte oprávnění k přístupu do této složky.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Kliknutím na Pokračovat trvale získáte přístup k této složce.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Pokračovat</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Chyba sítě</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows nemá přístup k %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Zkontrolujte pravopis názvu. Jinak může být problém se sítí. Chcete-li se pokusit identifikovat a vyřešit problémy se sítí, klikněte na Diagnostikovat.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Kód chyby: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Síťový název nelze najít.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Síťová cesta nebyla nalezena.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnostikovat</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Složka se používá</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Akci nelze dokončit, protože složka nebo soubor v ní je otevřen v jiném programu.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Zavřete složku nebo soubor a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Zkusit znovu</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problém při vysouvání velkokapacitního paměťového zařízení USB</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Toto zařízení se právě používá. Zavřete všechny programy, okna nebo jiné karty, které by mohly zařízení používat, a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Umístění není dostupné</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 není dostupné.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows nemá přístup k „%1“.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Zobrazit podrobnosti</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Skrýt podrobnosti</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Informace o položce se nepodařilo přečíst.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Symbolický odkaz nemá vlastní oprávnění: otevřete vlastnosti cílového souboru.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Složky se nespouštějí jako programy. U složky je systémové oprávnění ke spuštění přístupem do ní (Upravit…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Jako program lze spustit pouze běžné soubory.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Systém souborů této položky je jen pro čtení.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Oprávnění může změnit pouze vlastník nebo správce.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>je to symbolický odkaz; oprávnění patří cílovému souboru</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>není to běžný soubor</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>systém souborů změnu přijal, ale oprávnění ke spuštění nepoužil (běžné u vfat, ntfs a některých systémů souborů FUSE, které mají jeden pevný režim pro všechny soubory)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>oprávnění nelze změnit: /proc není připojen (je potřeba ke změně souboru bez následování symbolických odkazů)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Název souboru nesmí být prázdný ani obsahovat „/“.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Položka s názvem „%1“ už v této složce existuje.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Nelze přejmenovat: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ano</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Vlastnosti</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopírovat</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Složka souborů</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Soubor</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Typ souboru:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Otevírá se v programu:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Velikost na disku:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Změněno:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Poslední přístup:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Vytvořeno:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Atributy:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Obsahuje:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Položek: %1</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Vlastnosti: %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Obecné</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Zabezpečení</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Použít</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Typ:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Změnit…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Umístění:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Velikost:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Jen pro čtení</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Skrytý</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>V Linuxu je skrytí položky věcí jejího názvu (začíná tečkou). Chcete-li to změnit, položku přejmenujte.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Všechny typu %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Více typů</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Všechny v %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Více umístění</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Výpočet…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Atributy lze měnit pouze u místních položek.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>Souborů: %1</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>Souborů: %1</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>Složek: %1</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>Složek: %1</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(žádná aplikace)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Spustit</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Povolit spuštění souboru jako programu</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Žádná z vybraných položek neumožňuje změnu spuštění jako programu.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Zaškrtnuto: vlastník, skupina a ostatní, kteří mohou soubor číst, ho budou moci také spustit. Nezaškrtnuto: nikdo ho nebude moci spustit.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Položky mají různé stavy: nic se nezmění, dokud políčko nezaškrtnete nebo nezrušíte.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 z %2 položek nebude změněno (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Vybráno více položek: oprávnění vlastníka, skupiny a ostatních se upravují po jedné položce. Možnost níže platí pro všechny běžné soubory ve výběru.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Název objektu:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Názvy skupin nebo uživatelů:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (vlastník)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (skupina)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Ostatní</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Upravit…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Chcete-li změnit oprávnění, klikněte na Upravit.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Oprávnění pro
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Povolit</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Odepřít</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Výše uvedená oprávnění jsou přístupové bity systému souborů (vlastník, skupina a ostatní). „Odepřít“ znamená, že bit není nastaven.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Číst</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Zapisovat</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Přístup do složky (spuštění)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Spustit</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Vlastník</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Skupina</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Změnit oprávnění</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Změnit oprávnění „%1“ z %2 na %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Vlastnost</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Hodnota</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Popis</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Název</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Předmět</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Hodnocení</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Značky</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Komentáře</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Obrázek</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Rozměry</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Šířka</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Výška</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Horizontální rozlišení</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Vertikální rozlišení</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Barevná hloubka</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Název</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Typ položky</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Cesta ke složce</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Datum vytvoření</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Datum změny</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Datum přístupu</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Velikost</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Atributy</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Vlastník</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Oprávnění pro %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Použití atributů</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Počítání položek…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Pokud operaci zrušíte, co už bylo změněno, zůstane změněno: změny se nevrací.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>Nalezeno položek: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>Nalezeno položek: %1</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 z 1 položky</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 z %2 položek</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Nastavování jen pro čtení…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Zrušení nastavení jen pro čtení…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Operace zrušena</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Atributy použity s chybami</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Atributy použity</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>Změněno položek: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>Změněno položek: %1</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>Počet selhání: %1</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>Počet selhání: %1</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>Položek, které už tento atribut měly: %1.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>Položek, které už tento atribut měly: %1.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>Symbolických odkazů ponechaných beze změny: %1 (odkazy se nikdy nenásledují).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>Symbolických odkazů ponechaných beze změny: %1 (odkazy se nikdy nenásledují).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Složek, do kterých se nevstoupilo: %1 (jiný přípojný bod nebo hlouběji než %2 úrovní).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Složek, do kterých se nevstoupilo: %1 (jiný přípojný bod nebo hlouběji než %2 úrovní).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Operace byla zrušena. Již zpracované položky zůstávají změněny; změny se nevrací.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Některé položky nešlo změnit. Ostatní zůstávají změněny; změny se nevrací.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… a dalších nevypsaných: %1.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… a dalších nevypsaných: %1.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Selhání:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Složky, do kterých se nevstoupilo:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Rušení…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>jiný přípojný bod (nevstoupeno)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>hlouběji než %1 úrovní (nevstoupeno)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc není připojen (je potřeba ke změně souboru bez následování symbolických odkazů)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>systém souborů změnu přijal, ale nepoužil ji (běžné u vfat, ntfs a některých připojení FUSE)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>složku se nepodařilo otevřít: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>složku se nepodařilo přečíst: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>oprávnění nelze změnit (symbolický odkaz)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Potvrzení změn atributů</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>nastavit jen pro čtení</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>zrušit jen pro čtení</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Rozhodli jste se provést následující změny atributů:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Chcete tuto změnu použít pouze pro tuto složku, nebo i pro všechny podsložky a soubory?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Použít změny pouze pro tuto složku</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Použít změny pro tuto složku, podsložky a soubory</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Kopírovat sem</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Přesunout sem</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Vytvořit &amp;zástupce zde</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;Storno</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Zavřít kartu</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Zavřít ostatní karty</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Zavřít karty vpravo</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Duplikovat kartu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Otevřít v programu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Velké ikony</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Nová karta</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Minimalizovat</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Maximalizovat</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Obnovit</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>složka s daty</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Stahování bylo zrušeno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Nelze se připojit k internetu. Zkontrolujte připojení a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Stahování trvalo příliš dlouho a bylo zastaveno.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Soubor %1 už v úložišti neexistuje. Úložiště patří třetí straně a mohlo být změněno nebo odstraněno.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Server odpověděl chybou (%1) při stahování %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Adresa stahování není na seznamu povolených a byla odmítnuta.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Server se pokusil přesměrovat stahování na jinou adresu. Z bezpečnostních důvodů to bylo odmítnuto.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Soubor %1 je větší než povolený limit a byl odmítnut.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Soubor %1 není platná ikona (.ico) a byl odmítnut.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Soubor %1 neodpovídá ověření (sha256) pevně zadanému v tomto programu a byl odmítnut.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Ikony se nepodařilo zapsat do vaší složky s daty.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Seznam ikon tohoto programu je neplatný.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Přesunout do %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Kopírovat do %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Vytvořit odkaz v %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Složku „%1“ nelze přesunout ani zkopírovat do sebe samé ani do jedné z jejích podsložek.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Přetažení</translation>
     </message>
 </context>
 </TS>

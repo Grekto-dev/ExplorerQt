@@ -894,7 +894,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>Εμφάνιση των &amp;κρυφών</translation>
+        <translation>Κρυφά &amp;στοιχεία</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1044,47 +1044,47 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>&amp;Ανά όνομα αρχείου</translation>
+        <translation>&amp;Όνομα</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>Ανά &amp;χρόνο τροποποίησης</translation>
+        <translation>Ημερομηνία &amp;τροποποίησης</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>Ανά &amp;χρόνο δημιουργίας</translation>
+        <translation>Ημερομηνία &amp;δημιουργίας</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>Ανά χρόνο &amp;διαγραφής</translation>
+        <translation>Χρόνος δια&amp;γραφής</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>Ανά &amp;τύπο αρχείου</translation>
+        <translation>&amp;Τύπος</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>Ανά ι&amp;διοκτήτη</translation>
+        <translation>&amp;Κάτοχος</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>Ανά &amp;ομάδα</translation>
+        <translation>&amp;Ομάδα</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>&amp;Πρώτα οι φάκελοι</translation>
+        <translation>Πρώτα οι &amp;φάκελοι</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>Τα &amp;κρυφά τελευταία</translation>
+        <translation>Κρυφά &amp;τελευταία</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1119,12 +1119,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>&amp;Διάκριση πεζών/κεφαλαίων</translation>
+        <translation>Διάκριση &amp;πεζών-κεφαλαίων</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>Ανά &amp;μέγεθος αρχείου</translation>
+        <translation>&amp;Μέγεθος</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1199,12 +1199,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>Εμφάνιση εικόνων ε&amp;πισκόπησης</translation>
+        <translation>&amp;Μικρογραφίες</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Εμφάνιση εικόνων επισκόπησης</translation>
+        <translation>Μικρογραφίες</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1421,7 +1421,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Άνοιγμα του &amp;τερματικού</translation>
+        <translation>Άνοιγμα στο &amp;Τερματικό</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1508,6 +1508,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Κύρια εργαλειοθήκη</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Εμφάνιση</translation>
     </message>
 </context>
 <context>
@@ -1610,6 +1614,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>Δεν έχει οριστεί ο προσομοιωτής τερματικού.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Τα εικονίδια Windows που λήφθηκαν απέτυχαν στον έλεγχο και διαγράφηκαν. Χρησιμοποιείται το θέμα Fluent.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Χρήση εικονιδίων Windows</translation>
     </message>
 </context>
 <context>
@@ -1889,6 +1901,202 @@ They might be useful if those folders are created again.</source>
         <translation>Επιθυμείτε την αφαίρεση των ρυθμίσεων ανύπαρκτων φακέλων;
 Μπορεί να είναι χρήσιμες αν αυτοί οι φάκελοι δημιουργηθούν ξανά.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Δεν ήταν δυνατή η δημιουργία του αρχείου ZIP</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Το πρόγραμμα zip δεν βρέθηκε.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Επιλέξτε τοπικά στοιχεία από τον ίδιο φάκελο.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Ένα από τα επιλεγμένα ονόματα δεν μπορεί να αναπαρασταθεί στην τοπική διεργασία.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Υπάρχει ήδη ένα στοιχείο στο %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Δεν ήταν δυνατή η δημιουργία προσωρινού αρχείου στο %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Το πρόγραμμα zip τερμάτισε χωρίς να δημιουργήσει το αρχείο.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή του %1 χωρίς αντικατάσταση υπάρχοντος στοιχείου.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Αναζήτηση στο %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Μετακίνηση στον Κάδο ανακύκλωσης</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Πίσω</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Εμπρός</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Ένα επίπεδο πάνω</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Ανανέωση</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>αυτόν τον φάκελο</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Φιλτράρισμα αρχείων σε αυτόν τον φάκελο</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Τοπικό φίλτρο κατά όνομα σε αυτόν τον φάκελο. Για αναδρομική αναζήτηση, χρησιμοποιήστε το «Εύρεση αρχείων» στο σύνθετο μενού.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Νέο</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Αποκοπή</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Επικόλληση</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Μετονομασία</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Κοινή χρήση</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Κοινή χρήση (μη διαθέσιμη σε αυτή την έκδοση)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Ταξινόμηση</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Προβολή</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Σύνθετο μενού</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Συμπίεση σε αρχείο ZIP</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Καρφίτσωμα στη Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Προσθήκη στα αγαπημένα</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Τα αγαπημένα αρχεία δεν είναι ακόμη διαθέσιμα.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Αντιγραφή διαδρομής</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Επιλογή όλων</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Καμία επιλογή</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Αντιστροφή επιλογής</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ιδιότητες</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Επιλογές</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Λεπτομέρειες</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Εμφάνιση ή απόκρυψη του τμήματος λεπτομερειών.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Γραμμή διευθύνσεων</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Πολύ μεγάλα εικονίδια</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Μεγάλα εικονίδια</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Μεσαία εικονίδια</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Μικρά εικονίδια</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Λίστα</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Πλακίδια</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Περιεχόμενο</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Δείτε περισσότερα</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1921,6 +2129,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>Άνοιγμα του κατάστιχου καθορισμένο από τον χρήστη</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Η αυτόματη προσάρτηση και η αυτόματη εκτέλεση μέσων παραμένουν ευθύνη του συστήματος, όχι αυτής της εφαρμογής.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Χρήση του «Ναι» ως προεπιλεγμένου κουμπιού στις επιβεβαιώσεις διαγραφής</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Ανενεργό (ασφαλής προεπιλογή): η αρχική εστίαση και το πλήκτρο Enter είναι στο «Όχι». Ενεργό: είναι στο «Ναι», όπως στα Windows. Τα Esc, X και Alt+F4 απαντούν πάντα «Όχι».</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Θέμα εικονιδίων:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Αρχική</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Αυτός ο φάκελος</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Τι ανοίγουν το κουμπί +, το Ctrl+T και το διπλό κλικ στη γραμμή καρτελών: η σελίδα Αρχική ή ο φάκελος της τρέχουσας καρτέλας. Το Alt+Home ανοίγει πάντα την Αρχική.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Άνοιγμα νέων καρτελών σε:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Θέμα:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Χρήση ρύθμισης συστήματος</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Φωτεινό</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Σκούρο</translation>
     </message>
 </context>
 <context>
@@ -1996,6 +2252,14 @@ They might be useful if those folders are created again.</source>
             <numerusform>%n επιλεγμένα αντικείμενα</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Αυτός ο υπολογιστής</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Αρχική</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2015,7 +2279,7 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Άνοιγμα σε νέα &amp;καρτέλα</translation>
+        <translation>Άνοιγμα σε νέα καρ&amp;τέλα</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
@@ -2026,7 +2290,7 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Άνοιγμα στο &amp;τερματικό</translation>
+        <translation>Άνοιγμα στο Τερματικ&amp;ό</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2630,6 +2894,4740 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>Αδυναμία ανοίγματος ως Διαχειριστής.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Ρίζα συστήματος αρχείων</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Αυτός ο υπολογιστής</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Απαλοιφή</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Απαλοιφή φίλτρου</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Αποκοπή</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Μετονομασία</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Κρυφοί γονικοί φάκελοι</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Κύλιση στο τέλος της διαδρομής</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Δημιουργία συντόμευσης</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Δεν ήταν δυνατή η δημιουργία της συντόμευσης προς: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Επιφάνεια εργασίας (δημιουργία συντόμευσης)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Έγγραφα</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Συμπιεσμένος φάκελος</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Συντόμευση</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Άνοιγμα &amp;με</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Άνοιγμα σε νέα καρ&amp;τέλα</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Άνοιγμα σε νέο &amp;παράθυρο</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Άνοιγμα στο Τερματικ&amp;ό</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Ε&amp;ξαγωγή όλων…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Εξαγωγή &amp;εδώ</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>Απο&amp;κοπή</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>Ε&amp;πικόλληση</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Διαγραφή</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Επαναφορά</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Με&amp;τονομασία</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Ιδιότητες</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Νέο</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Ξεκαρφίτσωμα από τη Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Καρφίτσωμα στη &amp;Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>Ε&amp;πεξεργασία στον επεξεργαστή κειμένου</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Ανοίγει στον προεπιλεγμένο επεξεργαστή κειμένου: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Αντιγραφή ως &amp;διαδρομή</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>Απο&amp;στολή προς</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Δημιουργία &amp;συντόμευσης</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Ταξινόμηση κατά</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Εμφάνιση κρυφών αρχείων και &amp;φακέλων</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Επιλογή &amp;όλων</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Προβολή</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>Ανα&amp;νέωση</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Συντόμευση</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Αρχείο</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>Αρχείο %1</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Επιλέξτε ένα μεμονωμένο αρχείο για να λάβετε περισσότερες πληροφορίες και να μοιραστείτε το περιεχόμενό του στο cloud.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 στοιχεία</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Επιλέχθηκαν %1 στοιχεία</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Κάδος ανακύκλωσης</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Δίκτυο</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Θέση αρχείου</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Ημερομηνία τροποποίησης</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Τύπος</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Φάκελος αρχείων</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Μέγεθος</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Χρησιμοποιούμενος χώρος</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Ελεύθερος χώρος</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Συνολικό μέγεθος</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Σύστημα αρχείων</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Κοινή χρήση</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Λεπτομέρειες</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ιδιότητες</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Κοινή χρήση (μη διαθέσιμη σε αυτή την έκδοση)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Διαστάσεις</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>ναι</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>όχι</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Καταχώριση: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] Το πεδίο «Πρόγραμμα» είναι σενάριο shell (/bin/sh -c): ερμηνεύεται, δεν απλώς εκτελείται.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] Το «%1» λαμβάνει ενσωματωμένο κώδικα (-c, -e...) και τον ερμηνεύει ως σενάριο.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Σενάριο shell:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Πρόγραμμα: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Ορίσματα (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ το όρισμα %1 έχει %2 χαρακτήρες (μακριά γραμμή): εμφανίζεται ολόκληρο παρακάτω</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Φάκελος εργασίας: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(ο εμφανιζόμενος φάκελος)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Στο τερματικό: %1   Αναμονή ολοκλήρωσης: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Εμφανίζεται για: %1 · μενού: %2%3 · επιλογή: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>όλοι οι τύποι</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>κλασικό</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, σύγχρονο</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>σύγχρονο</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Μόνο για: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Ποτέ για: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Ισοδύναμη γραμμή εντολών: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Αρχική</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>Το ExplorerQt είναι ένα ανεξάρτητο έργο, χωρίς σχέση, χορηγία ή έγκριση από τη Microsoft. Τα «Windows» και «Explorer» είναι εμπορικά σήματα της Microsoft Corporation και αναφέρονται εδώ μόνο για να δηλωθεί ποια εμφάνιση μιμείται αυτό το πρόγραμμα.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Δεν καταχωρίζεται ως προεπιλεγμένος χειριστής φακέλων, δεν εγκαθιστά υπηρεσίες και δεν ξεκινά με τη συνεδρία σας.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Έκδοση</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (σε χρήση)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Σελίδα του έργου</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Αρχικό έργο</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Βιβλιοθήκη</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Εικονίδια Windows</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Τα εικονίδια των Windows δεν αποτελούν μέρος του ExplorerQt και δεν περιλαμβάνονται σε κανένα πακέτο. Το θέμα «Windows» στις Προτιμήσεις τα κατεβάζει μόνο στον υπολογιστή σας και μόνο μετά από μια ειδοποίηση που αποδέχεστε (περίπου 40 αρχεία .ico από αποθετήριο τρίτου). Σε αυτό το θέμα, ό,τι δεν έχει ληφθεί σχεδιάζεται με τα δικά του εικονίδια του έργου, φτιαγμένα στο χέρι χωρίς αντιγραφή οτιδήποτε από τα Windows· το προεπιλεγμένο θέμα χρησιμοποιεί μόνο τα εικονίδια Fluent.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Από πού προέρχεται αυτός ο κώδικας</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>Το ExplorerQt είναι παράγωγο (fork) του PCManFM-Qt %1, του διαχειριστή αρχείων του έργου LXQt, και χρησιμοποιεί τη libfm-qt ως βιβλιοθήκη. Το PCManFM-Qt δημιουργήθηκε από τον Hong Jen Yee (PCMan) και συντηρείται από την ομάδα του LXQt, με κώδικα από τους tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa και πολλούς άλλους: το ιστορικό git έως τη βάση καταγράφει %2 διαφορετικά ονόματα συγγραφέων (δείτε και το αρχείο AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Πόσα άλλαξαν (μετρημένα)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Στον κώδικα της εφαρμογής (τα αρχεία .cpp, .h και .ui του pcmanfm/· εργαλείο tools/origin_stats.py, git blame -w -M -C, μετρημένο στο commit %1 με βάση το commit %2 του PCManFM-Qt %3): σήμερα είναι %4 γραμμές σε %5 αρχεία. Το %6 % είναι νέο και το %7 % προέρχεται ακόμη από το PCManFM-Qt. Από την άλλη πλευρά, το %8 % των %9 γραμμών που είχε το PCManFM-Qt στη βάση βρίσκεται ακόμη στον κώδικα.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Σε ό,τι μεταγλωττίζεται πραγματικά (%1 αρχεία, %2 γραμμές), το %3 % των γραμμών είναι νέο. Υπάρχουν %4 νέα αρχεία, %5 αρχεία του PCManFM-Qt που ξαναγράφτηκαν περισσότερο από το μισό, %6 που αφαιρέθηκαν και %7 που δεν αγγίχτηκαν. Υπάρχουν επίσης %8 αρχεία δοκιμών (%9 γραμμές) και %10 καταχωρίσεις CTest· το PCManFM-Qt δεν είχε αυτοματοποιημένες δοκιμές.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Εν συντομία: το ExplorerQt πρόσθεσε πολύ περισσότερο κώδικα από όσο ξαναέγραψε. Η μέθοδος και οι ακριβείς αριθμοί βρίσκονται στο docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>Η libfm-qt (LXQt, LGPL-2.1 ή νεότερη, έκδοση 2.4.0) χρησιμοποιείται ως βιβλιοθήκη, μεταγλωττισμένη με %1 τοπικές επιδιορθώσεις (+%2 −%3 γραμμές):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: ένα προαιρετικό παράθυρο προόδου, ώστε το ExplorerQt να μπορεί να εμφανίζει το δικό του παράθυρο αντιγραφής.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: συνεργατική παύση κατά την αντιγραφή τοπικού αρχείου.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: ασφάλεια δεδομένων στις λειτουργίες αρχείων (αντιγραφή μέσω προσωρινού αρχείου, δεν διαγράφεται τίποτα που δεν είναι δικό μας, εμφάνιση σφαλμάτων).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: η πλαϊνή περιοχή δεν κολλάει πια κατά την εκκίνηση όταν ο Κάδος ανακύκλωσης δεν απαντά.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: τα αρχεία δεδομένων της βιβλιοθήκης εντοπίζονται από το ίδιο το αρχείο .so, ώστε το πακέτο να μπορεί να μετακινηθεί.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Χρησιμοποιούνται επίσης</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Το Qt 6 (LGPL-3.0) είναι η βάση της διεπαφής. Το προεπιλεγμένο θέμα χρησιμοποιεί τα Fluent System Icons (MIT, Copyright Microsoft) και το πρόγραμμα ενσωματώνει τη γραμματοσειρά Selawik (SIL OFL 1.1, Microsoft). Σελίδες: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Αρχικό έργο:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Βιβλιοθήκη:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>Το ExplorerQt είναι ελεύθερο λογισμικό: μπορείτε να το αναδιανέμετε και να το τροποποιείτε σύμφωνα με τους όρους της Γενικής Δημόσιας Άδειας GNU (GPL) όπως δημοσιεύεται από το Free Software Foundation, έκδοση 2 ή, κατά την επιλογή σας, οποιαδήποτε νεότερη έκδοση (GPL-2.0-or-later), όπως το PCManFM-Qt. Το κείμενο βρίσκεται στο αρχείο LICENSE και στο %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Αυτό το πρόγραμμα διανέμεται με την ελπίδα ότι θα είναι χρήσιμο, αλλά ΧΩΡΙΣ ΚΑΜΙΑ ΕΓΓΥΗΣΗ· ακόμη και χωρίς την ενδεδειγμένη εγγύηση ΕΜΠΟΡΕΥΣΙΜΟΤΗΤΑΣ ή ΚΑΤΑΛΛΗΛΟΤΗΤΑΣ ΓΙΑ ΣΥΓΚΕΚΡΙΜΕΝΟ ΣΚΟΠΟ.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Στοιχεία</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>βασικός κώδικας</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>βιβλιοθήκη, με τοπικές επιδιορθώσεις</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>βιβλιοθήκη, δυναμικά συνδεδεμένη</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>εικονίδια του προεπιλεγμένου θέματος</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>ενσωματωμένη γραμματοσειρά</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>συνοδεύει το Qt του πακέτου</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Τα πλήρη κείμενα και οι ειδοποιήσεις τρίτων βρίσκονται στο THIRD_PARTY_NOTICES.md (στο πακέτο, στο /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Εμπορικά σήματα</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Τα Windows, Explorer, Segoe και Fluent είναι εμπορικά σήματα ή ονομασίες της Microsoft Corporation και ανήκουν σε αυτήν. Το ExplorerQt είναι ανεξάρτητο και δεν έχει καμία σχέση με τη Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Σχετικά με το ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Εικονίδιο ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Έκδοση %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Έκδοση %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Ένας εγγενής διαχειριστής αρχείων για Linux με τη διεπαφή της Εξερεύνησης αρχείων των Windows 11, φτιαγμένος με Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Πληροφορίες</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Προέλευση και αναφορές</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Άδειες χρήσης</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Εφαρμογές</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Καμία εγκατεστημένη εφαρμογή δεν δηλώνει υποστήριξη για αυτόν τον τύπο αρχείου.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Εμφάνιση περισσότερων εφαρμογών</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Επιλογή εφαρμογής σε αυτόν τον υπολογιστή</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Πάντα</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Ορισμός ως προεπιλογής</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Μόνο μία φορά</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Επιλέξτε μια προεπιλεγμένη εφαρμογή για αυτόν τον τύπο αρχείου</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Επιλέξτε μια προεπιλεγμένη εφαρμογή για αρχεία %1</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Επιλέξτε μια εφαρμογή για το άνοιγμα αυτών των αρχείων</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Επιλέξτε μια εφαρμογή για το άνοιγμα αυτού του αρχείου</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Επιλέξτε μια εφαρμογή για το άνοιγμα αυτού του αρχείου %1</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Επιλογή εφαρμογής</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Δεν ήταν δυνατός ο ορισμός της προεπιλεγμένης εφαρμογής.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Επιλέξτε μια προεπιλεγμένη εφαρμογή για αρχεία %1</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Αυτό το αρχείο είναι γενικού τύπου (%1): η επιλογή μιας προεπιλεγμένης εφαρμογής θα άλλαζε την εφαρμογή κάθε αρχείου αυτού του τύπου. Χρησιμοποιήστε το «Μόνο μία φορά».</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Ισχύει για όλα τα αρχεία τύπου %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Τοπικός δίσκος</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Αφαιρούμενος δίσκος</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>Μονάδα CD</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Μονάδα δικτύου</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Αποσυνδεδεμένη μονάδα δικτύου</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 ελεύθερα από %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Σύστημα αρχείων</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Η μονάδα δεν είναι πλέον διαθέσιμη.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Αντικατάσταση ή παράλειψη αρχείων</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Ο προορισμός περιέχει ήδη ένα αρχείο με όνομα «%1»</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Αντικατάσταση του αρχείου στον προορισμό</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Παράλειψη αυτού του αρχείου</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Σύγκριση πληροφοριών και για τα δύο αρχεία</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Υπάρχει τουλάχιστον %1 αρχείο με το ίδιο όνομα</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Υπάρχουν τουλάχιστον %1 αρχεία με τα ίδια ονόματα</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Ο προορισμός έχει %1 αρχείο με το ίδιο όνομα</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Ο προορισμός έχει %1 αρχεία με τα ίδια ονόματα</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Αντικατάσταση των αρχείων στον προορισμό</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Παράλειψη αυτών των αρχείων</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Να αποφασίσω για κάθε αρχείο ξεχωριστά</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Τύπος: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Μέγεθος: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Ημερομηνία τροποποίησης: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Δοκιμή ξανά</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Παράλειψη</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Λιγότερες λεπτομέρειες</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 φάκελοι προέλευσης</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 φάκελοι προορισμού</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 διένεξη αρχείων</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>%1 διενέξεις αρχείων συνολικά</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Ποια αρχεία θέλετε να διατηρήσετε;</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Αν επιλέξετε και τις δύο εκδόσεις, θα προστεθεί ένας αριθμός στο όνομα του αντιγραμμένου αρχείου.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Αρχεία από</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Αρχεία που υπάρχουν ήδη στο</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Αρχεία από %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Αρχεία που υπάρχουν ήδη στο %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Λίστα διενέξεων αρχείων</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Παράλειψη %1 αρχείων με την ίδια ημερομηνία και το ίδιο μέγεθος</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Συνέχεια</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Ημερομηνία δημιουργίας: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Κενός φάκελος</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Τύπος στοιχείου: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Τύπος: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Διαστάσεις: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Μέγεθος: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Ημερομηνία τροποποίησης: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Φάκελοι: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Αρχεία: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Επιλογές φακέλου</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Γενικά</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Προβολή</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Αναζήτηση</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Εφαρμογή</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Επαναφορά προεπιλογών</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Άνοιγμα της Εξερεύνησης αρχείων σε:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Άνοιγμα της Εξερεύνησης αρχείων σε</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Προσωπικός φάκελος</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Οι σελίδες «Αρχική» και «Αυτός ο υπολογιστής» των Windows δεν είναι επιλογές εκκίνησης σε αυτή την εφαρμογή.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Περιήγηση σε φακέλους</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Άνοιγμα κάθε φακέλου στο ίδιο παράθυρο</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Άνοιγμα κάθε φακέλου στο δικό του παράθυρο</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Κατά το άνοιγμα ενός φακέλου από τη λίστα. Η γραμμή διευθύνσεων, η πλαϊνή γραμμή, το «Άνοιγμα σε νέα καρτέλα» και το «Άνοιγμα» του μενού περιβάλλοντος δεν ακολουθούν αυτή την επιλογή.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Κάντε κλικ στα στοιχεία ως εξής</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Μονό κλικ για άνοιγμα στοιχείου</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Η καθυστέρηση επιλογής κατά το πέρασμα του δείκτη ορίζεται στις Προτιμήσεις.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Υπογράμμιση των τίτλων εικονιδίων όταν δείχνω με τον δείκτη</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Η επιλογή κατά το πέρασμα του δείκτη μπορεί να ρυθμιστεί, αλλά η υπογράμμιση των τίτλων δεν υποστηρίζεται.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Διπλό κλικ για άνοιγμα στοιχείου</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Απόρρητο</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Εμφάνιση φακέλων που χρησιμοποιούνται συχνά</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Εμφάνιση προτάσεων βάσει λογαριασμού</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Οι προτάσεις OneDrive και λογαριασμού Microsoft δεν είναι διαθέσιμες.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Απαλοιφή πρόσφατων αρχείων και αναζητήσεων</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Απαλοιφή</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Απαλείφει τα πρόσφατα αρχεία και τις αναζητήσεις της εφαρμογής. Η απαλοιφή επιβεβαιώνεται όταν κάνετε κλικ στο Εφαρμογή ή στο OK· δεν επηρεάζει το ιστορικό του συστήματος.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Εμφάνιση πλήθους στοιχείων και ελεύθερου χώρου στη γραμμή κατάστασης</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Εμφανίζει, στο κέντρο της γραμμής κατάστασης, τον αριθμό των στοιχείων του φακέλου και τον ελεύθερο χώρο της μονάδας στην οποία βρίσκεται (για παράδειγμα, «9 στοιχεία, 52,5 GB ελεύθερα»). Όταν είναι απενεργοποιημένο, η γραμμή εμφανίζει μόνο το πλήθος στοιχείων, αριστερά. Οι εικονικοί φάκελοι, όπως ο «Αυτός ο υπολογιστής», δεν εμφανίζουν ελεύθερο χώρο.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Χρήση κλασικών μενού περιβάλλοντος
+(στιλ Windows 10)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Προσαρμογή…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Προσαρμογή μενού περιβάλλοντος…
+Αναδιάταξη, προσθήκη καταχωρίσεων και υποκαταχωρίσεων με δικές σας εντολές, εξαγωγή και εισαγωγή.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Προσαρμογή μενού περιβάλλοντος</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Ανοίγει απευθείας το κλασικό μενού με δεξί κλικ, αντί για το μενού των Windows 11. Ισχύει για όλα τα ανοιχτά παράθυρα.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Προβολές φακέλων</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Εφαρμογή σε φακέλους</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Επαναφορά φακέλων</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Σύνθετες ρυθμίσεις:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Αρχεία και φάκελοι</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Εμφάνιση κρυπτογραφημένων ή συμπιεσμένων αρχείων NTFS με χρώμα</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Η επιλογή εξαρτάται από την ενσωμάτωση Windows NTFS.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Εμφάνιση ειδοποιήσεων παρόχου συγχρονισμού</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>Το OneDrive και άλλοι πάροχοι cloud των Windows δεν είναι ενσωματωμένοι.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Απόκρυψη προστατευμένων αρχείων του λειτουργικού συστήματος</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Η προστασία αρχείων συστήματος των Windows δεν ρυθμίζεται εδώ.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Κρυφά αρχεία και φάκελοι</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Εμφάνιση κρυφών αρχείων και φακέλων</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Να μην εμφανίζονται κρυφά αρχεία και φάκελοι</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Ορίζει την προεπιλογή για φακέλους χωρίς προσαρμοσμένη προβολή.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Να εμφανίζονται πάντα εικονίδια, ποτέ μικρογραφίες</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Επαναφορά προηγούμενων παραθύρων φακέλων κατά τη σύνδεση</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Η εφαρμογή δεν ελέγχει τη σύνδεση· το να ανοίγουν ξανά οι δικές της καρτέλες είναι μια επιλογή στις Προτιμήσεις.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Εμφάνιση βιβλιοθηκών Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Οι βιβλιοθήκες Windows δεν είναι διαθέσιμες.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Τρόπος αναζήτησης</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Το πλαίσιο στη γραμμή φιλτράρει μόνο κατά όνομα στον τρέχοντα φάκελο. Χρησιμοποιήστε το «Εύρεση αρχείων» (Ctrl+F) για ξεχωριστή αναζήτηση.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Χρήση του ευρετηρίου Windows Search</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Η εφαρμογή δεν χρησιμοποιεί ούτε το Windows Search ούτε το ευρετήριο των Windows.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Κατά την αναζήτηση αρχείων (χωρίς ευρετήριο)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Αναζήτηση και στους υποφακέλους</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Συμπερίληψη κρυφών αρχείων και φακέλων</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Αναζήτηση μέσα σε συμπιεσμένα αρχεία (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Η αναζήτηση δεν διαβάζει μέσα σε συμπιεσμένα αρχεία.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Αναζήτηση με Cortana και OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Η αναζήτηση δεν χρησιμοποιεί Cortana, OneDrive ή υπηρεσίες λογαριασμού cloud.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Σε εκκρεμότητα</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων. Οι αλλαγές ισχύουν μόνο για αυτή τη συνεδρία· ελέγξτε τα δικαιώματα του φακέλου ρυθμίσεων και δοκιμάστε ξανά την Εφαρμογή.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Θέμα εικονιδίων:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Θέμα εικονιδίων</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Επιστρέφει στο θέμα Fluent και διαγράφει τα εικονίδια Windows που λήφθηκαν.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Προτιμήσεις</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Προτιμήσεις εφαρμογής</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Συμπεριφορά, εμφάνιση, περιβάλλον χρήστη, μικρογραφίες, ένταση ήχου και οι υπόλοιπες σύνθετες ρυθμίσεις της εφαρμογής.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Άνοιγμα προτιμήσεων…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Ανοίγει το παράθυρο Προτιμήσεων πάνω από αυτό. Οι αλλαγές που γίνονται εδώ παραμένουν σε εκκρεμότητα μέχρι το Εφαρμογή ή το OK.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Εμφάνιση πρόσφατα χρησιμοποιημένων αρχείων</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Άνοιγμα νέων καρτελών σε:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Άνοιγμα νέων καρτελών σε</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Αρχική</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Αυτός ο φάκελος</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Τι ανοίγουν το κουμπί +, το Ctrl+T και το διπλό κλικ στη γραμμή καρτελών: η σελίδα Αρχική ή ο φάκελος της τρέχουσας καρτέλας. Το Alt+Home ανοίγει πάντα την Αρχική.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Χρήση της τρέχουσας προβολής για όλους τους φακέλους και διαγραφή της προβολής και της ταξινόμησης που θυμάται κάθε φάκελος. Δεν διαγράφει τις αποθηκευμένες στήλες.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Επαναφέρει την προεπιλεγμένη προβολή και ξεχνά την προβολή και την ταξινόμηση που θυμάται κάθε φάκελος.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Απομνημόνευση των ρυθμίσεων προβολής κάθε φακέλου</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Ενεργό: η προβολή (Εικονίδια, Λίστα, Λεπτομέρειες…) και η ταξινόμηση που επιλέχθηκαν σε κάθε φάκελο επανέρχονται όταν ανοίξει ξανά.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Νέος φάκελος</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Νέο έγγραφο κειμένου</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Φάκελος αρχείων</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ναι</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Όχι</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Μετονομασία</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Αν αλλάξετε την επέκταση ενός ονόματος αρχείου, το αρχείο μπορεί να καταστεί άχρηστο.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να την αλλάξετε;</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Μετονομασία φακέλου</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Μετονομασία αρχείου</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Θέλετε να μετονομάσετε το «%1» σε «%2»;</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Υπάρχει ήδη φάκελος με το ίδιο όνομα σε αυτή τη θέση.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Υπάρχει ήδη αρχείο με το ίδιο όνομα σε αυτή τη θέση.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Επιβεβαίωση αντικατάστασης φακέλου</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Αυτός ο προορισμός περιέχει ήδη φάκελο με όνομα «%1».</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Αν κάποια αρχεία έχουν τα ίδια ονόματα, θα σας ρωτήσουμε αν θέλετε να τα αντικαταστήσετε.
+
+Θέλετε παρ’ όλα αυτά να συγχωνεύσετε αυτόν τον φάκελο</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Ημερομηνία δημιουργίας: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>με αυτόν;</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Δοκιμή ξανά</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Ο φάκελος χρησιμοποιείται</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Το αρχείο χρησιμοποιείται</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Η ενέργεια δεν μπορεί να ολοκληρωθεί επειδή ο φάκελος ή ένα αρχείο σε αυτόν είναι ανοιχτό σε άλλο πρόγραμμα.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Κλείστε τον φάκελο ή το αρχείο και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Η ενέργεια δεν μπορεί να ολοκληρωθεί επειδή το αρχείο είναι ανοιχτό σε άλλο πρόγραμμα.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Η ενέργεια δεν μπορεί να ολοκληρωθεί επειδή το αρχείο είναι ανοιχτό στο %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Κλείστε το αρχείο και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Τύπος: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Μέγεθος: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Ημερομηνία τροποποίησης: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Δεν επιτρέπεται η πρόσβαση στον φάκελο προορισμού</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Δεν επιτρέπεται η πρόσβαση στον φάκελο</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Δεν επιτρέπεται η πρόσβαση στο αρχείο</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Χρειάζεστε άδεια για να εκτελέσετε αυτή την ενέργεια</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Το όνομα αρχείου είναι πολύ μεγάλο.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Το στοιχείο δεν βρέθηκε. Ελέγξτε τη θέση του στοιχείου και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Δεν υπάρχει αρκετός χώρος στον δίσκο για να ολοκληρωθεί αυτή η λειτουργία.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Η λειτουργία δεν ήταν δυνατό να ολοκληρωθεί.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Νέο</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Ένα όνομα αρχείου δεν μπορεί να περιέχει κανέναν από τους ακόλουθους χαρακτήρες:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Νέο %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Δεν μετονομάστηκαν όλα τα στοιχεία (%1 από %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Δεν ήταν δυνατή η μετονομασία: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>και %1 ακόμη</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Δεν έγινε απόπειρα: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Τα στοιχεία που έχουν ήδη μετονομαστεί κρατούν τα νέα τους ονόματα.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Γράφημα ταχύτητας μεταφοράς</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Σε παύση</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Ταχύτητα: υπολογισμός…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Μετακίνηση</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Δημιουργία συντομεύσεων προς</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Μετακίνηση στον Κάδο ανακύκλωσης</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Επαναφορά</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Αλλαγή χαρακτηριστικών του</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Εντοπισμός στοιχείων</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>Ολοκληρώθηκε κατά 0%</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Περισσότερες λεπτομέρειες</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Παύση</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Παύση της λειτουργίας</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Λιγότερες λεπτομέρειες</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>μετακίνηση στον Κάδο ανακύκλωσης</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>διαγραφή</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Προετοιμασία για: %1 από %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 από %3 προς %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 από %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Όνομα: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Χρόνος που απομένει:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Στοιχεία που απομένουν: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Στοιχεία που απομένουν: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>Ολοκληρώθηκε κατά %1%</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Ακύρωση - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Σε παύση - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Παύση - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Παύση…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Συνέχιση</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Συνέχιση της λειτουργίας</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Σφάλμα</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Η λειτουργία δεν ήταν δυνατό να ολοκληρωθεί.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Το αρχείο χρησιμοποιείται</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Η ενέργεια δεν μπορεί να ολοκληρωθεί επειδή το αρχείο είναι ανοιχτό σε άλλο πρόγραμμα.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Κλείστε το αρχείο και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Χρειάζεστε άδεια</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Χρειάζεστε άδεια για να εκτελέσετε αυτή την ενέργεια.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Ταχύτητα: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Ταχύτητα: %1 στοιχείο/δευτ.</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Ταχύτητα: %1 στοιχεία/δευτ.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 στοιχεία</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 δευτερόλεπτο</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 δευτερόλεπτα</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 λεπτό</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 λεπτά</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 ώρα</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 ώρες</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 και %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Χρόνος που απομένει: Υπολογισμός…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Χρόνος που απομένει: Περίπου %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Φόρτωση…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Δεν εμφανίζονται άλλοι φάκελοι (όριο %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Δεν ήταν δυνατό το άνοιγμα του φακέλου</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Ο φάκελος δεν απάντησε (έληξε ο χρόνος)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Αρχική</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Αυτός ο υπολογιστής</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Επιφάνεια εργασίας</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Έγγραφα</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Εικόνες</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Μουσική</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Βίντεο</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Δίκτυο</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Κάδος ανακύκλωσης</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Τοποθεσίες</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Συσκευές και μονάδες δίσκου</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Τοποθεσίες δικτύου</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Άνοιγμα σε νέα &amp;καρτέλα</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Άνοιγμα σε νέο &amp;παράθυρο</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Ξεκαρφίτσωμα από τη Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Καρφίτσωμα στη &amp;Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Αποσύνδεση</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Εξαγωγή</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Ιδιότητες</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Προβολή</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>Τα&amp;ξινόμηση κατά</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Αύξουσα</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Φθίνουσα</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;Ομαδοποίηση κατά</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Τύπος</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Κανένα)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>Ανα&amp;νέωση</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>Ε&amp;πικόλληση</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Προσθήκη &amp;τοποθεσίας δικτύου</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Αυτός ο φάκελος είναι κενός.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Κανένα στοιχείο δεν ταιριάζει με την αναζήτησή σας.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Πολύ μεγάλα εικονίδια</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Μεγάλα εικονίδια</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Μεσαία εικονίδια</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Μικρά εικονίδια</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Λίστα</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Λεπτομέρειες</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Πλακίδια</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Περιεχόμενο</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Όνομα</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Συνολικό μέγεθος</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Ελεύθερος χώρος</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Όνομα</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Ημερομηνία τροποποίησης</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Ημερομηνία δημιουργίας</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Ημερομηνία διαγραφής</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Μέγεθος</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Τύπος</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Κάτοχος</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Ομάδα</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Αύξουσα</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Φθίνουσα</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Πρώτα οι φάκελοι</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Κρυφά τελευταία</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Διάκριση πεζών-κεφαλαίων</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Τμήμα λεπτομερειών</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Διαγραφή φακέλου</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Διαγραφή αρχείου</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να μετακινήσετε αυτόν τον φάκελο στον Κάδο ανακύκλωσης;</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να μετακινήσετε αυτό το αρχείο στον Κάδο ανακύκλωσης;</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να διαγράψετε οριστικά αυτόν τον φάκελο;</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να διαγράψετε οριστικά αυτό το αρχείο;</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Ημερομηνία δημιουργίας: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Ημερομηνία τροποποίησης: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Τύπος: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Μέγεθος: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Αρχική θέση:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Διαγραφή πολλαπλών στοιχείων</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να μετακινήσετε αυτά τα %1 στοιχεία στον Κάδο ανακύκλωσης;</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να διαγράψετε οριστικά αυτά τα %1 στοιχεία;</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να διαγράψετε οριστικά όλα τα στοιχεία του Κάδου ανακύκλωσης;</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ναι</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Όχι</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Δεν ήταν δυνατός ο έλεγχος ότι αυτός ο φάκελος μπορεί να μετακινηθεί στον Κάδο ανακύκλωσης. Είστε βέβαιοι ότι θέλετε να τον διαγράψετε οριστικά;</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Δεν ήταν δυνατός ο έλεγχος ότι αυτό το αρχείο μπορεί να μετακινηθεί στον Κάδο ανακύκλωσης. Είστε βέβαιοι ότι θέλετε να το διαγράψετε οριστικά;</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Δεν ήταν δυνατός ο έλεγχος ότι αυτά τα %1 στοιχεία μπορούν να μετακινηθούν στον Κάδο ανακύκλωσης. Είστε βέβαιοι ότι θέλετε να τα διαγράψετε οριστικά;</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Άδειασμα Κάδου ανακύκλωσης</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Αυτός ο φάκελος είναι πολύ μεγάλος για τον Κάδο ανακύκλωσης.
+
+Θέλετε να τον διαγράψετε οριστικά;</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Αυτό το αρχείο είναι πολύ μεγάλο για τον Κάδο ανακύκλωσης.
+
+Θέλετε να το διαγράψετε οριστικά;</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>και %1 ακόμη</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Το στοιχείο άλλαξε αφού απαντήσατε και δεν διαγράφηκε:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Τα στοιχεία άλλαξαν αφού απαντήσατε και δεν διαγράφηκαν:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Διαγραφή</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Επιφάνεια εργασίας</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Έγγραφα</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Εικόνες</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Μουσική</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Βίντεο</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Αποθηκευμένο τοπικά</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Όλοι οι τύποι αρχείων</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Εικόνες</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Βίντεο</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Φίλτρο</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Φιλτράρισμα κατά τύπο αρχείου</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Αρχική</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Πρόσφατα</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Αγαπημένα</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Κοινόχρηστα</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Δεν είναι δυνατή η εμφάνιση της πρόσφατης δραστηριότητας</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Τα πρόσφατα αρχεία σας θα εμφανίζονται εδώ.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Τα αγαπημένα σας θα εμφανίζονται εδώ.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Δεν υπάρχουν ακόμη κοινόχρηστα αρχεία</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Κανένα στοιχείο δεν ταιριάζει με την αναζήτησή σας.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Η Εξερεύνηση αρχείων χρειάζεται άδεια για να εμφανίζει εδώ τα αρχεία που χρησιμοποιήσατε πρόσφατα.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Τα αρχεία που ανοίγετε θα εμφανίζονται εδώ για γρήγορη πρόσβαση.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Επιλέξτε ένα αρχείο και επιλέξτε «Προσθήκη στα αγαπημένα» για να το βρίσκετε εδώ.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Όταν ένα αρχείο μοιραστεί με τον λογαριασμό σας, θα μπορείτε να το ανοίγετε γρήγορα από εδώ.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Άνοιγμα ρυθμίσεων απορρήτου στις Επιλογές φακέλου</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Καρφιτσωμένα</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Διαδρομή: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Άνοιγμα θέσης αρχείου</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Δείτε περισσότερες ενέργειες για αυτό το αρχείο</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Προβολή</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Πλακίδια</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Περιεχόμενο</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Ταξινόμηση &amp;κατά</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Ομαδοποίηση &amp;κατά</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Ανανέωση</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>Ε&amp;πικόλληση</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Άνοιγμα σε νέα &amp;καρτέλα</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Άνοιγμα σε νέο &amp;παράθυρο</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Ξεκαρφίτσωμα από τη Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Καρφίτσωμα στη &amp;Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Κατάργηση από τη Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Αντιγραφή ως &amp;διαδρομή</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Ιδιότητες</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Κατάργηση από τα &amp;Αγαπημένα</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Προσθήκη στα αγαπημένα</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Κατάργηση από τη λίστα</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Άνοιγμα &amp;θέσης αρχείου</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Όνομα</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Ημερομηνία πρόσβασης</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Δραστηριότητα</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Χρήση εικονιδίων Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Λήψη των εικονιδίων…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Έλεγχος και εφαρμογή των εικονιδίων…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Λήψη των εικονιδίων… (%1 από %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Το θέμα Fluent εξακολουθεί να χρησιμοποιείται.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Τα εικονίδια των Windows θα ληφθούν τώρα από το διαδίκτυο. Διαβάστε αυτό πριν συνεχίσετε.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Τα εικονίδια είναι ιδιοκτησία της Microsoft. ΔΕΝ αποτελούν μέρος αυτού του λογισμικού και δεν διανέμονται από αυτό.
+• Θα ληφθούν από αποθετήριο τρίτου (%1, έκδοση %2) που δεν δηλώνει άδεια χρήσης και δεν σχετίζεται με αυτό το έργο ή με τη Microsoft.
+• Τα χρησιμοποιείτε με δική σας ευθύνη και μόνο για προσωπική χρήση. Ελέγξτε ότι αυτό επιτρέπεται από τους όρους της Microsoft και από τη νομοθεσία της χώρας σας.
+• Δεν στέλνεται τίποτα για εσάς· λαμβάνονται μόνο τα αρχεία εικονιδίων.
+• Μπορείτε να επιστρέψετε στο θέμα Fluent και να διαγράψετε τα εικονίδια που λήφθηκαν όποτε θέλετε.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Τα εικονίδια των Windows λαμβάνονται αφού επιβεβαιώσετε.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Κατάργηση των εικονιδίων που λήφθηκαν</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (προεπιλογή)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Λήψη και χρήση</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Τα εικονίδια που λήφθηκαν απέτυχαν στον έλεγχο και διαγράφηκαν (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Μοναχικό «%» στο τέλος· χρησιμοποιήστε %% για ένα κυριολεκτικό %.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>Το %1 δεν μπορεί να χρησιμοποιηθεί εδώ.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>Το %1 επεκτείνεται σε πολλά ορίσματα και πρέπει να είναι μόνο του όρισμα.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Άγνωστος δεσμευτής θέσης %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Δεσμευτές θέσης (ο καθένας γίνεται ξεχωριστά ορίσματα, ποτέ κείμενο shell):
+  %f  διαδρομή του πρώτου στοιχείου
+  %F  διαδρομές όλων των στοιχείων (μόνες στο όρισμα)
+  %n  όνομα του πρώτου στοιχείου
+  %N  ονόματα όλων των στοιχείων (μόνα στο όρισμα)
+      (ένα όνομα στην αρχή του ορίσματος περνιέται ως ./όνομα, ώστε να μην διαβαστεί ποτέ ως επιλογή, εντολή ή αρχείο επιλογών)
+  %d  εμφανιζόμενος φάκελος
+  %p  φάκελος που περιέχει το πρώτο στοιχείο
+  %u  URL του πρώτου στοιχείου
+  %U  URL όλων των στοιχείων (μόνα στο όρισμα)
+  %%  ένα κυριολεκτικό %
+Στο μενού φόντου του φακέλου, «το στοιχείο» είναι ο ίδιος ο φάκελος.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Κενό μοτίβο.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Το μοτίβο είναι πολύ μεγάλο (μέγιστο %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Δεν επιτρέπονται χαρακτήρες ελέγχου ή αόρατοι χαρακτήρες.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Πάρα πολλοί αστερίσκοι στο μοτίβο (μέγιστο %1): κάθε «*» πολλαπλασιάζει τον κόπο της αντιστοίχισης του ονόματος.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Πάρα πολλά ερωτηματικά στο μοτίβο (μέγιστο %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Πάρα πολλές κλάσεις «[...]» στο μοτίβο (μέγιστο %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Μη έγκυρος τύπος MIME (παραδείγματα: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Το πρόγραμμα δεν μπορεί να είναι κενό.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Το πρόγραμμα περιέχει μηδενικό χαρακτήρα.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Το πρόγραμμα περιέχει χαρακτήρα ελέγχου ή αόρατο χαρακτήρα (για παράδειγμα, κατεύθυνσης κειμένου), που θα μπορούσε να κρύψει τι κάνει.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Το κείμενο του shell είναι πολύ μεγάλο.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Το πρόγραμμα είναι πολύ μεγάλο.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Το πρόγραμμα πρέπει να είναι απόλυτη διαδρομή (/usr/bin/x) ή απλώς όνομα (x, αναζητείται στο PATH): μια σχετική διαδρομή όπως η «%1» θα εξαρτιόταν από τον τρέχοντα φάκελο.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Το πρόγραμμα δεν μπορεί να περιέχει δεσμευτές θέσης (μια διαδρομή δεν γίνεται ποτέ το εκτελέσιμο)· χρησιμοποιήστε %% για ένα κυριολεκτικό %.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Πάρα πολλά ορίσματα (μέγιστο %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Το όρισμα %1 είναι πολύ μεγάλο.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Το όρισμα %1 περιέχει μηδενικό χαρακτήρα.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Το όρισμα %1 περιέχει χαρακτήρα ελέγχου ή αόρατο χαρακτήρα (για παράδειγμα, κατεύθυνσης κειμένου).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Όρισμα %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Μη έγκυρος κατάλογος εργασίας.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Κατάλογος εργασίας: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Ο κατάλογος εργασίας πρέπει να είναι απόλυτη διαδρομή (ή να αρχίζει με %d ή %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[στο τερματικό] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Μη έγκυρο αναγνωριστικό (χρησιμοποιήστε γράμματα, ψηφία και . _ : -, έως %1 χαρακτήρες).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Μόνο τα υπομενού έχουν παιδιά.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Το αναγνωριστικό «%1» είναι δεσμευμένο για ένα τυπικό στοιχείο.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Το αναγνωριστικό «%1» είναι δεσμευμένο για έναν τυπικό διαχωριστή.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Η ετικέτα δεν μπορεί να είναι κενή.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Η ετικέτα είναι πολύ μεγάλη (μέγιστο %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Δεν επιτρέπονται χαρακτήρες ελέγχου ή αόρατοι χαρακτήρες (συμπεριλαμβανομένων αυτών κατεύθυνσης κειμένου) στην ετικέτα.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Η ετικέτα «%1» είναι ίδια με τυπικό στοιχείο μενού· επιλέξτε άλλη ώστε να μην μπερδεύονται όσοι χρησιμοποιούν το μενού.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Το όνομα εικονιδίου είναι πολύ μεγάλο.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Χρησιμοποιήστε το όνομα ενός εικονιδίου θέματος (γράμματα, ψηφία, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Άγνωστος τύπος «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Ο τύπος «%1» δεν υπάρχει σε αυτό το μενού.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Πάρα πολλά μοτίβα (μέγιστο %1 ανά λίστα).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Εκτός του επιτρεπόμενου εύρους.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Το ελάχιστο είναι μεγαλύτερο από το μέγιστο.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Η καταχώριση δεν θα εμφανιζόταν σε κανένα μενού (κλασικό/σύγχρονο).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Τα υπομενού είναι πολύ βαθιά εμφωλευμένα (μέγιστο %1 επίπεδα).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Τα τυπικά στοιχεία μπορούν να βρίσκονται μόνο στο ριζικό επίπεδο του μενού.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Η έκδοση %1 δεν είναι η τρέχουσα (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Άγνωστο τυπικό στοιχείο «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Το τυπικό στοιχείο «%1» επαναλαμβάνεται.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Διπλότυπο αναγνωριστικό «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Πάρα πολλές καταχωρίσεις (μέγιστο %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Η καταχώριση «%1» απενεργοποιήθηκε (διορθώστε την στον επεξεργαστή): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Το αρχείο είναι πολύ μεγάλο (%1 byte· μέγιστο %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Μη έγκυρο JSON (θέση %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Το έγγραφο πρέπει να είναι αντικείμενο JSON.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Χωρίς έκδοση: αντιμετωπίζεται ως πρόχειρο (έκδοση 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Πρέπει να είναι μη αρνητικός ακέραιος.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Μελλοντική έκδοση (%1): αυτή η έκδοση της εφαρμογής κατανοεί έως την %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Έγγραφο έκδοσης %1 μεταφέρθηκε στην %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Αναμενόταν «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Υποχρεωτικό πεδίο.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Πρέπει να είναι αντικείμενο.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Το άγνωστο τυπικό στοιχείο «%1» αγνοήθηκε.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>Το «%1» είναι τυπικό στοιχείο και επέστρεψε στο ριζικό επίπεδο.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>Το «%1» επαναλαμβανόταν· το αντίγραφο αγνοήθηκε.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Το αναγνωριστικό «%1» επαναλαμβάνεται ή δεν είναι έγκυρο· ανανεώθηκε.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Το τυπικό στοιχείο «%1» έλειπε και επανεισήχθη στην προεπιλεγμένη θέση του.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>Έλειπαν %1 τυπικά στοιχεία και επανεισήχθησαν στην προεπιλεγμένη θέση τους: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Δεν έχει επιλεγεί κανένα στοιχείο.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Το όνομα του στοιχείου δεν είναι έγκυρο UTF-8 και δεν μπορεί να περαστεί με ασφάλεια στην εντολή.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Το στοιχείο δεν είναι τοπικό αρχείο (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Το στοιχείο δεν είναι τοπικό αρχείο (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Το στοιχείο δεν έχει URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Ο τρέχων φάκελος είναι άγνωστος (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Το όνομα του φακέλου δεν είναι έγκυρο UTF-8 και δεν μπορεί να περαστεί με ασφάλεια στην εντολή.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Το όνομα ενός από τα στοιχεία δεν είναι έγκυρο UTF-8 και δεν μπορεί να περαστεί με ασφάλεια στην εντολή.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Ένα από τα στοιχεία δεν είναι τοπικό αρχείο (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Ένα από τα στοιχεία δεν έχει URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Το πρόγραμμα «%1» πρέπει να είναι απόλυτη διαδρομή για να εκτελεστεί στο τερματικό.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Δεν έχει ρυθμιστεί εξομοιωτής τερματικού (Προτιμήσεις &gt; Σύνθετα).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>Το lxterminal λαμβάνει την εντολή μόνο ως ενιαίο κείμενο (-e), κάτι που δεν είναι ασφαλές με ονόματα αρχείων. Επιλέξτε άλλον εξομοιωτή στις Προτιμήσεις &gt; Σύνθετα (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>Το «%1» δεν ήταν στη σειρά και προστέθηκε στο τέλος.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Τα φίλτρα ορισμένων προσαρμοσμένων καταχωρίσεων απαιτούν υπερβολικό κόπο για αυτή την επιλογή· αποκρύφθηκαν σε αυτό το μενού.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Ολοκληρώθηκε, κωδικός εξόδου %1. Πατήστε Enter για κλείσιμο]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Άγνωστο κλειδί.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Υποχρεωτικό πεδίο.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Πρέπει να είναι συμβολοσειρά.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Πρέπει να είναι true ή false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Πρέπει να είναι ακέραιος από 0 έως %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Πρέπει να είναι λίστα συμβολοσειρών.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Η λίστα είναι πολύ μεγάλη (μέγιστο %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Πρέπει να είναι αντικείμενο.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Άγνωστο περιβάλλον «%1» (χρησιμοποιήστε classic ή modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Εκτελείται στο shell: το κείμενο του προγράμματος ερμηνεύεται από το /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Πάρα πολλές καταχωρίσεις (μέγιστο %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Άγνωστος τύπος «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Τα υπομενού είναι πολύ βαθιά εμφωλευμένα (μέγιστο %1 επίπεδα).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Πρέπει να είναι λίστα.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Προσαρμογή μενού περιβάλλοντος</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Προειδοποιήσεις για το αρχείο ρυθμίσεων</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Μενού προς προσαρμογή</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Αρχεία, φάκελοι και μονάδες δίσκου</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Φόντο φακέλου</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Μετακίνηση &amp;πάνω</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Μετακινεί την καταχώριση μία θέση πάνω (Alt+Πάνω)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Μετακίνηση &amp;κάτω</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Μετακινεί την καταχώριση μία θέση κάτω (Alt+Κάτω)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;Έξοδος από υπομενού</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Βγάζει την καταχώριση από το υπομενού (Alt+Αριστερά)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Εσοχή</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Βάζει την καταχώριση μέσα στο προηγούμενο υπομενού (Alt+Δεξιά)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Προσθήκη &amp;καταχώρισης</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Νέα καταχώριση με εντολή (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Προσθήκη &amp;υπομενού</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Νέο υπομενού</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Προσθήκη υπο&amp;καταχώρισης</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Νέα καταχώριση μέσα στο επιλεγμένο υπομενού</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Προσθήκη &amp;διαχωριστή</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Γραμμή διαχωρισμού</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Αντίγραφο</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Αντίγραφο της προσαρμοσμένης καταχώρισης (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Κατάργηση</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Καταργεί την προσαρμοσμένη καταχώριση (Delete). Τα τυπικά στοιχεία δεν μπορούν να καταργηθούν.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Αναίρεση</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Αναιρεί την τελευταία αλλαγή (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Επανάληψη</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Επαναλαμβάνει την αναιρεμένη αλλαγή (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Καταχωρίσεις μενού</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Λίστα των καταχωρίσεων του μενού περιβάλλοντος. Τα στοιχεία με λουκέτο είναι τυπικά και μπορούν μόνο να αναδιαταχθούν.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Καταχώριση</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Τύπος</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Ιδιότητες και προεπισκόπηση</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Ιδιότητες</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Προεπισκόπηση για</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Αρχείο</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Φάκελος</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Μονάδα δίσκου</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Αριθμός επιλεγμένων στοιχείων</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Ένα στοιχείο</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Πολλά στοιχεία (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Στιλ μενού</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Κλασικό</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Σύγχρονο</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Δείγμα ονόματος</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>Ο τύπος MIME προκύπτει από την επέκταση του δείγματος ονόματος.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Μενού του:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Επιλογή:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Στιλ:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Δείγμα &amp;ονόματος:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Μενού που προκύπτει</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Η προεπισκόπηση χρησιμοποιεί την ίδια μηχανή με το πραγματικό μενού και δείχνει τι εμφανίζεται για αυτό το είδος στοιχείου.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Προ&amp;επισκόπηση</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Μήνυμα</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Επαναφορά &amp;προεπιλογής…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Επιστρέφει στο εργοστασιακό μενού (ζητά επιβεβαίωση)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Εισαγωγή…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Διαβάζει ένα αρχείο JSON. Δείχνει τι θα εισαχθεί και ζητά επιβεβαίωση πριν από οποιαδήποτε αλλαγή.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>&amp;Εξαγωγή…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Αποθηκεύει το μενού σε αρχείο JSON</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Εφαρμογή</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>φάκελος</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Τοπικός δίσκος</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>τρέχων φάκελος</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Ετικέτα</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Κείμενο της καταχώρισης. Χρησιμοποιήστε &amp; πριν από το γράμμα συντόμευσης.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Εικονίδιο</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>όνομα στο θέμα εικονιδίων (προαιρετικό)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Ενεργό (εμφανίζεται στο μενού)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Ετικέτα:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Εικονίδιο:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Εντολή</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Πρόγραμμα</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>π.χ. /usr/bin/convert ή eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Ορίσματα, ένα ανά γραμμή</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>ένα όρισμα ανά γραμμή, π.χ.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Κάθε γραμμή είναι ένα όρισμα (χωρίς εισαγωγικά, χωρίς shell). Χρησιμοποιήστε \n για αλλαγή γραμμής και \\ για ανάστροφη κάθετο.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Δεσμευτές θέσης: %f %F αρχείο(α) · %n %N όνομα(τα) · %d φάκελος · %p φάκελος του στοιχείου · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Φάκελος εργασίας</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>κενό = ο εμφανιζόμενος φάκελος· απόλυτη διαδρομή, %d ή %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Εκτέλεση στο &amp;τερματικό</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Αναμονή ολοκλήρωσης και εμφάνιση αποτυχιών</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Όταν είναι απενεργοποιημένο, το πρόγραμμα ξεκινά και αφήνεται (δεν μπλοκάρει και δεν εμφανίζεται σφάλμα εξόδου).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Εκτέλεση στο &amp;shell (επικίνδυνο)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Το κείμενο του πεδίου «Πρόγραμμα» γίνεται σενάριο /bin/sh· τα ορίσματα φτάνουν ως $1, $2… (χρησιμοποιήστε &quot;$@&quot;). Μην φτιάχνετε εντολές με %f μέσα στο σενάριο.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Προειδοποίηση: σε λειτουργία shell το κείμενο του προγράμματος ερμηνεύεται από το /bin/sh. Τα αρχεία φτάνουν πάντα ως παράμετροι ($1, $@), ποτέ μέσα στο κείμενο.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Πρό&amp;γραμμα:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Ορί&amp;σματα:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Φάκελος &amp;εργασίας:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Πού εμφανίζεται</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Μόνο για (ονόματα και τύποι MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>π.χ. *.png; *.jpg; image/*  (κενό = όλα)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Μοτίβα χωρισμένα με ;. Ονόματα (*.png, report*) ή τύποι MIME (image/*, text/plain). Με πολλά επιλεγμένα στοιχεία, πρέπει να ταιριάζουν όλα.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Ποτέ για (ονόματα και τύποι MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>π.χ. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Αν κάποιο επιλεγμένο στοιχείο ταιριάζει με ένα από αυτά τα μοτίβα, η καταχώριση δεν εμφανίζεται.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Ελάχιστος αριθμός επιλεγμένων στοιχείων</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>χωρίς ελάχιστο</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Μέγιστος αριθμός επιλεγμένων στοιχείων</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>χωρίς μέγιστο</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Κλασικό μενού</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Σύγχρονο μενού</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Τύποι:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Μόνο για:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>Π&amp;οτέ για:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>Ε&amp;λάχιστα στοιχεία:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Μέ&amp;γιστα στοιχεία:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Στιλ μενού:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Προβλήματα με την καταχώριση</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Απόρριψη των αλλαγών που δεν έχουν ακόμη εφαρμοστεί;</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Τα τυπικά στοιχεία μπορούν να βρίσκονται μόνο στο ριζικό επίπεδο του μενού.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Μια καταχώριση δεν μπορεί να μετακινηθεί μέσα στον εαυτό της.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Τα υπομενού είναι πολύ βαθιά εμφωλευμένα (μέγιστο %1 επίπεδα).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Νέα καταχώριση</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Νέα υποκαταχώριση</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (αντίγραφο)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Τα τυπικά στοιχεία δεν μπορούν να καταργηθούν· μόνο να αναδιαταχθούν.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Επαναφορά προεπιλογής</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Να καταργηθούν όλες οι προσαρμοσμένες καταχωρίσεις και να επιστρέψει η εργοστασιακή σειρά του μενού περιβάλλοντος; Η αλλαγή ισχύει μόνο μετά την Εφαρμογή και μπορεί να αναιρεθεί πριν από αυτήν.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Το προεπιλεγμένο μενού επαναφέρθηκε (δεν έχει ακόμη εφαρμοστεί).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Δεν είναι δυνατή η εφαρμογή: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Η εφαρμογή ακυρώθηκε: το αρχείο μενού άλλαξε από άλλο παράθυρο ή πρόγραμμα μετά την ανάγνωσή του από αυτόν τον επεξεργαστή.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Εφαρμόστηκε. Ισχύει από το επόμενο μενού περιβάλλοντος σε όλα τα παράθυρα.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Το αρχείο του μενού περιβάλλοντος άλλαξε από άλλο παράθυρο ή πρόγραμμα αφού το άνοιξε αυτός ο επεξεργαστής.
+
+Αν εφαρμόσετε τώρα, αυτές οι αλλαγές θα χαθούν.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Επαναφόρτωση από το αρχείο (απορρίπτει τις αλλαγές μου)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Αντικατάσταση με ό,τι υπάρχει εδώ</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Επαναφορτώθηκε από το αρχείο: οι αλλαγές που έγιναν εκτός αυτού του επεξεργαστή φορτώθηκαν και οι δικές σας απορρίφθηκαν.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ναι</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Όχι</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Δεν ήταν δυνατή η εξαγωγή: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Έγινε εξαγωγή στο %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Εξαγωγή μενού</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Τι να εξαχθεί;</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Όλα (τυπικά + προσαρμοσμένα)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Μόνο προσαρμοσμένες καταχωρίσεις</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Εξαγωγή μενού περιβάλλοντος</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Μενού περιβάλλοντος (*.json);;Όλα τα αρχεία (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Εισαγωγή μενού περιβάλλοντος</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Δεν ήταν δυνατή η ανάγνωση του %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: το αρχείο είναι πολύ μεγάλο (μέγιστο %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Η εισαγωγή απορρίφθηκε</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Το αρχείο %1 δεν εισήχθη: δεν πέρασε τον έλεγχο εγκυρότητας. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Σφάλματα ανά διαδρομή</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Η εισαγωγή απορρίφθηκε: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Έγινε εισαγωγή (%1 προσαρμοσμένες καταχωρίσεις συνολικά)· δεν έχει ακόμη εφαρμοστεί.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Τυπικό στοιχείο μενού: μπορεί να αναδιαταχθεί, αλλά όχι να καταργηθεί ή να αλλαχθεί.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  διαχωριστής  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Τυπικός διαχωριστής: μπορεί να μετακινηθεί ή να καταργηθεί.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Καταργεί την προσαρμοσμένη καταχώριση (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Επιλέξτε μια καταχώριση στη λίστα ή χρησιμοποιήστε το «Προσθήκη καταχώρισης».</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>Το «%1» είναι τυπικό στοιχείο του μενού περιβάλλοντος. Μπορεί να μετακινηθεί (Μετακίνηση πάνω, Μετακίνηση κάτω, σύρσιμο), αλλά όχι να καταργηθεί, να μετονομαστεί ή να αλλαχθεί.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Διαχωριστής: μια γραμμή ανάμεσα σε ομάδες καταχωρίσεων. Μπορεί να μετακινηθεί, να αντιγραφεί ή να καταργηθεί.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n πρόβλημα προς διόρθωση πριν από την εφαρμογή. Πρώτο: %1</numerusform><numerusform>%n προβλήματα προς διόρθωση πριν από την εφαρμογή. Πρώτο: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>παράδειγμα</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(άλλα στοιχεία συστήματος)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Άνοιγμα σε νέα καρτέλα</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Άνοιγμα σε νέο παράθυρο</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Καρφίτσωμα στη Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Επεξεργασία στον επεξεργαστή κειμένου</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Άνοιγμα στο Τερματικό</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Άνοιγμα με</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Εξαγωγή όλων…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Εξαγωγή εδώ</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Αντιγραφή ως διαδρομή</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Άλλα στοιχεία συστήματος</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Αποστολή προς</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Νέο</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Αποκοπή</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Επικόλληση</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Εξαγωγή</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Επαναφορά</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Δημιουργία συντόμευσης</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Μετονομασία</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ιδιότητες</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Προβολή</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Ταξινόμηση κατά</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Ομαδοποίηση κατά</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Ανανέωση</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Επιλογή όλων</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Εμφάνιση κρυφών αρχείων</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Προσθήκη τοποθεσίας δικτύου</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Προεπιλογή</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Διαχωριστής</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Το πρόγραμμα «%1» δεν βρέθηκε στο PATH (οι σχετικές καταχωρίσεις, όπως «.» ή οι κενές, αγνοούνται).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Το πρόγραμμα «%1» δεν είναι απόλυτη διαδρομή· μια σχετική διαδρομή θα εξαρτιόταν από τον φάκελο εργασίας.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>Το «%1» δεν υπάρχει ή δεν είναι εκτελέσιμο.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Η τυπική καταχώριση «%1» δεν ήταν στο πλάνο και τοποθετήθηκε ξανά στο τέλος.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Μενού περιβάλλοντος: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Ο φάκελος εργασίας «%1» δεν υπάρχει.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Δεν ήταν δυνατή η εκκίνηση: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Η εντολή ολοκληρώθηκε με κωδικό %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Η εντολή διακόπηκε.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Εισαγωγή μενού περιβάλλοντος</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Αρχείο: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>ΠΡΟΣΟΧΗ: αυτό το αρχείο φέρνει %n εντολή. Παραμένει στο μενού και εκτελείται με τα δικαιώματά σας όταν την ενεργοποιήσετε. Τίποτα δεν εκτελείται τώρα, αλλά εισάγετε αρχεία μόνο από άτομα που εμπιστεύεστε. Ελέγξτε την παρακάτω λίστα.</numerusform><numerusform>ΠΡΟΣΟΧΗ: αυτό το αρχείο φέρνει %n εντολές. Παραμένουν στο μενού και εκτελούνται με τα δικαιώματά σας όταν τις ενεργοποιήσετε. Τίποτα δεν εκτελείται τώρα, αλλά εισάγετε αρχεία μόνο από άτομα που εμπιστεύεστε. Ελέγξτε την παρακάτω λίστα.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Εντολές που θα εισαχθούν</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Θέση</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Καταχώριση</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Εντολή</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[ΜΗ ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[ΜΑΚΡΙΑ ΓΡΑΜΜΗ] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Κάθε εντολή ολόκληρη (τίποτα δεν συντομεύεται· επισημάνσεις: χαρακτήρες εκτός ASCII, αλλαγές γραμμής και διαφυγές, μακριές γραμμές):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Εντολές ολόκληρες</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Καταλαβαίνω ότι αυτές οι εντολές μπορεί να εκτελεστούν και θέλω να τις εισαγάγω</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Τρόπος εισαγωγής</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Συγχώνευση</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Προσθέτει τις προσαρμοσμένες καταχωρίσεις του αρχείου στις υπάρχουσες. Η σειρά των τυπικών στοιχείων παραμένει ως έχει.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Αντικατάσταση</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Χρησιμοποιεί τη σειρά και τις καταχωρίσεις του αρχείου. Τα τυπικά στοιχεία παραμένουν στο μενού: δεν εξαφανίζονται ποτέ.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Εισαγωγή</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 εντολή(ές), %2 υπομενού, %3 δικοί διαχωριστές· θέση %4 τυπικού(ών) στοιχείου(ων).</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 εντολή(ές) χρησιμοποιούν το shell.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Το αρχείο είναι συμβολικός σύνδεσμος και δεν χρησιμοποιείται (ούτε αλλάζει)· τοποθετήστε εδώ ένα κανονικό αρχείο.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Δεν ήταν δυνατή η ανάγνωση του αρχείου: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Η διαδρομή δεν είναι κανονικό αρχείο (φάκελος, pipe ή συσκευή) και δεν χρησιμοποιείται.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Το αρχείο ανήκει σε άλλον χρήστη (uid %1) και δεν χρησιμοποιείται, ούτε από τον διαχειριστή.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Το αρχείο μπορεί να αλλαχθεί από άλλους χρήστες και δεν ήταν δυνατός ο περιορισμός του (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Ο φάκελος του αρχείου μπορεί να αλλαχθεί από άλλους χρήστες και δεν ήταν δυνατός ο περιορισμός του.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Το αρχείο προσαρμογής του μενού περιβάλλοντος δεν ήταν δυνατό να χρησιμοποιηθεί· χρησιμοποιείται το προεπιλεγμένο μενού. Το αρχείο διατηρήθηκε ώστε να μπορείτε να το ανακτήσετε: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Το αρχείο είναι πολύ μεγάλο.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Κενή διαδρομή.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Δεν ήταν δυνατή η δημιουργία του φακέλου ρυθμίσεων.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Το αρχείο ρυθμίσεων είναι συμβολικός σύνδεσμος· καταργήστε το ή αντικαταστήστε το με κανονικό αρχείο για να εφαρμοστεί.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Η διαδρομή του αρχείου ρυθμίσεων δεν είναι κανονικό αρχείο· καταργήστε την για να εφαρμοστεί.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Δεν ήταν δυνατή η ανάγνωση του τρέχοντος αρχείου για το αντίγραφο ασφαλείας: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Δεν ήταν δυνατή η δημιουργία αντιγράφου ασφαλείας του τρέχοντος αρχείου: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Τμήμα περιήγησης</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Καρφιτσωμένες τοποθεσίες, Αυτός ο υπολογιστής και Δίκτυο</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Αρχική</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Κάδος ανακύκλωσης</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Αυτός ο υπολογιστής</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Δίκτυο</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Επιφάνεια εργασίας</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Έγγραφα</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Εικόνες</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Μουσική</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Βίντεο</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 στοιχεία</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>Επιλέχθηκε 1 στοιχείο</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Επιλέχθηκαν %1 στοιχεία</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 ελεύθερα</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Σύμπτυξη</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Ανάπτυξη</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Άνοιγμα σε νέα &amp;διεργασία</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Άνοιγμα σε νέα &amp;καρτέλα</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Άνοιγμα σε νέο &amp;παράθυρο</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Καρφίτσωμα τρέχοντος φακέλου στη Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Ξεκαρφίτσωμα από τη Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Καρφίτσωμα στη Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Καρφίτσωμα στη &amp;Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;Κατάργηση από τη Γρήγορη πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Άνοιγμα στο &amp;Τερματικό</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Άνοιγμα παραθύρου Power&amp;Shell εδώ</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Σάρωση με το Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Ενεργοποίηση του BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Παραχώρηση &amp;πρόσβασης σε</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Επαναφορά προηγούμενων &amp;εκδόσεων</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>Συμπερίληψη σε &amp;βιβλιοθήκη</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Καρφίτσωμα στο &amp;Έναρξη</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Αντιγραφή ως &amp;διαδρομή</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>Απο&amp;στολή προς</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>Απο&amp;κοπή</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Διαγραφή</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Με&amp;τονομασία</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Νέο</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Ιδιότητες</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Διαμόρφωση...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Εξαγωγή</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Αποσύνδεση</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;Διαχείριση</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Αντιστοίχιση &amp;μονάδας δικτύου...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Αποσύνδεση μονάδας &amp;δικτύου...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Προσθήκη &amp;τοποθεσίας δικτύου</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Άδειασμα &amp;Κάδου ανακύκλωσης</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Επαναφορά προεπιλεγμένων βιβλιοθηκών</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Να μην εμφανίζεται στο τμήμα περιήγησης</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Εμφάνιση &amp;βιβλιοθηκών</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Ανάπτυξη &amp;όλων των φακέλων</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Ανάπτυξη έως τον τρέχοντα &amp;φάκελο</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Φάκελος</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Προσάρτηση</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Εξερεύνηση αρχείων</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Τα Windows δεν μπορούν να βρουν το «%1». Ελέγξτε την ορθογραφία και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Προς το παρόν δεν έχετε άδεια πρόσβασης σε αυτόν τον φάκελο.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Κάντε κλικ στο «Συνέχεια» για να αποκτήσετε μόνιμα πρόσβαση σε αυτόν τον φάκελο.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Συνέχεια</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Σφάλμα δικτύου</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Τα Windows δεν μπορούν να αποκτήσουν πρόσβαση στο %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Ελέγξτε την ορθογραφία του ονόματος. Διαφορετικά, μπορεί να υπάρχει πρόβλημα με το δίκτυό σας. Για να προσπαθήσετε να εντοπίσετε και να επιλύσετε προβλήματα δικτύου, κάντε κλικ στο «Διάγνωση».</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Κωδικός σφάλματος: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Το όνομα δικτύου δεν βρέθηκε.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Η διαδρομή δικτύου δεν βρέθηκε.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Διάγνωση</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Ο φάκελος χρησιμοποιείται</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Η ενέργεια δεν μπορεί να ολοκληρωθεί επειδή ο φάκελος ή ένα αρχείο σε αυτόν είναι ανοιχτό σε άλλο πρόγραμμα.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Κλείστε τον φάκελο ή το αρχείο και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Δοκιμή ξανά</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Πρόβλημα κατά την εξαγωγή συσκευής μαζικής αποθήκευσης USB</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Αυτή η συσκευή χρησιμοποιείται αυτή τη στιγμή. Κλείστε τυχόν προγράμματα, παράθυρα ή άλλες καρτέλες που μπορεί να τη χρησιμοποιούν και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Η τοποθεσία δεν είναι διαθέσιμη</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>Το %1 δεν είναι προσβάσιμο.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Τα Windows δεν μπορούν να αποκτήσουν πρόσβαση στο «%1».</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Εμφάνιση λεπτομερειών</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Απόκρυψη λεπτομερειών</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Δεν ήταν δυνατή η ανάγνωση των πληροφοριών του στοιχείου.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Ένας συμβολικός σύνδεσμος δεν έχει δικά του δικαιώματα: ανοίξτε τις ιδιότητες του αρχείου-στόχου.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Οι φάκελοι δεν εκτελούνται ως προγράμματα. Για έναν φάκελο, το δικαίωμα εκτέλεσης του συστήματος είναι η πρόσβαση σε αυτόν (Επεξεργασία…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Μόνο κανονικά αρχεία μπορούν να εκτελεστούν ως πρόγραμμα.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Το σύστημα αρχείων αυτού του στοιχείου είναι μόνο για ανάγνωση.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Μόνο ο κάτοχος ή ένας διαχειριστής μπορεί να αλλάξει δικαιώματα.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>είναι συμβολικός σύνδεσμος· το δικαίωμα ανήκει στο αρχείο-στόχο</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>δεν είναι κανονικό αρχείο</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>το σύστημα αρχείων αποδέχτηκε την αλλαγή αλλά δεν εφάρμοσε το δικαίωμα εκτέλεσης (συνηθισμένο σε vfat, ntfs και ορισμένα συστήματα αρχείων FUSE, που έχουν μία σταθερή λειτουργία για όλα τα αρχεία)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>δεν ήταν δυνατή η αλλαγή του δικαιώματος: το /proc δεν είναι προσαρτημένο (χρειάζεται για να αλλάξει το αρχείο χωρίς να ακολουθηθούν συμβολικοί σύνδεσμοι)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Το όνομα αρχείου δεν μπορεί να είναι κενό ή να περιέχει «/».</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Υπάρχει ήδη στοιχείο με όνομα «%1» σε αυτόν τον φάκελο.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Δεν ήταν δυνατή η μετονομασία: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ναι</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Όχι</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ιδιότητες</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Φάκελος αρχείων</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Αρχείο</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Τύπος αρχείου:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Ανοίγει με:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Μέγεθος στον δίσκο:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Τροποποιήθηκε:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Πρόσβαση:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Δημιουργήθηκε:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Χαρακτηριστικά:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Περιέχει:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 στοιχεία</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Ιδιότητες: %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Γενικά</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Ασφάλεια</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Λεπτομέρειες</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Εφαρμογή</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Τύπος:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Αλλαγή…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Θέση:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Μέγεθος:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Μόνο για ανάγνωση</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Κρυφό</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Στο Linux, η απόκρυψη ενός στοιχείου εξαρτάται από το όνομά του (αρχίζει με τελεία). Μετονομάστε το στοιχείο για να το αλλάξετε.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Όλα του τύπου %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Πολλαπλοί τύποι</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Όλα στο %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Πολλαπλές θέσεις</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Υπολογισμός…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Τα χαρακτηριστικά μπορούν να αλλάξουν μόνο σε τοπικά στοιχεία.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 αρχείο</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 αρχεία</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 φάκελος</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 φάκελοι</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(καμία εφαρμογή)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Εκτέλεση</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Να επιτρέπεται η εκτέλεση του αρχείου ως προγράμματος</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Κανένα από τα επιλεγμένα στοιχεία δεν επιτρέπει την αλλαγή της εκτέλεσης ως προγράμματος.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Επιλεγμένο: ο κάτοχος, η ομάδα και οι άλλοι που μπορούν να διαβάσουν το αρχείο θα μπορούν επίσης να το εκτελέσουν. Μη επιλεγμένο: κανείς δεν θα μπορεί να το εκτελέσει.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Τα στοιχεία έχουν διαφορετικές καταστάσεις: τίποτα δεν αλλάζει μέχρι να επιλέξετε ή να αποεπιλέξετε.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 από %2 στοιχεία δεν θα αλλάξουν (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Έχουν επιλεγεί πολλά στοιχεία: τα δικαιώματα κατόχου, ομάδας και άλλων επεξεργάζονται ένα στοιχείο τη φορά. Η παρακάτω επιλογή ισχύει για όλα τα κανονικά αρχεία της επιλογής.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Όνομα αντικειμένου:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Ονόματα ομάδων ή χρηστών:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Κάτοχος)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Ομάδα)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Άλλοι</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Επεξεργασία…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Για να αλλάξετε δικαιώματα, κάντε κλικ στην Επεξεργασία.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Δικαιώματα για
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Να επιτρέπεται</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Άρνηση</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Τα παραπάνω δικαιώματα είναι τα bit πρόσβασης του συστήματος αρχείων (κάτοχος, ομάδα και άλλοι). Το «Άρνηση» σημαίνει ότι το bit δεν έχει οριστεί.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Ανάγνωση</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Εγγραφή</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Πρόσβαση στον φάκελο (εκτέλεση)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Εκτέλεση</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Κάτοχος</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Ομάδα</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Αλλαγή δικαιωμάτων</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Να αλλάξουν τα δικαιώματα του «%1» από %2 σε %3;</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Ιδιότητα</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Τιμή</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Περιγραφή</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Τίτλος</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Θέμα</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Αξιολόγηση</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Ετικέτες</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Σχόλια</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Εικόνα</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Διαστάσεις</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Πλάτος</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Ύψος</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Οριζόντια ανάλυση</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Κατακόρυφη ανάλυση</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Βάθος bit</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Όνομα</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Τύπος στοιχείου</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Διαδρομή φακέλου</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Ημερομηνία δημιουργίας</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Ημερομηνία τροποποίησης</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Ημερομηνία πρόσβασης</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Μέγεθος</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Χαρακτηριστικά</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Κάτοχος</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Δικαιώματα για %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Εφαρμογή χαρακτηριστικών</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Καταμέτρηση στοιχείων…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Αν ακυρώσετε, ό,τι έχει ήδη αλλάξει παραμένει αλλαγμένο: οι αλλαγές δεν αναιρούνται.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>Βρέθηκε %1 στοιχείο</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>Βρέθηκαν %1 στοιχεία</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 από 1 στοιχείο</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 από %2 στοιχεία</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Ορισμός ως μόνο για ανάγνωση…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Κατάργηση της ρύθμισης «μόνο για ανάγνωση»…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Η λειτουργία ακυρώθηκε</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Τα χαρακτηριστικά εφαρμόστηκαν με αποτυχίες</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Τα χαρακτηριστικά εφαρμόστηκαν</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>Άλλαξε %1 στοιχείο</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>Άλλαξαν %1 στοιχεία</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 αποτυχία</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 αποτυχίες</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 στοιχείο είχε ήδη αυτό το χαρακτηριστικό.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 στοιχεία είχαν ήδη αυτό το χαρακτηριστικό.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 συμβολικός σύνδεσμος αφέθηκε ως έχει (οι σύνδεσμοι δεν ακολουθούνται ποτέ).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 συμβολικοί σύνδεσμοι αφέθηκαν ως έχουν (οι σύνδεσμοι δεν ακολουθούνται ποτέ).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 φάκελος δεν επισκέφθηκε (άλλο σημείο προσάρτησης ή βαθύτερα από %2 επίπεδα).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 φάκελοι δεν επισκέφθηκαν (άλλο σημείο προσάρτησης ή βαθύτερα από %2 επίπεδα).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Η λειτουργία ακυρώθηκε. Τα στοιχεία που έχουν ήδη επεξεργαστεί παραμένουν αλλαγμένα· οι αλλαγές δεν αναιρούνται.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Ορισμένα στοιχεία δεν ήταν δυνατό να αλλάξουν. Τα υπόλοιπα παραμένουν αλλαγμένα· οι αλλαγές δεν αναιρούνται.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… και %1 ακόμη που δεν αναγράφεται.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… και %1 ακόμη που δεν αναγράφονται.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Αποτυχίες:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Φάκελοι που δεν επισκέφθηκαν:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Ακύρωση…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>άλλο σημείο προσάρτησης (δεν επισκέφθηκε)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>βαθύτερα από %1 επίπεδα (δεν επισκέφθηκε)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>το /proc δεν είναι προσαρτημένο (χρειάζεται για να αλλάξει το αρχείο χωρίς να ακολουθηθούν συμβολικοί σύνδεσμοι)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>το σύστημα αρχείων αποδέχτηκε την αλλαγή αλλά δεν την εφάρμοσε (συνηθισμένο σε vfat, ntfs και ορισμένες προσαρτήσεις FUSE)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>δεν ήταν δυνατό το άνοιγμα του φακέλου: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>δεν ήταν δυνατή η ανάγνωση του φακέλου: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>τα δικαιώματα δεν μπορούν να αλλάξουν (συμβολικός σύνδεσμος)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Επιβεβαίωση αλλαγών χαρακτηριστικών</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>ορισμός ως μόνο για ανάγνωση</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>κατάργηση «μόνο για ανάγνωση»</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Επιλέξατε να κάνετε τις ακόλουθες αλλαγές χαρακτηριστικών:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Θέλετε να εφαρμόσετε αυτή την αλλαγή μόνο σε αυτόν τον φάκελο ή και σε όλους τους υποφακέλους και τα αρχεία;</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Εφαρμογή αλλαγών μόνο σε αυτόν τον φάκελο</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Εφαρμογή αλλαγών σε αυτόν τον φάκελο, τους υποφακέλους και τα αρχεία</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Ακύρωση</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Αντιγραφή εδώ</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Μετακίνηση εδώ</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Δημιουργία &amp;συντομεύσεων εδώ</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>Α&amp;κύρωση</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Κλείσιμο καρτέλας</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Κλείσιμο άλλων καρτελών</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Κλείσιμο καρτελών προς τα δεξιά</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Διπλασιασμός καρτέλας</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Άνοιγμα με</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Λεπτομέρειες</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Μεγάλα εικονίδια</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Νέα καρτέλα</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Ελαχιστοποίηση</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Μεγιστοποίηση</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Επαναφορά</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>φάκελος δεδομένων</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Η λήψη ακυρώθηκε.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Δεν ήταν δυνατή η σύνδεση στο διαδίκτυο. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Η λήψη πήρε πολύ χρόνο και διακόπηκε.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Το αρχείο %1 δεν υπάρχει πια στο αποθετήριο. Το αποθετήριο ανήκει σε τρίτο και μπορεί να έχει αλλάξει ή να έχει αφαιρεθεί.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Ο διακομιστής απάντησε με σφάλμα (%1) κατά τη λήψη του %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Η διεύθυνση λήψης δεν βρίσκεται στη λίστα επιτρεπόμενων και απορρίφθηκε.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Ο διακομιστής προσπάθησε να ανακατευθύνει τη λήψη σε άλλη διεύθυνση. Για λόγους ασφαλείας, αυτό απορρίφθηκε.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Το αρχείο %1 είναι μεγαλύτερο από το επιτρεπόμενο όριο και απορρίφθηκε.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Το αρχείο %1 δεν είναι έγκυρο εικονίδιο (.ico) και απορρίφθηκε.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Το αρχείο %1 δεν ταιριάζει με τον έλεγχο (sha256) που είναι καρφιτσωμένος σε αυτό το πρόγραμμα και απορρίφθηκε.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή των εικονιδίων στον φάκελο δεδομένων σας.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Η λίστα εικονιδίων αυτού του προγράμματος δεν είναι έγκυρη.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Μετακίνηση στο %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Αντιγραφή στο %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Δημιουργία συντόμευσης στο %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Δεν μπορείτε να μετακινήσετε ή να αντιγράψετε τον φάκελο «%1» μέσα στον εαυτό του ή σε έναν από τους υποφακέλους του.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Μεταφορά και απόθεση</translation>
     </message>
 </context>
 </TS>
