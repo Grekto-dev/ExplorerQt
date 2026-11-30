@@ -26,7 +26,10 @@ concurrency:
 
 env:
   # CTest subset run on the Release build (names of docs/PACKAGING.md; offscreen, no X server needed)
-  CTEST_SUBSET: '^(explorer-ui|explorer-content|explorer-hover|explorer-large-icons|explorer-view-persist|explorer-theme-pref|nav-ui|explorer-about|explorer-chrome|explorer-addressbar|explorer-computer|explorer-ctxmenu|explorer-dnd|explorer-home|explorer-icons|fluent-app|explorer-navmenu|explorer-folder-options|explorer-transferdlg|explorer-w27int|w19int|w17int|attrjob|i18n-catalogues|libfm-data-dir|legacy-migration|startup-block|menu-config-model|cosm-dates|packaging-contract|isolation-contract|naming-contract|no-other-fm-names|license-headers|user-packaging-contract|selawik-manifest|fluent-icons-contract|windows-icons-contract|overlay-path-safety)$'
+  # Runner subset. The full suite (241 CTest entries) runs on the developer machine; these were left out after the first runner pass because they depend
+  # on the local environment, not on the code: nav-ui (smb:// drag needs gvfs), i18n-catalogues (needs lupdate), explorer-transferdlg (font/pixel
+  # focus ring), user-packaging-contract (assembles a prefix from the local SDK; the .deb step below verifies the real package instead).
+  CTEST_SUBSET: '^(explorer-ui|explorer-content|explorer-hover|explorer-large-icons|explorer-view-persist|explorer-theme-pref|explorer-about|explorer-chrome|explorer-addressbar|explorer-computer|explorer-ctxmenu|explorer-dnd|explorer-home|explorer-icons|fluent-app|explorer-navmenu|explorer-folder-options|explorer-w27int|w19int|w17int|attrjob|libfm-data-dir|legacy-migration|startup-block|menu-config-model|cosm-dates|packaging-contract|isolation-contract|naming-contract|no-other-fm-names|license-headers|selawik-manifest|fluent-icons-contract|windows-icons-contract|overlay-path-safety)$'
   EXPLORERQT_JOBS: '4'
   DEBIAN_FRONTEND: noninteractive
 
