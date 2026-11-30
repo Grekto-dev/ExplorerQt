@@ -35,6 +35,7 @@
 #include <QSignalBlocker>
 #include <QTimer>
 #include <QWheelEvent>
+#include <QWindow>
 
 #include <algorithm>
 #include <atomic>
@@ -229,7 +230,11 @@ protected:
         QPainter p(this);
         const bool edit = isEditable();
         const bool focused = edit ? (lineEdit() && lineEdit()->hasFocus()) : hasFocus();
-        if(edit) {
+        if(edit && !arrow) {
+            // The Select-folder field (MEASURED, open folder-light): flat, no side border, a 2 px underline (#0067C0 focused) at its foot
+            p.fillRect(rect(), focused ? pal->fieldFill : pal->fieldFillIdle);
+            p.fillRect(QRect(0, height() - 2, width(), 2), focused ? (pal->dark ? pal->focusBorder : QColor(0x00, 0x67, 0xC0)) : pal->fieldBorderBottom);
+        } else if(edit) {
             drawFrame(p, rect(), focused ? pal->fieldFill : pal->fieldFillIdle, focused ? pal->focusBorder : pal->fieldBorder,
                       focused ? pal->focusBorder : pal->fieldBorderBottom);
         } else {
@@ -288,6 +293,52 @@ protected:
         const QRect tr = body.adjusted(6, 0, -6, 0);
         p.drawText(tr, Qt::AlignCenter, fontMetrics().elidedText(stripMnemonic(text()), Qt::ElideRight, tr.width()));
         if(hasFocus() && keyFocus_) drawFocusDots(p, body.adjusted(3, 3, -3, -3), pal->text);
+    }
+private:
+    bool keyFocus_ = false;
+};
+
+// "^ Ocultar pastas" / "v Procurar Pasta" (Save as, lower left; MEASURED: a focusable link between Type and Save in the Tab order)
+class FdLink final : public QPushButton {
+public:
+    explicit FdLink(QWidget* parent): QPushButton(parent) {
+        setFlat(true);
+        setFocusPolicy(Qt::StrongFocus);
+        setAutoDefault(false);
+        setCursor(Qt::ArrowCursor);
+        setAttribute(Qt::WA_Hover, true);
+    }
+    const Pal* pal = nullptr;
+    bool hiddenState = false;   // the folders are hidden: the chevron points down
+    QSize sizeHint() const override { return QSize(std::max(99, 16 + 6 + int(std::ceil(fontMetrics().horizontalAdvance(stripMnemonic(text())))) + 4), std::max(22, int(std::ceil(QFontMetricsF(font()).height())) + 2)); }
+    QSize minimumSizeHint() const override { return sizeHint(); }
+protected:
+    bool event(QEvent* e) override {
+        const bool r = QPushButton::event(e);
+        if(e->type() == QEvent::HoverEnter || e->type() == QEvent::HoverLeave || e->type() == QEvent::EnabledChange) update();
+        return r;
+    }
+    void focusInEvent(QFocusEvent* e) override { keyFocus_ = e->reason() != Qt::MouseFocusReason; QPushButton::focusInEvent(e); update(); }
+    void focusOutEvent(QFocusEvent* e) override { QPushButton::focusOutEvent(e); update(); }
+    void paintEvent(QPaintEvent*) override {
+        if(!pal) return;
+        QPainter p(this);
+        const bool rtl = isRightToLeft();
+        // chevron 16 px box at the leading edge, then the text
+        const QPointF c(rtl ? width() - 8.0 : 8.0, height() / 2.0);
+        p.setRenderHint(QPainter::Antialiasing, true);
+        p.setPen(QPen(pal->text, 1.0, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        p.setBrush(Qt::NoBrush);
+        const double dy = hiddenState ? -1.5 : 1.5;   // down = hidden ("Procurar Pasta"), up = shown ("Ocultar pastas")
+        p.drawPolyline(QPolygonF({c + QPointF(-3.5, dy), c + QPointF(0, -dy), c + QPointF(3.5, dy)}));
+        p.setRenderHint(QPainter::Antialiasing, false);
+        QFont f = font();
+        f.setUnderline(underMouse());
+        p.setFont(f);
+        p.setPen(pal->text);
+        const QRect tr(rtl ? 0 : 22, 0, std::max(0, width() - 22), height());
+        p.drawText(tr, Qt::AlignVCenter | (rtl ? Qt::AlignRight : Qt::AlignLeft), fontMetrics().elidedText(stripMnemonic(text()), Qt::ElideMiddle, tr.width()));
+        if(hasFocus() && keyFocus_) drawFocusDots(p, rect().adjusted(0, 1, 0, -1), pal->text);
     }
 private:
     bool keyFocus_ = false;
@@ -517,6 +568,8 @@ public:
     QLabel* typeLabel = nullptr;
     QShortcut* typeShortcut = nullptr;   // Alt+T while the Type label is hidden (Open)
     FdSuggest* popup = nullptr;
+    FdLink* link = nullptr;               // Save as: "Ocultar pastas" / "Procurar Pasta"
+    bool foldersHidden = false;
 
     // what the field shows may be cleaned (hostile names); what is returned is the real one: the field text -> the real strings
     QString overrideText;
@@ -558,6 +611,9 @@ public:
         accept->setDefault(true);
         cancel = new FdButton(QString(), q);
         cancel->setObjectName(QStringLiteral("explorerFdCancel"));
+        link = new FdLink(q);
+        link->setObjectName(QStringLiteral("explorerFdFoldersLink"));
+        QObject::connect(link, &QPushButton::clicked, q, [this] { q->setFoldersHidden(!foldersHidden); });
         nameLabel = new QLabel(q);
         nameLabel->setTextFormat(Qt::PlainText);
         nameLabel->setBuddy(name);
@@ -568,7 +624,8 @@ public:
         typeShortcut->setContext(Qt::WindowShortcut);
         QObject::connect(typeShortcut, &QShortcut::activated, q, [this] { type->setFocus(Qt::ShortcutFocusReason); });
         QWidget::setTabOrder(name, type);
-        QWidget::setTabOrder(type, accept);
+        QWidget::setTabOrder(type, link);
+        QWidget::setTabOrder(link, accept);
         QWidget::setTabOrder(accept, cancel);
         QObject::connect(accept, &QPushButton::clicked, q, [this] { q->submit(); });
         QObject::connect(cancel, &QPushButton::clicked, q, [this] { hidePopup(); Q_EMIT q->rejectRequested(); });
@@ -596,6 +653,8 @@ public:
         }
         for(FdCombo* c : {name, type}) c->pal = &pal;
         for(FdButton* b : {accept, cancel}) b->pal = &pal;
+        link->pal = &pal;
+        link->update();
         if(popup) popup->pal = &pal;
         q->update();
         name->update();
@@ -608,6 +667,8 @@ public:
     void applyMode() {
         const bool sv = save(), dir = folder();
         type->setVisible(!dir);
+        link->setVisible(sv && !dir);
+        if(!(sv && !dir) && foldersHidden) { foldersHidden = false; QTimer::singleShot(0, q, [this] { Q_EMIT q->foldersToggled(false); }); }
         typeLabel->setVisible(sv && !dir);
         typeShortcut->setEnabled(!sv && !dir);
         name->arrow = !dir;
@@ -633,6 +694,8 @@ public:
         if(labelOverrides.contains(QFileDialog::FileType)) typeText = labelOverrides.value(QFileDialog::FileType);
         if(labelOverrides.contains(QFileDialog::Accept)) acceptText = labelOverrides.value(QFileDialog::Accept);
         if(labelOverrides.contains(QFileDialog::Reject)) cancelText = labelOverrides.value(QFileDialog::Reject);
+        link->setText(foldersHidden ? QCoreApplication::translate("ExplorerFileDialog", "&Procurar Pasta") : QCoreApplication::translate("ExplorerFileDialog", "&Ocultar pastas"));
+        link->hiddenState = foldersHidden;
         nameLabel->setText(nameText);
         typeLabel->setText(typeText);
         accept->setText(acceptText);
@@ -647,7 +710,7 @@ public:
     struct Fit {
         int nameH = kNameH, typeH = kTypeH, folderH = kFolderFieldH, btnH = kButtonH;
         int acceptW = kButtonW, cancelW = kButtonW, folderW = kFolderButtonW;
-        int nameLabelW = 0, typeLabelW = 0;
+        int nameLabelW = 0, typeLabelW = 0, linkW = 99, linkH = 22;
         int nameLeft = kNameLeft, folderLeft = kFolderFieldLeft, saveLeft = kSaveFieldLeft;
         int typeMinW = kTypeW, typeWantedW = kTypeW;
         int btnY = 0, height = 0;
@@ -663,6 +726,8 @@ public:
         f.acceptW = std::max(kButtonW, accept->sizeHint().width());
         f.cancelW = std::max(kButtonW, cancel->sizeHint().width());
         f.folderW = std::max(kFolderButtonW, accept->sizeHint().width());
+        f.linkW = link->sizeHint().width();
+        f.linkH = link->sizeHint().height();
         f.nameLabelW = labelWidth(nameLabel);
         f.typeLabelW = labelWidth(typeLabel);
         f.nameLeft = std::max(kNameLeft, f.nameLabelW + 9);
@@ -681,7 +746,7 @@ public:
     // the width under which something would have to overlap or be cut: the dialog never goes below it
     int minimumWidthNow() const {
         const Fit f = fit();
-        if(save() && !folder()) return std::max(f.saveLeft + 60 + 5, f.acceptW + kButtonGap + f.cancelW + kRight + 10);
+        if(save() && !folder()) return std::max({f.saveLeft + 60 + 5, f.acceptW + kButtonGap + f.cancelW + kRight + 10, 10 + f.linkW + kButtonGap + f.acceptW + kButtonGap + f.cancelW + kRight});
         if(folder()) return std::max(f.folderLeft + 60 + kRight, f.folderW + kButtonGap + f.cancelW + kRight + 10);
         return f.nameLeft + 60 + kButtonGap + f.typeMinW + kRight;
     }
@@ -713,6 +778,7 @@ public:
             placeLabel(typeLabel, f.saveLeft - 4, 10 + f.nameH + 1, f.typeH);
             put(accept, right - f.cancelW - kButtonGap - f.acceptW, f.btnY, f.acceptW, f.btnH);
             put(cancel, right - f.cancelW, f.btnY, f.cancelW, f.btnH);
+            put(link, 10, f.btnY + (f.btnH - f.linkH) / 2 + 3, f.linkW, f.linkH);   // MEASURED: x 10, 99 x 22, 5 px under the buttons' top
         } else if(folder()) {
             put(name, f.folderLeft, 10, std::max(60, right - f.folderLeft), f.folderH);
             placeLabel(nameLabel, f.folderLeft - 5, 10, f.folderH);
@@ -1074,6 +1140,7 @@ public:
 // ==============================================================================================================================================
 ExplorerFdFooter::ExplorerFdFooter(QWidget* parent): QWidget(parent), d(new Private(this)) {
     setObjectName(QStringLiteral("ExplorerFdFooter"));
+    setMouseTracking(true);
     d->build();
     resize(sizeHint());
 }
@@ -1165,6 +1232,17 @@ void ExplorerFdFooter::setSelectionFromView(const QStringList& absolutePaths, in
 }
 
 QComboBox* ExplorerFdFooter::nameCombo() const { return d->name; }
+QPushButton* ExplorerFdFooter::foldersLink() const { return d->link; }
+bool ExplorerFdFooter::foldersHidden() const { return d->foldersHidden; }
+void ExplorerFdFooter::setFoldersHidden(bool hidden) {
+    if(hidden == d->foldersHidden) return;
+    if(hidden && !(d->save() && !d->folder())) return;   // only Save as has the link
+    d->foldersHidden = hidden;
+    d->applyTexts();
+    d->relayout();
+    updateGeometry();
+    Q_EMIT foldersToggled(hidden);
+}
 QComboBox* ExplorerFdFooter::typeCombo() const { return d->type; }
 QPushButton* ExplorerFdFooter::acceptButton() const { return d->accept; }
 QPushButton* ExplorerFdFooter::cancelButton() const { return d->cancel; }
@@ -1189,8 +1267,32 @@ void ExplorerFdFooter::paintEvent(QPaintEvent*) {
     } else {
         p.fillRect(rect(), d->pal.strip);
     }
+    // the size grip in the lower right corner (MEASURED: three rows of dots, 3 px apart, 4 px from the corner; it resizes like the frame edges)
+    p.setPen(d->pal.dark ? QColor(0x9B, 0x9B, 0x9B) : QColor(0x8C, 0x8C, 0x8C));
+    for(int row = 0; row < 3; ++row)
+        for(int k = 0; k <= row; ++k) {
+            const int x = isRightToLeft() ? 4 + 3 * (2 - row + k) : width() - 5 - 3 * (2 - row + k);
+            p.drawPoint(x, height() - 5 - 3 * (2 - row));
+        }
 }
 
+QRect ExplorerFdFooter::gripRect() const {
+    return isRightToLeft() ? QRect(0, height() - 16, 16, 16) : QRect(width() - 16, height() - 16, 16, 16);
+}
+void ExplorerFdFooter::mouseMoveEvent(QMouseEvent* e) {
+    setCursor(gripRect().contains(e->pos()) ? (isRightToLeft() ? Qt::SizeBDiagCursor : Qt::SizeFDiagCursor) : Qt::ArrowCursor);
+    QWidget::mouseMoveEvent(e);
+}
+void ExplorerFdFooter::mousePressEvent(QMouseEvent* e) {
+    if(e->button() == Qt::LeftButton && gripRect().contains(e->pos()) && window() && window()->windowHandle()) {
+        window()->windowHandle()->startSystemResize(isRightToLeft() ? (Qt::LeftEdge | Qt::BottomEdge) : (Qt::RightEdge | Qt::BottomEdge));
+        e->accept();
+        return;
+    }
+    QWidget::mousePressEvent(e);
+}
+
+QSize ExplorerFdFooter::gripSize() { return QSize(16, 16); }
 void ExplorerFdFooter::resizeEvent(QResizeEvent* e) {
     QWidget::resizeEvent(e);
     d->relayout();

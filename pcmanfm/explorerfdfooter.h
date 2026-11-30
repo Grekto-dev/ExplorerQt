@@ -56,6 +56,9 @@ public:
     QComboBox* typeCombo() const;
     QPushButton* acceptButton() const;
     QPushButton* cancelButton() const;
+    QPushButton* foldersLink() const;                       // Save as: "Ocultar pastas" / "Procurar Pasta" (hidden in the other modes)
+    bool foldersHidden() const;
+    void setFoldersHidden(bool hidden);                     // the link's state; the OWNER hides the list and shrinks the window (foldersToggled)
 
     void submit();                                          // what Enter / the accept button do: resolve, ask, then acceptRequested
 
@@ -78,6 +81,7 @@ public:
     static void setCompletionTimeoutMsForTesting(int ms);   // a folder that does not list within this is given up (default 4000)
 
 Q_SIGNALS:
+    void foldersToggled(bool hidden);                       // the "Ocultar pastas" link was used (or reset by a mode change)
     void acceptRequested(const QStringList& paths);         // final, confirmed, in return order
     void rejectRequested();
     void directoryChanged(const QString& path);             // a typed folder was resolved: navigate there
@@ -87,12 +91,17 @@ Q_SIGNALS:
 
 protected:
     void paintEvent(QPaintEvent* event) override;
+    void mouseMoveEvent(QMouseEvent* event) override;     // the size grip (lower right) shows its cursor and resizes the window
+    void mousePressEvent(QMouseEvent* event) override;
     void resizeEvent(QResizeEvent* event) override;
     void changeEvent(QEvent* event) override;
     bool event(QEvent* event) override;   // ApplicationPaletteChange does not reach changeEvent()
     bool eventFilter(QObject* watched, QEvent* event) override;
     void hideEvent(QHideEvent* event) override;
 
+public:
+    QRect gripRect() const;                                 // where the size grip is, in footer coordinates
+    static QSize gripSize();
 private:
     class Private;
     std::unique_ptr<Private> d;

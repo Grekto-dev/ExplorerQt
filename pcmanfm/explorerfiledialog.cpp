@@ -13,6 +13,7 @@
 #include "explorerfdfooter.h"
 #include "explorerfdparts.h"
 #include "explorerframeddialog.h"
+#include "explorericons.h"
 #include "explorerwindowshape.h"
 
 #include <QApplication>
@@ -208,6 +209,8 @@ public:
     QList<QUrl> selectedUrls;
     QString rememberKey;
     bool explicitTitle = false, settingTitle = false, placed = false, typedFilterActive = false;
+    bool foldersHidden = false;      // Save as: "Ocultar pastas" used (the window is the short one)
+    QSize restoreVisible;            // the visible size to go back to when the folders are shown again
 
     // what was last pushed to the children (they may do real work on a setter: only changes go through)
     struct Pushed { int fileMode = -1, acceptMode = -1, filter = -2; bool dirsOnly = false, multi = false, readOnly = false, confirm = true, haveBool = false; QString suffix; } pushed;
@@ -300,10 +303,24 @@ public:
         q->done(QDialog::Accepted);
     }
 
+    // "Ocultar pastas" / "Procurar Pasta" (MEASURED, save-light): the folders (pane + list) go and the window shrinks to the address row + the footer;
+    // the second use brings the same size back.
+    void setFoldersHidden(bool hidden) {
+        if(hidden == foldersHidden) return;
+        const QSize before = visibleNow();
+        foldersHidden = hidden;
+        parts->setBrowserHidden(hidden);
+        if(hidden) restoreVisible = before;
+        if(!placed) return;
+        updateMinimum();
+        if(hidden) q->resize(outerFor(QSize(before.width(), minimumVisible().height())));
+        else if(restoreVisible.isValid()) q->resize(outerFor(restoreVisible.expandedTo(minimumVisible())));
+    }
+
     void applyTabOrder() {
         // measured (round2/F): Nome, Tipo, Abrir, Cancelar, then the upper part (Subir ... the list last). The footer's editable combos take the
         // focus themselves; the parts report their own measured chain (it changes when the crumbs or the list are recreated: they re-chain themselves).
-        QList<QWidget*> seq{footer->nameCombo(), footer->typeCombo(), footer->acceptButton(), footer->cancelButton()};
+        QList<QWidget*> seq{footer->nameCombo(), footer->typeCombo(), footer->foldersLink(), footer->acceptButton(), footer->cancelButton()};
         seq << parts->tabChain();
         QWidget* prev = nullptr;
         for(QWidget* w : std::as_const(seq)) {
@@ -316,7 +333,7 @@ public:
     // The measured Tab stops in order. Qt's own chain is NOT trusted for the walk (it jumped from Cancelar straight to the list in the real
     // dialog although nextInFocusChain() had Subir next): the dialog walks THIS list in focusNextPrevChild().
     QList<QWidget*> tabSequence() const {
-        QList<QWidget*> seq{footer->nameCombo(), footer->typeCombo(), footer->acceptButton(), footer->cancelButton()};
+        QList<QWidget*> seq{footer->nameCombo(), footer->typeCombo(), footer->foldersLink(), footer->acceptButton(), footer->cancelButton()};
         seq << parts->tabChain();
         QList<QWidget*> out;
         for(QWidget* w : std::as_const(seq))
@@ -345,7 +362,8 @@ public:
     QSize minimumVisible() const {
         const QSize partsMin = parts->minimumSizeHint(), footerMin = footer->minimumSizeHint();
         const int w = std::max({int(kMinimumVisibleWidth), std::max(partsMin.width(), footerMin.width()) + 2});
-        const int h = std::max(int(kMinimumVisibleHeight), ExplorerDialogChrome::kTitleHeight + partsMin.height() + footer->heightNow() + 1);
+        const int need = ExplorerDialogChrome::kTitleHeight + partsMin.height() + footer->heightNow() + 1;
+        const int h = foldersHidden ? need : std::max(int(kMinimumVisibleHeight), need);   // hidden folders: the short window (address row + footer)
         return QSize(w, h);
     }
     void updateMinimum() {
@@ -353,8 +371,18 @@ public:
         q->setMinimumSize(outerFor(minimumVisible()));
     }
 
+    // the owner's / the app's icon before the title (MEASURED: 16 px, the Windows common dialog shows the application's); the folder art when there is none
+    void applyTitleIcon() {
+        ExplorerDialogChrome* c = chrome();
+        if(!c) return;
+        QIcon icon = q->windowIcon();
+        if(icon.isNull()) icon = PCManFM::ExplorerIcons::icon(QStringLiteral("folder"));
+        c->setTitleIcon(icon);
+    }
+
     void firstShow() {
         q->ensurePolished();   // ExplorerDialogSkin dresses (frame, margins, resizable) at the polish: sizes below are computed after it
+        applyTitleIcon();
         QWidget* owner = q->parentWidget() ? q->parentWidget()->window() : QApplication::activeWindow();
         if(owner == q || (owner && (!owner->isVisible() || owner->isMinimized()))) owner = nullptr;
         QScreen* screen = owner && owner->screen() ? owner->screen() : QGuiApplication::screenAt(QCursor::pos());
@@ -402,7 +430,7 @@ public:
     }
 
     void remember() {
-        if(!placed || !q->isVisible() || q->isMaximized() || q->isFullScreen() || !validKey(rememberKey)) return;
+        if(!placed || foldersHidden || !q->isVisible() || q->isMaximized() || q->isFullScreen() || !validKey(rememberKey)) return;   // the short window (hidden folders) is not the layout to remember
         saveMemory(rememberKey, q->visibleFrameGlobal());
     }
 };
@@ -466,6 +494,7 @@ ExplorerFileDialog::ExplorerFileDialog(QWidget* parent, const QString& caption, 
     });
     connect(d->footer, &ExplorerFdFooter::acceptRequested, this, [this](const QStringList& paths) { d->finish(paths); });
     connect(d->footer, &ExplorerFdFooter::rejectRequested, this, [this] { reject(); });
+    connect(d->footer, &ExplorerFdFooter::foldersToggled, this, [this](bool hidden) { d->setFoldersHidden(hidden); });
     connect(d->footer, &ExplorerFdFooter::directoryChanged, this, [this](const QString& path) {   // a typed folder was resolved: go there
         const QString p = d->normalised(path);
         if(p.isEmpty()) return;
@@ -634,6 +663,7 @@ void ExplorerFileDialog::setVisible(bool visible) {
 }
 
 bool ExplorerFileDialog::event(QEvent* e) {
+    if(e->type() == QEvent::WindowIconChange && d) d->applyTitleIcon();
     if(e->type() == QEvent::WindowTitleChange && !d->settingTitle) {
         d->explicitTitle = !windowTitle().isEmpty();   // a title the caller set stays; clearing it goes back to the mode's own
         if(!d->explicitTitle) d->applyTitle();

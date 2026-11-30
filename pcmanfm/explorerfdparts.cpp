@@ -63,6 +63,7 @@
 #include <QToolTip>
 #include <QTreeView>
 
+#include <cmath>
 #include <functional>
 
 #include <sys/stat.h>
@@ -446,6 +447,9 @@ public:
     QWidget* row = nullptr; QWidget* command = nullptr; QWidget* nav = nullptr;
     Fm::PathBar* bar = nullptr;
     QToolButton *back = nullptr, *forward = nullptr, *recent = nullptr, *up = nullptr;
+    QToolButton *barHistory = nullptr, *barRefresh = nullptr;   // inside the address box: the history chevron and Refresh (MEDIDO: 68 px right of the crumbs)
+    QLabel* barIcon = nullptr;                                  // the folder icon before the crumbs
+    QAction* searchAction = nullptr;
     QLineEdit* search = nullptr;
     QToolButton *organize = nullptr, *newFolder = nullptr, *viewButton = nullptr;
     QMenu *organizeMenu = nullptr, *viewMenu = nullptr, *layoutMenu = nullptr, *recentMenu = nullptr;
@@ -463,6 +467,7 @@ public:
     // state
     QString current;                     // the folder shown (cleaned absolute path)
     QStringList backList, forwardList;   // nearest last / nearest first
+    bool browserHidden = false;   // "Ocultar pastas": only the address row is left (the nav pane, the commands and the list are hidden)
     bool readOnly = false, multi = false, navVisible = true, errored = false, darkNow = false, themeQueued = false;
     int errorCode = 0;
     quint64 generation = 0;
@@ -535,6 +540,39 @@ QString commandSheet(bool dark) {
              PCManFM::ExplorerIcons::resourcePath(QStringLiteral("chevron-down"), dark));
 }
 
+// A themed Fluent glyph recoloured to `color` (the search lupa and the in-box buttons are grey in Windows, not the full-contrast ink of the app's own icons),
+// `glyph` px of ink centred in a `box` px square, at the device pixel ratio of the screen.
+QIcon tinted(const QString& name, int glyph, int box, const QColor& color) {
+    QIcon out;
+    const qreal dpr = qApp->devicePixelRatio() > 0 ? qApp->devicePixelRatio() : 1.0;
+    const QIcon src = PCManFM::ExplorerIcons::icon(name);
+    QPixmap pm(QSize(int(std::ceil(box * dpr)), int(std::ceil(box * dpr))));
+    pm.setDevicePixelRatio(dpr);
+    pm.fill(Qt::transparent);
+    const QPixmap g = src.pixmap(QSize(glyph, glyph), dpr);
+    QPixmap tint(g.size());
+    tint.setDevicePixelRatio(g.devicePixelRatio());
+    tint.fill(Qt::transparent);
+    { QPainter t(&tint); t.drawPixmap(0, 0, g); t.setCompositionMode(QPainter::CompositionMode_SourceIn); t.fillRect(tint.rect(), color); }
+    { QPainter p(&pm); p.drawPixmap(QPointF((box - tint.deviceIndependentSize().width()) / 2, (box - tint.deviceIndependentSize().height()) / 2), tint); }
+    out.addPixmap(pm);
+    return out;
+}
+// The view-mode glyph of the command bar (MEDIDO: thin lines for Details; the app's "view" art is a list with bullets): drawn here, 16 px.
+QIcon viewGlyph(bool dark, int mode) {
+    const qreal dpr = qApp->devicePixelRatio() > 0 ? qApp->devicePixelRatio() : 1.0;
+    QPixmap pm(QSize(int(std::ceil(16 * dpr)), int(std::ceil(16 * dpr))));
+    pm.setDevicePixelRatio(dpr);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setPen(QPen(dark ? QColor(0xE6, 0xE6, 0xE6) : QColor(0x1A, 0x1A, 0x1A), 1));
+    p.setRenderHint(QPainter::Antialiasing, false);
+    if(mode == 2) { for(int r = 0; r < 2; ++r) for(int c = 0; c < 2; ++c) p.drawRect(QRect(2 + c * 7, 2 + r * 7, 5, 5)); }   // Icons: 2 x 2 tiles
+    else for(int y : {3, 6, 9, 12}) p.drawLine(2, y, 13, y);   // Details / List: four thin lines
+    p.end();
+    return QIcon(pm);
+}
+
 QToolButton* flatButton(QWidget* parent, const char* name) {
     auto* b = new QToolButton(parent);
     b->setObjectName(QString::fromLatin1(name));
@@ -586,6 +624,27 @@ void ExplorerFdParts::Private::buildAddressRow() {
     bar->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Barra de endereços"));
     PCManFM::explorerPolishAddress(bar);
     if(auto* area = bar->findChild<QScrollArea*>()) area->setFocusPolicy(Qt::NoFocus);   // the crumbs are the tab stops, not their scroll area
+    // inside the box (MEDIDO): the folder icon before the crumbs; after them the history chevron and Refresh. The crumbs / the typing editor keep the room between.
+    barIcon = new QLabel(bar);
+    barIcon->setObjectName(QStringLiteral("explorerFdBarIcon"));
+    barIcon->setAttribute(Qt::WA_TransparentForMouseEvents, true);
+    barIcon->setAttribute(Qt::WA_TranslucentBackground, true);
+    barIcon->setFixedSize(16, 16);
+    barHistory = flatButton(bar, "explorerFdNav");
+    barHistory->setIconSize(QSize(16, 16));
+    barHistory->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
+    barHistory->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
+    barHistory->setFocusPolicy(Qt::TabFocus);   // MEDIDO (behaviors): Subir -> crumbs -> the address chevron -> search
+    barHistory->installEventFilter(tips);
+    barHistory->setMenu(recentMenu);
+    barHistory->setPopupMode(QToolButton::InstantPopup);
+    barRefresh = flatButton(bar, "explorerFdNav");
+    barRefresh->setIconSize(QSize(16, 16));
+    barRefresh->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Atualizar"));
+    barRefresh->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Atualizar (F5)"));
+    barRefresh->setFocusPolicy(Qt::NoFocus);
+    barRefresh->installEventFilter(tips);
+    QObject::connect(barRefresh, &QToolButton::clicked, q, [this] { if(folder) folder->reload(); });
     QObject::connect(bar, &Fm::PathBar::chdir, q, [this](const Fm::FilePath& p) {
         // PathBar::onReturnPressed -> setPath -> chdir: while its editor exists (closeEditor hides it explicitly, then deletes it) the path came from the
         // hand of the user. (A just-created editor is not yet shown: only an EXPLICIT hide counts as closed.)
@@ -599,7 +658,7 @@ void ExplorerFdParts::Private::buildAddressRow() {
     search = new QLineEdit(row);
     search->setObjectName(QStringLiteral("explorerFdSearch"));
     search->setClearButtonEnabled(true);
-    search->addAction(PCManFM::ExplorerIcons::icon(QStringLiteral("search")), QLineEdit::TrailingPosition);
+    searchAction = search->addAction(QIcon(), QLineEdit::TrailingPosition);   // the lupa: small and grey like the Windows one (themed in applyTheme)
     search->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Pesquisar"));
     searchTimer.setSingleShot(true);
     searchTimer.setInterval(150);   // debounce: the filter is one O(n) pass, not one per key
@@ -618,6 +677,12 @@ void ExplorerFdParts::Private::buildAddressRow() {
         up->setGeometry(mirrored(row, 100, 36), 11, 36, 36);
         const int barW = qMax(100, w - 4 - 96 - 36 - 1 - 11 - kSearchWidth - 11);
         bar->setGeometry(mirrored(row, 137, barW), 10, barW, kAddressBarHeight);
+        // the box's contents: icon 9 px from the edge, crumbs from x = 28 up to 68 px before the other edge (history chevron centred 51 px, Refresh 17 px from it)
+        if(QLayout* inner = bar->layout()) inner->setContentsMargins(row->isRightToLeft() ? 68 : 28, 0, row->isRightToLeft() ? 28 : 68, 0);
+        barIcon->move(mirrored(bar, 9, 16), 9);
+        barHistory->setGeometry(mirrored(bar, barW - 67, 32), 1, 32, 32);
+        barRefresh->setGeometry(mirrored(bar, barW - 33, 32), 1, 32, 32);
+        barIcon->raise(); barHistory->raise(); barRefresh->raise();
         // MEDIDO: the control is 204x36 (UIA) but the box it draws is 202x34, 1 px inside it (border x 491..692, y 41..74 of the frame)
         search->setGeometry(mirrored(row, w - 11 - kSearchWidth + 1, kSearchWidth - 2), 9 + 1, kSearchWidth - 2, kSearchHeight - 2);
     });
@@ -638,7 +703,7 @@ void ExplorerFdParts::Private::buildCommandBar() {
     viewButton = cmd(QString());
     viewButton->setToolButtonStyle(Qt::ToolButtonIconOnly);
     viewButton->setIconSize(QSize(16, 16));
-    viewButton->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("view")));
+    viewButton->setIcon(viewGlyph(paletteDark(), 0));
     viewButton->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Modo de exibição"));
     viewButton->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Modo de exibição"));
     viewButton->installEventFilter(new PlainTips(viewButton));
@@ -711,6 +776,7 @@ void ExplorerFdParts::Private::buildCommandBar() {
         a->setChecked(m.mode == ViewMode::Details);
         QObject::connect(a, &QAction::triggered, q, [this, m] {
             mode = m.mode;
+            viewButton->setIcon(viewGlyph(darkNow, mode == ViewMode::Icons ? 2 : 0));
             view->setIconSize(m.libfm, QSize(m.icon, m.icon));
             view->setMode(m.libfm);
             updateEmpty();
@@ -813,6 +879,7 @@ int ExplorerFdParts::Private::navWidthNow() const {
 QSize ExplorerFdParts::minimumSizeHint() const {
     const int row = 4 + 96 + 36 + 1 + 100 + 11 + kSearchWidth + 11;
     const int navAndList = (d->navVisible ? d->navWidthNow() + 6 : 2) + 240;
+    if(d->browserHidden) return QSize(row, kAddressRowHeight);
     return QSize(qMax(row, navAndList), kAddressRowHeight + kCommandBarHeight + 25);   // 25 px of list: the measured Save minimum (299 = 31 + 111 + 156 + 1)
 }
 
@@ -845,8 +912,10 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
         const int w = width(), h = height();
         d->row->setGeometry(0, 0, w, kAddressRowHeight);
         d->command->setGeometry(0, kAddressRowHeight, w, kCommandBarHeight);
+        d->command->setVisible(!d->browserHidden);
+        d->view->setVisible(!d->browserHidden);
         const int top = kAddressRowHeight + kCommandBarHeight;
-        d->nav->setVisible(d->navVisible);
+        d->nav->setVisible(d->navVisible && !d->browserHidden);
         const int navW = d->navWidthNow();
         if(d->navVisible) { d->nav->setFixedWidth(navW); d->nav->setGeometry(mirrored(this, 2, navW), top, navW, qMax(0, h - top)); }
         const int left = d->navVisible ? navW + 6 : 2;   // 160 at the measured 154 px pane
@@ -913,7 +982,12 @@ void ExplorerFdParts::Private::applyTheme() {
     forward->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("forward")));
     recent->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("chevron-down")));
     up->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("up")));
-    viewButton->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("view")));
+    viewButton->setIcon(viewGlyph(darkNow, mode == ViewMode::Icons ? 2 : 0));
+    const QColor grey = darkNow ? QColor(0xC8, 0xC8, 0xC8) : QColor(0x6D, 0x6D, 0x6D);   // MEDIDO: the Windows lupa / chevron / refresh ink is a mid grey
+    searchAction->setIcon(tinted(QStringLiteral("search"), 12, 16, grey));
+    barHistory->setIcon(tinted(QStringLiteral("chevron-down"), 12, 16, grey));
+    barRefresh->setIcon(tinted(QStringLiteral("refresh"), 14, 16, grey));
+    barIcon->setPixmap(PCManFM::ExplorerIcons::icon(QStringLiteral("folder")).pixmap(QSize(16, 16), qApp->devicePixelRatio()));
     PCManFM::applyExplorerNavStyle(side, nullptr, darkNow);
     if(emptyLabel) {
         QPalette p = emptyLabel->palette();
@@ -993,7 +1067,7 @@ QList<QWidget*> ExplorerFdParts::Private::tabChain() const {
                 for(int i = 0; i < lay->count(); ++i)
                     if(QWidget* w = lay->itemAt(i)->widget()) order << w;
     if(auto* end = bar->findChild<QToolButton*>(QStringLiteral("explorerPathEnd"))) order << end;
-    order << search << organize << newFolder << viewButton;
+    order << barHistory << search << organize << newFolder << viewButton;
     if(QTreeView* tree = PCManFM::explorerNavTree(side)) order << tree;
     if(view->childView()) order << view->childView();
     return order;
@@ -1148,6 +1222,15 @@ void ExplorerFdParts::Private::tryPendingEdit() {
     c->scrollTo(idx);
     c->edit(idx);
 }
+
+void ExplorerFdParts::setBrowserHidden(bool hidden) {
+    if(d->browserHidden == hidden) return;
+    d->browserHidden = hidden;
+    QResizeEvent ev(size(), size());
+    QCoreApplication::sendEvent(this, &ev);
+    updateGeometry();
+}
+bool ExplorerFdParts::browserHidden() const { return d->browserHidden; }
 
 void ExplorerFdParts::setNavigationPaneVisible(bool on) {
     d->navVisible = on;

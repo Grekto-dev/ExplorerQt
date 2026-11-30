@@ -18,6 +18,7 @@
 #include "textfit.h"
 
 #include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/pathbar.h>
 
 #include <QAbstractButton>
 #include <QApplication>
@@ -25,6 +26,9 @@
 #include <QDir>
 #include <QFile>
 #include <QLabel>
+#include <QScrollArea>
+#include <QTreeView>
+#include <QPushButton>
 #include <QLineEdit>
 #include <QPalette>
 #include <QPushButton>
@@ -235,6 +239,133 @@ private Q_SLOTS:
             }
         }
         QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
+
+    // ---- FD-4 fidelity details (docs/fidelity/file-dialog-compare.md) -------------------------------------------------------------------------------------
+    void titleHasTheAppIcon() {
+        QApplication::setPalette(appPalette(false));
+        ExplorerFileDialog d(nullptr, u"Abrir"_s, work_.path());
+        QVERIFY(showAndWait(&d));
+        ExplorerDialogChrome* chrome = ExplorerDialogSkin::chromeOf(&d);
+        QVERIFY(chrome);
+        QVERIFY(chrome->hasTitleIcon());
+        const QImage img = d.grab().toImage();
+        const qreal dpr = img.devicePixelRatio();
+        const QRect icon(int((chrome->margin() + 9) * dpr), int((chrome->margin() + 8) * dpr), int(16 * dpr), int(16 * dpr));
+        const QRgb bg = img.pixel(icon.left() - 2, icon.top() + 2);
+        int inked = 0;
+        for(int y = icon.top(); y < icon.bottom(); ++y) for(int x = icon.left(); x < icon.right(); ++x) if(img.pixel(x, y) != bg) ++inked;
+        QVERIFY2(inked > 20, qPrintable(QString::number(inked)));
+    }
+    void theAddressBoxHasTheFolderIconTheHistoryChevronAndRefresh() {
+        QApplication::setPalette(appPalette(false));
+        ExplorerFileDialog d(nullptr, u"Abrir"_s, work_.path());
+        QVERIFY(showAndWait(&d));
+        QWidget* bar = d.parts()->pathBar();
+        QVERIFY(bar);
+        QList<QToolButton*> inside;
+        for(QToolButton* b : bar->findChildren<QToolButton*>(u"explorerFdNav"_s)) if(b->isVisibleTo(&d)) inside << b;
+        QCOMPARE(inside.size(), 2);   // the history chevron and Refresh
+        QLabel* folder = bar->findChild<QLabel*>(u"explorerFdBarIcon"_s);
+        QVERIFY(folder && folder->isVisibleTo(&d));
+        QVERIFY(folder->geometry().left() < 12 && folder->width() == 16);
+        for(QToolButton* b : inside) QVERIFY(bar->rect().contains(b->geometry()));
+        QVERIFY(inside.at(0)->geometry().right() < inside.at(1)->geometry().left() + 4 || inside.at(1)->geometry().right() < inside.at(0)->geometry().left() + 4);
+        QVERIFY(std::max(inside.at(0)->geometry().right(), inside.at(1)->geometry().right()) >= bar->width() - 6);   // Refresh at the far end
+        // the crumbs sit between the icon and the buttons: never under them
+        if(auto* scroll = bar->findChild<QScrollArea*>()) QVERIFY2(scroll->geometry().right() < std::min(inside.at(0)->geometry().left(), inside.at(1)->geometry().left()) + 2, qPrintable(u"%1 vs %2"_s.arg(scroll->geometry().right()).arg(inside.at(0)->geometry().left())));
+    }
+    void theSearchLupaIsSmallAndGrey() {
+        QApplication::setPalette(appPalette(false));
+        ExplorerFileDialog d(nullptr, u"Abrir"_s, work_.path());
+        QVERIFY(showAndWait(&d));
+        QLineEdit* search = d.parts()->searchBox();
+        const QImage img = search->grab().toImage();
+        const qreal dpr = img.devicePixelRatio();
+        int minX = 1 << 20, maxX = -1, minY = 1 << 20, maxY = -1, darkest = 255;
+        for(int y = 3; y < img.height() - 3; ++y)
+            for(int x = img.width() - int(30 * dpr); x < img.width() - 3; ++x) {
+                const QColor c = QColor::fromRgb(img.pixel(x, y));
+                if(c.lightness() > 200) continue;
+                minX = std::min(minX, x); maxX = std::max(maxX, x); minY = std::min(minY, y); maxY = std::max(maxY, y); darkest = std::min(darkest, c.lightness());
+            }
+        QVERIFY2(maxX > 0, "no lupa found");
+        QVERIFY2((maxX - minX + 1) / dpr <= 13.0 && (maxY - minY + 1) / dpr <= 13.0, qPrintable(u"%1x%2"_s.arg((maxX - minX + 1) / dpr).arg((maxY - minY + 1) / dpr)));   // Windows: 11 x 11
+        QVERIFY2(darkest >= 90, qPrintable(QString::number(darkest)));   // grey (Windows ~#787878), not the black of the app's own ink
+    }
+    void theSelectFolderFieldIsFlatWithABlueUnderline() {
+        QApplication::setPalette(appPalette(false));
+        ExplorerFileDialog d(nullptr, u"Selecionar pasta"_s, work_.path());
+        d.setFileMode(QFileDialog::Directory);
+        QVERIFY(showAndWait(&d));
+        d.activateWindow();
+        QComboBox* name = d.footer()->nameCombo();
+        QTRY_VERIFY(name->lineEdit()->hasFocus());
+        const QImage img = name->grab().toImage();
+        const qreal dpr = img.devicePixelRatio();
+        const auto px = [&](int x, int y) { return QColor::fromRgb(img.pixel(int(x * dpr), int(y * dpr))).name().toUpper(); };
+        QCOMPARE(px(0, name->height() / 2), u"#FFFFFF"_s);                 // no side border
+        QCOMPARE(px(name->width() / 2, name->height() - 1), u"#0067C0"_s);   // MEASURED: 2 px #0067C0 under the field
+        if(dpr == std::floor(dpr)) QCOMPARE(px(name->width() / 2, name->height() - 2), u"#0067C0"_s);   // (a fractional ratio blends the half-covered row)
+        QCOMPARE(px(name->width() / 2, name->height() - 3), u"#FFFFFF"_s);
+    }
+    void theFooterHasTheSizeGrip() {
+        QApplication::setPalette(appPalette(false));
+        ExplorerFileDialog d(nullptr, u"Abrir"_s, work_.path());
+        QVERIFY(showAndWait(&d));
+        auto* f = d.footer();
+        QCOMPARE(f->gripRect().size(), QSize(16, 16));
+        QCOMPARE(f->gripRect().bottomRight(), QPoint(f->width() - 1, f->height() - 1));
+        const QImage img = f->grab().toImage();
+        const qreal dpr = img.devicePixelRatio();
+        int dots = 0;
+        for(int y = f->height() - 16; y < f->height(); ++y) for(int x = f->width() - 16; x < f->width(); ++x)
+            if(QColor::fromRgb(img.pixel(int(x * dpr), int(y * dpr))).lightness() < 200) ++dots;
+        QVERIFY2(dots >= 6 && dots <= 6 * int(dpr * dpr) * 4, qPrintable(QString::number(dots)));   // three rows of dots (1 + 2 + 3)
+    }
+    void saveHasTheHideFoldersLinkWhichShrinksTheWindowAndComesBack() {
+        QApplication::setPalette(appPalette(false));
+        ExplorerFileDialog d(nullptr, u"Salvar como"_s, work_.path(), u"Texto (*.txt)"_s);
+        d.setAcceptMode(QFileDialog::AcceptSave);
+        QVERIFY(showAndWait(&d));
+        d.activateWindow();
+        QPushButton* link = d.footer()->foldersLink();
+        QVERIFY(link && link->isVisibleTo(&d));
+        QVERIFY2(link->text().contains(u"cultar pastas"_s), qPrintable(link->text()));
+        const QSize before = d.visibleSize();
+        QVERIFY(d.parts()->navTree() && d.parts()->navTree()->isVisibleTo(&d));
+        link->click();
+        QTRY_VERIFY(d.parts()->browserHidden());
+        QVERIFY(d.footer()->foldersHidden());
+        QVERIFY2(link->text().contains(u"rocurar Pasta"_s), qPrintable(link->text()));
+        QVERIFY2(d.visibleSize().height() < before.height() - 100, qPrintable(u"%1 -> %2"_s.arg(before.height()).arg(d.visibleSize().height())));
+        QCOMPARE(d.visibleSize().width(), before.width());
+        QVERIFY(!d.parts()->navTree()->isVisibleTo(&d));
+        QVERIFY(!d.parts()->view()->isVisibleTo(&d));
+        QVERIFY(d.parts()->pathBar()->isVisibleTo(&d));   // the address row stays
+        QVERIFY(d.footer()->nameCombo()->isVisibleTo(&d) && d.footer()->acceptButton()->isVisibleTo(&d));
+        QVERIFY(d.visibleSize().height() >= ExplorerDialogChrome::kTitleHeight + ExplorerFdParts::kAddressRowHeight + d.footer()->height());
+        link->click();
+        QTRY_VERIFY(!d.parts()->browserHidden());
+        QCOMPARE(d.visibleSize(), before);
+        QVERIFY(d.parts()->navTree()->isVisibleTo(&d));
+        // Open has no link
+        ExplorerFileDialog open(nullptr, u"Abrir"_s, work_.path());
+        QVERIFY(showAndWait(&open));
+        QVERIFY(!open.footer()->foldersLink()->isVisibleTo(&open));
+    }
+    void theLinkIsATabStopBetweenTypeAndSave() {
+        QApplication::setPalette(appPalette(false));
+        ExplorerFileDialog d(nullptr, u"Salvar como"_s, work_.path(), u"Texto (*.txt)"_s);
+        d.setAcceptMode(QFileDialog::AcceptSave);
+        QVERIFY(showAndWait(&d));
+        d.activateWindow();
+        d.footer()->typeCombo()->setFocus(Qt::TabFocusReason);
+        QTRY_VERIFY(d.footer()->typeCombo()->hasFocus());
+        QTest::keyClick(QApplication::focusWidget(), Qt::Key_Tab);
+        QCOMPARE(QApplication::focusWidget(), static_cast<QWidget*>(d.footer()->foldersLink()));
+        QTest::keyClick(QApplication::focusWidget(), Qt::Key_Tab);
+        QCOMPARE(QApplication::focusWidget(), static_cast<QWidget*>(d.footer()->acceptButton()));
     }
 
     // ---- the measured geometry stays at the measured font; it only grows with a bigger one --------------------------------------------------------------

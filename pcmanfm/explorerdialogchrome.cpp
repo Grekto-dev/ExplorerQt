@@ -269,7 +269,9 @@ void ExplorerDialogChrome::paint(QPainter& p) {
     p.setFont(f);
     p.setPen(theme_.titleText);
     // Full: icon at the left, three buttons; ListClose: the comparison list page (title at x = 12, one 46 px X); CloseOnly: message boxes.
-    const qreal left = full ? 31 : (caption_ == Caption::ListClose ? 12 : 10);
+    const bool icon = !full && !titleIcon_.isNull();
+    if(icon) titleIcon_.paint(&p, QRect(int(fr.x()) + 9, int(fr.y()) + 8, 16, 16));   // measured (Windows common dialog): 16 px icon at x 9, title at x 31
+    const qreal left = full || icon ? 31 : (caption_ == Caption::ListClose ? 12 : 10);
     const qreal reserve = full ? 138 : (caption_ == Caption::ListClose ? 46 : 32);
     const QRectF textRect(fr.x() + left, fr.y() + 1, fr.width() - left - reserve, 30);
     p.drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, QFontMetrics(f).elidedText(title_, Qt::ElideRight, int(textRect.width())));

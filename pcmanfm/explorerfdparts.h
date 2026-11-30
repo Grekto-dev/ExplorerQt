@@ -117,6 +117,8 @@ public:
     QString createNewFolder();
     void setNavigationPaneVisible(bool on);
     bool navigationPaneVisible() const;
+    void setBrowserHidden(bool hidden);                     // Save as, "Ocultar pastas": hides the pane, the command bar and the list (only the address row stays)
+    bool browserHidden() const;
 
     // ---- what the user sees (tests and the footer) ----
     QString emptyText() const;            // "Esta pasta está vazia." / "Nenhum item corresponde à pesquisa." / the permission message; empty = items shown

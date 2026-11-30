@@ -6,6 +6,7 @@
 #include <QColor>
 #include <QDialog>
 #include <QFont>
+#include <QIcon>
 #include <QLabel>
 #include <QObject>
 #include <QPointer>
@@ -70,6 +71,9 @@ public:
     const ExplorerDialogTheme& theme() const { return theme_; }
     void setTitle(const QString& title);
     void setCloseEnabled(bool enabled);
+    // A 16 x 16 icon before the title (the app's, like the Windows common dialogs); the title then starts at x = 31. A null icon = none.
+    void setTitleIcon(const QIcon& icon) { titleIcon_ = icon; if(dialog_) dialog_->update(QRect(margin_, margin_, visible_.width(), kTitleHeight)); }
+    bool hasTitleIcon() const { return !titleIcon_.isNull(); }
     // The comparison list page of the VM has ONLY the close button and no title icon (the title starts at x = 12): Caption::ListClose.
     void setCloseOnly(bool on);
     bool closeOnly() const { return caption_ == Caption::ListClose; }
@@ -113,6 +117,7 @@ private:
     QString title_;
     QFont titleFont_;
     bool titleFontSet_ = false;
+    QIcon titleIcon_;
     Caption caption_ = Caption::Full;
     int footerHeight_ = 0;
     bool crisp_ = false;

@@ -386,7 +386,8 @@ private Q_SLOTS:
         const double dpr = img.devicePixelRatio();
         auto px = [&](double x, double y) { return QColor(img.pixel(int((x + 0.5) * dpr), int((y + 0.5) * dpr))); };
         QCOMPARE(hex(px(60, 60)), u"#F9F9F9"_s);    // upper block with the Name / Type rows
-        QCOMPARE(hex(px(60, 130)), u"#F0F0F0"_s);   // button strip
+        QCOMPARE(hex(px(60, 145)), u"#F0F0F0"_s);   // button strip (below the \"Ocultar pastas\" link, which has x 10..109, y 116..138)
+        QCOMPARE(hex(px(300, 130)), u"#F0F0F0"_s);
         QApplication::setPalette(makePalette(true));
         QTRY_COMPARE(hex(QColor(f->grab().toImage().pixel(int(60.5 * dpr), int(60.5 * dpr)))), u"#383838"_s);   // the live theme switch
     }
