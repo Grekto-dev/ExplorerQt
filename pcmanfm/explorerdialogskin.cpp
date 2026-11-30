@@ -309,6 +309,20 @@ bool platformMayShowNatively(const QDialog* d) {
 bool isAppFileDialog(const QDialog* d) { return d->property("explorerFileDialog").toBool(); }
 bool isToolkitFileDialog(const QDialog* d) { return qobject_cast<const QFileDialog*>(d) != nullptr; }
 
+// The common dialog's list, header, navigation tree and scroll bars are painted by the app's own content style at the MEASURED sizes (25 px header, 28 px
+// rows, no frame line, 17 px bars). The generic sheet's rules for item views / headers / scroll bars (1 px frame, 3+3 px section padding, 12 px bars) would
+// reach them through the dialog and change those numbers: they are taken out of the sheet of THIS dialog (the combo pop-ups' own rules stay).
+QString withoutViewRules(const QString& sheet) {
+    static const QStringList prefixes{QStringLiteral("QAbstractItemView"), QStringLiteral("QHeaderView"), QStringLiteral("QTreeView"), QStringLiteral("QScrollBar")};
+    QStringList kept;
+    for(const QString& line : sheet.split(QLatin1Char('\n'))) {
+        bool drop = false;
+        for(const QString& p : prefixes) drop = drop || line.startsWith(p);
+        if(!drop) kept << line;
+    }
+    return kept.join(QLatin1Char('\n'));
+}
+
 bool eligibleWindow(const QDialog* d) {
     return d->isWindow() && d->windowType() == Qt::Dialog;
 }
@@ -345,7 +359,9 @@ void Skin::applyLook() {
     }
     chrome_->setTheme(theme);
     d->setPalette(ExplorerDialogSkin::paletteFor(dark_));
-    d->setStyleSheet(baseSheet_ + ExplorerDialogSkin::styleSheetFor(dark_) + extra);
+    QString generic = ExplorerDialogSkin::styleSheetFor(dark_);
+    if(isAppFileDialog(d)) generic = withoutViewRules(generic);
+    d->setStyleSheet(baseSheet_ + generic + extra);
     if(underlay_) underlay_->update();
 }
 

@@ -9,7 +9,7 @@
 // (the field filled from the view, the boxes) goes through explorerSafeText.
 //
 // Geometry (logical px at 100 %, measured on Windows 11 pt-BR): the footer is as wide as the dialog's client area and heightFor(mode, accept)
-// high: 82 (Open and Select folder: one strip #F0F0F0 / #383838) or 158 (Save: the Name / Type rows on the upper block, 58 px of button
+// high: 81 (Open and Select folder: one strip #F0F0F0 / #383838) or 156 (Save: the Name / Type rows on the upper block, 56 px of button
 // strip below). The owner gives it that height (setFixedHeight is applied by the footer itself when the mode changes).
 //
 // Additions to the L0 interface (all compatible): heightFor, typedFilter + wildcardApplied (a typed "*.txt" + Enter is NOT one of the
@@ -59,7 +59,7 @@ public:
 
     void submit();                                          // what Enter / the accept button do: resolve, ask, then acceptRequested
 
-    // Height the footer has in this mode (82 / 158 logical px).
+    // Height the footer has in this mode (81 / 156 logical px; the 1 px frame border of the dialog comes below).
     static int heightFor(ExplorerFd::FileMode mode, ExplorerFd::AcceptMode accept);
     QString typedFilter() const;                            // the last typed wildcard ("*.log"), empty when none
     QSize sizeHint() const override;

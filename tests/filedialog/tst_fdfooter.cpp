@@ -237,8 +237,8 @@ private Q_SLOTS:
     void openFooterHasTheMeasuredGeometry() {
         auto f = make(FileMode::ExistingFile, AcceptMode::AcceptOpen);
         QVERIFY(f);
-        QCOMPARE(f->height(), 82);
-        QCOMPARE(ExplorerFdFooter::heightFor(FileMode::ExistingFile, AcceptMode::AcceptOpen), 82);
+        QCOMPARE(f->height(), 81);
+        QCOMPARE(ExplorerFdFooter::heightFor(FileMode::ExistingFile, AcceptMode::AcceptOpen), 81);
         QVERIFY(f->nameCombo() && f->typeCombo() && f->acceptButton() && f->cancelButton());
         QCOMPARE(rel(*f, f->nameCombo()), QRect(171, 9, 316, 24));
         QCOMPARE(rel(*f, f->typeCombo()), QRect(499, 9, 188, 23));
@@ -269,7 +269,7 @@ private Q_SLOTS:
     void folderFooterHasNoTypeComboAndTheWideButton() {
         auto f = make(FileMode::Directory, AcceptMode::AcceptOpen);
         QVERIFY(f);
-        QCOMPARE(f->height(), 82);
+        QCOMPARE(f->height(), 81);
         QVERIFY(!f->typeCombo()->isVisible());
         QVERIFY(labelOf(*f, u"Pasta:"_s));
         QCOMPARE(rel(*f, f->nameCombo()), QRect(166, 10, 521, 23));
@@ -281,11 +281,11 @@ private Q_SLOTS:
     void saveFooterHasTwoRowsAndTheButtonStrip() {
         auto f = make(FileMode::AnyFile, AcceptMode::AcceptSave);
         QVERIFY(f);
-        QCOMPARE(f->height(), 158);
-        QCOMPARE(rel(*f, f->nameCombo()), QRect(125, 11, 574, 24));
-        QCOMPARE(rel(*f, f->typeCombo()), QRect(125, 36, 574, 23));
-        QCOMPARE(rel(*f, f->acceptButton()), QRect(499, 114, 88, 26));
-        QCOMPARE(rel(*f, f->cancelButton()), QRect(599, 114, 88, 26));
+        QCOMPARE(f->height(), 156);
+        QCOMPARE(rel(*f, f->nameCombo()), QRect(125, 10, 574, 24));
+        QCOMPARE(rel(*f, f->typeCombo()), QRect(125, 35, 574, 23));
+        QCOMPARE(rel(*f, f->acceptButton()), QRect(499, 113, 88, 26));
+        QCOMPARE(rel(*f, f->cancelButton()), QRect(599, 113, 88, 26));
         QCOMPARE(f->acceptButton()->text().remove(u'&'), u"Salvar"_s);
         QLabel* tipo = labelOf(*f, u"Tipo:"_s);   // "Tipo:", not "Salvar como tipo:"
         QVERIFY(tipo && tipo->isVisible());
@@ -503,7 +503,7 @@ private Q_SLOTS:
         dlg.show();
         QVERIFY(QTest::qWaitForWindowExposed(&dlg));
         QTest::qWait(100);   // the skin dresses the dialog in its first turns
-        QCOMPARE(f->height(), 82);
+        QCOMPARE(f->height(), 81);
         QCOMPARE(f->nameCombo()->height(), 24);
         QCOMPARE(f->typeCombo()->size(), QSize(188, 23));
         QCOMPARE(f->acceptButton()->size(), QSize(88, 26));

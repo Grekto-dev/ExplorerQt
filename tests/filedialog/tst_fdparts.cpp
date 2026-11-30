@@ -141,6 +141,27 @@ private Q_SLOTS:
     }
 
     // ---- geometry (MEDIDO) ----
+    void theSearchBoxDrawsItsMeasuredBorderInsideTheSlot() {   // MEDIDO: control 204x36 at (490,40), visible box 202x34 at (491,41) of the frame, border #D9D9D9
+        Fixture fx; fx.mkdir(u"sub"_s);
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        load(parts, fx.path(u"sub"_s));
+        QTest::qWait(100);
+        QCOMPARE(parts.searchBox()->geometry(), QRect(704 - 11 - 204 + 1, 10, 202, 34));   // row coordinates: the slot is 1 px around the box
+        const QImage img = parts.addressRow()->grab().toImage();   // the strip: the slot's 1 px ring is the strip's colour
+        const qreal dpr = img.devicePixelRatio();
+        if(dpr != 1.0) QSKIP("exact pixel columns are asserted at DPR 1 only");
+        const QColor border(0xd9, 0xd9, 0xd9), strip(0xff, 0xff, 0xff);
+        const QRect box = parts.searchBox()->geometry();
+        const auto at = [&](int x, int y) { return pixelAt(img, QPointF(x, y), dpr); };
+        const int midY = box.top() + box.height() / 2;
+        QCOMPARE(at(box.left() - 1, midY), strip);            QCOMPARE(at(box.left(), midY), border);        // left edge: the border is the box's own first pixel column
+        QCOMPARE(at(box.right(), midY), border);              QCOMPARE(at(box.right() + 1, midY), strip);    // right edge
+        QCOMPARE(at(box.center().x(), box.top() - 1), strip); QCOMPARE(at(box.center().x(), box.top()), border);   // top
+        QCOMPARE(at(box.center().x(), box.bottom()), border); QCOMPARE(at(box.center().x(), box.bottom() + 1), strip);   // bottom
+        QVERIFY(at(box.left() + 1, midY) != border);          QVERIFY(at(box.center().x(), box.top() + 1) != border);   // 1 px, not thicker
+    }
+
     void stripAndBarsHaveTheMeasuredSizes() {
         Fixture fx; fx.mkdir(u"sub"_s);
         ExplorerFdParts parts;
@@ -148,7 +169,7 @@ private Q_SLOTS:
         load(parts, fx.path(u"sub"_s));
         QCOMPARE(parts.addressRow()->height(), 55);
         QCOMPARE(parts.pathBar()->size(), QSize(341, 34));                  // 341x34 at 704 px of client
-        QCOMPARE(parts.searchBox()->size(), QSize(204, 36));
+        QCOMPARE(parts.searchBox()->size(), QSize(202, 34));                // the 204x36 control draws a 202x34 box, 1 px inside (see the pixel slot)
         QCOMPARE(parts.commandBar()->height(), 31);
         QCOMPARE(parts.navPane()->width(), 154);
         QCOMPARE(parts.backButton()->width() + parts.forwardButton()->width() + parts.recentButton()->width(), 96);   // 96x32 group

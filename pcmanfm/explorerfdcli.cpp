@@ -562,8 +562,9 @@ int runFileDialogCli(int& argc, char** argv) {
     const QString choice = PCManFM::ExplorerLanguage::effective(QString());
     const QString locale = PCManFM::ExplorerLanguage::localeName(choice);
     QTranslator translator;
-    if(!locale.startsWith(QLatin1String("pt")) &&   // pt* is the source language of the strings
-       PCManFM::Application::loadCatalogue(translator, QStringLiteral("pcmanfm-qt"), locale, PCManFM::Application::translationDirs())) {
+    // The catalogue is loaded for pt* too: the dialog's own strings are pt-BR in the source (no entry: they stay), but the list texts (columns, "File folder",
+    // \"Text Document\") are English in the source and have their pt_BR entries (the main window loads it the same way).
+    if(PCManFM::Application::loadCatalogue(translator, QStringLiteral("pcmanfm-qt"), locale, PCManFM::Application::translationDirs())) {
         app.installTranslator(&translator);
     }
     installFdEnvironment();

@@ -473,8 +473,8 @@ QString rowSheet(bool dark) {
         "QToolButton#explorerFdNav:hover:enabled { background:%2; }\n"
         "QToolButton#explorerFdNav:pressed:enabled { background:%3; }\n"
         "QToolButton#explorerFdNav::menu-indicator { image:none; width:0; }\n"
-        "QWidget#explorerAddress { background:%1; border:1px solid %4; border-radius:4px; }\n"
-        "QLineEdit#explorerFdSearch { background:%1; color:%5; border:1px solid %4; border-radius:4px; padding:0 6px; min-height:0; max-height:36px; selection-background-color:%6; selection-color:#ffffff; }\n"
+        "QWidget#explorerAddress { background:%1; border:1px solid %4; border-radius:0; }\n"
+        "QLineEdit#explorerFdSearch { background:%1; color:%5; border:1px solid %4; border-radius:0; padding:0 6px; min-height:0; max-height:36px; selection-background-color:%6; selection-color:#ffffff; }\n"
         "QLineEdit#explorerFdSearch:focus { border:1px solid #0078D4; }\n")
         .arg(bg, QString::fromLatin1(c.navHover), QString::fromLatin1(c.navPressed), border, QString::fromLatin1(c.text), QString::fromLatin1(c.accent));
 }
@@ -580,7 +580,8 @@ void ExplorerFdParts::Private::buildAddressRow() {
         up->setGeometry(100, 11, 36, 36);
         const int barW = qMax(100, w - 4 - 96 - 36 - 1 - 11 - kSearchWidth - 11);
         bar->setGeometry(137, 10, barW, kAddressBarHeight);
-        search->setGeometry(w - 11 - kSearchWidth, 9, kSearchWidth, kSearchHeight);
+        // MEDIDO: the control is 204x36 (UIA) but the box it draws is 202x34, 1 px inside it (border x 491..692, y 41..74 of the frame)
+        search->setGeometry(w - 11 - kSearchWidth + 1, 9 + 1, kSearchWidth - 2, kSearchHeight - 2);
     });
 }
 

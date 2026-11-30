@@ -50,7 +50,7 @@ using ExplorerFd::FileMode;
 using ExplorerFd::Typed;
 
 // ---- metrics (logical px at 100 %, measured) ---------------------------------------------------------------------------------------------------
-constexpr int kOpenHeight = 82, kSaveHeight = 158, kSaveUpperHeight = 100;
+constexpr int kOpenHeight = 81, kSaveHeight = 156, kSaveUpperHeight = 100;   // pixel-measured against the Windows frames: footer rows 391..471 (Open) / 316..471 (Save); row 472 is the frame border
 constexpr int kRight = 17;                 // right margin of buttons and combos (the scroll bar column)
 constexpr int kNameLeft = 171, kFolderFieldLeft = 166, kSaveFieldLeft = 125;
 constexpr int kNameH = 24, kTypeH = 23, kFolderFieldH = 23;
@@ -647,12 +647,12 @@ public:
         const int right = w - kRight;
         if(save() && !folder()) {
             const int fieldW = std::max(60, w - kSaveFieldLeft - 5);
-            name->setGeometry(kSaveFieldLeft, 11, fieldW, kNameH);
-            type->setGeometry(kSaveFieldLeft, 36, fieldW, kTypeH);
-            placeLabel(nameLabel, kSaveFieldLeft - 4, 11, kNameH);
-            placeLabel(typeLabel, kSaveFieldLeft - 4, 36, kTypeH);
-            accept->setGeometry(right - kButtonW - kButtonGap - kButtonW, 114, kButtonW, kButtonH);
-            cancel->setGeometry(right - kButtonW, 114, kButtonW, kButtonH);
+            name->setGeometry(kSaveFieldLeft, 10, fieldW, kNameH);
+            type->setGeometry(kSaveFieldLeft, 35, fieldW, kTypeH);
+            placeLabel(nameLabel, kSaveFieldLeft - 4, 10, kNameH);
+            placeLabel(typeLabel, kSaveFieldLeft - 4, 35, kTypeH);
+            accept->setGeometry(right - kButtonW - kButtonGap - kButtonW, 113, kButtonW, kButtonH);
+            cancel->setGeometry(right - kButtonW, 113, kButtonW, kButtonH);
         } else if(folder()) {
             name->setGeometry(kFolderFieldLeft, 10, std::max(60, right - kFolderFieldLeft), kFolderFieldH);
             placeLabel(nameLabel, kFolderFieldLeft - 5, 10, kFolderFieldH);

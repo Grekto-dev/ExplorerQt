@@ -46,7 +46,7 @@ class Session:
         assert self.disp not in (':0', ':1')
         host_env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'DISPLAY': HOST_DISPLAY,
                     'XAUTHORITY': os.environ.get('XAUTHORITY') or os.path.expanduser('~/.Xauthority')}
-        self.xephyr = subprocess.Popen(['Xephyr', self.disp, '-screen', '1280x800', '-ac', '-nolisten', 'tcp'], env=host_env,
+        self.xephyr = subprocess.Popen(['Xephyr', self.disp, '-screen', '1280x800', '-dpi', '96', '-ac', '-nolisten', 'tcp'], env=host_env,
                                        stdout=open(os.path.join(root, 'xephyr.log'), 'w'), stderr=subprocess.STDOUT, start_new_session=True)
         self.pids.append(self.xephyr.pid)
         for _ in range(100):

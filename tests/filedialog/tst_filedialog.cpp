@@ -26,6 +26,8 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QToolButton>
+#include <QHeaderView>
+#include <QScrollBar>
 #include <QTreeView>
 
 #include <libfm-qt6/pathbar.h>
@@ -860,9 +862,9 @@ private Q_SLOTS:
         QTest::addColumn<int>("accept");
         QTest::addColumn<int>("mode");
         QTest::addColumn<int>("height");
-        QTest::newRow("open") << int(QFileDialog::AcceptOpen) << int(QFileDialog::ExistingFile) << 82;
-        QTest::newRow("folder") << int(QFileDialog::AcceptOpen) << int(QFileDialog::Directory) << 82;
-        QTest::newRow("save") << int(QFileDialog::AcceptSave) << int(QFileDialog::AnyFile) << 158;   // Windows: the list ends 76 px higher (UIA: pane 198 px vs 274)
+        QTest::newRow("open") << int(QFileDialog::AcceptOpen) << int(QFileDialog::ExistingFile) << 81;
+        QTest::newRow("folder") << int(QFileDialog::AcceptOpen) << int(QFileDialog::Directory) << 81;
+        QTest::newRow("save") << int(QFileDialog::AcceptSave) << int(QFileDialog::AnyFile) << 156;   // Windows: the list ends 75 px higher (UIA: pane 198 px vs 274); pixel-measured footer rows 316..471 vs 391..471
     }
     void theFooterHasTheMeasuredHeightInEveryMode() {
         QFETCH(int, accept);
@@ -885,7 +887,7 @@ private Q_SLOTS:
         dlg.setAcceptMode(accept == QFileDialog::AcceptSave ? QFileDialog::AcceptOpen : QFileDialog::AcceptSave);
         dlg.setFileMode(accept == QFileDialog::AcceptSave ? QFileDialog::ExistingFile : QFileDialog::AnyFile);
         QTest::qWait(100);
-        QCOMPARE(dlg.footer()->height(), accept == QFileDialog::AcceptSave ? 82 : 158);
+        QCOMPARE(dlg.footer()->height(), accept == QFileDialog::AcceptSave ? 81 : 156);
         QCOMPARE(dlg.visibleSize(), QSize(706, 473));
     }
     void execRunsTheTestScriptToo() {   // the CLI and the callers that build an instance (the "Abrir com" picker) use exec(), not a static
@@ -936,6 +938,28 @@ private Q_SLOTS:
         dlg.footer()->nameCombo()->lineEdit()->setText(u"\"b.txt\" \"a.txt\""_s);
         dlg.accept();
         QCOMPARE(dlg.selectedFiles(), (QStringList{dir.path() + u"/b.txt"_s, dir.path() + u"/a.txt"_s}));   // typed order
+    }
+
+    void theListKeepsItsMeasuredGeometryInsideTheDressedDialog() {   // the skin's generic rules (QHeaderView padding / borders, 1 px view frame, 12 px bars) must not reach the list
+        QTemporaryDir dir(QDir::tempPath() + u"/fdg-XXXXXX"_s);
+        QVERIFY(dir.isValid());
+        for(int i = 0; i < 12; ++i) touchFile(dir.path() + u"/f%1.txt"_s.arg(i, 2, 10, QLatin1Char('0')));
+        for(bool dark : {false, true}) {
+            QApplication::setPalette(appPalette(dark));
+            ExplorerFileDialog dlg(nullptr, u"t"_s, dir.path());
+            QVERIFY(showAndWait(&dlg));
+            QTRY_COMPARE(fileNames(dlg).size(), 12);
+            QTreeView* tv = listOf(dlg);
+            QVERIFY(tv);
+            QTest::qWait(150);
+            QCOMPARE(tv->header()->height(), 29);                      // 25 painted + 4 gap (measured: first item 31 px under the list top)
+            QCOMPARE(tv->frameWidth(), 0);                             // no 1 px frame line around the list
+            const int pitch = tv->visualRect(tv->model()->index(1, 0)).top() - tv->visualRect(tv->model()->index(0, 0)).top();
+            QCOMPARE(pitch, 28);                                       // measured row pitch
+            QCOMPARE(tv->visualRect(tv->model()->index(0, 0)).top(), 0);
+            QVERIFY(tv->verticalScrollBar()->width() >= 14);           // the app's own bar, not the sheet's 12 px one
+            dlg.hide();
+        }
     }
 
     // ---- live theme: the frame, the footer band --------------------------------------------------------------------------------------
