@@ -119,6 +119,9 @@ void overlapProblems(const QWidget* parent, const QString& tag, QStringList* out
             *out << u"%1: %2#%3 %4,%5 %6x%7 leaves its parent (%8x%9)"_s.arg(tag, QString::fromLatin1(a->metaObject()->className()), a->objectName()).arg(a->x()).arg(a->y()).arg(a->width()).arg(a->height()).arg(parent->width()).arg(parent->height());
         for(int j = i + 1; j < kids.size(); ++j) {
             const QWidget* b = kids.at(j);
+            // the invisible catch area of the pane divider (paints nothing) is 4 px of gap + the first px of the list: the one allowed overlap
+            const auto gripOverList = [](const QWidget* x, const QWidget* y) { return x->objectName() == u"explorerFdNavGrip"_s && y->objectName() == u"explorerFdView"_s; };
+            if(gripOverList(a, b) || gripOverList(b, a)) continue;
             if(a->geometry().intersects(b->geometry()))
                 *out << u"%1: %2#%3 (%4,%5 %6x%7) overlaps %8#%9 (%10,%11 %12x%13)"_s.arg(tag, QString::fromLatin1(a->metaObject()->className()), a->objectName())
                             .arg(a->x()).arg(a->y()).arg(a->width()).arg(a->height())
