@@ -204,6 +204,51 @@ def host_paths_utf16(artifact, package_root):
     return sorted(out)
 
 
+# System libraries the .deb lists in Depends that a machine without the package (and without root) can fetch with `apt-get download`.
+FETCHABLE = {'libmenu-cache.so.3': 'libmenu-cache3'}
+
+
+def missing_system_libs(prefix):
+    r = run(['ldd', str(Path(prefix) / 'libexec/explorerqt')], env={'PATH': '/usr/bin:/bin'})
+    return sorted(set(re.findall(r'^\s*(\S+)\s+=>\s+not found', r.stdout, re.M)))
+
+
+def fetch_missing_libs(prefix, tmp):
+    """Rootless fallback for a host that lacks a Depends package: `apt-get download` + `dpkg-deb -x` (no dpkg database change,
+    no root), then the .so files are copied into <prefix>/lib, which the binaries already search ($ORIGIN/../lib).
+    Returns the list of 'package: file' that were bundled."""
+    done = []
+    for lib in missing_system_libs(prefix):
+        pkg = FETCHABLE.get(lib)
+        if not pkg:
+            raise Fail(f'{lib} is missing on this host and is not one of the libraries this script can fetch: install the package that provides it')
+        d = Path(tmp) / f'dl-{pkg}'
+        d.mkdir()
+        r = run(['apt-get', 'download', pkg], cwd=d)
+        debs = sorted(d.glob('*.deb'))
+        if r.returncode or not debs:
+            raise Fail(f'apt-get download {pkg} failed: {r.stderr.strip()[-300:]}')
+        x = d / 'x'
+        if run(['dpkg-deb', '-x', str(debs[0]), str(x)]).returncode:
+            raise Fail(f'dpkg-deb -x {debs[0].name} failed')
+        found = [f for f in x.rglob(lib.split('.so')[0] + '.so*') if f.is_file() or f.is_symlink()]
+        if not found:
+            raise Fail(f'{pkg} does not contain {lib}')
+        for f in found:
+            dst = Path(prefix) / 'lib' / f.name
+            if f.is_symlink():
+                os.symlink(os.readlink(f), dst)
+            else:
+                shutil.copy2(f, dst)
+        lic = x / 'usr/share/doc' / pkg / 'copyright'
+        if lic.is_file():
+            ddir = Path(prefix) / 'share/doc'
+            ddir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(lic, ddir / f'copyright.{pkg}')
+        done.append(f'{pkg}: {lib}')
+    return done
+
+
 def validate_prefix(prefix, expect_version):
     """Everything that must hold for an installed copy; raises Fail. Returns report lines."""
     prefix = Path(prefix)
@@ -322,7 +367,8 @@ class Stable:
         source = ('deb ' + a.from_deb) if a.from_deb else ('prefix ' + a.from_prefix) if a.from_prefix else \
             f'build (install {a.install_dir or ".state/install-release"}, overlay {a.overlay or ".state/libfm-overlay-release"})'
         say(f'plan: install ExplorerQt {version} as {self.root}/{name}  [source: {source}]')
-        say(f'plan: current -> {name}; previous -> {self.link_target("current") or "(none)"}')
+        cur_now = self.link_target('current')
+        say(f'plan: current -> {name}; previous -> ' + (f'{cur_now}' if cur_now and cur_now != name else '(unchanged)' if cur_now else '(none)'))
         say(f'plan: launcher {launcher_dir}/explorerqt; desktop {self.desktop} (profile: {profile or "none"}; '
             f'existing profile {"preserved" if a.profile is None and profile else "n/a"})')
         say(f'plan: keep {a.keep} version(s); never touches ~/.local/bin, MIME, other .desktop files')
@@ -341,8 +387,16 @@ class Stable:
                 os.rename(src, stage) if src.parent == stage_root else shutil.move(str(src), str(stage))
             if (stage / 'SHA256SUMS').exists():
                 (stage / 'SHA256SUMS').unlink()
+            bundled = []
+            miss = missing_system_libs(stage)
+            if miss and a.fetch_missing_libs:
+                bundled = fetch_missing_libs(stage, stage_root)
+                say('bundled system libraries missing on this host (rootless, apt-get download): ' + '; '.join(bundled))
+            elif miss:
+                raise Fail(f'libraries missing on this host: {", ".join(miss)}. Install the packages named in Depends (sudo apt install ...) '
+                           'or re-run with --fetch-missing-libs (rootless: apt-get download + copy into the prefix)')
             bin_sha = sha256_file(stage / 'libexec/explorerqt')
-            meta = {'name': name, 'version': version, 'git': sha, 'binary_sha256': bin_sha, 'source': 'deb' if a.from_deb else 'prefix' if a.from_prefix else 'build',
+            meta = {'name': name, 'version': version, 'git': sha, 'binary_sha256': bin_sha, 'bundled_system_libs': bundled, 'source': 'deb' if a.from_deb else 'prefix' if a.from_prefix else 'build',
                     'installed_at': time.strftime('%Y-%m-%dT%H:%M:%S%z')}
             (stage / 'STABLE-INSTALL.json').write_text(json.dumps(meta, indent=1) + '\n')
             write_sums(stage)
@@ -472,6 +526,7 @@ def main():
     ap.add_argument('--version', help='version label (default EXPLORERQT_VERSION of CMakeLists.txt)')
     ap.add_argument('--git-sha', help='commit label (default: git rev-parse --short=7 HEAD of this checkout)')
     ap.add_argument('--keep', type=int, default=3, help='versions kept (>= 2: current and previous are never removed)')
+    ap.add_argument('--fetch-missing-libs', action='store_true', help='rootless: fetch (apt-get download) the Depends libraries this host lacks and bundle them in the prefix')
     ap.add_argument('--rollback', action='store_true', help='make `previous` the current version again')
     ap.add_argument('--dry-run', action='store_true', help='print what would be done, write nothing')
     a = ap.parse_args()
