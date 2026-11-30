@@ -5,7 +5,7 @@ components below. The exact list for a given build is in `share/explorerqt/BUNDL
 
 | Component | Version | License | Where |
 |---|---|---|---|
-| ExplorerQt (fork of PCManFM-Qt) | 0.1.0, based on PCManFM-Qt 2.4.1 | GPL-2.0-or-later (`LICENSE`) | `libexec/explorerqt`; the application catalogues `share/explorerqt/translations/pcmanfm-qt_*.qm` |
+| ExplorerQt (fork of PCManFM-Qt) | 0.2.0, based on PCManFM-Qt 2.4.1 | GPL-2.0-or-later (`LICENSE`) | `libexec/explorerqt`; the application catalogues `share/explorerqt/translations/pcmanfm-qt_*.qm` |
 | libfm-qt (patched, private overlay) | 2.4.0 + project patches | LGPL-2.1-or-later (`LICENSE.libfm-qt.LGPL-2.1`) | `lib/libfm-qt6.so.17`; its translation catalogues `share/explorerqt/translations/libfm-qt_*.qm` (compiled from the libfm-qt translations, same project and license) |
 | Qt 6.8.3: Core, DBus, Gui, Network, Svg, Widgets, XcbQpa + platform/imageformat/iconengine/theme plugins | 6.8.3 (official Qt binaries; only their RPATH is rewritten, see below) | LGPL-3.0-only (`LICENSE.Qt-LGPL-3.0`); also available under GPL-3.0 (`LICENSE.Qt-GPL-3.0`) | `lib/libQt6*.so.6`, `plugins/` |
 | ICU (libicuuc, libicui18n, libicudata) | 73.2 (as shipped inside the Qt binaries) | Unicode/ICU license (MIT style) with the BSD notices for the Lao/Burmese dictionaries and Google double-conversion; the complete upstream `icu4c/LICENSE` of release-73-2 is `LICENSE.ICU` | `lib/libicu*.so.73` |

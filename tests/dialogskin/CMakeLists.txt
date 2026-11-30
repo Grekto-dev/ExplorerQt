@@ -8,6 +8,7 @@ target_compile_options(tst_dialogskin PRIVATE -fexceptions)
 set_target_properties(tst_dialogskin PROPERTIES AUTOUIC OFF)
 target_include_directories(tst_dialogskin PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/textfit)
 target_link_libraries(tst_dialogskin PRIVATE pcmanfm-core Qt6::Test)
+target_compile_definitions(tst_dialogskin PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")   # FD-10: the measured file dialog is the English one
 set(_dialogskin_env "EXPLORER_ICON_SET=fluent;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 foreach(_dpr IN ITEMS 1 1.5 2)
     add_test(NAME dialogskin-dpr-${_dpr} COMMAND tst_dialogskin)

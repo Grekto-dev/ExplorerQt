@@ -54,6 +54,7 @@
 #include <QTreeWidget>
 #include <QVBoxLayout>
 #include <QWindow>
+#include <QTranslator>
 #include <QtTest>
 #include <cmath>
 #include <functional>
@@ -606,6 +607,10 @@ private Q_SLOTS:
     }
 
     void theAppsCommonDialogIsDressedWithoutTheToolkitClass() {
+        QTranslator english;   // the measured 706x473 / 611x299 is the English dialog (a pt-BR pane is wider and the window grows with it: tst_fdlook)
+        QVERIFY(english.load(QStringLiteral("pcmanfm-qt_en"), QStringLiteral(EXPLORER_QM_DIR)));
+        QVERIFY(QCoreApplication::installTranslator(&english));
+        struct Remove { QTranslator* t; ~Remove() { QCoreApplication::removeTranslator(t); } } removeEnglish{&english};
         for(bool darkApp : {false, true}) {
             QApplication::setPalette(appPalette(darkApp));
             ExplorerFileDialog f(nullptr, QStringLiteral("Abrir"), QDir::rootPath());

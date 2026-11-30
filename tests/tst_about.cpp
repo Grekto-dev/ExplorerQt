@@ -333,7 +333,7 @@ private Q_SLOTS:
         QCOMPARE(QGuiApplication::desktopFileName(), u"explorerqt"_s);
         QCOMPARE(QGuiApplication::applicationDisplayName(), u"ExplorerQt"_s);
         QCOMPARE(QCoreApplication::organizationName(), QString());
-        QCOMPARE(QCoreApplication::applicationVersion(), u"0.1.0"_s);
+        QCOMPARE(QCoreApplication::applicationVersion(), u"0.2.0"_s);
         const auto& bus = QDBusConnection::sessionBus();
         QVERIFY(bus.isConnected());
         const auto owner = bus.interface()->serviceOwner(u"org.grekto.ExplorerQt"_s);

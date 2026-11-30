@@ -5,8 +5,8 @@
 # license documents and a Debian copyright file. Target: Ubuntu 24.04 / Linux Mint 22.
 set -euo pipefail
 repo="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd)"
-# Single version authority: EXPLORERQT_VERSION in CMakeLists.txt (what About and --version show, e.g. 0.1.0-preview.1).
-# Debian spells a pre-release with a tilde (0.1.0~preview.1 sorts BEFORE 0.1.0; "-" would start the Debian revision).
+# Single version authority: EXPLORERQT_VERSION in CMakeLists.txt (what About and --version show, e.g. 0.2.0-preview.1).
+# Debian spells a pre-release with a tilde (0.2.0~preview.1 sorts BEFORE 0.2.0; "-" would start the Debian revision).
 # DEB_EPOCH keeps the fork's package above the 2.4.1-based packages that earlier revisions of this script produced (see docs/INSTALL.md).
 DEB_EPOCH=1
 fork_version="$(sed -n 's/^set(EXPLORERQT_VERSION "\([^"]*\)").*$/\1/p' "$repo/CMakeLists.txt")"

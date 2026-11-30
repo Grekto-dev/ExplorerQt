@@ -38,11 +38,11 @@ O que foi provado aqui e o que só o runner do GitHub pode provar está em «Pro
 
 ```bash
 ./scripts/make-portable-prefix.sh --prefix /tmp/prefix/explorerqt --install-dir .state/install-release --overlay .state/libfm-overlay-release
-./scripts/make-deb.sh --prefix /tmp/prefix/explorerqt --out dist --without-debug     # explorerqt_0.1.0_amd64.deb
-./scripts/verify-deb.sh dist/explorerqt_0.1.0_amd64.deb [--xserver Xephyr|Xvfb]       # sem instalar, sem root
+./scripts/make-deb.sh --prefix /tmp/prefix/explorerqt --out dist --without-debug     # explorerqt_0.2.0_amd64.deb
+./scripts/verify-deb.sh dist/explorerqt_0.2.0_amd64.deb [--xserver Xephyr|Xvfb]       # sem instalar, sem root
 ```
 
-- **Metadados:** `Package: explorerqt`, `Version: 1:0.1.0` (a época `1:` já existia nas revisões anteriores; o nome do arquivo não a leva), `Architecture: amd64`,
+- **Metadados:** `Package: explorerqt`, `Version: 1:0.2.0` (a época `1:` já existia nas revisões anteriores; o nome do arquivo não a leva), `Architecture: amd64`,
   `Replaces:` e `Conflicts:` com o pacote do nome anterior (ver `docs/INSTALL.md`), `Homepage`, sem scripts de manutenção (nada de MIME padrão, autostart, `update-alternatives`).
 - **Depends:** `libc6 (>= X)`/`libstdc++6 (>= Y)` **derivados dos símbolos** dos ELF (`scripts/elf_requirements.py`), mais as bibliotecas de sistema
   que o ELF/plugins pedem (`libglib2.0-0t64 (>= 2.80)`, `libmenu-cache3`, `libxcb-*`, `libxkbcommon*`, `libgl1`, `libegl1`, `libopengl0`, `libgssapi-krb5-2`, `libfontconfig1`, `libfreetype6`, `libharfbuzz0b`, `libpng16-16t64`, `zlib1g`, `libdbus-1-3`).
@@ -77,7 +77,7 @@ sem segredos além do `GITHUB_TOKEN`, ações fixadas por SHA (checkout v7.0.1, 
 
 ```bash
 ./scripts/install-stable.sh                       # a partir de .state/install-release + .state/libfm-overlay-release
-./scripts/install-stable.sh --from-deb explorerqt_0.1.0_amd64.deb     # ou do .deb (dpkg-deb -x; sem root)
+./scripts/install-stable.sh --from-deb explorerqt_0.2.0_amd64.deb     # ou do .deb (dpkg-deb -x; sem root)
 ./scripts/install-stable.sh --from-prefix DIR     # ou de um prefixo de make-portable-prefix.sh
 ./scripts/install-stable.sh --dry-run             # só mostra o plano
 ./scripts/install-stable.sh --rollback            # volta para `previous`

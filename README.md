@@ -4,7 +4,7 @@
 
 > **Independent project.** ExplorerQt is not affiliated with, sponsored by or endorsed by Microsoft. "Windows" and "Explorer" are trademarks of Microsoft Corporation, used here only to say which look the program imitates. No asset taken from Windows is distributed with it (see [Windows icons](#windows-icons)); the bundled Fluent icons and Selawik font are Microsoft's open-source releases under the MIT and SIL OFL licenses.
 
-Current version: **0.1.0** (first public release). Project page: <https://github.com/Grekto-dev/ExplorerQt>
+Current version: **0.2.0** (0.1.0 was the first public release). Project page: <https://github.com/Grekto-dev/ExplorerQt>
 
 ![ExplorerQt, light theme](docs/images/explorerqt-light.png)
 
@@ -31,7 +31,7 @@ Binary builds are published on the [Releases](https://github.com/Grekto-dev/Expl
 **`.deb` package** (Ubuntu 24.04 / Linux Mint 22, amd64):
 
 ```bash
-sudo apt install ./explorerqt_0.1.0_amd64.deb
+sudo apt install ./explorerqt_0.2.0_amd64.deb
 explorerqt
 ```
 
@@ -95,4 +95,4 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 ## More documentation
 
-[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.1.0](docs/RELEASE_NOTES_0.1.0.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` are the project's engineering log (measurements and design decisions, mostly in Brazilian Portuguese).
+[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.2.0](docs/RELEASE_NOTES_0.2.0.md) ([0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` are the project's engineering log (measurements and design decisions, mostly in Brazilian Portuguese).

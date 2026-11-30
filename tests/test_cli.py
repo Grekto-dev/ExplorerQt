@@ -25,7 +25,7 @@ class CommandLineSafety(unittest.TestCase):
     def test_version_uses_the_fork_version_but_keeps_the_executable_name(self):
         result = self.run_cli(['--version'])
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.strip(), 'explorerqt 0.1.0')
+        self.assertEqual(result.stdout.strip(), 'explorerqt 0.2.0')
 
     def test_desktop_takeover_options_return_failure(self):
         for arguments in (['--desktop'], ['--desktop-off'], ['--desktop-pref','general'],

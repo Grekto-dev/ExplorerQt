@@ -1036,7 +1036,7 @@ class VersionAuthority(unittest.TestCase):
 
     def test_deb_version_is_the_fork_version_with_debian_spelling(self):
         fork = fork_version()
-        self.assertRegex(fork, r'^\d+\.\d+\.\d+(-preview\.\d+)?$')   # a release (0.1.0) or a pre-release
+        self.assertRegex(fork, r'^\d+\.\d+\.\d+(-preview\.\d+)?$')   # a release (0.2.0) or a pre-release
         version, filename = self.deb_version()
         self.assertEqual(version.split(':', 1)[-1].replace('~', '-', 1), fork)
         self.assertEqual(filename, f'explorerqt_{version.split(":", 1)[-1]}_amd64.deb')
@@ -1060,8 +1060,8 @@ class VersionAuthority(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('dpkg'), 'dpkg not available')
     def test_dpkg_orders_the_preview_before_the_release_and_above_the_old_build(self):
-        self.assertTrue(dpkg_cmp('0.1.0~preview.1', 'lt', '0.1.0'))
-        self.assertTrue(dpkg_cmp('0.1.0-preview.1', 'gt', '0.1.0'), 'documents why "-" is wrong for Debian')
+        self.assertTrue(dpkg_cmp('0.2.0~preview.1', 'lt', '0.2.0'))
+        self.assertTrue(dpkg_cmp('0.2.0-preview.1', 'gt', '0.2.0'), 'documents why "-" is wrong for Debian')
         version, _ = self.deb_version()
         base = version.split('~')[0]
         if '~' in version:   # a pre-release sorts before its release; the release itself is the base
@@ -1070,7 +1070,7 @@ class VersionAuthority(unittest.TestCase):
             self.assertTrue(dpkg_cmp(version, 'eq', base), (version, base))
         # upgrade from the 2.4.1+win11explorer1 packages earlier revisions of make-deb.sh produced
         self.assertTrue(dpkg_cmp(version, 'gt', '2.4.1+win11explorer1'), version)
-        self.assertTrue(dpkg_cmp('0.1.0~preview.2', 'gt', '0.1.0~preview.1'))
+        self.assertTrue(dpkg_cmp('0.2.0~preview.2', 'gt', '0.2.0~preview.1'))
 
     def test_man_page_uses_the_fork_version(self):
         title = (ROOT / 'explorerqt.1.in').read_text().splitlines()[0]
@@ -1168,7 +1168,7 @@ class DebPackage(unittest.TestCase):
     def test_package_identity_and_explicit_preview_version(self):
         fork = fork_version()
         derived = f'1:{fork.replace("-", "~", 1)}'
-        for override, expected in ((None, derived), ('0.1.0-preview.1', '0.1.0-preview.1')):
+        for override, expected in ((None, derived), ('0.2.0-preview.1', '0.2.0-preview.1')):
             with self.subTest(override=override), tempfile.TemporaryDirectory() as tmp:
                 res, out = self.build(tmp, version=override)
                 self.assertEqual(res.returncode, 0, res.stderr)

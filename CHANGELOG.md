@@ -6,12 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-30
+
+Second release: a Windows 11 style Open / Save dialog, usable by other programs.
+
 ### Added
 
 - **Open / Save / Select folder dialog in the Windows 11 style** (phase 1, `ExplorerFileDialog`, a `QFileDialog`-compatible class). Navigation bar with breadcrumbs and an address box, search box, navigation pane, details list, "File name" / "Type" footer with the Open/Save and Cancel buttons, an overwrite confirmation whose default answer is No, light and dark themes, and layouts checked with larger text, 1.5x/2x screen scaling and long translations. ExplorerQt uses it for its own file pickers. It does not browse remote locations (sftp/smb), keep a recent list or remember the last folder in this phase.
-- **`explorerqt --file-dialog open|open-multiple|save|folder [options]`**: shows the dialog on its own, without opening a file manager window, for scripts and other programs (`--title`, `--dir`, `--name`, `--filter`, `--default-suffix`, `--multiple`, `--print0`, `--json`, ...; `--help` lists them). Exit code 0 = chosen (paths on stdout), 1 = cancelled, 2 = usage error. Nothing is written to the profile.
+- **`explorerqt --file-dialog open|open-multiple|save|folder [options]`**: shows the dialog on its own, without opening a file manager window, for scripts and other programs (`--title`, `--dir`, `--name`, `--filter`, `--default-suffix`, `--multiple`, `--print0`, `--json`, ...; `--help` lists them). Exit code 0 = chosen (paths on stdout), 1 = cancelled, 2 = usage error. Nothing is written to the profile. The language is the application's: `EXPLORERQT_LANG`, else the language saved in the profile (Preferences > Language), else the desktop's.
 - **Optional file chooser portal** (`explorerqt-portal`, off by default): lets Flatpak apps, GTK apps with `GTK_USE_PORTAL=1` and Qt apps using the portal theme show this dialog. It is opt-in and reversible: Preferences > "Outros aplicativos" (or `explorerqt-portal --enable`/`--disable`) edits only `~/.config/xdg-desktop-portal/portals.conf`. It needs **two data files under `/usr/share`** (`xdg-desktop-portal/portals/explorerqt.portal` and `dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service`): the `.deb` installs them, a per-user prefix needs one `sudo` from you (the program prints the command and never runs `sudo`). **Restart your session** (or `systemctl --user restart xdg-desktop-portal`) afterwards, because the portal reads its configuration at start only. If the dialog cannot be shown, the request is handed to the GTK backend. See [docs/INSTALL.md](docs/INSTALL.md).
 - **164 new interface strings** (the dialog, its messages and the "Outros aplicativos" page) translated by AI into 50 languages. **Nobody has reviewed these translations**, like the rest of the machine-generated ones (see the 0.1.0 notes); English (`en`, `en_GB`) is written by the project. A language whose translation is partial still shows English for what is missing; Mapudungun (`arn`) still has none.
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.2.0.md](docs/RELEASE_NOTES_0.2.0.md).
 
 ## [0.1.0] - 2026-11-29
 
@@ -46,4 +54,5 @@ First public release. Forked from PCManFM-Qt 2.4.1 (see [docs/ORIGIN.md](docs/OR
 
 See [docs/RELEASE_NOTES_0.1.0.md](docs/RELEASE_NOTES_0.1.0.md).
 
+[0.2.0]: https://github.com/Grekto-dev/ExplorerQt/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Grekto-dev/ExplorerQt/releases/tag/v0.1.0
