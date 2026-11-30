@@ -319,7 +319,7 @@ protected:
         p.fillRect(rect(), pal->popupBg);
         p.setPen(pal->popupBorder);
         p.setBrush(Qt::NoBrush);
-        p.drawRect(rect().adjusted(0, 0, -1, -1));
+        p.drawRect(QRectF(0.5, 0.5, width() - 1, height() - 1));   // a 1 px line inside the edge at any DPR
         for(int i = 0; i < visibleRows(); ++i) {
             const int idx = first_ + i;
             const QRect r(1, 1 + i * kPopupRowH, width() - 2, kPopupRowH);

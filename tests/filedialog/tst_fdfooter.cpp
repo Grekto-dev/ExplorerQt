@@ -186,6 +186,13 @@ class TstFdFooter : public QObject {
 private Q_SLOTS:
     void initTestCase() {
         QVERIFY(dir_.isValid());
+        bool okScale = false;   // the CTest matrix of FD-4 runs this binary at font 100 / 120 / 150 %: the logical geometry must not move
+        const double fontScale = qEnvironmentVariable("TEXTFIT_FONT_SCALE", u"1"_s).toDouble(&okScale);
+        if(okScale && fontScale != 1.0) {
+            QFont font = QApplication::font();
+            font.setPointSizeF(font.pointSizeF() * fontScale);
+            QApplication::setFont(font);
+        }
         qunsetenv("EXPLORER_TRANSFER_THEME");
         QApplication::setPalette(makePalette(false));
         ExplorerFdFooter::setBoxShieldMsForTesting(0);
@@ -297,7 +304,7 @@ private Q_SLOTS:
         QCOMPARE(hex(px(5, 5)), u"#F0F0F0"_s);                       // strip
         QCOMPARE(hex(px(f->width() - 3, f->height() - 3)), u"#F0F0F0"_s);
         const QRect ok = rel(*f, f->acceptButton());
-        QCOMPARE(hex(px(ok.x() + 10, ok.y() + 8)), u"#FDFDFD"_s);   // body of the button (the 86 x 24 inside the 88 x 26 slot)
+        QCOMPARE(hex(px(ok.x() + 4, ok.y() + 13)), u"#FDFDFD"_s);   // body of the button (the 86 x 24 inside the 88 x 26 slot)
         QCOMPARE(hex(px(ok.x() + 1, ok.y() + 1 + 12)).size(), 7);
         if(dpr == 1.0) {
             QCOMPARE(hex(px(ok.x(), ok.y() + 12)), u"#F0F0F0"_s);       // the 1 px of the slot around the visible button
@@ -307,7 +314,7 @@ private Q_SLOTS:
             const QRect cancel = rel(*f, f->cancelButton());
             QCOMPARE(hex(px(cancel.x() + 1, cancel.y() + 12)), u"#D0D0D0"_s);
             QCOMPARE(hex(px(cancel.x() + 40, cancel.y() + 24)), u"#BABABA"_s);
-            QCOMPARE(hex(px(cancel.x() + 10, cancel.y() + 8)), u"#FDFDFD"_s);
+            QCOMPARE(hex(px(cancel.x() + 4, cancel.y() + 13)), u"#FDFDFD"_s);   // left of the caption, whatever the font
             const QRect type = rel(*f, f->typeCombo());
             QCOMPARE(hex(px(type.x(), type.y() + 10)), u"#D2D2D2"_s);
             QCOMPARE(hex(px(type.x() + 60, type.bottom())), u"#BCBCBC"_s);
@@ -339,7 +346,7 @@ private Q_SLOTS:
         auto px = [&](double x, double y) { return QColor(img.pixel(int((x + 0.5) * dpr), int((y + 0.5) * dpr))); };
         QCOMPARE(hex(px(5, 5)), u"#383838"_s);
         const QRect ok = rel(*f, f->acceptButton());
-        QCOMPARE(hex(px(ok.x() + 10, ok.y() + 8)), u"#333333"_s);
+        QCOMPARE(hex(px(ok.x() + 4, ok.y() + 13)), u"#333333"_s);
         if(dpr == 1.0) {
             QCOMPARE(hex(px(ok.x() + 1, ok.y() + 12)), u"#FFFFFF"_s);    // default button: white border in dark
             const QRect type = rel(*f, f->typeCombo());
