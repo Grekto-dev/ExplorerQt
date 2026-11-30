@@ -2266,7 +2266,7 @@ private Q_SLOTS:
         QTemporaryDir fx; makeFixture(fx);
         MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
         QVERIFY(showAndFocusPane(w, tree));
-        const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
+        QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
         // Início: only Expandir (grey: no children), the two openers and "Fixar pasta atual em Acesso rápido" (Fixar em Iniciar omitted)
         QMenu* m = rightClick(tree, findRow(tree, QStringLiteral("Início"))); QVERIFY(m);
         QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "Fixar pasta atual em Acesso rápido"}));
@@ -2283,6 +2283,9 @@ private Q_SLOTS:
             m->close();
         }
         // Este Computador, collapsed then expanded: bold Expandir / Recolher; the Windows-only rows are gone
+        // (the index is taken again: the menus above pump events, and an asynchronous places update (trash, volumes) may have rebuilt the rows
+        // since the first lookup; a stale index crashed isExpanded() once under load)
+        pc = findRow(tree, QStringLiteral("Este Computador")); QVERIFY(pc.isValid());
         QVERIFY(!tree->isExpanded(pc));
         m = rightClick(tree, pc); QVERIFY(m);
         QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "-", "Adicionar um local de rede"}));
