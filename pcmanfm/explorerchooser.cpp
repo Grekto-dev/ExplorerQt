@@ -349,7 +349,13 @@ void ExplorerAppChooser::relayout() {
     // Width/height are the visible frame minus the 1 px borders.
     setClientSize(QSize(innerW, frameH - 2));
     const int by = footerTop + kButtonTop;
-    const int right = innerW - 23 - kButtonW;                     // x of the right-hand button (24 px margin)
+    // w29: a translated caption wider than the reference 195 px ("Establecer como predeterminada", "Использовать по умолчанию") widens the button
+    // (text + 6 px of padding each side + the border), keeping its right edge at the 24 px margin.
+    for(QPushButton* b : {always_, once_, setDefault_}) {
+        if(b) b->setFixedSize(qMax(kButtonW, b->fontMetrics().horizontalAdvance(b->text()) + 2 * 8 + 2), kButtonH);
+    }
+    const QPushButton* rightButton = once_ ? once_ : setDefault_;
+    const int right = innerW - 23 - (rightButton ? rightButton->width() : kButtonW);   // x of the right-hand button (24 px margin)
     if(always_) always_->move(25, by);
     if(once_) once_->move(right, by);
     if(setDefault_) setDefault_->move(right, by);
