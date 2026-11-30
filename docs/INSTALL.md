@@ -1,90 +1,95 @@
-# Instalação para uso diário (usuário, sem root)
+# Installing ExplorerQt
 
-Uma instalação estável fica em um **prefixo relocável** (padrão `~/.local/opt/explorerqt/`), independente de `.deps/`, de `.state/` e do shell de desenvolvimento. O atalho do menu e o comando `explorerqt` apontam para ele.
+ExplorerQt installs in one of two ways: the `.deb` package (system-wide, needs root) or a **relocatable per-user prefix** (default `~/.local/opt/explorerqt/`, no root). Both are independent of the development tree (`.deps/`, `.state/`). The menu entry and the `explorerqt` command point at the installed copy.
 
-## Requisitos de build (a máquina que monta o prefixo)
+## Install the `.deb` (Ubuntu 24.04 / Linux Mint 22, amd64)
 
-- `./scripts/build.sh RelWithDebInfo` já feito (SDK em `.deps`, ver `docs/BUILDING.md`).
-- `python3`, `ldd`, `readelf`, `objdump`, `objcopy`, `strip` (binutils), `dpkg-deb` (só para o `.deb`), `desktop-file-utils` (`update-desktop-database`, `desktop-file-validate`), `unshare` (util-linux) e `strace` (opcionais, usados na prova de relocação).
-- **`patchelf`**: usa o `patchelf` do sistema se existir **em `/usr/bin` ou `/bin`** (o `PATH` de quem chama não é consultado, e o caminho real tem de estar em `/usr/`; `sudo apt install patchelf`; Ubuntu 24.04/Mint 22 traz 0.18.0) e **registra caminho, versão e sha256 do binário em `BUNDLED.txt`**. Sem ele, o montador instala a versão **fixa `patchelf==0.19.3.0`** (wheel manylinux x86_64, `sha256 1668a30f…1e21f`, `uv pip install --require-hashes -r scripts/requirements-packaging.txt`) em `.state/tools/` — isso exige `uv` e **rede na primeira vez**. Offline: instale o patchelf pelo apt, ou copie para `.state/tools/patchelf-0.19.3.0/bin/patchelf` um binário já verificado. Nada é baixado em tempo de execução do app.
-
-## Passo a passo
+Download `explorerqt_0.1.0_amd64.deb` from the [Releases](https://github.com/Grekto-dev/ExplorerQt/releases) page and run:
 
 ```bash
-# 1) build otimizado (RelWithDebInfo; o overlay da libfm-qt também é otimizado)
-./scripts/build.sh RelWithDebInfo            # ≈9 min com -j2 numa máquina de 12 núcleos ocupada
-# 2) montar o prefixo (escreve SÓ no prefixo escolhido; ~1 s)
-./scripts/make-portable-prefix.sh --prefix "$HOME/.local/opt/explorerqt"
-# 3) provar a relocação (copia para um caminho com espaços/acentos, env -i, HOME temporário, offscreen,
-#    LD_LIBRARY_PATH envenenado, árvore de dev E o prefixo ORIGINAL ESCONDIDOS por tmpfs num mount namespace
-#    `unshare -rm` depois da cópia; o prefixo original aparecer em maps/LD_DEBUG/strace reprova; ldd do plugin xcb)
-./scripts/verify-relocation.py "$HOME/.local/opt/explorerqt"
-#    xcb de verdade (quem chama sobe o Xephyr próprio; o script recusa :0/:1 e confere o dono dos sockets de caminho E abstrato por `readlink /proc/PID/exe` = Xephyr/Xvfb, do mesmo usuário; o app roda em sessão própria e o grupo inteiro é morto no fim):
-./scripts/verify-xcb.sh "$HOME/.local/opt/explorerqt" :27
-# 4) atalho de usuário (idempotente; --dry-run mostra o que faria; --uninstall remove)
-./scripts/install-user.sh --prefix "$HOME/.local/opt/explorerqt" --dry-run
-./scripts/install-user.sh --prefix "$HOME/.local/opt/explorerqt"
+sudo apt install ./explorerqt_0.1.0_amd64.deb
 ```
 
-`install-user.sh` cria só três arquivos: `~/.local/bin/explorerqt` (link para o wrapper do prefixo), `~/.local/share/applications/explorerqt.desktop` (arquivo real, `Exec=` absoluto do prefixo) e `~/.local/share/icons/hicolor/scalable/apps/explorerqt.svg` (ícone original do fork, `packaging/icons/`). Recusa sobrescrever arquivo que não seja seu, valida tudo antes de escrever, e `--uninstall` só remove o que reconhece como seu. Executa **somente** `update-desktop-database -q ~/.local/share/applications` (gera `mimeinfo.cache` desse diretório, necessário para o GLib/GTK listar o app em "Abrir com"; `--dry-run` mostra o comando, `--no-desktop-db` pula). Não executa `xdg-mime`, nem toca `mimeapps.list`, autostart, o gerenciador de arquivos da sessão ou o Cinnamon. Sem um padrão explícito em `mimeapps.list`, a ordem do cache pode eleger este app para `inode/directory`; verifique o padrão do seu desktop depois de instalar. O `Exec=` é gravado entre aspas e escapado (espaço, `%`, `&`, aspas, `$`); `HOME` vazio, relativo ou `/` e prefixos com controle/newline são recusados; `--prefix` é resolvido (realpath) antes de qualquer decisão. O `.desktop` declara `MimeType=inode/directory;` apenas para o app aparecer em "Abrir com"; **não vira o padrão**. Há uma ação "Nova janela" (`-n`).
+The package puts the application in `/opt/explorerqt/`, a link at `/usr/bin/explorerqt`, a desktop entry (`Exec=/opt/explorerqt/bin/...`) and the icon in `/usr/share/icons`. It has no maintainer scripts: no `update-alternatives`, no default MIME handler, no autostart. License texts are in `/usr/share/doc/explorerqt/` together with a Debian-format `copyright`.
 
-Atualizar = refazer os passos 1–2. O `make-portable-prefix.sh` monta o novo prefixo num diretório irmão (`.<nome>.new.<pid>`), roda a auto-verificação nele e só então troca por `rename` (o anterior vira `.<nome>.prev` e é removido ao final); se qualquer etapa falhar, o prefixo em uso fica intacto. **Feche o app antes de atualizar:** o prefixo antigo é apagado ao final e uma instância em execução perde os plugins/traduções que carrega sob demanda (e o launcher, em `~/.local/bin`, aponta para um caminho que muda). **Janela do swap:** a troca são dois `rename` seguidos (`prefixo → .<nome>.prev`, depois `.<nome>.new.<pid> → prefixo`); entre eles o caminho do prefixo não existe por alguns milissegundos. Se o processo for morto (SIGKILL, queda de energia) exatamente aí, só existe `.<nome>.prev` (e `.<nome>.new.<pid>`): **recuperação** = `mv .<nome>.prev <nome>` (volta ao prefixo anterior) ou `mv .<nome>.new.<pid> <nome>` (se a auto-verificação já tinha passado); o próximo `make-portable-prefix.sh` também reverte sozinho um `.prev` órfão e apaga `.new.<pid>` de processos que já morreram. `.prev` só é apagado se trouxer o marcador `.explorerqt-prefix` válido (senão o script para). Só substitui um diretório com o marcador `.explorerqt-prefix` de conteúdo válido; o destino é resolvido fisicamente (symlinks) e não pode estar em/ conter `.deps`, `.state`, `.git`, o repositório, o install dir ou o overlay. `install-dev.sh` (links para a árvore de dev) continua existindo para desenvolvimento e não deve ser usado junto: ele recusa sobrescrever links existentes.
+The `Version:` field is `1:0.1.0`: the epoch `1:` is permanent, so later versions keep ordering above any earlier package build; the file name has no epoch. `EXPLORERQT_VERSION` in `CMakeLists.txt` is the single source of the version (About page, `--version`, man page and package). A pre-release such as `0.1.0-preview.1` becomes `0.1.0~preview.1` in the package so that it sorts before `0.1.0`.
 
-## Nome anterior (`win11-explorer-qt`) e migração das configurações
-
-O aplicativo se chamava `win11-explorer-qt`. O pacote, o binário (`explorerqt`), a entrada de menu (`explorerqt.desktop`), a classe de janela (`StartupWMClass=explorerqt`), o nome no D-Bus (`org.grekto.ExplorerQt`) e as pastas de dados mudaram; **a instalação por prefixo (`install-user.sh`) não toca o programa antigo** (os dois podem coexistir; remova o antigo quando quiser: `install-user.sh --uninstall` do prefixo antigo). O **pacote `.deb`** declara `Replaces:` e `Conflicts:` com o pacote antigo `win11-explorer-qt`: instalar o novo remove o antigo (`apt remove win11-explorer-qt` faz o mesmo à mão); as configurações antigas continuam onde estão e são copiadas na primeira execução. Se o padrão do usuário para pastas ainda for a entrada `win11-explorer-qt.desktop`, o aplicativo novo a reconhece como ele mesmo.
-
-Na **primeira execução** do `explorerqt`, se `~/.config/explorerqt` não existir e `~/.config/win11-explorer-qt` existir, o conteúdo antigo (todos os perfis, p.ex. `visual-preview`, e `Grekto/win11-explorer-qt/transfer-dialog.conf`) é **copiado** para `~/.config/explorerqt`; do mesmo modo, `~/.local/share/Grekto/win11-explorer-qt` (cache de ícones do Windows já baixados) vira `~/.local/share/explorerqt`. Regras: nunca move, altera ou apaga o antigo; nunca sobrescreve; não segue links simbólicos; mantém as permissões de cada arquivo (`home.conf` continua 0600); copia para uma pasta temporária irmã e a renomeia no fim (um travamento no meio não deixa uma pasta nova pela metade); idempotente (depois da primeira vez nada acontece, e as mudanças do usuário na pasta nova nunca são desfeitas). O cache de miniaturas/ícones de menu em `~/.cache` é refeito, não copiado. O atalho `--profile visual-preview` continua funcionando (o perfil vai junto). Código: `pcmanfm/explorerlegacymigration.*`; teste: CTest `legacy-migration`.
-
-## Layout do prefixo
-
-```
-bin/explorerqt        wrapper sh (resolve o próprio caminho, tira QT_PLUGIN_PATH/QT_QPA_PLATFORM_PLUGIN_PATH, executa libexec/ com -style Fusion)
-libexec/explorerqt    ELF (DT_RPATH $ORIGIN/../lib) + qt.conf (Prefix=.., Plugins=plugins, Libraries=lib)
-lib/                         libfm-qt6 privada (overlay com pausa cooperativa; dados em `share/libfm-qt6/` ao lado de `lib/`, achados a partir da própria `.so`), Qt 6.8.3 (Core DBus Gui Network Svg Widgets XcbQpa), ICU 73, libmenu-cache.so.3 — todos com DT_RPATH $ORIGIN
-lib/debug/*.debug            símbolos separados (binário e libfm-qt6 são entregues com strip e `.gnu_debuglink`). `lib/debug` NÃO é um caminho padrão do gdb: use `set debug-file-directory <prefixo>/lib/debug` (e `set substitute-path` se preciso); o gdb só acha o arquivo sozinho em `<dir do ELF>/`, `<dir>/.debug/` ou `/usr/lib/debug`.
-plugins/                     platforms (xcb, offscreen, minimal), xcbglintegrations, platformthemes (gtk3, xdg-portal), imageformats, iconengines, tls, platforminputcontexts
-share/                       desktop template, ícone, traduções, licenças, BUNDLED.txt (lista exata empacotada × do sistema)
-```
-
-Não há `LD_LIBRARY_PATH`, `QT_PLUGIN_PATH` nem `QT_STYLE_OVERRIDE` exportados: as bibliotecas empacotadas são achadas por **DT_RPATH** (`patchelf --force-rpath`, que vence um `LD_LIBRARY_PATH` herdado do shell) e `qt.conf`. Limite: um `LD_LIBRARY_PATH` com um glib/sysroot de dev ainda sombreia as libs NÃO empacotadas do sistema (medido: 6 libs, `verify-relocation.py` registra). O wrapper retira `QT_PLUGIN_PATH`/`QT_QPA_PLATFORM_PLUGIN_PATH` do processo (para o Qt 6.8 empacotado não carregar plugins de outro Qt) — consequência: os aplicativos que o explorador abre também não os herdam e o estilo Fusion vai por argumento (`-style Fusion`, consumido pelo Qt). Aplicativos abertos pelo explorador não herdam nenhuma variável do app (provado em `verify-relocation.py`, que inicia o app com um ambiente "envenenado" e lê `/proc/<pid>/environ`).
-
-## Ícones: Fluent (padrão) e Windows (opcional)
-
-O pacote leva só os ícones **Fluent** (MIT). O tema «Windows» das Preferências baixa, **no computador do usuário e só depois de um aviso que ele aceita**, cerca de 40 `.ico` do repositório de terceiros HaydenReeve/WindowsIcons (HTTPS, commit fixo, sha256 de cada arquivo conferido) para `~/.local/share/explorerqt/icons-windows`; nenhum ícone do Windows faz parte do pacote, e «Remover ícones baixados» (ou apagar essa pasta) volta ao Fluent. A rede só é usada nesse download (sem telemetria); o HTTPS usa o OpenSSL do sistema através do plugin `plugins/tls` do prefixo. Detalhes e avisos: `docs/fidelity/icon-themes.md`.
-
-## O que vem do sistema e versões exigidas
-
-Resolvidos pelo loader do host (lista completa em `share/explorerqt/BUNDLED.txt`): glibc ≥ 2.39 (construído em Linux Mint 22 / Ubuntu 24.04), libstdc++/libgcc, **GLib/GIO/GObject/GThread 2.80** (o mesmo da árvore de dev; versões menores não foram testadas), libxkbcommon, libxcb-* (incl. `libxcb-cursor0`, exigido pelo plugin xcb do Qt ≥ 6.5), X11/GL/EGL, fontconfig/freetype/harfbuzz, GTK3 (só para o plugin de tema `qgtk3`; sem ele o plugin é ignorado), libdbus, libpng/jpeg/zlib.
-Empacotados: Qt 6.8.3 (o sistema só tem 6.4.2 e o projeto exige ≥ 6.6), ICU 73 (que o Qt 6.8 oficial pede), libfm-qt6 17.0.0 patched e `libmenu-cache.so.3` (não existe no sistema).
-
-## Tamanho e tempo (medidos aqui)
-
-- Build RelWithDebInfo completo (overlay libfm-qt + app + testes), `-j2`: ≈9 min de relógio.
-- Prefixo: ≈75 MiB de runtime + 54 MiB de símbolos em `lib/debug` (maiores: `libicudata` 31 MiB, Qt Gui 11 MiB, Widgets 8 MiB, Core 7 MiB). Dá para apagar `lib/debug` sem efeito além de perder símbolos.
-- Montagem do prefixo: ≈1 s. Início do app: sem `uv`, sem `.deps/env.sh`, sem verificação de overlay (`check-private-libfm-runtime.py` ficou só no `scripts/run.sh` de desenvolvimento).
-
-## Limites conhecidos (registrados, não escondidos)
-
-1. **Crash ao abrir arquivo sem aplicativo / "Abrir com → outro" (D-02) NÃO está resolvido por este pacote**: o `libmenu-cache.so.3` empacotado procura `/usr/lib/menu-cache/menu-cached` (caminho fixo na biblioteca), que não existe no host. Correção real exige instalar `libmenu-cache3` + `menu-cached` do sistema (`sudo apt install libmenu-cache3`) ou mudar o código para não chamar `menu_cache_*`. É código C++ de outra frente.
-2. **Traduções/dados da libfm-qt (corrigido na w20)**: a libfm-qt de upstream grava no binário o caminho absoluto do prefixo de INSTALAÇÃO do build (`LIBFM_QT_DATA_DIR`) e lê dele `terminals.list`, `archivers.list` e `translations/`; uma libfm privada construída numa worktree perdia as listas de terminais/arquivadores e as traduções da libfm assim que essa worktree era removida (medido por `strings` e `strace`). O patch `patches/libfm-qt/0005-runtime-data-dir.patch` resolve o diretório **em tempo de execução, a partir de onde está a `libfm-qt6.so` carregada** (`<dir da .so>/../share/libfm-qt6`: o overlay `<prefixo>/lib` + `<prefixo>/share/libfm-qt6`, e o prefixo portátil, onde `portable_prefix.py` copia os dados); o caminho compilado virou só o fallback de sistema `/usr/share/libfm-qt6`. O overlay também é construído com `-ffile-prefix-map`: nenhum caminho de fonte/build/worktree fica na `.so`. `scripts/fidelity/check-private-libfm-runtime.py` (chamado por `scripts/run.sh`) **reprova** uma `.so` que traga caminho de host (`/home/...`) fora do pacote, e os testes `libfm-data-dir` (uma cópia da `.so` em outro lugar lê os dados da própria cópia) e `private-libfm-embedded-paths` o guardam. Instalação **autocontida** = `<worktree>/.state/install` (app + `share/explorerqt`) + `<worktree>/.state/libfm-overlay-prefix` (`lib/` + `share/libfm-qt6`), sem depender de nenhuma outra worktree: copiar/renomear o overlay para outro lugar não exige reconstruir. As traduções do próprio app já vêm de `applicationDirPath()/../share/explorerqt/translations`.
-3. Wayland não testado (plugin `libqwayland*` não é empacotado; só xcb). O montador e a verificação **falham** se `plugins/platforms/libqxcb.so` faltar ou tiver dependência sem resolver (`ldd` sob `env -i`). A prova automática roda `offscreen`; a execução xcb de verdade é `scripts/verify-xcb.sh PREFIXO :N` num Xephyr próprio (NÃO executado nesta rodada; fica para o coordenador).
-4. glib do sistema < 2.80 não testado; Qt/ICU empacotados somam ≈45 MiB.
-
-## Pacote `.deb` (experimental, só inspecionado — nunca instalado)
+To build the `.deb` yourself from an existing build:
 
 ```bash
 ./scripts/make-deb.sh --prefix "$HOME/.local/opt/explorerqt" --out .state/deb [--without-debug]
 ```
 
-Gera `explorerqt_0.1.0_amd64.deb` (≈53 MiB com símbolos; campo `Version: 1:0.1.0`, ver «Versão do pacote» abaixo) com o prefixo em `/opt/explorerqt/`, link `/usr/bin/explorerqt`, `.desktop` com `Exec=/opt/explorerqt/bin/...` e o ícone em `/usr/share/icons`. `Depends:` explícito (inclui `libopengl0`, exigido por `libfm-qt6` via `libOpenGL.so.0`, e `libgssapi-krb5-2`, exigido por `libQt6Network`; `Recommends`: GTK3, `libjpeg-turbo8`, `gvfs`), alvo **Ubuntu 24.04 / Linux Mint 22** (`libglib2.0-0t64` é nome de 24.04/Debian 13), com todos os nomes conferidos contra `apt-cache policy` (o teste `DebPackage.test_every_depends_name_exists` falha para nome inexistente — um Depends anterior apontava para um pacote inexistente no 24.04; o daemon vem de `libmenu-cache-bin`, que `libmenu-cache3` já puxa). Os pisos de `libc6` e `libstdc++6` são **derivados dos símbolos `GLIBC_*`/`GLIBCXX_*` indefinidos dos ELF** (`scripts/elf_requirements.py`: neste build `libc6 >= 2.38`, `libstdc++6 >= 13.2`), não escritos à mão, porque as bibliotecas privadas não são conhecidas pelo dpkg (SHLIBDEPS não serve). O pacote leva os textos de licença em `/usr/share/doc/explorerqt/` (GPL-2 do app, LGPL-2.1 da libfm-qt, **LGPL-3/GPL-3 do Qt**, ICU, `THIRD_PARTY_NOTICES.md`) e um `copyright` no formato Debian; `make-deb.sh` e o montador **recusam** gerar sem esses arquivos. Sem scripts de manutenção: nada de `update-alternatives`, MIME default ou autostart. Testado por `dpkg-deb -I/-c` e pelo teste `DebPackage` (sem instalar; instalar exige root). O `.deb` **não** leva o `libmenu-cache.so.3` empacotado (confirmado com `strings`: ele procura o caminho fixo `/usr/lib/menu-cache/menu-cached`); usa o `libmenu-cache3` + `menu-cached` do sistema, que é o que deveria corrigir D-02. **Não verificado** (precisa instalar o `.deb` como root): se o `menu-cached` do pacote do Ubuntu fica em `/usr/lib/x86_64-linux-gnu/menu-cache/`, a lib do sistema (compilada para o multiarch) o acha, mas isso não foi exercitado aqui.
+(about 53 MiB with debug symbols). `Depends:` is explicit and checked by `tests/deb_completeness.py` against the ELF files; the `libc6` and `libstdc++6` floors are derived from the symbols the binaries need (`scripts/elf_requirements.py`). The `.deb` does not carry its own `libmenu-cache`; it uses the system `libmenu-cache3` and its daemon.
 
-**Versão do pacote (autoridade única).** `EXPLORERQT_VERSION` em `CMakeLists.txt` (hoje `0.1.0`) é a única fonte: o Sobre, `--version`, a man page (`explorerqt.1.in`) e o `.deb` derivam dela; `scripts/make-deb.sh` lê essa linha, não há versão escrita à mão. No Debian o `-` inicia a *revisão*, e `0.1.0-preview.1` ficaria **acima** de `0.1.0`; por isso o pacote usa o til (`0.1.0~preview.1`, que ordena **antes** de `0.1.0`, conferido com `dpkg --compare-versions`). O Sobre e `--version` mostram `0.1.0`; uma pré-versão como `0.1.0-preview.1` viraria `0.1.0~preview.1` no pacote. O nome do arquivo não leva a época; o campo `Version:` leva a época `1:`: versões anteriores deste script geravam `2.4.1+win11explorer1`, e sem época `0.1.0` seria considerado *mais antigo* e o `apt`/`dpkg` recusaria (ou rebaixaria) a atualização de quem já instalou esse pacote. A época é permanente: não a remova nas próximas versões. `--version V` ainda força um valor (aceita `época:` opcional). O pacote **não foi instalado** aqui; só `dpkg-deb -f` e `dpkg --compare-versions` foram exercitados (`tests/test_user_packaging.py`, classe `VersionAuthority`).
+## Build requirements (the machine that assembles the prefix)
 
-## Licenças e avisos (redistribuição)
+- A finished `./scripts/build.sh RelWithDebInfo` (see [BUILDING.md](BUILDING.md)).
+- `python3`, `ldd`, `readelf`, `objdump`, `objcopy`, `strip` (binutils), `dpkg-deb` (only for the `.deb`), `desktop-file-utils` (`update-desktop-database`, `desktop-file-validate`); `unshare` (util-linux) and `strace` are optional and used by the relocation proof.
+- **`patchelf`**: the assembler uses the system `patchelf` if it is in `/usr/bin` or `/bin` (the caller's `PATH` is not consulted; `sudo apt install patchelf`; Ubuntu 24.04 / Mint 22 ship 0.18.0) and records its path, version and sha256 in `BUNDLED.txt`. Without it, it installs the pinned `patchelf==0.19.3.0` (manylinux x86_64 wheel, hash-checked via `uv pip install --require-hashes -r scripts/requirements-packaging.txt`) into `.state/tools/`; that needs `uv` and the network the first time. Offline: install patchelf with apt, or copy a verified binary to `.state/tools/patchelf-0.19.3.0/bin/patchelf`. Nothing is downloaded when the application runs.
 
-O prefixo e o `.deb` redistribuem Qt 6.8.3 (LGPL-3.0/GPL-3.0), ICU 73.2 (licença Unicode/ICU), libfm-qt patched (LGPL-2.1+) e, no prefixo de usuário, `libmenu-cache.so.3` (GPL/LGPL). Em `share/doc/explorerqt/` (prefixo) e `/usr/share/doc/explorerqt/` (`.deb`): `LICENSE`, `LICENSE.libfm-qt.LGPL-2.1`, `LICENSE.Qt-LGPL-3.0`, `LICENSE.Qt-GPL-3.0`, `LICENSE.ICU`, `LICENSE.Qt-translations-BSD-3-Clause` (aviso BSD-3 dos catálogos `qtbase_*.qm`, que o prefixo e o `.deb` levam em `share/explorerqt/translations`, junto com os `libfm-qt_*.qm` LGPL-2.1+ e os `pcmanfm-qt_*.qm`), `THIRD_PARTY_NOTICES.md` (componentes, versões, URL do código-fonte do Qt, oferta de código-fonte e **nota de substituição/relink**: as libs são `.so` trocáveis em `lib/`). Os textos do Qt vêm de `.deps/Qt/6.8.3/gcc_64` quando existirem (o SDK atual não traz `LICENSES/`, então vêm de `/usr/share/common-licenses`); sem nenhuma das duas fontes o montador falha. `LICENSE.ICU` é o `icu4c/LICENSE` **upstream da tag `release-73-2`** (`unicode-org/icu`; 25 505 bytes, sha256 `f3005e19…5416` fixado em `scripts/pkg_licenses.py` e no teste; o montador recusa outro texto), que inclui as notas BSD dos dicionários Lao/Burmese e do Google double-conversion. `debian-copyright` tem `Files: *` e stanzas `License:` autônomas. Os binários do Qt/ICU são os oficiais, mudando só o RPATH (patchelf); o Qt embute código de terceiros próprio (ver o fonte do Qt). Uso pessoal local não exige nada disso; distribuir o `.deb`/prefixo a terceiros exige. Não verificado juridicamente.
+## Per-user prefix step by step
 
-## Não feito nesta rodada
+```bash
+# 1) optimized build (RelWithDebInfo; the libfm-qt overlay is optimized too)
+./scripts/build.sh RelWithDebInfo
+# 2) assemble the prefix (writes ONLY into the chosen prefix; about 1 s)
+./scripts/make-portable-prefix.sh --prefix "$HOME/.local/opt/explorerqt"
+# 3) prove the prefix is relocatable (copies it to a path with spaces/accents, env -i, temporary HOME,
+#    offscreen, a poisoned LD_LIBRARY_PATH, the dev tree AND the original prefix hidden by tmpfs in a
+#    `unshare -rm` mount namespace; any sight of the original prefix in maps/LD_DEBUG/strace fails)
+./scripts/verify-relocation.py "$HOME/.local/opt/explorerqt"
+#    optional real xcb run (the caller starts its own Xephyr; the script refuses :0/:1 and checks the
+#    socket owners):
+./scripts/verify-xcb.sh "$HOME/.local/opt/explorerqt" :27
+# 4) user shortcut (idempotent; --dry-run shows what it would do; --uninstall removes it)
+./scripts/install-user.sh --prefix "$HOME/.local/opt/explorerqt" --dry-run
+./scripts/install-user.sh --prefix "$HOME/.local/opt/explorerqt"
+```
 
-A lista de `Depends` continua escrita à mão (+ pisos derivados de ELF), mas agora é **conferida** por `tests/deb_completeness.py` (NEEDED dos ELF do .deb → `ldconfig` → `dpkg -S` → pacote, que tem de estar em `Depends` ou no fecho de `apt-cache depends --recurse`; plugins opcionais — tema GTK, imageformats, tls — podem estar em `Recommends`); instalação real do `.deb` em contêiner/VM; execução xcb real (`verify-xcb.sh`; com `VERIFY_XCB_OWNER_CHECK_ONLY` — gancho de teste — ele só confere o dono do socket, imprime `OWNER-CHECK-ONLY (no app run)` e sai com código 3, nunca 0; recusa também um socket abstrato cujo dono não aparece no `ss`); no teste de completude, em CI (`CI` ou `WIN11_REQUIRE_BUILD_TREE`) falta de árvore de build ou de patchelf (popule `.state/tools` ou `sudo apt install patchelf`) é FALHA, fora do CI é skip com o motivo; correção das traduções/dados por caminho absoluto (código C++).
+`install-user.sh` creates exactly three files: `~/.local/bin/explorerqt` (a link to the prefix wrapper), `~/.local/share/applications/explorerqt.desktop` (a real file with an absolute, quoted and escaped `Exec=`) and `~/.local/share/icons/hicolor/scalable/apps/explorerqt.svg`. It refuses to overwrite files that are not its own, validates everything before writing, and `--uninstall` removes only what it recognizes. It runs only `update-desktop-database -q ~/.local/share/applications` (`--no-desktop-db` skips it), which GLib/GTK need to list the app in "Open with". It never runs `xdg-mime` and never touches `mimeapps.list`, autostart or your session's file manager. The desktop entry declares `MimeType=inode/directory;` only so the app appears in "Open with"; it does **not** become the default. If `mimeapps.list` has no explicit default, the order of the cache may elect this app for `inode/directory`; check your desktop's default after installing. There is a "New window" action (`-n`).
+
+**Updating** = repeat steps 1-2. `make-portable-prefix.sh` assembles the new prefix in a sibling directory (`.<name>.new.<pid>`), self-verifies it, and only then swaps it in with `rename` (the old one becomes `.<name>.prev` and is removed at the end); if any step fails, the prefix in use stays intact. **Close the app before updating**: the old prefix is deleted at the end and a running instance would lose the plugins and translations it loads on demand. **Swap window**: the swap is two consecutive `rename` calls, so for a few milliseconds the prefix path does not exist; if the process is killed exactly then (SIGKILL, power loss), only `.<name>.prev` (and `.<name>.new.<pid>`) exist. **Recovery**: `mv .<name>.prev <name>` (back to the previous prefix) or `mv .<name>.new.<pid> <name>` (if the self-verification had already passed); the next `make-portable-prefix.sh` also reverts an orphan `.prev` by itself and removes `.new.<pid>` of dead processes. A `.prev` is deleted only if it carries a valid `.explorerqt-prefix` marker. The script replaces only a directory with a valid marker, resolves the destination physically (symlinks) and refuses a destination in or containing `.deps`, `.state`, `.git`, the repository, the install dir or the overlay.
+
+## Prefix layout
+
+```
+bin/explorerqt        sh wrapper (finds itself, strips QT_PLUGIN_PATH/QT_QPA_PLATFORM_PLUGIN_PATH, runs libexec/ with -style Fusion)
+libexec/explorerqt    ELF (DT_RPATH $ORIGIN/../lib) + qt.conf (Prefix=.., Plugins=plugins, Libraries=lib)
+lib/                  private libfm-qt6 (overlay with cooperative pause; its data in share/libfm-qt6 next to lib/), Qt 6.8.3
+                      (Core DBus Gui Network Svg Widgets XcbQpa), ICU 73, libmenu-cache.so.3 (user prefix only), all with DT_RPATH $ORIGIN
+lib/debug/*.debug     separate symbols (binaries are stripped with .gnu_debuglink)
+plugins/              platforms (xcb, offscreen, minimal), xcbglintegrations, platformthemes (gtk3, xdg-portal), imageformats, iconengines, tls, platforminputcontexts
+share/                desktop template, icon, translations, licenses, BUNDLED.txt (exact list of bundled vs system libraries)
+```
+
+`lib/debug` is not a default gdb path: use `set debug-file-directory <prefix>/lib/debug` (and `set substitute-path` if needed). You can delete `lib/debug` with no effect other than losing symbols.
+
+No `LD_LIBRARY_PATH`, `QT_PLUGIN_PATH` or `QT_STYLE_OVERRIDE` is exported: the bundled libraries are found through **DT_RPATH** (`patchelf --force-rpath`, which beats an inherited `LD_LIBRARY_PATH`) and `qt.conf`. Limit: an `LD_LIBRARY_PATH` with a development glib/sysroot can still shadow system libraries that are NOT bundled (measured: 6 libraries; `verify-relocation.py` records them). The wrapper strips the two Qt plugin variables so the bundled Qt 6.8 never loads plugins of another Qt; programs the explorer launches do not inherit any variable of the app (proven by `verify-relocation.py`, which starts the app with a poisoned environment and reads `/proc/<pid>/environ`).
+
+## First run after the rename: settings migration
+
+Earlier builds were called `win11-explorer-qt`. The package, binary (`explorerqt`), desktop entry (`explorerqt.desktop`), window class (`StartupWMClass=explorerqt`), D-Bus name (`org.grekto.ExplorerQt`) and data folders changed; **an old installation, if present, is not touched** (both can coexist; remove the old one whenever you like: `apt remove win11-explorer-qt`, or `install-user.sh --uninstall` from the old prefix).
+
+On the **first run** of `explorerqt`, if `~/.config/explorerqt` does not exist and `~/.config/win11-explorer-qt` does, the old contents (all profiles, and `Grekto/win11-explorer-qt/transfer-dialog.conf`) are **copied** to `~/.config/explorerqt`; likewise `~/.local/share/Grekto/win11-explorer-qt` (the cache of already downloaded Windows icons) becomes `~/.local/share/explorerqt`. Rules: it never moves, changes or deletes the old data; never overwrites; does not follow symlinks; keeps each file's permissions (`home.conf` stays 0600); copies into a temporary sibling and renames it at the end (a crash never leaves a half-made folder); it is idempotent. Thumbnail and menu-icon caches in `~/.cache` are rebuilt, not copied. Code: `pcmanfm/explorerlegacymigration.*`; test: CTest `legacy-migration`.
+
+## Icons: Fluent (default) and Windows (optional)
+
+The package carries only the **Fluent** icons (MIT). The "Windows" theme in Preferences downloads, **onto the user's computer and only after a notice the user accepts**, about 40 `.ico` files from the third-party repository HaydenReeve/WindowsIcons (HTTPS, pinned commit, sha256 of each file checked) into `~/.local/share/explorerqt/icons-windows`. No Windows icon is part of the package, and "Remove downloaded icons" (or deleting that folder) returns to Fluent. The network is used only for this download (no telemetry); HTTPS uses the system OpenSSL through the prefix's `plugins/tls`. Details and notices: `docs/fidelity/icon-themes.md` and `packaging/THIRD_PARTY_NOTICES.md`.
+
+## Licenses and notices (redistribution)
+
+The prefix and the `.deb` redistribute Qt 6.8.3 (LGPL-3.0/GPL-3.0), ICU 73.2, a patched libfm-qt (LGPL-2.1+) and, in the user prefix, `libmenu-cache.so.3`. The license texts, `THIRD_PARTY_NOTICES.md` (components, versions, the Qt source URL, the source offer and the **replace/relink note**: the libraries are replaceable `.so` files in `lib/`) are installed under `share/doc/explorerqt/` (prefix) and `/usr/share/doc/explorerqt/` (`.deb`); the assembler and `make-deb.sh` refuse to run without them. The Qt and ICU binaries are the official ones with only the RPATH changed by patchelf.
+
+## What comes from the system
+
+Resolved by the host loader (full list in `share/explorerqt/BUNDLED.txt`): glibc 2.39 or newer (built on Linux Mint 22 / Ubuntu 24.04), libstdc++/libgcc, **GLib/GIO/GObject 2.80** (older versions are untested), libxkbcommon, libxcb-* (including `libxcb-cursor0`, which Qt 6.5+ needs for xcb), X11/GL/EGL, fontconfig/freetype/harfbuzz, GTK3 (only for the `qgtk3` theme plugin), libdbus, libpng/jpeg/zlib. Bundled: Qt 6.8.3 (the system has only 6.4.2 and the project needs 6.6 or newer), ICU 73, the patched libfm-qt6 and, in the user prefix only, `libmenu-cache.so.3`.
+
+Size: the prefix is about 75 MiB of runtime plus 54 MiB of symbols in `lib/debug`.
+
+## Known limits
+
+1. Opening a file with no associated application ("Open with > other") depends on `libmenu-cache3` and its `menu-cached` daemon: the library bundled in the **user prefix** looks for the fixed path `/usr/lib/menu-cache/menu-cached`, which does not exist on the host. Install the system package (`sudo apt install libmenu-cache3`). The `.deb` uses the system library; whether the daemon is found on a clean Ubuntu install has not been exercised.
+2. libfm-qt data (terminals, archivers, translations) is resolved at run time from where the loaded `libfm-qt6.so` is (`patches/libfm-qt/0005-runtime-data-dir.patch`), so a prefix can be copied or renamed without rebuilding.
+3. Wayland is untested (the Wayland platform plugin is not bundled; only xcb). The assembler and the check fail if `plugins/platforms/libqxcb.so` is missing or has an unresolved dependency. The automatic proof runs `offscreen`; a real xcb run is `scripts/verify-xcb.sh PREFIX :N` in your own Xephyr.
+4. A system glib older than 2.80 is untested. The bundled Qt and ICU add about 45 MiB.

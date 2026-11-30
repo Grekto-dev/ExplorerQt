@@ -1,27 +1,19 @@
 ---
 name: Feature request
-about: Suggest an idea for PcManFm-qt
-title: "[Feature request]"
-labels: ''
+about: Suggest an idea for ExplorerQt
+title: '[Feature request] '
+labels: enhancement
 assignees: ''
 
 ---
 
 **Is your feature request related to a problem? Please describe.**
-<!-- A clear and concise description of what the problem is.                -->
-<!-- Example: I'm always frustrated when [...]                              -->
+<!-- A clear and concise description of the problem. -->
 
-**Describe the solution you'd like**
-<!-- A clear and concise description of what you want to happen, tell us    -->
-<!-- how it should work, explain the difference from current behavior.      -->
-<!-- A screenshot might help.                                               -->
+**Describe the solution you would like**
+<!-- What should happen, and how it differs from the current behavior. A screenshot may help. -->
 
-**Describe eventual alternatives you've considered**
-<!-- A clear and concise description of any alternative solutions or        -->
-<!-- features you've considered.                                            -->
+**Alternatives you have considered**
 
-##### Context
-<!-- How has this issue affected you? What are you trying to accomplish?    -->
-<!-- Providing context helps us come up with a solution that is most        -->
-<!-- useful in the real world                                               -->
-
+**Context**
+<!-- What are you trying to accomplish? -->

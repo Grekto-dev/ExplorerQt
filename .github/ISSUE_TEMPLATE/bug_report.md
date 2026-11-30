@@ -1,48 +1,29 @@
 ---
 name: Bug report
-about: Create a report to help improve PcManFm-qt
+about: Report something that does not work in ExplorerQt
 title: ''
-labels: ''
+labels: bug
 assignees: ''
 
 ---
 
-<!--- BEFORE FILLING OUT THIS REPORT FORM:                                 --->
-<!--- Dear users of stable and LTS (Long Term Service) distributions:      --->
-<!--- Please do NOT file bugs against outdated versions of PcManFm-qt,       --->
-<!--- which such distributions likely use; instead, use your   --->
-<!--- distribution's bugtracker.                                           --->
+<!-- Security problem? Do not file it here: see SECURITY.md. -->
 
-<!--- Provide a general summary of the issue in the title above. You       --->
-<!--- should not delete relevant sections and/or questions in your report  --->
+##### Expected behavior
+<!-- What should happen. -->
 
-##### Expected Behavior
-<!--- Tell us what should happen                                            -->
+##### Current behavior
+<!-- What happens instead. A screenshot helps. -->
 
-##### Current Behavior
-<!--- Tell us what happens instead of the expected behaviour.               -->
-
-##### Possible Solution
-<!--- Not obligatory, but suggest a fix/reason for the bug.                --->
-
-##### Steps to Reproduce (for bugs)
-<!--- Provide a link to a live example, or an unambiguous set of steps to  --->
-<!--- reproduce this bug. Include code to reproduce, if relevant           --->
+##### Steps to reproduce
 1.
 2.
 3.
-4.
 
-##### Context
-<!--- How has this issue affected you? What are you trying to accomplish?  --->
-<!--- Providing context helps us come up with a solution that is most      --->
-<!--- useful in the real world                                             --->
-
-##### System Information
-<!--- Include as many relevant details about the system you experienced    --->
-<!--- the bug in                                                           --->
-* PcManFm-qt version:
-* Distribution & Version:
-* Qt Version:
-* liblxqt Version:
-
+##### System information
+* ExplorerQt version (`explorerqt --version`):
+* Installed from (.deb / per-user prefix / built from source):
+* Distribution and version:
+* Display server (X11 / Wayland; Wayland is untested):
+* Theme (light / dark) and icon theme (Fluent / Windows):
+* Language (translations are machine-generated; for a wrong translation, name the locale and the text):
