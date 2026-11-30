@@ -72,6 +72,8 @@
 #include <QStyleHints>
 #include <QGuiApplication>
 #include "xdgdir.h"
+#include "explorermemtrim.h"
+#include "explorerasyncsave.h"
 #include "connectserverdialog.h"
 
 #include <X11/Xlib.h>
@@ -86,9 +88,10 @@ static const char* serviceName = "org.grekto.ExplorerQt";
 static const char* ifaceName = "org.grekto.ExplorerQt.Application";
 
 int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget, QStyleHintReturn* returnData) const {
-    Application* app = static_cast<Application*>(qApp);
+    // w28 (UBSan F4): the style is also used under a plain QApplication (tests): qApp is not always an Application
+    Application* app = qobject_cast<Application*>(qApp);
     if(hint == QStyle::SH_ItemView_ActivateItemOnSingleClick) {
-        if (app->settings().singleClick()) {
+        if (app && app->settings().singleClick()) {
             return true;
         }
         // follow the style
@@ -439,6 +442,7 @@ bool Application::parseCommandLineArgs() {
 }
 
 void Application::init() {
+    ExplorerMemTrim::installIdleHook();   // w28 (A2): the heap is trimmed once, shortly after the application stops being the active one
     ::qInitResources_explorer_icons();
     ::qInitResources_fluent_icons();
     // Fluent UI System Icons (MIT) as theme and fallback, set before any view exists and only for this process
@@ -537,7 +541,9 @@ void Application::onUserDirsChanged() {
 void Application::onAboutToQuit() {
     qDebug("aboutToQuit");
 
+    ExplorerAsyncSave::waitIdle();   // w28 (B6): a deferred write of the debounce is on disk before the final (synchronous) one
     settings_.save();
+    ExplorerAsyncSave::shutdown();
 }
 
 // D-11: settings were only written in aboutToQuit, so a crash lost window size/tabs.
@@ -554,7 +560,7 @@ void Application::scheduleSettingsSave() {
 }
 
 void Application::saveSettingsNow() {
-    settings_.save();
+    settings_.saveDeferred();   // w28 (B6): no fdatasync wait on the GUI thread (flushed at quit, see onAboutToQuit)
 }
 
 void Application::cleanPerFolderConfig() {

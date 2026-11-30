@@ -1,5 +1,7 @@
 # Linha de base de desempenho (w26) — Debug instalado × Release
 
+> **w28:** a seção 8 abaixo traz a coluna "depois" (Debug do w28 × Debug instalado). As seções 0–7 são a medição original do w26.
+
 Fase **só de medição**: nenhum código de produção foi alterado. Commit medido: `phase8/int 33cee270` (instalado em `p8-int/.state/install`, sha256 `124f054b…`).
 Como reproduzir cada medição: `tools/perf/README.md`. Dados brutos (CSV/JSON/logs/perfis): `.state/p8/w26-perf/` (não versionado; os números abaixo são cópias).
 
@@ -201,3 +203,38 @@ Por fluxo (Debug | Release completo): tempo até ociosidade, CPU, `execve`/`conn
 * **Perfil do usuário**: só medido no tema Windows a quente (o perfil real tem `IconTheme=windows`); a frio com perfil real e "gvfsd-trash preso" **não** foram medidos (o teste `startup-block` cobre o comportamento e passa no Release).
 * 30 min de ocioso: só 10 min medidos (o app foi encerrado por SIGTERM de origem desconhecida entre 10 e 15 min; ver `findings.md`).
 * Parede em máquina compartilhada: p90 de abertura tem ruído (outliers de 1–3 s com load > 12).
+
+## 8. Depois da w28 (`phase8/w28-perf`) — mesmos scripts de `tools/perf`, mesma máquina
+
+**Como foi medido.** "Antes" = o app instalado (`phase8/int 79d8a4cc`, Debug, sha256 `446eda7d…`, overlay libfm 0001..0005, `937343cf…`). "Depois" = o build Debug desta árvore (`.state/build-fluent`) com o overlay local reconstruído com o patch `0006` (`libfm-qt6.so.17.0.0` `cf42ce06…`). Cada binário rodou a cadeia `startup.py` (5 repetições, mediana), `workload.py`, `mem.py`, `idle.py` e `iotrace.py` num Xephyr/dbus privado.
+
+**Ressalva de carga (importante).** O "antes" rodou com **load average 12–16** e o "depois" com **load ≈ 5** (outros agentes na máquina). A CPU consumida (`cpu_s`) é menos sensível que o tempo de parede, mas **parte da diferença do arranque e dos cenários curtos vem da carga**; os ganhos de ordem de grandeza (abrir 50 000, Compactos, rolar, ordenar) são grandes demais para isso. No w26 o mesmo cenário "abrir 50 000" deu 40,1 s no Debug (load menor); no "antes" desta rodada deu 73,7 s (load maior). Os dois números aparecem abaixo. O workload foi rodado **uma vez** por binário (não 5×); só o Release do B1 teve 5 repetições.
+
+| métrica (Debug) | antes (instalado) | depois (w28) | itens |
+|---|---|---|---|
+| Arranque Fluent, quente, `t_map` / `t_list` / CPU (mediana de 5) | 0,344 / 0,385 s / 0,30 s (load 15,8) | 0,184 / 0,223 s / 0,18 s (load 5,1) | A5, A6, B5 (+ carga) |
+| Arranque tema Windows, quente, `t_list` / CPU | 0,420 s / 0,28 s | 0,218 s / 0,17 s | B5, A6 (+ carga) |
+| Abrir pasta de 50 000 (CPU) | **73,7 s** (w26: 40,1 s) | **1,87 s** | B1 (+ A4) |
+| Trocar para Compactos (CPU) | 56,9 s (w26: 34,2 s) | 1,53 s | B1 |
+| Trocar para Detalhes (CPU) | 12,9 s | 6,33 s | A4 |
+| Rolar 200 cliques, Detalhes (CPU) | 4,54 s | 0,79 s | A4 |
+| Rolar 200 cliques, Ícones (CPU) | 1,56 s | 0,15 s | carga / B1 |
+| Ordenar 50 000: nome / tamanho / tipo / data (CPU) | 4,1 / 3,8 / 4,8 / 4,2 s | 0,49 / 0,31 / 0,82 / 0,38 s | A4, A5 |
+| Selecionar tudo (CPU) | 0,30 s | 0,19 s | — |
+| Redimensionar ×20 (CPU) | 0,68 s | 0,41 s | A6 |
+| Abrir 2 000 imagens, Detalhes (CPU) | 3,27 s | 0,48 s | A4 (ver nota) |
+| `iotrace`: abrir 2 000 imagens | 38 988 `open`, 4,07 s de CPU | 4 084 `open`, 0,39 s | A4 (ver nota) |
+| `iotrace`: `fdatasync` lento na thread da GUI (Este Computador, Rede) | 16 ms + 10 ms em cada | **nenhum** | B6 |
+| RSS recém-aberto | 70,2 MB | 71,2 MB | = |
+| RSS com 50 000 entradas | 286,6 MB | 285,9 MB | = |
+| RSS depois de sair da pasta grande e fechar as abas | 279 MB (82 MB só após `malloc_trim` manual) | **86 MB** (sem intervenção) | A2 |
+| Wake-ups em repouso: focada / minimizada / outra área de trabalho | 5,4 / 5,0 / 5,0 por s | **0,5 / 0,2 / 0,1 por s** | A3 |
+| Wake-ups com a barra de endereço em edição (cursor piscando) | 10,2 /s | 6,0 /s | A3 |
+| Threads em repouso | 6 | 7 (thread escritora do B6) | B6 |
+
+**Notas.**
+* **A4 e as miniaturas**: com linhas de altura uniforme o `QTreeView` não pergunta o tamanho de **todas** as linhas e por isso não pede miniaturas de todas as 2 000 imagens ao abrir em Detalhes (2 001 arquivos no cache de miniaturas antes, 19 depois). Elas são geradas quando a vista de Miniaturas as mostra/rola (`scroll-200-thumbs`: 0,00 → 0,36 s de CPU). O resultado visível é o mesmo; o trabalho de fundo desnecessário sumiu.
+* **B1 em Release (libfm Release com o patch 0006)**: abrir 50 000 deu, em 5 repetições, CPU 1,47 / 1,56 / 1,58 / 1,64 / 1,64 s (mediana **1,58 s**); Compactos 1,27 s; Detalhes 5,04 s; ordenar por nome 0,31 s. O w26 mediu 9,6 s no Release completo **sem** o patch. **O ganho do B1 em Release NÃO foi isolado**: o binário Release antigo não roda contra o overlay novo (o layout de `FolderModel` mudou) e não foi reconstruído um Release sem o patch; a comparação 9,6 s → 1,58 s mistura B1, A4 e a carga da época.
+* **PSS** do app recém-aberto (38 → 57 MB) não é comparável: o instalado compartilha páginas com outras instâncias abertas na máquina.
+* Trocar para Detalhes numa pasta de 50 000 continua em ~5–6 s: é o custo de construir as 50 000 linhas (B4, adiado).
+* Dados brutos: `.state/p8/w28-perf/` (não versionado).

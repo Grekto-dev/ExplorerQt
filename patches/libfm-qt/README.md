@@ -1,9 +1,9 @@
 # libfm-qt progress-dialog seam overlay
 
 - Upstream: libfm-qt 2.4.0, Git revision `4294f29ed314388f1f6d051ae0128320354e417a`.
-- Patch: `0001-opt-in-progress-dialog.patch`, `0002-cooperative-local-copy-pause.patch` and `0003-file-operation-data-safety.patch`, `0004-places-trash-async.patch` and `0005-runtime-data-dir.patch` (unified diffs against `src/`; apply in order).
+- Patch: `0001-opt-in-progress-dialog.patch`, `0002-cooperative-local-copy-pause.patch` and `0003-file-operation-data-safety.patch`, `0004-places-trash-async.patch`, `0005-runtime-data-dir.patch` and `0006-foldermodel-hash-index.patch` (unified diffs against `src/`; apply in order).
 - License: LGPL-2.1-or-later; unmodified upstream text is `LICENSE.LGPL-2.1` (SHA-256 `b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d`). Modified upstream files retain their original copyright/license notices. See the upstream checkout for AUTHORS and remaining notices.
-- No SDK source or installed files are patched in place. `scripts/fidelity/build-libfm-overlay.sh` validates origin revision and hashes, copies to ignored `.state/overlay-source`, applies the five patches, then builds/installs under `.state/libfm-overlay-*`.
+- No SDK source or installed files are patched in place. `scripts/fidelity/build-libfm-overlay.sh` validates origin revision and hashes, copies to ignored `.state/overlay-source`, applies the six patches, then builds/installs under `.state/libfm-overlay-*`.
 - Patch 0002 keeps the pause/cancel gate in a `std::shared_ptr` that `Job::requestCancellation()` retains (together with the `GCancellable`) BEFORE waking the worker, so a QThreadPool autoDelete Job destroyed mid-call is never touched afterwards. The caller must still keep the Job alive until the call is entered. Regression: `tests/transfer/tst_job_cancel_lifetime.cpp` (needs `MALLOC_PERTURB_` and `GLIBC_TUNABLES=glibc.malloc.tcache_count=0`; CTest sets both).
 - Patch 0002 adds checkpoint-based pause only for a single native regular-file COPY using `g_file_copy()` progress callbacks; it does not cover MOVE/LINK, directories, remote providers, or other job types. `LIBFM_QT_COOPERATIVE_COPY_PAUSE_API` is the compile-time capability/API marker. The overlay changes ABI: rebuild the application and any binary consumers against it; do not combine its headers with the SDK library.
 
@@ -43,4 +43,11 @@ da601e59469176578f9385e8ae5d4d4edbca2aca1ba045b5b67f691876137fc7  src/core/termi
 709c40dd6cf13478c770442960b2c6224ed01bc59eadaf3dc488e1da4b0129a8  src/core/archiver.cpp
 14d67a8370cae51bcac32cbe458451e8c3252293caeb7eb876a4192f8035bded  src/libfmqt.cpp
 41d445b8294423cdfa54ea41ff6fe2953130720fe1b87a2db4f203e54f1ded54  src/CMakeLists.txt
+```
+
+Patch 0006 (performance, w28, docs/perf/proposals.md B1; regression: `tests/libfmdata/tst_foldermodelindex.cpp`, CTest `libfm-foldermodel-index`): `Fm::FolderModel::findItemByFileInfo()` scanned the whole item list for every thumbnail that arrived (`onThumbnailLoaded`) and for every changed file (`onFilesChanged`): O(n^2) for a folder of 50 000 files (65 % of the CPU of opening one in a Release build, 86 % in Debug). The model now keeps a hash index `FileInfo* -> row` that answers exactly what the scan answered (the FIRST row whose info is that pointer; nothing for a pointer that is not shown): appended rows are added, a replaced info swaps its key, `removeAll()` empties it, a removed row (the rows behind it move up) drops it and the next lookup rebuilds it in one pass, and a pointer shown twice (never produced by `Fm::Folder`, but not impossible in a virtual folder) switches the index off for that model (the old linear scan) until `removeAll()`. No file is read or written differently and no signal changes; the class gains private members (an ABI change like the other patches: rebuild the application against the overlay).
+
+```text
+0b01584cca6c7f1122686e8a6310d8358dc51ab7b9058f758dd77c1463e534f6  src/foldermodel.h
+561ae4dba62b09271f14e017e582b40449810ae876762ff7e2598f6c35cbdcf5  src/foldermodel.cpp
 ```

@@ -51,6 +51,8 @@ check_hash core/terminal.cpp da601e59469176578f9385e8ae5d4d4edbca2aca1ba045b5b67
 check_hash core/archiver.cpp 709c40dd6cf13478c770442960b2c6224ed01bc59eadaf3dc488e1da4b0129a8
 check_hash libfmqt.cpp 14d67a8370cae51bcac32cbe458451e8c3252293caeb7eb876a4192f8035bded
 check_hash CMakeLists.txt 41d445b8294423cdfa54ea41ff6fe2953130720fe1b87a2db4f203e54f1ded54
+check_hash foldermodel.h 0b01584cca6c7f1122686e8a6310d8358dc51ab7b9058f758dd77c1463e534f6
+check_hash foldermodel.cpp 561ae4dba62b09271f14e017e582b40449810ae876762ff7e2598f6c35cbdcf5
 license_hash="$(git -C "$SDK_SOURCE" show "$EXPECTED_REV:LICENSE" | sha256sum | cut -d' ' -f1)"
 if [[ "$license_hash" != "b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d" ]]; then
     echo "Unexpected upstream license text hash: $license_hash" >&2
@@ -67,6 +69,7 @@ patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0002
 patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0003-file-operation-data-safety.patch"
 patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0004-places-trash-async.patch"
 patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0005-runtime-data-dir.patch"
+patch --directory="$OVERLAY_SOURCE" -p1 --forward < "$ROOT/patches/libfm-qt/0006-foldermodel-hash-index.patch"
 
 # Self-contained binary: no absolute build path (source, build dir, prefix, SDK headers) may stay inside the .so
 # (assert/__FILE__ strings, debug info). The data directory is resolved at run time (patch 0005), never from the

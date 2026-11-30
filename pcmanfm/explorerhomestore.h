@@ -79,7 +79,8 @@ public:
     void clearHistory();
     QDateTime clearedBefore() const { return clearedBefore_; }
 
-    void flush();   // writes now (otherwise a short timer does)
+    void flush();       // hands the write to the settings writer (a short timer does it otherwise); synchronous unless the application enabled the writer
+    void flushNow();    // writes now and returns when the file is on disk (quit, tests)
     QString filePath() const { return path_; }
 
 Q_SIGNALS:
@@ -87,6 +88,15 @@ Q_SIGNALS:
     void privacyChanged();
 
 private:
+    struct Snapshot {
+        bool showRecent = true, showFrequent = true;
+        QStringList favorites, unpinnedKnown;
+        QDateTime clearedBefore;
+        QList<Frequent> frequent;
+        QList<Opened> opened;
+        QHash<QString, QDateTime> removed;
+    };
+    static void writeSnapshot(const QString& path, const Snapshot& snapshot);
     void load();
     void scheduleSave();
     QString path_;

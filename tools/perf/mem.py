@@ -6,7 +6,7 @@
 
 Steps: fresh -> nav50 (50 folders by address bar) -> tabs8 -> home -> big50k (open 50 000 entries; time to stable; Ctrl+A) -> big50k views (icons/thumbs/compact/details; sort click)
        -> img2000 thumbnails (large icons mode) -> closetabs (back to 1 tab) -> malloc_trim (SIGUSR2 of the shim: arena before/after) -> [idle N min].
-CSV: .state/p8/w26-perf/mem-<bin><tag>.csv  (step, rss, pss, anon, private_dirty, hwm, threads, fds, seconds, load). Needs the LD_PRELOAD shim (tools/perf/w26shim.c -> scratch/w26p-shim.so).
+CSV: .state/p8/w26-perf/mem-<bin><tag>.csv  (step, rss, pss, anon, private_dirty, hwm, threads, fds, seconds, load). Needs the LD_PRELOAD shim (tools/perf/w26shim.c -> scratch/w28p-shim.so).
 """
 import sys, os, time, argparse, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

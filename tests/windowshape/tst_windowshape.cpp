@@ -14,6 +14,8 @@
 #include <libfm-qt6/core/folderconfig.h>
 
 #include <QDir>
+#include <QElapsedTimer>
+#include <QResizeEvent>
 #include <QGuiApplication>
 #include <QImage>
 #include <QPainter>
@@ -72,6 +74,35 @@ int leadingRun(const QImage& im, int x0, int y0, int dx, int dy, int limit, int 
 }
 int colorDistance(QRgb a, QRgb b) { return qAbs(qRed(a) - qRed(b)) + qAbs(qGreen(a) - qGreen(b)) + qAbs(qBlue(a) - qBlue(b)); }
 QRgb tokenRgb(const char* hex) { return QColor(QLatin1String(hex)).rgb(); }
+
+// The per-pixel shadow of before w28 (copied verbatim from explorerwindowshape.cpp at 79d8a4cc): the oracle of the row/column version.
+QImage referenceShadow(const QSize& logical, qreal dpr, int margin, int radius) {
+    constexpr qreal kShadowAlpha = 0.45, kShadowTau = 7.0, kShadowOffset = 4.0;
+    const QSize px(qRound(logical.width() * dpr), qRound(logical.height() * dpr));
+    QImage img(px, QImage::Format_ARGB32_Premultiplied);
+    img.fill(Qt::transparent);
+    img.setDevicePixelRatio(dpr);
+    if(margin <= 0) return img;
+    const qreal m = margin * dpr, r = radius * dpr, off = kShadowOffset * dpr;
+    const qreal x0 = m, y0 = m, x1 = px.width() - m, y1 = px.height() - m;
+    const qreal cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 + off, hx = (x1 - x0) / 2, hy = (y1 - y0) / 2;
+    const qreal tail = kShadowAlpha * std::exp(-margin / kShadowTau);
+    const qreal corner = r + 2;
+    for(int y = 0; y < px.height(); ++y) {
+        auto* line = reinterpret_cast<QRgb*>(img.scanLine(y));
+        const bool rowInside = y >= y0 + corner && y < y1 - corner;
+        for(int x = 0; x < px.width(); ++x) {
+            if(rowInside && x >= x0 + corner && x < x1 - corner) { x = int(std::ceil(x1 - corner)) - 1; continue; }   // (ceil: the old floor() looped forever on a fractional edge; the pixels are the same)
+            const bool inFrame = x >= x0 && x < x1 && y >= y0 && y < y1;
+            if(inFrame && !((x < x0 + corner || x >= x1 - corner) && (y < y0 + corner || y >= y1 - corner))) continue;
+            const qreal qx = std::fabs(x + 0.5 - cx) - (hx - r), qy = std::fabs(y + 0.5 - cy) - (hy - r);
+            const qreal sd = std::hypot(std::max(qx, 0.0), std::max(qy, 0.0)) + std::min(std::max(qx, qy), 0.0) - r;
+            const qreal a = std::clamp(kShadowAlpha * std::exp(-std::max(sd, 0.0) / dpr / kShadowTau) - tail, 0.0, kShadowAlpha);
+            line[x] = qRgba(0, 0, 0, int(a * 255 + 0.5));
+        }
+    }
+    return img;
+}
 }  // namespace
 
 class WindowCornersTest : public QObject {
@@ -468,6 +499,58 @@ private Q_SLOTS:
         const QImage shot = shotOf(w.get());
         QCOMPARE(qAlpha(shot.pixel(0, 0)), 0);
         QVERIFY(qAlpha(shot.pixel(qRound((kShadowMargin - 3) * d0), shot.height() / 2)) > 20);
+    }
+
+
+    // ---- w28 A6: the shadow is rebuilt only when its geometry changes, and the faster image is the old image ------------------------
+    void theShadowImageIsByteForByteTheOldPerPixelOne() {
+        const QSize sizes[] = {QSize(400, 300), QSize(1152, 690), QSize(777, 513), QSize(180, 90)};
+        QElapsedTimer clock;
+        qint64 oldNs = 0, newNs = 0;
+        for(const qreal dpr : {1.0, 1.5, 2.0}) {
+            for(const QSize& size : sizes) {
+                for(const int radius : {kRadius, 0}) {
+                    for(const int margin : {kShadowMargin, 0, 9}) {
+                        clock.start();
+                        const QImage ref = referenceShadow(size, dpr, margin, radius);
+                        oldNs += clock.nsecsElapsed();
+                        clock.start();
+                        const QImage now = ExplorerWindowShape::shadowImageForTests(size, dpr, margin, radius);
+                        newNs += clock.nsecsElapsed();
+                        QVERIFY2(ref.size() == now.size() && ref.format() == now.format(), "same image geometry");
+                        QVERIFY2(ref == now, qPrintable(QStringLiteral("shadow differs: %1x%2 dpr %3 margin %4 radius %5").arg(size.width()).arg(size.height()).arg(dpr).arg(margin).arg(radius)));
+                    }
+                }
+            }
+        }
+        qInfo("shadow image build: per-pixel %.1f ms, rows/columns %.1f ms (%.1fx)", oldNs / 1e6, newNs / 1e6, double(oldNs) / double(qMax<qint64>(1, newNs)));
+        QVERIFY(newNs < oldNs);
+    }
+    void aResizeToTheSameSizeOrAStateEventBuildsNoNewShadow() {
+        Chrome env("translucent", "1");
+        auto w = open();
+        auto* shape = ExplorerWindowShapeController::of(w.get());
+        QVERIFY(shape);
+        const int built = shape->shadowBuildCountForTests();
+        QVERIFY(built >= 1);
+        QResizeEvent same(w->size(), w->size());
+        QCoreApplication::sendEvent(w.get(), &same);
+        QWindowStateChangeEvent state(w->windowState());
+        QCoreApplication::sendEvent(w.get(), &state);
+        QEvent style(QEvent::StyleChange);
+        QCoreApplication::sendEvent(w.get(), &style);
+        QTest::qWait(50);
+        QCOMPARE(shape->shadowBuildCountForTests(), built);   // same size, same scale, same margin: the image is kept
+        const QSize old = w->size();
+        w->resize(old + QSize(17, 9));
+        QTest::qWait(80);
+        QCOMPARE(shape->shadowBuildCountForTests(), built + 1);   // a new size: exactly one new image
+        QCOMPARE(shape->shadowImageSizeForTests(), QSize(qRound(w->width() * w->devicePixelRatioF()), qRound(w->height() * w->devicePixelRatioF())));
+        w->resize(old);
+        QTest::qWait(80);
+        QCOMPARE(shape->shadowBuildCountForTests(), built + 2);
+        // the corners still paint right after the mask is no longer rebuilt on every state event
+        verifyCorners(shotOf(w.get()), qRound(kShadowMargin * w->devicePixelRatioF()), w->devicePixelRatioF(), "after same-size events", 120, 200);   // as shadowMarginAndVisibleFrame: the corner square carries the shadow
     }
 
     // ---- two windows (-n): each has its own shape, closing one leaves the other intact

@@ -2,6 +2,29 @@
 
 Build: `.state/build-asan` = Debug + `-fsanitize=address,undefined -fno-omit-frame-pointer` (app, testes e libfm-qt6 do overlay **não** instrumentada: só o app/testes). Nada foi corrigido (fase só de medição). Na rodada de ociosidade de 30 min (`mem.py --idle-min 30`) o app encerrou **sozinho entre 10 e 15 min** (o `app.log` termina em `aboutToQuit`; o app tem manipulador de SIGTERM, `application.cpp:169/1308`; **sem crash/ASan**): provavelmente SIGTERM externo de outro agente (máquina compartilhada), **não confirmado**; ver Lacunas. Reproduzir: `tools/perf/ctest-subset.sh build-asan '<regex>' <out>` e `tools/perf/asan_session.py --bin asan` (README em `tools/perf/`).
 
+## Estado após a w28 (`phase8/w28-perf`)
+
+| achado | status | commit |
+|---|---|---|
+| F1 `sortActions[-1]` (stack-buffer-overflow) | **corrigido** (C1): a página nova não grava coluna -1 | 5239fc58 |
+| F2 `eventFilter` com a vista filha em destruição (vptr) | **corrigido** (C2): o filtro sai do filho antigo antes da troca de modo | a5e7d64e |
+| F3 `QPointer<QDialog>` de objeto em destruição | **corrigido** (C3): compara o `QObject*` cru | 07490e7d |
+| F4 `static_cast<Application*>(qApp)` | **corrigido** (C4): `qobject_cast` | 8990d4b9 |
+| F7 balão liberado lido pelo teste `rename` | **corrigido no teste** (`QPointer`) | b0d2a979 |
+| F5 vazamentos (LSan), F6 falsos positivos | inalterados (não são do projeto / baixa gravidade) | — |
+
+**Subconjunto ASan "verde" (build-asan, `ASAN_LEAKS=0`, sessão privada por teste):** `explorer-ui` (127 casos), `explorer-w24int`, `explorer-theme-pref`, `bars-fluent-dpr1`, `explorer-home`, `startup-block`, `w19int`, `explorer-content`, `explorer-large-icons`, `explorer-view-persist`, `explorer-addressbar`, `explorer-ctxmenu`, `explorer-computer`, `windows-theme`, `explorer-properties`, `explorer-p8int-dpr-1`, `delpaths-dpr-1`, `neterrors-dpr-1`, `explorer-transferdlg`, `nav-ui`, `explorer-folder-options`, `fileprompts-dpr-1`, `icon-sizing`, `i18n-catalogues` etc.: **zero relatórios ASan/UBSan** (nenhum arquivo `asan.*`/`ubsan.*`). Falhas restantes são de tempo, ver abaixo.
+
+**Falhas sob ASan que NÃO são achados do projeto (classificação):**
+* `explorer-chrome` (2 testes de animação: "só 0–2 quadros viram o cartão deslizar"): contam quadros de animação; sob ASan + carga a animação termina entre dois quadros. Sem relatório do sanitizer.
+* `msgbox-dpr-1` (`boxesLargerThanTheScreenAreCappedWrappedAndScrollable`): estourou o tempo da função (300 s) na rodada com a máquina carregada; **reexecutado isolado passou (54/54, 0 relatórios)**. Era carga.
+* `attrjob`: a **primeira** falha é `aBigFolderDoesNotFreezeTheEventLoopAndEndsInAReport: maxGap < 500` (o laço de eventos parou 883 ms na primeira rodada, 694 ms na reexecução isolada com load ≈ 6, limite 500 ms: ASan deixa a varredura de 20 000 itens ~3× mais lenta). As 10 falhas seguintes são **consequência** (a caixa de progresso do teste anterior ainda está aberta: "20101 de 20101 itens" onde se esperava "3021"). Passa sem ASan (gate). Zero relatórios do sanitizer. Classificação: limite de latência sob ASan, não bug; o teste não foi enfraquecido.
+
+## Lacunas da w28
+* Os testes de GUI sob ASan/UBSan dependem de carga baixa; o `attrjob` e a animação do `explorer-chrome` não são determinísticos sob ASan com a máquina compartilhada.
+* O build ASan precisa ser recompilado por inteiro depois de reconstruir o overlay libfm (cabeçalhos `-isystem` não são rastreados pelo ninja).
+* TSan continua não executado; o desligamento aos 10–15 min do w26 continua não reproduzido.
+
 ## URGENTES
 
 **Nenhum crash, perda de dados ou corrida real foi encontrado.** Em particular, a sessão guiada fez **Shift+Delete em 45 arquivos e cancelou** (a caixa "Excluir Vários Arquivos… 45 itens?" apareceu; Escape): **os 45 arquivos continuaram na pasta** (conferido em disco no fim do passo). O achado mais sério é o F1 abaixo (UB real com leitura fora do vetor, hoje inofensivo mas dispara o ASan e aborta quase todos os testes de GUI no build sanitizado).

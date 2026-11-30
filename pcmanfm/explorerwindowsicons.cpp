@@ -156,6 +156,104 @@ bool themeIsCurrent(const QString& root) {
     return o.value(QStringLiteral("stamp")).toString() == rolesStamp() && QFile::exists(root + QStringLiteral("/theme/") + themeName() + QStringLiteral("/index.theme"));
 }
 
+// ---- w28 B5: the verified-cache stamp -------------------------------------------------------------------------------------------------
+// Every start used to read and sha256 all the ICO files (and parse each header) before the first icon was drawn (12.6 % of the CPU of a Windows-
+// theme start). The result of a FULL verification is now remembered in a small file of the app's own cache directory; a later start trusts
+// it only while every file still has EXACTLY the identity that was verified: device, inode, size, modification time (ns) AND change time (ns),
+// under the same manifest and the same cache root. The change time is the point: it is set by the kernel on every write, truncate, chmod, rename
+// or utimensat, and a program cannot set it back, so a file edited in place and given its old modification time again (`utimensat`, `touch -r`)
+// still shows a new ctime and gets the full sha256 + ICO check. Anything that does not match (no stamp, unreadable stamp, other manifest, a
+// missing/replaced/changed file) runs the complete verification exactly as before and, when it passes, writes the stamp. The stamp is only
+// ever an accelerator: cacheState() (installs, the Preferences re-activation, tests) always verifies in full.
+struct FileIdentity {
+    quint64 dev = 0, ino = 0;
+    qint64 size = 0, mtimeNs = 0, ctimeNs = 0;
+    bool operator==(const FileIdentity& o) const { return dev == o.dev && ino == o.ino && size == o.size && mtimeNs == o.mtimeNs && ctimeNs == o.ctimeNs; }
+};
+int g_fullVerifications = 0;
+bool g_lastLoadUsedStamp = false;
+
+FileIdentity identityOf(const struct stat& st) {
+    FileIdentity id;
+    id.dev = quint64(st.st_dev); id.ino = quint64(st.st_ino); id.size = qint64(st.st_size);
+    id.mtimeNs = qint64(st.st_mtim.tv_sec) * 1000000000LL + st.st_mtim.tv_nsec;
+    id.ctimeNs = qint64(st.st_ctim.tv_sec) * 1000000000LL + st.st_ctim.tv_nsec;
+    return id;
+}
+
+QString stampPath() {
+    if(!g_testRoot.isEmpty()) return g_testRoot + QStringLiteral("-verified");   // (beside the root, not named like a stage: ".stage-"/".old-" leftovers are counted by the download tests)
+    return QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/windows-icons.verified");
+}
+
+// What the stamp is bound to: the manifest (commit, every file's path, size and hash) and the cache root.
+QString stampBinding(const QString& root) {
+    QCryptographicHash h(QCryptographicHash::Sha256);
+    h.addData(QByteArray("windows-icons-stamp-1\n"));
+    h.addData(root.toUtf8());
+    h.addData("\n", 1);
+    h.addData(manifest().commit.toUtf8());
+    for(const FileEntry& f : manifest().files) {
+        h.addData(f.path.toUtf8());
+        h.addData(QByteArray::number(f.size));
+        h.addData(f.sha256.toUtf8());
+    }
+    return QString::fromLatin1(h.result().toHex());
+}
+
+bool currentIdentities(const QString& root, QHash<QString, FileIdentity>* out) {
+    for(const FileEntry& f : manifest().files) {
+        struct stat st;
+        if(!statNoFollow(root + QStringLiteral("/ico/") + flatName(f.path), &st) || !S_ISREG(st.st_mode)) return false;
+        out->insert(f.path, identityOf(st));
+    }
+    return true;
+}
+
+void removeStamp() { ::unlink(QFile::encodeName(stampPath()).constData()); }
+
+bool writeStamp(const QString& root) {
+    QHash<QString, FileIdentity> now;
+    if(!manifest().valid() || !currentIdentities(root, &now)) return false;
+    QByteArray text = "explorerqt windows icons verified 1\n" + stampBinding(root).toLatin1() + "\n";
+    for(const FileEntry& f : manifest().files) {
+        const FileIdentity id = now.value(f.path);
+        text += QByteArray::number(id.dev) + ' ' + QByteArray::number(id.ino) + ' ' + QByteArray::number(id.size) + ' ' + QByteArray::number(id.mtimeNs) + ' ' + QByteArray::number(id.ctimeNs) + '\n';
+    }
+    const QString path = stampPath();
+    if(!QDir().mkpath(QFileInfo(path).absolutePath())) return false;
+    const QString tmp = path + QStringLiteral(".") + QString::number(::getpid()) + QStringLiteral(".tmp");
+    const int fd = ::open(QFile::encodeName(tmp).constData(), O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW | O_CLOEXEC, 0600);
+    if(fd < 0) return false;
+    bool ok = ::write(fd, text.constData(), size_t(text.size())) == text.size();
+    ok = ::close(fd) == 0 && ok;
+    if(!ok || ::rename(QFile::encodeName(tmp).constData(), QFile::encodeName(path).constData()) != 0) { ::unlink(QFile::encodeName(tmp).constData()); return false; }
+    return true;
+}
+
+// True when the stamp says the files in `root` are exactly the ones verified.
+bool stampMatches(const QString& root) {
+    if(!manifest().valid()) return false;
+    struct stat sst;
+    if(!statNoFollow(stampPath(), &sst) || !S_ISREG(sst.st_mode) || sst.st_uid != ::getuid() || sst.st_size > 64 * 1024) return false;
+    QFile f(stampPath());
+    if(!f.open(QIODevice::ReadOnly)) return false;
+    const QList<QByteArray> lines = f.readAll().split('\n');
+    if(lines.size() < 2 + manifest().files.size() || lines.at(0) != "explorerqt windows icons verified 1" || QString::fromLatin1(lines.at(1)) != stampBinding(root)) return false;
+    QHash<QString, FileIdentity> now;
+    if(!currentIdentities(root, &now)) return false;
+    int i = 2;
+    for(const FileEntry& e : manifest().files) {
+        const QList<QByteArray> p = lines.at(i++).split(' ');
+        if(p.size() != 5) return false;
+        FileIdentity id;
+        bool ok[5];
+        id.dev = p[0].toULongLong(&ok[0]); id.ino = p[1].toULongLong(&ok[1]); id.size = p[2].toLongLong(&ok[2]); id.mtimeNs = p[3].toLongLong(&ok[3]); id.ctimeNs = p[4].toLongLong(&ok[4]);
+        if(!(ok[0] && ok[1] && ok[2] && ok[3] && ok[4]) || !(id == now.value(e.path)) || id.size != e.size) return false;
+    }
+    return true;
+}
+
 }   // namespace
 
 const FileEntry* Manifest::file(const QString& path) const {
@@ -276,6 +374,7 @@ QString icoFileName(const QString& path) { return flatName(path); }
 static CacheState verifyRoot(const QString& root, QString* why) {
     struct stat st;
     if(!statNoFollow(root, &st)) return CacheState::Absent;
+    ++g_fullVerifications;
     const auto invalid = [&](const QString& text) { if(why) *why = text; return CacheState::Invalid; };
     const Manifest& m = manifest();
     if(!m.valid()) return invalid(QStringLiteral("no manifest"));
@@ -299,10 +398,31 @@ static CacheState verifyRoot(const QString& root, QString* why) {
 
 CacheState cacheState(QString* why) { return verifyRoot(cacheRoot(), why); }
 
+// The check load() runs at start: the stamp (stat only) when it matches, else the full verification, which then renews the stamp.
+static CacheState cacheStateForLoad(QString* why) {
+    const QString root = cacheRoot();
+    g_lastLoadUsedStamp = false;
+    struct stat st;
+    if(!statNoFollow(root, &st)) return CacheState::Absent;
+    QString reason;
+    if(manifest().valid() && privateDirectory(root, &reason) && privateDirectory(root + QStringLiteral("/ico"), &reason) && stampMatches(root)) {
+        g_lastLoadUsedStamp = true;
+        return CacheState::Valid;
+    }
+    const CacheState state = verifyRoot(root, why);
+    if(state == CacheState::Valid) writeStamp(root);
+    else removeStamp();
+    return state;
+}
+int fullVerificationCountForTests() { return g_fullVerifications; }
+bool lastLoadUsedStampForTests() { return g_lastLoadUsedStamp; }
+QString stampPathForTests() { return stampPath(); }
+
 bool removeCache() {
     unload();
     const QString root = cacheRoot();
     removeTree(root);
+    removeStamp();
     struct stat st;
     return !statNoFollow(root, &st);
 }
@@ -365,13 +485,15 @@ bool installStagedCache(const QString& stageDir, QString* why) {
         return setWhy(why, QStringLiteral("cannot move the new cache into place"));
     }
     if(hadOld) removeTree(old);
+    removeStamp();
+    writeStamp(oldRoot);   // (oldRoot is the cache root: the staged files were fully verified just above and are now in place)
     return true;
 }
 
 bool load(QString* why, bool deleteIfInvalid) {
     unload();
     QString reason;
-    const CacheState state = cacheState(&reason);
+    const CacheState state = cacheStateForLoad(&reason);
     if(state != CacheState::Valid) {
         if(why) *why = state == CacheState::Absent ? QStringLiteral("no downloaded icons") : reason;
         if(state == CacheState::Invalid && deleteIfInvalid) removeCache();

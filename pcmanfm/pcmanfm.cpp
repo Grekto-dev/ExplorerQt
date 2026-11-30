@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "application.h"
 #include "explorertransferdialog.h"
+#include "explorerasyncsave.h"
 #include <libfm-qt6/fileoperation.h>
 #include <libfm-qt6/libfmqt.h>
 
@@ -12,6 +13,7 @@ int main(int argc, char** argv) {
     PCManFM::Application app(argc, argv);
     Fm::FileOperation::setDialogFactory(&createExplorerTransferDialog);
 
+    PCManFM::ExplorerAsyncSave::setEnabled(true);   // w28 (B6): settings files are written by a writer thread (flushed at quit); tests keep writing synchronously
     app.init();
     return app.exec();
 }

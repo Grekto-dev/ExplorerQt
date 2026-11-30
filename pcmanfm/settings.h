@@ -169,6 +169,7 @@ public:
 
     bool load(QString profile = QStringLiteral("default"));
     bool save(QString profile = QString());
+    bool saveDeferred();   // w28 B6: like save() for the running app, but the file write happens on the settings writer thread (see explorerasyncsave.h)
 
     static QString xdgUserConfigDir();
     static const QList<int> & iconSizes(IconType type);
@@ -1205,11 +1206,11 @@ public:
     void addRecentFile(const QString& file);
 
     void loadRecentFiles();
-    void saveRecentFiles();
+    void saveRecentFiles(bool deferSync = false);
 
 private:
     bool loadFile(QString filePath);
-    bool saveFile(QString filePath);
+    bool saveFile(QString filePath, bool deferSync = false);
 
     int toIconSize(int size, IconType type) const;
 

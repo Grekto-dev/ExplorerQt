@@ -128,7 +128,7 @@ QString explorerSizeText(quint64 bytes, const QLocale& locale) {
 }
 
 QString explorerDateText(qint64 secs) {
-    return explorerShortDateTime(QDateTime::fromSecsSinceEpoch(secs));
+    return explorerDateTextCached(secs);   // w28 (A5): cached per instant, dropped when the language or the time zone changes
 }
 
 QString explorerTypeText(const QString& fileName, bool isDir) {

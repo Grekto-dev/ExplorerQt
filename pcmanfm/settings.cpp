@@ -19,6 +19,8 @@
 
 
 #include "settings.h"
+#include "explorerasyncsave.h"
+#include <memory>
 #include <QDir>
 #include <QFile>
 #include <QStringBuilder>
@@ -332,6 +334,16 @@ bool Settings::save(QString profile) {
     return ret;
 }
 
+// w28 (B6): the debounced save of the running application. The values are put into the QSettings here (a snapshot of this moment); the file is
+// written (fdatasync included) by the settings writer thread. When the writer is not enabled it is exactly save().
+bool Settings::saveDeferred() {
+    if(!ExplorerAsyncSave::enabled()) return save();
+    const QString fileName = profileDir(profileName_) + QStringLiteral("/settings.conf");
+    const bool ret = saveFile(fileName, true);
+    saveRecentFiles(true);
+    return ret;
+}
+
 bool Settings::loadFile(QString filePath) {
     QSettings settings(filePath, QSettings::IniFormat);
     settings.beginGroup(QStringLiteral("System"));
@@ -549,8 +561,9 @@ bool Settings::loadFile(QString filePath) {
     return true;
 }
 
-bool Settings::saveFile(QString filePath) {
-    QSettings settings(filePath, QSettings::IniFormat);
+bool Settings::saveFile(QString filePath, bool deferSync) {
+    std::unique_ptr<QSettings> filled(new QSettings(filePath, QSettings::IniFormat));
+    QSettings& settings = *filled;
 
     settings.beginGroup(QStringLiteral("System"));
     settings.setValue(QStringLiteral("FallbackIconThemeName"), fallbackIconThemeName_);
@@ -732,6 +745,11 @@ bool Settings::saveFile(QString filePath) {
     settings.setValue(QStringLiteral("ContentPatterns"), contentPatterns_);
     settings.endGroup();
 
+    if(deferSync) {   // the writer thread syncs and deletes it; the status of a deferred write is not known here
+        const bool fine = settings.status() == QSettings::NoError;
+        ExplorerAsyncSave::adoptSettings(filled.release());
+        return fine;
+    }
     settings.sync();
     return settings.status() == QSettings::NoError;
 }
@@ -776,8 +794,16 @@ void Settings::loadRecentFiles() {
     }
 }
 
-void Settings::saveRecentFiles() {
+void Settings::saveRecentFiles(bool deferSync) {
     QString fileName = profileDir(profileName_) + QStringLiteral("/recent-files.conf");
+    if(deferSync) {
+        auto* settings = new QSettings(fileName, QSettings::IniFormat);
+        settings->beginGroup(QStringLiteral("Recent"));
+        settings->setValue(QStringLiteral("Files"), recentFiles_);
+        settings->endGroup();
+        ExplorerAsyncSave::adoptSettings(settings);
+        return;
+    }
     QSettings settings(fileName, QSettings::IniFormat);
 
     settings.beginGroup(QStringLiteral("Recent"));

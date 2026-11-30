@@ -19,6 +19,14 @@ QLocale explorerAppLocale();
 QString explorerShortDateTime(const QDateTime& when, const QLocale& locale);
 inline QString explorerShortDateTime(const QDateTime& when) { return explorerShortDateTime(when, explorerAppLocale()); }
 
+// The text of explorerShortDateTime(QDateTime::fromSecsSinceEpoch(secs)) in the app's locale, remembered per instant (see explorerdatetime.cpp; w28 A5).
+QString explorerDateTextCached(qint64 secsSinceEpoch);
+// Cache seams of explorerDateTextCached.
+int explorerDateCacheEntriesForTests();
+qint64 explorerDateCacheHitsForTests();
+qint64 explorerDateCacheMissesForTests();
+void explorerDateCacheClearForTests();
+
 }  // namespace PCManFM
 
 #endif

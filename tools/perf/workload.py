@@ -4,7 +4,7 @@
 
   workload.py [--bin installed|release] [--profile] [--reps 1]
 
-Scenarios on /dev/shm/w26p-fx/big50k (50 000 entries) and img2000: open (time to stable), select all, each view mode, sort by column, wheel scroll burst
+Scenarios on /dev/shm/w28p-fx/big50k (50 000 entries) and img2000: open (time to stable), select all, each view mode, sort by column, wheel scroll burst
 (200 clicks, Details and Icons), window resize x20, thumbnails of 2 000 images.  'wall' = from the input to the moment the frame stopped changing AND the app
 was CPU-idle for 1 s (so a busy GUI thread is not mistaken for 'done'); 'cpu' = utime+stime used.  The profile of each scenario goes to
 .state/p8/w26-perf/prof-<bin>-<scenario>.json (symprof.py).  CSV: workload-<bin>.csv
@@ -16,7 +16,8 @@ from pflib import *
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--bin', default='installed'); ap.add_argument('--profile', action='store_true'); ap.add_argument('--tag', default='')
-    a = ap.parse_args(); make_fixtures(); OUT.mkdir(parents=True, exist_ok=True)
+    ap.add_argument('--only', default='', help='comma list of scenario names (default: all)')
+    a = ap.parse_args(); only = set(x for x in a.only.split(',') if x); make_fixtures(); OUT.mkdir(parents=True, exist_ok=True)
     rows = []
     with Session('work') as s:
         env = {'LD_PRELOAD': str(SHIM)}
@@ -33,6 +34,7 @@ def main():
         dumps = [0]
 
         def run(name, fn, quiet=1.0, limit=240):
+            if only and name not in only: fn(); settle(s, w, 0.5, limit); return   # still performed (the next scenario depends on it), just not recorded
             if a.profile:
                 os.kill(pid, signal.SIGUSR1); time.sleep(0.3); dumps[0] += 1
             c0 = cpu_seconds(pid); l0 = loadavg(); t0 = time.monotonic()

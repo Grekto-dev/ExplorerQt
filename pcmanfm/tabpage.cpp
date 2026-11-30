@@ -52,6 +52,7 @@
 #include "application.h"
 #include "desktopentrydialog.h"
 #include <QTimer>
+#include "explorermemtrim.h"
 #include <QDebug>
 #include <memory>
 
@@ -190,6 +191,7 @@ TabPage::TabPage(QWidget* parent):
 
 TabPage::~TabPage() {
     freeFolder();
+    ExplorerMemTrim::noteTabClosed();   // w28 (A2): one coalesced malloc_trim after the tab's memory is released
     if(proxyFilter_) {
         delete proxyFilter_;
     }
@@ -315,6 +317,7 @@ void TabPage::onFilterStringChanged(QString str) {
 
 void TabPage::freeFolder() {
     if(folder_) {
+        if(folderModel_) ExplorerMemTrim::noteFolderLeft(folderModel_->rowCount());   // w28 (A2): the big folder's memory goes back to the system once it is freed
         if(folderSettings_.isCustomized()) {
             // save custom view settings for this folder
             static_cast<Application*>(qApp)->settings().saveFolderSettings(folder_->path(), folderSettings_);
@@ -863,6 +866,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
 
         // free the previous model
         if(folderModel_) {
+            ExplorerMemTrim::noteFolderLeft(folderModel_->rowCount());   // w28 (A2): a big folder is left: give its memory back after it is freed
             disconnect(folderModel_, &Fm::FolderModel::fileSizeChanged, this, &TabPage::onFileSizeChanged);
             disconnect(folderModel_, &Fm::FolderModel::filesAdded, this, &TabPage::onFilesAdded);
             proxyModel_->setSourceModel(nullptr);
@@ -1400,6 +1404,12 @@ void TabPage::setViewMode(Fm::FolderView::ViewMode mode) {
         }
     }
     Fm::FolderView::ViewMode prevMode = folderView_->viewMode();
+    if(prevMode != mode) {   // w28 (UBSan F2): the old child view may be deleted inside setViewMode(); see View::setViewMode (the filters are put back below)
+        if(auto* old = folderView_->childView()) {
+            old->removeEventFilter(this);
+            if(old->viewport()) old->viewport()->removeEventFilter(this);
+        }
+    }
     folderView_->setViewMode(mode);
     if(folderView_->isVisible()) { // in the current tab
         folderView_->childView()->setFocus();
@@ -1477,7 +1487,11 @@ void TabPage::saveFolderSorting() {
         return;
     }
     folderSettings_.setSortOrder(proxyModel_->sortOrder());
-    folderSettings_.setSortColumn(static_cast<Fm::FolderModel::ColumnId>(proxyModel_->sortColumn()));
+    // w28 (ASan F1): a QSortFilterProxyModel that was never sorted answers -1 ("no sort column"), which is not a ColumnId; the sort filter signal
+    // fires from the constructor (addFilter) before the first sort(). Keep the column the settings already hold until the proxy has a real one.
+    const int proxyColumn = proxyModel_->sortColumn();
+    const bool sortedProxy = proxyColumn >= 0 && proxyColumn < Fm::FolderModel::NumOfColumns;
+    if(sortedProxy) folderSettings_.setSortColumn(static_cast<Fm::FolderModel::ColumnId>(proxyColumn));
     folderSettings_.setSortFolderFirst(proxyModel_->folderFirst());
     folderSettings_.setSortHiddenLast(proxyModel_->hiddenLast());
     folderSettings_.setSortCaseSensitive(proxyModel_->sortCaseSensitivity());
@@ -1491,7 +1505,7 @@ void TabPage::saveFolderSorting() {
     }
     // Wave 22: a new sort column/order chosen in THIS folder is remembered (a hidden-files toggle or a filter does not create an entry)
     const int col = int(folderSettings_.sortColumn()), ord = int(folderSettings_.sortOrder());
-    if(!changingDir_ && (col != lastSortColumn_ || ord != lastSortOrder_)) {
+    if(sortedProxy && !changingDir_ && (col != lastSortColumn_ || ord != lastSortOrder_)) {
         lastSortColumn_ = col;
         lastSortOrder_ = ord;
         if(static_cast<Application*>(qApp)->settings().rememberFolderViews()) {

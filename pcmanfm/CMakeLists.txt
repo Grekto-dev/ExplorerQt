@@ -78,6 +78,10 @@ set(pcmanfm_CORE_SRCS
     explorerwindowshape.cpp
     explorerdetailspane.cpp
     explorerdatetime.cpp
+    explorerasyncsave.cpp
+    explorerasyncsave.h
+    explorermemtrim.cpp
+    explorermemtrim.h
     explorerdatetime.h
     explorerfreespace.cpp
     startupguard.cpp
