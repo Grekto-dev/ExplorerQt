@@ -36,6 +36,7 @@ public:
     explicit ExplorerFdView(QWidget* parent = nullptr);
     ~ExplorerFdView() override;
 
+    void useModel(Fm::ProxyFolderModel* model);   // setModel + the Windows column order kept across the model resets
     void setMultiSelection(bool on);   // ExtendedSelection (ExistingFiles) / SingleSelection (default)
     // Switches the mode and re-dresses the (new) child view: style, theme, no drag, uniform rows, the measured columns.
     void setMode(Fm::FolderView::ViewMode mode);

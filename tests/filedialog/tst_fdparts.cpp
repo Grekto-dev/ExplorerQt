@@ -6,6 +6,7 @@
 
 #include "explorerfdcore.h"
 
+#include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/pathbar.h>
 
 #include <QAbstractItemView>
@@ -137,18 +138,18 @@ private Q_SLOTS:
         QCOMPARE(parts.viewMode(), ExplorerFdParts::ViewMode::Details);
         auto* t = tree(parts);
         QVERIFY(t);
-        QCOMPARE(t->header()->height(), 25);
+        QCOMPARE(t->header()->height(), 29);                                // 25 px of header + the 4 px before the first row (row item at y148 = header top + 31)
         QCOMPARE(t->header()->sectionSize(0), 272);
         QCOMPARE(t->header()->sectionSize(t->header()->logicalIndex(1)), 144);
         QCOMPARE(t->header()->sectionSize(t->header()->logicalIndex(2)), 120);
         QCOMPARE(t->header()->sectionSize(t->header()->logicalIndex(3)), 80);
-        // Windows order: Nome, Data de modificação, Tipo, Tamanho
-        QStringList headers;
-        for(int v = 0; v < 4; ++v) headers << t->model()->headerData(t->header()->logicalIndex(v), Qt::Horizontal).toString();
-        QCOMPARE(headers.value(0), u"Nome"_s);
-        QCOMPARE(headers.value(1), u"Data de modificação"_s);
-        QCOMPARE(headers.value(2), u"Tipo"_s);
-        QCOMPARE(headers.value(3), u"Tamanho"_s);
+        // Windows order: Nome, Data de modificação, Tipo, Tamanho (the labels come from the translated model; here the logical columns)
+        QCOMPARE(t->header()->logicalIndex(0), int(Fm::FolderModel::ColumnFileName));
+        QCOMPARE(t->header()->logicalIndex(1), int(Fm::FolderModel::ColumnFileMTime));
+        QCOMPARE(t->header()->logicalIndex(2), int(Fm::FolderModel::ColumnFileType));
+        QCOMPARE(t->header()->logicalIndex(3), int(Fm::FolderModel::ColumnFileSize));
+        for(int logical : {int(Fm::FolderModel::ColumnFileCrTime), int(Fm::FolderModel::ColumnFileDTime), int(Fm::FolderModel::ColumnFileOwner), int(Fm::FolderModel::ColumnFileGroup)})
+            QVERIFY(t->header()->isSectionHidden(logical));
         // rows 28 px apart, from the first row on (the uniform-height cache must not be -1)
         QTRY_COMPARE(t->model()->rowCount(), 3);
         const QRect r0 = t->visualRect(t->model()->index(0, 0)), r1 = t->visualRect(t->model()->index(1, 0));
@@ -205,6 +206,7 @@ private Q_SLOTS:
 
         // hover of ANOTHER row: light #E5F3FF (round 1); dark: the main window's measured #4D4D4D
         t->selectionModel()->clearSelection();
+        QTest::mouseMove(t->viewport(), QPoint(3, 3));                      // (a move to the same global point as the last test is dropped)
         QTest::mouseMove(t->viewport(), QPoint(x, t->visualRect(i2).top() + 14));
         QTRY_COMPARE(parts.view()->hoverRow(), 2);
         QCoreApplication::processEvents();
@@ -275,7 +277,7 @@ private Q_SLOTS:
         QVERIFY2(visible.contains(u"&lt;b&gt;x"_s), qPrintable(visible));   // ... and escaped for the rich-text tip: "<b>x" is never markup
         QToolTip::hideText();
     }
-    void addressBarEditedByHandIsReportedAndNavigatesOnlyToFolders() {
+    void addressBarEditedByHandIsReported() {
         Fixture fx; fx.mkdir(u"alvo"_s);
         ExplorerFdParts parts;
         showAndActivate(parts);
@@ -302,6 +304,7 @@ private Q_SLOTS:
         load(parts, fx.path());
         QCOMPARE(parts.itemCount(), 4);
         const auto filters = ExplorerFd::parseNameFilters({u"Documentos de Texto (*.txt)"_s}, false);
+        QVERIFY(!filters.isEmpty());
         parts.setNameFilter(filters.value(0));
         QTRY_COMPARE(names(parts), (QStringList{u"pasta"_s, u"a.txt"_s, u"B.TXT"_s}));
         parts.setNameFilter(ExplorerFd::NameFilter());                      // empty = everything again
@@ -354,6 +357,7 @@ private Q_SLOTS:
         Fixture fx; fx.mkdir(u"zdir"_s); touch(fx.path(u"b.txt"_s), 3000); touch(fx.path(u"a.txt"_s), 1000); touch(fx.path(u"c.txt"_s), 2000);
         ExplorerFdParts parts;
         showAndActivate(parts);
+        parts.resize(900, 400);                                              // wide enough for the 4th column (Tamanho is beyond 544 px)
         load(parts, fx.path());
         auto* t = tree(parts);
         QTRY_COMPARE(t->model()->rowCount(), 4);
@@ -375,8 +379,8 @@ private Q_SLOTS:
         clickSection(sizeLogical);
         QTRY_COMPARE(h->sortIndicatorSection(), sizeLogical);
         const QStringList bySize = names(parts);
-        QCOMPARE(qAbs(bySize.indexOf(u"a.txt"_s) - bySize.indexOf(u"c.txt"_s)), 1);   // 1000 < 2000 < 3000: a, c, b (or b, c, a)
-        QCOMPARE(qAbs(bySize.indexOf(u"a.txt"_s) - bySize.indexOf(u"b.txt"_s)), 2);
+        const int ia = bySize.indexOf(u"a.txt"_s), ib = bySize.indexOf(u"b.txt"_s), ic = bySize.indexOf(u"c.txt"_s);
+        QVERIFY2((ia < ic && ic < ib) || (ib < ic && ic < ia), qPrintable(bySize.join(u'|')));   // 1000 < 2000 < 3000 in one direction or the other
     }
 
     // ---- command bar: Organizar, modos, Nova pasta ----
@@ -592,6 +596,27 @@ private Q_SLOTS:
         QCOMPARE(tree(parts)->selectionMode(), QAbstractItemView::ExtendedSelection);
         tree(parts)->selectAll();
         QTRY_COMPARE(parts.selection().size(), 3);
+    }
+
+    // A picture of the parts for the reviewer (only when FDPARTS_SHOTS names a folder): light and dark, with a selection and a hover.
+    void capturesForReview() {
+        const QString out = qEnvironmentVariable("FDPARTS_SHOTS");
+        if(out.isEmpty()) QSKIP("set FDPARTS_SHOTS=<dir> to write the pictures");
+        for(const bool dark : {false, true}) {
+            setPalette(dark);
+            Fixture fx; fx.mkdir(u"Documentos"_s); fx.mkdir(u"Imagens"_s); touch(fx.path(u"relatorio.txt"_s), 27); touch(fx.path(u"leia-me.txt"_s), 4000); touch(fx.path(u"b.log"_s), 90000);
+            ExplorerFdParts parts;
+            showAndActivate(parts, 306);
+            load(parts, fx.path());
+            auto* t = tree(parts);
+            QTRY_COMPARE(t->model()->rowCount(), 5);
+            t->setFocus();
+            t->selectionModel()->setCurrentIndex(t->model()->index(1, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+            QTest::mouseMove(t->viewport(), QPoint(3, 3));
+            QTest::mouseMove(t->viewport(), QPoint(300, t->visualRect(t->model()->index(3, 0)).top() + 14));
+            QTest::qWait(300);
+            QVERIFY(parts.grab().save(out + (dark ? u"/parts-dark.png"_s : u"/parts-light.png"_s)));
+        }
     }
 
     // ---- 50 000 items (§6.7): the GUI thread is never held for long ----

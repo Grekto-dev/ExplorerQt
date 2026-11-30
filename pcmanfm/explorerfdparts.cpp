@@ -63,6 +63,10 @@
 
 #include <functional>
 
+#include <sys/stat.h>
+
+#include <cerrno>
+
 namespace {
 
 // ---- theme --------------------------------------------------------------------------------------------------------------------------------
@@ -259,6 +263,11 @@ void ExplorerFdView::setMode(Fm::FolderView::ViewMode mode) {
     dress();
 }
 
+void ExplorerFdView::useModel(Fm::ProxyFolderModel* model) {
+    setModel(model);
+    dress();
+}
+
 void ExplorerFdView::setMultiSelection(bool on) {
     d->multi = on;
     if(auto* c = childView()) c->setSelectionMode(on ? QAbstractItemView::ExtendedSelection : QAbstractItemView::SingleSelection);
@@ -307,7 +316,7 @@ void ExplorerFdView::dress() {
         tree->header()->viewport()->setAttribute(Qt::WA_Hover, true);
         tree->header()->setMinimumSectionSize(40);
         tree->header()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
-        PCManFM::explorerApplyDetailsOrder(tree);
+        if(tree->model()) PCManFM::explorerKeepDetailsOrder(tree);   // the order of the Windows columns survives every model reset (a new folder)
         // MEDIDO: Nome 272 / Data de modificação 144 / Tipo 120 / Tamanho 80 (per visual column; 0 = hidden columns)
         setCustomColumnWidths({kColName, kColDate, kColType, kColSize, 0, 0, 0, 0});
     }
@@ -534,14 +543,14 @@ void ExplorerFdParts::Private::buildAddressRow() {
     bar->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Barra de endereços"));
     PCManFM::explorerPolishAddress(bar);
     QObject::connect(bar, &Fm::PathBar::chdir, q, [this](const Fm::FilePath& p) {
+        // PathBar::onReturnPressed -> setPath -> chdir: while its editor exists (closeEditor hides it explicitly, then deletes it) the path came from the
+        // hand of the user. (A just-created editor is not yet shown: only an EXPLICIT hide counts as closed.)
+        if(auto* edit = bar->findChild<Fm::PathEdit*>())
+            if(!(edit->testAttribute(Qt::WA_WState_ExplicitShowHide) && edit->isHidden())) Q_EMIT q->currentPathEdited(edit->text());
         const auto local = p.isNative() ? p.localPath() : Fm::CStrPtr();
         if(!local) return;   // phase 1: local folders only (no sftp / smb / computer:///)
         navigate(QString::fromLocal8Bit(local.get()), true);
     });
-    if(auto* edit = bar->findChild<Fm::PathEdit*>()) {
-        QPointer<Fm::PathEdit> guard(edit);
-        QObject::connect(edit, &QLineEdit::returnPressed, q, [this, guard] { if(guard) Q_EMIT q->currentPathEdited(guard->text()); });
-    }
 
     search = new QLineEdit(row);
     search->setObjectName(QStringLiteral("explorerFdSearch"));
@@ -717,6 +726,11 @@ void ExplorerFdParts::Private::buildNavPane() {
     }
     QObject::connect(side, &Fm::SidePane::chdirRequested, q, [this](int type, const Fm::FilePath& p) {
         if(type != 0) return;                      // no new tab / window in a dialog
+        if(p.hasUriScheme("home")) {   // "Início": the Windows start page has no equivalent here; the home folder is the nearest place
+            const QString home = ExplorerFd::environment().homeDir.isEmpty() ? QDir::homePath() : ExplorerFd::environment().homeDir;
+            navigate(home, true);
+            return;
+        }
         if(p.hasUriScheme("computer")) { navigate(QStringLiteral("/"), true); return; }   // "Este Computador" = the root of the file system (no drives page)
         const auto local = p.isNative() ? p.localPath() : Fm::CStrPtr();
         if(local) navigate(QString::fromLocal8Bit(local.get()), true);   // trash:/// network:/// and other places: phase 1 has no remote / virtual folders
@@ -749,7 +763,7 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
     d->proxy->setFolderFirst(true);
     d->proxy->addFilter(&d->filter);
     d->view = new ExplorerFdView(this);
-    d->view->setModel(d->proxy);
+    d->view->useModel(d->proxy);
     d->proxy->sort(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder);
     d->emptyLabel = new QLabel(d->view->childView()->viewport());
     d->emptyLabel->setObjectName(QStringLiteral("explorerFdEmptyLabel"));
@@ -910,7 +924,7 @@ void ExplorerFdParts::Private::syncChrome() {
                                         : QCoreApplication::translate("ExplorerFileDialog", "Voltar para %1 (Alt + Seta para a Esquerda)").arg(safe(folderLabel(backList.last()))));
     const int slash = current.lastIndexOf(QLatin1Char('/'));
     const QString parent = slash <= 0 ? QStringLiteral("/") : current.left(slash);
-    up->setToolTip(q->canGoUp() ? QCoreApplication::translate("ExplorerFileDialog", "Subir para \"%1\" (Alt + Seta para Cima)").arg(safe(folderLabel(parent))) : QCoreApplication::translate("ExplorerFileDialog", "Subir (Alt + Seta para Cima)"));
+    up->setToolTip(q->canGoUp() ? QCoreApplication::translate("ExplorerFileDialog", "Até \"%1\" (Alt + Seta para Cima)").arg(safe(folderLabel(parent))) : QCoreApplication::translate("ExplorerFileDialog", "Subir (Alt + Seta para Cima)"));
 }
 
 void ExplorerFdParts::setDirectory(const QString& path) { d->navigate(path, true); }
@@ -987,17 +1001,16 @@ QString ExplorerFdParts::Private::makeNewFolder() {
     const QString base = QCoreApplication::translate("ExplorerFileDialog", "Nova pasta");
     for(int n = 1; n < 1000; ++n) {
         const QString name = n == 1 ? base : QStringLiteral("%1 (%2)").arg(base).arg(n);   // MEDIDO: "Nova pasta"; the numbered form is Windows'
-        GError* err = nullptr;
-        if(folder->makeDirectory(name.toUtf8().constData(), &err)) {
+        // a local folder that has just answered the listing: mkdir(2) (Fm::Folder::makeDirectory is an unimplemented stub); EEXIST = take the next number
+        const QString candidate = (current == QLatin1String("/") ? QString() : current) + QLatin1Char('/') + name;
+        if(::mkdir(candidate.toLocal8Bit().constData(), 0777) == 0) {
             const QString path = (current == QLatin1String("/") ? QString() : current) + QLatin1Char('/') + name;
             pendingEdit = path;
             pendingTries = 0;
             tryPendingEdit();
             return path;
         }
-        const bool exists = err && err->domain == G_IO_ERROR && err->code == G_IO_ERROR_EXISTS;
-        if(err) g_error_free(err);
-        if(!exists) return QString();
+        if(errno != EEXIST) return QString();
     }
     return QString();
 }
