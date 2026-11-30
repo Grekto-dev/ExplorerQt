@@ -35,6 +35,7 @@ foreach(_fd_dpr 1.5 2)
         ENVIRONMENT "${_fd_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_fd_dpr}.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_fd_dpr}")
 endforeach()
 fd_add_test(tst_fdfooter fd-footer)
+target_compile_definitions(tst_fdfooter PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")   # FD-10: the Save label of the real en / pt_BR / de catalogues
 fd_add_test(tst_fdlook filedialog-look)
 target_compile_definitions(tst_fdlook PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")   # FD-10: the real en / pt_BR / de catalogues
 # FD-4: the same binary across DPR x font scale (QT_SCALE_FACTOR / TEXTFIT_FONT_SCALE, as dialogskin-*): every slot per DPR, and the text-fit + overlap +

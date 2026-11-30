@@ -9168,6 +9168,11 @@ In terminal: %1   Wait for the end: %2
         <translation>Files of &amp;type:</translation>
     </message>
     <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Save as &amp;type:</translation>
+    </message>
+    <message>
         <source>Cancelar</source>
         <translation>Cancel</translation>
     </message>

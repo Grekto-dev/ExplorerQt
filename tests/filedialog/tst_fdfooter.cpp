@@ -30,6 +30,7 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTimer>
+#include <QTranslator>
 #include <QtTest>
 
 #include <atomic>
@@ -291,6 +292,25 @@ private Q_SLOTS:
         QVERIFY(tipo && tipo->isVisible());
         QVERIFY(labelOf(*f, u"Nome:"_s)->isVisible());
         QVERIFY(tipo->geometry().right() < f->typeCombo()->x());
+    }
+    // FD-10: the Windows pt-BR Save dialog says "Tipo:" like Open (measured, save-light/RESUMO.md), so only English tells the two apart.
+    void theTypeLabelOfSaveIsSaveAsTypeOnlyInEnglish() {
+        struct Lang { const char* qm; QString open, save; };
+        const Lang langs[] = {{"pcmanfm-qt_en", u"Files of type:"_s, u"Save as type:"_s}, {"pcmanfm-qt_en_GB", u"Files of type:"_s, u"Save as type:"_s},
+                              {"pcmanfm-qt_pt_BR", u"Tipo:"_s, u"Tipo:"_s}, {"pcmanfm-qt_de", u"Dateityp:"_s, u"Dateityp:"_s}, {"", u"Tipo:"_s, u"Tipo:"_s}};
+        for(const Lang& l : langs) {
+            QTranslator qm;
+            if(*l.qm) {
+                QVERIFY2(qm.load(QString::fromLatin1(l.qm), QStringLiteral(EXPLORER_QM_DIR)), l.qm);
+                QVERIFY(QCoreApplication::installTranslator(&qm));
+            }
+            auto open = make(FileMode::ExistingFile, AcceptMode::AcceptOpen);
+            auto save = make(FileMode::AnyFile, AcceptMode::AcceptSave);
+            QVERIFY(open && save);
+            QVERIFY2(labelOf(*open, l.open), l.qm);
+            QVERIFY2(labelOf(*save, l.save), qPrintable(QString::fromLatin1(l.qm) + u" save"_s));
+            QCoreApplication::removeTranslator(&qm);
+        }
     }
     void callerLabelsAreShownAsPlainText() {
         auto f = make(FileMode::ExistingFiles, AcceptMode::AcceptOpen);
