@@ -44,27 +44,39 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-def tree_sums(root):
-    """[(sha256, relpath)] of every regular file and symlink target text under root, sorted; SHA256SUMS itself excluded."""
-    out = []
+def tree_entries(root):
+    """([(sha256, relpath)] of regular files, [(relpath, target)] of symlinks), sorted; the checksum files themselves excluded."""
+    files, links = [], []
     root = Path(root)
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames.sort()
         for fn in sorted(filenames):
             p = Path(dirpath) / fn
             rel = p.relative_to(root).as_posix()
-            if rel in ('SHA256SUMS',):
+            if rel in ('SHA256SUMS', 'SYMLINKS'):
                 continue
             if p.is_symlink():
-                out.append((hashlib.sha256(('link:' + os.readlink(p)).encode()).hexdigest(), rel))
+                links.append((rel, os.readlink(p)))
             else:
-                out.append((sha256_file(p), rel))
-    return sorted(out, key=lambda t: t[1])
+                files.append((sha256_file(p), rel))
+        for dn in dirnames:   # symlinks to directories show up in dirnames
+            p = Path(dirpath) / dn
+            if p.is_symlink():
+                links.append((p.relative_to(root).as_posix(), os.readlink(p)))
+    return sorted(files, key=lambda t: t[1]), sorted(links)
+
+
+def tree_sums(root):
+    files, links = tree_entries(root)
+    return sorted(files + [(hashlib.sha256(('link:' + t).encode()).hexdigest(), rel) for rel, t in links], key=lambda t: t[1])
 
 
 def write_sums(root):
-    lines = ''.join(f'{h}  {rel}\n' for h, rel in tree_sums(root))
+    """SHA256SUMS (regular files; `sha256sum -c SHA256SUMS` verifies it) + SYMLINKS ("path -> target")."""
+    files, links = tree_entries(root)
+    lines = ''.join(f'{h}  {rel}\n' for h, rel in files)
     (Path(root) / 'SHA256SUMS').write_text(lines)
+    (Path(root) / 'SYMLINKS').write_text(''.join(f'{rel} -> {t}\n' for rel, t in links))
     return hashlib.sha256(lines.encode()).hexdigest()
 
 
@@ -77,17 +89,19 @@ def content_digest(root):
 def verify_sums(root):
     root = Path(root)
     sums = root / 'SHA256SUMS'
-    if not sums.is_file():
-        raise Fail(f'{root}: no SHA256SUMS')
+    if not sums.is_file() or not (root / 'SYMLINKS').is_file():
+        raise Fail(f'{root}: no SHA256SUMS / SYMLINKS')
     recorded = {}
     for line in sums.read_text().splitlines():
         h, _, rel = line.partition('  ')
         recorded[rel] = h
-    actual = {rel: h for h, rel in tree_sums(root)}
+    files, links = tree_entries(root)
+    actual = {rel: h for h, rel in files}
     bad = sorted(k for k in recorded if actual.get(k) != recorded[k])
     extra = sorted(set(actual) - set(recorded))
-    if bad or extra:
-        raise Fail(f'{root}: SHA256SUMS mismatch (changed/missing: {bad[:3]}, unlisted: {extra[:3]})')
+    rec_links = sorted(tuple(l.split(' -> ', 1)) for l in (root / 'SYMLINKS').read_text().splitlines())
+    if bad or extra or rec_links != links:
+        raise Fail(f'{root}: SHA256SUMS/SYMLINKS mismatch (changed/missing: {bad[:3]}, unlisted: {extra[:3]}, links differ: {rec_links != links})')
     return len(recorded)
 
 
@@ -385,8 +399,9 @@ class Stable:
             stage = stage_root / name
             if src.parent != stage_root or src.name != name:
                 os.rename(src, stage) if src.parent == stage_root else shutil.move(str(src), str(stage))
-            if (stage / 'SHA256SUMS').exists():
-                (stage / 'SHA256SUMS').unlink()
+            for stale in ('SHA256SUMS', 'SYMLINKS'):
+                if (stage / stale).exists():
+                    (stage / stale).unlink()
             bundled = []
             miss = missing_system_libs(stage)
             if miss and a.fetch_missing_libs:

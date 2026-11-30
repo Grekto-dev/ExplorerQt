@@ -16,7 +16,10 @@ O que foi provado aqui e o que só o runner do GitHub pode provar está em «Pro
   O app não leva símbolos de depuração; o montador do prefixo ainda separa/remove o que sobrar (`strip --strip-unneeded`) e o `.deb` sai com `--without-debug`.
 - **Sem ganchos de teste:** em `Release` o `build.sh` liga `-DEXPLORER_TEST_HOOKS=OFF` (o gancho do download dos ícones do Windows nunca vai num binário distribuído)
   e `-DENABLE_HEAVY_TRANSFER_TESTS=OFF` (o teste de 2 GiB que o script do overlay roda no fim também é pulado: `LIBFMQT_OVERLAY_SKIP_TESTS=1`).
-  Consequência: `explorer-properties` (e os 4 testes só de gancho) não entram num build Release; o gate completo continua sendo o Debug/RelWithDebInfo com ganchos.
+  Consequência: os testes que usam os ganchos (`tests/icons` — `windows-icons`, `windows-theme`... —, `explorer-properties` e `explorer-w28perf`, que vêm com `if(EXPLORER_TEST_HOOKS)`)
+  não existem num build Release e `ctest -N` do Release lista menos entradas; o gate completo continua sendo o Debug/RelWithDebInfo com ganchos. `build.sh Release` constrói `all` (provado).
+- **Prefixo de instalação compilado:** o Release é configurado com `CMAKE_INSTALL_PREFIX=/opt/explorerqt` (o último caminho de dados do binário) e só é *instalado* em `--install-dir`
+  (`cmake --install --prefix`): nenhum caminho de worktree/runner fica embutido (conferido em 8 bits e em UTF-16 por `verify-deb.sh`).
 - **libfm-qt:** `scripts/fidelity/build-libfm-overlay.sh` compila o commit **4294f29** (hashes dos fontes conferidos) e aplica **todos** os
   `patches/libfm-qt/NNNN-*.patch`, em ordem de nome (um patch novo, como o 0006, não exige editar o script; o log lista cada patch aplicado).
   Libs privadas: `lib/libfm-qt6.so.17.0.0` com os dados em `share/libfm-qt6` (achados em tempo de execução, patch 0005).
@@ -83,6 +86,10 @@ Layout em `~/.local/opt/explorerqt/`: `<versão>-<sha>/` (prefixo relocável + `
 **preserva o `--profile` do `.desktop` atual** (ou usa `--profile NOME`). Idempotente (mesmo conteúdo = nada a fazer; mesmo nome com conteúdo diferente = `<nome>.2`), com `flock`, mantém as `N` versões mais novas (≥ 2).
 **Não toca** `~/.local/bin`, MIME, `mimeapps.list`, nem o `.desktop` de nenhum outro programa; recusa destinos dentro do repositório/worktrees. Valida: `desktop-file-validate`, `SHA256SUMS`, ausência de caminho de host nos ELF (`check-private-libfm-runtime`),
 `ldd` sob `env -i` (libfm-qt6 e Qt dentro do prefixo), `--version` offscreen com HOME privado.
+
+Ver também: `SHA256SUMS` (arquivos regulares, `sha256sum -c`) e `SYMLINKS` dentro de cada versão. `--fetch-missing-libs`: se o *host* não tem uma biblioteca de `Depends`
+(aqui: `libmenu-cache3`, sem root), o script baixa o pacote (`apt-get download`), extrai com `dpkg-deb -x` e copia a `.so` para `<versão>/lib` (o binário já a procura em `$ORIGIN/../lib`),
+registrando em `STABLE-INSTALL.json`. Sem a opção, a instalação falha **antes** de escrever qualquer coisa, dizendo o que falta.
 
 ## 6. Limpeza dos worktrees
 
