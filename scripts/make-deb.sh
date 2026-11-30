@@ -54,7 +54,7 @@ stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
 dest=/opt/explorerqt
 mkdir -p "$stage/DEBIAN" "$stage/opt" "$stage/usr/bin" "$stage/usr/share/applications" \
-    "$stage/usr/share/icons/hicolor/scalable/apps" "$out"
+    "$stage/usr/share/icons/hicolor/scalable/apps" "$stage/usr/share/man/man1" "$out"
 cp -a -- "$prefix" "$stage/opt/explorerqt"
 rm -f -- "$stage/opt/explorerqt/.explorerqt-prefix"
 ((strip_debug)) && rm -rf -- "$stage/opt/explorerqt/lib/debug"
@@ -70,6 +70,10 @@ rm -rf -- "$stage/opt/explorerqt/share/doc"
 ln -s /usr/share/doc/explorerqt "$stage/opt/explorerqt/share/doc"
 cp -- "$repo/packaging/debian-copyright" "$stage/usr/share/doc/explorerqt/copyright"
 cp -- "$prefix/share/icons/hicolor/scalable/apps/explorerqt.svg" "$stage/usr/share/icons/hicolor/scalable/apps/"
+# Man page: the same template CMake renders into the build tree (@VAR@ substitution), gzip -9n (reproducible).
+sed -e 's/@CMAKE_PROJECT_NAME@/explorerqt/g' -e "s/@EXPLORERQT_VERSION@/$fork_version/g" "$repo/explorerqt.1.in" \
+    | gzip -9n > "$stage/usr/share/man/man1/explorerqt.1.gz"
+! grep -q '@[A-Z_]*@' < <(gzip -dc "$stage/usr/share/man/man1/explorerqt.1.gz") || { echo "explorerqt.1.in has an unexpanded @VARIABLE@" >&2; exit 1; }
 size_kb="$(du -sk "$stage/opt" | cut -f1)"
 # Explicit Depends: the private libs are not known to dpkg, so SHLIBDEPS cannot be used.
 # tests/test_user_packaging.py (test_depends_cover_every_system_library...) derives the required set from the
@@ -80,11 +84,14 @@ Package: explorerqt
 Version: $version
 Architecture: amd64
 Maintainer: Grekto-dev <noreply@invalid>
+Homepage: https://github.com/Grekto-dev/ExplorerQt
 Section: utils
 Priority: optional
 Installed-Size: $size_kb
 Depends: $libc_dep, $cxx_dep, libglib2.0-0t64 (>= 2.80), libmenu-cache3, libxcb-cursor0, libxkbcommon-x11-0, libxkbcommon0, libx11-xcb1, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0, libxcb-shape0, libxcb-sync1, libxcb-xfixes0, libxcb-xinerama0, libxcb-randr0, libxcb-xkb1, libgl1, libegl1, libopengl0, libgssapi-krb5-2, libfontconfig1, libfreetype6, libharfbuzz0b, libpng16-16t64, zlib1g, libdbus-1-3
 Recommends: libgtk-3-0t64, libjpeg-turbo8, gvfs
+Replaces: win11-explorer-qt
+Conflicts: win11-explorer-qt
 Description: Native file manager with the Windows 11 Explorer interface (derived from PCManFM-Qt)
  ExplorerQt is an independent project, not affiliated with Microsoft.
  Bundles Qt 6.8 and a patched libfm-qt under /opt/explorerqt.
