@@ -6,13 +6,16 @@
 #include "explorerfdfooter.h"
 
 #include "explorerdialogchrome.h"
+#include "explorerdialogskin.h"
 #include "explorermessagebox.h"
 
 #include <QAbstractItemView>
 #include <QApplication>
 #include <QComboBox>
 #include <QDir>
+#include <QDialog>
 #include <QDirIterator>
+#include <QVBoxLayout>
 #include <QElapsedTimer>
 #include <QFile>
 #include <QImage>
@@ -20,6 +23,7 @@
 #include <QLineEdit>
 #include <QPalette>
 #include <QPointer>
+#include <QScreen>
 #include <QPushButton>
 #include <QSemaphore>
 #include <QSignalSpy>
@@ -87,6 +91,8 @@ struct BoxRecord {
     Qt::TextFormat format = Qt::AutoText;
     ExplorerMessageBoxSpec::Profile profile = ExplorerMessageBoxSpec::Profile::Shell;
     qint64 openedMs = 0;
+    QPoint center;
+    bool fitsScreen = false;
 };
 
 // Drives every ExplorerMessageBox that opens (the one footer.submit() runs with exec()): records what the box says and calls `act`.
@@ -120,6 +126,11 @@ private:
         r.format = box->panel() && box->panel()->textLabel() ? box->panel()->textLabel()->textFormat() : spec.textFormat;
         r.profile = spec.profile;
         r.openedMs = clock_.elapsed();
+        if(box->panel()) {
+            const QRect frame = box->panel()->frameRect();
+            r.center = box->mapToGlobal(frame.center());
+            r.fitsScreen = box->screen() && box->screen()->availableGeometry().contains(QRect(box->mapToGlobal(frame.topLeft()), frame.size()));
+        }
         seen << r;
         const int index = int(seen.size()) - 1;
         QPointer<ExplorerMessageBox> guard(box);
@@ -171,6 +182,7 @@ class TstFdFooter : public QObject {
             return nullptr;
         }
         f->resize(width, f->height());
+        f->move(200, 200);
         f->show();
         f->activateWindow();
         if(!QTest::qWaitForWindowExposed(f.get())) { QTest::qFail("not exposed", __FILE__, __LINE__); return nullptr; }
@@ -411,12 +423,84 @@ private Q_SLOTS:
         QTest::keyClick(s.get(), Qt::Key_T, Qt::AltModifier);
         QCOMPARE(s->focusWidget(), static_cast<QWidget*>(s->typeCombo()));
     }
-    void escapeOnTheTypeComboClosesTheDialogLikeWindows() {
-        auto f = make(FileMode::ExistingFile, AcceptMode::AcceptOpen);
-        QVERIFY(f);
+    void escapeClosesTheDialogFromTheFieldAndTheTypeComboButNotFromAnOpenPopup() {
+        QDialog dlg;
+        auto* lay = new QVBoxLayout(&dlg);
+        lay->setContentsMargins(0, 0, 0, 0);
+        auto* f = new ExplorerFdFooter(&dlg);
+        lay->addWidget(f);
+        f->setFileMode(FileMode::ExistingFile);
+        f->setAcceptMode(AcceptMode::AcceptOpen);
+        f->setDirectory(dir_.path());
+        f->setNameFilters(filters());
+        dlg.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+        dlg.activateWindow();
+        // measured: Esc with the focus on the Type combo CLOSES the dialog (it is not consumed by the footer)
         f->typeCombo()->setFocus();
-        QTest::keyClick(f->typeCombo(), Qt::Key_Escape);   // not consumed: the dialog's QDialog::keyPressEvent rejects (measured)
-        QVERIFY(true);
+        QTest::keyClick(f->typeCombo(), Qt::Key_Escape);
+        QCOMPARE(dlg.result(), int(QDialog::Rejected));
+        QVERIFY(!dlg.isVisible());
+        dlg.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+        dlg.activateWindow();
+        QLineEdit* le = f->nameCombo()->lineEdit();
+        le->setFocus();
+        QTest::keyClicks(le, u"l"_s);
+        QTRY_VERIFY(f->suggestionsOpen());
+        QTest::keyClick(le, Qt::Key_Escape);   // the popup only
+        QVERIFY(!f->suggestionsOpen());
+        QVERIFY(dlg.isVisible());
+        QTest::keyClick(le, Qt::Key_Escape);   // no popup: the dialog goes
+        QVERIFY(!dlg.isVisible());
+    }
+    void enterOnTheTypeComboOrAnEmptyFieldActsLikeTheDefaultButtonAndNeverBlocks() {
+        QDialog dlg;
+        auto* lay = new QVBoxLayout(&dlg);
+        lay->setContentsMargins(0, 0, 0, 0);
+        auto* f = new ExplorerFdFooter(&dlg);
+        lay->addWidget(f);
+        f->setFileMode(FileMode::ExistingFile);
+        f->setAcceptMode(AcceptMode::AcceptOpen);
+        f->setDirectory(dir_.path());
+        f->setNameFilters(filters());
+        QSignalSpy accepted(f, &ExplorerFdFooter::acceptRequested);
+        dlg.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+        dlg.activateWindow();
+        f->nameCombo()->lineEdit()->setText(u"a.txt"_s);
+        f->typeCombo()->setFocus();
+        QTest::keyClick(f->typeCombo(), Qt::Key_Return);   // the accept button is the default
+        QCOMPARE(accepted.count(), 1);
+        f->cancelButton()->setFocus(Qt::TabFocusReason);
+        QSignalSpy rejected(f, &ExplorerFdFooter::rejectRequested);
+        QTest::keyClick(f->cancelButton(), Qt::Key_Return);   // Enter acts on the button that has the focus
+        QCOMPARE(rejected.count(), 1);
+        QCOMPARE(accepted.count(), 1);
+    }
+    void theDialogSkinDoesNotMoveOrRepaintTheFooter() {
+        ExplorerDialogSkin::install(qApp);
+        QDialog dlg;
+        auto* lay = new QVBoxLayout(&dlg);
+        lay->setContentsMargins(0, 0, 0, 0);
+        auto* f = new ExplorerFdFooter(&dlg);
+        lay->addWidget(f);
+        f->setFileMode(FileMode::ExistingFile);
+        f->setAcceptMode(AcceptMode::AcceptOpen);
+        f->setDirectory(dir_.path());
+        f->setNameFilters(filters());
+        dlg.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+        QTest::qWait(100);   // the skin dresses the dialog in its first turns
+        QCOMPARE(f->height(), 82);
+        QCOMPARE(f->nameCombo()->height(), 24);
+        QCOMPARE(f->typeCombo()->size(), QSize(188, 23));
+        QCOMPARE(f->acceptButton()->size(), QSize(88, 26));
+        QCOMPARE(f->cancelButton()->size(), QSize(88, 26));
+        QCOMPARE(f->nameCombo()->lineEdit()->frameGeometry().height() > 10, true);
+        const QImage img = f->grab().toImage();
+        QCOMPARE(hex(QColor(img.pixel(int(5.5 * img.devicePixelRatio()), int(5.5 * img.devicePixelRatio())))), u"#F0F0F0"_s);
+        QCOMPARE(f->nameCombo()->lineEdit()->styleSheet(), QString());
     }
     void saveSelectsTheWholeInitialNameIncludingTheExtension() {
         auto f = make(FileMode::AnyFile, AcceptMode::AcceptSave);
@@ -604,6 +688,25 @@ private Q_SLOTS:
         QTest::keyClicks(le, u"zu"_s);
         QTRY_COMPARE(f->suggestions(), QStringList{u"Zulu"_s});
     }
+    void aSlowListingDoesNotDelayTypingOrTheKeys() {
+        static ListFs slow;
+        slow.onList = [](const QString&, int) {
+            QThread::msleep(600);   // the listing itself is slow: a GUI-thread listing would hold every key for this long
+            ExplorerFd::Listing l;
+            l.names << u"abacate.txt"_s << u"abril.txt"_s << u"zebra.txt"_s;
+            return l;
+        };
+        auto f = make(FileMode::ExistingFile, AcceptMode::AcceptOpen);
+        QVERIFY(f);
+        f->setFs(&slow);
+        QLineEdit* le = f->nameCombo()->lineEdit();
+        QElapsedTimer wall;
+        wall.start();
+        QTest::keyClicks(le, u"ab"_s);
+        QVERIFY2(wall.elapsed() < 300, qPrintable(u"typing waited "_s + QString::number(wall.elapsed()) + u" ms for the listing"_s));
+        QVERIFY(!f->suggestionsOpen());   // nothing yet: the answer is still on its way
+        QTRY_COMPARE_WITH_TIMEOUT(f->suggestions(), (QStringList{u"abacate.txt"_s, u"abril.txt"_s}), 5000);
+    }
     void aFolderThatNeverListsDoesNotFreezeTheDialog() {
         static ListFs hung;
         static QSemaphore release;
@@ -696,6 +799,7 @@ private Q_SLOTS:
         QCOMPARE(r.buttons, QStringList{u"OK"_s});
         QCOMPARE(r.format, Qt::PlainText);
         QCOMPARE(r.profile, ExplorerMessageBoxSpec::Profile::Win32);   // light even in a dark app, like the measured TaskDialog
+        if(r.fitsScreen) QVERIFY2((r.center - f->mapToGlobal(f->rect().center())).manhattanLength() <= 3, "the box is centred over the dialog");
         QCOMPARE(f->nameCombo()->lineEdit()->text(), u"naoexiste.txt"_s);   // text kept
         QTRY_VERIFY(f->nameCombo()->lineEdit()->hasFocus());                // the focus returns to the field
     }
