@@ -885,7 +885,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriti &amp;elementi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1025,57 +1025,57 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Naraščajoče</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Padajoče</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ime</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation type="unfinished"></translation>
+        <translation>Datum &amp;spremembe</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation type="unfinished"></translation>
+        <translation>Datum &amp;nastanka</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation type="unfinished"></translation>
+        <translation>Čas &amp;brisanja</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vrsta</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Lastnik</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Skupina</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation type="unfinished"></translation>
+        <translation>Mape &amp;najprej</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriti &amp;nazadnje</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1110,12 +1110,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation type="unfinished"></translation>
+        <translation>Razlikuj &amp;velike in male črke</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation type="unfinished"></translation>
+        <translation>Ve&amp;likost</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1190,12 +1190,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>Sli&amp;čice</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>Sličice</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1412,7 +1412,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpri v &amp;terminalu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1489,6 +1489,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Pokaži</translation>
     </message>
 </context>
 <context>
@@ -1591,6 +1595,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Preneseni ikoni Windows nista prestali preverjanja in sta bili izbrisani. Uporablja se tema Fluent.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Uporabi ikone Windows</translation>
     </message>
 </context>
 <context>
@@ -1871,6 +1883,202 @@ are left clicked, even when it is not the default file manager.</source>
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Datoteke ZIP ni bilo mogoče ustvariti</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Programa zip ni bilo mogoče najti.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Izberite lokalne elemente iz iste mape.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Enega od izbranih imen ni mogoče predstaviti v lokalnem procesu.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Na %1 že obstaja element.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Začasne datoteke v %1 ni bilo mogoče ustvariti.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Program zip se je končal, ne da bi ustvaril datoteko.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>%1 ni bilo mogoče zapisati, ne da bi zamenjali obstoječi element.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Išči v %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Prestavi v koš</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Izbriši</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Nazaj</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Naprej</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Navzgor za eno raven</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Osveži</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>ta mapa</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filtriraj datoteke v tej mapi</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Lokalni filter po imenu v tej mapi. Za rekurzivno iskanje uporabite Poišči datoteke v naprednem meniju.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Izreži</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Prilepi</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Preimenuj</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Skupna raba</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Skupna raba (ni na voljo v tej različici)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Razvrsti</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Pogled</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Napredni meni</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Stisni v datoteko ZIP</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Pripni v Hitri dostop</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Dodaj med priljubljene</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Priljubljene datoteke še niso na voljo.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Kopiraj pot</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Izberi vse</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Počisti izbor</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Obrni izbor</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Lastnosti</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Možnosti</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Pokaži ali skrij podokno s podrobnostmi.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Naslovna vrstica</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Zelo velike ikone</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Velike ikone</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Srednje velike ikone</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Majhne ikone</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Seznam</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Ploščice</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Vsebina</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Pokaži več</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1903,6 +2111,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Samodejno priklapljanje in samodejni zagon medijev ostajata odgovornost sistema, ne te aplikacije.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Uporabi »Da« kot privzeti gumb pri potrditvah brisanja</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Izklopljeno (varna privzeta vrednost): začetna izbira in tipka Enter sta na »Ne«. Vklopljeno: sta na »Da«, kot v sistemu Windows. Esc, X in Alt+F4 vedno odgovorijo »Ne«.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Tema ikon:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domov</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Ta mapa</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Kaj odprejo gumb +, Ctrl+T in dvoklik na vrstici zavihkov: stran Domov ali mapo trenutnega zavihka. Alt+Home vedno odpre Domov.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Odpri nove zavihke v:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Uporabi sistemsko nastavitev</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Svetla</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Temna</translation>
     </message>
 </context>
 <context>
@@ -1984,6 +2240,14 @@ They might be useful if those folders are created again.</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ta računalnik</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domov</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2005,18 +2269,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpri v novem zavi&amp;hku</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpri v novem &amp;oknu</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpri v termina&amp;lu</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2610,6 +2874,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Koren datotečnega sistema</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ta računalnik</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Počisti</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Počisti filter</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Izreži</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Preimenuj</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Izbriši</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Skrite nadrejene mape</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Pomakni na konec poti</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Ustvari bližnjico</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Bližnjice do »%1« ni bilo mogoče ustvariti</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Namizje (ustvari bližnjico)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenti</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Stisnjena mapa</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 – bližnjica</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Odpri</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Odpri &amp;z</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Odpri v novem zavi&amp;hku</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Odpri v novem &amp;oknu</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Odpri v termina&amp;lu</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Izvleč&amp;i vse …</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Izvleci &amp;sem</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;Izreži</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Kopiraj</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Prilepi</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Izbriši</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Obnovi</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Pre&amp;imenuj</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Lastnosti</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Novo</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Odpni iz Hitrega dostopa</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Pripni v &amp;Hitri dostop</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>&amp;Uredi v urejevalniku besedil</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Odpre se v privzetem urejevalniku besedil: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopiraj kot &amp;pot</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>Poš&amp;lji v</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Ustvari &amp;bližnjico</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Razvrsti po</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Pokaži skrite datoteke in &amp;mape</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Izberi &amp;vse</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Pogled</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Osveži</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Bližnjica</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Datoteka</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>Datoteka %1</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Izberite eno datoteko, da dobite več informacij in daste njeno vsebino v oblaku v skupno rabo.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elementov: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Izbranih elementov: %1</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Koš</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Omrežje</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Mesto datoteke</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Datum spremembe</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Vrsta</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Mapa z datotekami</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Velikost</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Uporabljen prostor</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Prosti prostor</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Skupna velikost</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Datotečni sistem</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Skupna raba</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Lastnosti</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Skupna raba (ni na voljo v tej različici)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Mere</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>da</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>ne</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Vnos: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[LUPINA] polje »Program« je skripta lupine (/bin/sh -c): razlaga se, ne samo izvede.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[LUPINA] »%1« prejme vdelano kodo (-c, -e ...) in jo razlaga kot skripto.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Skripta lupine:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Program: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumenti (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ argument %1 ima %2 znakov (dolga vrstica): v celoti prikazan spodaj</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Delovna mapa: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(prikazana mapa)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+V terminalu: %1   Počakaj na konec: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Pojavi se za: %1 · meniji: %2%3 · izbor: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>vse vrste</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klasični</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, sodobni</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>sodobni</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Samo za: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Nikoli za: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Enakovredna ukazna vrstica: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domov</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt je neodvisen projekt brez povezave z družbo Microsoft ter brez njenega sponzorstva ali podpore. »Windows« in »Explorer« sta blagovni znamki družbe Microsoft Corporation in sta tu navedeni samo zato, da je jasno, čigav videz ta program posnema.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Ne registrira se kot privzeti upravljalnik map, ne namešča storitev in se ne zažene ob začetku seje.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Različica</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (v uporabi)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Stran projekta</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Izvirni projekt</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Knjižnica</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Ikone Windows</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Ikone Windows niso del programa ExplorerQt in niso v nobenem paketu. Tema »Windows« v nastavitvah jih prenese samo v vaš računalnik in šele po obvestilu, ki ga sprejmete (približno 40 datotek .ico iz repozitorija tretje osebe). V tej temi je vse, kar ni bilo preneseno, narisano z lastnimi ikonami projekta, izdelanimi ročno brez kopiranja česar koli iz sistema Windows; privzeta tema uporablja samo ikone Fluent.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Od kod prihaja ta koda</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt je izpeljanka (fork) programa PCManFM-Qt %1, upravljalnika datotek projekta LXQt, in uporablja libfm-qt kot knjižnico. PCManFM-Qt je ustvaril Hong Jen Yee (PCMan), vzdržuje ga ekipa LXQt, vsebuje pa kodo avtorjev tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa in mnogih drugih: zgodovina git do osnove beleži %2 različnih imen avtorjev (glejte tudi datoteko AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Koliko se je spremenilo (izmerjeno)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>V kodi aplikacije (datoteke .cpp, .h in .ui v pcmanfm/; orodje tools/origin_stats.py, git blame -w -M -C, izmerjeno pri objavi %1 z objavo %2 programa PCManFM-Qt %3 kot osnovo): danes je to %4 vrstic v %5 datotekah. %6 % jih je novih in %7 % jih še vedno izvira iz programa PCManFM-Qt. Z druge strani: %8 % od %9 vrstic, ki jih je imel PCManFM-Qt ob osnovi, je še vedno v kodi.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>V tem, kar se dejansko prevede (%1 datotek, %2 vrstic), je %3 % vrstic novih. Novih datotek je %4, datotek programa PCManFM-Qt, prepisanih za več kot polovico, je %5, odstranjenih %6 in nedotaknjenih %7. Poleg tega je %8 testnih datotek (%9 vrstic) in %10 vnosov CTest; PCManFM-Qt ni imel samodejnih testov.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Skratka: ExplorerQt je dodal veliko več kode, kot jo je prepisal. Metoda in natančne številke so v docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 ali novejša, različica 2.4.0) se uporablja kot knjižnica, zgrajena z %1 lokalnimi popravki (+%2 −%3 vrstic):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: neobvezno okno napredka, da lahko ExplorerQt prikaže svoje okno kopiranja.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: sodelovalni premor med kopiranjem lokalne datoteke.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: varnost podatkov pri datotečnih operacijah (kopiranje prek začasne datoteke, nič se ne izbriše, kar ni naše, napake so prikazane).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: stranska plošča se ob zagonu ne zatakne več, ko se Koš ne odziva.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: podatkovne datoteke knjižnice se najdejo iz same datoteke .so, zato je paket mogoče premakniti.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Uporabljeno tudi</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) je osnova vmesnika. Privzeta tema uporablja Fluent System Icons (MIT, Copyright Microsoft), program pa vgrajuje pisavo Selawik (SIL OFL 1.1, Microsoft). Strani: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Izvirni projekt:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Knjižnica:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt je prosta programska oprema: lahko jo redistribuirate in spreminjate pod pogoji splošne javne licence GNU (GPL), ki jo je objavila Free Software Foundation, različice 2 ali (po vaši izbiri) katere koli poznejše različice (GPL-2.0-or-later), tako kot PCManFM-Qt. Besedilo je v datoteki LICENSE in na %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Ta program se razširja v upanju, da bo uporaben, vendar BREZ KAKRŠNEGA KOLI JAMSTVA; tudi brez impliciranega jamstva za TRŽNO USTREZNOST ali PRIMERNOST ZA DOLOČEN NAMEN.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Komponente</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>osnovna koda</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>knjižnica z lokalnimi popravki</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>knjižnica, dinamično povezana</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>ikone privzete teme</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>vdelana pisava</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>priložena je s paketom Qt</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Polna besedila in obvestila tretjih oseb so v THIRD_PARTY_NOTICES.md (v paketu, v /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Blagovne znamke</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe in Fluent so blagovne znamke ali imena družbe Microsoft Corporation in ji pripadajo. ExplorerQt je neodvisen in nima povezave z družbo Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>O programu ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Ikona programa ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Različica %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Različica %1 (objava %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Izvorni upravljalnik datotek za Linux z vmesnikom Raziskovalca v sistemu Windows 11, zgrajen s Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>O programu</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Izvor in zasluge</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Licence</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Aplikacije</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Nobena nameščena aplikacija ne navaja podpore za to vrsto datotek.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Pokaži več aplikacij</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Izberite aplikacijo v računalniku</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Vedno</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Nastavi kot privzeto</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Samo enkrat</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Izberite privzeto aplikacijo za to vrsto datotek</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Izberite privzeto aplikacijo za datoteke %1</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Izberite aplikacijo za odpiranje teh datotek</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Izberite aplikacijo za odpiranje te datoteke</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Izberite aplikacijo za odpiranje te datoteke %1</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Izberite aplikacijo</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Privzete aplikacije ni bilo mogoče nastaviti.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Izberite privzeto aplikacijo za datoteke %1</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Ta datoteka je splošne vrste (%1): izbira privzete aplikacije bi spremenila aplikacijo za vse datoteke te vrste. Uporabite »Samo enkrat«.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Velja za vse datoteke vrste %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Lokalni disk</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Odstranljivi disk</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>Pogon CD</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Omrežni pogon</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Prekinjen omrežni pogon</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 prostih od %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Datotečni sistem</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Pogon ni več na voljo.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Zamenjaj ali preskoči datoteke</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Cilj že vsebuje datoteko z imenom »%1«</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Zamenjaj datoteko na cilju</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Preskoči to datoteko</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Primerjaj podatke obeh datotek</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Datotek z enakim imenom je vsaj: %1</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Datotek z enakimi imeni je vsaj: %1</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Datotek z enakim imenom na cilju: %1</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Datotek z enakimi imeni na cilju: %1</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Zamenjaj datoteke na cilju</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Preskoči te datoteke</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Naj se odločim za vsako datoteko posebej</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Vrsta: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Velikost: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Datum spremembe: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Poskusi znova</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Preskoči</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Manj podrobnosti</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>Izvornih map: %1</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>Ciljnih map: %1</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 navzkrižje datotek</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Skupaj navzkrižij datotek: %1</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Katere datoteke želite obdržati?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Če izberete obe različici, bo imenu kopirane datoteke dodana številka.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Datoteke iz</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Datoteke, ki so že v</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Datoteke iz %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Datoteke, ki so že v %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Seznam navzkrižij datotek</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Preskoči datoteke z enakim datumom in velikostjo (%1)</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Nadaljuj</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Datum nastanka: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Prazna mapa</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Vrsta elementa: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Vrsta: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Mere: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Velikost: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Datum spremembe: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Mape: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Datoteke: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Zapri</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Možnosti mape</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Splošno</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Pogled</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Iskanje</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Uporabi</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Obnovi privzeto</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Odpri Raziskovalca v:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Odpri Raziskovalca v</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Domača mapa</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Strani Domov in Ta računalnik v sistemu Windows nista možnosti zagona v tej aplikaciji.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Brskanje po mapah</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Odpri vsako mapo v istem oknu</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Odpri vsako mapo v svojem oknu</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Ko se na seznamu odpre mapa. Naslovna vrstica, stranska vrstica, Odpri v novem zavihku in element Odpri v kontekstnem meniju ne upoštevajo te možnosti.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Klikanje elementov</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Enojni klik za odpiranje elementa</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Zakasnitev izbire ob prehodu miške je nastavljena v nastavitvah.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Podčrtaj naslove ikon, ko pokažem nanje</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Izbiro ob prehodu miške je mogoče nastaviti, podčrtavanje naslovov pa ni podprto.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Dvojni klik za odpiranje elementa</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Zasebnost</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Pokaži pogosto uporabljene mape</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Pokaži priporočila na podlagi računa</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Priporočila iz storitve OneDrive in računa Microsoft niso na voljo.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Počisti nedavne datoteke in iskanja</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Počisti</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Počisti nedavne datoteke in iskanja aplikacije. Čiščenje se potrdi, ko kliknete Uporabi ali V redu; ne vpliva na sistemsko zgodovino.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Pokaži število elementov in prosti prostor v vrstici stanja</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Na sredini vrstice stanja prikaže število elementov v mapi in prosti prostor na pogonu, na katerem je (na primer »9 elementov, 52,5 GB prostih«). Če je možnost počiščena, vrstica prikaže samo število elementov, na levi. Navidezne mape, na primer Ta računalnik, ne prikažejo prostega prostora.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Uporabi klasične kontekstne menije
+(slog Windows 10)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Prilagodi …</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Prilagodi kontekstni meni …
+Preuredite, dodajte vnose in podvnose z lastnimi ukazi, izvozite in uvozite.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Prilagodi kontekstni meni</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Ob desnem kliku neposredno odpre klasični meni namesto menija sistema Windows 11. Velja za vsa odprta okna.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Pogledi map</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Uporabi za mape</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Ponastavi mape</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Napredne nastavitve:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Datoteke in mape</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Prikaži šifrirane ali stisnjene datoteke NTFS v barvi</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Možnost je odvisna od vključitve NTFS v sistemu Windows.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Pokaži obvestila ponudnika sinhronizacije</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive in drugi ponudniki v oblaku za Windows niso vključeni.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Skrij zaščitene datoteke operacijskega sistema</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Zaščita sistemskih datotek sistema Windows tu ni nastavljena.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Skrite datoteke in mape</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Pokaži skrite datoteke, mape in pogone</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Ne pokaži skritih datotek, map ali pogonov</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Nastavi privzeto vrednost za mape brez po meri nastavljenega pogleda.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Vedno pokaži ikone, nikoli sličic</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Obnovi prejšnja okna map ob prijavi</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Aplikacija ne nadzira prijave; ponovno odpiranje lastnih zavihkov je možnost v nastavitvah.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Pokaži knjižnice Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Knjižnice Windows niso na voljo.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Kako iskati</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Polje v vrstici filtrira po imenu samo v trenutni mapi. Za ločeno iskanje uporabite Poišči datoteke (Ctrl+F).</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Uporabi kazalo Windows Search</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Aplikacija ne uporablja niti iskanja Windows Search niti indeksatorja sistema Windows.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Pri iskanju datotek (brez kazala)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Išči tudi v podmapah</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Vključi skrite datoteke in mape</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Išči znotraj stisnjenih datotek (ZIP, CAB …)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Iskanje ne bere znotraj stisnjenih datotek.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Iskanje s Cortano in storitvijo OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Iskanje ne uporablja Cortane, storitve OneDrive ali storitev računov v oblaku.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Na čakanju</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Nastavitev ni bilo mogoče shraniti. Spremembe veljajo samo za to sejo; preverite dovoljenja mape s konfiguracijo in poskusite znova z gumbom Uporabi.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Tema ikon:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Tema ikon</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Vrne se na temo Fluent in izbriše prenesene ikone Windows.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Nastavitve</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Nastavitve aplikacije</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Obnašanje, prikaz, uporabniški vmesnik, sličice, glasnost in druge napredne nastavitve aplikacije.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Odpri nastavitve …</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Odpre okno z nastavitvami nad tem oknom. Spremembe, narejene tukaj, ostanejo na čakanju, dokler ne kliknete Uporabi ali V redu.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Pokaži nedavno uporabljene datoteke</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Odpri nove zavihke v:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Odpri nove zavihke v</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domov</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Ta mapa</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Kaj odprejo gumb +, Ctrl+T in dvoklik na vrstici zavihkov: stran Domov ali mapo trenutnega zavihka. Alt+Home vedno odpre Domov.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Uporabi trenutni pogled za vse mape in pozabi pogled in razvrščanje, zapomnjena za vsako mapo. Shranjenih stolpcev ne izbriše.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Obnovi privzeti pogled in pozabi pogled in razvrščanje, zapomnjena za vsako mapo.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Zapomni si nastavitve pogleda za vsako mapo</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Vklopljeno: pogled (Ikone, Seznam, Podrobnosti …) in razvrščanje, izbrana v posamezni mapi, se ob ponovnem odpiranju vrnejo.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Nova mapa</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Nov besedilni dokument</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Mapa z datotekami</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Da</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Preimenuj</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Če spremenite pripono imena datoteke, datoteka morda ne bo več uporabna.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Ali ste prepričani, da jo želite spremeniti?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Preimenuj mapo</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Preimenuj datoteko</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Ali želite »%1« preimenovati v »%2«?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Na tej lokaciji že obstaja mapa z istim imenom.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Na tej lokaciji že obstaja datoteka z istim imenom.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Potrdite zamenjavo mape</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Ta cilj že vsebuje mapo z imenom »%1«.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Če imajo katere datoteke isto ime, boste vprašani, ali jih želite zamenjati.
+
+Ali želite vseeno združiti to mapo</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Datum nastanka: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>s to?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Poskusi znova</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Mapa je v uporabi</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Datoteka je v uporabi</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Dejanja ni mogoče dokončati, ker je mapa ali datoteka v njej odprta v drugem programu.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Zaprite mapo ali datoteko in poskusite znova.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Dejanja ni mogoče dokončati, ker je datoteka odprta v drugem programu.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Dejanja ni mogoče dokončati, ker je datoteka odprta v programu %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Zaprite datoteko in poskusite znova.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Vrsta: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Velikost: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Datum spremembe: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Dostop do ciljne mape zavrnjen</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Dostop do mape zavrnjen</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Dostop do datoteke zavrnjen</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Za izvedbo tega dejanja potrebujete dovoljenje</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Ime datoteke je predolgo.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Elementa ni bilo mogoče najti. Preverite mesto elementa in poskusite znova.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Za dokončanje te operacije ni dovolj prostora na disku.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Operacije ni bilo mogoče dokončati.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Ime datoteke ne sme vsebovati nobenega od naslednjih znakov:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Novo: %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Vsi elementi niso bili preimenovani (%1 od %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Preimenovanje ni uspelo: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>in še %1</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Ni poskušeno: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Elementi, ki so že preimenovani, obdržijo nova imena.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Graf hitrosti prenosa</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>V premoru</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Hitrost: izračunavanje …</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Kopiranje</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Premikanje</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Ustvarjanje povezav do</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Prestavljanje v koš</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Brisanje</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Obnavljanje</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Spreminjanje atributov</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Odkrivanje elementov</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0 % dokončano</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Več podrobnosti</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Premor</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Ustavi operacijo</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Manj podrobnosti</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>prestavi v koš</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>izbriši</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Priprava na: %1 iz %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 iz %3 v %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 iz %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Ime: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Preostali čas:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Preostali elementi: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Preostali elementi: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1 % dokončano</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Preklic – %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>V premoru – %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Zaustavljanje – %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Zaustavljanje …</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Nadaljuj</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Nadaljuj operacijo</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Napaka</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Operacije ni bilo mogoče dokončati.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Datoteka je v uporabi</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Dejanja ni mogoče dokončati, ker je datoteka odprta v drugem programu.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Zaprite datoteko in poskusite znova.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Potrebujete dovoljenje</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Za izvedbo tega dejanja potrebujete dovoljenje.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Hitrost: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Hitrost: %1 elementov/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Hitrost: %1 elementov/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elementov: %1</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 h</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 h</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 in %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Preostali čas: izračunavanje …</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Preostali čas: približno %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Nalaganje …</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Več map ni navedenih (omejitev %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Mape ni bilo mogoče odpreti</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Mapa se ni odzvala (časovna omejitev)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domov</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ta računalnik</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Namizje</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenti</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Slike</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Glasba</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoposnetki</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Omrežje</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Koš</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Mesta</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Naprave in pogoni</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Omrežne lokacije</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Odpri</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Odpri v novem &amp;zavihku</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Odpri v novem &amp;oknu</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Odpni iz Hitrega dostopa</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Pripni v &amp;Hitri dostop</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Prekini povezavo</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Izmetni</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Lastnosti</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Pogled</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Razvrsti po</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Naraščajoče</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Padajoče</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;Združi po</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Vrsta</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Brez)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;Osveži</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Prilepi</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Dodaj omrežno &amp;lokacijo</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Ta mapa je prazna.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Noben element se ne ujema z iskanjem.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Zelo velike ikone</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Velike ikone</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Srednje velike ikone</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Majhne ikone</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Seznam</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Ploščice</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Vsebina</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Ime</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Skupna velikost</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Prosti prostor</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Ime</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Datum spremembe</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Datum nastanka</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Datum izbrisa</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Velikost</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Vrsta</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Lastnik</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Skupina</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Naraščajoče</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Padajoče</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Mape najprej</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Skriti nazadnje</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Razlikuj velike in male črke</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Podokno s podrobnostmi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Izbriši mapo</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Izbriši datoteko</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Ali ste prepričani, da želite to mapo prestaviti v koš?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Ali ste prepričani, da želite to datoteko prestaviti v koš?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Ali ste prepričani, da želite to mapo trajno izbrisati?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Ali ste prepričani, da želite to datoteko trajno izbrisati?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Datum nastanka: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Datum spremembe: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Vrsta: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Velikost: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Izvirna lokacija:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Izbriši več elementov</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Ali ste prepričani, da želite teh %1 elementov prestaviti v koš?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Ali ste prepričani, da želite teh %1 elementov trajno izbrisati?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Ali ste prepričani, da želite trajno izbrisati vse elemente v košu?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Da</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Ni bilo mogoče preveriti, ali je to mapo mogoče prestaviti v koš. Ali ste prepričani, da jo želite trajno izbrisati?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Ni bilo mogoče preveriti, ali je to datoteko mogoče prestaviti v koš. Ali ste prepričani, da jo želite trajno izbrisati?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Ni bilo mogoče preveriti, ali je teh %1 elementov mogoče prestaviti v koš. Ali ste prepričani, da jih želite trajno izbrisati?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Izprazni koš</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Ta mapa je prevelika za koš.
+
+Ali jo želite trajno izbrisati?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Ta datoteka je prevelika za koš.
+
+Ali jo želite trajno izbrisati?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>in še %1</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Element se je spremenil, potem ko ste odgovorili, in ni bil izbrisan:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Elementi so se spremenili, potem ko ste odgovorili, in niso bili izbrisani:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Izbriši</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Namizje</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenti</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Slike</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Glasba</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoposnetki</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Shranjeno lokalno</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Vse vrste datotek</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Slike</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoposnetki</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filtriraj</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filtriraj po vrsti datotek</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Domov</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Nedavno</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Priljubljene</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>V skupni rabi</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Nedavne dejavnosti ni mogoče prikazati</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Tukaj bodo prikazane vaše nedavne datoteke.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Tukaj bodo prikazane vaše priljubljene datoteke.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Še ni datotek v skupni rabi</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Noben element se ne ujema z iskanjem.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Raziskovalec potrebuje dovoljenje za prikaz nedavno uporabljenih datotek.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Datoteke, ki jih odprete, bodo prikazane tukaj za hiter dostop.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Izberite datoteko in izberite Dodaj med priljubljene, da jo odprete tukaj.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Ko bo z vašim računom dana datoteka v skupno rabo, boste lahko tukaj hitro dostopali do nje.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Odpri nastavitve zasebnosti v Možnostih mape</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Pripeto</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Pot: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Odpri mesto datoteke</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Pokaži več dejanj za to datoteko</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Pogled</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Ploščice</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Vsebina</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Razvrsti &amp;po</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Združi &amp;po</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Osveži</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Prilepi</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Odpri</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Odpri v novem &amp;zavihku</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Odpri v novem &amp;oknu</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Odpni iz Hitrega dostopa</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Pripni v &amp;Hitri dostop</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Odstrani iz Hitrega dostopa</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopiraj kot &amp;pot</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopiraj</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Lastnosti</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Odstrani iz &amp;priljubljenih</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Dodaj med priljubljene</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Odstrani s seznama</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Odpri &amp;mesto datoteke</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Hitri dostop</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Ime</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Datum dostopa</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Dejavnost</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Uporabi ikone Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Prenašanje ikon …</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Preverjanje in uporaba ikon …</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Prenašanje ikon … (%1 od %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Tema Fluent je še vedno v uporabi.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Ikone Windows bodo zdaj prenesene z interneta. Preberite to, preden nadaljujete.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Ikone so last družbe Microsoft. NISO del te programske opreme in je ne razširja.
+• Prenesene bodo iz repozitorija tretje osebe (%1, različica %2), ki ne navaja licence in nima povezave s tem projektom ali z družbo Microsoft.
+• Uporabljate jih na lastno odgovornost in samo za osebno uporabo. Preverite, ali to dovoljujejo pogoji družbe Microsoft in zakonodaja vaše države.
+• O vas se ne pošlje nič; prenesejo se samo datoteke ikon.
+• Kadar koli se lahko vrnete na temo Fluent in izbrišete prenesene ikone.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Ikone Windows se prenesejo po vaši potrditvi.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Odstrani prenesene ikone</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (privzeto)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Prenesi in uporabi</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Prenesene ikone niso prestale preverjanja in so bile izbrisane (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Osamljen »%« na koncu; za dobeseden % uporabite %%.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 tu ni mogoče uporabiti.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 se razširi v več argumentov in mora biti samostojen argument.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Neznano nadomestno mesto %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Nadomestna mesta (vsako postane ločen argument, nikoli besedilo lupine):
+  %f  pot prvega elementa
+  %F  poti vseh elementov (samostojno v argumentu)
+  %n  ime prvega elementa
+  %N  imena vseh elementov (samostojno v argumentu)
+      (ime na začetku argumenta se posreduje kot ./ime, zato se nikoli ne prebere kot možnost, ukaz ali datoteka z možnostmi)
+  %d  prikazana mapa
+  %p  mapa, ki vsebuje prvi element
+  %u  URL prvega elementa
+  %U  URL-ji vseh elementov (samostojno v argumentu)
+  %%  dobeseden %
+V meniju ozadja mape je »element« sama mapa.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Prazen vzorec.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Vzorec je predolg (največ %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Kontrolni ali nevidni znaki niso dovoljeni.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Preveč zvezdic v vzorcu (največ %1): vsaka »*« pomnoži delo ujemanja imena.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Preveč vprašajev v vzorcu (največ %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Preveč razredov »[...]« v vzorcu (največ %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Neveljavna vrsta MIME (primeri: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Program ne sme biti prazen.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Program vsebuje ničelni znak.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Program vsebuje kontrolni ali nevidni znak (na primer znak smeri besedila), ki bi lahko prikril, kaj počne.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Besedilo lupine je predolgo.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Program je predolg.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Program mora biti absolutna pot (/usr/bin/x) ali samo ime (x, poišče se v PATH): relativna pot, kot je »%1«, bi bila odvisna od trenutne mape.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Program ne sme vsebovati nadomestnih mest (pot nikoli ne postane izvedljiva datoteka); za dobeseden % uporabite %%.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Preveč argumentov (največ %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Argument %1 je predolg.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Argument %1 vsebuje ničelni znak.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Argument %1 vsebuje kontrolni ali nevidni znak (na primer znak smeri besedila).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argument %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Neveljaven delovni imenik.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Delovni imenik: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Delovni imenik mora biti absolutna pot (ali se začeti z %d ali %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[v terminalu] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Neveljaven identifikator (uporabite črke, številke in . _ : -, do %1 znakov).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Samo podmeniji imajo podrejene elemente.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Identifikator »%1« je rezerviran za standardni element.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Identifikator »%1« je rezerviran za standardni ločilnik.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Oznaka ne sme biti prazna.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Oznaka je predolga (največ %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Kontrolni ali nevidni znaki (vključno z znaki smeri besedila) v oznaki niso dovoljeni.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Oznaka »%1« je enaka standardnemu elementu menija; izberite drugo, da ne zmedete uporabnikov menija.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Ime ikone je predolgo.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Uporabite ime ikone iz teme (črke, številke, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Neznana vrsta »%1« (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Vrsta »%1« v tem meniju ne obstaja.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Preveč vzorcev (največ %1 na seznam).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Zunaj dovoljenega obsega.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Najmanjša vrednost je večja od največje.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Vnos se ne bi pojavil v nobenem meniju (klasični/sodobni).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Podmeniji so preveč globoko gnezdeni (največ %1 ravni).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standardni elementi so lahko samo na korenski ravni menija.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Različica %1 ni trenutna (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Neznan standardni element »%1«.</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Standardni element »%1« je ponovljen.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Podvojen identifikator »%1«.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Preveč vnosov (največ %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Vnos »%1« je onemogočen (popravite ga v urejevalniku): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Datoteka je prevelika (%1 bajtov; največ %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Neveljaven JSON (položaj %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Dokument mora biti objekt JSON.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Brez različice: obravnava se kot osnutek (različica 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Mora biti nenegativno celo število.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Prihodnja različica (%1): ta različica aplikacije razume do %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Dokument različice %1 je bil prenesen v %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Pričakovano »explorerqt.context-menu«.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Obvezno polje.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Mora biti objekt.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Neznan standardni element »%1« je bil prezrt.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>»%1« je standardni element in je bil vrnjen na korensko raven.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>»%1« je bil ponovljen; kopija je bila prezrta.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Identifikator »%1« je bil ponovljen ali neveljaven; ustvarjen je bil znova.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Standardni element »%1« je manjkal in je bil znova vstavljen na privzeto mesto.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>Manjkalo je %1 standardnih elementov in so bili znova vstavljeni na privzeto mesto: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Noben element ni izbran.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Ime elementa ni veljaven UTF-8 in ga ni mogoče varno posredovati ukazu.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Element ni lokalna datoteka (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Element ni lokalna datoteka (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Element nima URL-ja (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Trenutna mapa ni znana (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Ime mape ni veljaven UTF-8 in ga ni mogoče varno posredovati ukazu.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Ime enega od elementov ni veljaven UTF-8 in ga ni mogoče varno posredovati ukazu.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Eden od elementov ni lokalna datoteka (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Eden od elementov nima URL-ja (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Program »%1« mora biti absolutna pot, da se izvede v terminalu.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Noben terminalski emulator ni nastavljen (Nastavitve &gt; Napredno).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal sprejme ukaz samo kot eno besedilo (-e), kar ni varno z imeni datotek. Izberite drug emulator v Nastavitve &gt; Napredno (xterm, konsole, xfce4-terminal, gnome-terminal ...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>»%1« ni bil v vrstnem redu in je bil dodan na konec.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Filtri nekaterih vnosov po meri zahtevajo preveč dela za ta izbor; v tem meniju so bili skriti.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Končano, izhodna koda %1. Pritisnite Enter za zaprtje]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Neznan ključ.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Obvezno polje.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Mora biti niz.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Mora biti true ali false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Mora biti celo število med 0 in %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Mora biti seznam nizov.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Seznam je predolg (največ %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Mora biti objekt.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Neznan kontekst »%1« (uporabite classic ali modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Izvaja se v lupini: besedilo programa razlaga /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Preveč vnosov (največ %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Neznana vrsta »%1« (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Podmeniji so preveč globoko gnezdeni (največ %1 ravni).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Mora biti seznam.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Prilagodi kontekstni meni</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Opozorila o konfiguracijski datoteki</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Meni za prilagajanje</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Datoteke, mape in pogoni</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Ozadje mape</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Premakni &amp;navzgor</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Premakne vnos za eno mesto navzgor (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Premakni &amp;navzdol</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Premakne vnos za eno mesto navzdol (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>Zmanjšaj &amp;zamik</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Vnos vzame iz podmenija (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>Povečaj &amp;zamik</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Vnos postavi v prejšnji podmeni (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Dodaj &amp;vnos</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Nov vnos z ukazom (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Dodaj pod&amp;meni</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Nov podmeni</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Dodaj pod&amp;vnos</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Nov vnos znotraj izbranega podmenija</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Dodaj &amp;ločilnik</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Ločilna črta</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Podvoji</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Kopija vnosa po meri (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>Odst&amp;rani</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Odstrani vnos po meri (Delete). Standardnih elementov ni mogoče odstraniti.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Razveljavi</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Razveljavi zadnjo spremembo (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Uveljavi</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Uveljavi razveljavljeno spremembo (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Vnosi menija</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Seznam vnosov kontekstnega menija. Elementi s ključavnico so standardni in jih je mogoče samo preurediti.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Vnos</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Vrsta</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Lastnosti in predogled</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Lastnosti</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Predogled za</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Datoteka</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Mapa</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Pogon</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Število izbranih elementov</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>En element</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Več elementov (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Slog menija</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klasični</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Sodobni</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Vzorčno ime</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>Vrsta MIME izhaja iz pripone vzorčnega imena.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Meni za:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Izbor:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Slog:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Vzorčno &amp;ime:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Dobljeni meni</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Predogled uporablja isti mehanizem kot pravi meni in prikaže, kaj se pojavi za to vrsto elementa.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Pre&amp;dogled</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Sporočilo</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Obnovi &amp;privzeto …</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Vrne se na tovarniški meni (zahteva potrditev)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Uvozi …</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Prebere datoteko JSON. Prikaže, kaj bo uvoženo, in pred kakršno koli spremembo zahteva potrditev.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>&amp;Izvozi …</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Shrani meni v datoteko JSON</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Uporabi</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>mapa</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Lokalni disk</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>trenutna mapa</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Oznaka</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Besedilo vnosa. Pred črko bližnjice uporabite &amp;.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Ikona</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>ime v temi ikon (neobvezno)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Omogočeno (prikazano v meniju)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Oznaka:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Ikona:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Ukaz</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>npr. /usr/bin/convert ali eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumenti, po eden v vrstici</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>po en argument v vrstici, npr.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Vsaka vrstica je en argument (brez narekovajev, brez lupine). Za prelom vrstice uporabite \n, za poševnico nazaj pa \\.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Nadomestna mesta: %f %F datoteke · %n %N imena · %d mapa · %p mapa elementa · %u %U URL-ji · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Delovna mapa</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>prazno = prikazana mapa; absolutna pot, %d ali %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Zaženi v &amp;terminalu</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Počakaj na konec in prikaži napake</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Če je možnost počiščena, se program zažene in izpusti (ne blokira in ne prikaže napake ob izhodu).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Zaženi v &amp;lupini (nevarno)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Besedilo polja Program postane skripta /bin/sh; argumenti prispejo kot $1, $2 … (uporabite &quot;$@&quot;). V skripti ne sestavljajte ukazov z %f.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Opozorilo: v načinu lupine besedilo programa razlaga /bin/sh. Datoteke še vedno prispejo kot parametri ($1, $@), nikoli znotraj besedila.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;gram:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;umenti:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Delovna &amp;mapa:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Kje se pojavi</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Samo za (imena in vrste MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>npr. *.png; *.jpg; image/*  (prazno = vse)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Vzorci, ločeni s ;. Imena (*.png, report*) ali vrste MIME (image/*, text/plain). Pri več izbranih elementih se morajo ujemati vsi.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Nikoli za (imena in vrste MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>npr. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Če se kateri koli izbrani element ujema z enim od teh vzorcev, se vnos ne pojavi.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Najmanjše število izbranih elementov</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>brez najmanjše vrednosti</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Največje število izbranih elementov</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>brez največje vrednosti</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Klasični meni</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Sodobni meni</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Vrste:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Samo za:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>&amp;Nikoli za:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>Naj&amp;manj elementov:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Naj&amp;več elementov:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Slog menija:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Težave z vnosom</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Ali želite zavreči spremembe, ki še niso uporabljene?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standardni elementi so lahko samo na korenski ravni menija.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Vnosa ni mogoče premakniti vase.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Podmeniji so preveč globoko gnezdeni (največ %1 ravni).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Nov vnos</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Nov podvnos</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (kopija)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Standardnih elementov ni mogoče odstraniti, samo preurediti.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Obnovi privzeto</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Ali želite odstraniti vse vnose po meri in se vrniti na tovarniški vrstni red kontekstnega menija? Sprememba začne veljati šele po gumbu Uporabi in jo je do takrat mogoče razveljaviti.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Privzeti meni je obnovljen (še ni uporabljen).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Uporabe ni mogoče: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Uporaba je bila preklicana: datoteko menija je spremenilo drugo okno ali program, odkar jo je ta urejevalnik prebral.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Konfiguracije ni bilo mogoče shraniti: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Uporabljeno. Začne veljati od naslednjega kontekstnega menija v vseh oknih.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Datoteko kontekstnega menija je spremenilo drugo okno ali program, potem ko jo je ta urejevalnik odprl.
+
+Če jo uporabite zdaj, bodo te spremembe izgubljene.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Znova naloži iz datoteke (zavrže moje spremembe)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Prepiši s tem, kar je tukaj</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Znova naloženo iz datoteke: spremembe, narejene zunaj tega urejevalnika, so bile naložene, vaše pa zavržene.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Da</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Izvoz ni uspel: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Izvoženo v %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Izvozi meni</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Kaj izvoziti?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Vse (standardno + po meri)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Samo vnose po meri</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Izvozi kontekstni meni</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Kontekstni meni (*.json);;Vse datoteke (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Uvozi kontekstni meni</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Datoteke %1 ni bilo mogoče prebrati: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: datoteka je prevelika (največ %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Uvoz zavrnjen</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Datoteka %1 ni bila uvožena: ni prestala preverjanja. Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Napake po poti</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Uvoz zavrnjen: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Uvoženo (skupaj %1 vnosov po meri); še ni uporabljeno.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Standardni element menija: lahko ga preuredite, ne pa odstranite ali spremenite.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  ločilnik  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Standardni ločilnik: lahko ga premaknete ali odstranite.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Odstrani vnos po meri (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Izberite vnos na seznamu ali uporabite Dodaj vnos.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>»%1« je standardni element kontekstnega menija. Lahko ga premaknete (Premakni navzgor, Premakni navzdol, povleci), ne pa odstranite, preimenujete ali spremenite.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Ločilnik: črta med skupinami vnosov. Lahko ga premaknete, podvojite ali odstranite.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n težava za odpravo pred uporabo. Prva: %1</numerusform><numerusform>%n težavi za odpravo pred uporabo. Prva: %1</numerusform><numerusform>%n težave za odpravo pred uporabo. Prva: %1</numerusform><numerusform>%n težav za odpravo pred uporabo. Prva: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>primer</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(drugi sistemski elementi)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Odpri</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Odpri v novem zavihku</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Odpri v novem oknu</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Pripni v Hitri dostop</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Uredi v urejevalniku besedil</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Odpri v terminalu</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Odpri z</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Izvleci vse …</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Izvleci sem</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Kopiraj kot pot</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Drugi sistemski elementi</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Pošlji v</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Izreži</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Prilepi</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Izmetni</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Obnovi</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Ustvari bližnjico</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Izbriši</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Preimenuj</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Lastnosti</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Pogled</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Razvrsti po</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Združi po</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Osveži</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Izberi vse</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Pokaži skrite datoteke</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Dodaj omrežno lokacijo</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zapri</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Privzeto</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Ločilnik</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Programa »%1« ni v PATH (relativni vnosi, kot sta ».« ali prazno, so prezrti).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Program »%1« ni absolutna pot; relativna pot bi bila odvisna od delovne mape.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>»%1« ne obstaja ali ni izvedljiv.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Standardni vnos »%1« ni bil v načrtu in je bil vrnjen na konec.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Kontekstni meni: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Delovna mapa »%1« ne obstaja.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Zagon ni uspel: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Ukaz se je končal s kodo %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Ukaz je bil prekinjen.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Uvozi kontekstni meni</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Datoteka: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>OPOZORILO: ta datoteka prinaša %n ukaz. Ostane v meniju in se izvede z vašimi dovoljenji, ko ga sprožite. Zdaj se nič ne izvede, vendar uvozite samo datoteke ljudi, ki jim zaupate. Preverite spodnji seznam.</numerusform><numerusform>OPOZORILO: ta datoteka prinaša %n ukaza. Ostaneta v meniju in se izvedeta z vašimi dovoljenji, ko ju sprožite. Zdaj se nič ne izvede, vendar uvozite samo datoteke ljudi, ki jim zaupate. Preverite spodnji seznam.</numerusform><numerusform>OPOZORILO: ta datoteka prinaša %n ukaze. Ostanejo v meniju in se izvedejo z vašimi dovoljenji, ko jih sprožite. Zdaj se nič ne izvede, vendar uvozite samo datoteke ljudi, ki jim zaupate. Preverite spodnji seznam.</numerusform><numerusform>OPOZORILO: ta datoteka prinaša %n ukazov. Ostanejo v meniju in se izvedejo z vašimi dovoljenji, ko jih sprožite. Zdaj se nič ne izvede, vendar uvozite samo datoteke ljudi, ki jim zaupate. Preverite spodnji seznam.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Ukazi, ki bodo uvoženi</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lokacija</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Vnos</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Ukaz</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NI ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[DOLGA VRSTICA] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Vsak ukaz v celoti (nič ni skrajšano; poudarjeno: znaki, ki niso ASCII, prelomi vrstic in ubežne sekvence, dolge vrstice):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Ukazi v celoti</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Razumem, da se ti ukazi lahko izvedejo, in jih želim uvoziti</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Kako uvoziti</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Združi</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Doda vnose po meri iz datoteke obstoječim. Vrstni red standardnih elementov ostane, kakršen je.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Zamenjaj</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Uporabi vrstni red in vnose iz datoteke. Standardni elementi ostanejo v meniju: nikoli ne izginejo.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Uvozi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>Ukazov: %1, podmenijev: %2, lastnih ločilnikov: %3; položaj standardnih elementov: %4.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>Ukazov, ki uporabljajo lupino: %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Datoteka je simbolna povezava in se ne uporablja (niti spreminja); tu postavite navadno datoteko.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Datoteke ni bilo mogoče prebrati: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Pot ni navadna datoteka (mapa, cev ali naprava) in se ne uporablja.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Datoteka pripada drugemu uporabniku (uid %1) in se ne uporablja, niti za skrbnika.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Datoteko lahko spreminjajo drugi uporabniki in je ni bilo mogoče omejiti (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Mapo datoteke lahko spreminjajo drugi uporabniki in je ni bilo mogoče omejiti.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Datoteke s prilagoditvijo kontekstnega menija ni bilo mogoče uporabiti; uporablja se privzeti meni. Datoteka je bila ohranjena, da jo lahko obnovite: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Datoteka je prevelika.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Prazna pot.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Konfiguracijske mape ni bilo mogoče ustvariti.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Konfiguracijska datoteka je simbolna povezava; odstranite jo ali jo zamenjajte z navadno datoteko, da uveljavite.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Pot konfiguracijske datoteke ni navadna datoteka; odstranite jo, da uveljavite.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Trenutne datoteke za varnostno kopijo ni bilo mogoče prebrati: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Varnostne kopije trenutne datoteke ni bilo mogoče ustvariti: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Podokno za krmarjenje</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Pripeta mesta, Ta računalnik in Omrežje</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Domov</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Koš</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ta računalnik</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Omrežje</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Namizje</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenti</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Slike</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Glasba</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoposnetki</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elementov: %1</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>Izbran 1 element</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Izbranih elementov: %1</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 prostih</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Strni</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Razširi</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Odpri v novem &amp;procesu</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Odpri v novem &amp;zavihku</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Odpri v novem &amp;oknu</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Pripni trenutno mapo v Hitri dostop</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Odpni iz Hitrega dostopa</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Pripni v Hitri dostop</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Pripni v &amp;Hitri dostop</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>Odst&amp;rani iz Hitrega dostopa</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Odpri v &amp;terminalu</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Odpri okno Power&amp;Shell tukaj</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Preglej z Microsoft Defender ...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Vklopi BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Omogo&amp;či dostop do</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Obnovi prejšnje &amp;različice</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Vključi v knjižnico</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Pripni na &amp;Začetek</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Kopiraj kot &amp;pot</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>Poš&amp;lji v</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;Izreži</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopiraj</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Izbriši</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Pre&amp;imenuj</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Novo</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Lastnosti</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Formatiraj ...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Izmetni</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Prekini povezavo</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>Up&amp;ravljaj</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Preslikaj omrežni &amp;pogon ...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Prekini povezavo z omrežnim po&amp;gonom ...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Dodaj omrežno &amp;lokacijo</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Izprazni &amp;koš</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Obnovi privzete knjižnice</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Ne pokaži v podoknu za krmarjenje</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Pokaži &amp;knjižnice</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Razširi &amp;vse mape</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Razširi do trenutne &amp;mape</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mapa</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Priklopi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Raziskovalec</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows ne najde »%1«. Preverite črkovanje in poskusite znova.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Trenutno nimate dovoljenja za dostop do te mape.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Kliknite Nadaljuj, da trajno pridobite dostop do te mape.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Nadaljuj</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Omrežna napaka</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows ne more dostopati do %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Preverite črkovanje imena. Sicer je morda težava z omrežjem. Če želite poskusiti prepoznati in odpraviti omrežne težave, kliknite Diagnosticiraj.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Koda napake: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Omrežnega imena ni mogoče najti.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Omrežne poti ni bilo mogoče najti.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnosticiraj</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Mapa je v uporabi</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Dejanja ni mogoče dokončati, ker je mapa ali datoteka v njej odprta v drugem programu.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Zaprite mapo ali datoteko in poskusite znova.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Poskusi znova</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Težava pri izmetu naprave za množično shranjevanje USB</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Ta naprava je trenutno v uporabi. Zaprite vse programe, okna ali druge zavihke, ki bi lahko uporabljali napravo, in poskusite znova.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Lokacija ni na voljo</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 ni dostopen.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows ne more dostopati do »%1«.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Pokaži podrobnosti</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Skrij podrobnosti</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Podatkov o elementu ni bilo mogoče prebrati.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Simbolna povezava nima lastnih dovoljenj: odprite lastnosti ciljne datoteke.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Mape se ne izvajajo kot programi. Za mapo je sistemsko dovoljenje za izvajanje dostop do nje (Uredi …).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Kot program je mogoče izvajati samo navadne datoteke.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Datotečni sistem tega elementa je samo za branje.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Dovoljenja lahko spremeni samo lastnik ali skrbnik.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>je simbolna povezava; dovoljenje pripada ciljni datoteki</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>ni navadna datoteka</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>datotečni sistem je sprejel spremembo, vendar ni uveljavil dovoljenja za izvajanje (pogosto pri vfat, ntfs in nekaterih datotečnih sistemih FUSE, ki imajo en fiksen način za vse datoteke)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>dovoljenja ni bilo mogoče spremeniti: /proc ni priklopljen (potreben je za spreminjanje datoteke brez sledenja simbolnim povezavam)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Ime datoteke ne sme biti prazno ali vsebovati »/«.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Element z imenom »%1« v tej mapi že obstaja.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Preimenovanje ni uspelo: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Da</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Lastnosti</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Mapa z datotekami</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Datoteka</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Vrsta datoteke:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Odpre se z:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Velikost na disku:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Spremenjeno:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Dostopano:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Ustvarjeno:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Atributi:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Vsebuje:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zapri</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elementov: %1</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Lastnosti: %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Splošno</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Varnost</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Uporabi</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Vrsta:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Spremeni …</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Mesto:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Velikost:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Samo za branje</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Skrito</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>V Linuxu je skrivanje elementa odvisno od njegovega imena (ki se začne s piko). Preimenujte element, da to spremenite.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Vse vrste %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Več vrst</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Vse v %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Več lokacij</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Izračunavanje …</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Atribute je mogoče spremeniti samo za lokalne elemente.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>Datotek: %1</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>Datotek: %1</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>Map: %1</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>Map: %1</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(brez aplikacije)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Izvajanje</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Dovoli izvajanje datoteke kot programa</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Noben od izbranih elementov ne dovoljuje spreminjanja izvajanja kot program.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Označeno: lastnik, skupina in drugi, ki lahko berejo datoteko, jo bodo lahko tudi izvajali. Neoznačeno: nihče je ne bo mogel izvajati.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Elementi imajo različna stanja: nič se ne spremeni, dokler ne označite ali odznačite.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+Elementov, ki ne bodo spremenjeni: %1 od %2 (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Izbranih je več elementov: dovoljenja lastnika, skupine in drugih se urejajo po en element naenkrat. Spodnja možnost velja za vse navadne datoteke v izboru.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Ime objekta:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Imena skupin ali uporabnikov:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (lastnik)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (skupina)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Drugi</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Uredi …</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Če želite spremeniti dovoljenja, kliknite Uredi.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Dovoljenja za
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Dovoli</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Zavrni</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Zgornja dovoljenja so biti za dostop do datotečnega sistema (lastnik, skupina in drugi). »Zavrni« pomeni, da bit ni nastavljen.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Branje</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Pisanje</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Dostop do mape (izvajanje)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Izvajanje</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Lastnik</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Skupina</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Spremeni dovoljenja</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Ali želite dovoljenja za »%1« spremeniti iz %2 v %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Lastnost</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Vrednost</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Opis</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Naslov</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Zadeva</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Ocena</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Oznake</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Komentarji</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Slika</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Mere</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Širina</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Višina</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Vodoravna ločljivost</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Navpična ločljivost</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bitna globina</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Ime</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Vrsta elementa</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Pot mape</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Datum nastanka</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Datum spremembe</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Datum dostopa</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Velikost</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Atributi</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Lastnik</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Dovoljenja za %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Uporabljanje atributov</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Štetje elementov …</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Če prekličete, ostane to, kar je že spremenjeno, spremenjeno: spremembe se ne razveljavijo.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>Najdenih elementov: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>Najdenih elementov: %1</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 od 1 elementa</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 od %2 elementov</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Nastavljanje na samo za branje …</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Odstranjevanje nastavitve samo za branje …</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Operacija je bila preklicana</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Atributi so bili uporabljeni z napakami</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Atributi so bili uporabljeni</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>Spremenjenih elementov: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>Spremenjenih elementov: %1</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>Napak: %1</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>Napak: %1</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>Elementov, ki so ta atribut že imeli: %1.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>Elementov, ki so ta atribut že imeli: %1.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>Simbolnih povezav, ki so ostale nespremenjene (povezavam se nikoli ne sledi): %1.</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>Simbolnih povezav, ki so ostale nespremenjene (povezavam se nikoli ne sledi): %1.</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Map, v katere se ni vstopilo (druga priklopna točka ali globlje od %2 ravni): %1.</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Map, v katere se ni vstopilo (druga priklopna točka ali globlje od %2 ravni): %1.</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Operacija je bila preklicana. Že obdelani elementi ostanejo spremenjeni; spremembe se ne razveljavijo.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Nekaterih elementov ni bilo mogoče spremeniti. Drugi ostanejo spremenjeni; spremembe se ne razveljavijo.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… in še %1, ki ni navedeno.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… in še %1, ki niso navedeni.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Napake:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Mape, v katere se ni vstopilo:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Preklic …</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>druga priklopna točka (ni vstopljeno)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>globlje od %1 ravni (ni vstopljeno)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc ni priklopljen (potreben je za spreminjanje datoteke brez sledenja simbolnim povezavam)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>datotečni sistem je sprejel spremembo, vendar je ni uveljavil (pogosto pri vfat, ntfs in nekaterih priklopih FUSE)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>mape ni bilo mogoče odpreti: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>mape ni bilo mogoče prebrati: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>dovoljenj ni mogoče spremeniti (simbolna povezava)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Potrdite spremembe atributov</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>nastavi samo za branje</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>odstrani samo za branje</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Izbrali ste naslednje spremembe atributov:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Ali želite to spremembo uporabiti samo za to mapo ali tudi za vse podmape in datoteke?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Uporabi spremembe samo za to mapo</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Uporabi spremembe za to mapo, podmape in datoteke</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Kopiraj sem</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Premakni sem</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Ustvari &amp;bližnjice tukaj</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>P&amp;rekliči</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Zapri zavihek</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Zapri druge zavihke</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Zapri zavihke desno</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Podvoji zavihek</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Odpri z</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Velike ikone</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Nov zavihek</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Minimiraj</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Maksimiraj</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zapri</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Obnovi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>podatkovna mapa</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Prenos je bil preklican.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Interneta ni bilo mogoče doseči. Preverite povezavo in poskusite znova.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Prenos je trajal predolgo in je bil ustavljen.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Datoteka %1 v repozitoriju ne obstaja več. Repozitorij pripada tretji osebi in je bil morda spremenjen ali odstranjen.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Strežnik je med prenosom %2 odgovoril z napako (%1).</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Naslov za prenos ni na dovoljenem seznamu in je bil zavrnjen.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Strežnik je poskušal prenos preusmeriti na drug naslov. Zaradi varnosti je bilo to zavrnjeno.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Datoteka %1 presega dovoljeno omejitev in je bila zavrnjena.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Datoteka %1 ni veljavna ikona (.ico) in je bila zavrnjena.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Datoteka %1 se ne ujema s preverjanjem (sha256), pripetim v tem programu, in je bila zavrnjena.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Ikon ni bilo mogoče zapisati v vašo podatkovno mapo.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Seznam ikon tega programa je neveljaven.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Premakni v %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Kopiraj v %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Ustvari povezavo v %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Mape »%1« ni mogoče premakniti ali kopirati vase ali v eno od njenih podmap.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Povleci in spusti</translation>
     </message>
 </context>
 </TS>

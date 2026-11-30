@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Interface language: the choice (Preferences > Idioma / Language, [UI] Language=en|system|<code>, EXPLORERQT_LANG), the catalogues
+// installed and the names shown in the combo. docs/fidelity/i18n-l7.md has the decisions.
+#ifndef PCMANFM_EXPLORERLANGUAGE_H
+#define PCMANFM_EXPLORERLANGUAGE_H
+
+#include <QList>
+#include <QString>
+#include <QStringList>
+
+namespace PCManFM {
+namespace ExplorerLanguage {
+
+// The three kinds of value of [UI] Language: "en" (the default), "system" (follow LANG / LC_*) and a catalogue code ("de", "pt_BR", "zh_CN").
+QString englishCode();
+QString systemCode();
+
+// "  PT-br.UTF-8 " -> "pt_BR"; "SYSTEM" -> "system"; empty -> "" (the caller decides the default).
+QString normalize(const QString& value);
+// EXPLORERQT_LANG, normalized; empty when unset. It wins over the file (tests, support).
+QString fromEnvironment();
+// [UI] Language of a settings.conf; empty when the file or the key is missing.
+QString readFromFile(const QString& settingsFile);
+// What the app uses: the environment, else the file's value, else English (the owner's decision, also for a profile that has no key).
+QString effective(const QString& fileValue);
+// The locale name the catalogues are looked up with: QLocale::system().name() for "system", the code itself otherwise.
+QString localeName(const QString& choice);
+// The "-p NAME" / "--profile NAME" / "--profile=NAME" of the command line, "default" when there is none.
+QString profileFromArguments(const QStringList& arguments);
+
+bool isRightToLeft(const QString& locale);
+
+// Directories searched for catalogues (Application::translationDirs() unless a test replaced them).
+QStringList catalogueDirs();
+void setCatalogueDirsForTesting(const QStringList& dirs);   // empty list: back to the real ones
+
+struct Choice {
+    QString code;   // "en", "de", "pt_BR"...
+    QString name;   // native name, "Deutsch", "Português (Brasil)", "日本語"
+};
+// The codes that have a pcmanfm-qt_<code>.qm WITH translations in dirs (an empty catalogue is skipped), plus "en", sorted by code.
+QStringList installedCodes(const QStringList& dirs);
+// Native name of a code (QLocale, with the territory in parentheses for codes that have one; a table for those Qt lacks).
+QString nativeName(const QString& code);
+// English first, then the others by native name (collated); "system" is not in this list.
+QList<Choice> installedChoices(const QStringList& dirs);
+
+}  // namespace ExplorerLanguage
+}  // namespace PCManFM
+
+#endif

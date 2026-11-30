@@ -1750,6 +1750,21 @@ void MainWindow::closeEvent(QCloseEvent* event) {
     static_cast<Application*>(qApp)->scheduleSettingsSave();
 }
 
+QStringList MainWindow::tabPaths() const {
+    QStringList paths;
+    for(int i = 0; i < ui.viewSplitter->count(); ++i) {
+        if(ViewFrame* viewFrame = qobject_cast<ViewFrame*>(ui.viewSplitter->widget(i))) {
+            const int n = viewFrame->getStackedWidget()->count();
+            for(int j = 0; j < n; ++j) {
+                if(TabPage* page = static_cast<TabPage*>(viewFrame->getStackedWidget()->widget(j))) {
+                    paths.append(QString::fromUtf8(page->path().toString().get()));
+                }
+            }
+        }
+    }
+    return paths;
+}
+
 void MainWindow::onTabBarCurrentChanged(int index) {
     TabBar* tabBar = static_cast<TabBar*>(sender());
     if(ViewFrame* viewFrame = viewFrameForTabBar(tabBar)) {
@@ -2365,20 +2380,31 @@ void MainWindow::on_actionPreferences_triggered() {
 }
 
 // change some icons according to layout direction
+// Right-to-left (ar, he, ug): the arrows must point the other way. The theme names the upstream code swapped in ("go-next" for Back) have no glyph in the
+// bundled Fluent theme, so the buttons showed text; mirror the icon each action already has instead (kept in a property, so switching back restores it).
 void MainWindow::setRTLIcons(bool isRTL) {
-    QIcon nxtIcn = QIcon::fromTheme(QStringLiteral("go-next"));
-    QIcon prevIcn = QIcon::fromTheme(QStringLiteral("go-previous"));
-    if(isRTL) {
-        ui.actionGoBack->setIcon(nxtIcn);
-        ui.actionCloseLeft->setIcon(nxtIcn);
-        ui.actionGoForward->setIcon(prevIcn);
-        ui.actionCloseRight->setIcon(prevIcn);
-    }
-    else {
-        ui.actionGoBack->setIcon(prevIcn);
-        ui.actionCloseLeft->setIcon(prevIcn);
-        ui.actionGoForward->setIcon(nxtIcn);
-        ui.actionCloseRight->setIcon(nxtIcn);
+    const auto mirrored = [](const QIcon& icon) {
+        QIcon out;
+        const qreal dpr = qApp->devicePixelRatio();
+        for(const int size : {16, 20, 24, 32, 48}) {
+            for(const QIcon::Mode mode : {QIcon::Normal, QIcon::Disabled, QIcon::Active}) {
+                const QPixmap pixmap = icon.pixmap(QSize(size, size), dpr, mode);
+                if(pixmap.isNull()) continue;
+                QPixmap flipped = QPixmap::fromImage(pixmap.toImage().mirrored(true, false));
+                flipped.setDevicePixelRatio(pixmap.devicePixelRatio());
+                out.addPixmap(flipped, mode);
+            }
+        }
+        return out;
+    };
+    for(QAction* action : {ui.actionGoBack, ui.actionCloseLeft, ui.actionGoForward, ui.actionCloseRight}) {
+        QVariant original = action->property("explorerLtrIcon");
+        if(!original.isValid()) {
+            original = action->icon();
+            action->setProperty("explorerLtrIcon", original);
+        }
+        const QIcon ltr = qvariant_cast<QIcon>(original);
+        action->setIcon(isRTL && !ltr.isNull() ? mirrored(ltr) : ltr);
     }
 }
 

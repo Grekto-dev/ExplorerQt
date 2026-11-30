@@ -875,7 +875,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation></translation>
+        <translation>Eitemau &amp;cudd</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1015,57 +1015,57 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation></translation>
+        <translation>&amp;Esgynnol</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation></translation>
+        <translation>&amp;Disgynnol</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation></translation>
+        <translation>&amp;Enw</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation></translation>
+        <translation>Dyddiad &amp;newid</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation type="unfinished"></translation>
+        <translation>Dyddiad &amp;creu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation type="unfinished"></translation>
+        <translation>Amser dil&amp;eu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation></translation>
+        <translation>&amp;Math</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation></translation>
+        <translation>&amp;Perchennog</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Grŵp</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation></translation>
+        <translation>Ffolderi &amp;yn gyntaf</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation type="unfinished"></translation>
+        <translation>Rhai cudd &amp;yn olaf</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1100,12 +1100,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation></translation>
+        <translation>&amp;Sensitif i nodau mawr/bach</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation></translation>
+        <translation>M&amp;aint</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1180,12 +1180,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Mân-luniau</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>Mân-luniau</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1402,7 +1402,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation></translation>
+        <translation>Agor yn y &amp;Derfynell</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1479,6 +1479,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation></translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Dangos</translation>
     </message>
 </context>
 <context>
@@ -1581,6 +1585,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation></translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Methodd yr eiconau Windows a lwythwyd i lawr y dilysu a chawsant eu dileu. Mae'r thema Fluent yn cael ei defnyddio.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Defnyddio eiconau Windows</translation>
     </message>
 </context>
 <context>
@@ -1862,6 +1874,202 @@ are left clicked, even when it is not the default file manager.</source>
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Methwyd creu'r ffeil ZIP</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Ni chanfuwyd y rhaglen zip.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Dewiswch eitemau lleol o'r un ffolder.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Ni ellir cynrychioli un o'r enwau a ddewiswyd yn y broses leol.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Mae eitem yn %1 eisoes.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Methwyd creu ffeil dros dro yn %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Gorffennodd y rhaglen zip heb greu'r ffeil.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Methwyd ysgrifennu %1 heb amnewid eitem sy'n bodoli.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Chwilio %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Symud i'r Bin Ailgylchu</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dileu</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Yn ôl</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Ymlaen</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>I fyny un lefel</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Adnewyddu</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>y ffolder hon</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Hidlo ffeiliau yn y ffolder hon</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Hidlydd lleol yn ôl enw yn y ffolder hon. Ar gyfer chwiliad ailadroddol, defnyddiwch Canfod ffeiliau yn y ddewislen uwch.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Newydd</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Torri</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copïo</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Gludo</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ailenwi</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Rhannu</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Rhannu (ddim ar gael yn y fersiwn hon)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Trefnu</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Gweld</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Dewislen uwch</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Cywasgu i ffeil ZIP</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Pinio i Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Ychwanegu at ffefrynnau</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Nid yw ffefrynnau ffeiliau ar gael eto.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Copïo'r llwybr</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Dewis y cyfan</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Dewis dim</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Gwrthdroi'r dewis</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Priodweddau</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opsiynau</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Manylion</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Dangos neu guddio'r cwarel manylion.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Bar cyfeiriad</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Eiconau mawr iawn</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Eiconau mawr</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Eiconau canolig</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Eiconau bach</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Rhestr</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Teils</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Cynnwys</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Gweld rhagor</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1894,6 +2102,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Cyfrifoldeb y system, nid y rhaglen hon, yw gosod awtomatig ac awtoredeg cyfryngau.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Defnyddio “Ie” fel y botwm rhagosodedig mewn cadarnhadau dileu</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>I ffwrdd (y rhagosodiad diogel): mae'r ffocws cychwynnol a'r allwedd Enter ar “Na”. Ymlaen: maent ar “Ie”, fel yn Windows. Mae Esc, yr X ac Alt+F4 bob amser yn ateb “Na”.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Thema eiconau:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hafan</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Y ffolder hon</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Yr hyn y mae'r botwm +, Ctrl+T a chlic dwbl ar y stribed tabiau yn ei agor: y dudalen Hafan neu ffolder y tab cyfredol. Mae Alt+Home bob amser yn agor Hafan.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Agor tabiau newydd yn:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Thema:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Defnyddio gosodiad y system</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Golau</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Tywyll</translation>
     </message>
 </context>
 <context>
@@ -1978,6 +2234,14 @@ They might be useful if those folders are created again.</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Y Cyfrifiadur Hwn</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hafan</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2000,18 +2264,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation></translation>
+        <translation>Agor mewn ta&amp;b newydd</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation></translation>
+        <translation>Agor mewn &amp;ffenestr newydd</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation></translation>
+        <translation>Agor yn y Terfyn&amp;ell</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2605,6 +2869,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Gwraidd system y ffeiliau</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Y Cyfrifiadur Hwn</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Clirio</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Clirio'r hidlydd</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Torri</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copïo</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ailenwi</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dileu</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Ffolderi rhiant cudd</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Sgrolio i ddiwedd y llwybr</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Creu llwybr byr</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Methwyd creu'r llwybr byr i: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Penbwrdd (creu llwybr byr)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dogfennau</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Ffolder cywasgedig</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Llwybr byr</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Agor</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Agor &amp;gyda</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Agor mewn ta&amp;b newydd</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Agor mewn &amp;ffenestr newydd</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Agor yn y Terfyn&amp;ell</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>&amp;Echdynnu'r Cyfan…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Echdynnu y&amp;ma</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;Torri</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Copïo</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Gludo</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Dileu</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Adfer</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>&amp;Ailenwi</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Priodweddau</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Newydd</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Dad-binio o Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Pinio i &amp;Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>&amp;Golygu mewn golygydd testun</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Yn agor yn y golygydd testun rhagosodedig: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Copïo fel &amp;llwybr</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;Anfon i</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Creu &amp;llwybr byr</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Trefnu yn ôl</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Dangos ffeiliau a ffolderi cu&amp;dd</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Dewis y &amp;cyfan</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Gweld</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Adnewyddu</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Llwybr byr</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Ffeil</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>Ffeil %1</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Dewiswch un ffeil i gael rhagor o wybodaeth a rhannu ei chynnwys cwmwl.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 eitem</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 eitem wedi'u dewis</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Bin Ailgylchu</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Rhwydwaith</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Lleoliad y ffeil</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Dyddiad newid</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Math</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Ffolder ffeiliau</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Maint</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Lle a ddefnyddir</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Lle rhydd</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Cyfanswm maint</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>System ffeiliau</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Rhannu</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Manylion</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Priodweddau</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Rhannu (ddim ar gael yn y fersiwn hon)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensiynau</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>ie</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>na</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Cofnod: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] mae'r maes «Rhaglen» yn sgript shell (/bin/sh -c): mae'n cael ei ddehongli, nid dim ond ei redeg.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] mae «%1» yn derbyn cod mewnblanedig (-c, -e...) ac yn ei ddehongli fel sgript.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Sgript shell:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Rhaglen: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Dadleuon (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ mae gan ddadl %1 %2 nod (llinell hir): wedi'i dangos yn llawn isod</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Ffolder gweithio: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(y ffolder a ddangosir)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Yn y derfynell: %1   Aros am y diwedd: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Yn ymddangos ar gyfer: %1 · dewislenni: %2%3 · dewis: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>pob math</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>clasurol</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, modern</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>modern</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Dim ond ar gyfer: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Byth ar gyfer: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Llinell orchymyn gyfatebol: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hafan</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>Prosiect annibynnol yw ExplorerQt, heb gysylltiad â Microsoft, nac nawdd na chymeradwyaeth ganddo. Nodau masnach Microsoft Corporation yw “Windows” ac “Explorer”, a enwir yma yn unig i ddweud pa olwg y mae'r rhaglen hon yn ei dynwared.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Nid yw'n cofrestru ei hun fel y rheolwr ffolderi rhagosodedig, nid yw'n gosod gwasanaethau ac nid yw'n dechrau gyda'ch sesiwn.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Fersiwn</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (yn cael ei ddefnyddio)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Tudalen y prosiect</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Y prosiect gwreiddiol</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Llyfrgell</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Eiconau Windows</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Nid yw eiconau Windows yn rhan o ExplorerQt ac nid ydynt mewn unrhyw becyn. Mae thema “Windows” yn y Dewisiadau yn eu llwytho i lawr i'ch cyfrifiadur chi yn unig ac ar ôl hysbysiad rydych yn ei dderbyn yn unig (tua 40 o ffeiliau .ico o gadwrfa trydydd parti). Yn y thema honno, mae popeth na chafodd ei lwytho i lawr yn cael ei dynnu gydag eiconau'r prosiect ei hun, wedi'u gwneud â llaw heb gopïo dim o Windows; dim ond eiconau Fluent y mae'r thema ragosodedig yn eu defnyddio.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>O ble mae'r cod hwn yn dod</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>Deilliad (fforc) o PCManFM-Qt %1 yw ExplorerQt, rheolwr ffeiliau prosiect LXQt, ac mae'n defnyddio libfm-qt fel llyfrgell. Crëwyd PCManFM-Qt gan Hong Jen Yee (PCMan) ac mae tîm LXQt yn ei gynnal, gyda chod gan tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa a llawer o bobl eraill: mae hanes git hyd at y sylfaen yn cofnodi %2 o enwau awduron gwahanol (gweler hefyd y ffeil AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Faint sydd wedi newid (wedi'i fesur)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Yng nghod y rhaglen (ffeiliau .cpp, .h a .ui pcmanfm/; offeryn tools/origin_stats.py, git blame -w -M -C, wedi'i fesur ar gomit %1 gyda chomit %2 PCManFM-Qt %3 fel y sylfaen): heddiw mae hynny'n %4 llinell mewn %5 ffeil. Mae %6 % ohonynt yn newydd ac mae %7 % yn dal i ddod o PCManFM-Qt. O'r ochr arall, mae %8 % o'r %9 llinell oedd gan PCManFM-Qt ar y sylfaen yn dal yn y cod.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Yn yr hyn sy'n cael ei lunio mewn gwirionedd (%1 ffeil, %2 llinell), mae %3 % o'r llinellau yn newydd. Mae %4 ffeil newydd, %5 ffeil PCManFM-Qt wedi'u hailysgrifennu fwy na hanner, %6 wedi'u dileu a %7 heb eu cyffwrdd. Mae yna hefyd %8 ffeil brawf (%9 llinell) a %10 cofnod CTest; nid oedd gan PCManFM-Qt brofion awtomatig.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Yn fyr: ychwanegodd ExplorerQt lawer mwy o god nag a ailysgrifennodd. Mae'r dull a'r union rifau yn docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>Defnyddir libfm-qt (LXQt, LGPL-2.1 neu ddiweddarach, fersiwn 2.4.0) fel llyfrgell, wedi'i hadeiladu gyda %1 clwt lleol (+%2 −%3 llinell):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: ffenestr cynnydd ddewisol, fel y gall ExplorerQt ddangos ei ffenestr gopïo ei hun.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: saib cydweithredol wrth gopïo ffeil leol.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: diogelwch data mewn gweithrediadau ffeil (copïo trwy ffeil dros dro, dim byd yn cael ei ddileu nad yw'n eiddo i ni, gwallau'n cael eu dangos).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: nid yw'r cwarel ochr bellach yn hongian wrth gychwyn pan nad yw'r Bin Ailgylchu yn ymateb.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: mae ffeiliau data'r llyfrgell i'w cael o'r ffeil .so ei hun, felly gellir symud y pecyn.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Hefyd yn cael eu defnyddio</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) yw sail y rhyngwyneb. Mae'r thema ragosodedig yn defnyddio Fluent System Icons (MIT, Hawlfraint Microsoft) ac mae'r rhaglen yn mewnblannu ffont Selawik (SIL OFL 1.1, Microsoft). Tudalennau: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Y prosiect gwreiddiol:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Llyfrgell:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>Meddalwedd rhydd yw ExplorerQt: gallwch ei ailddosbarthu a'i addasu o dan delerau Trwydded Gyhoeddus Gyffredinol GNU (GPL) a gyhoeddwyd gan y Free Software Foundation, fersiwn 2 neu, yn ôl eich dewis, unrhyw fersiwn ddiweddarach (GPL-2.0-or-later), fel PCManFM-Qt. Mae'r testun yn y ffeil LICENSE ac yn %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Dosberthir y rhaglen hon yn y gobaith y bydd yn ddefnyddiol, ond HEB UNRHYW WARANT; hyd yn oed heb y warant ymhlyg o FASNACHADWYEDD neu ADDASRWYDD AR GYFER PWRPAS PENODOL.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Cydrannau</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>cod sylfaenol</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>llyfrgell, gyda chlytiau lleol</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>llyfrgell, wedi'i chysylltu'n ddynamig</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>eiconau'r thema ragosodedig</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>ffont wedi'i fewnblannu</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>yn dod gyda Qt y pecyn</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Mae'r testunau llawn a hysbysiadau trydydd parti yn THIRD_PARTY_NOTICES.md (yn y pecyn, o dan /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Nodau masnach</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Nodau masnach neu enwau Microsoft Corporation yw Windows, Explorer, Segoe a Fluent ac maent yn perthyn iddo. Mae ExplorerQt yn annibynnol ac nid oes ganddo gysylltiad â Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Ynglŷn ag ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Eicon ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Fersiwn %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Fersiwn %1 (comit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Rheolwr ffeiliau brodorol ar gyfer Linux gyda rhyngwyneb File Explorer Windows 11, wedi'i adeiladu gyda Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Ynglŷn â</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Tarddiad a chydnabyddiaethau</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Trwyddedau</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Rhaglenni</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Nid oes unrhyw raglen sydd wedi'i gosod yn datgan cymorth ar gyfer y math hwn o ffeil.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Dangos rhagor o raglenni</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Dewis rhaglen ar eich cyfrifiadur</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Bob amser</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Gosod yn rhagosodedig</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Unwaith yn unig</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Dewiswch raglen ragosodedig ar gyfer y math hwn o ffeil</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Dewiswch raglen ragosodedig ar gyfer ffeiliau %1</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Dewiswch raglen i agor y ffeiliau hyn</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Dewiswch raglen i agor y ffeil hon</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Dewiswch raglen i agor y ffeil %1 hon</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Dewis rhaglen</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Methwyd gosod y rhaglen ragosodedig.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Dewiswch raglen ragosodedig ar gyfer ffeiliau %1</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Mae'r ffeil hon o fath generig (%1): byddai dewis rhaglen ragosodedig yn newid rhaglen pob ffeil o'r math hwnnw. Defnyddiwch “Unwaith yn unig”.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Yn berthnasol i bob ffeil o'r math %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Disg Lleol</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Disg Symudadwy</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>Gyriant CD</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Gyriant Rhwydwaith</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Gyriant Rhwydwaith Datgysylltiedig</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 yn rhydd o %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>System ffeiliau</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Nid yw'r gyriant ar gael mwyach.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Amnewid neu Hepgor Ffeiliau</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Mae ffeil o'r enw “%1” yn y cyrchfan eisoes</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Amnewid y ffeil yn y cyrchfan</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Hepgor y ffeil hon</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Cymharu gwybodaeth y ddwy ffeil</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Mae o leiaf %1 ffeil gyda'r un enw</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Mae o leiaf %1 ffeil gyda'r un enwau</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Mae gan y cyrchfan %1 ffeil gyda'r un enw</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Mae gan y cyrchfan %1 ffeil gyda'r un enwau</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Amnewid y ffeiliau yn y cyrchfan</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Hepgor y ffeiliau hyn</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Gadewch i mi benderfynu ar gyfer pob ffeil</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Math: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Maint: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dyddiad newid: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Ceisio Eto</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Hepgor</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Llai o fanylion</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 ffolder ffynhonnell</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 ffolder cyrchfan</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 Gwrthdaro Ffeil</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>%1 Gwrthdaro Ffeil Cyfan</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Pa ffeiliau hoffech eu cadw?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Os dewiswch y ddwy fersiwn, ychwanegir rhif at enw'r ffeil a gopïwyd.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Ffeiliau o</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Ffeiliau sydd eisoes yn</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Ffeiliau o %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Ffeiliau sydd eisoes yn %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Rhestr gwrthdaro ffeiliau</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Hepgor %1 ffeil gyda'r un dyddiad a maint</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Parhau</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Dyddiad creu: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Ffolder wag</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Math o eitem: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Math: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Dimensiynau: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Maint: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dyddiad newid: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Ffolderi: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Ffeiliau: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Cau</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Dewisiadau Ffolder</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Cyffredinol</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Gweld</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Chwilio</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Gweithredu</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Adfer Rhagosodiadau</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Agor Fforiwr Ffeiliau i:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Agor Fforiwr Ffeiliau i</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Ffolder cartref</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Nid yw tudalennau Hafan a Y Cyfrifiadur Hwn Windows yn opsiynau cychwyn yn y rhaglen hon.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Pori ffolderi</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Agor pob ffolder yn yr un ffenestr</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Agor pob ffolder yn ei ffenestr ei hun</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Wrth agor eitem ffolder yn y rhestr. Nid yw'r bar cyfeiriad, y bar ochr, Agor mewn tab newydd ac eitem Agor y ddewislen cyd-destun yn dilyn yr opsiwn hwn.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Clicio eitemau fel a ganlyn</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Clic sengl i agor eitem</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Gosodir yr oedi ar gyfer dewis wrth hofran yn y Dewisiadau.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Tanlinellu teitlau eiconau pan fyddaf yn pwyntio atynt</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Gellir ffurfweddu dewis wrth hofran, ond ni chefnogir tanlinellu teitlau.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Clic dwbl i agor eitem</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Preifatrwydd</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Dangos ffolderi a ddefnyddir yn aml</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Dangos argymhellion yn seiliedig ar gyfrif</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Nid yw argymhellion OneDrive a chyfrif Microsoft ar gael.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Clirio ffeiliau a chwiliadau diweddar</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Clirio</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Yn clirio ffeiliau a chwiliadau diweddar y rhaglen. Cadarnheir y clirio pan gliciwch Gweithredu neu Iawn; nid yw'n effeithio ar hanes y system.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Dangos nifer yr eitemau a'r lle rhydd yn y bar statws</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Yn dangos, yng nghanol y bar statws, nifer yr eitemau yn y ffolder a lle rhydd y gyriant y mae arno (er enghraifft, “9 eitem, 52.5 GB yn rhydd”). Pan fydd wedi'i glirio, dim ond nifer yr eitemau y mae'r bar yn ei ddangos, ar y chwith. Nid yw ffolderi rhithwir, fel Y Cyfrifiadur Hwn, yn dangos lle rhydd.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Defnyddio dewislenni cyd-destun clasurol
+(arddull Windows 10)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Addasu…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Addasu'r ddewislen cyd-destun…
+Aildrefnu, ychwanegu cofnodion ac is-gofnodion gyda'ch gorchmynion eich hun, allforio a mewnforio.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Addasu'r ddewislen cyd-destun</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Yn agor y ddewislen glasurol yn uniongyrchol wrth dde-glicio, yn lle dewislen Windows 11. Yn berthnasol i bob ffenestr agored.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Golygfeydd ffolder</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Gweithredu i Ffolderi</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Ailosod Ffolderi</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Gosodiadau uwch:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Ffeiliau a Ffolderi</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Dangos ffeiliau NTFS wedi'u hamgryptio neu eu cywasgu mewn lliw</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Mae'r opsiwn yn dibynnu ar integreiddio NTFS Windows.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Dangos hysbysiadau darparwr cydweddu</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>Nid yw OneDrive a darparwyr cwmwl Windows eraill wedi'u hintegreiddio.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Cuddio ffeiliau system weithredu gwarchodedig</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Nid yw gwarchod ffeiliau system Windows wedi'i ffurfweddu yma.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Ffeiliau a ffolderi cudd</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Dangos ffeiliau a ffolderi cudd</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Peidio â dangos ffeiliau a ffolderi cudd</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Yn gosod y rhagosodiad ar gyfer ffolderi heb olwg wedi'i haddasu.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Dangos eiconau bob amser, byth mân-luniau</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Adfer ffenestri ffolder blaenorol wrth fewngofnodi</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Nid yw'r rhaglen yn rheoli mewngofnodi; mae ailagor ei thabiau ei hun yn opsiwn yn y Dewisiadau.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Dangos llyfrgelloedd Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Nid yw llyfrgelloedd Windows ar gael.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Sut i chwilio</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Mae'r blwch yn y bar yn hidlo yn ôl enw yn y ffolder cyfredol yn unig. Defnyddiwch Canfod Ffeiliau (Ctrl+F) am chwiliad ar wahân.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Defnyddio mynegai Windows Search</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Nid yw'r rhaglen yn defnyddio Windows Search na mynegeiwr Windows.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Wrth chwilio am ffeiliau (dim mynegai)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Chwilio is-ffolderi hefyd</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Cynnwys ffeiliau a ffolderi cudd</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Chwilio y tu mewn i ffeiliau cywasgedig (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Nid yw'r chwiliad yn darllen y tu mewn i ffeiliau cywasgedig.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Chwilio gyda Cortana ac OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Nid yw'r chwiliad yn defnyddio Cortana, OneDrive na gwasanaethau cyfrif cwmwl.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Yn aros</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Methwyd cadw'r gosodiadau. Dim ond i'r sesiwn hon y mae'r newidiadau'n berthnasol; gwiriwch ganiatâd y ffolder ffurfweddu a rhowch gynnig ar Gweithredu eto.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Thema eiconau:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Thema eiconau</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Yn mynd yn ôl i'r thema Fluent ac yn dileu'r eiconau Windows a lwythwyd i lawr.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Dewisiadau</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Dewisiadau'r rhaglen</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Ymddygiad, dangosiad, rhyngwyneb defnyddiwr, mân-luniau, cyfaint a gosodiadau uwch eraill y rhaglen.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Agor Dewisiadau…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Yn agor y ffenestr Dewisiadau dros yr un hon. Mae newidiadau a wneir yma yn aros yn yr arfaeth hyd nes Gweithredu neu Iawn.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Dangos ffeiliau a ddefnyddiwyd yn ddiweddar</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Agor tabiau newydd yn:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Agor tabiau newydd yn</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hafan</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Y ffolder hon</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Yr hyn y mae'r botwm +, Ctrl+T a chlic dwbl ar y stribed tabiau yn ei agor: y dudalen Hafan neu ffolder y tab cyfredol. Mae Alt+Home bob amser yn agor Hafan.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Defnyddio'r olwg gyfredol ar gyfer pob ffolder ac anghofio'r olwg a'r trefnu a gofiwyd ar gyfer pob un. Nid yw'n dileu'r colofnau a gadwyd.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Yn adfer yr olwg ragosodedig ac yn anghofio'r olwg a'r trefnu a gofiwyd ar gyfer pob ffolder.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Cofio gosodiadau golwg pob ffolder</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Ymlaen: mae'r olwg (Eiconau, Rhestr, Manylion…) a'r trefnu a ddewiswyd ym mhob ffolder yn dod yn ôl pan agorir hi eto.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Ffolder newydd</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Dogfen Destun Newydd</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Ffolder ffeiliau</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ie</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Na</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ailenwi</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Os newidiwch estyniad enw ffeil, gall y ffeil ddod yn anaddas i'w defnyddio.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Ydych chi'n siŵr eich bod am ei newid?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Ailenwi Ffolder</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Ailenwi Ffeil</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Ydych chi am ailenwi “%1” yn “%2”?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Mae ffolder gyda'r un enw yn y lleoliad hwn eisoes.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Mae ffeil gyda'r un enw yn y lleoliad hwn eisoes.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Cadarnhau Amnewid Ffolder</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Mae'r cyrchfan hwn eisoes yn cynnwys ffolder o'r enw '%1'.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Os oes gan unrhyw ffeiliau'r un enwau, gofynnir i chi a ydych am eu hamnewid.
+
+Ydych chi dal eisiau cyfuno'r ffolder hon</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Dyddiad creu: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>â'r un hon?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Ceisio Eto</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Ffolder Ar Waith</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Ffeil Ar Waith</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Ni ellir cwblhau'r weithred oherwydd bod y ffolder neu ffeil ynddi ar agor mewn rhaglen arall.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Caewch y ffolder neu'r ffeil a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Ni ellir cwblhau'r weithred oherwydd bod y ffeil ar agor mewn rhaglen arall.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Ni ellir cwblhau'r weithred oherwydd bod y ffeil ar agor yn %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Caewch y ffeil a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Math: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Maint: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dyddiad newid: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Gwrthodwyd Mynediad i'r Ffolder Cyrchfan</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Gwrthodwyd Mynediad i'r Ffolder</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Gwrthodwyd Mynediad i'r Ffeil</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Mae angen caniatâd arnoch i gyflawni'r weithred hon</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Mae enw'r ffeil yn rhy hir.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Methwyd dod o hyd i'r eitem. Gwiriwch leoliad yr eitem a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Nid oes digon o le ar y ddisg i gwblhau'r gweithrediad hwn.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Methwyd cwblhau'r gweithrediad.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Newydd</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Ni all enw ffeil gynnwys unrhyw un o'r nodau canlynol:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>%1 newydd</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Ni ailenwyd pob eitem (%1 o %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Methwyd ailenwi: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>a %1 arall</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Heb ei geisio: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Mae eitemau a ailenwyd eisoes yn cadw eu henwau newydd.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Graff cyflymder trosglwyddo</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Wedi oedi</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Cyflymder: cyfrifo…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Yn copïo</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Yn symud</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Yn creu dolenni i</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Yn ailgylchu</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Yn dileu</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Yn adfer</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Yn newid priodoleddau</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Yn darganfod eitemau</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% wedi'i gwblhau</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Rhagor o fanylion</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Oedi</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Oedi'r gweithrediad</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Llai o fanylion</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>ailgylchu</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>dileu</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Yn paratoi i %1 o %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 o %3 i %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 o %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Enw: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Amser yn weddill:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Eitemau'n weddill: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Eitemau'n weddill: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% wedi'i gwblhau</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Yn diddymu - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Wedi oedi - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Yn oedi - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Yn oedi…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Ailddechrau</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Ailddechrau'r gweithrediad</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Gwall</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Methwyd cwblhau'r gweithrediad.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Ffeil Ar Waith</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Ni ellir cwblhau'r weithred oherwydd bod y ffeil ar agor mewn rhaglen arall.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Caewch y ffeil a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Mae angen caniatâd arnoch</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Mae angen caniatâd arnoch i gyflawni'r weithred hon.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Cyflymder: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Cyflymder: %1 eitem/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Cyflymder: %1 eitem/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 eitem</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 eiliad</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 eiliad</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 munud</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 munud</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 awr</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 awr</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 a %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Amser yn weddill: Yn cyfrifo…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Amser yn weddill: Tua %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Yn llwytho…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Mwy o ffolderi heb eu rhestru (terfyn o %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Methwyd agor y ffolder</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Ni ymatebodd y ffolder (goramser)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hafan</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Y Cyfrifiadur Hwn</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Penbwrdd</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dogfennau</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Lluniau</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Cerddoriaeth</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Fideos</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Rhwydwaith</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Bin Ailgylchu</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Lleoedd</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Dyfeisiau a gyriannau</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Lleoliadau rhwydwaith</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Agor</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Agor mewn &amp;tab newydd</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Agor mewn &amp;ffenestr newydd</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Dad-binio o Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Pinio i &amp;Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Datgysylltu</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Alldaflu</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Priodweddau</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Gweld</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Trefnu yn ôl</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Esgynnol</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Disgynnol</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;Grwpio yn ôl</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Math</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Dim)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;Adnewyddu</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Gludo</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Ychwanegu &amp;lleoliad rhwydwaith</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Mae'r ffolder hon yn wag.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Nid oes unrhyw eitemau'n cyfateb i'ch chwiliad.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Eiconau mawr iawn</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Eiconau mawr</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Eiconau canolig</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Eiconau bach</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Rhestr</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Manylion</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Teils</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Cynnwys</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Enw</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Cyfanswm maint</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Lle rhydd</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Enw</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Dyddiad newid</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Dyddiad creu</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Dyddiad dileu</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Maint</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Math</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Perchennog</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grŵp</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Esgynnol</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Disgynnol</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Ffolderi yn gyntaf</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Rhai cudd yn olaf</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Sensitif i nodau mawr/bach</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Cwarel manylion</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Dileu Ffolder</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Dileu Ffeil</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Ydych chi'n siŵr eich bod am symud y ffolder hon i'r Bin Ailgylchu?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Ydych chi'n siŵr eich bod am symud y ffeil hon i'r Bin Ailgylchu?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Ydych chi'n siŵr eich bod am ddileu'r ffolder hon yn barhaol?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Ydych chi'n siŵr eich bod am ddileu'r ffeil hon yn barhaol?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Dyddiad creu: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dyddiad newid: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Math: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Maint: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Lleoliad gwreiddiol:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Dileu Eitemau Lluosog</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Ydych chi'n siŵr eich bod am symud y %1 eitem hyn i'r Bin Ailgylchu?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Ydych chi'n siŵr eich bod am ddileu'r %1 eitem hyn yn barhaol?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Ydych chi'n siŵr eich bod am ddileu pob eitem yn y Bin Ailgylchu yn barhaol?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ie</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Na</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Methwyd gwirio y gellir symud y ffolder hon i'r Bin Ailgylchu. Ydych chi'n siŵr eich bod am ei dileu'n barhaol?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Methwyd gwirio y gellir symud y ffeil hon i'r Bin Ailgylchu. Ydych chi'n siŵr eich bod am ei dileu'n barhaol?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Methwyd gwirio y gellir symud y %1 eitem hyn i'r Bin Ailgylchu. Ydych chi'n siŵr eich bod am eu dileu'n barhaol?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Gwagu'r Bin Ailgylchu</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Mae'r ffolder hon yn rhy fawr i'r Bin Ailgylchu.
+
+Ydych chi eisiau ei dileu'n barhaol?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Mae'r ffeil hon yn rhy fawr i'r Bin Ailgylchu.
+
+Ydych chi eisiau ei dileu'n barhaol?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>a %1 arall</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Newidiodd yr eitem ar ôl i chi ateb ac ni chafodd ei dileu:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Newidiodd yr eitemau ar ôl i chi ateb ac ni chawsant eu dileu:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dileu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Penbwrdd</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dogfennau</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Lluniau</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Cerddoriaeth</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Fideos</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Wedi'u storio'n lleol</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Pob Math o Ffeil</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Delweddau</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Fideos</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Hidlo</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Hidlo yn ôl math o ffeil</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Hafan</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Diweddar</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Ffefrynnau</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Wedi'u rhannu</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Methwyd dangos gweithgarwch diweddar</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Bydd eich ffeiliau diweddar yn ymddangos yma.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Bydd eich ffefrynnau'n ymddangos yma.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Dim ffeiliau wedi'u rhannu eto</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Nid oes unrhyw eitemau'n cyfateb i'ch chwiliad.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Mae angen caniatâd ar Fforiwr Ffeiliau i ddangos eich ffeiliau a ddefnyddiwyd yn ddiweddar yma.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Bydd ffeiliau rydych yn eu hagor yn ymddangos yma er mwyn cael mynediad cyflym.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Dewiswch ffeil a dewiswch Ychwanegu at Ffefrynnau i gael mynediad ati yma.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Pan fydd ffeil yn cael ei rhannu gyda'ch cyfrif, byddwch yn gallu cael mynediad cyflym ati yma.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Agor gosodiadau preifatrwydd yn Dewisiadau Ffolder</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Wedi'u pinio</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Llwybr: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Agor lleoliad y ffeil</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Gweld rhagor o gamau gweithredu ar gyfer y ffeil hon</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Gweld</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Teils</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Cynnwys</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Trefnu &amp;yn ôl</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Grwpio y&amp;n ôl</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Adnewyddu</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Gludo</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Agor</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Agor mewn &amp;tab newydd</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Agor mewn &amp;ffenestr newydd</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Dad-binio o Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Pinio i &amp;Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Tynnu o Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Copïo fel &amp;llwybr</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Copïo</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Priodweddau</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Tynnu o'r &amp;Ffefrynnau</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Ychwanegu at Ffefrynnau</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Tynnu o'r rhestr</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Agor &amp;lleoliad y ffeil</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Mynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Enw</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Dyddiad cyrchu</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Gweithgarwch</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Defnyddio eiconau Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Yn llwytho'r eiconau i lawr…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Yn gwirio ac yn gweithredu'r eiconau…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Yn llwytho'r eiconau i lawr… (%1 o %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Mae'r thema Fluent yn dal i gael ei defnyddio.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Bydd yr eiconau Windows yn cael eu llwytho i lawr nawr o'r rhyngrwyd. Darllenwch hwn cyn parhau.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Eiddo Microsoft yw'r eiconau. NID ydynt yn rhan o'r meddalwedd hwn ac nid yw'n eu dosbarthu.
+• Byddant yn cael eu llwytho i lawr o gadwrfa trydydd parti (%1, fersiwn %2) nad yw'n datgan unrhyw drwydded ac nad oes ganddi gysylltiad â'r prosiect hwn na Microsoft.
+• Rydych yn eu defnyddio ar eich menter eich hun ac at ddefnydd personol yn unig. Gwiriwch fod telerau Microsoft a chyfraith eich gwlad yn caniatáu hyn.
+• Ni anfonir dim amdanoch chi; dim ond y ffeiliau eiconau sy'n cael eu llwytho i lawr.
+• Gallwch fynd yn ôl i'r thema Fluent a dileu'r eiconau a lwythwyd i lawr pryd bynnag y dymunwch.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Mae'r eiconau Windows yn cael eu llwytho i lawr ar ôl i chi gadarnhau.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Tynnu'r eiconau a lwythwyd i lawr</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (rhagosodedig)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Llwytho i lawr a defnyddio</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Methodd yr eiconau a lwythwyd i lawr y dilysu a chawsant eu dileu (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>«%» crwydr ar y diwedd; defnyddiwch %% am % llythrennol.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>Ni ellir defnyddio %1 yma.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>Mae %1 yn ehangu i sawl dadl ac mae'n rhaid iddo fod yn ddadl ar ei ben ei hun.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Dalfan anhysbys %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Dalfannau (mae pob un yn dod yn ddadleuon ar wahân, byth yn destun shell):
+  %f  llwybr yr eitem gyntaf
+  %F  llwybrau pob eitem (ar ei ben ei hun yn y ddadl)
+  %n  enw'r eitem gyntaf
+  %N  enwau pob eitem (ar ei ben ei hun yn y ddadl)
+      (mae enw ar ddechrau'r ddadl yn cael ei basio fel ./enw, felly ni chaiff byth ei ddarllen fel opsiwn, gorchymyn na ffeil opsiynau)
+  %d  y ffolder a ddangosir
+  %p  y ffolder sy'n cynnwys yr eitem gyntaf
+  %u  URL yr eitem gyntaf
+  %U  URLau pob eitem (ar ei ben ei hun yn y ddadl)
+  %%  % llythrennol
+Yn newislen cefndir y ffolder, “yr eitem” yw'r ffolder ei hun.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Patrwm gwag.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Patrwm yn rhy hir (uchafswm %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Ni chaniateir nodau rheoli nac anweledig.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Gormod o sêr yn y patrwm (uchafswm %1): mae pob «*» yn lluosi gwaith paru'r enw.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Gormod o farciau cwestiwn yn y patrwm (uchafswm %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Gormod o ddosbarthiadau «[...]» yn y patrwm (uchafswm %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Math MIME annilys (enghreifftiau: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Ni all y rhaglen fod yn wag.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Mae'r rhaglen yn cynnwys nod nwl.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Mae'r rhaglen yn cynnwys nod rheoli neu anweledig (er enghraifft, un cyfeiriad testun), a allai guddio'r hyn y mae'n ei wneud.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Mae testun y shell yn rhy hir.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Mae'r rhaglen yn rhy hir.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Rhaid i'r rhaglen fod yn llwybr absoliwt (/usr/bin/x) neu'r enw yn unig (x, wedi'i chwilio yn PATH): byddai llwybr cymharol fel «%1» yn dibynnu ar y ffolder gyfredol.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Ni all y rhaglen gynnwys dalfannau (nid yw llwybr byth yn dod yn weithredadwy); defnyddiwch %% am % llythrennol.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Gormod o ddadleuon (uchafswm %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Mae dadl %1 yn rhy hir.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Mae dadl %1 yn cynnwys nod nwl.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Mae dadl %1 yn cynnwys nod rheoli neu anweledig (er enghraifft, un cyfeiriad testun).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Dadl %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Cyfeiriadur gweithio annilys.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Cyfeiriadur gweithio: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Rhaid i'r cyfeiriadur gweithio fod yn llwybr absoliwt (neu ddechrau gyda %d neu %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[yn y derfynell] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Dynodydd annilys (defnyddiwch lythrennau, digidau a . _ : -, hyd at %1 nod).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Dim ond is-ddewislenni sydd â phlant.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Mae'r dynodydd «%1» wedi'i gadw ar gyfer eitem safonol.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Mae'r dynodydd «%1» wedi'i gadw ar gyfer gwahanydd safonol.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Ni all y label fod yn wag.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Label yn rhy hir (uchafswm %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Ni chaniateir nodau rheoli nac anweledig (gan gynnwys rhai cyfeiriad testun) yn y label.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Mae'r label «%1» yr un fath ag eitem ddewislen safonol; dewiswch un arall i beidio â drysu pobl sy'n defnyddio'r ddewislen.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Enw eicon yn rhy hir.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Defnyddiwch enw eicon thema (llythrennau, digidau, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Math anhysbys «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Nid yw'r math «%1» yn bodoli yn y ddewislen hon.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Gormod o batrymau (uchafswm %1 fesul rhestr).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Y tu allan i'r amrediad a ganiateir.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Mae'r isafswm yn fwy na'r uchafswm.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Ni fyddai'r cofnod yn ymddangos mewn unrhyw ddewislen (clasurol/modern).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Is-ddewislenni wedi'u nythu'n rhy ddwfn (uchafswm %1 lefel).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Dim ond ar lefel gwraidd y ddewislen y gall eitemau safonol fod.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Nid fersiwn %1 yw'r un gyfredol (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Eitem safonol anhysbys «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Eitem safonol «%1» wedi'i hailadrodd.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Dynodydd dyblyg «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Gormod o gofnodion (uchafswm %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Cofnod «%1» wedi'i analluogi (cywirwch ef yn y golygydd): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Ffeil yn rhy fawr (%1 beit; uchafswm %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>JSON annilys (safle %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Rhaid i'r ddogfen fod yn wrthrych JSON.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Dim fersiwn: yn cael ei thrin fel drafft (fersiwn 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Rhaid iddo fod yn gyfanrif anegatif.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Fersiwn yn y dyfodol (%1): mae'r fersiwn hon o'r rhaglen yn deall hyd at %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Mudwyd dogfen fersiwn %1 i %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Disgwyliwyd «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Maes gofynnol.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Rhaid iddo fod yn wrthrych.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Anwybyddwyd yr eitem safonol anhysbys «%1».</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>Eitem safonol yw «%1» ac aeth yn ôl i lefel y gwraidd.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>Ailadroddwyd «%1»; anwybyddwyd y copi.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Dynodydd «%1» wedi'i ailadrodd neu'n annilys; adnewyddwyd.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Roedd yr eitem safonol «%1» ar goll ac fe'i hailosodwyd yn ei safle rhagosodedig.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>Roedd %1 eitem safonol ar goll ac fe'u hailosodwyd yn eu safle rhagosodedig: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Nid oes eitem wedi'i dewis.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Nid yw enw'r eitem yn UTF-8 dilys ac ni ellir ei basio'n ddiogel i'r gorchymyn.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Nid yw'r eitem yn ffeil leol (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Nid yw'r eitem yn ffeil leol (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Nid oes gan yr eitem URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Nid yw'r ffolder gyfredol yn hysbys (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Nid yw enw'r ffolder yn UTF-8 dilys ac ni ellir ei basio'n ddiogel i'r gorchymyn.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Nid yw enw un o'r eitemau yn UTF-8 dilys ac ni ellir ei basio'n ddiogel i'r gorchymyn.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Nid yw un o'r eitemau yn ffeil leol (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Nid oes gan un o'r eitemau URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Rhaid i'r rhaglen «%1» fod yn llwybr absoliwt i redeg yn y derfynell.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Nid oes efelychydd terfynell wedi'i ffurfweddu (Dewisiadau &gt; Uwch).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>Mae lxterminal yn derbyn y gorchymyn fel un testun yn unig (-e), nad yw'n ddiogel gydag enwau ffeiliau. Dewiswch efelychydd arall yn Dewisiadau &gt; Uwch (xterm, konsole, xfce4-terminal, gnome-terminal…).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>Nid oedd «%1» yn y drefn ac fe'i hychwanegwyd at y diwedd.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Mae hidlyddion rhai cofnodion personol yn gofyn am ormod o waith ar gyfer y dewis hwn; fe'u cuddiwyd yn y ddewislen hon.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Wedi gorffen, cod ymadael %1. Pwyswch Enter i gau]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Allwedd anhysbys.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Maes gofynnol.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Rhaid iddo fod yn llinyn.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Rhaid iddo fod yn true neu false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Rhaid iddo fod yn gyfanrif rhwng 0 a %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Rhaid iddo fod yn rhestr o linynnau.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Rhestr yn rhy hir (uchafswm %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Rhaid iddo fod yn wrthrych.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Cyd-destun anhysbys «%1» (defnyddiwch classic neu modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Yn rhedeg yn y shell: mae testun y rhaglen yn cael ei ddehongli gan /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Gormod o gofnodion (uchafswm %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Math anhysbys «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Is-ddewislenni wedi'u nythu'n rhy ddwfn (uchafswm %1 lefel).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Rhaid iddo fod yn rhestr.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Addasu'r ddewislen cyd-destun</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Rhybuddion am y ffeil ffurfweddu</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Dewislen i'w haddasu</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Ffeiliau, ffolderi a gyriannau</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Cefndir y ffolder</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Symud &amp;i fyny</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Yn symud y cofnod i fyny un safle (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Symud &amp;i lawr</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Yn symud y cofnod i lawr un safle (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;Tynnu allan o'r is-ddewislen</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Yn tynnu'r cofnod allan o'r is-ddewislen (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Mewnoli</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Yn rhoi'r cofnod y tu mewn i'r is-ddewislen flaenorol (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Ychwanegu &amp;cofnod</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Cofnod newydd gyda gorchymyn (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Ychwanegu &amp;is-ddewislen</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Is-ddewislen newydd</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Ychwanegu is-gof&amp;nod</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Cofnod newydd y tu mewn i'r is-ddewislen a ddewiswyd</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Ychwanegu &amp;gwahanydd</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Llinell wahanu</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Dyblygu</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Copi o'r cofnod personol (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Tynnu</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Yn tynnu'r cofnod personol (Delete). Ni ellir tynnu eitemau safonol.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Dadwneud</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Yn dadwneud y newid olaf (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Ailwneud</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Yn ailwneud y newid a ddadwnaed (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Cofnodion y ddewislen</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Rhestr o gofnodion y ddewislen cyd-destun. Mae eitemau gyda chlo yn safonol a dim ond eu haildrefnu y gellir ei wneud.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Cofnod</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Math</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Priodweddau a rhagolwg</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Priodweddau</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Rhagolwg ar gyfer</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Ffeil</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Ffolder</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Gyriant</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Nifer yr eitemau a ddewiswyd</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Un eitem</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Sawl eitem (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Arddull y ddewislen</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Clasurol</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Enw sampl</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>Daw'r math MIME o estyniad yr enw sampl.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Dewislen:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Dewis:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Arddull:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>&amp;Enw sampl:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Y ddewislen ganlyniadol</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Mae'r rhagolwg yn defnyddio'r un injan â'r ddewislen go iawn ac yn dangos yr hyn sy'n ymddangos ar gyfer y math hwn o eitem.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;Rhagolwg</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Neges</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Adfer y &amp;rhagosodiad…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Yn mynd yn ôl i'r ddewislen wreiddiol (yn gofyn am gadarnhad)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Mewnforio…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Yn darllen ffeil JSON. Yn dangos beth fydd yn cael ei fewnforio ac yn gofyn am gadarnhad cyn unrhyw newid.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>&amp;Allforio…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Yn cadw'r ddewislen i ffeil JSON</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Gweithredu</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>ffolder</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Disg lleol</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>ffolder gyfredol</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Testun y cofnod. Defnyddiwch &amp; cyn llythyren y llwybr byr.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Eicon</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>enw yn y thema eiconau (dewisol)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Wedi'i alluogi (yn ymddangos yn y ddewislen)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Label:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Eicon:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Gorchymyn</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Rhaglen</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>e.e. /usr/bin/convert neu eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Dadleuon, un i bob llinell</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>un ddadl i bob llinell, e.e.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Mae pob llinell yn un ddadl (dim dyfynodau, dim shell). Defnyddiwch \n am doriad llinell a \\ am docyn ôl-slaes.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Dalfannau: %f %F ffeil(iau) · %n %N enw(au) · %d ffolder · %p ffolder yr eitem · %u %U URL(au) · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Ffolder gweithio</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>gwag = y ffolder a ddangosir; llwybr absoliwt, %d neu %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Rhedeg yn y &amp;derfynell</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Aros iddo orffen a dangos methiannau</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Pan fydd wedi'i glirio, mae'r rhaglen yn cael ei chychwyn a'i rhyddhau (nid yw'n blocio ac nid oes gwall ymadael yn ymddangos).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Rhedeg yn y &amp;shell (peryglus)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Mae testun y maes Rhaglen yn dod yn sgript /bin/sh; mae'r dadleuon yn cyrraedd fel $1, $2… (defnyddiwch &quot;$@&quot;). Peidiwch ag adeiladu gorchmynion gyda %f y tu mewn i'r sgript.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Rhybudd: yn y modd shell mae testun y rhaglen yn cael ei ddehongli gan /bin/sh. Mae'r ffeiliau'n dal i gyrraedd fel paramedrau ($1, $@), byth y tu mewn i'r testun.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>&amp;Rhaglen:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>&amp;Dadleuon:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Ffolder &amp;gweithio:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Ble mae'n ymddangos</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Dim ond ar gyfer (enwau a mathau MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>e.e. *.png; *.jpg; image/*  (gwag = pob un)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Patrymau wedi'u gwahanu gan ;. Enwau (*.png, report*) neu fathau MIME (image/*, text/plain). Gyda sawl eitem wedi'i dewis, rhaid i bob un gyfateb.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Byth ar gyfer (enwau a mathau MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>e.e. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Os yw unrhyw eitem a ddewiswyd yn cyfateb i un o'r patrymau hyn, nid yw'r cofnod yn ymddangos.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Isafswm nifer yr eitemau a ddewiswyd</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>dim isafswm</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Uchafswm nifer yr eitemau a ddewiswyd</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>dim uchafswm</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Dewislen glasurol</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Dewislen fodern</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Mathau:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>Dim ond &amp;ar gyfer:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>&amp;Byth ar gyfer:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>&amp;Isafswm eitemau:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>&amp;Uchafswm eitemau:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Arddull y ddewislen:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Problemau gyda'r cofnod</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Gwaredu'r newidiadau nad ydynt wedi'u gweithredu eto?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Dim ond ar lefel gwraidd y ddewislen y gall eitemau safonol fod.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Ni ellir symud cofnod y tu mewn iddo'i hun.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Is-ddewislenni wedi'u nythu'n rhy ddwfn (uchafswm %1 lefel).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Cofnod newydd</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Is-gofnod newydd</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (copi)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Ni ellir tynnu eitemau safonol; dim ond eu haildrefnu.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Adfer y rhagosodiad</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Tynnu pob cofnod personol a mynd yn ôl i drefn wreiddiol y ddewislen cyd-destun? Dim ond ar ôl Gweithredu y mae'r newid yn dod i rym, a gellir ei ddadwneud cyn hynny.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Adferwyd y ddewislen ragosodedig (heb ei gweithredu eto).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Methwyd gweithredu: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Diddymwyd y gweithredu: newidiwyd ffeil y ddewislen gan ffenestr neu raglen arall ers i'r golygydd hwn ei darllen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Methwyd cadw'r ffurfweddiad: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Wedi'i weithredu. Mae'n dod i rym o'r ddewislen cyd-destun nesaf ym mhob ffenestr.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Newidiwyd ffeil y ddewislen cyd-destun gan ffenestr neu raglen arall ar ôl i'r golygydd hwn ei hagor.
+
+Os byddwch yn gweithredu nawr, bydd y newidiadau hynny'n cael eu colli.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Ail-lwytho o'r ffeil (yn gwaredu fy newidiadau)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Trosysgrifo gyda'r hyn sydd yma</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Ail-lwythwyd o'r ffeil: llwythwyd y newidiadau a wnaed y tu allan i'r golygydd hwn a gwaredwyd eich rhai chi.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ie</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Na</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Methwyd allforio: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Allforiwyd i %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Allforio'r ddewislen</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Beth i'w allforio?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Popeth (safonol + personol)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Cofnodion personol yn unig</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Allforio'r ddewislen cyd-destun</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Dewislen cyd-destun (*.json);;Pob ffeil (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Mewnforio'r ddewislen cyd-destun</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Methwyd darllen %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: ffeil yn rhy fawr (uchafswm %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Gwrthodwyd y mewnforio</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Ni fewnforiwyd y ffeil %1: ni phasiodd y dilysu. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Gwallau yn ôl llwybr</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Gwrthodwyd y mewnforio: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Mewnforiwyd (%1 cofnod personol i gyd); heb eu gweithredu eto.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Eitem ddewislen safonol: gellir ei haildrefnu, ond nid ei thynnu na'i newid.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  gwahanydd  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Gwahanydd safonol: gellir ei symud neu ei dynnu.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Yn tynnu'r cofnod personol (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Dewiswch gofnod yn y rhestr, neu defnyddiwch Ychwanegu cofnod.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>Mae «%1» yn eitem ddewislen cyd-destun safonol. Gellir ei symud (Symud i fyny, Symud i lawr, llusgo), ond ni ellir ei dynnu, ei ailenwi na'i newid.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Gwahanydd: llinell rhwng grwpiau o gofnodion. Gellir ei symud, ei ddyblygu neu ei dynnu.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>Mae %n problem i'w thrwsio cyn gweithredu. Y cyntaf: %1</numerusform><numerusform>Mae %n problem i'w thrwsio cyn gweithredu. Y cyntaf: %1</numerusform><numerusform>Mae %n problem i'w thrwsio cyn gweithredu. Y cyntaf: %1</numerusform><numerusform>Mae %n problem i'w thrwsio cyn gweithredu. Y cyntaf: %1</numerusform><numerusform>Mae %n problem i'w thrwsio cyn gweithredu. Y cyntaf: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>enghraifft</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(eitemau system eraill)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Agor</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Agor mewn tab newydd</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Agor mewn ffenestr newydd</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Pinio i Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Golygu mewn golygydd testun</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Agor yn y Derfynell</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Agor gyda</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Echdynnu'r Cyfan…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Echdynnu yma</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Copïo fel llwybr</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Eitemau system eraill</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Anfon i</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Newydd</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Torri</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copïo</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Gludo</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Alldaflu</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Adfer</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Creu llwybr byr</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dileu</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ailenwi</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Priodweddau</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Gweld</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Trefnu yn ôl</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Grwpio yn ôl</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Adnewyddu</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Dewis y cyfan</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Dangos ffeiliau cudd</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Ychwanegu lleoliad rhwydwaith</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Cau</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Rhagosodedig</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Gwahanydd</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Ni chanfuwyd y rhaglen «%1» yn PATH (anwybyddir cofnodion cymharol, fel «.» neu rai gwag).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Nid yw'r rhaglen «%1» yn llwybr absoliwt; byddai llwybr cymharol yn dibynnu ar y ffolder gweithio.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>Nid yw «%1» yn bodoli neu nid yw'n weithredadwy.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Nid oedd y cofnod safonol «%1» yn y cynllun ac fe'i rhoddwyd yn ôl ar y diwedd.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Dewislen cyd-destun: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Nid yw'r ffolder gweithio «%1» yn bodoli.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Methwyd cychwyn: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Gorffennodd y gorchymyn gyda chod %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Torrwyd ar draws y gorchymyn.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Mewnforio'r ddewislen cyd-destun</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Ffeil: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>RHYBUDD: mae'r ffeil hon yn dod â %n gorchymyn. Maent yn aros yn y ddewislen ac yn rhedeg gyda'ch caniatâd chi pan fyddwch yn eu sbarduno. Ni chaiff dim ei redeg nawr, ond mewnforiwch ffeiliau gan bobl rydych yn ymddiried ynddynt yn unig. Gwiriwch y rhestr isod.</numerusform><numerusform>RHYBUDD: mae'r ffeil hon yn dod â %n gorchymyn. Maent yn aros yn y ddewislen ac yn rhedeg gyda'ch caniatâd chi pan fyddwch yn eu sbarduno. Ni chaiff dim ei redeg nawr, ond mewnforiwch ffeiliau gan bobl rydych yn ymddiried ynddynt yn unig. Gwiriwch y rhestr isod.</numerusform><numerusform>RHYBUDD: mae'r ffeil hon yn dod â %n gorchymyn. Maent yn aros yn y ddewislen ac yn rhedeg gyda'ch caniatâd chi pan fyddwch yn eu sbarduno. Ni chaiff dim ei redeg nawr, ond mewnforiwch ffeiliau gan bobl rydych yn ymddiried ynddynt yn unig. Gwiriwch y rhestr isod.</numerusform><numerusform>RHYBUDD: mae'r ffeil hon yn dod â %n gorchymyn. Maent yn aros yn y ddewislen ac yn rhedeg gyda'ch caniatâd chi pan fyddwch yn eu sbarduno. Ni chaiff dim ei redeg nawr, ond mewnforiwch ffeiliau gan bobl rydych yn ymddiried ynddynt yn unig. Gwiriwch y rhestr isod.</numerusform><numerusform>RHYBUDD: mae'r ffeil hon yn dod â %n gorchymyn. Maent yn aros yn y ddewislen ac yn rhedeg gyda'ch caniatâd chi pan fyddwch yn eu sbarduno. Ni chaiff dim ei redeg nawr, ond mewnforiwch ffeiliau gan bobl rydych yn ymddiried ynddynt yn unig. Gwiriwch y rhestr isod.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Gorchmynion a fydd yn cael eu mewnforio</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lleoliad</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Cofnod</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Gorchymyn</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[HEB FOD YN ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[LLINELL HIR] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Pob gorchymyn yn llawn (ni chaiff dim ei dalfyrru; uwcholeuwyd: nodau nad ydynt yn ASCII, toriadau llinell a dihangfeydd, llinellau hir):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Gorchmynion yn llawn</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Rwy'n deall y gall y gorchmynion hyn gael eu rhedeg a hoffwn eu mewnforio</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Sut i fewnforio</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Cyfuno</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Yn ychwanegu cofnodion personol y ffeil at y rhai sy'n bodoli. Mae trefn yr eitemau safonol yn aros fel y mae.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Amnewid</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Yn defnyddio trefn a chofnodion y ffeil. Mae'r eitemau safonol yn aros yn y ddewislen: nid ydynt byth yn diflannu.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Mewnforio</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 gorchymyn, %2 is-ddewislen, %3 gwahanydd ei hun; safle %4 eitem safonol.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>Mae %1 gorchymyn yn defnyddio'r shell.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Mae'r ffeil yn ddolen symbolaidd ac ni chaiff ei defnyddio (na'i newid); rhowch ffeil reolaidd yma.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Methwyd darllen y ffeil: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Nid yw'r llwybr yn ffeil reolaidd (ffolder, pibell neu ddyfais) ac ni chaiff ei ddefnyddio.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Mae'r ffeil yn perthyn i ddefnyddiwr arall (uid %1) ac ni chaiff ei defnyddio, hyd yn oed gan y gweinyddwr.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Gall defnyddwyr eraill newid y ffeil ac ni ellid ei chyfyngu (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Gall defnyddwyr eraill newid ffolder y ffeil ac ni ellid ei chyfyngu.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Ni ellid defnyddio ffeil addasu'r ddewislen cyd-destun; mae'r ddewislen ragosodedig yn cael ei defnyddio. Cadwyd y ffeil fel y gallwch ei hadfer: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Ffeil yn rhy fawr.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Llwybr gwag.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Methwyd creu'r ffolder ffurfweddu.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Mae'r ffeil ffurfweddu yn ddolen symbolaidd; tynnwch hi neu rhowch ffeil reolaidd yn ei lle i weithredu.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Nid yw llwybr y ffeil ffurfweddu yn ffeil reolaidd; tynnwch ef i weithredu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Methwyd darllen y ffeil gyfredol ar gyfer y copi wrth gefn: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Methwyd creu copi wrth gefn o'r ffeil gyfredol: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Cwarel llywio</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Lleoliadau wedi'u pinio, Y Cyfrifiadur Hwn a Rhwydwaith</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hafan</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Bin Ailgylchu</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Y Cyfrifiadur Hwn</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Rhwydwaith</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Penbwrdd</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dogfennau</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Lluniau</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Cerddoriaeth</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Fideos</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 eitem</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 eitem wedi'i dewis</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 eitem wedi'u dewis</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 yn rhydd</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Cwympo</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Ehangu</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Agor mewn &amp;proses newydd</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Agor mewn &amp;tab newydd</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Agor mewn &amp;ffenestr newydd</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Pinio'r ffolder gyfredol i Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Dad-binio o Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Pinio i Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Pinio i &amp;Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;Tynnu o Fynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Agor yn y &amp;Derfynell</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Agor ffenestr Power&amp;Shell yma</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Sganio gyda Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Troi BitLoc&amp;ker ymlaen</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>&amp;Rhoi mynediad i</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Adfer fersiynau &amp;blaenorol</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Cynnwys yn y llyfrgell</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Pinio i'r &amp;Dechrau</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Copïo fel &amp;llwybr</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;Anfon i</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;Torri</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Copïo</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Dileu</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>&amp;Ailenwi</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Newydd</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Priodweddau</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Fformatio...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Alldaflu</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Datgysylltu</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;Rheoli</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Mapio gyriant &amp;rhwydwaith...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Datgysylltu gyriant rh&amp;wydwaith...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Ychwanegu &amp;lleoliad rhwydwaith</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Gwagu'r &amp;Bin Ailgylchu</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Adfer llyfrgelloedd rhagosodedig</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Peidio â dangos yn y cwarel llywio</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Dangos &amp;llyfrgelloedd</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Ehangu'r &amp;holl ffolderi</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Ehangu i'r &amp;ffolder gyfredol</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Ffolder</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Gosod</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Fforiwr Ffeiliau</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Ni all Windows ddod o hyd i '%1'. Gwiriwch y sillafu a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Nid oes gennych ganiatâd ar hyn o bryd i gael mynediad i'r ffolder hon.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Cliciwch Parhau i gael mynediad parhaol i'r ffolder hon.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Parhau</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Gwall Rhwydwaith</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Ni all Windows gael mynediad i %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Gwiriwch sillafu'r enw. Fel arall, efallai bod problem gyda'ch rhwydwaith. I geisio nodi a datrys problemau rhwydwaith, cliciwch Diagnosio.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Cod gwall: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Ni ellir dod o hyd i enw'r rhwydwaith.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Ni chanfuwyd llwybr y rhwydwaith.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnosio</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Ffolder Ar Waith</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Ni ellir cwblhau'r weithred oherwydd bod y ffolder neu ffeil ynddi ar agor mewn rhaglen arall.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Caewch y ffolder neu'r ffeil a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Ceisio Eto</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problem wrth Alldaflu Dyfais Storio Torfol USB</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Mae'r ddyfais hon yn cael ei defnyddio ar hyn o bryd. Caewch unrhyw raglenni, ffenestri neu dabiau eraill a allai fod yn defnyddio'r ddyfais, ac yna rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Nid yw'r lleoliad ar gael</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>Nid yw %1 yn hygyrch.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Ni all Windows gael mynediad i '%1'.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Gweld manylion</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Cuddio manylion</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Methwyd darllen gwybodaeth yr eitem.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Nid oes gan ddolen symbolaidd ganiatâd ei hun: agorwch briodweddau'r ffeil darged.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Nid yw ffolderi'n cael eu rhedeg fel rhaglenni. I ffolder, mynediad iddi yw caniatâd gweithredu'r system (Golygu…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Dim ond ffeiliau rheolaidd y gellir eu rhedeg fel rhaglen.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Mae system ffeiliau'r eitem hon yn ddarllen yn unig.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Dim ond y perchennog neu weinyddwr all newid caniatâd.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>mae'n ddolen symbolaidd; mae'r caniatâd yn perthyn i'r ffeil darged</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>nid yw'n ffeil reolaidd</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>derbyniodd system y ffeiliau'r newid ond ni weithredodd y caniatâd gweithredu (cyffredin ar vfat, ntfs a rhai systemau ffeiliau FUSE, sydd â modd sefydlog sengl i bob ffeil)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>methwyd newid y caniatâd: nid yw /proc wedi'i osod (mae ei angen i newid y ffeil heb ddilyn dolenni symbolaidd)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Ni all enw'r ffeil fod yn wag na chynnwys “/”.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Mae eitem o'r enw “%1” yn y ffolder hon eisoes.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Methwyd ailenwi: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ie</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Na</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Priodweddau</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copïo</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Ffolder ffeiliau</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Ffeil</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Math o ffeil:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Yn agor gyda:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Maint ar y ddisg:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Newidiwyd:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Cyrchwyd:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Crëwyd:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Priodoleddau:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Yn cynnwys:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Cau</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 eitem</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Priodweddau %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Cyffredinol</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Diogelwch</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Manylion</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Gweithredu</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Math:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Newid…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Lleoliad:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Maint:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Darllen yn unig</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Cudd</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Ar Linux, mater o'i enw yw cuddio eitem (yn dechrau gyda dot). Ailenwch yr eitem i'w newid.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Pob un o'r math %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Mathau lluosog</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Pob un yn %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Lleoliadau lluosog</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Yn cyfrifo…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Dim ond ar eitemau lleol y gellir newid priodoleddau.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 Ffeil</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 Ffeil</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 Ffolder</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 Ffolder</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(dim rhaglen)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Gweithredu</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Caniatáu gweithredu'r ffeil fel rhaglen</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Nid yw'r un o'r eitemau a ddewiswyd yn caniatáu newid gweithredu fel rhaglen.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Wedi'i dicio: bydd y perchennog, y grŵp ac eraill sy'n gallu darllen y ffeil hefyd yn gallu ei rhedeg. Heb ei dicio: ni fydd neb yn gallu ei rhedeg.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Mae gan yr eitemau gyflyrau gwahanol: ni fydd dim yn newid nes i chi dicio neu ddad-dicio.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+Ni fydd %1 o %2 eitem yn cael eu newid (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Sawl eitem wedi'i dewis: caiff caniatâd y perchennog, y grŵp ac eraill eu golygu un eitem ar y tro. Mae'r opsiwn isod yn berthnasol i bob ffeil reolaidd yn y dewis.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Enw'r gwrthrych:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Enwau grŵp neu ddefnyddiwr:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Perchennog)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Grŵp)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Eraill</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Golygu…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>I newid caniatâd, cliciwch Golygu.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Caniatâd ar gyfer
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Caniatáu</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Gwrthod</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Y caniatâd uchod yw darnau mynediad system y ffeiliau (perchennog, grŵp ac eraill). Ystyr “Gwrthod” yw nad yw'r darn wedi'i osod.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Darllen</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Ysgrifennu</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Cyrchu ffolder (gweithredu)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Gweithredu</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Perchennog</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grŵp</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Newid caniatâd</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Newid caniatâd “%1” o %2 i %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Priodwedd</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Gwerth</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Disgrifiad</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Teitl</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Pwnc</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Sgôr</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Tagiau</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Sylwadau</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Delwedd</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensiynau</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Lled</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Uchder</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Cydraniad llorweddol</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Cydraniad fertigol</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Dyfnder did</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Enw</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Math o eitem</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Llwybr y ffolder</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Dyddiad creu</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Dyddiad newid</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Dyddiad cyrchu</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Maint</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Priodoleddau</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Perchennog</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Caniatâd ar gyfer %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Yn gweithredu priodoleddau</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Yn cyfrif eitemau…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Os byddwch yn diddymu, mae'r hyn a newidiwyd eisoes yn aros wedi'i newid: ni chaiff y newidiadau eu dadwneud.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>Canfuwyd %1 eitem</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>Canfuwyd %1 eitem</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 o 1 eitem</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 o %2 eitem</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Yn gosod fel darllen yn unig…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Yn clirio'r gosodiad darllen yn unig…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Diddymwyd y gweithrediad</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Gweithredwyd priodoleddau gyda methiannau</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Gweithredwyd priodoleddau</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>Newidiwyd %1 eitem</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>Newidiwyd %1 eitem</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 methiant</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 methiant</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>Roedd gan %1 eitem y priodoledd hwn eisoes.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>Roedd gan %1 eitem y priodoledd hwn eisoes.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>Gadawyd %1 dolen symbolaidd fel y mae (ni ddilynir dolenni byth).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>Gadawyd %1 dolen symbolaidd fel y maent (ni ddilynir dolenni byth).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Ni aethpwyd i mewn i %1 ffolder (pwynt gosod arall neu'n ddyfnach na %2 lefel).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Ni aethpwyd i mewn i %1 ffolder (pwynt gosod arall neu'n ddyfnach na %2 lefel).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Diddymwyd y gweithrediad. Mae'r eitemau a brosesdwyd eisoes yn aros wedi'u newid; ni chaiff y newidiadau eu dadwneud.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Ni ellid newid rhai eitemau. Mae'r lleill yn aros wedi'u newid; ni chaiff y newidiadau eu dadwneud.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… a %1 arall nad yw wedi'i restru.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… a %1 arall nad ydynt wedi'u rhestru.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Methiannau:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Ffolderi na aethpwyd i mewn iddynt:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Yn diddymu…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>pwynt gosod arall (heb fynd i mewn)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>yn ddyfnach na %1 lefel (heb fynd i mewn)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>nid yw /proc wedi'i osod (mae ei angen i newid y ffeil heb ddilyn dolenni symbolaidd)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>derbyniodd system y ffeiliau'r newid ond ni weithredodd ef (cyffredin ar vfat, ntfs a rhai mowntiau FUSE)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>methwyd agor y ffolder: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>methwyd darllen y ffolder: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>ni ellir newid caniatâd (dolen symbolaidd)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Cadarnhau Newidiadau Priodoleddau</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>gosod darllen yn unig</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>clirio darllen yn unig</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Rydych wedi dewis gwneud y newidiadau priodoleddau canlynol:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Ydych chi am weithredu'r newid hwn i'r ffolder hon yn unig, neu i bob is-ffolder a ffeil hefyd?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Gweithredu'r newidiadau i'r ffolder hon yn unig</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Gweithredu'r newidiadau i'r ffolder hon, is-ffolderi a ffeiliau</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Copïo yma</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Symud yma</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Creu &amp;llwybrau byr yma</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;Diddymu</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Cau'r tab</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Cau tabiau eraill</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Cau tabiau i'r dde</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Dyblygu'r tab</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Agor gyda</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Manylion</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Eiconau mawr</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Tab newydd</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Lleihau</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Mwyhau</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Cau</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Adfer</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>ffolder data</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Diddymwyd y llwytho i lawr.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Methwyd cyrraedd y rhyngrwyd. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Cymerodd y llwytho i lawr ormod o amser a chafodd ei atal.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Nid yw'r ffeil %1 yn y gadwrfa mwyach. Mae'r gadwrfa'n perthyn i drydydd parti ac efallai ei bod wedi'i newid neu ei thynnu.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Atebodd y gweinydd â gwall (%1) wrth lwytho %2 i lawr.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Nid yw'r cyfeiriad llwytho i lawr ar y rhestr a ganiateir ac fe'i gwrthodwyd.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Ceisiodd y gweinydd ailgyfeirio'r llwytho i lawr i gyfeiriad arall. Er diogelwch, gwrthodwyd hyn.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Mae'r ffeil %1 yn fwy na'r terfyn a ganiateir ac fe'i gwrthodwyd.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Nid yw'r ffeil %1 yn eicon dilys (.ico) ac fe'i gwrthodwyd.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Nid yw'r ffeil %1 yn cyfateb i'r dilysiad (sha256) sydd wedi'i bennu yn y rhaglen hon ac fe'i gwrthodwyd.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Methwyd ysgrifennu'r eiconau i'ch ffolder data.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Mae rhestr eiconau'r rhaglen hon yn annilys.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Symud i %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Copïo i %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Creu dolen yn %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Ni allwch symud na chopïo'r ffolder &quot;%1&quot; i mewn iddi'i hun nac i un o'i his-ffolderi.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Llusgo a gollwng</translation>
     </message>
 </context>
 </TS>

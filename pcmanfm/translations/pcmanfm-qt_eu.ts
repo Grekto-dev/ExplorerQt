@@ -884,7 +884,7 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation type="unfinished"></translation>
+        <translation>Ezkutuko &amp;elementuak</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1024,57 +1024,57 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Gorakorra</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Beherakorra</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Izena</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation type="unfinished"></translation>
+        <translation>Aldatze-&amp;data</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation type="unfinished"></translation>
+        <translation>Sortze-d&amp;ata</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation type="unfinished"></translation>
+        <translation>E&amp;zabatze-ordua</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Mota</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Jabea</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Taldea</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation type="unfinished"></translation>
+        <translation>Karpetak &amp;lehenengo</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation type="unfinished"></translation>
+        <translation>Ezkutukoak &amp;azkenik</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1109,12 +1109,12 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereizi &amp;maiuskulak eta minuskulak</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tamaina</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1189,12 +1189,12 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Miniaturak</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Erakutsi Miniaturak</translation>
+        <translation>Miniaturak</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1411,7 +1411,7 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Ireki &amp;Terminalean</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1488,6 +1488,10 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Tresna-barra Nagusia</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Erakutsi</translation>
     </message>
 </context>
 <context>
@@ -1590,6 +1594,14 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>Terminal-emuladorea ez dago ezarrita.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Deskargatutako Windows-eko ikonoek egiaztapena huts egin zuten eta ezabatu egin dira. Fluent gaia erabiltzen ari da.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Erabili Windows-eko ikonoak</translation>
     </message>
 </context>
 <context>
@@ -1868,6 +1880,202 @@ ezkerreko klik egiten dira, fitxategi-kudeatzaile lehenetsia ez denean ere.</tra
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Ezin izan da ZIP fitxategia sortu</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Ez da zip programa aurkitu.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Hautatu karpeta bereko tokiko elementuak.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Hautatutako izenetako bat ezin da tokiko prozesuan irudikatu.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Elementu bat badago jada %1(e)n.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Ezin izan da aldi baterako fitxategia sortu %1(e)n.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Zip programa fitxategia sortu gabe amaitu da.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Ezin izan da %1 idatzi lehendik dagoen elementu bat ordeztu gabe.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Bilatu %1(e)n</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Bidali paperontzira</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ezabatu</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Atzera</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Aurrera</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Maila bat gora</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Freskatu</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>karpeta hau</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Iragazi karpeta honetako fitxategiak</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Karpeta honetako izen bidezko iragazki lokala. Bilaketa errekurtsibo baterako, erabili Bilatu fitxategiak menu aurreratuan.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Berria</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Ebaki</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiatu</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Itsatsi</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Aldatu izena</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Partekatu</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Partekatu (ez dago eskuragarri bertsio honetan)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Ordenatu</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Ikusi</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Menu aurreratua</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Konprimitu ZIP fitxategi batean</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Ainguratu Sarbide bizkorrean</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Gehitu gogokoei</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Fitxategi-gogokoak ez daude eskuragarri oraindik.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Kopiatu bidea</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Hautatu dena</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Ez hautatu ezer</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Alderantzikatu hautapena</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Propietateak</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Aukerak</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Xehetasunak</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Erakutsi edo ezkutatu xehetasun-panela.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Helbide-barra</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ikono oso handiak</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Ikono handiak</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Ikono ertainak</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Ikono txikiak</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Zerrenda</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Lauzak</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Edukia</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Ikusi gehiago</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1900,6 +2108,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Muntatze automatikoa eta euskarrien autoexekuzioa sistemaren ardura izaten jarraitzen dute, ez aplikazio honena.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Erabili “Bai” botoi lehenetsi gisa ezabatze-berrespenetan</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Desaktibatuta (lehenespen segurua): hasierako fokua eta Sartu tekla “Ez” aukeran daude. Aktibatuta: “Bai” aukeran daude, Windows-en bezala. Esc, X eta Alt+F4-k beti “Ez” erantzuten dute.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Ikono-gaia:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hasiera</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Karpeta hau</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ botoiak, Ctrl+T-k eta fitxa-barrako klik bikoitzak zer irekitzen duten: Hasiera orria edo uneko fitxaren karpeta. Alt+Home-k beti Hasiera irekitzen du.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Ireki fitxa berriak hemen:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Gaia:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Erabili sistemaren ezarpena</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Argia</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Iluna</translation>
     </message>
 </context>
 <context>
@@ -1975,6 +2231,14 @@ They might be useful if those folders are created again.</source>
             <numerusform>%n elementu hautatu dira</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ordenagailu hau</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hasiera</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1994,12 +2258,12 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation type="unfinished"></translation>
+        <translation>Ireki fitxa berria&amp;n</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation type="unfinished"></translation>
+        <translation>Ireki leiho be&amp;rrian</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
@@ -2601,6 +2865,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>Ezin da ireki administratzaile gisa.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Fitxategi-sistemaren erroa</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ordenagailu hau</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Garbitu</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Garbitu iragazkia</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Ebaki</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiatu</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Aldatu izena</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ezabatu</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Ezkutuko goiko karpetak</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Joan bidearen amaierara</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Sortu lasterbidea</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Ezin izan da lasterbidea sortu hona: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Mahaigaina (sortu lasterbidea)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentuak</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Karpeta konprimitua</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Lasterbidea</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ireki</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Ireki hone&amp;kin</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ireki fitxa berria&amp;n</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Ireki leiho be&amp;rrian</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ireki Termina&amp;lean</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Atera &amp;guztiak…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Atera he&amp;men</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>E&amp;baki</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Kopiatu</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Itsatsi</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Ezabatu</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Berrezarri</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Aldatu &amp;izena</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Propietateak</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Berria</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Desainguratu Sarbide bizkorretik</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Ainguratu &amp;Sarbide bizkorrean</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>Edi&amp;tatu testu-editorean</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Testu-editore lehenetsian irekitzen da: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopiatu &amp;bide gisa</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;Bidali honetara</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Sortu &amp;lasterbidea</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Ordenatu honen arabera</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Erakutsi ezkutuko fitxategiak eta &amp;karpetak</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Hautatu &amp;dena</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Ikusi</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Freskatu</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Lasterbidea</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fitxategia</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 fitxategia</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Hautatu fitxategi bakar bat informazio gehiago lortzeko eta bere hodei-edukia partekatzeko.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementu</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 elementu hautatuta</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Paperontzia</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Sarea</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Fitxategiaren kokalekua</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Aldatze-data</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Mota</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Fitxategi-karpeta</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Tamaina</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Erabilitako tokia</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Toki librea</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Tamaina osoa</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Fitxategi-sistema</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Partekatu</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Xehetasunak</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Propietateak</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Partekatu (ez dago eskuragarri bertsio honetan)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Neurriak</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>bai</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>ez</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Sarrera: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] «Programa» eremua shell script bat da (/bin/sh -c): interpretatu egiten da, ez da exekutatu soilik.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] «%1» kode txertatua jasotzen du (-c, -e...) eta script gisa interpretatzen du.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Shell scripta:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Programa: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumentuak (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ %1 argumentuak %2 karaktere ditu (lerro luzea): jarraian osorik erakusten da</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Laneko karpeta: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(bistaratutako karpeta)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Terminalean: %1   Itxaron amaitu arte: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Hauentzat agertzen da: %1 · menuak: %2%3 · hautapena: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>mota guztiak</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klasikoa</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, modernoa</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>modernoa</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Hauentzat soilik: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Hauentzat inoiz ez: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Komando-lerro baliokidea: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hasiera</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt proiektu independentea da, eta ez dauka loturarik Microsoft-ekin, ez du haren babesik edo onespenik. “Windows” eta “Explorer” Microsoft Corporation-en marka erregistratuak dira, eta hemen programa honek zein itxura imitatzen duen adierazteko soilik aipatzen dira.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Ez da karpeten kudeatzaile lehenetsi gisa erregistratzen, ez du zerbitzurik instalatzen eta ez da saioarekin batera hasten.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Bertsioa</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (erabiltzen ari da)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Proiektuaren orria</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Jatorrizko proiektua</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Liburutegia</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows-en ikonoak</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows-en ikonoak ez dira ExplorerQt-en parte eta ez daude inongo paketetan. Hobespenetako “Windows” gaiak zure ordenagailura soilik deskargatzen ditu, eta onartzen duzun abisu baten ondoren bakarrik (hirugarren baten biltegiko 40 .ico fitxategi inguru). Gai horretan, deskargatu ez den guztia proiektuaren ikono propioekin marrazten da, eskuz eginak eta Windows-etik ezer kopiatu gabe; gai lehenetsiak Fluent ikonoak soilik erabiltzen ditu.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Kode honen jatorria</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt PCManFM-Qt %1-en eratorria (fork) da, LXQt proiektuko fitxategi-kudeatzailearena, eta libfm-qt liburutegi gisa erabiltzen du. PCManFM-Qt Hong Jen Yee-k (PCMan) sortu zuen eta LXQt taldeak mantentzen du, tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa eta beste askoren kodearekin: oinarrira arteko git historiak %2 egile-izen desberdin erregistratzen ditu (ikusi AUTHORS fitxategia ere).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Zenbat aldatu den (neurtuta)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Aplikazioaren kodean (pcmanfm/-ko .cpp, .h eta .ui fitxategiak; tools/origin_stats.py tresna, git blame -w -M -C, %1 commit-ean neurtuta, PCManFM-Qt %3-ren %2 commit-a oinarri hartuta): gaur %4 lerro dira, %5 fitxategitan. Horien %6 % berriak dira eta %7 % PCManFM-Qt-tik dator oraindik. Beste aldetik begiratuta, PCManFM-Qt-k oinarrian zituen %9 lerroen %8 % kodean dago oraindik.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Benetan konpilatzen denean (%1 fitxategi, %2 lerro), lerroen %3 % berria da. %4 fitxategi berri daude, erdia baino gehiago berridatzitako %5 PCManFM-Qt fitxategi, %6 kendu eta %7 ukitu gabe. Bestalde, %8 proba-fitxategi (%9 lerro) eta %10 CTest sarrera daude; PCManFM-Qt-k ez zuen proba automatikorik.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Laburbilduz: ExplorerQt-ek berridatzi duena baino kode askoz gehiago gehitu du. Metodoa eta zenbaki zehatzak docs/ORIGIN.md-n daude.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 edo berriagoa, 2.4.0 bertsioa) liburutegi gisa erabiltzen da, tokiko %1 adabakirekin eraikia (+%2 −%3 lerro):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: aurrerapen-leiho aukerakoa, ExplorerQt-ek bere kopia-leihoa erakuts dezan.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: pausa kooperatiboa tokiko fitxategi bat kopiatzean.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: fitxategi-eragiketetan datuen segurtasuna (aldi baterako fitxategi baten bidez kopiatzea, gurea ez dena ez da ezabatzen, erroreak erakusten dira).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: alboko panela ez da gehiago zintzilikatzen abioan Paperontziak erantzuten ez duenean.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: liburutegiaren datu-fitxategiak .so fitxategitik bertatik aurkitzen dira, beraz paketea mugi daiteke.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Erabilitakoak ere</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) interfazearen oinarria da. Gai lehenetsiak Fluent System Icons (MIT, Copyright Microsoft) erabiltzen ditu eta programak Selawik letra-tipoa (SIL OFL 1.1, Microsoft) txertatzen du. Orriak: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Jatorrizko proiektua:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Liburutegia:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt software librea da: birbanatu eta alda dezakezu Free Software Foundation-ek argitaratutako GNU General Public License (GPL) lizentziaren baldintzen arabera, 2. bertsioarena edo, nahi baduzu, geroagoko edozein bertsiorena (GPL-2.0-or-later), PCManFM-Qt bezala. Testua LICENSE fitxategian eta %1 helbidean dago.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Programa hau erabilgarria izango delakoan banatzen da, baina INOLAKO BERMERIK GABE; ezta MERKATURATZEKO edo HELBURU JAKIN BATERAKO EGOKITASUNAREN berme inplizitu gabe ere.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Osagaiak</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>oinarrizko kodea</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>liburutegia, tokiko adabakiekin</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>liburutegia, dinamikoki estekatua</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>gai lehenetsiaren ikonoak</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>txertatutako letra-tipoa</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>paketeko Qt-rekin dator</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Testu osoak eta hirugarrenen oharrak THIRD_PARTY_NOTICES.md fitxategian daude (paketean, /usr/share/doc/explorerqt/ azpian).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Marka erregistratuak</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe eta Fluent Microsoft Corporation-en marka edo izenak dira eta berarenak dira. ExplorerQt independentea da eta ez dauka loturarik Microsoft-ekin.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>ExplorerQt-i buruz</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt ikonoa</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>%1 bertsioa</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>%1 bertsioa (%2 commit-a)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Linux-erako jatorrizko fitxategi-kudeatzailea, Windows 11-ko Fitxategi-arakatzailearen interfazearekin, Qt Widgets-ekin eraikia.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Honi buruz</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Jatorria eta kredituak</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Lizentziak</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Aplikazioak</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Instalatutako ezein aplikaziok ez du fitxategi mota hau onartzen dutela adierazten.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Erakutsi aplikazio gehiago</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Aukeratu aplikazio bat ordenagailu honetan</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Beti</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Ezarri lehenetsi gisa</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Behin bakarrik</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Hautatu fitxategi mota honetarako aplikazio lehenetsi bat</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Hautatu %1 fitxategietarako aplikazio lehenetsi bat</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Hautatu fitxategi hauek irekitzeko aplikazio bat</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Hautatu fitxategi hau irekitzeko aplikazio bat</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Hautatu %1 fitxategi hau irekitzeko aplikazio bat</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Aukeratu aplikazio bat</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Ezin izan da aplikazio lehenetsia ezarri.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Hautatu %1 fitxategietarako aplikazio lehenetsi bat</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Fitxategi hau mota generiko batekoa da (%1): aplikazio lehenetsi bat aukeratuz gero, mota horretako fitxategi guztien aplikazioa aldatuko litzateke. Erabili “Behin bakarrik”.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>%1 motako fitxategi guztiei aplikatzen zaie</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Disko lokala</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Disko aldagarria</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD unitatea</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Sareko unitatea</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Deskonektatutako sareko unitatea</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%2tik %1 libre</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Fitxategi-sistema</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Unitatea ez dago eskuragarri jada.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Ordeztu edo saltatu fitxategiak</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Helburuan “%1” izeneko fitxategi bat dago jada</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Ordeztu helburuko fitxategia</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Saltatu fitxategi hau</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Konparatu bi fitxategien informazioa</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Izen bera duen fitxategi %1 gutxienez dago</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Izen bera duten %1 fitxategi gutxienez daude</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Helburuan izen bera duen %1 fitxategi dago</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Helburuan izen bera duten %1 fitxategi daude</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Ordeztu helburuko fitxategiak</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Saltatu fitxategi hauek</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Utzi fitxategi bakoitzerako erabakitzen</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Mota: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Tamaina: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Aldatze-data: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Saiatu berriro</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Saltatu</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Xehetasun gutxiago</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 jatorrizko karpeta</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 helburuko karpeta</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>Fitxategi-gatazka 1</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Guztira %1 fitxategi-gatazka</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Zein fitxategi gorde nahi dituzu?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Bi bertsioak hautatzen badituzu, kopiatutako fitxategiaren izenari zenbaki bat gehituko zaio.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Hemengo fitxategiak</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Hemen dauden fitxategiak</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>%1(e)ko fitxategiak</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>%1(e)n dauden fitxategiak</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Fitxategi-gatazken zerrenda</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Saltatu data eta tamaina bera duten %1 fitxategi</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Jarraitu</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Sortze-data: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Karpeta hutsa</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Elementu mota: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Mota: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Neurriak: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Tamaina: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Aldatze-data: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Karpetak: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Fitxategiak: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Itxi</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Karpeta-aukerak</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Orokorra</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Ikusi</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Bilatu</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Aplikatu</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Berrezarri lehenespenak</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Ireki Fitxategi-arakatzailea hemen:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Ireki Fitxategi-arakatzailea hemen</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Etxeko karpeta</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Windows-eko Hasiera eta Ordenagailu hau orriak ez dira abioko aukerak aplikazio honetan.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Arakatu karpetak</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Ireki karpeta bakoitza leiho berean</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Ireki karpeta bakoitza bere leihoan</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Zerrendako karpeta-elementu bat irekitzean. Helbide-barrak, alboko barrak, Ireki fitxa berrian aukerak eta testuinguru-menuko Ireki elementuak ez dute aukera hau jarraitzen.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Egin klik elementuetan honela</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Klik bakarra elementu bat irekitzeko</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Gainetik pasatzean hautatzeko atzerapena Hobespenetan ezartzen da.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Azpimarratu ikonoen izenburuak seinalatzen ditudanean</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Gainetik pasatzean hautatzea konfigura daiteke, baina izenburuak azpimarratzea ez da onartzen.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Klik bikoitza elementu bat irekitzeko</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Pribatutasuna</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Erakutsi maiz erabilitako karpetak</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Erakutsi kontuan oinarritutako gomendioak</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive eta Microsoft kontuaren gomendioak ez daude eskuragarri.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Garbitu azken fitxategiak eta bilaketak</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Garbitu</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Aplikazioaren azken fitxategiak eta bilaketak garbitzen ditu. Garbiketa Aplikatu edo Ados sakatzean berresten da; ez du sistemaren historiari eragiten.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Erakutsi elementu kopurua eta toki librea egoera-barran</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Egoera-barraren erdian, karpetako elementu kopurua eta dagoen unitateko toki librea erakusten ditu (adibidez, “9 elementu, 52,5 GB libre”). Hautatu gabe dagoenean, barrak elementu kopurua soilik erakusten du, ezkerrean. Karpeta birtualek, Ordenagailu hau bezala, ez dute toki librerik erakusten.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Erabili testuinguru-menu klasikoak
+(Windows 10 estiloa)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Pertsonalizatu…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Pertsonalizatu testuinguru-menua…
+Berrantolatu, gehitu sarrerak eta azpisarrerak zure komandoekin, esportatu eta inportatu.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Pertsonalizatu testuinguru-menua</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Eskuineko klikarekin menu klasikoa zuzenean irekitzen du, Windows 11-ko menuaren ordez. Irekitako leiho guztiei aplikatzen zaie.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Karpeta-ikuspegiak</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Aplikatu karpetei</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Berrezarri karpetak</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Ezarpen aurreratuak:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Fitxategiak eta karpetak</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Erakutsi kolorez enkriptatutako edo konprimitutako NTFS fitxategiak</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Aukera Windows-en NTFS integrazioaren mende dago.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Erakutsi sinkronizazio-hornitzaileen jakinarazpenak</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive eta Windows-eko beste hodei-hornitzaile batzuk ez daude integratuta.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Ezkutatu sistema eragilearen babestutako fitxategiak</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windows-eko sistema-fitxategien babesa ez dago hemen konfiguratuta.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Ezkutuko fitxategiak eta karpetak</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Erakutsi ezkutuko fitxategiak, karpetak eta unitateak</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Ez erakutsi ezkutuko fitxategiak, karpetak eta unitateak</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Ikuspegi pertsonalizaturik ez duten karpeten lehenespena ezartzen du.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Erakutsi beti ikonoak, inoiz ez miniaturak</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Berrezarri aurreko karpeta-leihoak saioa hastean</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Aplikazioak ez du saio-hasiera kontrolatzen; bere fitxak berriro irekitzea Hobespenetako aukera bat da.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Erakutsi Windows-eko liburutegiak</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows-eko liburutegiak ez daude eskuragarri.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Nola bilatu</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Barrako koadroak uneko karpetan soilik iragazten du izenaren arabera. Erabili Bilatu fitxategiak (Ctrl+F) bilaketa bereizi baterako.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Erabili Windows Search indizea</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Aplikazioak ez du Windows Search ez Windows-en indexatzailea erabiltzen.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Fitxategiak bilatzean (indizerik gabe)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Bilatu azpikarpetetan ere</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Sartu ezkutuko fitxategiak eta karpetak</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Bilatu fitxategi konprimituen barruan (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Bilaketak ez ditu fitxategi konprimituen barrukoak irakurtzen.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Bilatu Cortana eta OneDrive-rekin</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Bilaketak ez ditu Cortana, OneDrive edo hodeiko kontu-zerbitzuak erabiltzen.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Zain</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Ezin izan dira ezarpenak gorde. Aldaketak saio honetan soilik aplikatzen dira; egiaztatu konfigurazio-karpetaren baimenak eta saiatu berriro Aplikatu.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Ikono-gaia:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Ikono-gaia</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Fluent gaira itzultzen da eta deskargatutako Windows-eko ikonoak ezabatzen ditu.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Hobespenak</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Aplikazioaren hobespenak</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Aplikazioaren portaera, bistaratzea, erabiltzaile-interfazea, miniaturak, bolumena eta beste ezarpen aurreratuak.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Ireki Hobespenak…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Hobespenak leihoa leiho honen gainean irekitzen du. Hemen egindako aldaketak zain geratzen dira Aplikatu edo Ados sakatu arte.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Erakutsi azkenaldian erabilitako fitxategiak</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Ireki fitxa berriak hemen:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Ireki fitxa berriak hemen</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hasiera</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Karpeta hau</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ botoiak, Ctrl+T-k eta fitxa-barrako klik bikoitzak zer irekitzen duten: Hasiera orria edo uneko fitxaren karpeta. Alt+Home-k beti Hasiera irekitzen du.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Erabili uneko ikuspegia karpeta guztietan eta ahaztu karpeta bakoitzerako gogoratutako ikuspegia eta ordena. Ez ditu gordetako zutabeak ezabatzen.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Ikuspegi lehenetsia berrezartzen du eta karpeta bakoitzerako gogoratutako ikuspegia eta ordena ahazten ditu.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Gogoratu karpeta bakoitzaren ikuspegi-ezarpenak</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Aktibatuta: karpeta bakoitzean aukeratutako ikuspegia (Ikonoak, Zerrenda, Xehetasunak…) eta ordena berriro irekitzean itzultzen dira.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Karpeta berria</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Testu-dokumentu berria</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Fitxategi-karpeta</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Bai</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ez</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Aldatu izena</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Fitxategi baten luzapena aldatzen baduzu, fitxategia erabilezin bihur daiteke.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Ziur zaude aldatu nahi duzula?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Aldatu karpetaren izena</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Aldatu fitxategiaren izena</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>“%1” “%2” izenez aldatu nahi duzu?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Izen bereko karpeta bat dago jada kokaleku honetan.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Izen bereko fitxategi bat dago jada kokaleku honetan.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Berretsi karpeta ordezkatzea</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Helburu honek “%1” izeneko karpeta bat dauka jada.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Fitxategiren batek izen bera badu, ordeztu nahi dituzun galdetuko zaizu.
+
+Nahi duzu hala ere karpeta hau bateratu</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Sortze-data: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>honekin?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Saiatu berriro</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Karpeta erabiltzen ari da</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Fitxategia erabiltzen ari da</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Ekintza ezin da osatu, karpeta edo bere barruko fitxategi bat beste programa batean irekita dagoelako.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Itxi karpeta edo fitxategia eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Ekintza ezin da osatu, fitxategia beste programa batean irekita dagoelako.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Ekintza ezin da osatu, fitxategia %1(e)n irekita dagoelako.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Itxi fitxategia eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Mota: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Tamaina: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Aldatze-data: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Helburuko karpetarako sarbidea ukatu da</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Karpetarako sarbidea ukatu da</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Fitxategirako sarbidea ukatu da</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Baimena behar duzu ekintza hau egiteko</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Fitxategi-izena luzeegia da.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Ezin izan da elementua aurkitu. Egiaztatu elementuaren kokalekua eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Ez dago nahikoa disko-toki eragiketa hau osatzeko.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Ezin izan da eragiketa osatu.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Berria</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Fitxategi-izen batek ezin du ondoko karaktereetako bat ere izan:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>%1 berria</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Ez dira elementu guztiei izena aldatu (%2tik %1).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Ezin izan zaio izena aldatu: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>eta beste %1</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Saiatu gabe: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Izena aldatuta duten elementuek izen berriak mantentzen dituzte.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Transferentzia-abiaduraren grafikoa</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Pausatuta</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Abiadura: kalkulatzen…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Kopiatzen</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Mugitzen</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Estekak sortzen hona:</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Paperontzira bidaltzen</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Ezabatzen</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Berrezartzen</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Atributuak aldatzen:</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Elementuak aurkitzen</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>% 0 osatuta</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Xehetasun gehiago</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Pausatu</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Pausatu eragiketa</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Xehetasun gutxiago</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>bidali paperontzira</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>ezabatu</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>%2(e)tik %1 egiteko prestatzen</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 %3(e)tik %4(e)ra</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 %3(e)tik</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Izena: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Geratzen den denbora:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Geratzen diren elementuak: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Geratzen diren elementuak: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>% %1 osatuta</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Bertan behera uzten - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Pausatuta - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Pausatzen - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Pausatzen…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Jarraitu</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Jarraitu eragiketarekin</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Errorea</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Ezin izan da eragiketa osatu.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Fitxategia erabiltzen ari da</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Ekintza ezin da osatu, fitxategia beste programa batean irekita dagoelako.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Itxi fitxategia eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Baimena behar duzu</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Baimena behar duzu ekintza hau egiteko.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Abiadura: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Abiadura: %1 elementu/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Abiadura: %1 elementu/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementu</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 segundo</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 segundo</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 minutu</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 minutu</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 ordu</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 ordu</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 eta %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Geratzen den denbora: kalkulatzen…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Geratzen den denbora: %1 inguru</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Kargatzen…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Zerrendatu gabeko karpeta gehiago daude (%1eko muga)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Ezin izan da karpeta ireki</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Karpetak ez du erantzun (denbora-muga gainditu da)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hasiera</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ordenagailu hau</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Mahaigaina</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentuak</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Irudiak</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Bideoak</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Sarea</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Paperontzia</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Lekuak</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Gailuak eta unitateak</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Sareko kokalekuak</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ireki</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ireki fitxa &amp;berrian</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ireki leiho be&amp;rrian</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Desainguratu Sarbide bizkorretik</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Ainguratu &amp;Sarbide bizkorrean</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Deskonektatu</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Atera</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Propietateak</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Ikusi</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Ordenatu honen arabera</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Gorakorra</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Beherakorra</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>Mul&amp;tzokatu honen arabera</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Mota</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Bat ere ez)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;Freskatu</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Itsatsi</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Gehitu sareko &amp;kokaleku bat</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Karpeta hau hutsik dago.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Ez dago zure bilaketarekin bat datorren elementurik.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ikono oso handiak</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Ikono handiak</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Ikono ertainak</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Ikono txikiak</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Zerrenda</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Xehetasunak</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Lauzak</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Edukia</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Izena</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Tamaina osoa</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Toki librea</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Izena</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Aldatze-data</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Sortze-data</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Ezabatze-data</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Tamaina</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Mota</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Jabea</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Taldea</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Gorakorra</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Beherakorra</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Karpetak lehenengo</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Ezkutukoak azkenik</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Bereizi maiuskulak eta minuskulak</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Xehetasun-panela</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Ezabatu karpeta</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Ezabatu fitxategia</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Ziur zaude karpeta hau paperontzira bidali nahi duzula?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Ziur zaude fitxategi hau paperontzira bidali nahi duzula?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Ziur zaude karpeta hau betiko ezabatu nahi duzula?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Ziur zaude fitxategi hau betiko ezabatu nahi duzula?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Sortze-data: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Aldatze-data: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Mota: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Tamaina: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Jatorrizko kokalekua:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Ezabatu hainbat elementu</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Ziur zaude %1 elementu hauek paperontzira bidali nahi dituzula?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Ziur zaude %1 elementu hauek betiko ezabatu nahi dituzula?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Ziur zaude paperontziko elementu guztiak betiko ezabatu nahi dituzula?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Bai</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ez</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Ezin izan da egiaztatu karpeta hau paperontzira bidal daitekeenik. Ziur zaude betiko ezabatu nahi duzula?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Ezin izan da egiaztatu fitxategi hau paperontzira bidal daitekeenik. Ziur zaude betiko ezabatu nahi duzula?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Ezin izan da egiaztatu %1 elementu hauek paperontzira bidal daitezkeenik. Ziur zaude betiko ezabatu nahi dituzula?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Hustu paperontzia</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Karpeta hau handiegia da paperontzirako.
+
+Betiko ezabatu nahi duzu?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Fitxategi hau handiegia da paperontzirako.
+
+Betiko ezabatu nahi duzu?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>eta beste %1</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Elementua aldatu egin zen erantzun ondoren eta ez da ezabatu:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Elementuak aldatu egin ziren erantzun ondoren eta ez dira ezabatu:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ezabatu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Mahaigaina</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentuak</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Irudiak</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Bideoak</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Lokalean gordeta</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Fitxategi mota guztiak</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Irudiak</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Bideoak</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Iragazi</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Iragazi fitxategi motaren arabera</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Hasiera</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Azkenak</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Gogokoak</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Partekatuak</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Ezin da azken jarduera erakutsi</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Zure azken fitxategiak hemen agertuko dira.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Zure gogokoak hemen agertuko dira.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Oraindik ez dago partekatutako fitxategirik</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Ez dago zure bilaketarekin bat datorren elementurik.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Fitxategi-arakatzaileak baimena behar du azkenaldian erabilitako fitxategiak hemen erakusteko.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Irekitzen dituzun fitxategiak hemen agertuko dira sarbide bizkorrerako.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Hautatu fitxategi bat eta hautatu Gehitu gogokoei hemendik sartzeko.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Fitxategi bat zure kontuarekin partekatzen denean, hemendik azkar sar zaitezke.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Ireki pribatutasun-ezarpenak Karpeta-aukeretan</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Ainguratuta</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Bidea: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Ireki fitxategiaren kokalekua</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Ikusi fitxategi honen ekintza gehiago</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Ikusi</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Lauzak</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Edukia</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Ordenatu &amp;honen arabera</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Multzokatu &amp;honen arabera</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Freskatu</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Itsatsi</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ireki</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ireki fitxa &amp;berrian</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ireki leiho be&amp;rrian</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Desainguratu Sarbide bizkorretik</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Ainguratu &amp;Sarbide bizkorrean</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Kendu Sarbide bizkorretik</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopiatu &amp;bide gisa</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopiatu</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Propietateak</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Kendu &amp;gogokoetatik</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Gehitu gogokoei</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Kendu zerrendatik</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Ireki fitxategiaren &amp;kokalekua</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Sarbide bizkorra</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Izena</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Sarbide-data</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Jarduera</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Erabili Windows-eko ikonoak</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Ikonoak deskargatzen…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Ikonoak egiaztatzen eta aplikatzen…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Ikonoak deskargatzen… (%2tik %1)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent gaia erabiltzen jarraitzen du.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windows-eko ikonoak orain internetetik deskargatuko dira. Irakurri hau jarraitu aurretik.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Ikonoak Microsoft-en jabetzakoak dira. EZ dira software honen parte eta ez ditu honek banatzen.
+• Hirugarren baten biltegitik (%1, %2 bertsioa) deskargatuko dira; biltegi horrek ez du lizentziarik adierazten eta ez dauka loturarik proiektu honekin edo Microsoft-ekin.
+• Zure ardurapean erabiltzen dituzu eta erabilera pertsonalerako soilik. Egiaztatu Microsoft-en baldintzek eta zure herrialdeko legeak onartzen dutela.
+• Zuri buruz ezer ez da bidaltzen; ikono-fitxategiak soilik deskargatzen dira.
+• Edonoiz itzul zaitezke Fluent gaira eta deskargatutako ikonoak ezabatu.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Windows-eko ikonoak berretsi ondoren deskargatzen dira.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Kendu deskargatutako ikonoak</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (lehenetsia)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Deskargatu eta erabili</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Deskargatutako ikonoek egiaztapena huts egin zuten eta ezabatu egin dira (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>«%» bakartua amaieran; erabili %% hitzez hitzezko % baterako.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 ezin da hemen erabili.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 hainbat argumentutan hedatzen da eta argumentu bakar bat izan behar du.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>%1 leku-marka ezezaguna.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Leku-markak (bakoitza argumentu bereizi bihurtzen da, inoiz ez shell testua):
+  %f  lehen elementuaren bidea
+  %F  elementu guztien bideak (argumentuan bakarrik)
+  %n  lehen elementuaren izena
+  %N  elementu guztien izenak (argumentuan bakarrik)
+      (argumentuaren hasierako izen bat ./izena gisa pasatzen da, beraz inoiz ez da aukera, komando edo aukera-fitxategi gisa irakurtzen)
+  %d  bistaratutako karpeta
+  %p  lehen elementua daukan karpeta
+  %u  lehen elementuaren URLa
+  %U  elementu guztien URLak (argumentuan bakarrik)
+  %%  hitzez hitzezko %
+Karpeta-atzealdeko menuan, “elementua” karpeta bera da.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Eredu hutsa.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Eredua luzeegia da (gehienez %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Kontrol-karaktereak edo karaktere ikusezinak ez dira onartzen.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Asterisko gehiegi ereduan (gehienez %1): «*» bakoitzak izenaren bat-etortze lana biderkatzen du.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Galdera-ikur gehiegi ereduan (gehienez %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>«[...]» klase gehiegi ereduan (gehienez %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>MIME mota baliogabea (adibideak: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Programa ezin da hutsik egon.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Programak karaktere nulu bat dauka.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Programak kontrol-karaktere edo karaktere ikusezin bat dauka (adibidez, testu-norabidearena), egiten duena ezkuta dezakeena.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Shell testua luzeegia da.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Programa luzeegia da.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Programak bide absolutu bat izan behar du (/usr/bin/x) edo izena soilik (x, PATH-ean bilatzen da): «%1» bezalako bide erlatibo bat uneko karpetaren mende legoke.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Programak ezin ditu leku-markak izan (bide bat ez da inoiz exekutagarri bihurtzen); erabili %% hitzez hitzezko % baterako.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Argumentu gehiegi (gehienez %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>%1 argumentua luzeegia da.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>%1 argumentuak karaktere nulu bat dauka.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>%1 argumentuak kontrol-karaktere edo karaktere ikusezin bat dauka (adibidez, testu-norabidearena).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>%1 argumentua: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Laneko direktorio baliogabea.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Laneko direktorioa: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Laneko direktorioak bide absolutu bat izan behar du (edo %d edo %p-rekin hasi).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[terminalean] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Identifikatzaile baliogabea (erabili letrak, zifrak eta . _ : -, %1 karaktere arte).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Azpimenuek soilik dituzte umeak.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>«%1» identifikatzailea elementu estandar baterako erreserbatuta dago.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>«%1» identifikatzailea bereizle estandar baterako erreserbatuta dago.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Etiketa ezin da hutsik egon.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Etiketa luzeegia da (gehienez %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Kontrol-karaktereak edo karaktere ikusezinak (testu-norabidekoak barne) ez dira onartzen etiketan.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>«%1» etiketa menuko elementu estandar baten berdina da; aukeratu beste bat menua erabiltzen dutenak ez nahasteko.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Ikonoaren izena luzeegia da.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Erabili gaiko ikono baten izena (letrak, zifrak, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>«%1» mota ezezaguna (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>«%1» mota ez dago menu honetan.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Eredu gehiegi (gehienez %1 zerrendako).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Baimendutako tartetik kanpo.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Minimoa maximoa baino handiagoa da.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Sarrera ez litzateke ageriko menu batean ere (klasikoa/modernoa).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Azpimenuak sakonegi habiratuta daude (gehienez %1 maila).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Elementu estandarrak menuaren erro-mailan soilik egon daitezke.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>%1 bertsioa ez da oraingoa (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>«%1» elementu estandar ezezaguna.</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>«%1» elementu estandarra errepikatuta dago.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>«%1» identifikatzailea bikoiztuta dago.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Sarrera gehiegi (gehienez %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>«%1» sarrera desgaituta dago (konpondu editorean): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Fitxategia handiegia da (%1 byte; gehienez %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>JSON baliogabea (%1 posizioa): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Dokumentuak JSON objektu bat izan behar du.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Bertsiorik ez: zirriborro gisa tratatzen da (0 bertsioa).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Zenbaki oso ez-negatiboa izan behar du.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Etorkizuneko bertsioa (%1): aplikazioaren bertsio honek %2 arte ulertzen du.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>%1 bertsioko dokumentua %2 bertsiora migratu da.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>«explorerqt.context-menu» espero zen.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Derrigorrezko eremua.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Objektu bat izan behar du.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>«%1» elementu estandar ezezaguna ez ikusi egin da.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» elementu estandarra da eta erro-mailara itzuli da.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» errepikatuta zegoen; kopia ez ikusi egin da.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>«%1» identifikatzailea errepikatuta edo baliogabea zegoen; berriz sortu da.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>«%1» elementu estandarra falta zen eta bere lehenetsitako posizioan sartu da berriro.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 elementu estandar falta ziren eta bere lehenetsitako posizioan sartu dira berriro: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Ez dago elementurik hautatuta.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Elementuaren izena ez da UTF-8 baliozkoa eta ezin zaio komandoari seguru pasatu.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Elementua ez da tokiko fitxategi bat (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Elementua ez da tokiko fitxategi bat (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Elementuak ez dauka URLrik (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Uneko karpeta ezezaguna da (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Karpetaren izena ez da UTF-8 baliozkoa eta ezin zaio komandoari seguru pasatu.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Elementuetako baten izena ez da UTF-8 baliozkoa eta ezin zaio komandoari seguru pasatu.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Elementuetako bat ez da tokiko fitxategi bat (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Elementuetako batek ez dauka URLrik (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>«%1» programak bide absolutu bat izan behar du terminalean exekutatzeko.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Ez dago terminal-emulatzailerik konfiguratuta (Hobespenak &gt; Aurreratua).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal-ek komandoa testu bakar gisa soilik jasotzen du (-e), eta hori ez da segurua fitxategi-izenekin. Aukeratu beste emulatzaile bat Hobespenak &gt; Aurreratua atalean (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» ez zegoen ordenan eta amaieran gehitu da.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Sarrera pertsonalizatu batzuen iragazkiek lan gehiegi eskatzen dute hautapen honetarako; menu honetan ezkutatu dira.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Amaituta, irteera-kodea %1. Sakatu Sartu ixteko]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Gako ezezaguna.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Derrigorrezko eremua.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Kate bat izan behar du.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>true edo false izan behar du.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>0 eta %1 arteko zenbaki osoa izan behar du.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Kate-zerrenda bat izan behar du.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Zerrenda luzeegia da (gehienez %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Objektu bat izan behar du.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>«%1» testuinguru ezezaguna (erabili classic edo modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Shell-ean exekutatzen da: programaren testua /bin/sh-ek interpretatzen du.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Sarrera gehiegi (gehienez %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>«%1» mota ezezaguna (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Azpimenuak sakonegi habiratuta daude (gehienez %1 maila).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Zerrenda bat izan behar du.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Pertsonalizatu testuinguru-menua</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Konfigurazio-fitxategiari buruzko abisuak</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Pertsonalizatzeko menua</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Fitxategiak, karpetak eta unitateak</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Karpeta-atzealdea</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Mugitu &amp;gora</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Sarrera posizio bat gora mugitzen du (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Mugitu &amp;behera</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Sarrera posizio bat behera mugitzen du (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;Kendu koska</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Sarrera azpimenutik ateratzen du (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Sartu koska</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Sarrera aurreko azpimenuan sartzen du (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Gehitu &amp;sarrera</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Sarrera berria komando batekin (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Gehitu &amp;azpimenua</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Azpimenu berria</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Gehitu az&amp;pisarrera</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Sarrera berria hautatutako azpimenuan</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Gehitu &amp;bereizlea</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Bereizle-lerroa</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Bikoiztu</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Sarrera pertsonalizatuaren kopia (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Kendu</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Sarrera pertsonalizatua kentzen du (Delete). Elementu estandarrak ezin dira kendu.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Desegin</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Azken aldaketa desegiten du (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Berregin</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Desegindako aldaketa berregiten du (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Menuko sarrerak</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Testuinguru-menuko sarreren zerrenda. Giltzarrapoa duten elementuak estandarrak dira eta berrantolatu soilik daitezke.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Sarrera</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Mota</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Propietateak eta aurrebista</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Propietateak</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Aurrebista honetarako</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fitxategia</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Karpeta</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Unitatea</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Hautatutako elementu kopurua</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Elementu bat</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Hainbat elementu (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Menu-estiloa</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klasikoa</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Modernoa</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Adibide-izena</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME mota adibide-izenaren luzapenetik datorkio.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Menua honentzat:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Hautapena:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Estiloa:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Adibide-&amp;izena:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Menu emaitza</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Aurrebistak benetako menuaren motor bera erabiltzen du eta elementu mota honetarako zer agertzen den erakusten du.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;Aurrebista</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Mezua</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Berrezarri &amp;lehenetsia…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Fabrikako menura itzultzen da (berrespena eskatzen du)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Inportatu…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>JSON fitxategi bat irakurtzen du. Zer inportatuko den erakusten du eta aldaketarik egin aurretik berrespena eskatzen du.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>&amp;Esportatu…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Menua JSON fitxategi batean gordetzen du</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Aplikatu</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>karpeta</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Disko lokala</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>uneko karpeta</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Etiketa</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Sarreraren testua. Erabili &amp; lasterbide-letraren aurretik.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Ikonoa</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>ikono-gaiko izena (aukerakoa)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Gaituta (menuan agertzen da)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Etiketa:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Ikonoa:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Komandoa</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>adib. /usr/bin/convert edo eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumentuak, bat lerroko</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>argumentu bat lerroko, adib.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Lerro bakoitza argumentu bat da (komatxorik gabe, shell gabe). Erabili \n lerro-jauzirako eta \\ alderantzizko barra baterako.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Leku-markak: %f %F fitxategia(k) · %n %N izena(k) · %d karpeta · %p elementuaren karpeta · %u %U URLak · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Laneko karpeta</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>hutsik = bistaratutako karpeta; bide absolutua, %d edo %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Exekutatu &amp;terminalean</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Itxaron amaitu arte eta erakutsi hutsegiteak</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Hautatu gabe dagoenean, programa abiarazi eta askatzen da (ez du blokeatzen eta ez da irteera-errorerik agertzen).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Exekutatu &amp;shell-ean (arriskutsua)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Programa eremuko testua /bin/sh script bihurtzen da; argumentuak $1, $2… gisa iristen dira (erabili &quot;$@&quot;). Ez eraiki komandoak %f erabiliz scriptaren barruan.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Abisua: shell moduan programaren testua /bin/sh-ek interpretatzen du. Fitxategiak parametro gisa iristen dira oraindik ($1, $@), inoiz ez testuaren barruan.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;grama:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;umentuak:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Laneko &amp;karpeta:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Non agertzen den</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Hauentzat soilik (izenak eta MIME motak)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>adib. *.png; *.jpg; image/*  (hutsik = guztiak)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>; bidez bereizitako ereduak. Izenak (*.png, report*) edo MIME motak (image/*, text/plain). Hainbat elementu hautatuta daudenean, guztiek bat etorri behar dute.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Hauentzat inoiz ez (izenak eta MIME motak)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>adib. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Hautatutako elementuren batek eredu hauetako batekin bat egiten badu, sarrera ez da agertzen.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Hautatutako elementuen gutxieneko kopurua</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>gutxienekorik ez</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Hautatutako elementuen gehienezko kopurua</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>gehienezkorik ez</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Menu klasikoa</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Menu modernoa</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Motak:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Hauentzat soilik:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>Ino&amp;iz ez hauentzat:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>Gutxieneko &amp;elementuak:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Gehienezko e&amp;lementuak:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Menu-estiloa:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Sarrerako arazoak</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Oraindik aplikatu gabeko aldaketak baztertu nahi dituzu?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Elementu estandarrak menuaren erro-mailan soilik egon daitezke.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Sarrera ezin da bere barruan mugitu.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Azpimenuak sakonegi habiratuta daude (gehienez %1 maila).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Sarrera berria</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Azpisarrera berria</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (kopia)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Elementu estandarrak ezin dira kendu; berrantolatu soilik daitezke.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Berrezarri lehenetsia</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Sarrera pertsonalizatu guztiak kendu eta testuinguru-menuaren fabrikako ordenara itzuli nahi duzu? Aldaketak Aplikatu ondoren soilik izango du eragina eta aurretik desegin daiteke.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Menu lehenetsia berrezarri da (aplikatu gabe oraindik).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Ezin da aplikatu: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Aplikatzea bertan behera utzi da: menu-fitxategia beste leiho edo programa batek aldatu du editore honek irakurri zuenetik.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Ezin izan da konfigurazioa gorde: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Aplikatuta. Leiho guztietako hurrengo testuinguru-menutik aurrera izango du eragina.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Testuinguru-menuaren fitxategia beste leiho edo programa batek aldatu du editore honek ireki ondoren.
+
+Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Birkargatu fitxategitik (nire aldaketak baztertzen ditu)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Gainidatzi hemen dagoenarekin</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Fitxategitik birkargatuta: editore honetatik kanpo egindako aldaketak kargatu dira eta zureak baztertu dira.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Bai</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ez</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Ezin izan da esportatu: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>%1(e)ra esportatuta</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Esportatu menua</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Zer esportatu?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Dena (estandarra + pertsonalizatua)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Sarrera pertsonalizatuak soilik</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Esportatu testuinguru-menua</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Testuinguru-menua (*.json);;Fitxategi guztiak (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Inportatu testuinguru-menua</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Ezin izan da %1 irakurri: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: fitxategia handiegia da (gehienez %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Inportazioa ukatu da</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>%1 fitxategia ez da inportatu: ez zuen baliozkotzea gainditu. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Erroreak bideka</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Inportazioa ukatu da: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Inportatuta (guztira %1 sarrera pertsonalizatu); aplikatu gabe oraindik.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Menuko elementu estandarra: berrantola daiteke, baina ezin da kendu edo aldatu.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  bereizlea  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Bereizle estandarra: mugi edo kendu daiteke.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Sarrera pertsonalizatua kentzen du (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Hautatu sarrera bat zerrendan, edo erabili Gehitu sarrera.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» testuinguru-menuko elementu estandarra da. Mugi daiteke (Mugitu gora, Mugitu behera, arrastatu), baina ezin da kendu, izena aldatu edo aldatu.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Bereizlea: sarrera-taldeen arteko lerroa. Mugi, bikoiztu edo kendu daiteke.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>Aplikatu aurretik konpondu beharreko %n arazo. Lehena: %1</numerusform><numerusform>Aplikatu aurretik konpondu beharreko %n arazo. Lehena: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>adibidea</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(sistemako beste elementu batzuk)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Ireki</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Ireki fitxa berrian</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Ireki leiho berrian</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Ainguratu Sarbide bizkorrean</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Editatu testu-editorean</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Ireki Terminalean</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Ireki honekin</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Atera guztiak…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Atera hemen</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Kopiatu bide gisa</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Sistemako beste elementu batzuk</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Bidali honetara</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Berria</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Ebaki</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiatu</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Itsatsi</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Atera</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Berrezarri</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Sortu lasterbidea</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ezabatu</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Aldatu izena</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Propietateak</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Ikusi</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Ordenatu honen arabera</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Multzokatu honen arabera</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Freskatu</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Hautatu dena</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Erakutsi ezkutuko fitxategiak</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Gehitu sareko kokalekua</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Itxi</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Lehenetsia</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Bereizlea</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>«%1» programa ez da PATH-ean aurkitu (sarrera erlatiboak, «.» edo hutsak bezalakoak, ez ikusi egiten dira).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>«%1» programa ez da bide absolutu bat; bide erlatibo bat laneko karpetaren mende legoke.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» ez dago edo ez da exekutagarria.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>«%1» sarrera estandarra ez zegoen planean eta amaierara itzuli da.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Testuinguru-menua: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>«%1» laneko karpeta ez dago.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Ezin izan da abiarazi: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Komandoa %1 kodearekin amaitu da.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Komandoa eten da.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Inportatu testuinguru-menua</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Fitxategia: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>OHARRA: fitxategi honek %n komando dakar. Menuan geratzen da eta zure baimenekin exekutatzen da abiarazten duzunean. Orain ez da ezer exekutatzen, baina inportatu fidagarriak diren pertsonen fitxategiak soilik. Egiaztatu beheko zerrenda.</numerusform><numerusform>OHARRA: fitxategi honek %n komando dakar. Menuan geratzen dira eta zure baimenekin exekutatzen dira abiarazten dituzunean. Orain ez da ezer exekutatzen, baina inportatu fidagarriak diren pertsonen fitxategiak soilik. Egiaztatu beheko zerrenda.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Inportatuko diren komandoak</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Kokalekua</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Sarrera</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Komandoa</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[ez-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[LERRO LUZEA] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Komando bakoitza osorik (ezer ez da laburtzen; nabarmenduta: ASCII ez diren karaktereak, lerro-jauziak eta ihesak, lerro luzeak):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Komandoak osorik</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Ulertzen dut komando hauek exekutatu daitezkeela eta inportatu nahi ditut</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Nola inportatu</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Bateratu</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Fitxategiko sarrera pertsonalizatuak lehendik daudenei gehitzen dizkie. Elementu estandarren ordena bere horretan geratzen da.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Ordeztu</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Fitxategiko ordena eta sarrerak erabiltzen ditu. Elementu estandarrak menuan geratzen dira: ez dira inoiz desagertzen.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Inportatu</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 komando, %2 azpimenu, %3 bereizle propio; %4 elementu estandarren posizioa.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 komandok shell-a erabiltzen dute.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Fitxategia esteka sinbolikoa da eta ez da erabiltzen (ezta aldatzen ere); jarri fitxategi arrunt bat hemen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Ezin izan da fitxategia irakurri: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Bidea ez da fitxategi arrunta (karpeta, hodia edo gailua) eta ez da erabiltzen.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Fitxategia beste erabiltzaile batena da (uid %1) eta ez da erabiltzen, ezta administratzaileak ere.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Fitxategia beste erabiltzaileek alda dezakete eta ezin izan da mugatu (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Fitxategiaren karpeta beste erabiltzaileek alda dezakete eta ezin izan da mugatu.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Ezin izan da testuinguru-menuaren pertsonalizazio-fitxategia erabili; menu lehenetsia erabiltzen ari da. Fitxategia gorde da berreskura dezazun: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Fitxategia handiegia da.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Bide hutsa.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Ezin izan da konfigurazio-karpeta sortu.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Konfigurazio-fitxategia esteka sinbolikoa da; kendu edo ordeztu fitxategi arrunt batekin aplikatzeko.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Konfigurazio-fitxategiaren bidea ez da fitxategi arrunta; kendu aplikatzeko.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Ezin izan da uneko fitxategia irakurri babeskopiarako: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Ezin izan da uneko fitxategiaren babeskopia sortu: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Nabigazio-panela</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Ainguratutako lekuak, Ordenagailu hau eta Sarea</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hasiera</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Paperontzia</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ordenagailu hau</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Sarea</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Mahaigaina</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentuak</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Irudiak</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Bideoak</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementu</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>Elementu 1 hautatuta</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 elementu hautatuta</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 libre</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Tolestu</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Zabaldu</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Ireki &amp;prozesu berrian</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ireki fitxa &amp;berrian</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ireki leiho be&amp;rrian</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Ainguratu uneko karpeta Sarbide bizkorrean</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Desainguratu Sarbide bizkorretik</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Ainguratu Sarbide bizkorrean</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Ainguratu &amp;Sarbide bizkorrean</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;Kendu Sarbide bizkorretik</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ireki &amp;Terminalean</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Ireki Power&amp;Shell leihoa hemen</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Aztertu Microsoft Defender-ekin...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Aktibatu BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Eman &amp;sarbidea hona</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Berrezarri aurreko &amp;bertsioak</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Sartu liburutegian</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Ainguratu &amp;Hasieran</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Kopiatu &amp;bide gisa</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;Bidali honetara</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>E&amp;baki</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopiatu</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Ezabatu</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Aldatu &amp;izena</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Berria</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Propietateak</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Formateatu...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Atera</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Deskonektatu</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;Kudeatu</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Mapeatu sareko &amp;unitatea...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Deskonektatu sareko uni&amp;tatea...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Gehitu sareko &amp;kokaleku bat</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Hustu &amp;paperontzia</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Berrezarri liburutegi lehenetsiak</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Ez erakutsi nabigazio-panelean</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Erakutsi &amp;liburutegiak</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Zabaldu karpeta &amp;guztiak</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Zabaldu uneko &amp;karpetara</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Karpeta</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Muntatu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Fitxategi-arakatzailea</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows-ek ezin du “%1” aurkitu. Egiaztatu ortografia eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Une honetan ez daukazu karpeta honetara sartzeko baimenik.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Egin klik Jarraitu aukeran karpeta honetarako sarbidea betiko lortzeko.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Jarraitu</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Sare-errorea</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows-ek ezin du %1 atzitu</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Egiaztatu izenaren ortografia. Bestela, sarearekin arazo bat egon daiteke. Sare-arazoak identifikatzen eta konpontzen saiatzeko, egin klik Diagnostikatu aukeran.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Errore-kodea: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Ezin izan da sare-izena aurkitu.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Ezin izan da sare-bidea aurkitu.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnostikatu</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Karpeta erabiltzen ari da</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Ekintza ezin da osatu, karpeta edo bere barruko fitxategi bat beste programa batean irekita dagoelako.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Itxi karpeta edo fitxategia eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Saiatu berriro</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Arazoa USB biltegiratze masiboko gailua ateratzean</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Gailua erabiltzen ari da. Itxi gailua erabil dezaketen programa, leiho edo beste fitxa guztiak eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Kokalekua ez dago eskuragarri</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 ez dago eskuragarri.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows-ek ezin du “%1” atzitu.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Ikusi xehetasunak</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Ezkutatu xehetasunak</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Ezin izan da elementuaren informazioa irakurri.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Esteka sinbolikoak ez dauka baimen propiorik: ireki helburuko fitxategiaren propietateak.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Karpetak ez dira programa gisa exekutatzen. Karpeta baterako, sistemaren exekuzio-baimena hara sartzeko aukera da (Editatu…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Fitxategi arruntak soilik exekuta daitezke programa gisa.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Elementu honen fitxategi-sistema irakurtzeko soilik da.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Jabeak edo administratzaile batek soilik alda ditzake baimenak.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>esteka sinbolikoa da; baimena helburuko fitxategiarena da</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>ez da fitxategi arrunta</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>fitxategi-sistemak aldaketa onartu zuen baina ez zuen exekuzio-baimena aplikatu (ohikoa vfat, ntfs eta FUSE fitxategi-sistema batzuetan, fitxategi guztientzat modu finko bat dutenak)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>ezin izan da baimena aldatu: /proc ez dago muntatuta (beharrezkoa da fitxategia aldatzeko esteka sinbolikoei jarraitu gabe)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Fitxategi-izena ezin da hutsik egon edo “/” izan.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>“%1” izeneko elementu bat badago jada karpeta honetan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Ezin izan zaio izena aldatu: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Bai</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ez</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Propietateak</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiatu</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Fitxategi-karpeta</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fitxategia</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Fitxategi mota:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Honekin irekitzen da:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Diskoko tamaina:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Aldatua:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Atzitua:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Sortua:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Atributuak:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Dauka:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Itxi</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementu</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 propietateak</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Orokorra</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Segurtasuna</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Xehetasunak</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Aplikatu</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Mota:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Aldatu…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Kokalekua:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Tamaina:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Irakurtzeko soilik</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Ezkutua</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linux-en, elementu bat ezkutatzea bere izenaren araberakoa da (puntuz hasten dena). Aldatu elementuaren izena hori aldatzeko.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>%1 motako guztiak</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Hainbat mota</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>%1(e)n dauden guztiak</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Hainbat kokaleku</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Kalkulatzen…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Atributuak tokiko elementuetan soilik alda daitezke.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 fitxategi</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 fitxategi</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 karpeta</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 karpeta</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(aplikaziorik ez)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Exekutatu</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Onartu fitxategia programa gisa exekutatzea</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Hautatutako elementuetako ezerk ez du onartzen programa gisa exekutatzeko aukera aldatzea.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Hautatuta: jabeak, taldeak eta fitxategia irakur dezaketen besteek ere exekutatu ahal izango dute. Hautatu gabe: inork ezin izango du exekutatu.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Elementuek egoera desberdinak dituzte: ez da ezer aldatzen hautatu edo hautapena kendu arte.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%2 elementuetatik %1 ez dira aldatuko (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Hainbat elementu hautatuta: jabearen, taldearen eta besteen baimenak elementuz elementu editatzen dira. Beheko aukera hautapeneko fitxategi arrunt guztiei aplikatzen zaie.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Objektuaren izena:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Talde- edo erabiltzaile-izenak:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (jabea)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (taldea)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Besteak</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Editatu…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Baimenak aldatzeko, egin klik Editatu aukeran.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Baimenak honentzat
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Baimendu</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Ukatu</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Goiko baimenak fitxategi-sistemaren sarbide-bitak dira (jabea, taldea eta besteak). “Ukatu” esan nahi du bita ez dagoela ezarrita.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Irakurri</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Idatzi</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Sartu karpetan (exekutatu)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Exekutatu</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Jabea</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Taldea</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Aldatu baimenak</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>“%1”-(r)en baimenak %2tik %3ra aldatu nahi dituzu?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Propietatea</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Balioa</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Deskribapena</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Izenburua</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Gaia</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Balorazioa</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Etiketak</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Iruzkinak</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Irudia</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Neurriak</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Zabalera</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Altuera</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Bereizmen horizontala</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Bereizmen bertikala</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bit-sakonera</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Izena</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Elementu mota</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Karpeta-bidea</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Sortze-data</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Aldatze-data</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Sarbide-data</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Tamaina</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Atributuak</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Jabea</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>%1 elementuaren baimenak</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Atributuak aplikatzen</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Elementuak zenbatzen…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Bertan behera uzten baduzu, jada aldatutakoa aldatuta geratzen da: aldaketak ez dira desegiten.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 elementu aurkitu da</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 elementu aurkitu dira</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>Elementu 1etik 1</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%2 elementutik %1</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Irakurtzeko soilik ezartzen…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Irakurtzeko soilik ezarpena kentzen…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Eragiketa bertan behera utzi da</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Atributuak hutsegiteekin aplikatu dira</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Atributuak aplikatu dira</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 elementu aldatu da</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 elementu aldatu dira</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 hutsegite</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 hutsegite</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 elementuk atributu hau zuen jada.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 elementuk atributu hau zuten jada.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 esteka sinbolikoa bere horretan utzi da (estekei ez zaie inoiz jarraitzen).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 esteka sinbolikoak bere horretan utzi dira (estekei ez zaie inoiz jarraitzen).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 karpetan ez da sartu (beste muntatze-puntu bat edo %2 maila baino sakonagoa).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 karpetatan ez da sartu (beste muntatze-puntu bat edo %2 maila baino sakonagoa).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Eragiketa bertan behera utzi da. Prozesatutako elementuak aldatuta geratzen dira; aldaketak ez dira desegiten.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Elementu batzuk ezin izan dira aldatu. Besteak aldatuta geratzen dira; aldaketak ez dira desegiten.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… eta zerrendatu gabeko beste %1.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… eta zerrendatu gabeko beste %1.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Hutsegiteak:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Sartu ez zen karpetak:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Bertan behera uzten…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>beste muntatze-puntu bat (ez da sartu)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>%1 maila baino sakonagoa (ez da sartu)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc ez dago muntatuta (beharrezkoa da fitxategia aldatzeko esteka sinbolikoei jarraitu gabe)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>fitxategi-sistemak aldaketa onartu zuen baina ez zuen aplikatu (ohikoa vfat, ntfs eta FUSE muntaketa batzuetan)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>ezin izan da karpeta ireki: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>ezin izan da karpeta irakurri: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>baimenak ezin dira aldatu (esteka sinbolikoa)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Berretsi atributu-aldaketak</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>ezarri irakurtzeko soilik</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>kendu irakurtzeko soilik</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Atributu-aldaketa hauek egitea aukeratu duzu:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Aldaketa hau karpeta honi soilik aplikatu nahi diozu, ala azpikarpeta eta fitxategi guztiei ere?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Aplikatu aldaketak karpeta honi soilik</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Aplikatu aldaketak karpeta honi, azpikarpetei eta fitxategiei</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Kopiatu hona</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Mugitu hona</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Sortu &amp;lasterbideak hemen</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;Utzi</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Itxi fitxa</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Itxi beste fitxak</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Itxi eskuineko fitxak</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Bikoiztu fitxa</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Ireki honekin</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Xehetasunak</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Ikono handiak</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Fitxa berria</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Minimizatu</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Maximizatu</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Itxi</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Berrezarri</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>datu-karpeta</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Deskarga bertan behera utzi da.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Ezin izan da internetera iritsi. Egiaztatu konexioa eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Deskargak denbora gehiegi behar izan zuen eta geldiarazi egin da.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>%1 fitxategia ez dago jada biltegian. Biltegia hirugarren batena da eta aldatu edo kendu egin daiteke.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Zerbitzariak errore batekin erantzun du (%1) %2 deskargatzean.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Deskarga-helbidea ez dago baimendutako zerrendan eta ukatu egin da.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Zerbitzariak deskarga beste helbide batera birbideratzen saiatu da. Segurtasunagatik, ukatu egin da.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>%1 fitxategia baimendutako muga baino handiagoa da eta ukatu egin da.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>%1 fitxategia ez da baliozko ikono bat (.ico) eta ukatu egin da.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>%1 fitxategia ez dator bat programa honetan finkatutako egiaztapenarekin (sha256) eta ukatu egin da.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Ezin izan dira ikonoak zure datu-karpetan idatzi.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Programa honen ikono-zerrenda baliogabea da.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Mugitu %1(e)ra</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Kopiatu %1(e)ra</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Sortu esteka %1(e)n</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Ezin duzu “%1” karpeta bere barruan edo bere azpikarpetetako batean mugitu edo kopiatu.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Arrastatu eta jaregin</translation>
     </message>
 </context>
 </TS>

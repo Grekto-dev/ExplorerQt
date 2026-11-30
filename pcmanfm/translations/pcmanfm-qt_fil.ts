@@ -894,7 +894,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>Ipakita ang Nakatago</translation>
+        <translation>Mga nakatagong &amp;item</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1034,57 +1034,57 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation>Paakyat</translation>
+        <translation>&amp;Pataas</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation>Pababa</translation>
+        <translation>&amp;Pababa</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>Ayon sa Pangalan ng File</translation>
+        <translation>&amp;Pangalan</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>Ayon sa Oras ng Pagbago</translation>
+        <translation>Petsa ng pag&amp;babago</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation type="unfinished"></translation>
+        <translation>Petsa ng pag&amp;kakagawa</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>Ayon sa Oras &amp;ng Pagbura</translation>
+        <translation>Oras ng pag&amp;tanggal</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>Ayon sa &amp;Uri ng File</translation>
+        <translation>&amp;Uri</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>Ay&amp;on sa May-ari</translation>
+        <translation>&amp;May-ari</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>Ayon sa Grupo</translation>
+        <translation>&amp;Grupo</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>Mauna ang &amp;Folder</translation>
+        <translation>Mga folder mun&amp;a</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga nakatago sa &amp;huli</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1124,7 +1124,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>Ayon &amp;sa Laki ng File</translation>
+        <translation>&amp;Laki</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1199,12 +1199,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>Ipakita ang mga Thumb&amp;nail</translation>
+        <translation>Mga &amp;thumbnail</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Ipakita ang mga Thumbnail</translation>
+        <translation>Mga thumbnail</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1421,7 +1421,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Buksan sa &amp;Terminal</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1498,6 +1498,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Ipakita</translation>
     </message>
 </context>
 <context>
@@ -1600,6 +1604,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Nabigo sa beripikasyon ang mga na-download na icon ng Windows at binura ang mga ito. Ginagamit ang temang Fluent.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Gamitin ang mga icon ng Windows</translation>
     </message>
 </context>
 <context>
@@ -1878,6 +1890,198 @@ are left clicked, even when it is not the default file manager.</source>
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Hindi nagawa ang ZIP file</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Hindi nahanap ang programang zip.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Pumili ng mga lokal na item mula sa parehong folder.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Hindi mailarawan sa lokal na proseso ang isa sa mga napiling pangalan.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>May item nang umiiral sa %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Hindi makagawa ng pansamantalang file sa %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Natapos ang programang zip nang hindi gumagawa ng file.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Hindi maisulat ang %1 nang hindi pinapalitan ang umiiral na item.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Hanapin sa %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Ilipat sa Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Tanggalin</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Bumalik</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Pasulong</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Pataas nang isang antas</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>I-refresh</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>folder na ito</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>I-filter ang mga file sa folder na ito</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Lokal na filter ayon sa pangalan sa folder na ito. Para sa recursive na paghahanap, gamitin ang Maghanap ng mga file sa advanced na menu.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Bago</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>I-cut</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyahin</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>I-paste</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Palitan ang pangalan</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Ibahagi</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Ibahagi (hindi available sa bersyong ito)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>I-uri</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Tingnan</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Advanced na menu</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>I-compress sa ZIP file</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>I-pin sa Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Idagdag sa mga paborito</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Hindi pa available ang mga paborito ng file.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Kopyahin ang path</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Piliin lahat</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Huwag piliin ang lahat</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Baliktarin ang pagpili</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Mga Property</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Mga Opsyon</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Mga Detalye</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Ipakita o itago ang pane ng mga detalye.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Napakalalaking icon</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Malalaking icon</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Katamtamang icon</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Maliliit na icon</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Listahan</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Mga Tile</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Nilalaman</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Tingnan ang higit pa</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1910,6 +2114,50 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Ang awtomatikong pag-mount at media autorun ay nananatiling responsibilidad ng system, hindi ng application na ito.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Gamitin ang “Oo” bilang default na button sa mga kumpirmasyon ng pagtanggal</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Naka-off (ang ligtas na default): ang unang focus at ang Enter key ay nasa “Hindi”. Naka-on: nasa “Oo” ang mga ito, tulad sa Windows. Palaging sumasagot ng “Hindi” ang Esc, ang X at Alt+F4.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Tema ng icon:</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Folder na ito</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Ang binubuksan ng button na +, Ctrl+T at double-click sa tab strip: ang pahinang Home o ang folder ng kasalukuyang tab. Palaging binubuksan ng Alt+Home ang Home.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Magbukas ng mga bagong tab sa:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Gamitin ang setting ng system</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Maliwanag</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Madilim</translation>
     </message>
 </context>
 <context>
@@ -2004,18 +2252,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation type="unfinished"></translation>
+        <translation>Buksan sa bagong ta&amp;b</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation type="unfinished"></translation>
+        <translation>Buksan sa bagong &amp;window</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Buksan sa Termina&amp;l</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2610,6 +2858,4416 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Root ng file system</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>I-clear</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>I-clear ang filter</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>I-cut</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyahin</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Palitan ang pangalan</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Tanggalin</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Mga nakatagong parent folder</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Mag-scroll sa dulo ng path</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Gumawa ng shortcut</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Hindi nagawa ang shortcut papunta sa: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Desktop (gumawa ng shortcut)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Mga Dokumento</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Naka-compress na folder</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Buksan</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Buksan ga&amp;mit ang</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Buksan sa bagong ta&amp;b</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Buksan sa bagong &amp;window</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Buksan sa Termina&amp;l</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>I-e&amp;xtract Lahat…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>I-extract d&amp;ito</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>I-&amp;cut</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Kopyahin</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>I-&amp;paste</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Tanggalin</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Ibalik</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Palitan ang pa&amp;ngalan</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>Mga P&amp;roperty</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Bago</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;I-unpin mula sa Mabilis na access</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>I-pin sa &amp;Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>I-&amp;edit sa text editor</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Binubuksan sa default na text editor: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopyahin bilang &amp;path</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>Ipa&amp;dala sa</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Gumawa ng &amp;shortcut</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>I-&amp;uri ayon sa</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Ipakita ang mga nakatagong file at fol&amp;der</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Piliin &amp;lahat</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Tingnan</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>I-re&amp;fresh</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Pumili ng isang file para makakuha ng higit pang impormasyon at ibahagi ang nilalaman nitong nasa cloud.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 item ang napili</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Lokasyon ng file</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Petsa ng pagbabago</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Uri</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Laki</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Gamit na espasyo</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Libreng espasyo</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Kabuuang laki</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Ibahagi</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Mga Detalye</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Mga Property</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Ibahagi (hindi available sa bersyong ito)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Mga dimensyon</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>oo</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>hindi</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] ang field na «Programa» ay isang shell script (/bin/sh -c): binibigyang-kahulugan ito, hindi lang pinapatakbo.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] tumatanggap ang «%1» ng naka-embed na code (-c, -e...) at binibigyang-kahulugan ito bilang script.
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Programa: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Mga argument (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ ang argument %1 ay may %2 character (mahabang linya): ipinapakita nang buo sa ibaba</translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(ang ipinapakitang folder)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Sa terminal: %1   Hintaying matapos: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Lumalabas para sa: %1 · mga menu: %2%3 · pinili: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>lahat ng uri</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klasiko</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, moderno</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>moderno</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Para lang sa: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Hindi kailanman para sa: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Katumbas na command line: </translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>Ang ExplorerQt ay isang independiyenteng proyekto, walang kaugnayan sa, o pag-sponsor o pag-endorso ng, Microsoft. Ang “Windows” at “Explorer” ay mga trademark ng Microsoft Corporation, na binanggit dito para lang sabihin kung aling hitsura ang ginagaya ng programang ito.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Hindi nito inirerehistro ang sarili bilang default na tagapangasiwa ng folder, hindi ito nag-i-install ng mga serbisyo, at hindi ito nagsisimula kasabay ng iyong session.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Bersyon</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (ginagamit)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Pahina ng proyekto</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Orihinal na proyekto</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Mga icon ng Windows</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Ang mga icon ng Windows ay hindi bahagi ng ExplorerQt at wala sa anumang package. Ang temang “Windows” sa Mga Kagustuhan ay dina-download ang mga ito sa iyong computer lang at pagkatapos lang ng abisong tinatanggap mo (humigit-kumulang 40 .ico file mula sa repository ng third party). Sa temang iyon, ang hindi na-download ay iginuguhit gamit ang sariling mga icon ng proyekto, na ginawa nang mano-mano nang walang kinopya mula sa Windows; ang default na tema ay mga icon ng Fluent lang ang ginagamit.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Saan galing ang code na ito</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>Ang ExplorerQt ay isang hango (fork) ng PCManFM-Qt %1, ang file manager ng proyektong LXQt, at ginagamit ang libfm-qt bilang library. Ang PCManFM-Qt ay nilikha ni Hong Jen Yee (PCMan) at pinapanatili ng pangkat ng LXQt, na may code mula kina tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa at marami pang ibang tao: ang kasaysayan ng git hanggang sa batayan ay nagtatala ng %2 magkakaibang pangalan ng may-akda (tingnan din ang file na AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Gaano karami ang nabago (sinukat)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Sa code ng application (ang mga file na .cpp, .h at .ui ng pcmanfm/; tool na tools/origin_stats.py, git blame -w -M -C, sinukat sa commit %1 na may commit %2 ng PCManFM-Qt %3 bilang batayan): ngayon ay %4 na linya sa %5 file. %6 % nito ay bago at %7 % ay galing pa rin sa PCManFM-Qt. Sa kabilang panig, %8 % ng %9 na linyang mayroon ang PCManFM-Qt sa batayan ay nasa code pa rin.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Sa aktuwal na kino-compile (%1 file, %2 linya), %3 % ng mga linya ay bago. Mayroong %4 na bagong file, %5 file ng PCManFM-Qt na isinulat muli nang higit sa kalahati, %6 na inalis at %7 na hindi ginalaw. Mayroon ding %8 test file (%9 linya) at %10 entry ng CTest; walang awtomatikong pagsubok ang PCManFM-Qt.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Sa madaling sabi: mas maraming code ang idinagdag ng ExplorerQt kaysa sa isinulat nitong muli. Ang paraan at ang eksaktong bilang ay nasa docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>Ginagamit ang libfm-qt (LXQt, LGPL-2.1 o mas bago, bersyon 2.4.0) bilang library, na ibinuo kasama ng %1 lokal na patch (+%2 −%3 linya):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: opsyonal na window ng progreso, para maipakita ng ExplorerQt ang sarili nitong window ng pagkopya.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: kooperatibong pag-pause habang kinokopya ang lokal na file.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: kaligtasan ng data sa mga operasyon sa file (pagkopya sa pamamagitan ng pansamantalang file, walang buburahing hindi atin, ipinapakita ang mga error).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: hindi na nagha-hang ang side pane sa pagsisimula kapag hindi sumasagot ang Recycle Bin.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: nahahanap ang mga data file ng library mula sa mismong .so file, kaya maaaring ilipat ang package.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Ginagamit din</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Ang Qt 6 (LGPL-3.0) ang batayan ng interface. Ang default na tema ay gumagamit ng Fluent System Icons (MIT, Copyright Microsoft) at isinasama ng programa ang font na Selawik (SIL OFL 1.1, Microsoft). Mga pahina: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Orihinal na proyekto:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>Ang ExplorerQt ay libreng software: maaari mo itong ipamahagi muli at baguhin sa ilalim ng mga tuntunin ng GNU General Public License (GPL) na inilathala ng Free Software Foundation, bersyon 2 o, ayon sa iyong pagpili, anumang mas bagong bersyon (GPL-2.0-or-later), tulad ng PCManFM-Qt. Ang teksto ay nasa file na LICENSE at sa %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Ang programang ito ay ipinamamahagi sa pag-asang magiging kapaki-pakinabang ito, ngunit WALANG ANUMANG WARRANTY; kahit walang ipinahihiwatig na warranty ng MERCHANTABILITY o FITNESS FOR A PARTICULAR PURPOSE.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Mga bahagi</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>batayang code</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>library, may mga lokal na patch</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>library, dynamic na naka-link</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>mga icon ng default na tema</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>naka-embed na font</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>kasama ng Qt ng package</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Ang buong teksto at ang mga abiso ng third party ay nasa THIRD_PARTY_NOTICES.md (sa package, sa ilalim ng /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Mga trademark</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Ang Windows, Explorer, Segoe at Fluent ay mga trademark o pangalan ng Microsoft Corporation at pag-aari nito. Ang ExplorerQt ay independiyente at walang kaugnayan sa Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Tungkol sa ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Icon ng ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Bersyon %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Bersyon %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Isang native na file manager para sa Linux na may interface ng File Explorer ng Windows 11, binuo gamit ang Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Tungkol</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Pinagmulan at mga kredito</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Mga lisensya</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Mga App</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Walang naka-install na app na nagsasabing sinusuportahan nito ang uri ng file na ito.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Magpakita ng higit pang app</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Pumili ng app sa PC na ito</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Palagi</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Itakda bilang default</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Minsan lang</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Pumili ng default na app para sa uri ng file na ito</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Pumili ng default na app para sa mga %1 file</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Pumili ng app na magbubukas sa mga file na ito</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Pumili ng app na magbubukas sa file na ito</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Pumili ng app na magbubukas sa %1 file na ito</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Pumili ng app</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Hindi maitakda ang default na app.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Pumili ng default na app para sa mga %1 file</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Ang file na ito ay may pangkalahatang uri (%1): ang pagpili ng default na app ay magpapalit ng app ng bawat file ng ganoong uri. Gamitin ang “Minsan lang”.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Nalalapat sa lahat ng file na may uring %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Hindi Nakakonektang Network Drive</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 ang libre sa %2</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Hindi na available ang drive.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Palitan o Laktawan ang mga File</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>May file na nang pinangalanang “%1” sa destinasyon</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Palitan ang file sa destinasyon</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Laktawan ang file na ito</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Ihambing ang impormasyon ng dalawang file</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>May hindi bababa sa %1 file na may parehong pangalan</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>May hindi bababa sa %1 file na may parehong mga pangalan</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>May %1 file na may parehong pangalan sa destinasyon</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>May %1 file na may parehong mga pangalan sa destinasyon</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Palitan ang mga file sa destinasyon</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Laktawan ang mga file na ito</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Hayaan akong magpasya para sa bawat file</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Uri: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Laki: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Petsa ng pagbabago: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Subukan Muli</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Laktawan</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Mas kaunting detalye</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 source folder</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 destination folder</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 Salungatan sa File</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>%1 Salungatan sa File sa Kabuuan</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Aling mga file ang gusto mong panatilihin?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Kung pipiliin mo ang parehong bersyon, magdaragdag ng numero sa pangalan ng kinopyang file.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Mga file mula sa</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Mga file na nasa</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Mga file mula sa %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Mga file na nasa %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Listahan ng mga salungatan sa file</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Laktawan ang %1 file na may parehong petsa at laki</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Magpatuloy</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Petsa ng pagkakagawa: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Walang laman na folder</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Uri ng item: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Uri: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Mga dimensyon: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Laki: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Petsa ng pagbabago: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Mga folder: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Mga file: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Isara</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Mga Opsyon sa Folder</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Pangkalahatan</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Tingnan</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Hanapin</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Ilapat</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Ibalik ang mga Default</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Buksan ang File Explorer sa:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Buksan ang File Explorer sa</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Ang mga pahinang Home at This PC ng Windows ay hindi mga opsyon sa pagsisimula sa application na ito.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Mag-browse ng mga folder</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Buksan ang bawat folder sa parehong window</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Buksan ang bawat folder sa sarili nitong window</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Kapag nagbubukas ng item na folder sa listahan. Hindi sinusunod ng address bar, ng sidebar, ng Buksan sa bagong tab at ng item na Buksan ng context menu ang opsyong ito.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>I-click ang mga item sa ganitong paraan</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Isang click para magbukas ng item</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Ang pagkaantala sa pagpili kapag itinuturo ay itinatakda sa Mga Kagustuhan.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>I-underline ang mga pamagat ng icon kapag itinuturo ko ang mga ito</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Maaaring i-configure ang pagpili kapag itinuturo, ngunit hindi sinusuportahan ang pag-underline ng mga pamagat.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Double-click para magbukas ng item</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Ipakita ang madalas gamiting mga folder</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Ipakita ang mga rekomendasyong nakabatay sa account</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Hindi available ang mga rekomendasyon ng OneDrive at ng Microsoft account.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>I-clear ang mga kamakailang file at paghahanap</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>I-clear</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Kinaklear ang mga kamakailang file at paghahanap ng application. Kinukumpirma ang pag-clear kapag nag-click ka sa Ilapat o OK; hindi nito naaapektuhan ang kasaysayan ng system.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Ipakita ang bilang ng item at libreng espasyo sa status bar</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Ipinapakita, nasa gitna ng status bar, ang bilang ng mga item sa folder at ang libreng espasyo ng drive na kinaroroonan nito (halimbawa, “9 na item, 52.5 GB ang libre”). Kapag hindi naka-check, ang bar ay bilang lang ng item ang ipinapakita, sa kaliwa. Hindi nagpapakita ng libreng espasyo ang mga virtual na folder, gaya ng This PC.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Gumamit ng mga klasikong context menu
+(istilong Windows 10)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>I-customize…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>I-customize ang context menu…
+Muling ayusin, magdagdag ng mga entry at subentry gamit ang sarili mong mga command, mag-export at mag-import.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>I-customize ang context menu</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Direktang binubuksan ang klasikong menu kapag nag-right-click, sa halip na ang menu ng Windows 11. Nalalapat sa lahat ng bukas na window.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Mga view ng folder</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Ilapat sa mga Folder</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>I-reset ang mga Folder</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Mga advanced na setting:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Mga File at Folder</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Ipakita nang may kulay ang mga naka-encrypt o naka-compress na NTFS file</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Nakadepende ang opsyon sa integrasyon ng Windows NTFS.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Ipakita ang mga notification ng sync provider</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>Hindi isinama ang OneDrive at iba pang cloud provider ng Windows.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Itago ang mga protektadong file ng operating system</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Hindi kino-configure dito ang proteksyon ng mga system file ng Windows.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Mga nakatagong file at folder</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Ipakita ang mga nakatagong file at folder</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Huwag ipakita ang mga nakatagong file at folder</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Itinatakda ang default para sa mga folder na walang custom na view.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Palaging magpakita ng mga icon, huwag kailanman ng mga thumbnail</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Ibalik ang mga dating window ng folder sa pag-logon</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Hindi kinokontrol ng application ang logon; ang muling pagbubukas ng sarili nitong mga tab ay isang opsyon sa Mga Kagustuhan.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Ipakita ang mga library ng Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Hindi available ang mga library ng Windows.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Paano maghanap</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Ang kahon sa bar ay nagsasala ayon sa pangalan sa kasalukuyang folder lang. Gamitin ang Maghanap ng mga File (Ctrl+F) para sa hiwalay na paghahanap.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Gamitin ang index ng Windows Search</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Hindi ginagamit ng application ang Windows Search o ang indexer ng Windows.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Kapag naghahanap ng mga file (walang index)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Hanapin din ang mga subfolder</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Isama ang mga nakatagong file at folder</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Maghanap sa loob ng mga naka-compress na file (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Hindi binabasa ng paghahanap ang loob ng mga naka-compress na file.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Maghanap gamit ang Cortana at OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Hindi ginagamit ng paghahanap ang Cortana, OneDrive o mga serbisyo ng cloud account.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Nakabinbin</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Hindi na-save ang mga setting. Sa session na ito lang nalalapat ang mga pagbabago; tingnan ang mga pahintulot ng configuration folder at subukang muli ang Ilapat.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Tema ng icon:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Tema ng icon</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Babalik sa temang Fluent at buburahin ang mga na-download na icon ng Windows.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Mga Kagustuhan</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Mga kagustuhan ng app</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Gawi, display, user interface, thumbnail, volume at iba pang advanced na setting ng app.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Buksan ang Mga Kagustuhan…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Binubuksan ang window ng Mga Kagustuhan sa ibabaw ng isang ito. Mananatiling nakabinbin ang mga pagbabagong ginawa rito hanggang sa Ilapat o OK.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Ipakita ang mga kamakailang ginamit na file</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Magbukas ng mga bagong tab sa:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Magbukas ng mga bagong tab sa</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Folder na ito</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Ang binubuksan ng button na +, Ctrl+T at double-click sa tab strip: ang pahinang Home o ang folder ng kasalukuyang tab. Palaging binubuksan ng Alt+Home ang Home.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Gamitin ang kasalukuyang view para sa lahat ng folder at kalimutan ang view at pag-uuri na naaalala para sa bawat isa. Hindi nito binubura ang mga naka-save na column.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Ibinabalik ang default na view at kinakalimutan ang view at pag-uuri na naaalala para sa bawat folder.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Tandaan ang mga setting ng view ng bawat folder</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Naka-on: ang view (Mga Icon, Listahan, Mga Detalye…) at pag-uuri na pinili sa bawat folder ay babalik kapag muli itong binuksan.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Bagong folder</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Bagong Text Document</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Oo</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Hindi</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Palitan ang pangalan</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Kung babaguhin mo ang extension ng pangalan ng file, maaaring hindi na magamit ang file.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Sigurado ka bang gusto mo itong baguhin?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Palitan ang Pangalan ng Folder</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Palitan ang Pangalan ng File</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Gusto mo bang palitan ang pangalang “%1” ng “%2”?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>May folder nang may parehong pangalan sa lokasyong ito.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>May file nang may parehong pangalan sa lokasyong ito.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Kumpirmahin ang Pagpapalit ng Folder</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Ang destinasyong ito ay mayroon nang folder na pinangalanang '%1'.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Kung may mga file na may parehong pangalan, tatanungin ka kung gusto mong palitan ang mga ito.
+
+Gusto mo pa rin bang pagsamahin ang folder na ito</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Petsa ng pagkakagawa: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>sa isang ito?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Subukan Muli</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Ginagamit ang Folder</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Ginagamit ang File</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Hindi makukumpleto ang aksyon dahil nakabukas sa ibang programa ang folder o isang file dito.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Isara ang folder o file at subukang muli.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Hindi makukumpleto ang aksyon dahil nakabukas sa ibang programa ang file.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Hindi makukumpleto ang aksyon dahil nakabukas sa %1 ang file.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Isara ang file at subukang muli.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Uri: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Laki: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Petsa ng pagbabago: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Tinanggihan ang Access sa Destination Folder</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Tinanggihan ang Access sa Folder</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Tinanggihan ang Access sa File</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Kailangan mo ng pahintulot para isagawa ang aksyong ito</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Masyadong mahaba ang pangalan ng file.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Hindi nahanap ang item. Tingnan ang lokasyon ng item at subukang muli.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Walang sapat na espasyo sa disk para makumpleto ang operasyong ito.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Hindi makumpleto ang operasyon.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Bago</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Hindi maaaring maglaman ang pangalan ng file ng alinman sa mga sumusunod na character:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Bagong %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Hindi lahat ng item ay napalitan ng pangalan (%1 sa %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Hindi napalitan ang pangalan: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>at %1 pa</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Hindi sinubukan: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Ang mga item na napalitan na ng pangalan ay mananatili sa kanilang mga bagong pangalan.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Graph ng bilis ng paglilipat</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Naka-pause</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Bilis: kinakalkula…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Kumokopya</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Naglilipat</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Gumagawa ng mga link papunta sa</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Nagre-recycle</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Nagtatanggal</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Nagbabalik</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Binabago ang mga attribute ng</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Naghahanap ng mga item</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% kumpleto</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Higit pang detalye</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>I-pause</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>I-pause ang operasyon</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Mas kaunting detalye</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>i-recycle</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>tanggalin</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Naghahanda para %1 mula sa %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 mula sa %3 papunta sa %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 mula sa %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Pangalan: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Natitirang oras:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Mga natitirang item: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Mga natitirang item: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% kumpleto</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Kinakansela - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Naka-pause - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Pina-pause - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Pina-pause…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Ipagpatuloy</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Ipagpatuloy ang operasyon</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Hindi makumpleto ang operasyon.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Ginagamit ang File</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Hindi makukumpleto ang aksyon dahil nakabukas sa ibang programa ang file.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Isara ang file at subukang muli.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Kailangan ng pahintulot</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Kailangan mo ng pahintulot para isagawa ang aksyong ito.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Bilis: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Bilis: %1 item/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Bilis: %1 item/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 segundo</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 segundo</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 minuto</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 minuto</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 oras</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 oras</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 at %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Natitirang oras: Kinakalkula…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Natitirang oras: Humigit-kumulang %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Naglo-load…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>May iba pang folder na hindi nakalista (limitasyon na %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Hindi mabuksan ang folder</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Hindi sumagot ang folder (nag-time out)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Mga Dokumento</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Mga Larawan</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Mga Video</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Mga Lugar</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Mga device at drive</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Mga lokasyon sa network</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Buksan</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Buksan sa bagong &amp;tab</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Buksan sa bagong &amp;window</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;I-unpin mula sa Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>I-pin sa &amp;Mabilis na access</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Idiskonekta</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>I-&amp;eject</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>Mga P&amp;roperty</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Tingnan</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>I-&amp;uri ayon sa</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Pataas</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Pababa</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>I-gr&amp;oup ayon sa</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Uri</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Wala)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>I-re&amp;fresh</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>I-&amp;paste</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Magdagdag ng &amp;lokasyon sa network</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Walang laman ang folder na ito.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Walang item na tumutugma sa iyong paghahanap.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Napakalalaking icon</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Malalaking icon</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Katamtamang icon</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Maliliit na icon</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Listahan</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Mga Detalye</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Mga Tile</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Nilalaman</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Pangalan</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Kabuuang laki</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Libreng espasyo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Pangalan</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Petsa ng pagbabago</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Petsa ng pagkakagawa</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Petsa ng pagtanggal</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Laki</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Uri</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>May-ari</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupo</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Pataas</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Pababa</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Mga folder muna</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Mga nakatago sa huli</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Pane ng mga detalye</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Tanggalin ang Folder</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Tanggalin ang File</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Sigurado ka bang gusto mong ilipat ang folder na ito sa Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Sigurado ka bang gusto mong ilipat ang file na ito sa Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Sigurado ka bang gusto mong permanenteng tanggalin ang folder na ito?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Sigurado ka bang gusto mong permanenteng tanggalin ang file na ito?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Petsa ng pagkakagawa: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Petsa ng pagbabago: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Uri: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Laki: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Orihinal na lokasyon:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Tanggalin ang Maraming Item</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Sigurado ka bang gusto mong ilipat ang %1 item na ito sa Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Sigurado ka bang gusto mong permanenteng tanggalin ang %1 item na ito?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Sigurado ka bang gusto mong permanenteng tanggalin ang lahat ng item sa Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Oo</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Hindi</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Hindi ma-verify na maaaring ilipat sa Recycle Bin ang folder na ito. Sigurado ka bang gusto mo itong permanenteng tanggalin?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Hindi ma-verify na maaaring ilipat sa Recycle Bin ang file na ito. Sigurado ka bang gusto mo itong permanenteng tanggalin?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Hindi ma-verify na maaaring ilipat sa Recycle Bin ang %1 item na ito. Sigurado ka bang gusto mong permanenteng tanggalin ang mga ito?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Alisin ang Laman ng Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Masyadong malaki ang folder na ito para sa Recycle Bin.
+
+Gusto mo ba itong permanenteng tanggalin?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Masyadong malaki ang file na ito para sa Recycle Bin.
+
+Gusto mo ba itong permanenteng tanggalin?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>at %1 pa</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Nagbago ang item matapos kang sumagot at hindi ito natanggal:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Nagbago ang mga item matapos kang sumagot at hindi natanggal ang mga ito:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Tanggalin</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Documentos</source>
+        <translation>Mga Dokumento</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Mga Larawan</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Mga Video</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Naka-store nang lokal</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Lahat ng Uri ng File</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Mga Larawan</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Mga Video</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>I-filter ayon sa uri ng file</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Recentes</source>
+        <translation>Kamakailan</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Mga Paborito</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Ibinahagi</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Hindi maipakita ang kamakailang aktibidad</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Lalabas dito ang iyong mga kamakailang file.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Lalabas dito ang iyong mga paborito.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Wala pang ibinahaging file</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Walang item na tumutugma sa iyong paghahanap.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Kailangan ng File Explorer ng pahintulot para maipakita rito ang iyong mga kamakailang ginamit na file.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Lalabas dito ang mga file na bubuksan mo para sa mabilis na access.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Pumili ng file at piliin ang Idagdag sa Mga Paborito para ma-access ito rito.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Kapag may file na ibinahagi sa iyong account, mabilis mo itong maa-access dito.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Buksan ang mga setting ng privacy sa Mga Opsyon sa Folder</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Naka-pin</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Buksan ang lokasyon ng file</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Tingnan ang higit pang aksyon para sa file na ito</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Tingnan</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Mga Tile</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Nilalaman</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>I-uri a&amp;yon sa</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>I-group a&amp;yon sa</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>I-&amp;refresh</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>I-&amp;paste</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Buksan</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Buksan sa bagong &amp;tab</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Buksan sa bagong &amp;window</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;I-unpin mula sa Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>I-pin sa &amp;Mabilis na access</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Alisin sa Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopyahin bilang &amp;path</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopyahin</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>Mga P&amp;roperty</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Alisin sa &amp;Mga Paborito</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Idagdag sa Mga Paborito</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Alisin sa listahan</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Buksan ang &amp;lokasyon ng file</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Pangalan</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Petsa ng pag-access</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Aktibidad</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Gamitin ang mga icon ng Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Dina-download ang mga icon…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Bini-verify at ina-apply ang mga icon…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Dina-download ang mga icon… (%1 sa %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Ginagamit pa rin ang temang Fluent.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Ida-download na ngayon ang mga icon ng Windows mula sa internet. Basahin ito bago magpatuloy.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Ang mga icon ay pag-aari ng Microsoft. HINDI sila bahagi ng software na ito at hindi ipinamamahagi nito.
+• Ida-download ang mga ito mula sa repository ng third party (%1, bersyon %2) na walang idineklarang lisensya at walang kaugnayan sa proyektong ito o sa Microsoft.
+• Ginagamit mo ang mga ito sa sarili mong panganib at para sa personal na paggamit lang. Tiyaking pinapayagan ito ng mga tuntunin ng Microsoft at ng batas ng iyong bansa.
+• Walang anumang tungkol sa iyo ang ipinapadala; ang mga icon file lang ang dina-download.
+• Maaari kang bumalik sa temang Fluent at burahin ang mga na-download na icon anumang oras.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Ida-download ang mga icon ng Windows pagkatapos mong kumpirmahin.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Alisin ang mga na-download na icon</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;I-download at gamitin</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Nabigo sa beripikasyon ang mga na-download na icon at binura ang mga ito (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>May nag-iisang “%” sa dulo; gamitin ang %% para sa literal na %.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>Hindi magagamit ang %1 dito.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>Lumalawak ang %1 sa maraming argument at dapat ay sarili nitong argument.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Hindi kilalang placeholder na %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Mga placeholder (bawat isa ay nagiging magkakahiwalay na argument, hindi kailanman shell text):
+  %f  path ng unang item
+  %F  mga path ng lahat ng item (mag-isa sa argument)
+  %n  pangalan ng unang item
+  %N  mga pangalan ng lahat ng item (mag-isa sa argument)
+      (ang pangalan sa simula ng argument ay ipinapasa bilang ./pangalan, kaya hindi ito kailanman mababasa bilang opsyon, command o options file)
+  %d  ipinapakitang folder
+  %p  folder na naglalaman ng unang item
+  %u  URL ng unang item
+  %U  mga URL ng lahat ng item (mag-isa sa argument)
+  %%  literal na %
+Sa menu ng background ng folder, ang “item” ay ang mismong folder.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Walang laman na pattern.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Masyadong mahaba ang pattern (maximum na %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Hindi pinapayagan ang mga control o hindi nakikitang character.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Masyadong maraming asterisk sa pattern (maximum na %1): pinarami ng bawat “*” ang gawain sa pagtutugma ng pangalan.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Masyadong maraming tandang pananong sa pattern (maximum na %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Masyadong maraming klase ng “[...]” sa pattern (maximum na %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Di-wastong uri ng MIME (mga halimbawa: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Hindi maaaring walang laman ang programa.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Naglalaman ng null character ang programa.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Naglalaman ang programa ng control o hindi nakikitang character (halimbawa, isang direksyon ng teksto), na maaaring magtago ng ginagawa nito.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Masyadong mahaba ang shell text.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Masyadong mahaba ang programa.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Dapat ay absolute path ang programa (/usr/bin/x) o pangalan lang (x, hinahanap sa PATH): ang relative path tulad ng “%1” ay nakadepende sa kasalukuyang folder.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Hindi maaaring maglaman ng mga placeholder ang programa (ang path ay hindi kailanman nagiging executable); gamitin ang %% para sa literal na %.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Masyadong maraming argument (maximum na %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Masyadong mahaba ang argument na %1.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Naglalaman ng null character ang argument na %1.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Naglalaman ang argument na %1 ng control o hindi nakikitang character (halimbawa, isang direksyon ng teksto).</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Di-wastong working directory.</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Dapat ay absolute path ang working directory (o magsimula sa %d o %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[sa terminal] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Di-wastong identifier (gumamit ng mga titik, digit at . _ : -, hanggang %1 character).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Mga submenu lang ang may mga anak.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Nakareserba sa karaniwang item ang identifier na “%1”.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Nakareserba sa karaniwang separator ang identifier na “%1”.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Hindi maaaring walang laman ang label.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Masyadong mahaba ang label (maximum na %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Hindi pinapayagan sa label ang mga control o hindi nakikitang character (kasama ang mga direksyon ng teksto).</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Kapareho ng karaniwang item ng menu ang label na “%1”; pumili ng iba para hindi malito ang mga gumagamit ng menu.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Masyadong mahaba ang pangalan ng icon.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Gamitin ang pangalan ng icon ng tema (mga titik, digit, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Hindi kilalang uri na “%1” (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Wala ang uri na “%1” sa menu na ito.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Masyadong maraming pattern (maximum na %1 bawat listahan).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Wala sa pinapayagang saklaw.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Mas malaki ang minimum kaysa sa maximum.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Hindi lalabas ang entry sa alinmang menu (classic/moderno).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Masyadong malalim ang pagkaka-nest ng mga submenu (maximum na %1 antas).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Sa root level lang ng menu maaaring ilagay ang mga karaniwang item.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Hindi ang kasalukuyan ang bersyon %1 (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Hindi kilalang karaniwang item na “%1”.</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Inulit ang karaniwang item na “%1”.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Duplicate na identifier na “%1”.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Masyadong maraming entry (maximum na %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Naka-disable ang entry na “%1” (ayusin ito sa editor): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Masyadong malaki ang file (%1 byte; maximum na %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Di-wastong JSON (posisyon %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Dapat na JSON object ang dokumento.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Walang bersyon: ituturing na draft (bersyon 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Dapat ay hindi negatibong integer.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Hinaharap na bersyon (%1): naiintindihan ng bersyong ito ng application ang hanggang %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Ang dokumento ng bersyon %1 ay inilipat sa %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Inaasahan ang “explorerqt.context-menu”.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Kinakailangang field.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Dapat ay object.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Hindi pinansin ang hindi kilalang karaniwang item na “%1”.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>Ang “%1” ay isang karaniwang item at ibinalik sa root level.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>Inulit ang “%1”; hindi pinansin ang kopya.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Inulit o di-wasto ang identifier na “%1”; binago.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Nawawala ang karaniwang item na “%1” at ibinalik sa default nitong posisyon.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>Nawawala ang %1 karaniwang item at ibinalik sa default nilang posisyon: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Walang napiling item.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Hindi wastong UTF-8 ang pangalan ng item at hindi ito maipapasa nang ligtas sa command.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Hindi lokal na file ang item (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Hindi lokal na file ang item (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Walang URL ang item (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Hindi alam ang kasalukuyang folder (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Hindi wastong UTF-8 ang pangalan ng folder at hindi ito maipapasa nang ligtas sa command.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Hindi wastong UTF-8 ang pangalan ng isa sa mga item at hindi ito maipapasa nang ligtas sa command.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Hindi lokal na file ang isa sa mga item (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Walang URL ang isa sa mga item (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Dapat ay absolute path ang programang “%1” para tumakbo sa terminal.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Walang naka-configure na terminal emulator (Mga Kagustuhan &gt; Advanced).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>Tinatanggap lang ng lxterminal ang command bilang iisang teksto (-e), na hindi ligtas para sa mga pangalan ng file. Pumili ng ibang emulator sa Mga Kagustuhan &gt; Advanced (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>Wala ang “%1” sa pagkakasunod-sunod at idinagdag sa dulo.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Masyadong maraming gawain ang kailangan ng mga filter ng ilang custom na entry para sa pagpiling ito; itinago ang mga ito sa menu na ito.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Tapos na, exit code %1. Pindutin ang Enter para isara]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Hindi kilalang key.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Kinakailangang field.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Dapat ay string.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Dapat ay true o false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Dapat ay integer sa pagitan ng 0 at %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Dapat ay listahan ng mga string.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Masyadong mahaba ang listahan (maximum na %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Dapat ay object.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Hindi kilalang context na “%1” (gamitin ang classic o modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Tumatakbo sa shell: ang teksto ng programa ay binibigyang-kahulugan ng /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Masyadong maraming entry (maximum na %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Hindi kilalang uri na “%1” (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Masyadong malalim ang pagkaka-nest ng mga submenu (maximum na %1 antas).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Dapat ay listahan.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>I-customize ang context menu</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Mga babala tungkol sa configuration file</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Menu na iko-customize</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Mga file, folder at drive</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Background ng folder</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Ilipat &amp;Pataas</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Inilalagay ang entry nang isang posisyon pataas (Alt+Pataas)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Ilipat &amp;Pababa</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Inilalagay ang entry nang isang posisyon pababa (Alt+Pababa)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;Bawasan ang indent</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Inilalabas ang entry mula sa submenu (Alt+Kaliwa)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;I-indent</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Inilalagay ang entry sa loob ng nakaraang submenu (Alt+Kanan)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Magdagdag ng &amp;entry</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Bagong entry na may command (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Magdagdag ng sub&amp;menu</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Bagong submenu</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Magdagdag ng su&amp;bentry</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Bagong entry sa loob ng napiling submenu</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Magdagdag ng sepa&amp;rator</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Linya ng separator</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>I-&amp;duplicate</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Kopya ng custom na entry (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Alisin</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Inaalis ang custom na entry (Delete). Hindi maaaring alisin ang mga karaniwang item.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;I-undo</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Ina-undo ang huling pagbabago (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>I-re&amp;do</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Ire-redo ang na-undo na pagbabago (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Mga entry ng menu</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Listahan ng mga entry ng context menu. Ang mga item na may padlock ay karaniwan at maaari lang muling ayusin.</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Uri</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Mga property at preview</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Mga Property</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Preview para sa</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Bilang ng mga napiling item</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Isang item</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Ilang item (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Istilo ng menu</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klasiko</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Moderno</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Sample na pangalan</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>Ang uri ng MIME ay galing sa extension ng sample na pangalan.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Menu ng:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Pinili:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>Is&amp;tilo:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Sample na &amp;pangalan:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Resultang menu</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Ang preview ay gumagamit ng parehong engine ng totoong menu at ipinapakita kung ano ang lalabas para sa ganitong uri ng item.</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Mensahe</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Ibalik ang &amp;default…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Babalik sa menu mula sa pabrika (hihingi ng kumpirmasyon)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;I-import…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Binabasa ang isang JSON file. Ipinapakita kung ano ang ii-import at humihingi ng kumpirmasyon bago ang anumang pagbabago.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>I-e&amp;xport…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Sine-save ang menu sa isang JSON file</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Ilapat</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>kasalukuyang folder</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Teksto ng entry. Gamitin ang &amp; bago ang letra ng shortcut.</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>pangalan sa tema ng icon (opsyonal)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>Naka-&amp;enable (lumalabas sa menu)</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>hal. /usr/bin/convert o eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Mga argument, isa bawat linya</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>isang argument bawat linya, hal.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Ang bawat linya ay isang argument (walang quote, walang shell). Gamitin ang \n para sa line break at \\ para sa backslash.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Mga placeholder: %f %F file · %n %N pangalan · %d folder · %p folder ng item · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>walang laman = ang ipinapakitang folder; absolute path, %d o %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Patakbuhin sa &amp;terminal</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Hintaying matapos at ipakita ang mga pagkabigo</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Kapag hindi naka-check, sinisimulan at pinakakawalan ang programa (hindi ito nagba-block at walang lalabas na exit error).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Patakbuhin sa &amp;shell (mapanganib)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Ang teksto ng field na Programa ay nagiging /bin/sh script; ang mga argument ay dumarating bilang $1, $2… (gamitin ang &quot;$@&quot;). Huwag bumuo ng mga command gamit ang %f sa loob ng script.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Babala: sa shell mode, binibigyang-kahulugan ng /bin/sh ang teksto ng programa. Dumarating pa rin ang mga file bilang mga parameter ($1, $@), hindi kailanman sa loob ng teksto.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;grama:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Mga arg&amp;ument:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>&amp;Working folder:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Kung saan ito lumalabas</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Para lang sa (mga pangalan at uri ng MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>hal. *.png; *.jpg; image/*  (walang laman = lahat)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Mga pattern na pinaghihiwalay ng ;. Mga pangalan (*.png, report*) o mga uri ng MIME (image/*, text/plain). Kapag maraming napiling item, dapat tumugma ang lahat.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Hindi kailanman para sa (mga pangalan at uri ng MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>hal. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Kung tumutugma sa alinman sa mga pattern na ito ang anumang napiling item, hindi lalabas ang entry.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Pinakamababang bilang ng napiling item</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>walang minimum</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Pinakamataas na bilang ng napiling item</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>walang maximum</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Klasikong menu</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Modernong menu</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Mga Uri:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Para lang sa:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>Hindi ka&amp;ilanman para sa:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>M&amp;inimum na item:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Ma&amp;ximum na item:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Istilo ng menu:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Mga problema sa entry</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Itapon ang mga pagbabagong hindi pa nailalapat?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Sa root level lang ng menu maaaring ilagay ang mga karaniwang item.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Hindi maaaring ilipat ang entry sa loob ng sarili nito.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Masyadong malalim ang pagkaka-nest ng mga submenu (maximum na %1 antas).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Bagong entry</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Bagong subentry</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (kopya)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Hindi maaaring alisin ang mga karaniwang item; maaari lang muling ayusin.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Ibalik ang default</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Alisin ang lahat ng custom na entry at bumalik sa orihinal na pagkakasunod-sunod ng context menu? Magkakabisa lang ang pagbabago pagkatapos ng Ilapat, at maaari itong i-undo bago iyon.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Naibalik ang default na menu (hindi pa nailalapat).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Hindi mailapat: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Kinansela ang paglalapat: nabago ang menu file ng ibang window o programa mula nang basahin ito ng editor na ito.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Hindi na-save ang configuration: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Nailapat. Magkakabisa mula sa susunod na context menu sa lahat ng window.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Nabago ang context menu file ng ibang window o programa pagkatapos buksan ang editor na ito.
+
+Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;I-reload mula sa file (itatapon ang mga pagbabago ko)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;I-overwrite ng nandito</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Na-reload mula sa file: na-load ang mga pagbabagong ginawa sa labas ng editor na ito at itinapon ang sa iyo.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Oo</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Hindi</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Hindi na-export: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Na-export sa %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>I-export ang menu</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Ano ang ie-export?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Lahat (karaniwan + custom)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Mga custom na entry lang</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>I-export ang context menu</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Context menu (*.json);;Lahat ng file (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>I-import ang context menu</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Hindi mabasa ang %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: masyadong malaki ang file (maximum na %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Tinanggihan ang pag-import</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Hindi na-import ang file na %1: hindi ito pumasa sa validation. Walang binago.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Mga error ayon sa path</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Tinanggihan ang pag-import: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Na-import (%1 custom na entry sa kabuuan); hindi pa nailalapat.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Karaniwang item ng menu: maaari itong muling ayusin, ngunit hindi alisin o baguhin.</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Karaniwang separator: maaari itong ilipat o alisin.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Inaalis ang custom na entry (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Pumili ng entry sa listahan, o gamitin ang Magdagdag ng entry.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>Ang “%1” ay karaniwang item ng context menu. Maaari itong ilipat (Ilipat Pataas, Ilipat Pababa, i-drag), ngunit hindi maaaring alisin, palitan ng pangalan o baguhin.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Separator: isang linya sa pagitan ng mga grupo ng entry. Maaari itong ilipat, i-duplicate o alisin.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n problemang aayusin bago maglapat. Una: %1</numerusform><numerusform>%n problemang aayusin bago maglapat. Una: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>halimbawa</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(iba pang item ng system)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Buksan</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Buksan sa bagong tab</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Buksan sa bagong window</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>I-pin sa Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>I-edit sa text editor</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Buksan sa Terminal</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Buksan gamit ang</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>I-extract Lahat…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>I-extract dito</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Kopyahin bilang path</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Iba pang item ng system</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Ipadala sa</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Bago</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>I-cut</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyahin</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>I-paste</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>I-eject</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Ibalik</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Gumawa ng shortcut</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Tanggalin</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Palitan ang pangalan</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Mga Property</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Tingnan</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>I-uri ayon sa</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>I-group ayon sa</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>I-refresh</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Piliin lahat</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Ipakita ang mga nakatagong file</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Magdagdag ng lokasyon sa network</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Isara</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Hindi nahanap ang programang “%1” sa PATH (hindi pinapansin ang mga relative na entry, gaya ng “.” o walang laman).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Hindi absolute path ang programang “%1”; nakadepende sa working folder ang relative path.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>Hindi umiiral o hindi maisasagawa ang “%1”.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Wala sa plano ang karaniwang entry na “%1” at ibinalik sa dulo.</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Hindi umiiral ang working folder na “%1”.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Hindi masimulan: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Natapos ang command na may code na %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Naantala ang command.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>I-import ang context menu</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>BABALA: may dalang %n command ang file na ito. Mananatili ito sa menu at tatakbo sa iyong mga pahintulot kapag pinagana mo ito. Walang pinapatakbo ngayon, ngunit mag-import lang ng mga file mula sa mga taong pinagkakatiwalaan mo. Tingnan ang listahan sa ibaba.</numerusform><numerusform>BABALA: may dalang %n command ang file na ito. Mananatili ang mga ito sa menu at tatakbo sa iyong mga pahintulot kapag pinagana mo ang mga ito. Walang pinapatakbo ngayon, ngunit mag-import lang ng mga file mula sa mga taong pinagkakatiwalaan mo. Tingnan ang listahan sa ibaba.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Mga command na ii-import</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lokasyon</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[HINDI-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[MAHABANG LINYA] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Bawat command nang buo (walang dinaglat; naka-highlight: mga character na hindi ASCII, mga line break at escape, mahahabang linya):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Mga command nang buo</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Naiintindihan kong maaaring patakbuhin ang mga command na ito at gusto kong i-import ang mga ito</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Paano mag-import</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Pagsamahin</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Idinaragdag ang mga custom na entry ng file sa mga umiiral na. Mananatili ang pagkakasunod-sunod ng mga karaniwang item.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Palitan</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Ginagamit ang pagkakasunod-sunod at mga entry ng file. Mananatili sa menu ang mga karaniwang item: hindi sila kailanman nawawala.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;I-import</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 command, %2 submenu, %3 sariling separator; posisyon ng %4 karaniwang item.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 command ang gumagamit ng shell.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Symbolic link ang file at hindi ginagamit (ni binabago); maglagay rito ng regular na file.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Hindi mabasa ang file: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Hindi regular na file ang path (folder, pipe o device) at hindi ginagamit.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Pag-aari ng ibang user (uid %1) ang file at hindi ginagamit, kahit ng administrator.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Maaaring baguhin ng ibang user ang file at hindi ito nalimitahan (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Maaaring baguhin ng ibang user ang folder ng file at hindi ito nalimitahan.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Hindi magamit ang file ng pag-customize ng context menu; ginagamit ang default na menu. Pinanatili ang file para mabawi mo ito: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Masyadong malaki ang file.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Walang laman na path.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Hindi nagawa ang configuration folder.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Symbolic link ang configuration file; alisin ito o palitan ng regular na file para makapaglapat.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Hindi regular na file ang path ng configuration file; alisin ito para makapaglapat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Hindi mabasa ang kasalukuyang file para sa backup: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Hindi nagawa ang backup ng kasalukuyang file: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Mga naka-pin na lokasyon, This PC at Network</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Mga Dokumento</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Mga Larawan</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Mga Video</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 item ang napili</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 item ang napili</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 ang libre</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>I-colla&amp;pse</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>I-expa&amp;nd</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Buksan sa bagong &amp;proseso</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Buksan sa bagong &amp;tab</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Buksan sa bagong &amp;window</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>I-pin ang kasalukuyang folder sa Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;I-unpin mula sa Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>I-pin sa Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>I-pin sa &amp;Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>Alisin &amp;sa Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Buksan sa &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Buksan dito ang window ng Power&amp;Shell</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>I-scan gamit ang Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>I-on ang BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>&amp;Bigyan ng access sa</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Ibalik ang mga naka&amp;raang bersyon</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Isama sa library</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>I-pin sa &amp;Start</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Kopyahin bilang &amp;path</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>Ipa&amp;dala sa</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>I-&amp;cut</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopyahin</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Tanggalin</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Palitan ang pa&amp;ngalan</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Bago</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>Mga P&amp;roperty</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>I-&amp;format...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>I-&amp;eject</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Idiskonekta</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;Pamahalaan</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>I-map ang network &amp;drive...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Idiskonekta ang network d&amp;rive...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Magdagdag ng &amp;lokasyon sa network</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Alisin ang Laman ng Recycle &amp;Bin</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Ibalik ang mga default na library</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Huwag ipakita sa navigation pane</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Ipakita ang mga &amp;library</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>I-expand ang &amp;lahat ng folder</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>I-expand hanggang sa kasalukuyang &amp;folder</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>I-&amp;mount</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Hindi mahanap ng Windows ang '%1'. Tingnan ang baybay at subukang muli.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Wala kang pahintulot sa ngayon na ma-access ang folder na ito.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>I-click ang Magpatuloy para permanenteng makakuha ng access sa folder na ito.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Magpatuloy</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Error sa Network</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Hindi ma-access ng Windows ang %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Tingnan ang baybay ng pangalan. Kung hindi, maaaring may problema sa iyong network. Para subukang tukuyin at lutasin ang mga problema sa network, i-click ang I-diagnose.</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Hindi mahanap ang pangalan ng network.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Hindi nahanap ang path ng network.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>I-diagnose</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Ginagamit ang Folder</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Hindi makukumpleto ang aksyon dahil nakabukas sa ibang programa ang folder o isang file dito.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Isara ang folder o file at subukang muli.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Subukan Muli</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problema sa Pag-eject ng USB Mass Storage Device</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Ginagamit ang device na ito sa ngayon. Isara ang anumang programa, window o ibang tab na maaaring gumagamit sa device, at pagkatapos ay subukang muli.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Hindi available ang lokasyon</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>Hindi ma-access ang %1.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Hindi ma-access ng Windows ang '%1'.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Tingnan ang mga detalye</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Itago ang mga detalye</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Hindi mabasa ang impormasyon ng item.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Walang sariling mga pahintulot ang symbolic link: buksan ang mga property ng target na file.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Hindi pinapatakbo bilang programa ang mga folder. Para sa folder, ang execute permission ng system ay access dito (I-edit…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Mga regular na file lang ang maaaring patakbuhin bilang programa.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Read-only ang file system ng item na ito.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Ang may-ari o isang administrator lang ang maaaring magbago ng mga pahintulot.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>ito ay symbolic link; ang pahintulot ay pag-aari ng target na file</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>hindi ito regular na file</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>tinanggap ng file system ang pagbabago ngunit hindi inilapat ang execute permission (karaniwan sa vfat, ntfs at ilang FUSE file system, na may isang nakapirming mode para sa lahat ng file)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>hindi mabago ang pahintulot: hindi naka-mount ang /proc (kailangan ito para baguhin ang file nang hindi sinusundan ang mga symbolic link)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Hindi maaaring walang laman ang pangalan ng file o maglaman ng “/”.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>May item nang pinangalanang “%1” sa folder na ito.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Hindi napalitan ang pangalan: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Oo</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Hindi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Mga Property</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyahin</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Uri ng file:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Binubuksan gamit ang:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Laki sa disk:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Binago:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Na-access:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Ginawa:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Mga attribute:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Naglalaman ng:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Isara</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Mga Property ng %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Pangkalahatan</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Seguridad</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Mga Detalye</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Ilapat</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Uri:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Baguhin…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Lokasyon:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Laki:</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Nakatago</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Sa Linux, nakadepende sa pangalan nito ang pagtatago ng item (nagsisimula sa tuldok). Palitan ang pangalan ng item para baguhin ito.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Lahat ng uring %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Maraming uri</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Lahat sa %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Maraming lokasyon</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Kinakalkula…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Maaari lang baguhin ang mga attribute sa mga lokal na item.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 File</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 Folder</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(walang application)</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Payagang patakbuhin ang file bilang programa</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Wala sa mga napiling item ang nagpapahintulot na baguhin ang pagpapatakbo bilang programa.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Naka-check: ang may-ari, ang grupo at ang iba pang makakabasa ng file ay makakapagpatakbo rin nito. Hindi naka-check: walang makakapagpatakbo nito.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+May magkakaibang estado ang mga item: walang magbabago hanggang mag-check o mag-uncheck ka.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 sa %2 item ang hindi mababago (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Maraming napiling item: ang mga pahintulot ng may-ari, grupo at iba pa ay ine-edit nang isa-isa. Ang opsyon sa ibaba ay nalalapat sa lahat ng regular na file sa napili.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Pangalan ng object:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Mga pangalan ng grupo o user:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (May-ari)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Grupo)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Iba pa</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>I-edit…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Para baguhin ang mga pahintulot, i-click ang I-edit.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Mga pahintulot para sa
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Payagan</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Tanggihan</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Ang mga pahintulot sa itaas ay ang mga access bit ng file system (may-ari, grupo at iba pa). Ang ibig sabihin ng “Tanggihan” ay hindi nakatakda ang bit.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Basahin</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Isulat</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>I-access ang folder (execute)</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>May-ari</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupo</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Baguhin ang mga pahintulot</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Baguhin ang mga pahintulot ng “%1” mula %2 patungong %3?</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Paglalarawan</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Pamagat</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Paksa</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Mga tag</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Mga komento</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Larawan</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Mga dimensyon</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Lapad</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Taas</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Pahalang na resolusyon</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Patayong resolusyon</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Pangalan</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Uri ng item</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Path ng folder</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Petsa ng pagkakagawa</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Petsa ng pagbabago</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Petsa ng pag-access</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Laki</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Mga attribute</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>May-ari</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Mga pahintulot para sa %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Naglalapat ng mga attribute</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Binibilang ang mga item…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Kung kakanselahin mo, mananatiling nabago ang nabago na: hindi ina-undo ang mga pagbabago.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 item ang nahanap</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 item ang nahanap</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 sa 1 item</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 sa %2 item</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Itinatakda bilang read-only…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Inaalis ang read-only na setting…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Kinansela ang operasyon</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Nailapat ang mga attribute na may mga pagkabigo</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Nailapat ang mga attribute</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 item ang nabago</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 item ang nabago</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 pagkabigo</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 pagkabigo</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 item ang mayroon nang attribute na ito.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 item ang mayroon nang attribute na ito.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 symbolic link ang iniwang gaya ng dati (hindi kailanman sinusundan ang mga link).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 symbolic link ang iniwang gaya ng dati (hindi kailanman sinusundan ang mga link).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 folder ang hindi pinasok (ibang mount point o mas malalim sa %2 antas).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 folder ang hindi pinasok (ibang mount point o mas malalim sa %2 antas).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Kinansela ang operasyon. Mananatiling nabago ang mga naprosesong item; hindi ina-undo ang mga pagbabago.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Hindi mabago ang ilang item. Mananatiling nabago ang iba; hindi ina-undo ang mga pagbabago.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… at %1 pa na hindi nakalista.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… at %1 pa na hindi nakalista.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Mga pagkabigo:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Mga folder na hindi pinasok:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Kinakansela…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>ibang mount point (hindi pinasok)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>mas malalim sa %1 antas (hindi pinasok)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>hindi naka-mount ang /proc (kailangan ito para baguhin ang file nang hindi sinusundan ang mga symbolic link)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>tinanggap ng file system ang pagbabago ngunit hindi ito inilapat (karaniwan sa vfat, ntfs at ilang FUSE mount)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>hindi mabuksan ang folder: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>hindi mabasa ang folder: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>hindi mababago ang mga pahintulot (symbolic link)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Kumpirmahin ang mga Pagbabago sa Attribute</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>itakda bilang read-only</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>alisin ang read-only</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Pinili mong gawin ang mga sumusunod na pagbabago sa attribute:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Gusto mo bang ilapat ang pagbabagong ito sa folder na ito lang, o sa lahat din ng subfolder at file?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Ilapat ang mga pagbabago sa folder na ito lang</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Ilapat ang mga pagbabago sa folder na ito, mga subfolder at mga file</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Kopyahin dito</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Ilipat dito</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Gumawa ng mga &amp;shortcut dito</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;Kanselahin</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Isara ang tab</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Isara ang ibang mga tab</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Isara ang mga tab sa kanan</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>I-duplicate ang tab</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Buksan gamit ang</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Mga Detalye</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Malalaking icon</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Bagong tab</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>I-minimize</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>I-maximize</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Isara</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Ibalik</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Kinansela ang pag-download.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Hindi makaabot sa internet. Tingnan ang iyong koneksyon at subukang muli.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Masyadong natagalan ang pag-download at itinigil ito.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Wala na ang file na %1 sa repository. Pag-aari ng third party ang repository at maaaring nabago o inalis na ito.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Sumagot ang server ng error (%1) habang dina-download ang %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Wala sa listahan ng pinapayagan ang address ng download at tinanggihan ito.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Sinubukan ng server na i-redirect ang download sa ibang address. Para sa kaligtasan, tinanggihan ito.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Mas malaki sa pinapayagang limitasyon ang file na %1 at tinanggihan ito.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Hindi wastong icon (.ico) ang file na %1 at tinanggihan ito.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Hindi tumutugma ang file na %1 sa beripikasyon (sha256) na nakapirmi sa programang ito at tinanggihan ito.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Hindi maisulat ang mga icon sa iyong data folder.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Di-wasto ang listahan ng icon ng programang ito.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Ilipat sa %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Kopyahin sa %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Gumawa ng link sa %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Hindi mo maaaring ilipat o kopyahin ang folder na “%1” sa mismong sarili nito o sa isa sa mga subfolder nito.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>I-drag at i-drop</translation>
     </message>
 </context>
 </TS>

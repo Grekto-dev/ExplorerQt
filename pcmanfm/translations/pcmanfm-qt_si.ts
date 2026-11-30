@@ -897,7 +897,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>සැඟවුනු දේ පෙන්වන්න (&amp;H)</translation>
+        <translation>සැඟවුණු &amp;අයිතම</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1037,57 +1037,57 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation>ආරෝහන (&amp;A)</translation>
+        <translation>&amp;ආරෝහණ</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation>අවරෝහන (&amp;D)</translation>
+        <translation>&amp;අවරෝහණ</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>ගොනු නාමය (&amp;B)</translation>
+        <translation>&amp;නම</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>වෙනස් කළ කාලය (&amp;M)</translation>
+        <translation>වෙනස් කළ &amp;දිනය</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>නිර්මාණය කාලය (&amp;R)</translation>
+        <translation>සාදන ලද ද&amp;ිනය</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>මැකූ කාලය (&amp;N)</translation>
+        <translation>මැකූ &amp;වේලාව</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>ගොනු වර්ගය (&amp;T)</translation>
+        <translation>&amp;වර්ගය</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>ගොනු අයිතිකරු (&amp;O)</translation>
+        <translation>&amp;හිමිකරු</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>ගොනු කණ්ඩායම (&amp;G)</translation>
+        <translation>&amp;කණ්ඩායම</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>ෆොල්ඩර ප්‍රථමයෙන් (&amp;F)</translation>
+        <translation>ෆෝල්ඩර &amp;පළමුව</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>සැඟවුණු ගොනු අවසානයට (&amp;H)</translation>
+        <translation>සැඟවුණු &amp;අන්තිමට</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1122,12 +1122,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>අල්පප්‍රාණ, මහාප්‍රාණ සංවේදීතාව (&amp;C)</translation>
+        <translation>කුඩා/ලොකු අකුරු &amp;සංවේදී</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>ගොනු ප්‍රමාණය (&amp;S)</translation>
+        <translation>&amp;ප්‍රමාණය</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1202,12 +1202,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>තබ්නෙයිල් පෙන්වන්න (&amp;N)</translation>
+        <translation>&amp;සිඟිති රූ</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>තබ්නෙයිල් පෙන්වන්න</translation>
+        <translation>සිඟිති රූ</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1424,7 +1424,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>ටර්මිනලය විවෘත කරන්න (&amp;T)</translation>
+        <translation>&amp;ටර්මිනලයේ විවෘත කරන්න</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1501,6 +1501,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>ප්‍රධාන මෙවලම් තීරුව</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>පෙන්වන්න</translation>
     </message>
 </context>
 <context>
@@ -1603,6 +1607,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>ටර්මිනල් එමියුලේටරය සකසා නැත.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>බාගත කළ Windows නිරූපක සත්‍යාපනයේදී අසාර්ථක වී මකා දමන ලදී. Fluent තේමාව භාවිතයේ ඇත.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows නිරූපක භාවිතා කරන්න</translation>
     </message>
 </context>
 <context>
@@ -1881,6 +1893,202 @@ are left clicked, even when it is not the default file manager.</source>
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>ZIP ගොනුව සෑදිය නොහැකි විය</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>zip වැඩසටහන සොයාගත නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>එකම ෆෝල්ඩරයෙන් දේශීය අයිතම තෝරන්න.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>තෝරාගත් නම් වලින් එකක් දේශීය ක්‍රියාවලියේ නිරූපණය කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>%1 හි දැනටමත් අයිතමයක් ඇත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>%1 හි තාවකාලික ගොනුවක් සෑදිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>zip වැඩසටහන ගොනුව සෑදීමෙන් තොරව අවසන් විය.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>දැනට පවතින අයිතමයක් ප්‍රතිස්ථාපනය නොකර %1 ලිවිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 සොයන්න</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>ප්‍රතිචක්‍රීකරණ බඳුනට යවන්න</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>මකන්න</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>ආපසු</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>ඉදිරියට</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>එක් මට්ටමක් ඉහළට</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>නැවුම් කරන්න</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>මෙම ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>මෙම ෆෝල්ඩරයේ ගොනු පෙරන්න</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>මෙම ෆෝල්ඩරයේ නම අනුව දේශීය පෙරහන. පුනරාවර්තී සෙවීමක් සඳහා උසස් මෙනුවේ ගොනු සොයන්න භාවිතා කරන්න.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>නව</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>කපන්න</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>අලවන්න</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>නැවත නම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>බෙදාගන්න</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>බෙදාගන්න (මෙම අනුවාදයේ ලබා ගත නොහැක)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>අනුපිළිවෙල</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>දසුන</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>උසස් මෙනුව</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>ZIP ගොනුවකට සම්පීඩනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශයට අමුණන්න</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>ප්‍රියතමයට එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>ගොනු ප්‍රියතම තවම ලබා ගත නොහැක.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>මාර්ගය පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>සියල්ල තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>කිසිවක් තෝරන්න එපා</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>තේරීම ප්‍රතිවිරුද්ධ කරන්න</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>විකල්ප</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>විස්තර</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>විස්තර කවුළුව පෙන්වන්න හෝ සඟවන්න.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>ලිපින තීරුව</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>අතිශය විශාල නිරූපක</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>විශාල නිරූපක</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>මධ්‍යම නිරූපක</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>කුඩා නිරූපක</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>ලැයිස්තුව</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>ටයිල්</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>අන්තර්ගතය</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>තවත් බලන්න</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1913,6 +2121,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>ස්වයංක්‍රීය සවි කිරීම සහ මාධ්‍ය ස්වයං ධාවනය පද්ධතියේ වගකීම වන අතර, මෙම යෙදුමේ නොවේ.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>මකා දැමීමේ තහවුරු කිරීම්වල පෙරනිමි බොත්තම ලෙස &quot;ඔව්&quot; භාවිතා කරන්න</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>අක්‍රිය (ආරක්ෂිත පෙරනිමිය): ආරම්භක අවධානය සහ Enter යතුර &quot;නැහැ&quot; මත ඇත. සක්‍රිය: ඒවා Windows හි මෙන් &quot;ඔව්&quot; මත ඇත. Esc, X සහ Alt+F4 සැමවිටම &quot;නැහැ&quot; ලෙස පිළිතුරු දෙයි.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>නිරූපක තේමාව:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>මුල් පිටුව</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>මෙම ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ බොත්තම, Ctrl+T සහ ටැබ් තීරුව මත ද්විත්ව ක්ලික් කිරීම විවෘත කරන්නේ: මුල් පිටුව හෝ වත්මන් ටැබයේ ෆෝල්ඩරය. Alt+Home සැමවිටම මුල් පිටුව විවෘත කරයි.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>නව ටැබ විවෘත කරන්න:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>තේමාව:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>පද්ධති සැකසුම භාවිතා කරන්න</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>ලා</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>අඳුරු</translation>
     </message>
 </context>
 <context>
@@ -1988,6 +2244,14 @@ They might be useful if those folders are created again.</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>මෙම පරිගණකය</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>මුල් පිටුව</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2007,18 +2271,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation type="unfinished"></translation>
+        <translation>නව ටැ&amp;බයේ විවෘත කරන්න</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation type="unfinished"></translation>
+        <translation>නව &amp;කවුළුවක විවෘත කරන්න</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>ටර්මිනල&amp;යේ විවෘත කරන්න</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2613,6 +2877,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>පරිපාලක ලෙස විවෘත කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>ගොනු පද්ධති මූලය</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>මෙම පරිගණකය</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>හිස් කරන්න</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>පෙරහන හිස් කරන්න</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>කපන්න</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>නැවත නම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>මකන්න</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>සැඟවුණු මව් ෆෝල්ඩර</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>මාර්ගයේ අවසානය දක්වා අනුචලනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>කෙටිමඟ සාදන්න</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>වෙත කෙටිමඟ සෑදිය නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>ඩෙස්ක්ටොප් (කෙටිමඟ සාදන්න)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>ලේඛන</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>සම්පීඩිත ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - කෙටිමඟ</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>සමඟ ව&amp;ිවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>නව ටැ&amp;බයේ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>නව &amp;කවුළුවක විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>ටර්මිනල&amp;යේ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>සියල්ල &amp;උපුටා ගන්න…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>&amp;මෙතැනට උපුටා ගන්න</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;කපන්න</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;අලවන්න</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;මකන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>&amp;නැවත නම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;ගුණාංග</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;නව</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශයෙන් &amp;ගලවන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>&amp;ඉක්මන් ප්‍රවේශයට අමුණන්න</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>පෙළ සංස්කාරකයේ &amp;සංස්කරණය කරන්න</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>පෙරනිමි පෙළ සංස්කාරකයේ විවෘත වේ: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>&amp;මාර්ගය ලෙස පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;වෙත යවන්න</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;කෙටිමඟ සාදන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;අනුපිළිවෙල</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>සැඟවුණු ගොනු සහ ෆෝල්ඩර &amp;පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>&amp;සියල්ල තෝරන්න</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;දසුන</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;නැවුම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>කෙටිමඟ</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ගොනුව</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 ගොනුව</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>වැඩි විස්තර ලබා ගැනීමට සහ එහි වලාකුළු අන්තර්ගතය බෙදා ගැනීමට තනි ගොනුවක් තෝරන්න.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>අයිතම %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>අයිතම %1ක් තෝරා ඇත</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ප්‍රතිචක්‍රීකරණ බඳුන</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>ජාලය</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>ගොනු ස්ථානය</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>වෙනස් කළ දිනය</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>වර්ගය</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ගොනු ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>ප්‍රමාණය</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>භාවිතා කළ ඉඩ</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>නිදහස් ඉඩ</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>මුළු ප්‍රමාණය</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>ගොනු පද්ධතිය</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>බෙදාගන්න</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>විස්තර</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>බෙදාගන්න (මෙම අනුවාදයේ ලබා ගත නොහැක)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>මාන</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>ඔව්</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>නැහැ</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>ඇතුළත් කිරීම: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] «වැඩසටහන» ක්ෂේත්‍රය ෂෙල් ස්ක්‍රිප්ට් එකකි (/bin/sh -c): එය ක්‍රියාත්මක කිරීමට පමණක් නොව, අර්ථකථනය කෙරේ.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] «%1» කාවැද්දූ කේතයක් (-c, -e...) ලබාගෙන එය ස්ක්‍රිප්ට් එකක් ලෙස අර්ථකථනය කරයි.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>ෂෙල් ස්ක්‍රිප්ට් එක:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>වැඩසටහන: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>තර්ක (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ තර්කය %1 හි අක්ෂර %2ක් ඇත (දිගු පේළිය): පහත සම්පූර්ණයෙන් පෙන්වා ඇත</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>වැඩ කරන ෆෝල්ඩරය: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(පෙන්වන ෆෝල්ඩරය)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+ටර්මිනලයේ: %1   අවසන් වන තුරු රැඳී සිටින්න: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>සඳහා දිස්වේ: %1 · මෙනු: %2%3 · තේරීම: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>සියලු වර්ග</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>සම්භාව්‍ය</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, නවීන</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>නවීන</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>පමණක් සඳහා: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>කිසිවිටක නොවේ: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>සමාන විධාන රේඛාව: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>මුල් පිටුව</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt යනු ස්වාධීන ව්‍යාපෘතියකි; Microsoft සමඟ ඇසුරක් නැත, Microsoft විසින් අනුග්‍රහය හෝ අනුමැතිය ලබා දී නැත. “Windows” සහ “Explorer” යනු Microsoft Corporation හි වෙළඳ ලකුණු වන අතර, මෙම වැඩසටහන අනුකරණය කරන පෙනුම කුමක්දැයි පැවසීමට පමණක් මෙහි සඳහන් කෙරේ.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>එය තමා පෙරනිමි ෆෝල්ඩර හසුරුවනය ලෙස ලියාපදිංචි නොකරයි, සේවා ස්ථාපනය නොකරයි, ඔබේ සැසිය සමඟ ආරම්භ නොවේ.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>අනුවාදය</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (භාවිතයේ)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>ව්‍යාපෘති පිටුව</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>මුල් ව්‍යාපෘතිය</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>පුස්තකාලය</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows නිරූපක</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows නිරූපක ExplorerQt හි කොටසක් නොවන අතර කිසිදු පැකේජයක නැත. මනාපයන්හි “Windows” තේමාව ඒවා බාගන්නේ ඔබේ පරිගණකයට පමණක් වන අතර, ඔබ පිළිගන්නා දැනුම්දීමකින් පසුව පමණි (තෙවන පාර්ශ්වයක ගබඩාවකින් .ico ගොනු 40ක් පමණ). එම තේමාවේ බාගත නොකළ දේ ඇඳෙන්නේ Windows වෙතින් කිසිවක් පිටපත් නොකර අතින් සාදන ලද ව්‍යාපෘතියේම නිරූපක වලිනි; පෙරනිමි තේමාව භාවිතා කරන්නේ Fluent නිරූපක පමණි.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>මෙම කේතය පැමිණෙන්නේ කොහෙන්ද</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt යනු LXQt ව්‍යාපෘතියේ ගොනු කළමනාකරු වන PCManFM-Qt %1 හි ව්‍යුත්පන්නයකි (fork), libfm-qt පුස්තකාලයක් ලෙස භාවිතා කරයි. PCManFM-Qt නිර්මාණය කළේ Hong Jen Yee (PCMan) විසින් වන අතර LXQt කණ්ඩායම විසින් නඩත්තු කෙරේ; tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa සහ තවත් බොහෝ දෙනෙකුගේ කේත සහිතව: පාදය දක්වා git ඉතිහාසය වෙනස් කතුවරුන්ගේ නම් %2ක් සටහන් කරයි (AUTHORS ගොනුවද බලන්න).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>කොපමණ වෙනස් වී ඇත්ද (මනින ලද)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>යෙදුමේ කේතයේ (pcmanfm/ හි .cpp, .h සහ .ui ගොනු; මෙවලම tools/origin_stats.py, git blame -w -M -C, PCManFM-Qt %3 හි commit %2 පාදය ලෙස ගෙන commit %1 හිදී මනින ලදී): අද ගොනු %5ක පේළි %4ක් ඇත. ඉන් %6 % නව වන අතර %7 % තවමත් PCManFM-Qt වෙතින් පැමිණේ. අනෙක් පැත්තෙන් බැලූ කල, පාදයේදී PCManFM-Qt හි තිබූ පේළි %9 න් %8 % තවමත් කේතයේ ඇත.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>සැබැවින්ම සම්පාදනය වන දෙයෙහි (ගොනු %1, පේළි %2), පේළි වලින් %3 % නවය. නව ගොනු %4ක්, අඩකට වඩා නැවත ලියූ PCManFM-Qt ගොනු %5ක්, ඉවත් කළ %6ක් සහ නොවෙනස් %7ක් ඇත. ඊට අමතරව පරීක්ෂණ ගොනු %8ක් (පේළි %9) සහ CTest ඇතුළත් කිරීම් %10ක් ඇත; PCManFM-Qt හි ස්වයංක්‍රීය පරීක්ෂණ නොතිබුණි.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>කෙටියෙන්: ExplorerQt නැවත ලියූවාට වඩා බොහෝ වැඩි කේතයක් එක් කළේය. ක්‍රමය සහ නිවැරදි සංඛ්‍යා docs/ORIGIN.md හි ඇත.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 හෝ ඊට පසු, අනුවාදය 2.4.0) පුස්තකාලයක් ලෙස භාවිතා කෙරේ; දේශීය පැච් %1ක් සමඟ ගොඩනගා ඇත (+%2 −%3 පේළි):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: විකල්ප ප්‍රගති කවුළුවක්, එවිට ExplorerQt හට තමන්ගේම පිටපත් කිරීමේ කවුළුව පෙන්විය හැක.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: දේශීය ගොනුවක් පිටපත් කරන අතරතුර සහයෝගී විරාමය.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: ගොනු මෙහෙයුම්වල දත්ත ආරක්ෂාව (තාවකාලික ගොනුවක් හරහා පිටපත් කිරීම, අපට අයත් නොවන කිසිවක් මකා නොදැමීම, දෝෂ පෙන්වීම).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: ප්‍රතිචක්‍රීකරණ බඳුන ප්‍රතිචාර නොදක්වන විට පැති කවුළුව ආරම්භයේදී තවදුරටත් එල්ලී නොසිටියි.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: පුස්තකාලයේ දත්ත ගොනු සොයාගන්නේ .so ගොනුවෙන්ම වන අතර, එබැවින් පැකේජය ගෙන යා හැක.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>තවද භාවිතා කරන ලද</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) අතුරුමුහුණතේ පදනමයි. පෙරනිමි තේමාව Fluent System Icons (MIT, Copyright Microsoft) භාවිතා කරන අතර වැඩසටහන Selawik අකුරු (SIL OFL 1.1, Microsoft) කාවැද්දා ඇත. පිටු: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>මුල් ව්‍යාපෘතිය:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>පුස්තකාලය:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt යනු නිදහස් මෘදුකාංගයකි: PCManFM-Qt මෙන්ම, Free Software Foundation විසින් ප්‍රකාශිත GNU General Public License (GPL) අනුවාදය 2 හෝ ඔබේ අභිමතය පරිදි පසුකාලීන ඕනෑම අනුවාදයක (GPL-2.0-or-later) නියමවලට අනුව ඔබට එය නැවත බෙදාහැරීමට සහ වෙනස් කිරීමට හැකිය. පෙළ LICENSE ගොනුවේ සහ %1 හි ඇත.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>මෙම වැඩසටහන ප්‍රයෝජනවත් වේ යැයි බලාපොරොත්තුවෙන් බෙදා හරිනු ලබන නමුත්, කිසිදු වගකීමක් නොමැතිව; වෙළඳාම් කිරීමේ හෝ විශේෂිත අරමුණකට යෝග්‍යතාවයේ ව්‍යංග වගකීමවත් නොමැතිව.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>සංරචක</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>පාදක කේතය</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>පුස්තකාලය, දේශීය පැච් සමඟ</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>පුස්තකාලය, ගතිකව සම්බන්ධ කළ</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>පෙරනිමි තේමාවේ නිරූපක</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>කාවැද්දූ අකුරු</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>පැකේජයේ Qt සමඟ පැමිණේ</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>සම්පූර්ණ පෙළ සහ තෙවන පාර්ශ්ව දැන්වීම් THIRD_PARTY_NOTICES.md හි ඇත (පැකේජයේ, /usr/share/doc/explorerqt/ යටතේ).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>වෙළඳ ලකුණු</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe සහ Fluent යනු Microsoft Corporation හි වෙළඳ ලකුණු හෝ නම් වන අතර එයට අයත් වේ. ExplorerQt ස්වාධීන වන අතර Microsoft සමඟ කිසිදු ඇසුරක් නැත.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>ExplorerQt පිළිබඳව</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt නිරූපකය</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>අනුවාදය %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>අනුවාදය %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Windows 11 File Explorer අතුරුමුහුණත සහිත, Qt Widgets සමඟ ගොඩනගන ලද Linux සඳහා ස්වදේශීය ගොනු කළමනාකරුවෙකි.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>පිළිබඳව</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>මූලාරම්භය සහ ක්‍රෙඩිට්</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>බලපත්‍ර</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>යෙදුම්</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>ස්ථාපිත කිසිදු යෙදුමක් මෙම ගොනු වර්ගයට සහාය දක්වන බව ප්‍රකාශ කර නැත.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>තවත් යෙදුම් පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>මෙම පරිගණකයේ යෙදුමක් තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>සැමවිටම</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>පෙරනිමි ලෙස සකසන්න</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>එක් වරක් පමණි</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>මෙම ගොනු වර්ගය සඳහා පෙරනිමි යෙදුමක් තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>%1 ගොනු සඳහා පෙරනිමි යෙදුමක් තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>මෙම ගොනු විවෘත කිරීමට යෙදුමක් තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>මෙම ගොනුව විවෘත කිරීමට යෙදුමක් තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>මෙම %1 ගොනුව විවෘත කිරීමට යෙදුමක් තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>යෙදුමක් තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>පෙරනිමි යෙදුම සැකසිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>%1 ගොනු සඳහා පෙරනිමි යෙදුමක් තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>මෙම ගොනුව සාමාන්‍ය වර්ගයකි (%1): පෙරනිමි යෙදුමක් තේරීමෙන් එම වර්ගයේ සෑම ගොනුවකම යෙදුම වෙනස් වේ. “එක් වරක් පමණි” භාවිතා කරන්න.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>%1 වර්ගයේ සියලු ගොනු සඳහා අදාළ වේ</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>දේශීය තැටිය</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>ඉවත් කළ හැකි තැටිය</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD ධාවකය</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>ජාල ධාවකය</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>විසන්ධි කළ ජාල ධාවකය</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%2 න් %1ක් නිදහස්</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>ගොනු පද්ධතිය</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>ධාවකය තවදුරටත් ලබා ගත නොහැක.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>ගොනු ප්‍රතිස්ථාපනය හෝ මඟ හැරීම</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>ගමනාන්තයේ දැනටමත් &quot;%1&quot; නමින් ගොනුවක් ඇත</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>ගමනාන්තයේ ඇති ගොනුව ප්‍රතිස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>මෙම ගොනුව මඟ හරින්න</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>ගොනු දෙකේම තොරතුරු සංසන්දනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>එකම නමින් ගොනු %1ක් අවම වශයෙන් ඇත</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>එකම නම් සහිත ගොනු %1ක් අවම වශයෙන් ඇත</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>ගමනාන්තයේ එකම නමින් ගොනු %1ක් ඇත</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>ගමනාන්තයේ එකම නම් සහිත ගොනු %1ක් ඇත</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>ගමනාන්තයේ ඇති ගොනු ප්‍රතිස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>මෙම ගොනු මඟ හරින්න</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>සෑම ගොනුවක් සඳහාම මට තීරණය කිරීමට ඉඩ දෙන්න</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>වර්ගය: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>ප්‍රමාණය: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>වෙනස් කළ දිනය: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>නැවත උත්සාහ කරන්න</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>මඟ හරින්න</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>අඩු විස්තර</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>මූලාශ්‍ර ෆෝල්ඩර %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>ගමනාන්ත ෆෝල්ඩර %1ක්</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>ගොනු ගැටුම් 1ක්</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>මුළු ගොනු ගැටුම් %1ක්</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>ඔබට කුමන ගොනු තබා ගැනීමට අවශ්‍යද?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>ඔබ අනුවාද දෙකම තෝරන්නේ නම්, පිටපත් කළ ගොනුවේ නමට අංකයක් එක් කෙරේ.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>මෙතැනින් ගොනු</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>දැනටමත් ඇති ගොනු</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>%1 වෙතින් ගොනු</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>දැනටමත් %1 හි ඇති ගොනු</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>ගොනු ගැටුම් ලැයිස්තුව</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>එකම දිනය සහ ප්‍රමාණය ඇති ගොනු %1ක් මඟ හරින්න</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>ඉදිරියට යන්න</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>සාදන ලද දිනය: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>හිස් ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>අයිතම වර්ගය: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>වර්ගය: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>මාන: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>ප්‍රමාණය: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>වෙනස් කළ දිනය: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>ෆෝල්ඩර: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>ගොනු: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>වසන්න</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>ෆෝල්ඩර විකල්ප</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>සාමාන්‍ය</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>දසුන</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>සොයන්න</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>යොදන්න</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>පෙරනිමි යළි පිහිටුවන්න</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>File Explorer විවෘත කරන්න:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>File Explorer විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>නිවස ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Windows මුල් පිටුව සහ මෙම පරිගණකය පිටු මෙම යෙදුමේ ආරම්භක විකල්ප නොවේ.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>ෆෝල්ඩර බ්‍රවුස් කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>සෑම ෆෝල්ඩරයක්ම එකම කවුළුවේ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>සෑම ෆෝල්ඩරයක්ම තමන්ගේම කවුළුවක විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>ලැයිස්තුවේ ෆෝල්ඩර අයිතමයක් විවෘත කරන විට. ලිපින තීරුව, පැති තීරුව, නව ටැබයේ විවෘත කරන්න සහ සන්දර්භ මෙනුවේ විවෘත කරන්න අයිතමය මෙම විකල්පය අනුගමනය නොකරයි.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>අයිතම මත ක්ලික් කරන්නේ මෙසේ</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>අයිතමයක් විවෘත කිරීමට තනි ක්ලික් එකක්</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>ඔබන විට තේරීමේ ප්‍රමාදය මනාපයන්හි සකසා ඇත.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>මා පෙන්වන විට නිරූපක මාතෘකා යටින් ඉරක් අඳින්න</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>ඔබන විට තේරීම වින්‍යාස කළ හැකි නමුත්, මාතෘකා යටින් ඉර ඇඳීමට සහාය නොදක්වයි.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>අයිතමයක් විවෘත කිරීමට ද්විත්ව ක්ලික් කරන්න</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>රහස්‍යතාව</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>නිතර භාවිතා කරන ෆෝල්ඩර පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>ගිණුම් පදනම් කරගත් නිර්දේශ පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive සහ Microsoft ගිණුම් නිර්දේශ ලබා ගත නොහැක.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>මෑත ගොනු සහ සෙවීම් මකන්න</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>හිස් කරන්න</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>යෙදුමේ මෑත ගොනු සහ සෙවීම් හිස් කරයි. යොදන්න හෝ හරි ක්ලික් කළ විට හිස් කිරීම තහවුරු කෙරේ; එය පද්ධති ඉතිහාසයට බලපාන්නේ නැත.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>තත්ව තීරුවේ අයිතම ගණන සහ නිදහස් ඉඩ පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>ෆෝල්ඩරයේ ඇති අයිතම ගණන සහ එය පිහිටි ධාවකයේ නිදහස් ඉඩ තත්ව තීරුවේ මැදින් පෙන්වයි (උදාහරණයක් ලෙස “අයිතම 9ක්, 52.5 GB නිදහස්”). සලකුණ ඉවත් කළ විට, තීරුව වම්පස අයිතම ගණන පමණක් පෙන්වයි. මෙම පරිගණකය වැනි අථත්‍ය ෆෝල්ඩර නිදහස් ඉඩ නොපෙන්වයි.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>සම්භාව්‍ය සන්දර්භ මෙනු භාවිතා කරන්න
+(Windows 10 විලාසය)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>අභිරුචිකරණය…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>සන්දර්භ මෙනුව අභිරුචිකරණය…
+ඇතුළත් කිරීම් නැවත අනුපිළිවෙල කරන්න, ඔබේම විධාන සහිත ඇතුළත් කිරීම් සහ උප ඇතුළත් කිරීම් එක් කරන්න, අපනයනය සහ ආනයනය කරන්න.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>සන්දර්භ මෙනුව අභිරුචිකරණය</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>දකුණු ක්ලික් කිරීමේදී Windows 11 මෙනුව වෙනුවට සම්භාව්‍ය මෙනුව සෘජුවම විවෘත කරයි. විවෘත සියලු කවුළු සඳහා අදාළ වේ.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>ෆෝල්ඩර දසුන්</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>ෆෝල්ඩරවලට යොදන්න</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>ෆෝල්ඩර යළි සකසන්න</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>උසස් සැකසුම්:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>ගොනු සහ ෆෝල්ඩර</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>සංකේතනය කළ හෝ සම්පීඩනය කළ NTFS ගොනු වර්ණයෙන් පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>මෙම විකල්පය Windows NTFS ඒකාබද්ධතාව මත රඳා පවතී.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>සමමුහුර්ත සපයන්නා දැනුම්දීම් පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive සහ අනෙකුත් Windows වලාකුළු සපයන්නන් ඒකාබද්ධ කර නැත.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>ආරක්ෂිත මෙහෙයුම් පද්ධති ගොනු සඟවන්න</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windows පද්ධති ගොනු ආරක්ෂාව මෙහි වින්‍යාස කර නැත.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>සැඟවුණු ගොනු සහ ෆෝල්ඩර</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>සැඟවුණු ගොනු සහ ෆෝල්ඩර පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>සැඟවුණු ගොනු සහ ෆෝල්ඩර නොපෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>අභිරුචි දසුනක් නැති ෆෝල්ඩර සඳහා පෙරනිමිය සකසයි.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>සැමවිටම නිරූපක පෙන්වන්න, කිසිවිටක සිඟිති රූ නොවේ</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>පිවිසෙන විට පෙර ෆෝල්ඩර කවුළු යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>යෙදුම පිවිසීම පාලනය නොකරයි; තමන්ගේම ටැබ නැවත විවෘත කිරීම මනාපයන්හි විකල්පයකි.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Windows පුස්තකාල පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows පුස්තකාල ලබා ගත නොහැක.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>සොයන ආකාරය</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>තීරුවේ ඇති කොටුව වත්මන් ෆෝල්ඩරයේ නම අනුව පමණක් පෙරහන් කරයි. වෙනම සෙවීමක් සඳහා ගොනු සොයන්න (Ctrl+F) භාවිතා කරන්න.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Windows Search දර්ශකය භාවිතා කරන්න</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>යෙදුම Windows Search හෝ Windows දර්ශක සම්පාදකය භාවිතා නොකරයි.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>ගොනු සොයන විට (දර්ශකයක් නොමැතිව)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>උප ෆෝල්ඩරද සොයන්න</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>සැඟවුණු ගොනු සහ ෆෝල්ඩර ඇතුළත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>සම්පීඩිත ගොනු තුළ සොයන්න (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>සෙවීම සම්පීඩිත ගොනු තුළ නොකියවයි.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Cortana සහ OneDrive සමඟ සොයන්න</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>සෙවීම Cortana, OneDrive හෝ වලාකුළු ගිණුම් සේවා භාවිතා නොකරයි.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>පොරොත්තුවෙන්</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>සැකසුම් සුරැකිය නොහැකි විය. වෙනස්කම් අදාළ වන්නේ මෙම සැසියට පමණි; වින්‍යාස ෆෝල්ඩරයේ අවසර පරීක්ෂා කර යොදන්න නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>නිරූපක තේමාව:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>නිරූපක තේමාව</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Fluent තේමාවට ආපසු ගොස් බාගත කළ Windows නිරූපක මකා දමයි.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>මනාපයන්</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>යෙදුම් මනාපයන්</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>යෙදුමේ හැසිරීම, සංදර්ශනය, පරිශීලක අතුරුමුහුණත, සිඟිති රූ, පරිමාව සහ අනෙකුත් උසස් සැකසුම්.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>මනාපයන් විවෘත කරන්න…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>මෙයට උඩින් මනාපයන් කවුළුව විවෘත කරයි. මෙහි කරන වෙනස්කම් යොදන්න හෝ හරි වන තුරු පොරොත්තුවේ පවතී.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>මෑතදී භාවිතා කළ ගොනු පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>නව ටැබ විවෘත කරන්න:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>නව ටැබ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>මුල් පිටුව</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>මෙම ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ බොත්තම, Ctrl+T සහ ටැබ් තීරුව මත ද්විත්ව ක්ලික් කිරීම විවෘත කරන්නේ: මුල් පිටුව හෝ වත්මන් ටැබයේ ෆෝල්ඩරය. Alt+Home සැමවිටම මුල් පිටුව විවෘත කරයි.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>සියලු ෆෝල්ඩර සඳහා වත්මන් දසුන භාවිතා කර, එක් එක් ෆෝල්ඩරය සඳහා මතක තබාගත් දසුන සහ අනුපිළිවෙල අමතක කරන්න. එය සුරැකි තීරු මකා නොදමයි.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>පෙරනිමි දසුන යළි ස්ථාපනය කර, එක් එක් ෆෝල්ඩරය සඳහා මතක තබාගත් දසුන සහ අනුපිළිවෙල අමතක කරයි.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>එක් එක් ෆෝල්ඩරයේ දසුන් සැකසුම් මතක තබාගන්න</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>සක්‍රිය: සෑම ෆෝල්ඩරයකම තෝරාගත් දසුන (නිරූපක, ලැයිස්තුව, විස්තර…) සහ අනුපිළිවෙල නැවත විවෘත කළ විට ආපසු පැමිණේ.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>නව ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>නව පෙළ ලේඛනය</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ගොනු ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;ඔව්</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;නැහැ</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>නැවත නම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>ඔබ ගොනු නාම දිගුව වෙනස් කළහොත්, ගොනුව භාවිතා කළ නොහැකි විය හැක.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>ඔබට එය වෙනස් කිරීමට අවශ්‍ය බව ඔබට විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>ෆෝල්ඩරය නැවත නම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>ගොනුව නැවත නම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>ඔබට &quot;%1&quot; &quot;%2&quot; ලෙස නැවත නම් කිරීමට අවශ්‍යද?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>මෙම ස්ථානයේ දැනටමත් එකම නමින් ෆෝල්ඩරයක් ඇත.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>මෙම ස්ථානයේ දැනටමත් එකම නමින් ගොනුවක් ඇත.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>ෆෝල්ඩර ප්‍රතිස්ථාපනය තහවුරු කරන්න</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>මෙම ගමනාන්තයේ දැනටමත් '%1' නමින් ෆෝල්ඩරයක් ඇත.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>ගොනු වල නම් එකම නම් නම්, ඒවා ප්‍රතිස්ථාපනය කිරීමට අවශ්‍යදැයි ඔබෙන් අසනු ඇත.
+
+ඔබට තවමත් මෙම ෆෝල්ඩරය ඒකාබද්ධ කිරීමට අවශ්‍යද</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>සාදන ලද දිනය: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>මෙයත් සමඟ?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;නැවත උත්සාහ කරන්න</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>ෆෝල්ඩරය භාවිතයේ ඇත</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>ගොනුව භාවිතයේ ඇත</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>ෆෝල්ඩරය හෝ එහි ඇති ගොනුවක් වෙනත් වැඩසටහනක විවෘතව ඇති නිසා ක්‍රියාව සම්පූර්ණ කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>ෆෝල්ඩරය හෝ ගොනුව වසා නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>ගොනුව වෙනත් වැඩසටහනක විවෘතව ඇති නිසා ක්‍රියාව සම්පූර්ණ කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>ගොනුව %1 හි විවෘතව ඇති නිසා ක්‍රියාව සම්පූර්ණ කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>ගොනුව වසා නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>වර්ගය: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>ප්‍රමාණය: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>වෙනස් කළ දිනය: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>ගමනාන්ත ෆෝල්ඩරයට ප්‍රවේශය ප්‍රතික්ෂේප විය</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>ෆෝල්ඩරයට ප්‍රවේශය ප්‍රතික්ෂේප විය</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>ගොනුවට ප්‍රවේශය ප්‍රතික්ෂේප විය</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>මෙම ක්‍රියාව සිදු කිරීමට ඔබට අවසරයක් අවශ්‍යය</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>ගොනු නාමය දිග වැඩිය.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>අයිතමය සොයාගත නොහැකි විය. අයිතමයේ ස්ථානය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>මෙම මෙහෙයුම සම්පූර්ණ කිරීමට ප්‍රමාණවත් තැටි ඉඩක් නැත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>මෙහෙයුම සම්පූර්ණ කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>නව</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>ගොනු නාමයක පහත අක්ෂර කිසිවක් අඩංගු විය නොහැක:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>නව %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>සියලු අයිතම නැවත නම් කර නැත (%2 න් %1).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>නැවත නම් කළ නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>සහ තවත් %1ක්</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>උත්සාහ කර නැත: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>දැනටමත් නැවත නම් කළ අයිතම ඒවායේ නව නම් රඳවා ගනී.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>මාරු කිරීමේ වේග ප්‍රස්තාරය</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>විරාමයේ</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>වේගය: ගණනය කරමින්…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>පිටපත් කරමින්</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>ගෙන යමින්</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>වෙත සබැඳි සාදමින්</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>ප්‍රතිචක්‍රීකරණ බඳුනට යවමින්</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>මකමින්</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>යළි ස්ථාපනය කරමින්</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>ගුණාංග වෙනස් කරමින්</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>අයිතම සොයමින්</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% සම්පූර්ණයි</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>තවත් විස්තර</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>විරාමය</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>මෙහෙයුම විරාම කරන්න</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>අඩු විස්තර</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>ප්‍රතිචක්‍රීකරණය කරන්න</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>මකන්න</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>%2 වෙතින් %1 සඳහා සූදානම් වෙමින්</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%3 වෙතින් %4 වෙත %1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%3 වෙතින් %1 %2</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>නම: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>ඉතිරි කාලය:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>ඉතිරි අයිතම: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>ඉතිරි අයිතම: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% සම්පූර්ණයි</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>අවලංගු කරමින් - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>විරාමයේ - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>විරාම කරමින් - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>විරාම කරමින්…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>නැවත ආරම්භ කරන්න</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>මෙහෙයුම නැවත ආරම්භ කරන්න</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>දෝෂය</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>මෙහෙයුම සම්පූර්ණ කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>ගොනුව භාවිතයේ ඇත</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>ගොනුව වෙනත් වැඩසටහනක විවෘතව ඇති නිසා ක්‍රියාව සම්පූර්ණ කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>ගොනුව වසා නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>අවසරය අවශ්‍යයි</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>මෙම ක්‍රියාව සිදු කිරීමට ඔබට අවසරයක් අවශ්‍යය.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>වේගය: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>වේගය: තත්පරයට අයිතම %1ක්</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>වේගය: තත්පරයට අයිතම %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>අයිතම %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>තත්පර %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>තත්පර %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>මිනිත්තු %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>මිනිත්තු %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>පැය %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>පැය %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 සහ %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>ඉතිරි කාලය: ගණනය කරමින්…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>ඉතිරි කාලය: ආසන්න වශයෙන් %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>පූරණය වෙමින්…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>ලැයිස්තුගත නොකළ තවත් ෆෝල්ඩර (සීමාව %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>ෆෝල්ඩරය විවෘත කළ නොහැකි විය</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>ෆෝල්ඩරය ප්‍රතිචාර නොදැක්වීය (කාලය ඉකුත් විය)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>මුල් පිටුව</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>මෙම පරිගණකය</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>ඩෙස්ක්ටොප්</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>ලේඛන</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>පින්තූර</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>සංගීතය</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>වීඩියෝ</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>ජාලය</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ප්‍රතිචක්‍රීකරණ බඳුන</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>ස්ථාන</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>උපාංග සහ ධාවක</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>ජාල ස්ථාන</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>නව &amp;ටැබයේ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>නව &amp;කවුළුවක විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශයෙන් &amp;ගලවන්න</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;ඉක්මන් ප්‍රවේශයට අමුණන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;විසන්ධි කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;ගුණාංග</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;දසුන</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;අනුපිළිවෙල</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>ආරෝහණ</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>අවරෝහණ</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;කාණ්ඩ කරන්න</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>වර්ගය</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(කිසිවක් නැත)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;නැවුම් කරන්න</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;අලවන්න</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>ජාල &amp;ස්ථානයක් එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>මෙම ෆෝල්ඩරය හිස්ය.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>ඔබේ සෙවීමට ගැළපෙන අයිතම නැත.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>අතිශය විශාල නිරූපක</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>විශාල නිරූපක</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>මධ්‍යම නිරූපක</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>කුඩා නිරූපක</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>ලැයිස්තුව</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>විස්තර</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>ටයිල්</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>අන්තර්ගතය</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>නම</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>මුළු ප්‍රමාණය</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>නිදහස් ඉඩ</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>නම</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>වෙනස් කළ දිනය</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>සාදන ලද දිනය</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>මැකූ දිනය</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>ප්‍රමාණය</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>වර්ගය</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>හිමිකරු</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>කණ්ඩායම</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>ආරෝහණ</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>අවරෝහණ</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>ෆෝල්ඩර පළමුව</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>සැඟවුණු අන්තිමට</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>කුඩා/ලොකු අකුරු සංවේදී</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>විස්තර කවුළුව</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>ෆෝල්ඩරය මකන්න</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>ගොනුව මකන්න</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>ඔබට මෙම ෆෝල්ඩරය ප්‍රතිචක්‍රීකරණ බඳුනට ගෙන යාමට අවශ්‍ය බව විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>ඔබට මෙම ගොනුව ප්‍රතිචක්‍රීකරණ බඳුනට ගෙන යාමට අවශ්‍ය බව විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>ඔබට මෙම ෆෝල්ඩරය ස්ථිරවම මකා දැමීමට අවශ්‍ය බව විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>ඔබට මෙම ගොනුව ස්ථිරවම මකා දැමීමට අවශ්‍ය බව විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>සාදන ලද දිනය: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>වෙනස් කළ දිනය: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>වර්ගය: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>ප්‍රමාණය: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>මුල් ස්ථානය:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>බහු අයිතම මකන්න</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>ඔබට මෙම අයිතම %1 ප්‍රතිචක්‍රීකරණ බඳුනට ගෙන යාමට අවශ්‍ය බව විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>ඔබට මෙම අයිතම %1 ස්ථිරවම මකා දැමීමට අවශ්‍ය බව විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>ඔබට ප්‍රතිචක්‍රීකරණ බඳුනේ ඇති සියලු අයිතම ස්ථිරවම මකා දැමීමට අවශ්‍ය බව විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;ඔව්</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;නැහැ</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>මෙම ෆෝල්ඩරය ප්‍රතිචක්‍රීකරණ බඳුනට ගෙන යා හැකි දැයි සත්‍යාපනය කළ නොහැකි විය. ඔබට එය ස්ථිරවම මකා දැමීමට අවශ්‍ය බව විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>මෙම ගොනුව ප්‍රතිචක්‍රීකරණ බඳුනට ගෙන යා හැකි දැයි සත්‍යාපනය කළ නොහැකි විය. ඔබට එය ස්ථිරවම මකා දැමීමට අවශ්‍ය බව විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>මෙම අයිතම %1 ප්‍රතිචක්‍රීකරණ බඳුනට ගෙන යා හැකි දැයි සත්‍යාපනය කළ නොහැකි විය. ඔබට ඒවා ස්ථිරවම මකා දැමීමට අවශ්‍ය බව විශ්වාසද?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>ප්‍රතිචක්‍රීකරණ බඳුන හිස් කරන්න</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>මෙම ෆෝල්ඩරය ප්‍රතිචක්‍රීකරණ බඳුනට දැරිය නොහැකි තරම් විශාලය.
+
+ඔබට එය ස්ථිරවම මකා දැමීමට අවශ්‍යද?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>මෙම ගොනුව ප්‍රතිචක්‍රීකරණ බඳුනට දැරිය නොහැකි තරම් විශාලය.
+
+ඔබට එය ස්ථිරවම මකා දැමීමට අවශ්‍යද?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>සහ තවත් %1ක්</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>ඔබ පිළිතුරු දීමෙන් පසු අයිතමය වෙනස් වූ අතර එය මකා දමා නැත:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>ඔබ පිළිතුරු දීමෙන් පසු අයිතම වෙනස් වූ අතර ඒවා මකා දමා නැත:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>මකන්න</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>ඩෙස්ක්ටොප්</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>ලේඛන</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>පින්තූර</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>සංගීතය</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>වීඩියෝ</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>දේශීයව ගබඩා කළ</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>සියලු ගොනු වර්ග</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>පින්තූර</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>වීඩියෝ</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>පෙරහන</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>ගොනු වර්ගය අනුව පෙරන්න</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>මුල් පිටුව</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>මෑත</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>ප්‍රියතම</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>බෙදාගත්</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>මෑත ක්‍රියාකාරකම් පෙන්විය නොහැක</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>ඔබේ මෑත ගොනු මෙහි දිස්වේ.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>ඔබේ ප්‍රියතම මෙහි දිස්වේ.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>තවමත් බෙදාගත් ගොනු නැත</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>ඔබේ සෙවීමට ගැළපෙන අයිතම නැත.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>ඔබ මෑතදී භාවිතා කළ ගොනු මෙහි පෙන්වීමට File Explorer හට අවසරය අවශ්‍යයි.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>ඔබ විවෘත කරන ගොනු ඉක්මන් ප්‍රවේශය සඳහා මෙහි දිස්වේ.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>ගොනුවක් තෝරා මෙතැනින් එයට ප්‍රවේශ වීමට ප්‍රියතමයට එක් කරන්න තෝරන්න.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>ගොනුවක් ඔබේ ගිණුම සමඟ බෙදාගත් විට, ඔබට මෙතැනින් එයට ඉක්මනින් ප්‍රවේශ විය හැක.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>ෆෝල්ඩර විකල්පවල රහස්‍යතා සැකසුම් විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>අමුණන ලද</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>මාර්ගය: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>ගොනු ස්ථානය විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>මෙම ගොනුව සඳහා තවත් ක්‍රියා බලන්න</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;දසුන</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>ටයිල්</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>අන්තර්ගතය</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>&amp;අනුපිළිවෙල</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>&amp;කාණ්ඩ කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;නැවුම් කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;අලවන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>නව &amp;ටැබයේ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>නව &amp;කවුළුවක විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශයෙන් &amp;ගලවන්න</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;ඉක්මන් ප්‍රවේශයට අමුණන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශයෙන් &amp;ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>&amp;මාර්ගය ලෙස පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>&amp;ප්‍රියතමයෙන් ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;ප්‍රියතමයට එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>ලැයිස්තුවෙන් &amp;ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>ගොනු &amp;ස්ථානය විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශය</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>නම</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>ප්‍රවේශ වූ දිනය</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>ක්‍රියාකාරකම</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows නිරූපක භාවිතා කරන්න</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>නිරූපක බාගත කරමින්…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>නිරූපක සත්‍යාපනය කර යොදමින්…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>නිරූපක බාගත කරමින්… (%2 න් %1)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent තේමාව තවමත් භාවිතයේ ඇත.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windows නිරූපක දැන් අන්තර්ජාලයෙන් බාගත කෙරේ. ඉදිරියට යාමට පෙර මෙය කියවන්න.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• නිරූපක Microsoft ගේ දේපළයි. ඒවා මෙම මෘදුකාංගයේ කොටසක් නොවන අතර එයින් බෙදා හරින්නේ නැත.
+• ඒවා බාගත කරන්නේ බලපත්‍රයක් ප්‍රකාශ නොකරන සහ මෙම ව්‍යාපෘතිය හෝ Microsoft සමඟ ඇසුරක් නැති තෙවන පාර්ශ්වයක ගබඩාවකින් (%1, අනුවාදය %2).
+• ඔබ ඒවා භාවිතා කරන්නේ ඔබේම අවදානමෙන් සහ පුද්ගලික භාවිතය සඳහා පමණි. මෙය Microsoft ගේ නියමයන් සහ ඔබේ රටේ නීතිය මගින් අවසර දී ඇත්දැයි පරීක්ෂා කරන්න.
+• ඔබ ගැන කිසිවක් යවන්නේ නැත; නිරූපක ගොනු පමණක් බාගත කෙරේ.
+• ඔබට කැමති ඕනෑම වේලාවක Fluent තේමාවට ආපසු ගොස් බාගත කළ නිරූපක මකා දැමිය හැක.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>ඔබ තහවුරු කළ පසු Windows නිරූපක බාගත කෙරේ.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>බාගත කළ නිරූපක ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (පෙරනිමි)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;බාගෙන භාවිතා කරන්න</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>බාගත කළ නිරූපක සත්‍යාපනයේදී අසාර්ථක වී මකා දමන ලදී (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>අවසානයේ අනාථ «%» එකක්; වචනානුසාරයෙන් % සඳහා %% භාවිතා කරන්න.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 මෙහි භාවිතා කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 තර්ක කිහිපයකට පුළුල් වන අතර තනි තර්කයක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>නොදන්නා ස්ථානගත කරන්නා %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>ස්ථානගත කරන්නන් (සෑම එකක්ම වෙන් වෙන් තර්ක බවට පත්වේ, කිසිවිටක ෂෙල් පෙළ නොවේ):
+  %f  පළමු අයිතමයේ මාර්ගය
+  %F  සියලු අයිතමවල මාර්ග (තර්කයේ තනිව)
+  %n  පළමු අයිතමයේ නම
+  %N  සියලු අයිතමවල නම් (තර්කයේ තනිව)
+      (තර්කයේ ආරම්භයේ ඇති නමක් ./නම ලෙස යවනු ලබන අතර, එබැවින් එය කිසිවිටක විකල්පයක්, විධානයක් හෝ විකල්ප ගොනුවක් ලෙස කියවෙන්නේ නැත)
+  %d  පෙන්වන ෆෝල්ඩරය
+  %p  පළමු අයිතමය අඩංගු ෆෝල්ඩරය
+  %u  පළමු අයිතමයේ URL
+  %U  සියලු අයිතමවල URL (තර්කයේ තනිව)
+  %%  වචනානුසාරයෙන් %
+ෆෝල්ඩර පසුබිම් මෙනුවේ “අයිතමය” යනු ෆෝල්ඩරයමයි.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>හිස් රටාව.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>රටාව දිග වැඩිය (උපරිම %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>පාලන හෝ අදෘශ්‍යමාන අක්ෂරවලට අවසර නැත.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>රටාවේ තරු ගණන වැඩිය (උපරිම %1): සෑම «*» එකක්ම නම ගැළපීමේ වැඩය ගුණ කරයි.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>රටාවේ ප්‍රශ්නාර්ථ ලකුණු ගණන වැඩිය (උපරිම %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>රටාවේ «[...]» පන්ති ගණන වැඩිය (උපරිම %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>වලංගු නොවන MIME වර්ගය (උදාහරණ: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>වැඩසටහන හිස් විය නොහැක.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>වැඩසටහනේ null අක්ෂරයක් අඩංගුය.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>වැඩසටහනේ එය කරන දේ සැඟවිය හැකි පාලන හෝ අදෘශ්‍යමාන අක්ෂරයක් (උදාහරණයක් ලෙස පෙළ දිශා අක්ෂරයක්) අඩංගුය.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>ෂෙල් පෙළ දිග වැඩිය.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>වැඩසටහන දිග වැඩිය.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>වැඩසටහන නිරපේක්ෂ මාර්ගයක් (/usr/bin/x) හෝ නම පමණක් (x, PATH හි සොයනු ලැබේ) විය යුතුය: «%1» වැනි සාපේක්ෂ මාර්ගයක් වත්මන් ෆෝල්ඩරය මත රඳා පවතී.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>වැඩසටහනේ ස්ථානගත කරන්නන් අඩංගු විය නොහැක (මාර්ගයක් කිසිවිටක ක්‍රියාත්මක කළ හැකි ගොනුව නොවේ); වචනානුසාරයෙන් % සඳහා %% භාවිතා කරන්න.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>තර්ක ගණන වැඩිය (උපරිම %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>තර්කය %1 දිග වැඩිය.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>තර්කය %1 හි null අක්ෂරයක් අඩංගුය.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>තර්කය %1 හි පාලන හෝ අදෘශ්‍යමාන අක්ෂරයක් (උදාහරණයක් ලෙස පෙළ දිශා අක්ෂරයක්) අඩංගුය.</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>තර්කය %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>වලංගු නොවන වැඩ කරන නාමාවලිය.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>වැඩ කරන නාමාවලිය: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>වැඩ කරන නාමාවලිය නිරපේක්ෂ මාර්ගයක් විය යුතුය (හෝ %d හෝ %p වලින් ආරම්භ විය යුතුය).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[ටර්මිනලයේ] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>වලංගු නොවන හඳුනාගැනීම (අකුරු, ඉලක්කම් සහ . _ : - භාවිතා කරන්න, අක්ෂර %1 දක්වා).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>උප මෙනුවලට පමණක් අනුයුක්ත අයිතම ඇත.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>«%1» හඳුනාගැනීම සම්මත අයිතමයක් සඳහා වෙන් කර ඇත.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>«%1» හඳුනාගැනීම සම්මත වෙන්කරුවෙක් සඳහා වෙන් කර ඇත.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>ලේබලය හිස් විය නොහැක.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>ලේබලය දිග වැඩිය (උපරිම %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>ලේබලයේ පාලන හෝ අදෘශ්‍යමාන අක්ෂරවලට (පෙළ දිශා අක්ෂර ඇතුළුව) අවසර නැත.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>«%1» ලේබලය සම්මත මෙනු අයිතමයක් හා සමානය; මෙනුව භාවිතා කරන අයව ව්‍යාකූල නොකිරීමට වෙනත් එකක් තෝරන්න.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>නිරූපක නම දිග වැඩිය.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>තේමා නිරූපකයක නම භාවිතා කරන්න (අකුරු, ඉලක්කම්, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>නොදන්නා වර්ගය «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>«%1» වර්ගය මෙම මෙනුවේ නොපවතී.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>රටා ගණන වැඩිය (ලැයිස්තුවකට උපරිම %1).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>අවසර ඇති පරාසයෙන් පිටත.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>අවම අගය උපරිම අගයට වඩා විශාලය.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>ඇතුළත් කිරීම කිසිදු මෙනුවක දිස් නොවේ (සම්භාව්‍ය/නවීන).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>උප මෙනු ඉතා ගැඹුරට කූඩු කර ඇත (උපරිම මට්ටම් %1).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>සම්මත අයිතම තිබිය හැක්කේ මෙනුවේ මූල මට්ටමේ පමණි.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>අනුවාදය %1 වත්මන් එක නොවේ (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>නොදන්නා සම්මත අයිතමය «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>සම්මත අයිතමය «%1» නැවත නැවත පවතී.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>අනුපිටපත් හඳුනාගැනීම «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>ඇතුළත් කිරීම් ගණන වැඩිය (උපරිම %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>«%1» ඇතුළත් කිරීම අබල කර ඇත (සංස්කාරකයේ නිවැරදි කරන්න): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>ගොනුව ඉතා විශාලය (බයිට් %1; උපරිම %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>වලංගු නොවන JSON (ස්ථානය %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>ලේඛනය JSON වස්තුවක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>අනුවාදයක් නැත: කෙටුම්පතක් ලෙස සලකනු ලැබේ (අනුවාදය 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>ඍණ නොවන නිඛිලයක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>අනාගත අනුවාදය (%1): යෙදුමේ මෙම අනුවාදයට තේරෙන්නේ %2 දක්වා පමණි.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>අනුවාදය %1 හි ලේඛනය %2 වෙත සංක්‍රමණය කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>«explorerqt.context-menu» අපේක්ෂා කළේය.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>අවශ්‍ය ක්ෂේත්‍රය.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>වස්තුවක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>නොදන්නා සම්මත අයිතමය «%1» නොසලකා හරින ලදී.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» සම්මත අයිතමයක් වන අතර මූල මට්ටමට ආපසු ගෙන යන ලදී.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» නැවත නැවත පැවතුණි; පිටපත නොසලකා හරින ලදී.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>«%1» හඳුනාගැනීම නැවත නැවත හෝ වලංගු නොවේ; අලුත් කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>«%1» සම්මත අයිතමය නොතිබුණු අතර එහි පෙරනිමි ස්ථානයේ නැවත ඇතුළත් කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>සම්මත අයිතම %1ක් නොතිබුණු අතර ඒවායේ පෙරනිමි ස්ථානයේ නැවත ඇතුළත් කරන ලදී: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>කිසිදු අයිතමයක් තෝරා නැත.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>අයිතමයේ නම වලංගු UTF-8 නොවන අතර විධානයට ආරක්ෂිතව යැවිය නොහැක.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>අයිතමය දේශීය ගොනුවක් නොවේ (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>අයිතමය දේශීය ගොනුවක් නොවේ (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>අයිතමයට URL එකක් නැත (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>වත්මන් ෆෝල්ඩරය නොදනී (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>ෆෝල්ඩරයේ නම වලංගු UTF-8 නොවන අතර විධානයට ආරක්ෂිතව යැවිය නොහැක.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>එක් අයිතමයක නම වලංගු UTF-8 නොවන අතර විධානයට ආරක්ෂිතව යැවිය නොහැක.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>එක් අයිතමයක් දේශීය ගොනුවක් නොවේ (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>එක් අයිතමයකට URL එකක් නැත (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>ටර්මිනලයේ ක්‍රියාත්මක කිරීමට «%1» වැඩසටහන නිරපේක්ෂ මාර්ගයක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>ටර්මිනල් අනුකාරකයක් වින්‍යාස කර නැත (මනාපයන් &gt; උසස්).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal විධානය ලබා ගන්නේ තනි පෙළක් ලෙස පමණි (-e), එය ගොනු නම් සමඟ ආරක්ෂිත නොවේ. මනාපයන් &gt; උසස් හි වෙනත් අනුකාරකයක් තෝරන්න (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» අනුපිළිවෙලේ නොතිබුණු අතර අවසානයට එකතු කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>සමහර අභිරුචි ඇතුළත් කිරීම්වල පෙරහන් මෙම තේරීම සඳහා වැඩි වැඩයක් ඉල්ලයි; ඒවා මෙම මෙනුවේ සඟවන ලදී.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[අවසන්, පිටවීමේ කේතය %1. වැසීමට Enter ඔබන්න]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>නොදන්නා යතුර.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>අවශ්‍ය ක්ෂේත්‍රය.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>තන්තුවක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>true හෝ false විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>0 සහ %1 අතර නිඛිලයක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>තන්තු ලැයිස්තුවක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>ලැයිස්තුව දිග වැඩිය (උපරිම %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>වස්තුවක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>නොදන්නා සන්දර්භය «%1» (classic හෝ modern භාවිතා කරන්න).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>ෂෙල් එකේ ක්‍රියාත්මක වේ: වැඩසටහන් පෙළ /bin/sh මගින් අර්ථකථනය කෙරේ.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>ඇතුළත් කිරීම් ගණන වැඩිය (උපරිම %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>නොදන්නා වර්ගය «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>උප මෙනු ඉතා ගැඹුරට කූඩු කර ඇත (උපරිම මට්ටම් %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>ලැයිස්තුවක් විය යුතුය.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>සන්දර්භ මෙනුව අභිරුචිකරණය</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>වින්‍යාස ගොනුව පිළිබඳ අනතුරු ඇඟවීම්</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>අභිරුචිකරණය කළ යුතු මෙනුව</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>ගොනු, ෆෝල්ඩර සහ ධාවක</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>ෆෝල්ඩර පසුබිම</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>&amp;ඉහළට ගෙන යන්න</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>ඇතුළත් කිරීම එක් ස්ථානයක් ඉහළට ගෙන යයි (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>&amp;පහළට ගෙන යන්න</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>ඇතුළත් කිරීම එක් ස්ථානයක් පහළට ගෙන යයි (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>ඇතුළු කිරීම &amp;අඩු කරන්න</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>ඇතුළත් කිරීම උප මෙනුවෙන් ඉවතට ගනී (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;ඇතුළු කරන්න</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>ඇතුළත් කිරීම පෙර උප මෙනුව තුළට දමයි (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>&amp;ඇතුළත් කිරීමක් එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>විධානයක් සහිත නව ඇතුළත් කිරීමක් (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>&amp;උප මෙනුවක් එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>නව උප මෙනුව</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>උප &amp;ඇතුළත් කිරීමක් එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>තෝරාගත් උප මෙනුව තුළ නව ඇතුළත් කිරීමක්</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>&amp;වෙන්කරුවෙක් එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>වෙන් කිරීමේ රේඛාව</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;අනුපිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>අභිරුචි ඇතුළත් කිරීමේ පිටපත (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>අභිරුචි ඇතුළත් කිරීම ඉවත් කරයි (Delete). සම්මත අයිතම ඉවත් කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;පසුගමනය</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>අවසන් වෙනස පසුගමනය කරයි (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;නැවත කරන්න</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>පසුගමනය කළ වෙනස නැවත කරයි (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>මෙනු ඇතුළත් කිරීම්</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>සන්දර්භ මෙනු ඇතුළත් කිරීම් ලැයිස්තුව. අගුලක් ඇති අයිතම සම්මත වන අතර නැවත අනුපිළිවෙල කිරීමට පමණක් හැක.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>ඇතුළත් කිරීම</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>වර්ගය</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>ගුණාංග සහ පෙරදසුන</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>සඳහා පෙරදසුන</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ගොනුව</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>ධාවකය</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>තෝරාගත් අයිතම ගණන</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>එක් අයිතමයක්</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>අයිතම කිහිපයක් (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>මෙනු විලාසය</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>සම්භාව්‍ය</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>නවීන</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>නියැදි නම</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME වර්ගය ලැබෙන්නේ නියැදි නමේ දිගුවෙනි.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;මෙනුව:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;තේරීම:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;විලාසය:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>නියැදි &amp;නම:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>ප්‍රතිඵල මෙනුව</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>පෙරදසුන සැබෑ මෙනුවේම එන්ජිම භාවිතා කරන අතර මෙම වර්ගයේ අයිතමයක් සඳහා දිස්වන දේ පෙන්වයි.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;පෙරදසුන</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>පණිවිඩය</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>&amp;පෙරනිමි යළි ස්ථාපනය කරන්න…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>කර්මාන්තශාලා මෙනුවට ආපසු යයි (තහවුරු කිරීම ඉල්ලයි)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;ආනයනය කරන්න…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>JSON ගොනුවක් කියවයි. ආනයනය කෙරෙන දේ පෙන්වන අතර, වෙනස්කමකට පෙර තහවුරු කිරීම ඉල්ලයි.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>&amp;අපනයනය කරන්න…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>මෙනුව JSON ගොනුවකට සුරකියි</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;යොදන්න</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>දේශීය තැටිය</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>වත්මන් ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>ලේබලය</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>ඇතුළත් කිරීමේ පෙළ. කෙටිමං යතුරු අකුරට පෙර &amp; භාවිතා කරන්න.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>නිරූපකය</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>නිරූපක තේමාවේ නම (විකල්ප)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;සක්‍රිය (මෙනුවේ දිස්වේ)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;ලේබලය:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;නිරූපකය:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>විධානය</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>වැඩසටහන</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>උදා. /usr/bin/convert හෝ eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>තර්ක, පේළියකට එක බැගින්</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>පේළියකට එක තර්කයක්, උදා.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+සෑම පේළියක්ම එක තර්කයකි (උද්ධෘත නැත, ෂෙල් නැත). පේළි බිඳීමක් සඳහා \n සහ පසු-ඇල ඉරක් සඳහා \\ භාවිතා කරන්න.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>ස්ථානගත කරන්නන්: %f %F ගොනු · %n %N නම් · %d ෆෝල්ඩරය · %p අයිතමයේ ෆෝල්ඩරය · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>වැඩ කරන ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>හිස් = පෙන්වන ෆෝල්ඩරය; නිරපේක්ෂ මාර්ගය, %d හෝ %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>&amp;ටර්මිනලයේ ක්‍රියාත්මක කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;අවසන් වන තුරු රැඳී සිට අසාර්ථකත්ව පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>සලකුණ ඉවත් කළ විට, වැඩසටහන ආරම්භ කර අත්හරිනු ලැබේ (එය අවහිර නොකරන අතර පිටවීමේ දෝෂයක් නොපෙන්වයි).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>&amp;ෂෙල් එකේ ක්‍රියාත්මක කරන්න (භයානකයි)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>වැඩසටහන් ක්ෂේත්‍රයේ පෙළ /bin/sh ස්ක්‍රිප්ට් එකක් බවට පත්වේ; තර්ක $1, $2… ලෙස පැමිණේ (&quot;$@&quot; භාවිතා කරන්න). ස්ක්‍රිප්ට් එක තුළ %f සමඟ විධාන ගොඩනොනගන්න.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>අවවාදයයි: ෂෙල් ප්‍රකාරයේදී වැඩසටහන් පෙළ /bin/sh මගින් අර්ථකථනය කෙරේ. ගොනු තවමත් පරාමිති ලෙස ($1, $@) පැමිණෙන අතර, කිසිවිටක පෙළ තුළ නොවේ.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>වැඩ&amp;සටහන:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>ත&amp;ර්ක:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>වැඩ කරන &amp;ෆෝල්ඩරය:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>දිස්වන්නේ කොහේද</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>පමණක් සඳහා (නම් සහ MIME වර්ග)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>උදා. *.png; *.jpg; image/*  (හිස් = සියල්ල)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>; මගින් වෙන් කළ රටා. නම් (*.png, report*) හෝ MIME වර්ග (image/*, text/plain). අයිතම කිහිපයක් තෝරා ඇති විට, ඒ සියල්ලම ගැළපිය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>කිසිවිටක නොවේ (නම් සහ MIME වර්ග)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>උදා. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>තෝරාගත් ඕනෑම අයිතමයක් මෙම රටා වලින් එකකට ගැළපේ නම්, ඇතුළත් කිරීම දිස් නොවේ.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>තෝරාගත් අයිතමවල අවම ගණන</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>අවමයක් නැත</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>තෝරාගත් අයිතමවල උපරිම ගණන</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>උපරිමයක් නැත</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>සම්භාව්‍ය මෙනුව</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>නවීන මෙනුව</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;වර්ග:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;පමණක් සඳහා:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>කිසිවිටක &amp;නොවේ:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>අ&amp;වම අයිතම:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>උ&amp;පරිම අයිතම:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>මෙනු විලාසය:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>ඇතුළත් කිරීම සමඟ ගැටළු</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>තවම නොයෙදූ වෙනස්කම් ඉවත දමන්නද?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>සම්මත අයිතම තිබිය හැක්කේ මෙනුවේ මූල මට්ටමේ පමණි.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>ඇතුළත් කිරීමක් තමා තුළටම ගෙන යා නොහැක.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>උප මෙනු ඉතා ගැඹුරට කූඩු කර ඇත (උපරිම මට්ටම් %1).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>නව ඇතුළත් කිරීම</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>නව උප ඇතුළත් කිරීම</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (පිටපත)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>සම්මත අයිතම ඉවත් කළ නොහැක; නැවත අනුපිළිවෙල කිරීමට පමණක් හැක.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>පෙරනිමි යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>සියලු අභිරුචි ඇතුළත් කිරීම් ඉවත් කර සන්දර්භ මෙනුවේ කර්මාන්තශාලා අනුපිළිවෙලට ආපසු යන්නද? වෙනස බලපැවැත්වෙන්නේ යොදන්න ඔබා පසුවය, එයට පෙර පසුගමනය කළ හැක.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>පෙරනිමි මෙනුව යළි ස්ථාපනය කරන ලදී (තවම යොදා නැත).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>යෙදිය නොහැක: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>යෙදීම අවලංගු කරන ලදී: මෙම සංස්කාරකය කියවූ පසු මෙනු ගොනුව වෙනත් කවුළුවක් හෝ වැඩසටහනක් විසින් වෙනස් කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>වින්‍යාසය සුරැකිය නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>යොදන ලදී. සියලු කවුළුවල ඊළඟ සන්දර්භ මෙනුවේ සිට බලපැවැත්වේ.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>මෙම සංස්කාරකය විවෘත කළ පසු සන්දර්භ මෙනු ගොනුව වෙනත් කවුළුවක් හෝ වැඩසටහනක් විසින් වෙනස් කරන ලදී.
+
+ඔබ දැන් යොදන්නේ නම්, එම වෙනස්කම් නැති වේ.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;ගොනුවෙන් නැවත පූරණය කරන්න (මගේ වෙනස්කම් ඉවත දමයි)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;මෙහි ඇති දෙයින් උඩින් ලියන්න</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>ගොනුවෙන් නැවත පූරණය කරන ලදී: මෙම සංස්කාරකයෙන් පිටත කළ වෙනස්කම් පූරණය කරන ලද අතර ඔබේ ඒවා ඉවත දමන ලදී.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>ඔව්</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>නැහැ</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>අපනයනය කළ නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>%1 වෙත අපනයනය කරන ලදී</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>මෙනුව අපනයනය කරන්න</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>කුමක් අපනයනය කරන්නද?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>සියල්ල (සම්මත + අභිරුචි)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>අභිරුචි ඇතුළත් කිරීම් පමණි</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>සන්දර්භ මෙනුව අපනයනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>සන්දර්භ මෙනුව (*.json);;සියලු ගොනු (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>සන්දර්භ මෙනුව ආනයනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>%1 කියවිය නොහැකි විය: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: ගොනුව ඉතා විශාලය (උපරිම %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>ආනයනය ප්‍රතික්ෂේප විය</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>%1 ගොනුව ආනයනය නොකරන ලදී: එය වලංගුකරණය සමත් නොවීය. කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>මාර්ගය අනුව දෝෂ</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>ආනයනය ප්‍රතික්ෂේප විය: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>ආනයනය කරන ලදී (මුළු අභිරුචි ඇතුළත් කිරීම් %1ක්); තවම යොදා නැත.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>සම්මත මෙනු අයිතමය: එය නැවත අනුපිළිවෙල කළ හැක, නමුත් ඉවත් කිරීමට හෝ වෙනස් කිරීමට නොහැක.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  වෙන්කරු  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>සම්මත වෙන්කරු: එය ගෙන යා හැක හෝ ඉවත් කළ හැක.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>අභිරුචි ඇතුළත් කිරීම ඉවත් කරයි (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>ලැයිස්තුවෙන් ඇතුළත් කිරීමක් තෝරන්න, නැතහොත් ඇතුළත් කිරීමක් එක් කරන්න භාවිතා කරන්න.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» යනු සම්මත සන්දර්භ මෙනු අයිතමයකි. එය ගෙන යා හැක (ඉහළට ගෙන යන්න, පහළට ගෙන යන්න, ඇදගෙන යාම), නමුත් ඉවත් කිරීමට, නැවත නම් කිරීමට හෝ වෙනස් කිරීමට නොහැක.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>වෙන්කරු: ඇතුළත් කිරීම් කණ්ඩායම් අතර රේඛාවකි. එය ගෙන යා හැක, අනුපිටපත් කළ හැක හෝ ඉවත් කළ හැක.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>යෙදීමට පෙර නිවැරදි කළ යුතු ගැටළුව %nයි. පළමුවැන්න: %1</numerusform><numerusform>යෙදීමට පෙර නිවැරදි කළ යුතු ගැටළු %nකි. පළමුවැන්න: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>උදාහරණය</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(අනෙකුත් පද්ධති අයිතම)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>නව ටැබයේ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>නව කවුළුවක විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශයට අමුණන්න</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>පෙළ සංස්කාරකයේ සංස්කරණය කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>ටර්මිනලයේ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>සමඟ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>සියල්ල උපුටා ගන්න…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>මෙතැනට උපුටා ගන්න</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>මාර්ගය ලෙස පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>අනෙකුත් පද්ධති අයිතම</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>වෙත යවන්න</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>නව</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>කපන්න</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>අලවන්න</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>කෙටිමඟ සාදන්න</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>මකන්න</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>නැවත නම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>දසුන</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>අනුපිළිවෙල</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>කාණ්ඩ කරන්න</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>නැවුම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>සියල්ල තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>සැඟවුණු ගොනු පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>ජාල ස්ථානයක් එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>වසන්න</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>පෙරනිමි</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>වෙන්කරු</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>«%1» වැඩසටහන PATH හි සොයාගත නොහැකි විය («.» වැනි හෝ හිස් සාපේක්ෂ ඇතුළත් කිරීම් නොසලකා හරිනු ලැබේ).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>«%1» වැඩසටහන නිරපේක්ෂ මාර්ගයක් නොවේ; සාපේක්ෂ මාර්ගයක් වැඩ කරන ෆෝල්ඩරය මත රඳා පවතී.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» නොපවතී හෝ ක්‍රියාත්මක කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>«%1» සම්මත ඇතුළත් කිරීම සැලසුමේ නොතිබුණු අතර අවසානයට නැවත දමන ලදී.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>සන්දර්භ මෙනුව: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>«%1» වැඩ කරන ෆෝල්ඩරය නොපවතී.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>ආරම්භ කළ නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>විධානය %1 කේතයෙන් අවසන් විය.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>විධානය බාධා විය.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>සන්දර්භ මෙනුව ආනයනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>ගොනුව: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>අවවාදයයි: මෙම ගොනුව විධානයක් %nක් ගෙන එයි. එය මෙනුවේ පවතින අතර ඔබ ක්‍රියාත්මක කරන විට ඔබේ අවසර සමඟ ක්‍රියාත්මක වේ. දැන් කිසිවක් ක්‍රියාත්මක නොවේ, නමුත් ඔබ විශ්වාස කරන අයගේ ගොනු පමණක් ආනයනය කරන්න. පහත ලැයිස්තුව පරීක්ෂා කරන්න.</numerusform><numerusform>අවවාදයයි: මෙම ගොනුව විධාන %nක් ගෙන එයි. ඒවා මෙනුවේ පවතින අතර ඔබ ක්‍රියාත්මක කරන විට ඔබේ අවසර සමඟ ක්‍රියාත්මක වේ. දැන් කිසිවක් ක්‍රියාත්මක නොවේ, නමුත් ඔබ විශ්වාස කරන අයගේ ගොනු පමණක් ආනයනය කරන්න. පහත ලැයිස්තුව පරීක්ෂා කරන්න.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>ආනයනය කෙරෙන විධාන</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>ස්ථානය</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>ඇතුළත් කිරීම</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>විධානය</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NON-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[දිගු පේළිය] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>සෑම විධානයක්ම සම්පූර්ණයෙන් (කිසිවක් කෙටි කර නැත; උද්දීපනය: ASCII නොවන අක්ෂර, පේළි බිඳීම් සහ ගැලවුම්, දිගු පේළි):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>විධාන සම්පූර්ණයෙන්</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>මෙම විධාන ක්‍රියාත්මක විය හැකි බව මම තේරුම් ගන්නා අතර ඒවා ආනයනය කිරීමට කැමැත්තෙමි</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>ආනයනය කරන ආකාරය</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;ඒකාබද්ධ කරන්න</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>ගොනුවේ අභිරුචි ඇතුළත් කිරීම් දැනට පවතින ඒවාට එක් කරයි. සම්මත අයිතමවල අනුපිළිවෙල නොවෙනස්ව පවතී.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;ප්‍රතිස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>ගොනුවේ අනුපිළිවෙල සහ ඇතුළත් කිරීම් භාවිතා කරයි. සම්මත අයිතම මෙනුවේ පවතී: ඒවා කිසිවිටක අතුරුදහන් නොවේ.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;ආනයනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>විධාන %1ක්, උප මෙනු %2ක්, තමන්ගේම වෙන්කරු %3ක්; සම්මත අයිතම %4ක ස්ථානය.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>විධාන %1ක් ෂෙල් එක භාවිතා කරයි.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>ගොනුව සංකේතාත්මක සබැඳියකි (symbolic link) සහ භාවිතා නොකෙරේ (වෙනස් ද නොකෙරේ); මෙහි සාමාන්‍ය ගොනුවක් තබන්න.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>ගොනුව කියවිය නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>මාර්ගය සාමාන්‍ය ගොනුවක් නොවන අතර (ෆෝල්ඩරයක්, පයිපයක් හෝ උපාංගයක්) භාවිතා නොකෙරේ.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>ගොනුව වෙනත් පරිශීලකයෙකුට අයත් වන අතර (uid %1) පරිපාලකයා විසින් පවා භාවිතා නොකෙරේ.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>ගොනුව වෙනත් පරිශීලකයින්ට වෙනස් කළ හැකි අතර එය සීමා කිරීමට නොහැකි විය (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>ගොනුවේ ෆෝල්ඩරය වෙනත් පරිශීලකයින්ට වෙනස් කළ හැකි අතර එය සීමා කිරීමට නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>සන්දර්භ මෙනු අභිරුචිකරණ ගොනුව භාවිතා කළ නොහැකි විය; පෙරනිමි මෙනුව භාවිතයේ ඇත. ඔබට එය යළි ලබාගත හැකි වන පරිදි ගොනුව තබා ගන්නා ලදී: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>ගොනුව ඉතා විශාලය.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>හිස් මාර්ගය.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>වින්‍යාස ෆෝල්ඩරය සෑදිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>වින්‍යාස ගොනුව සංකේතාත්මක සබැඳියකි; යෙදීමට එය ඉවත් කරන්න හෝ සාමාන්‍ය ගොනුවකින් ප්‍රතිස්ථාපනය කරන්න.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>වින්‍යාස ගොනු මාර්ගය සාමාන්‍ය ගොනුවක් නොවේ; යෙදීමට එය ඉවත් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>උපස්ථය සඳහා වත්මන් ගොනුව කියවිය නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>වත්මන් ගොනුවේ උපස්ථය සෑදිය නොහැකි විය: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>සංචලන කවුළුව</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>අමුණන ලද ස්ථාන, මෙම පරිගණකය සහ ජාලය</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>මුල් පිටුව</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ප්‍රතිචක්‍රීකරණ බඳුන</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>මෙම පරිගණකය</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>ජාලය</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>ඩෙස්ක්ටොප්</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>ලේඛන</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>පින්තූර</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>සංගීතය</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>වීඩියෝ</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>අයිතම %1ක්</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>අයිතම 1ක් තෝරා ඇත</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>අයිතම %1ක් තෝරා ඇත</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1ක් නිදහස්</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;හකුළන්න</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;පුළුල් කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>නව &amp;ක්‍රියාවලියක විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>නව &amp;ටැබයේ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>නව &amp;කවුළුවක විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>වත්මන් ෆෝල්ඩරය ඉක්මන් ප්‍රවේශයට අමුණන්න</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශයෙන් &amp;ගලවන්න</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශයට අමුණන්න</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;ඉක්මන් ප්‍රවේශයට අමුණන්න</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශයෙන් &amp;ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;ටර්මිනලයේ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>මෙහි Power&amp;Shell කවුළුව විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Microsoft Defender සමඟ ස්කෑන් කරන්න...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>BitLoc&amp;ker සක්‍රිය කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>ප්‍රවේශය &amp;ලබා දෙන්න</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>පෙර &amp;අනුවාද යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>පුස්තකාලයට &amp;ඇතුළත් කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>&amp;ආරම්භයට අමුණන්න</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>&amp;මාර්ගය ලෙස පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;වෙත යවන්න</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;කපන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;මකන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>&amp;නැවත නම් කරන්න</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;නව</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;ෆෝමැට් කරන්න...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;විසන්ධි කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;කළමනාකරණය</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>ජාල &amp;ධාවකය සිතියම් ගත කරන්න...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>ජාල &amp;ධාවකය විසන්ධි කරන්න...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>ජාල &amp;ස්ථානයක් එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>ප්‍රතිචක්‍රීකරණ &amp;බඳුන හිස් කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;පෙරනිමි පුස්තකාල යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>සංචලන කවුළුවේ නොපෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>&amp;පුස්තකාල පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>&amp;සියලු ෆෝල්ඩර පුළුල් කරන්න</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>වත්මන් &amp;ෆෝල්ඩරය දක්වා පුළුල් කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;සවි කරන්න</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>File Explorer</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows හට '%1' සොයාගත නොහැක. අක්ෂර වින්‍යාසය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>මෙම ෆෝල්ඩරයට ප්‍රවේශ වීමට ඔබට දැනට අවසරයක් නැත.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>මෙම ෆෝල්ඩරයට ස්ථිරවම ප්‍රවේශය ලබා ගැනීමට ඉදිරියට යන්න ක්ලික් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>ඉදිරියට යන්න</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>ජාල දෝෂය</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows හට %1 වෙත ප්‍රවේශ විය නොහැක</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>නමේ අක්ෂර වින්‍යාසය පරීක්ෂා කරන්න. නැතහොත් ඔබේ ජාලයේ ගැටළුවක් තිබිය හැක. ජාල ගැටළු හඳුනාගෙන විසඳීමට උත්සාහ කිරීමට රෝග විනිශ්චය ක්ලික් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>දෝෂ කේතය: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>ජාල නාමය සොයාගත නොහැක.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>ජාල මාර්ගය සොයාගත නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>රෝග විනිශ්චය</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>ෆෝල්ඩරය භාවිතයේ ඇත</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>ෆෝල්ඩරය හෝ එහි ඇති ගොනුවක් වෙනත් වැඩසටහනක විවෘතව ඇති නිසා ක්‍රියාව සම්පූර්ණ කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>ෆෝල්ඩරය හෝ ගොනුව වසා නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>නැවත උත්සාහ කරන්න</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>USB විශාල ධාරිතා ආචයන උපාංගය ඉවත් කිරීමේ ගැටළුවක්</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>මෙම උපාංගය දැනට භාවිතයේ ඇත. උපාංගය භාවිතා කරන ඕනෑම වැඩසටහන්, කවුළු හෝ වෙනත් ටැබ් වසා නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>ස්ථානය ලබා ගත නොහැක</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 ප්‍රවේශ විය නොහැක.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows හට '%1' වෙත ප්‍රවේශ විය නොහැක.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>විස්තර බලන්න</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>විස්තර සඟවන්න</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>අයිතමයේ තොරතුරු කියවිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>සංකේතාත්මක සබැඳියකට තමන්ගේම අවසර නැත: ඉලක්ක ගොනුවේ ගුණාංග විවෘත කරන්න.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>ෆෝල්ඩර වැඩසටහන් ලෙස ක්‍රියාත්මක නොකෙරේ. ෆෝල්ඩරයක් සඳහා, පද්ධති ක්‍රියාත්මක කිරීමේ අවසරය යනු එයට ප්‍රවේශයයි (සංස්කරණය…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>සාමාන්‍ය ගොනු පමණක් වැඩසටහනක් ලෙස ක්‍රියාත්මක කළ හැක.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>මෙම අයිතමයේ ගොනු පද්ධතිය කියවීමට පමණි.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>අවසර වෙනස් කළ හැක්කේ හිමිකරුට හෝ පරිපාලකයෙකුට පමණි.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>එය සංකේතාත්මක සබැඳියකි; අවසරය ඉලක්ක ගොනුවට අයත් වේ</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>එය සාමාන්‍ය ගොනුවක් නොවේ</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>ගොනු පද්ධතිය වෙනස පිළිගත් නමුත් ක්‍රියාත්මක කිරීමේ අවසරය යොදා නැත (සියලු ගොනු සඳහා එක් ස්ථාවර ප්‍රකාරයක් ඇති vfat, ntfs සහ සමහර FUSE ගොනු පද්ධතිවල සාමාන්‍යයි)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>අවසරය වෙනස් කළ නොහැකි විය: /proc සවි කර නැත (සංකේතාත්මක සබැඳි අනුගමනය නොකර ගොනුව වෙනස් කිරීමට එය අවශ්‍යයි)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>ගොනු නාමය හිස් විය නොහැකි අතර “/” අඩංගු විය නොහැක.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>මෙම ෆෝල්ඩරයේ දැනටමත් “%1” නමින් අයිතමයක් ඇත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>නැවත නම් කළ නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>ඔව්</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>නැහැ</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ගොනු ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ගොනුව</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>ගොනු වර්ගය:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>සමඟ විවෘත වේ:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>තැටියේ ප්‍රමාණය:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>වෙනස් කළ:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>ප්‍රවේශ වූ:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>සාදන ලද:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>ගුණාංග:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>අඩංගුයි:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>වසන්න</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>අයිතම %1ක්</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>සාමාන්‍ය</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>ආරක්ෂාව</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>විස්තර</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>යොදන්න</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>වර්ගය:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>වෙනස් කරන්න…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>ස්ථානය:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>ප්‍රමාණය:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>කියවීමට පමණි</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>සැඟවුණු</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linux හි අයිතමයක් සැඟවීම එහි නම මත රඳා පවතී (තිතකින් ආරම්භ වේ). එය වෙනස් කිරීමට අයිතමය නැවත නම් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>%1 වර්ගයේ සියල්ල</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>බහු වර්ග</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>%1 හි සියල්ල</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>බහු ස්ථාන</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>ගණනය කරමින්…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>ගුණාංග වෙනස් කළ හැක්කේ දේශීය අයිතම සඳහා පමණි.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 ගොනුව</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 ගොනු</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 ෆෝල්ඩර</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(යෙදුමක් නැත)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>ක්‍රියාත්මක කිරීම</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>ගොනුව වැඩසටහනක් ලෙස ක්‍රියාත්මක කිරීමට ඉඩ දෙන්න</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>තෝරාගත් අයිතම කිසිවක් වැඩසටහනක් ලෙස ක්‍රියාත්මක කිරීම වෙනස් කිරීමට ඉඩ නොදේ.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>සලකුණු කළ: හිමිකරුට, කණ්ඩායමට සහ ගොනුව කියවිය හැකි අනෙක් අයට එය ක්‍රියාත්මක කිරීමටද හැකි වේ. සලකුණු නොකළ: කිසිවෙකුට එය ක්‍රියාත්මක කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+අයිතම වෙනස් තත්ත්වවල ඇත: ඔබ සලකුණු කරන තුරු හෝ සලකුණ ඉවත් කරන තුරු කිසිවක් වෙනස් නොවේ.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%2 න් අයිතම %1ක් වෙනස් නොකෙරේ (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>අයිතම කිහිපයක් තෝරා ඇත: හිමිකරු, කණ්ඩායම සහ අනෙක් අයගේ අවසර සංස්කරණය කරන්නේ එක් වරකට එක් අයිතමයකි. පහත විකල්පය තේරීමේ ඇති සියලු සාමාන්‍ය ගොනුවලට අදාළ වේ.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>වස්තු නම:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>කණ්ඩායම් හෝ පරිශීලක නම්:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (හිමිකරු)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (කණ්ඩායම)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>අනෙකුත්</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>සංස්කරණය…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>අවසර වෙනස් කිරීමට සංස්කරණය ක්ලික් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>සඳහා අවසර
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>ඉඩ දෙන්න</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>ප්‍රතික්ෂේප කරන්න</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>ඉහත අවසර යනු ගොනු පද්ධති ප්‍රවේශ බිටු (හිමිකරු, කණ්ඩායම සහ අනෙක් අය) වේ. “ප්‍රතික්ෂේප කරන්න” යනු බිටුව සකසා නැති බවයි.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>කියවීම</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>ලිවීම</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>ෆෝල්ඩරයට ප්‍රවේශය (ක්‍රියාත්මක කිරීම)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>ක්‍රියාත්මක කිරීම</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>හිමිකරු</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>කණ්ඩායම</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>අවසර වෙනස් කරන්න</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>“%1” හි අවසර %2 සිට %3 දක්වා වෙනස් කරන්නද?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>ගුණාංගය</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>අගය</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>විස්තරය</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>මාතෘකාව</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>විෂය</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>ශ්‍රේණිගත කිරීම</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>ටැග්</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>අදහස්</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>රූපය</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>මාන</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>පළල</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>උස</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>තිරස් විභේදනය</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>සිරස් විභේදනය</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>බිට් ගැඹුර</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>නම</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>අයිතම වර්ගය</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>ෆෝල්ඩර මාර්ගය</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>සාදන ලද දිනය</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>වෙනස් කළ දිනය</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>ප්‍රවේශ වූ දිනය</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>ප්‍රමාණය</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>හිමිකරු</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>%1 සඳහා අවසර</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>ගුණාංග යොදමින්</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>අයිතම ගණන් කරමින්…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>ඔබ අවලංගු කළහොත්, දැනටමත් වෙනස් කර ඇති දේ වෙනස්වම පවතී: වෙනස්කම් පසුගමනය නොකෙරේ.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>අයිතම %1ක් හමු විය</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>අයිතම %1ක් හමු විය</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>අයිතම 1 න් 1</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>අයිතම %2 න් %1</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>කියවීමට පමණක් ලෙස සකසමින්…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>කියවීමට පමණක් සැකසුම ඉවත් කරමින්…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>මෙහෙයුම අවලංගු කරන ලදී</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>ගුණාංග අසාර්ථකත්ව සහිතව යොදන ලදී</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>ගුණාංග යොදන ලදී</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>අයිතම %1ක් වෙනස් කරන ලදී</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>අයිතම %1ක් වෙනස් කරන ලදී</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>අසාර්ථකත්ව %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>අසාර්ථකත්ව %1ක්</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>අයිතම %1ක් දැනටමත් මෙම ගුණාංගය තිබුණි.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>අයිතම %1ක් දැනටමත් මෙම ගුණාංගය තිබුණි.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>සංකේතාත්මක සබැඳි %1ක් ඒ අයුරින්ම තබන ලදී (සබැඳි කිසිවිටක අනුගමනය නොකෙරේ).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>සංකේතාත්මක සබැඳි %1ක් ඒ අයුරින්ම තබන ලදී (සබැඳි කිසිවිටක අනුගමනය නොකෙරේ).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>ෆෝල්ඩර %1ක් තුළට ඇතුළු නොවිණි (වෙනත් සවි කිරීමේ ලක්ෂ්‍යයක් හෝ මට්ටම් %2 ට වඩා ගැඹුරු).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>ෆෝල්ඩර %1ක් තුළට ඇතුළු නොවිණි (වෙනත් සවි කිරීමේ ලක්ෂ්‍යයක් හෝ මට්ටම් %2 ට වඩා ගැඹුරු).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>මෙහෙයුම අවලංගු කරන ලදී. දැනටමත් සැකසූ අයිතම වෙනස්වම පවතී; වෙනස්කම් පසුගමනය නොකෙරේ.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>සමහර අයිතම වෙනස් කළ නොහැකි විය. අනෙක් ඒවා වෙනස්වම පවතී; වෙනස්කම් පසුගමනය නොකෙරේ.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… සහ ලැයිස්තුගත නොකළ තවත් %1ක්.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… සහ ලැයිස්තුගත නොකළ තවත් %1ක්.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>අසාර්ථකත්ව:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>ඇතුළු නොවූ ෆෝල්ඩර:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>අවලංගු කරමින්…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>වෙනත් සවි කිරීමේ ලක්ෂ්‍යයක් (ඇතුළු නොවිණි)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>මට්ටම් %1 ට වඩා ගැඹුරු (ඇතුළු නොවිණි)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc සවි කර නැත (සංකේතාත්මක සබැඳි අනුගමනය නොකර ගොනුව වෙනස් කිරීමට එය අවශ්‍යයි)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>ගොනු පද්ධතිය වෙනස පිළිගත් නමුත් එය යොදා නැත (vfat, ntfs සහ සමහර FUSE සවි කිරීම්වල සාමාන්‍යයි)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>ෆෝල්ඩරය විවෘත කළ නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>ෆෝල්ඩරය කියවිය නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>අවසර වෙනස් කළ නොහැක (සංකේතාත්මක සබැඳිය)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>ගුණාංග වෙනස්කම් තහවුරු කරන්න</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>කියවීමට පමණක් ලෙස සකසන්න</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>කියවීමට පමණක් ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>ඔබ පහත ගුණාංග වෙනස්කම් කිරීමට තෝරාගෙන ඇත:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>ඔබට මෙම වෙනස මෙම ෆෝල්ඩරයට පමණක් යෙදීමට අවශ්‍යද, නැතහොත් සියලු උප ෆෝල්ඩර සහ ගොනු වලටද?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>වෙනස්කම් මෙම ෆෝල්ඩරයට පමණක් යොදන්න</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>වෙනස්කම් මෙම ෆෝල්ඩරයට, උප ෆෝල්ඩර සහ ගොනු වලට යොදන්න</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;මෙතැනට පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;මෙතැනට ගෙන යන්න</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>මෙතැන &amp;කෙටිමං සාදන්න</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>ටැබය වසන්න</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>අනෙකුත් ටැබ් වසන්න</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>දකුණට ඇති ටැබ් වසන්න</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>ටැබය අනුපිටපත් කරන්න</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>සමඟ විවෘත කරන්න</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>විස්තර</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>විශාල නිරූපක</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>නව ටැබය</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>කුඩා කරන්න</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>විශාල කරන්න</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>වසන්න</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>යළි ස්ථාපනය කරන්න</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>දත්ත ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>බාගැනීම අවලංගු කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>අන්තර්ජාලයට ළඟා විය නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>බාගැනීමට බොහෝ වේලාවක් ගත වූ අතර එය නවත්වන ලදී.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>%1 ගොනුව තවදුරටත් ගබඩාවේ නැත. ගබඩාව තෙවන පාර්ශ්වයකට අයත් වන අතර වෙනස් කර හෝ ඉවත් කර තිබිය හැක.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>%2 බාගත කරන අතරතුර සේවාදායකය දෝෂයකින් (%1) පිළිතුරු දුන්නේය.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>බාගැනීමේ ලිපිනය අවසර ලත් ලැයිස්තුවේ නැති අතර ප්‍රතික්ෂේප කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>සේවාදායකය බාගැනීම වෙනත් ලිපිනයකට හරවා යැවීමට උත්සාහ කළේය. ආරක්ෂාව සඳහා මෙය ප්‍රතික්ෂේප කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>%1 ගොනුව අවසර ලත් සීමාවට වඩා විශාල වන අතර ප්‍රතික්ෂේප කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>%1 ගොනුව වලංගු නිරූපකයක් (.ico) නොවන අතර ප්‍රතික්ෂේප කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>%1 ගොනුව මෙම වැඩසටහනේ සවි කර ඇති සත්‍යාපනයට (sha256) නොගැළපෙන අතර ප්‍රතික්ෂේප කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>නිරූපක ඔබේ දත්ත ෆෝල්ඩරයට ලිවිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>මෙම වැඩසටහනේ නිරූපක ලැයිස්තුව වලංගු නොවේ.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>%1 වෙත ගෙන යන්න</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>%1 වෙත පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>%1 හි සබැඳියක් සාදන්න</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>ඔබට &quot;%1&quot; ෆෝල්ඩරය තමා තුළටම හෝ එහි උප ෆෝල්ඩරයක් තුළට ගෙන යාමට හෝ පිටපත් කිරීමට නොහැක.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>ඇදගෙන ගොස් දමන්න</translation>
     </message>
 </context>
 </TS>

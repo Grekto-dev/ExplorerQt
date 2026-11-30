@@ -901,7 +901,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>숨김 파일 표시하기(&amp;H)</translation>
+        <translation>숨김 항목(&amp;I)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1051,47 +1051,47 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>파일 이름순(&amp;B)</translation>
+        <translation>이름(&amp;N)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>수정 시간순(&amp;M)</translation>
+        <translation>수정한 날짜(&amp;M)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>생성 시간순(&amp;R)</translation>
+        <translation>만든 날짜(&amp;R)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>삭제 시간순(&amp;N)</translation>
+        <translation>삭제한 시간(&amp;T)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>파일 유형순(&amp;T)</translation>
+        <translation>종류(&amp;Y)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>소유자순(&amp;O)</translation>
+        <translation>소유자(&amp;O)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>그룹순(&amp;G)</translation>
+        <translation>그룹(&amp;G)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>폴더 우선(&amp;F)</translation>
+        <translation>폴더 먼저(&amp;F)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>숨겨진 항목 마지막(&amp;H)</translation>
+        <translation>숨김 항목 나중에(&amp;L)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1126,12 +1126,12 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>대소문자 구분(&amp;C)</translation>
+        <translation>대/소문자 구분(&amp;S)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>파일 크기순(&amp;S)</translation>
+        <translation>크기(&amp;Z)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1206,12 +1206,12 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>마중그림 표시하기(&amp;N)</translation>
+        <translation>미리 보기 이미지(&amp;N)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>마중그림 표시하기</translation>
+        <translation>미리 보기 이미지</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1428,7 +1428,7 @@ PCManFM-Qt에서 열립니다.</translation>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>터미널 열기(&amp;T)</translation>
+        <translation>터미널에서 열기(&amp;T)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1505,6 +1505,10 @@ PCManFM-Qt에서 열립니다.</translation>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>기본 도구 모음</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>표시</translation>
     </message>
 </context>
 <context>
@@ -1607,6 +1611,14 @@ PCManFM-Qt에서 열립니다.</translation>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>터미널 에뮬레이터가 설정되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>다운로드한 Windows 아이콘이 검증에 실패하여 삭제되었습니다. Fluent 테마를 사용 중입니다.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows 아이콘 사용</translation>
     </message>
 </context>
 <context>
@@ -1885,6 +1897,202 @@ They might be useful if those folders are created again.</source>
         <translation>존재하지 않는 폴더의 설정을 제거하시겠습니까?
 해당 폴더가 다시 생성되는 경우 유용할 수 있습니다.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>ZIP 파일을 만들 수 없음</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>zip 프로그램을 찾을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>같은 폴더의 로컬 항목을 선택하세요.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>선택한 이름 중 하나를 로컬 프로세스에서 표현할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>%1에 이미 항목이 있습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>%1에 임시 파일을 만들 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>zip 프로그램이 파일을 만들지 않고 종료되었습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>기존 항목을 바꾸지 않고는 %1을(를) 쓸 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1에서 검색</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>휴지통으로 이동</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>삭제</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>뒤로</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>앞으로</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>위로</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>새로 고침</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>이 폴더</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>이 폴더의 파일 필터링</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>이 폴더에서 이름으로 필터링하는 로컬 필터입니다. 재귀 검색은 고급 메뉴의 파일 찾기를 사용하세요.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>새로 만들기</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>잘라내기</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>복사</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>붙여넣기</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>이름 바꾸기</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>공유</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>공유(이 버전에서는 사용할 수 없음)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>정렬</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>보기</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>고급 메뉴</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>ZIP 파일로 압축</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>빠른 실행에 고정</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>즐겨찾기에 추가</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>파일 즐겨찾기는 아직 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>경로 복사</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>모두 선택</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>선택 안 함</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>선택 영역 반전</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>속성</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>옵션</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>자세히</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>세부 정보 창을 표시하거나 숨깁니다.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>주소 표시줄</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>아주 큰 아이콘</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>큰 아이콘</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>보통 아이콘</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>작은 아이콘</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>목록</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>타일</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>내용</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>더 보기</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1917,6 +2125,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>사용자 정의된 목록 열기</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>자동 마운트와 미디어 자동 실행은 이 응용 프로그램이 아니라 시스템의 책임으로 남아 있습니다.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>삭제 확인에서 “예”를 기본 단추로 사용</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>꺼짐(안전한 기본값): 초기 포커스와 Enter 키가 “아니요”에 있습니다. 켜짐: Windows처럼 “예”에 있습니다. Esc, X 및 Alt+F4는 항상 “아니요”로 응답합니다.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>아이콘 테마:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>홈</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>이 폴더</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ 단추, Ctrl+T 및 탭 표시줄 두 번 클릭으로 여는 항목입니다. 홈 페이지 또는 현재 탭의 폴더입니다. Alt+Home은 항상 홈을 엽니다.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>새 탭 열기 위치:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>테마:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>시스템 설정 사용</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>밝게</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>어둡게</translation>
     </message>
 </context>
 <context>
@@ -1989,6 +2245,14 @@ They might be useful if those folders are created again.</source>
             <numerusform>%n개 항목 선택됨</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>내 PC</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>홈</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2007,12 +2271,12 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>새 탭에서 열기(&amp;A)</translation>
+        <translation>새 탭에서 열기(&amp;B)</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>새 창에서 열기(&amp;D)</translation>
+        <translation>새 창에서 열기(&amp;W)</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
@@ -2623,6 +2887,4740 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>관리자로 열 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>파일 시스템 루트</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>내 PC</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>지우기</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>필터 지우기</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>잘라내기</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>복사</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>이름 바꾸기</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>삭제</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>숨겨진 상위 폴더</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>경로 끝으로 스크롤</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>바로 가기 만들기</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>바로 가기를 만들 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>바탕 화면(바로 가기 만들기)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>문서</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>압축 폴더</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - 바로 가기</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>열기(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>연결 프로그램(&amp;H)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>새 탭에서 열기(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>새 창에서 열기(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>터미널에서 열기(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>모두 압축 풀기(&amp;X)…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>여기에 압축 풀기(&amp;E)</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>잘라내기(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>복사(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>붙여넣기(&amp;P)</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>삭제(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>복원(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>이름 바꾸기(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>속성(&amp;R)</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>새로 만들기(&amp;E)</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>빠른 실행에서 고정 해제(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>빠른 실행에 고정(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>텍스트 편집기에서 편집(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>기본 텍스트 편집기에서 열기: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>경로로 복사(&amp;A)</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>보내기(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>바로 가기 만들기(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>정렬 기준(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>숨김 파일 및 폴더 표시(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>모두 선택(&amp;A)</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>보기(&amp;V)</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>새로 고침(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>바로 가기</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>파일</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 파일</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>파일 하나를 선택하면 자세한 정보를 확인하고 클라우드 콘텐츠를 공유할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>항목 %1개</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1개 항목 선택됨</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>휴지통</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>네트워크</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>파일 위치</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>수정한 날짜</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>종류</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>파일 폴더</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>크기</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>사용된 공간</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>사용 가능한 공간</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>전체 크기</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>파일 시스템</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>공유</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>자세히</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>속성</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>공유(이 버전에서는 사용할 수 없음)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>크기(치수)</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>예</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>아니요</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>항목: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[셸] «프로그램» 필드는 셸 스크립트(/bin/sh -c)입니다. 단순 실행이 아니라 해석됩니다.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[셸] «%1»은(는) 포함된 코드(-c, -e...)를 받아 스크립트로 해석합니다.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>셸 스크립트:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>프로그램: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>인수(%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ 인수 %1이(가) %2자입니다(긴 줄). 아래에 전체 표시됨</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>작업 폴더: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(표시된 폴더)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+터미널에서: %1   끝날 때까지 대기: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>표시 대상: %1 · 메뉴: %2%3 · 선택: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>모든 형식</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>클래식</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, 모던</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>모던</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>다음에만: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>다음에는 안 함: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>동등한 명령줄: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>홈</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt는 독립 프로젝트이며 Microsoft와 제휴, 후원 또는 보증 관계가 없습니다. “Windows”와 “Explorer”는 Microsoft Corporation의 상표이며, 이 프로그램이 어떤 모양을 흉내 내는지 설명하기 위해서만 언급했습니다.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>기본 폴더 처리기로 스스로 등록하지 않으며, 서비스를 설치하지 않고, 세션과 함께 시작되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>버전</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt(사용 중)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>프로젝트 페이지</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>원본 프로젝트</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>라이브러리</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows 아이콘</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows 아이콘은 ExplorerQt의 일부가 아니며 어떤 패키지에도 들어 있지 않습니다. 기본 설정의 “Windows” 테마는 사용자가 동의한 안내 후에만, 사용자의 컴퓨터에만 아이콘을 다운로드합니다(타사 저장소의 .ico 파일 약 40개). 이 테마에서 다운로드되지 않은 항목은 Windows에서 아무것도 복사하지 않고 직접 만든 프로젝트 고유의 아이콘으로 그려지며, 기본 테마는 Fluent 아이콘만 사용합니다.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>이 코드의 출처</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt는 LXQt 프로젝트의 파일 관리자인 PCManFM-Qt %1의 파생물(포크)이며 libfm-qt를 라이브러리로 사용합니다. PCManFM-Qt는 Hong Jen Yee(PCMan)가 만들었고 LXQt 팀이 유지 관리하며, tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa 및 많은 다른 분들의 코드가 포함되어 있습니다. 기준 시점까지의 git 기록에는 서로 다른 작성자 이름이 %2개 기록되어 있습니다(AUTHORS 파일도 참조하세요).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>변경된 규모(측정값)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>애플리케이션 코드(pcmanfm/의 .cpp, .h, .ui 파일, 도구 tools/origin_stats.py, git blame -w -M -C, 커밋 %1에서 PCManFM-Qt %3의 커밋 %2를 기준으로 측정): 현재 %5개 파일에 %4줄입니다. 그중 %6 %는 새 코드이고 %7 %는 여전히 PCManFM-Qt에서 온 것입니다. 반대로 보면, 기준 시점에 PCManFM-Qt에 있던 %9줄 중 %8 %가 아직 코드에 남아 있습니다.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>실제로 컴파일되는 부분(파일 %1개, %2줄)에서는 줄의 %3 %가 새 코드입니다. 새 파일이 %4개, 절반 넘게 다시 작성된 PCManFM-Qt 파일이 %5개, 삭제된 파일이 %6개, 그대로인 파일이 %7개 있습니다. 테스트 파일도 %8개(%9줄)와 CTest 항목 %10개가 있으며, PCManFM-Qt에는 자동화된 테스트가 없었습니다.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>요약하면, ExplorerQt는 다시 작성한 것보다 훨씬 많은 코드를 추가했습니다. 방법과 정확한 수치는 docs/ORIGIN.md에 있습니다.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt(LXQt, LGPL-2.1 이상, 버전 2.4.0)는 라이브러리로 사용되며, 로컬 패치 %1개(+%2 −%3줄)와 함께 빌드됩니다.</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: 선택적 진행률 창. ExplorerQt가 자체 복사 창을 표시할 수 있게 합니다.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: 로컬 파일을 복사하는 동안의 협력적 일시 중지.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: 파일 작업의 데이터 안전성(임시 파일을 통한 복사, 우리 것이 아닌 것은 삭제하지 않음, 오류 표시).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: 휴지통이 응답하지 않아도 시작 시 측면 창이 멈추지 않습니다.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: 라이브러리의 데이터 파일을 .so 파일 자체를 기준으로 찾으므로 패키지를 옮길 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>그 밖에 사용된 것</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6(LGPL-3.0)은 인터페이스의 기반입니다. 기본 테마는 Fluent System Icons(MIT, Copyright Microsoft)를 사용하며 프로그램에 Selawik 글꼴(SIL OFL 1.1, Microsoft)이 포함되어 있습니다. 페이지: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>원본 프로젝트:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>라이브러리:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt는 자유 소프트웨어입니다. Free Software Foundation에서 발표한 GNU 일반 공중 사용 허가서(GPL) 버전 2 또는 (선택에 따라) 그 이후 버전(GPL-2.0-or-later)의 조건에 따라 PCManFM-Qt와 마찬가지로 재배포하고 수정할 수 있습니다. 전문은 LICENSE 파일과 %1에 있습니다.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>이 프로그램은 유용하게 쓰이기를 바라며 배포되지만, 상품성이나 특정 목적에의 적합성에 대한 묵시적 보증을 포함하여 어떠한 보증도 제공하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>구성 요소</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>기본 코드</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>라이브러리, 로컬 패치 포함</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>라이브러리, 동적 링크</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>기본 테마의 아이콘</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>내장 글꼴</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>패키지의 Qt와 함께 제공됨</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>전체 라이선스 문서와 타사 고지는 THIRD_PARTY_NOTICES.md(패키지의 /usr/share/doc/explorerqt/ 아래)에 있습니다.</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>상표</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe 및 Fluent는 Microsoft Corporation의 상표 또는 이름이며 해당 회사의 소유입니다. ExplorerQt는 독립 프로젝트이며 Microsoft와 제휴 관계가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>ExplorerQt 정보</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt 아이콘</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>버전 %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>버전 %1(커밋 %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Qt Widgets로 만든, Windows 11 파일 탐색기 인터페이스를 갖춘 Linux용 네이티브 파일 관리자입니다.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>정보</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>출처 및 제작자</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>라이선스</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>앱</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>이 파일 형식을 지원한다고 선언한 설치된 앱이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>앱 더 보기</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>내 PC에서 앱 선택</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>항상</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>기본값으로 설정</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>한 번만</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>이 파일 형식의 기본 앱 선택</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>%1 파일의 기본 앱 선택</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>이 파일을 열 앱 선택</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>이 파일을 열 앱 선택</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>이 %1 파일을 열 앱 선택</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>앱 선택</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>기본 앱을 설정할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>%1 파일의 기본 앱 선택</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>이 파일은 일반 형식(%1)입니다. 기본 앱을 선택하면 해당 형식의 모든 파일의 앱이 바뀝니다. “한 번만”을 사용하세요.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>%1 형식의 모든 파일에 적용</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>로컬 디스크</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>이동식 디스크</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD 드라이브</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>네트워크 드라이브</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>연결이 끊어진 네트워크 드라이브</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%2 중 %1 사용 가능</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>파일 시스템</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>드라이브를 더 이상 사용할 수 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>파일 바꾸기 또는 건너뛰기</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>대상에 “%1” 파일이 이미 있습니다</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>대상의 파일 바꾸기</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>이 파일 건너뛰기</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>두 파일의 정보 비교</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>이름이 같은 파일이 %1개 이상 있습니다</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>이름이 같은 파일이 %1개 이상 있습니다</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>대상에 이름이 같은 파일이 %1개 있습니다</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>대상에 이름이 같은 파일이 %1개 있습니다</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>대상의 파일 바꾸기</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>이 파일 건너뛰기</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>각 파일마다 직접 결정</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>종류: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>크기: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>수정한 날짜: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>다시 시도</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>건너뛰기</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>간단히</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>원본 폴더 %1개</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>대상 폴더 %1개</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>파일 충돌 1개</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>파일 충돌 총 %1개</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>어떤 파일을 유지하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>두 버전을 모두 선택하면 복사된 파일의 이름에 번호가 추가됩니다.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>파일 위치:</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>이미 있는 파일 위치:</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>%1의 파일</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>%1에 이미 있는 파일</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>파일 충돌 목록</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>날짜와 크기가 같은 파일 %1개 건너뛰기</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>계속</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>만든 날짜: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>빈 폴더</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>항목 유형: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>종류: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>크기: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>크기: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>수정한 날짜: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>폴더: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>파일: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>닫기</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>폴더 옵션</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>일반</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>보기</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>적용</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>기본값 복원</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>파일 탐색기 열기:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>파일 탐색기 열기</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>홈 폴더</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Windows 홈과 내 PC 페이지는 이 응용 프로그램의 시작 옵션이 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>폴더 찾아보기</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>같은 창에서 각 폴더 열기</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>각 폴더를 자체 창에서 열기</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>목록에서 폴더 항목을 열 때 적용됩니다. 주소 표시줄, 사이드바, 새 탭에서 열기 및 상황에 맞는 메뉴의 열기 항목은 이 옵션을 따르지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>항목을 다음과 같이 클릭</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>한 번 클릭하여 항목 열기</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>가리키면 선택되는 지연 시간은 기본 설정에서 지정합니다.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>아이콘 제목을 가리킬 때 밑줄 표시</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>가리켜서 선택하는 기능은 구성할 수 있지만 제목 밑줄은 지원되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>두 번 클릭하여 항목 열기</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>개인 정보</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>자주 사용하는 폴더 표시</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>계정 기반 추천 표시</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive 및 Microsoft 계정 추천은 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>최근 파일 및 검색 지우기</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>지우기</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>응용 프로그램의 최근 파일과 검색을 지웁니다. 적용 또는 확인을 클릭하면 지우기가 확정되며, 시스템 기록에는 영향을 주지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>상태 표시줄에 항목 수와 사용 가능한 공간 표시</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>상태 표시줄 가운데에 폴더의 항목 수와 해당 드라이브의 사용 가능한 공간을 표시합니다(예: “9개 항목, 52.5GB 사용 가능”). 선택을 취소하면 왼쪽에 항목 수만 표시됩니다. 내 PC 같은 가상 폴더에는 사용 가능한 공간이 표시되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>클래식 상황에 맞는 메뉴 사용
+(Windows 10 스타일)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>사용자 지정…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>상황에 맞는 메뉴 사용자 지정…
+순서 변경, 직접 만든 명령으로 항목과 하위 항목 추가, 내보내기 및 가져오기.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>상황에 맞는 메뉴 사용자 지정</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>마우스 오른쪽 단추를 클릭하면 Windows 11 메뉴 대신 클래식 메뉴를 바로 엽니다. 열려 있는 모든 창에 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>폴더 보기</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>폴더에 적용</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>폴더 원래대로</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>고급 설정:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>파일 및 폴더</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>암호화되거나 압축된 NTFS 파일을 색으로 표시</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>이 옵션은 Windows NTFS 통합에 따라 달라집니다.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>동기화 공급자 알림 표시</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive 및 기타 Windows 클라우드 공급자는 통합되어 있지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>보호된 운영 체제 파일 숨기기</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windows 시스템 파일 보호는 여기에서 구성되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>숨김 파일 및 폴더</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>숨김 파일 및 폴더 표시</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>숨김 파일 및 폴더 표시 안 함</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>사용자 지정 보기가 없는 폴더의 기본값을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>항상 아이콘 표시, 미리 보기 이미지 표시 안 함</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>로그온할 때 이전 폴더 창 복원</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>응용 프로그램은 로그온을 제어하지 않습니다. 자체 탭을 다시 여는 기능은 기본 설정의 옵션입니다.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Windows 라이브러리 표시</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows 라이브러리를 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>검색 방법</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>표시줄의 상자는 현재 폴더에서만 이름으로 필터링합니다. 별도로 검색하려면 파일 찾기(Ctrl+F)를 사용하세요.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Windows 검색 인덱스 사용</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>응용 프로그램은 Windows 검색이나 Windows 인덱서를 사용하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>파일을 검색할 때(인덱스 없음)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>하위 폴더도 검색</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>숨김 파일 및 폴더 포함</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>압축 파일 내부 검색(ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>검색은 압축 파일 내부를 읽지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Cortana 및 OneDrive로 검색</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>검색은 Cortana, OneDrive 또는 클라우드 계정 서비스를 사용하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>보류 중</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>설정을 저장할 수 없습니다. 변경 내용은 이 세션에서만 적용됩니다. 구성 폴더의 권한을 확인한 후 적용을 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>아이콘 테마:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>아이콘 테마</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Fluent 테마로 돌아가고 다운로드한 Windows 아이콘을 삭제합니다.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>기본 설정</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>앱 기본 설정</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>앱의 동작, 표시, 사용자 인터페이스, 미리 보기 이미지, 볼륨 및 기타 고급 설정입니다.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>기본 설정 열기…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>이 창 위에 기본 설정 창을 엽니다. 여기서 변경한 내용은 적용 또는 확인을 누를 때까지 보류됩니다.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>최근에 사용한 파일 표시</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>새 탭 열기 위치:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>새 탭 열기 위치</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>홈</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>이 폴더</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ 단추, Ctrl+T 및 탭 표시줄 두 번 클릭으로 여는 항목입니다. 홈 페이지 또는 현재 탭의 폴더입니다. Alt+Home은 항상 홈을 엽니다.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>모든 폴더에 현재 보기를 사용하고 각 폴더에 기억된 보기와 정렬을 지웁니다. 저장된 열은 지워지지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>기본 보기를 복원하고 각 폴더에 기억된 보기와 정렬을 지웁니다.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>각 폴더의 보기 설정 기억</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>켜짐: 각 폴더에서 선택한 보기(아이콘, 목록, 자세히…)와 정렬이 폴더를 다시 열 때 복원됩니다.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>새 폴더</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>새 텍스트 문서</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>파일 폴더</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>예(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>아니요(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>이름 바꾸기</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>파일 확장명을 변경하면 파일을 사용할 수 없게 될 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>변경하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>폴더 이름 바꾸기</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>파일 이름 바꾸기</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>“%1”의 이름을 “%2”(으)로 바꾸시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>이 위치에 이름이 같은 폴더가 이미 있습니다.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>이 위치에 이름이 같은 파일이 이미 있습니다.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>폴더 바꾸기 확인</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>이 대상에는 '%1' 폴더가 이미 있습니다.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>이름이 같은 파일이 있으면 바꿀지 묻습니다.
+
+그래도 이 폴더를</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>만든 날짜: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>이 폴더와 병합하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>다시 시도(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>사용 중인 폴더</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>사용 중인 파일</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>폴더 또는 폴더 안의 파일이 다른 프로그램에서 열려 있으므로 작업을 완료할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>폴더 또는 파일을 닫고 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>파일이 다른 프로그램에서 열려 있으므로 작업을 완료할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>파일이 %1에서 열려 있으므로 작업을 완료할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>파일을 닫고 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>종류: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>크기: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>수정한 날짜: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>대상 폴더 액세스 거부됨</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>폴더 액세스 거부됨</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>파일 액세스 거부됨</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>이 작업을 수행하려면 권한이 필요합니다</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>파일 이름이 너무 깁니다.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>항목을 찾을 수 없습니다. 항목의 위치를 확인하고 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>이 작업을 완료하기에 디스크 공간이 부족합니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>작업을 완료할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>새로 만들기</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>파일 이름에는 다음 문자를 사용할 수 없습니다:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>새 %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>일부 항목의 이름을 바꾸지 못했습니다(%2개 중 %1개).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>이름을 바꿀 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>외 %1개</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>시도하지 않음: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>이미 이름이 바뀐 항목은 새 이름이 유지됩니다.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>전송 속도 그래프</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>일시 중지됨</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>속도: 계산 중…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>복사 중</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>이동 중</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>다음에 대한 링크 만드는 중</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>휴지통으로 이동 중</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>삭제 중</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>복원 중</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>다음의 특성 변경 중</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>항목 검색 중</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% 완료</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>자세히</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>일시 중지</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>작업 일시 중지</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>간단히</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>휴지통으로 이동</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>삭제</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>%2에서 %1 준비 중</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%3에서 %4(으)로 %2 %1</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%3에서 %2 %1</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>이름: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>남은 시간:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>남은 항목: %1(%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>남은 항목: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% 완료</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>취소하는 중 - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>일시 중지됨 - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>일시 중지하는 중 - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>일시 중지하는 중…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>다시 시작</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>작업 다시 시작</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>오류</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>작업을 완료할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>사용 중인 파일</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>파일이 다른 프로그램에서 열려 있으므로 작업을 완료할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>파일을 닫고 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>권한 필요</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>이 작업을 수행하려면 권한이 필요합니다.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>속도: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>속도: 초당 %1개 항목</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>속도: 초당 %1개 항목</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>항목 %1개</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1초</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1초</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1분</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1분</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1시간</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1시간</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 및 %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>남은 시간: 계산 중…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>남은 시간: 약 %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>로드하는 중…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>나열되지 않은 폴더가 더 있습니다(제한: %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>폴더를 열 수 없음</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>폴더가 응답하지 않음(시간 초과)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>홈</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>내 PC</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>바탕 화면</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>문서</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>사진</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>음악</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>동영상</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>네트워크</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>휴지통</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>위치</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>장치 및 드라이브</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>네트워크 위치</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>열기(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>새 탭에서 열기(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>새 창에서 열기(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>빠른 실행에서 고정 해제(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>빠른 실행에 고정(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>연결 끊기(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>꺼내기(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>속성(&amp;R)</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>보기(&amp;V)</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>정렬 기준(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>오름차순</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>내림차순</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>그룹화 기준(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>종류</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(없음)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>새로 고침(&amp;F)</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>붙여넣기(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>네트워크 위치 추가(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>이 폴더가 비어 있습니다.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>검색과 일치하는 항목이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>아주 큰 아이콘</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>큰 아이콘</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>보통 아이콘</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>작은 아이콘</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>목록</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>자세히</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>타일</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>내용</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>전체 크기</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>사용 가능한 공간</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>수정한 날짜</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>만든 날짜</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>삭제한 날짜</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>크기</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>종류</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>소유자</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>그룹</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>오름차순</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>내림차순</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>폴더 먼저</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>숨김 항목 나중에</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>대/소문자 구분</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>세부 정보 창</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>폴더 삭제</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>파일 삭제</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>이 폴더를 휴지통으로 이동하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>이 파일을 휴지통으로 이동하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>이 폴더를 완전히 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>이 파일을 완전히 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>만든 날짜: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>수정한 날짜: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>종류: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>크기: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>원래 위치:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>여러 항목 삭제</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>이 항목 %1개를 휴지통으로 이동하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>이 항목 %1개를 완전히 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>휴지통의 모든 항목을 완전히 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>예(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>아니요(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>이 폴더를 휴지통으로 이동할 수 있는지 확인할 수 없습니다. 완전히 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>이 파일을 휴지통으로 이동할 수 있는지 확인할 수 없습니다. 완전히 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>이 항목 %1개를 휴지통으로 이동할 수 있는지 확인할 수 없습니다. 완전히 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>휴지통 비우기</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>이 폴더는 휴지통에 넣기에는 너무 큽니다.
+
+완전히 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>이 파일은 휴지통에 넣기에는 너무 큽니다.
+
+완전히 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>외 %1개</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>응답한 후 항목이 변경되어 삭제되지 않았습니다:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>응답한 후 항목이 변경되어 삭제되지 않았습니다:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>삭제</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>바탕 화면</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>문서</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>사진</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>음악</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>동영상</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>로컬에 저장됨</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>모든 파일 형식</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>이미지</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>동영상</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>필터</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>파일 형식으로 필터링</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>홈</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>최근 항목</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>즐겨찾기</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>공유됨</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>최근 활동을 표시할 수 없음</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>최근 파일이 여기에 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>즐겨찾기가 여기에 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>아직 공유된 파일이 없습니다</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>검색과 일치하는 항목이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>파일 탐색기에서 최근에 사용한 파일을 여기에 표시하려면 권한이 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>열어 본 파일이 빠르게 액세스할 수 있도록 여기에 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>파일을 선택하고 즐겨찾기에 추가를 선택하면 여기에서 액세스할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>내 계정과 파일이 공유되면 여기에서 빠르게 액세스할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>폴더 옵션에서 개인 정보 설정 열기</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>고정됨</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>경로: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>파일 위치 열기</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>이 파일에 대한 작업 더 보기</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>보기(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>타일</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>내용</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>정렬 기준(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>그룹화 기준(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>새로 고침(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>붙여넣기(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>열기(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>새 탭에서 열기(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>새 창에서 열기(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>빠른 실행에서 고정 해제(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>빠른 실행에 고정(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>빠른 실행에서 제거(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>경로로 복사(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>복사(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>속성(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>즐겨찾기에서 제거(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>즐겨찾기에 추가(&amp;A)</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>목록에서 제거(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>파일 위치 열기(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>빠른 실행</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>액세스한 날짜</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>활동</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows 아이콘 사용</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>아이콘 다운로드하는 중…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>아이콘 확인 및 적용하는 중…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>아이콘 다운로드하는 중… (%2개 중 %1개)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent 테마를 계속 사용 중입니다.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windows 아이콘을 지금 인터넷에서 다운로드합니다. 계속하기 전에 읽어 보세요.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• 아이콘은 Microsoft의 자산입니다. 이 소프트웨어의 일부가 아니며 이 소프트웨어에서 배포하지 않습니다.
+• 라이선스를 명시하지 않고 이 프로젝트나 Microsoft와 무관한 타사 저장소(%1, 버전 %2)에서 다운로드됩니다.
+• 사용에 따른 책임은 사용자에게 있으며 개인 용도로만 사용해야 합니다. Microsoft의 약관과 해당 국가의 법률에서 허용되는지 확인하세요.
+• 사용자에 관한 정보는 전송되지 않으며 아이콘 파일만 다운로드됩니다.
+• 언제든지 Fluent 테마로 돌아가 다운로드한 아이콘을 삭제할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Windows 아이콘은 확인 후에 다운로드됩니다.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>다운로드한 아이콘 제거</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent(기본값)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>다운로드 및 사용(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>다운로드한 아이콘이 검증에 실패하여 삭제되었습니다(%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>끝에 불필요한 «%»가 있습니다. 문자 그대로의 %는 %%를 사용하세요.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1은(는) 여기서 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1은(는) 여러 인수로 확장되므로 단독 인수여야 합니다.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>알 수 없는 자리 표시자 %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>자리 표시자(각각 별도의 인수가 되며 셸 텍스트가 되지 않음):
+  %f  첫 번째 항목의 경로
+  %F  모든 항목의 경로(인수 안에 단독으로)
+  %n  첫 번째 항목의 이름
+  %N  모든 항목의 이름(인수 안에 단독으로)
+      (인수 시작 부분의 이름은 ./이름으로 전달되므로 옵션, 명령 또는 옵션 파일로 읽히지 않음)
+  %d  표시된 폴더
+  %p  첫 번째 항목이 들어 있는 폴더
+  %u  첫 번째 항목의 URL
+  %U  모든 항목의 URL(인수 안에 단독으로)
+  %%  문자 그대로의 %
+폴더 배경 메뉴에서 “항목”은 폴더 자체입니다.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>패턴이 비어 있습니다.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>패턴이 너무 깁니다(최대 %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>제어 문자나 보이지 않는 문자는 허용되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>패턴에 별표가 너무 많습니다(최대 %1). 각 «*»는 이름 일치 작업량을 배로 늘립니다.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>패턴에 물음표가 너무 많습니다(최대 %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>패턴에 «[...]» 클래스가 너무 많습니다(최대 %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>잘못된 MIME 형식입니다(예: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>프로그램은 비워 둘 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>프로그램에 null 문자가 포함되어 있습니다.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>프로그램에 제어 문자나 보이지 않는 문자(예: 텍스트 방향 문자)가 포함되어 있어 동작을 숨길 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>셸 텍스트가 너무 깁니다.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>프로그램이 너무 깁니다.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>프로그램은 절대 경로(/usr/bin/x) 또는 이름만(x, PATH에서 찾음)이어야 합니다. «%1» 같은 상대 경로는 현재 폴더에 따라 달라집니다.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>프로그램에는 자리 표시자를 사용할 수 없습니다(경로가 실행 파일이 되는 일은 없음). 문자 그대로의 %는 %%를 사용하세요.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>인수가 너무 많습니다(최대 %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>인수 %1이(가) 너무 깁니다.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>인수 %1에 null 문자가 포함되어 있습니다.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>인수 %1에 제어 문자나 보이지 않는 문자(예: 텍스트 방향 문자)가 포함되어 있습니다.</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>인수 %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>작업 디렉터리가 잘못되었습니다.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>작업 디렉터리: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>작업 디렉터리는 절대 경로여야 합니다(또는 %d 또는 %p로 시작).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[터미널에서] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>잘못된 식별자입니다(문자, 숫자 및 . _ : -를 사용하며 최대 %1자).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>하위 메뉴만 자식을 가질 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>식별자 «%1»은(는) 표준 항목용으로 예약되어 있습니다.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>식별자 «%1»은(는) 표준 구분선용으로 예약되어 있습니다.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>레이블은 비워 둘 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>레이블이 너무 깁니다(최대 %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>레이블에는 제어 문자나 보이지 않는 문자(텍스트 방향 문자 포함)를 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>레이블 «%1»은(는) 표준 메뉴 항목과 같습니다. 메뉴를 사용하는 사람이 혼동하지 않도록 다른 이름을 선택하세요.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>아이콘 이름이 너무 깁니다.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>테마 아이콘의 이름을 사용하세요(문자, 숫자, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>알 수 없는 형식 «%1»(file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>형식 «%1»은(는) 이 메뉴에 없습니다.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>패턴이 너무 많습니다(목록당 최대 %1).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>허용 범위를 벗어났습니다.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>최솟값이 최댓값보다 큽니다.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>이 항목은 어떤 메뉴(클래식/모던)에도 나타나지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>하위 메뉴가 너무 깊게 중첩되었습니다(최대 %1단계).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>표준 항목은 메뉴의 루트 수준에만 둘 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>버전 %1은(는) 현재 버전(%2)이 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>알 수 없는 표준 항목 «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>표준 항목 «%1»이(가) 반복되었습니다.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>중복된 식별자 «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>항목이 너무 많습니다(최대 %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>항목 «%1»이(가) 비활성화되었습니다(편집기에서 수정하세요): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>파일이 너무 큽니다(%1바이트, 최대 %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>잘못된 JSON(위치 %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>문서는 JSON 개체여야 합니다.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>버전 없음: 초안(버전 0)으로 처리됩니다.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>음이 아닌 정수여야 합니다.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>미래 버전(%1): 이 버전의 응용 프로그램은 %2까지 이해합니다.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>버전 %1 문서가 %2(으)로 마이그레이션되었습니다.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>«explorerqt.context-menu»가 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>필수 필드입니다.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>개체여야 합니다.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>알 수 없는 표준 항목 «%1»을(를) 무시했습니다.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1»은(는) 표준 항목이므로 루트 수준으로 돌아갔습니다.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1»이(가) 반복되어 복사본을 무시했습니다.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>식별자 «%1»이(가) 반복되었거나 잘못되어 새로 만들었습니다.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>표준 항목 «%1»이(가) 없어 기본 위치에 다시 삽입했습니다.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>표준 항목 %1개가 없어 기본 위치에 다시 삽입했습니다: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>선택한 항목이 없습니다.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>항목 이름이 올바른 UTF-8이 아니므로 명령에 안전하게 전달할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>항목이 로컬 파일이 아닙니다(%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>항목이 로컬 파일이 아닙니다(%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>항목에 URL이 없습니다(%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>현재 폴더를 알 수 없습니다(%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>폴더 이름이 올바른 UTF-8이 아니므로 명령에 안전하게 전달할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>항목 중 하나의 이름이 올바른 UTF-8이 아니므로 명령에 안전하게 전달할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>항목 중 하나가 로컬 파일이 아닙니다(%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>항목 중 하나에 URL이 없습니다(%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>터미널에서 실행하려면 프로그램 «%1»이(가) 절대 경로여야 합니다.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>터미널 에뮬레이터가 구성되어 있지 않습니다(기본 설정 &gt; 고급).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal은 명령을 단일 텍스트(-e)로만 받으므로 파일 이름과 함께 사용하기에 안전하지 않습니다. 기본 설정 &gt; 고급에서 다른 에뮬레이터(xterm, konsole, xfce4-terminal, gnome-terminal...)를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1»이(가) 순서에 없어 끝에 추가되었습니다.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>일부 사용자 지정 항목의 필터가 이 선택에 비해 작업량이 너무 많아 이 메뉴에서 숨겨졌습니다.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[완료됨, 종료 코드 %1. 닫으려면 Enter를 누르세요]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>알 수 없는 키입니다.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>필수 필드입니다.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>문자열이어야 합니다.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>true 또는 false여야 합니다.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>0에서 %1 사이의 정수여야 합니다.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>문자열 목록이어야 합니다.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>목록이 너무 깁니다(최대 %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>개체여야 합니다.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>알 수 없는 컨텍스트 «%1»(classic 또는 modern 사용).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>셸에서 실행: 프로그램 텍스트가 /bin/sh에서 해석됩니다.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>항목이 너무 많습니다(최대 %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>알 수 없는 형식 «%1»(builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>하위 메뉴가 너무 깊게 중첩되었습니다(최대 %1단계).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>목록이어야 합니다.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>상황에 맞는 메뉴 사용자 지정</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>구성 파일에 대한 경고</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>사용자 지정할 메뉴</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>파일, 폴더 및 드라이브</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>폴더 배경</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>위로 이동(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>항목을 한 칸 위로 이동합니다(Alt+위쪽 화살표)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>아래로 이동(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>항목을 한 칸 아래로 이동합니다(Alt+아래쪽 화살표)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>내어쓰기(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>항목을 하위 메뉴 밖으로 꺼냅니다(Alt+왼쪽 화살표)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>들여쓰기(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>항목을 이전 하위 메뉴 안에 넣습니다(Alt+오른쪽 화살표)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>항목 추가(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>명령이 있는 새 항목(Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>하위 메뉴 추가(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>새 하위 메뉴</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>하위 항목 추가(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>선택한 하위 메뉴 안의 새 항목</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>구분선 추가(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>구분선</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>복제(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>사용자 지정 항목 복사본(Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>제거(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>사용자 지정 항목을 제거합니다(Delete). 표준 항목은 제거할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>실행 취소(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>마지막 변경을 취소합니다(Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>다시 실행(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>취소한 변경을 다시 실행합니다(Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>메뉴 항목</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>상황에 맞는 메뉴 항목 목록입니다. 자물쇠가 있는 항목은 표준 항목이며 순서만 바꿀 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>항목</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>종류</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>속성 및 미리 보기</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>속성(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>미리 보기 대상</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>파일</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>폴더</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>드라이브</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>선택한 항목 수</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>항목 하나</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>여러 항목(3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>메뉴 스타일</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>클래식</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>모던</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>샘플 이름</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME 형식은 샘플 이름의 확장명에서 가져옵니다.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>메뉴 대상(&amp;M):</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>선택(&amp;S):</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>스타일(&amp;Y):</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>샘플 이름(&amp;N):</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>결과 메뉴</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>미리 보기는 실제 메뉴와 같은 엔진을 사용하며 이 종류의 항목에 나타나는 내용을 보여 줍니다.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>미리 보기(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>메시지</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>기본값 복원(&amp;D)…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>공장 기본 메뉴로 되돌립니다(확인을 요청함)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>가져오기(&amp;I)…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>JSON 파일을 읽습니다. 가져올 내용을 보여 주고 변경하기 전에 확인을 요청합니다.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>내보내기(&amp;X)…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>메뉴를 JSON 파일로 저장합니다</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>적용(&amp;A)</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>폴더</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>로컬 디스크</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>현재 폴더</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>레이블</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>항목의 텍스트입니다. 바로 가기 문자 앞에 &amp;를 사용하세요.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>아이콘</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>아이콘 테마의 이름(선택 사항)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>사용(&amp;B)(메뉴에 표시됨)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>레이블(&amp;L):</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>아이콘(&amp;I):</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>명령</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>예: /usr/bin/convert 또는 eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>인수, 한 줄에 하나</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>한 줄에 인수 하나, 예:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+각 줄이 인수 하나입니다(따옴표 없음, 셸 없음). 줄 바꿈은 \n, 백슬래시는 \\을(를) 사용하세요.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>자리 표시자: %f %F 파일 · %n %N 이름 · %d 폴더 · %p 항목의 폴더 · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>작업 폴더</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>비어 있음 = 표시된 폴더, 절대 경로, %d 또는 %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>터미널에서 실행(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>끝날 때까지 기다리고 실패 표시(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>선택을 취소하면 프로그램이 시작된 후 분리됩니다(차단하지 않으며 종료 오류가 표시되지 않음).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>셸에서 실행(위험)(&amp;S)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>프로그램 필드의 텍스트가 /bin/sh 스크립트가 되며, 인수는 $1, $2…로 전달됩니다(&quot;$@&quot; 사용). 스크립트 안에서 %f로 명령을 만들지 마세요.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>경고: 셸 모드에서는 프로그램 텍스트가 /bin/sh에서 해석됩니다. 파일은 항상 매개 변수($1, $@)로 전달되며 텍스트 안에 들어가지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>프로그램(&amp;G):</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>인수(&amp;U):</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>작업 폴더(&amp;K):</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>표시되는 위치</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>다음에만 사용(이름 및 MIME 형식)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>예: *.png; *.jpg; image/*  (비어 있음 = 모두)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>;로 구분한 패턴입니다. 이름(*.png, report*) 또는 MIME 형식(image/*, text/plain). 여러 항목을 선택한 경우 모두 일치해야 합니다.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>다음에는 사용 안 함(이름 및 MIME 형식)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>예: *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>선택한 항목 중 하나라도 이 패턴과 일치하면 항목이 표시되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>선택한 항목의 최소 개수</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>최소 없음</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>선택한 항목의 최대 개수</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>최대 없음</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>클래식 메뉴</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>모던 메뉴</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>형식(&amp;T):</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>다음에만(&amp;O):</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>다음에는 안 함(&amp;V):</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>최소 항목 수(&amp;I):</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>최대 항목 수(&amp;X):</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>메뉴 스타일:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>항목 관련 문제</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>아직 적용하지 않은 변경 내용을 취소하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>표준 항목은 메뉴의 루트 수준에만 둘 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>항목을 자기 자신 안으로 이동할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>하위 메뉴가 너무 깊게 중첩되었습니다(최대 %1단계).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>새 항목</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>새 하위 항목</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1(복사본)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>표준 항목은 제거할 수 없으며 순서만 바꿀 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>기본값 복원</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>사용자 지정 항목을 모두 제거하고 상황에 맞는 메뉴를 공장 기본 순서로 되돌리시겠습니까? 변경은 적용한 후에만 반영되며 그 전에는 취소할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>기본 메뉴가 복원되었습니다(아직 적용되지 않음).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>적용할 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>적용 취소됨: 이 편집기가 파일을 읽은 후 다른 창이나 프로그램에서 메뉴 파일을 변경했습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>구성을 저장할 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>적용되었습니다. 모든 창에서 다음 상황에 맞는 메뉴부터 반영됩니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>이 편집기를 연 후 다른 창이나 프로그램에서 상황에 맞는 메뉴 파일을 변경했습니다.
+
+지금 적용하면 그 변경 내용이 사라집니다.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>파일에서 다시 로드(내 변경 내용 취소)(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>여기 있는 내용으로 덮어쓰기(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>파일에서 다시 로드했습니다. 이 편집기 밖에서 변경한 내용을 불러왔고 사용자의 변경 내용은 취소되었습니다.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>예</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>아니요</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>내보낼 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>%1(으)로 내보냈습니다</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>메뉴 내보내기</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>무엇을 내보내시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>모두(표준 + 사용자 지정)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>사용자 지정 항목만</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>상황에 맞는 메뉴 내보내기</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>상황에 맞는 메뉴(*.json);;모든 파일(*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>상황에 맞는 메뉴 가져오기</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>%1을(를) 읽을 수 없음: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: 파일이 너무 큽니다(최대 %2KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>가져오기 거부됨</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>파일 %1을(를) 가져오지 않았습니다. 유효성 검사를 통과하지 못했습니다. 변경된 것은 없습니다.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>경로별 오류</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>가져오기 거부됨: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>가져왔습니다(사용자 지정 항목 총 %1개). 아직 적용되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>표준 메뉴 항목: 순서는 바꿀 수 있지만 제거하거나 변경할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  구분선  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>표준 구분선: 이동하거나 제거할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>사용자 지정 항목을 제거합니다(Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>목록에서 항목을 선택하거나 항목 추가를 사용하세요.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1»은(는) 표준 상황에 맞는 메뉴 항목입니다. 이동(위로 이동, 아래로 이동, 끌기)할 수 있지만 제거, 이름 바꾸기, 변경은 할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>구분선: 항목 그룹 사이의 선입니다. 이동, 복제 또는 제거할 수 있습니다.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>적용하기 전에 수정해야 할 문제 %n개. 첫 번째: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>예시</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(기타 시스템 항목)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>열기</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>새 탭에서 열기</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>새 창에서 열기</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>빠른 실행에 고정</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>텍스트 편집기에서 편집</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>터미널에서 열기</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>연결 프로그램</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>모두 압축 풀기…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>여기에 압축 풀기</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>경로로 복사</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>기타 시스템 항목</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>보내기</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>새로 만들기</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>잘라내기</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>복사</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>붙여넣기</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>꺼내기</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>복원</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>바로 가기 만들기</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>삭제</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>이름 바꾸기</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>속성</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>보기</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>정렬 기준</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>그룹화 기준</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>새로 고침</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>모두 선택</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>숨김 파일 표시</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>네트워크 위치 추가</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>기본값</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>구분선</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>프로그램 «%1»을(를) PATH에서 찾을 수 없습니다(«.» 또는 빈 항목 같은 상대 항목은 무시됨).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>프로그램 «%1»은(는) 절대 경로가 아닙니다. 상대 경로는 작업 폴더에 따라 달라집니다.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1»이(가) 없거나 실행할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>표준 항목 «%1»이(가) 계획에 없어 끝에 다시 넣었습니다.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>상황에 맞는 메뉴: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>작업 폴더 «%1»이(가) 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>시작할 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>명령이 코드 %1(으)로 끝났습니다.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>명령이 중단되었습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>상황에 맞는 메뉴 가져오기</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>파일: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>경고: 이 파일에는 명령이 %n개 있습니다. 명령은 메뉴에 남아 있으며 실행하면 사용자의 권한으로 실행됩니다. 지금은 아무것도 실행되지 않지만, 신뢰하는 사람의 파일만 가져오세요. 아래 목록을 확인하세요.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>가져올 명령</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>위치</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>항목</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>명령</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[비ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[긴 줄] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>각 명령 전체(생략 없음, 강조 표시: 비ASCII 문자, 줄 바꿈 및 이스케이프, 긴 줄):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>전체 명령</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>이 명령이 실행될 수 있음을 이해하며 가져오겠습니다</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>가져오기 방법</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>병합(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>파일의 사용자 지정 항목을 기존 항목에 추가합니다. 표준 항목의 순서는 그대로 유지됩니다.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>바꾸기(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>파일의 순서와 항목을 사용합니다. 표준 항목은 메뉴에 남으며 사라지지 않습니다.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>가져오기(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>명령 %1개, 하위 메뉴 %2개, 자체 구분선 %3개, 표준 항목 %4개의 위치.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>명령 %1개가 셸을 사용합니다.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>파일이 심볼릭 링크이므로 사용(및 변경)되지 않습니다. 여기에 일반 파일을 두세요.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>파일을 읽을 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>경로가 일반 파일(폴더, 파이프 또는 장치)이 아니므로 사용되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>파일이 다른 사용자(uid %1) 소유이므로 관리자라도 사용되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>파일을 다른 사용자가 변경할 수 있으며 제한할 수 없었습니다(%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>파일이 있는 폴더를 다른 사용자가 변경할 수 있으며 제한할 수 없었습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>상황에 맞는 메뉴 사용자 지정 파일을 사용할 수 없어 기본 메뉴를 사용 중입니다. 복구할 수 있도록 파일을 보관했습니다: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>파일이 너무 큽니다.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>경로가 비어 있습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>구성 폴더를 만들 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>구성 파일이 심볼릭 링크입니다. 적용하려면 제거하거나 일반 파일로 바꾸세요.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>구성 파일 경로가 일반 파일이 아닙니다. 적용하려면 제거하세요.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>백업을 위해 현재 파일을 읽을 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>현재 파일의 백업을 만들 수 없음: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>탐색 창</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>고정된 위치, 내 PC 및 네트워크</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>홈</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>휴지통</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>내 PC</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>네트워크</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>바탕 화면</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>문서</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>사진</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>음악</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>동영상</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>항목 %1개</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1개 항목 선택됨</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1개 항목 선택됨</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 사용 가능</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>축소(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>확장(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>새 프로세스에서 열기(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>새 탭에서 열기(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>새 창에서 열기(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>현재 폴더를 빠른 실행에 고정</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>빠른 실행에서 고정 해제(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>빠른 실행에 고정</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>빠른 실행에 고정(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>빠른 실행에서 제거(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>터미널에서 열기(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>여기에서 PowerShell 창 열기(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Microsoft Defender로 검사...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>BitLocker 켜기(&amp;K)</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>다음에 대한 액세스 권한 부여(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>이전 버전 복원(&amp;V)</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>라이브러리에 포함(&amp;I)</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>시작에 고정(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>경로로 복사(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>보내기(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>잘라내기(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>복사(&amp;C)</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>삭제(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>이름 바꾸기(&amp;M)</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>새로 만들기(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>속성(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>포맷(&amp;A)...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>꺼내기(&amp;E)</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>연결 끊기(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>관리(&amp;G)</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>네트워크 드라이브 연결(&amp;D)...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>네트워크 드라이브 연결 끊기(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>네트워크 위치 추가(&amp;L)</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>휴지통 비우기(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>기본 라이브러리 복원(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>탐색 창에 표시 안 함</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>라이브러리 표시(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>모든 폴더 확장(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>현재 폴더로 확장(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>폴더(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>마운트(&amp;M)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>파일 탐색기</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows에서 '%1'을(를) 찾을 수 없습니다. 맞춤법을 확인하고 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>현재 이 폴더에 액세스할 수 있는 권한이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>이 폴더에 영구적으로 액세스하려면 계속을 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>계속</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>네트워크 오류</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows에서 %1에 액세스할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>이름의 철자를 확인하세요. 그렇지 않으면 네트워크에 문제가 있을 수 있습니다. 네트워크 문제를 식별하고 해결하려면 진단을 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>오류 코드: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>네트워크 이름을 찾을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>네트워크 경로를 찾을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>진단</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>사용 중인 폴더</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>폴더 또는 폴더 안의 파일이 다른 프로그램에서 열려 있으므로 작업을 완료할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>폴더 또는 파일을 닫고 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>다시 시도</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>USB 대용량 저장 장치를 꺼내는 중 문제 발생</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>이 장치는 현재 사용 중입니다. 장치를 사용 중일 수 있는 프로그램, 창 또는 다른 탭을 모두 닫은 후 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>위치를 사용할 수 없음</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1에 액세스할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows에서 '%1'에 액세스할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>자세히 보기</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>자세히 숨기기</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>항목 정보를 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>심볼릭 링크에는 자체 권한이 없습니다. 대상 파일의 속성을 여세요.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>폴더는 프로그램으로 실행되지 않습니다. 폴더의 경우 시스템 실행 권한은 폴더에 대한 액세스를 의미합니다(편집…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>일반 파일만 프로그램으로 실행할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>이 항목의 파일 시스템은 읽기 전용입니다.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>소유자 또는 관리자만 권한을 변경할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>심볼릭 링크입니다. 권한은 대상 파일에 속합니다</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>일반 파일이 아닙니다</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>파일 시스템이 변경을 수락했지만 실행 권한을 적용하지 않았습니다(모든 파일에 고정된 모드가 하나뿐인 vfat, ntfs 및 일부 FUSE 파일 시스템에서 흔함)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>권한을 변경할 수 없음: /proc이 마운트되지 않았습니다(심볼릭 링크를 따르지 않고 파일을 변경하는 데 필요함)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>파일 이름은 비워 둘 수 없으며 “/”를 포함할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>이 폴더에 “%1” 항목이 이미 있습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>이름을 바꿀 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>예</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>아니요</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>속성</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>복사</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>파일 폴더</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>파일</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>파일 형식:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>연결 프로그램:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>디스크 할당 크기:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>수정한 날짜:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>액세스한 날짜:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>만든 날짜:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>특성:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>포함:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>항목 %1개</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 속성</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>일반</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>보안</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>자세히</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>적용</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>종류:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>변경…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>위치:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>크기:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>읽기 전용</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>숨김</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linux에서 항목 숨기기는 이름(점으로 시작)에 따라 결정됩니다. 변경하려면 항목의 이름을 바꾸세요.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>%1 형식의 모든 항목</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>여러 형식</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>%1의 모든 항목</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>여러 위치</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>계산하는 중…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>특성은 로컬 항목에서만 변경할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 파일</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 파일</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 폴더</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 폴더</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(응용 프로그램 없음)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>실행</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>파일을 프로그램으로 실행하도록 허용</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>선택한 항목 중 프로그램으로 실행 여부를 변경할 수 있는 항목이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>선택함: 파일을 읽을 수 있는 소유자, 그룹 및 다른 사용자도 파일을 실행할 수 있습니다. 선택 안 함: 아무도 실행할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+항목마다 상태가 다릅니다. 선택하거나 선택을 취소하기 전에는 아무것도 바뀌지 않습니다.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%2개 중 %1개 항목은 변경되지 않습니다(%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>여러 항목을 선택함: 소유자, 그룹 및 다른 사용자 권한은 항목별로 하나씩 편집합니다. 아래 옵션은 선택 영역의 모든 일반 파일에 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>개체 이름:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>그룹 또는 사용자 이름:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1(소유자)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1(그룹)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>기타</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>편집…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>권한을 변경하려면 편집을 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>%1에 대한
+사용 권한</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>허용</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>거부</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>위의 권한은 파일 시스템 액세스 비트(소유자, 그룹 및 기타)입니다. “거부”는 비트가 설정되지 않았음을 의미합니다.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>읽기</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>쓰기</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>폴더 액세스(실행)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>실행</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>소유자</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>그룹</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>권한 변경</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>“%1”의 권한을 %2에서 %3(으)로 변경하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>속성</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>값</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>설명</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>제목</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>주제</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>등급</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>태그</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>메모</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>이미지</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>크기(치수)</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>너비</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>높이</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>가로 해상도</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>세로 해상도</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>비트 수준</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>항목 유형</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>폴더 경로</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>만든 날짜</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>수정한 날짜</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>액세스한 날짜</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>크기</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>특성</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>소유자</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>%1에 대한 권한</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>특성 적용 중</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>항목 세는 중…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>취소하면 이미 변경된 내용은 그대로 유지됩니다. 변경 내용은 취소되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>항목 %1개 찾음</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>항목 %1개 찾음</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1개 중 1개 항목</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%2개 중 %1개 항목</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>읽기 전용으로 설정하는 중…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>읽기 전용 설정 해제하는 중…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>작업이 취소됨</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>특성이 적용되었지만 실패한 항목이 있음</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>특성 적용됨</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>항목 %1개 변경됨</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>항목 %1개 변경됨</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1개 실패</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1개 실패</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>항목 %1개에는 이미 이 특성이 있습니다.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>항목 %1개에는 이미 이 특성이 있습니다.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>심볼릭 링크 %1개는 그대로 두었습니다(링크는 따라가지 않음).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>심볼릭 링크 %1개는 그대로 두었습니다(링크는 따라가지 않음).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>폴더 %1개는 들어가지 않았습니다(다른 마운트 지점이거나 %2단계보다 깊음).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>폴더 %1개는 들어가지 않았습니다(다른 마운트 지점이거나 %2단계보다 깊음).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>작업이 취소되었습니다. 이미 처리된 항목은 변경된 상태로 유지되며 변경 내용은 취소되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>일부 항목을 변경할 수 없습니다. 나머지는 변경된 상태로 유지되며 변경 내용은 취소되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… 외 나열되지 않은 %1개.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… 외 나열되지 않은 %1개.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>실패:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>들어가지 않은 폴더:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>취소하는 중…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>다른 마운트 지점(들어가지 않음)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>%1단계보다 깊음(들어가지 않음)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc이 마운트되지 않았습니다(심볼릭 링크를 따르지 않고 파일을 변경하는 데 필요함)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>파일 시스템이 변경을 수락했지만 적용하지 않았습니다(vfat, ntfs 및 일부 FUSE 마운트에서 흔함)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>폴더를 열 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>폴더를 읽을 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>권한을 변경할 수 없음(심볼릭 링크)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>특성 변경 확인</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>읽기 전용으로 설정</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>읽기 전용 해제</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>다음과 같이 특성을 변경하도록 선택했습니다:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>이 변경을 이 폴더에만 적용하시겠습니까, 아니면 모든 하위 폴더와 파일에도 적용하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>이 폴더에만 변경 내용 적용</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>이 폴더, 하위 폴더 및 파일에 변경 내용 적용</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>여기에 복사(&amp;C)</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>여기로 이동(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>여기에 바로 가기 만들기(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>취소(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>탭 닫기</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>다른 탭 닫기</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>오른쪽 탭 닫기</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>탭 복제</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>연결 프로그램</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>자세히</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>큰 아이콘</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>새 탭</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>최소화</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>최대화</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>복원</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>데이터 폴더</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>다운로드가 취소되었습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>인터넷에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>다운로드가 너무 오래 걸려 중지되었습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>파일 %1이(가) 더 이상 저장소에 없습니다. 저장소는 타사 소유이며 변경되거나 제거되었을 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>%2을(를) 다운로드하는 동안 서버가 오류(%1)로 응답했습니다.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>다운로드 주소가 허용 목록에 없어 거부되었습니다.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>서버가 다운로드를 다른 주소로 리디렉션하려고 했습니다. 안전을 위해 거부되었습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>파일 %1이(가) 허용된 한도보다 커서 거부되었습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>파일 %1은(는) 올바른 아이콘(.ico)이 아니어서 거부되었습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>파일 %1이(가) 이 프로그램에 고정된 확인값(sha256)과 일치하지 않아 거부되었습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>데이터 폴더에 아이콘을 쓸 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>이 프로그램의 아이콘 목록이 올바르지 않습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>%1(으)로 이동</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>%1(으)로 복사</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>%1에 링크 만들기</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>“%1” 폴더를 자기 자신 또는 그 하위 폴더로 이동하거나 복사할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>끌어서 놓기</translation>
     </message>
 </context>
 </TS>

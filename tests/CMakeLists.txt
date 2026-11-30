@@ -290,3 +290,25 @@ if(EXPLORER_TEST_HOOKS)
 endif()
 
 add_subdirectory(legacy)
+
+# Wave 29: English is the default interface language now (Application::init reads [UI] Language / EXPLORERQT_LANG). The tests written before it were
+# measured in the desktop's language (pt_BR / C), so every test of the tree runs with EXPLORERQT_LANG=system (and so does every QProcess child, which
+# inherits it). i18n-language sets its own environment per child and is left alone. Needs CMake >= 3.28 (DIRECTORY of get/set_property(TEST)).
+function(explorer_pin_test_language dir)
+    get_property(_subdirs DIRECTORY ${dir} PROPERTY SUBDIRECTORIES)
+    get_property(_tests DIRECTORY ${dir} PROPERTY TESTS)
+    foreach(_t IN LISTS _tests)
+        get_property(_env TEST ${_t} DIRECTORY ${dir} PROPERTY ENVIRONMENT)
+        if(NOT _t STREQUAL "i18n-language" AND NOT _env MATCHES "EXPLORERQT_LANG=")
+            set_property(TEST ${_t} DIRECTORY ${dir} APPEND PROPERTY ENVIRONMENT "EXPLORERQT_LANG=system")
+        endif()
+    endforeach()
+    foreach(_d IN LISTS _subdirs)
+        explorer_pin_test_language(${_d})
+    endforeach()
+endfunction()
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.28)
+    cmake_language(DEFER DIRECTORY ${PROJECT_SOURCE_DIR} CALL explorer_pin_test_language ${PROJECT_SOURCE_DIR})
+else()
+    message(WARNING "CMake < 3.28: the tests are not pinned to EXPLORERQT_LANG=system; run them with EXPLORERQT_LANG=system exported")
+endif()

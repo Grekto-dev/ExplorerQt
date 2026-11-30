@@ -71,6 +71,7 @@ set(pcmanfm_CORE_SRCS
     explorerfolderoptions.cpp
     explorerfolderviews.cpp
     explorerhomefilter.cpp
+    explorerlanguage.cpp
     explorertheme.cpp
     explorerproperties.cpp
     explorerattrjob.cpp

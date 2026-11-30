@@ -904,7 +904,7 @@ jika folder tersebut diklik kiri, walaupun PCManFM-Qt bukan file manager standar
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>Tampilkan yang Tersembunyi</translation>
+        <translation>&amp;Item tersembunyi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1044,57 +1044,57 @@ jika folder tersebut diklik kiri, walaupun PCManFM-Qt bukan file manager standar
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation>Menaik</translation>
+        <translation>&amp;Naik</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation>Menurun</translation>
+        <translation>&amp;Turun</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>&amp;Berdasarkan Nama File</translation>
+        <translation>&amp;Nama</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>Berdasarkan &amp;Waktu Modifikasi</translation>
+        <translation>Tanggal di&amp;modifikasi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>Berdasarkan Waktu Pen&amp;ciptaan</translation>
+        <translation>Tanggal di&amp;buat</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>Berdasarkan Tanggal Peng&amp;hapusan</translation>
+        <translation>Waktu pe&amp;nghapusan</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>Berdasarkan Tipe &amp;File</translation>
+        <translation>&amp;Jenis</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>Oleh Pengguna</translation>
+        <translation>Pe&amp;milik</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>Berdasarkan Group</translation>
+        <translation>&amp;Grup</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>&amp;Folder Pertama</translation>
+        <translation>Folder &amp;dahulu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>&amp;Tersembunyi Diakhir</translation>
+        <translation>Tersembunyi &amp;terakhir</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1129,12 +1129,12 @@ jika folder tersebut diklik kiri, walaupun PCManFM-Qt bukan file manager standar
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>Sensitif Kata</translation>
+        <translation>Peka &amp;huruf besar/kecil</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>Berdasarkan File &amp;Ukuran</translation>
+        <translation>U&amp;kuran</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1209,12 +1209,12 @@ jika folder tersebut diklik kiri, walaupun PCManFM-Qt bukan file manager standar
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>Tampilkan Thumb&amp;nail</translation>
+        <translation>Gambar &amp;mini</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Tampilkan Thumbnail</translation>
+        <translation>Gambar mini</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1431,7 +1431,7 @@ jika folder tersebut diklik kiri, walaupun PCManFM-Qt bukan file manager standar
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Buka &amp;Terminal</translation>
+        <translation>Buka di &amp;Terminal</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1508,6 +1508,10 @@ jika folder tersebut diklik kiri, walaupun PCManFM-Qt bukan file manager standar
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Toolbar Utama</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Tampilkan</translation>
     </message>
 </context>
 <context>
@@ -1610,6 +1614,14 @@ jika folder tersebut diklik kiri, walaupun PCManFM-Qt bukan file manager standar
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>Emulator terminal belum diatur.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Ikon Windows yang diunduh gagal diverifikasi dan telah dihapus. Tema Fluent sedang digunakan.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Gunakan ikon Windows</translation>
     </message>
 </context>
 <context>
@@ -1888,6 +1900,202 @@ They might be useful if those folders are created again.</source>
         <translation>Apakah Anda ingin menghapus pengaturan folder yang tidak ada?
 Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Tidak dapat membuat berkas ZIP</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Program zip tidak ditemukan.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Pilih item lokal dari folder yang sama.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Salah satu nama yang dipilih tidak dapat direpresentasikan dalam proses lokal.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Sudah ada item di %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Tidak dapat membuat berkas sementara di %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Program zip selesai tanpa membuat berkas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Tidak dapat menulis %1 tanpa menimpa item yang ada.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Cari %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Pindahkan ke Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Kembali</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Maju</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Naik satu tingkat</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Segarkan</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>folder ini</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filter berkas di folder ini</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Filter lokal menurut nama di folder ini. Untuk pencarian rekursif, gunakan Cari berkas di menu lanjutan.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Baru</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Potong</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Salin</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Tempel</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ganti nama</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Bagikan</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Bagikan (tidak tersedia di versi ini)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Urutkan</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Tampilan</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Menu lanjutan</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Kompres ke berkas ZIP</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Sematkan ke Akses cepat</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Tambahkan ke favorit</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Favorit berkas belum tersedia.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Salin jalur</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Pilih semua</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Jangan pilih apa pun</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Balikkan pilihan</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Properti</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opsi</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Menampilkan atau menyembunyikan panel detail.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Bilah alamat</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ikon ekstra besar</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Ikon besar</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Ikon sedang</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Ikon kecil</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Daftar</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Ubin</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Konten</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Lihat selengkapnya</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1920,6 +2128,54 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>Buka daftar yang ditentukan pengguna</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Pemasangan otomatis dan autorun media tetap menjadi tanggung jawab sistem, bukan aplikasi ini.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Gunakan &quot;Ya&quot; sebagai tombol bawaan pada konfirmasi penghapusan</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Nonaktif (bawaan yang aman): fokus awal dan tombol Enter berada pada &quot;Tidak&quot;. Aktif: berada pada &quot;Ya&quot;, seperti di Windows. Esc, tombol X, dan Alt+F4 selalu menjawab &quot;Tidak&quot;.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Tema ikon:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Beranda</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Folder ini</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Yang dibuka oleh tombol +, Ctrl+T, dan klik ganda pada deretan tab: halaman Beranda atau folder tab saat ini. Alt+Home selalu membuka Beranda.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Buka tab baru di:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Gunakan pengaturan sistem</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Terang</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Gelap</translation>
     </message>
 </context>
 <context>
@@ -1992,6 +2248,14 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
             <numerusform>%n item(s) terpilih</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>PC ini</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Beranda</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2010,12 +2274,12 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Buka di T&amp;ab Baru</translation>
+        <translation>Buka di ta&amp;b baru</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>Buka di Jen&amp;dela Baru</translation>
+        <translation>Buka di &amp;jendela baru</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
@@ -2626,6 +2890,4740 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>Tidak dapat membuka sebagai Admin.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Root sistem berkas</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>PC ini</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Hapus filter</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Potong</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Salin</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ganti nama</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Folder induk tersembunyi</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Gulir ke akhir jalur</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Buat pintasan</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Tidak dapat membuat pintasan ke: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Desktop (buat pintasan)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumen</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Folder terkompresi</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Pintasan</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Buka</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Buka denga&amp;n</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Buka di ta&amp;b baru</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Buka di &amp;jendela baru</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Buka di Termina&amp;l</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>E&amp;kstrak Semua…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Ekstrak di si&amp;ni</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>Po&amp;tong</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Salin</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Tempel</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Hapus</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Pulihkan</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Ganti &amp;nama</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>Pr&amp;operti</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>Ba&amp;ru</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Lepas sematan dari Akses cepat</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Sematkan ke &amp;Akses cepat</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>Ed&amp;it di editor teks</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Dibuka di editor teks bawaan: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Salin &amp;sebagai jalur</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>Ki&amp;rim ke</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Buat &amp;pintasan</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>Urut&amp;kan menurut</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Tampilkan berkas dan fol&amp;der tersembunyi</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Pilih &amp;semua</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Tampilan</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>Se&amp;garkan</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Pintasan</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Berkas</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>Berkas %1</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Pilih satu berkas untuk mendapatkan info lebih lanjut dan membagikan konten cloud-nya.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 item dipilih</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Jaringan</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Lokasi berkas</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Tanggal dimodifikasi</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Jenis</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Folder berkas</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Ukuran</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Ruang terpakai</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Ruang bebas</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Ukuran total</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Sistem berkas</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Bagikan</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Properti</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Bagikan (tidak tersedia di versi ini)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensi</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>ya</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>tidak</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Entri: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] bidang «Program» adalah skrip shell (/bin/sh -c): diinterpretasikan, bukan sekadar dijalankan.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] «%1» menerima kode tertanam (-c, -e...) dan menginterpretasikannya sebagai skrip.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Skrip shell:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Program: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumen (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ argumen %1 memiliki %2 karakter (baris panjang): ditampilkan lengkap di bawah</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Folder kerja: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(folder yang ditampilkan)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Di terminal: %1   Tunggu hingga selesai: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Muncul untuk: %1 · menu: %2%3 · pilihan: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>semua jenis</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klasik</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, modern</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>modern</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Hanya untuk: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Jangan pernah untuk: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Baris perintah yang setara: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Beranda</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt adalah proyek independen, tanpa afiliasi, sponsor, atau dukungan dari Microsoft. “Windows” dan “Explorer” adalah merek dagang Microsoft Corporation, disebut di sini hanya untuk menjelaskan tampilan mana yang ditiru program ini.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Program ini tidak mendaftarkan dirinya sebagai penangan folder bawaan, tidak memasang layanan, dan tidak dimulai bersama sesi Anda.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Versi</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (digunakan)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Halaman proyek</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Proyek asli</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Pustaka</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Ikon Windows</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Ikon Windows bukan bagian dari ExplorerQt dan tidak ada di paket mana pun. Tema “Windows” di Preferensi mengunduhnya hanya ke komputer Anda dan hanya setelah pemberitahuan yang Anda setujui (sekitar 40 berkas .ico dari repositori pihak ketiga). Pada tema itu, apa pun yang tidak diunduh digambar dengan ikon milik proyek sendiri, dibuat dengan tangan tanpa menyalin apa pun dari Windows; tema bawaan hanya memakai ikon Fluent.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Asal kode ini</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt adalah turunan (fork) dari PCManFM-Qt %1, pengelola berkas proyek LXQt, dan memakai libfm-qt sebagai pustaka. PCManFM-Qt dibuat oleh Hong Jen Yee (PCMan) dan dipelihara oleh tim LXQt, dengan kode dari tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa, dan banyak orang lain: riwayat git hingga titik dasar mencatat %2 nama penulis berbeda (lihat juga berkas AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Seberapa banyak yang berubah (terukur)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Pada kode aplikasi (berkas .cpp, .h, dan .ui di pcmanfm/; alat tools/origin_stats.py, git blame -w -M -C, diukur pada commit %1 dengan commit %2 dari PCManFM-Qt %3 sebagai dasar): saat ini ada %4 baris dalam %5 berkas. %6 % di antaranya baru dan %7 % masih berasal dari PCManFM-Qt. Dilihat dari sisi lain, %8 % dari %9 baris yang dimiliki PCManFM-Qt pada titik dasar masih ada dalam kode.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Pada yang benar-benar dikompilasi (%1 berkas, %2 baris), %3 % barisnya baru. Ada %4 berkas baru, %5 berkas PCManFM-Qt yang ditulis ulang lebih dari separuhnya, %6 dihapus, dan %7 tidak tersentuh. Ada juga %8 berkas uji (%9 baris) dan %10 entri CTest; PCManFM-Qt tidak memiliki pengujian otomatis.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Singkatnya: ExplorerQt menambahkan jauh lebih banyak kode daripada yang ditulis ulang. Metode dan angka persisnya ada di docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 atau yang lebih baru, versi 2.4.0) digunakan sebagai pustaka, dibangun dengan %1 tambalan lokal (+%2 −%3 baris):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: jendela kemajuan opsional, agar ExplorerQt dapat menampilkan jendela penyalinannya sendiri.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: jeda kooperatif saat menyalin berkas lokal.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: keamanan data pada operasi berkas (menyalin melalui berkas sementara, tidak ada yang dihapus yang bukan milik kita, kesalahan ditampilkan).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: panel samping tidak lagi macet saat memulai ketika Recycle Bin tidak merespons.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: berkas data pustaka ditemukan dari berkas .so itu sendiri, sehingga paket dapat dipindahkan.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Juga digunakan</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) adalah dasar antarmuka. Tema bawaan memakai Fluent System Icons (MIT, Hak Cipta Microsoft) dan program ini menyematkan fon Selawik (SIL OFL 1.1, Microsoft). Halaman: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Proyek asli:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Pustaka:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt adalah perangkat lunak bebas: Anda dapat mendistribusikan ulang dan memodifikasinya berdasarkan ketentuan GNU General Public License (GPL) yang diterbitkan oleh Free Software Foundation, versi 2 atau, sesuai pilihan Anda, versi yang lebih baru (GPL-2.0-or-later), seperti PCManFM-Qt. Teksnya ada di berkas LICENSE dan di %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Program ini didistribusikan dengan harapan dapat bermanfaat, tetapi TANPA JAMINAN APA PUN; bahkan tanpa jaminan tersirat tentang KELAYAKAN UNTUK DIPERDAGANGKAN atau KESESUAIAN UNTUK TUJUAN TERTENTU.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Komponen</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>kode dasar</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>pustaka, dengan tambalan lokal</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>pustaka, ditautkan secara dinamis</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>ikon tema bawaan</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>fon tersemat</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>disertakan bersama Qt dari paket</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Teks lengkap dan pemberitahuan pihak ketiga ada di THIRD_PARTY_NOTICES.md (di dalam paket, pada /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Merek dagang</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe, dan Fluent adalah merek dagang atau nama milik Microsoft Corporation. ExplorerQt bersifat independen dan tidak berafiliasi dengan Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Tentang ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Ikon ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Versi %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Versi %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Pengelola berkas asli untuk Linux dengan antarmuka File Explorer Windows 11, dibuat dengan Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Tentang</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Asal dan penghargaan</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Lisensi</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Aplikasi</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Tidak ada aplikasi terpasang yang menyatakan dukungan untuk jenis berkas ini.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Tampilkan aplikasi lainnya</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Pilih aplikasi di PC Anda</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Selalu</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Jadikan bawaan</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Hanya sekali</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Pilih aplikasi bawaan untuk jenis berkas ini</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Pilih aplikasi bawaan untuk berkas %1</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Pilih aplikasi untuk membuka berkas ini</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Pilih aplikasi untuk membuka berkas ini</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Pilih aplikasi untuk membuka berkas %1 ini</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Pilih aplikasi</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Tidak dapat menetapkan aplikasi bawaan.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Pilih aplikasi bawaan untuk berkas %1</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Berkas ini berjenis umum (%1): memilih aplikasi bawaan akan mengubah aplikasi untuk semua berkas jenis tersebut. Gunakan “Hanya sekali”.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Berlaku untuk semua berkas berjenis %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Disk Lokal</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Disk Lepas</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>Drive CD</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Drive Jaringan</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Drive Jaringan yang Terputus</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 bebas dari %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Sistem berkas</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Drive tidak lagi tersedia.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Ganti atau Lewati Berkas</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Tujuan sudah memiliki berkas bernama &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Ganti berkas di tujuan</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Lewati berkas ini</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Bandingkan info kedua berkas</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Ada setidaknya %1 berkas dengan nama yang sama</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Ada setidaknya %1 berkas dengan nama yang sama</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Tujuan memiliki %1 berkas dengan nama yang sama</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Tujuan memiliki %1 berkas dengan nama yang sama</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Ganti berkas di tujuan</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Lewati berkas ini</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Biar saya tentukan untuk setiap berkas</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Jenis: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Ukuran: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Tanggal dimodifikasi: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Coba Lagi</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Lewati</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Detail lebih sedikit</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 folder sumber</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 folder tujuan</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 Konflik Berkas</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Total %1 Konflik Berkas</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Berkas mana yang ingin Anda simpan?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Jika Anda memilih kedua versi, sebuah angka akan ditambahkan ke nama berkas yang disalin.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Berkas dari</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Berkas yang sudah ada di</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Berkas dari %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Berkas yang sudah ada di %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Daftar konflik berkas</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Lewati %1 berkas dengan tanggal dan ukuran yang sama</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Lanjutkan</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Tanggal dibuat: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Folder kosong</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Jenis item: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Jenis: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Dimensi: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Ukuran: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Tanggal dimodifikasi: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Folder: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Berkas: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Tutup</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Opsi Folder</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Umum</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Tampilan</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Cari</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Terapkan</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Pulihkan Bawaan</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Buka File Explorer ke:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Buka File Explorer ke</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Folder beranda</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Halaman Beranda Windows dan PC ini bukan opsi awal di aplikasi ini.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Telusuri folder</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Buka setiap folder di jendela yang sama</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Buka setiap folder di jendelanya sendiri</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Saat membuka item folder di daftar. Bilah alamat, bilah samping, Buka di tab baru, dan item Buka pada menu konteks tidak mengikuti opsi ini.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Klik item sebagai berikut</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Klik tunggal untuk membuka item</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Penundaan untuk memilih saat diarahkan diatur di Preferensi.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Garis bawahi judul ikon saat saya mengarahkan penunjuk</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Memilih saat diarahkan dapat dikonfigurasi, tetapi menggarisbawahi judul tidak didukung.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Klik ganda untuk membuka item</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Privasi</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Tampilkan folder yang sering digunakan</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Tampilkan rekomendasi berbasis akun</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Rekomendasi OneDrive dan akun Microsoft tidak tersedia.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Hapus berkas dan pencarian terbaru</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Menghapus berkas dan pencarian terbaru aplikasi. Penghapusan dikonfirmasi saat Anda mengeklik Terapkan atau OK; tidak memengaruhi riwayat sistem.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Tampilkan jumlah item dan ruang bebas di bilah status</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Menampilkan, di tengah bilah status, jumlah item di folder dan ruang bebas drive tempatnya berada (misalnya, “9 item, 52,5 GB bebas”). Jika tidak dicentang, bilah hanya menampilkan jumlah item, di sebelah kiri. Folder virtual, seperti PC ini, tidak menampilkan ruang bebas.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Gunakan menu konteks klasik
+(gaya Windows 10)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Kustomisasi…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Kustomisasi menu konteks…
+Urutkan ulang, tambahkan entri dan subentri dengan perintah Anda sendiri, ekspor dan impor.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Kustomisasi menu konteks</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Membuka menu klasik langsung saat klik kanan, bukan menu Windows 11. Berlaku untuk semua jendela yang terbuka.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Tampilan folder</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Terapkan ke Folder</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Setel Ulang Folder</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Pengaturan lanjutan:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Berkas dan Folder</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Tampilkan berkas NTFS terenkripsi atau terkompresi dengan warna</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Opsi ini bergantung pada integrasi NTFS Windows.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Tampilkan pemberitahuan penyedia sinkronisasi</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive dan penyedia cloud Windows lainnya tidak terintegrasi.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Sembunyikan berkas sistem operasi yang dilindungi</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Perlindungan berkas sistem Windows tidak dikonfigurasi di sini.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Berkas dan folder tersembunyi</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Tampilkan berkas dan folder tersembunyi</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Jangan tampilkan berkas dan folder tersembunyi</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Menetapkan bawaan untuk folder tanpa tampilan khusus.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Selalu tampilkan ikon, jangan pernah gambar mini</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Pulihkan jendela folder sebelumnya saat masuk</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Aplikasi tidak mengendalikan proses masuk; membuka kembali tab-nya sendiri adalah opsi di Preferensi.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Tampilkan pustaka Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Pustaka Windows tidak tersedia.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Cara mencari</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Kotak di bilah hanya memfilter menurut nama di folder saat ini. Gunakan Cari Berkas (Ctrl+F) untuk pencarian terpisah.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Gunakan indeks Windows Search</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Aplikasi tidak menggunakan Windows Search maupun pengindeks Windows.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Saat mencari berkas (tanpa indeks)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Cari juga di subfolder</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Sertakan berkas dan folder tersembunyi</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Cari di dalam berkas terkompresi (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Pencarian tidak membaca isi berkas terkompresi.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Cari dengan Cortana dan OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Pencarian tidak menggunakan Cortana, OneDrive, atau layanan akun cloud.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Tertunda</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Tidak dapat menyimpan pengaturan. Perubahan hanya berlaku untuk sesi ini; periksa izin folder konfigurasi lalu coba Terapkan lagi.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Tema ikon:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Tema ikon</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Kembali ke tema Fluent dan menghapus ikon Windows yang diunduh.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Preferensi</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Preferensi aplikasi</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Perilaku, tampilan, antarmuka pengguna, gambar mini, volume, dan pengaturan lanjutan aplikasi lainnya.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Buka Preferensi…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Membuka jendela Preferensi di atas jendela ini. Perubahan yang dibuat di sini tetap tertunda hingga Terapkan atau OK.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Tampilkan berkas yang baru digunakan</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Buka tab baru di:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Buka tab baru di</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Beranda</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Folder ini</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Yang dibuka oleh tombol +, Ctrl+T, dan klik ganda pada deretan tab: halaman Beranda atau folder tab saat ini. Alt+Home selalu membuka Beranda.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Gunakan tampilan saat ini untuk semua folder dan lupakan tampilan serta pengurutan yang diingat untuk masing-masing folder. Kolom yang tersimpan tidak dihapus.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Memulihkan tampilan bawaan dan melupakan tampilan serta pengurutan yang diingat untuk setiap folder.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Ingat pengaturan tampilan setiap folder</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Aktif: tampilan (Ikon, Daftar, Detail…) dan pengurutan yang dipilih di setiap folder kembali saat folder dibuka lagi.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Folder baru</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Dokumen Teks Baru</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Folder berkas</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ya</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Tidak</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ganti nama</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Jika Anda mengubah ekstensi nama berkas, berkas mungkin tidak dapat digunakan lagi.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Anda yakin ingin mengubahnya?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Ganti Nama Folder</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Ganti Nama Berkas</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Apakah Anda ingin mengganti nama &quot;%1&quot; menjadi &quot;%2&quot;?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Sudah ada folder dengan nama yang sama di lokasi ini.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Sudah ada berkas dengan nama yang sama di lokasi ini.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Konfirmasi Penggantian Folder</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Tujuan ini sudah berisi folder bernama '%1'.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Jika ada berkas dengan nama yang sama, Anda akan ditanya apakah ingin menggantinya.
+
+Apakah Anda tetap ingin menggabungkan folder ini</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Tanggal dibuat: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>dengan folder ini?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Coba Lagi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Folder Sedang Digunakan</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Berkas Sedang Digunakan</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Tindakan tidak dapat diselesaikan karena folder atau berkas di dalamnya terbuka di program lain.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Tutup folder atau berkas tersebut lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Tindakan tidak dapat diselesaikan karena berkas terbuka di program lain.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Tindakan tidak dapat diselesaikan karena berkas terbuka di %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Tutup berkas lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Jenis: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Ukuran: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Tanggal dimodifikasi: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Akses ke Folder Tujuan Ditolak</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Akses ke Folder Ditolak</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Akses ke Berkas Ditolak</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Anda memerlukan izin untuk melakukan tindakan ini</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Nama berkas terlalu panjang.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Item tidak ditemukan. Periksa lokasi item lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Ruang disk tidak cukup untuk menyelesaikan operasi ini.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Operasi tidak dapat diselesaikan.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Baru</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Nama berkas tidak boleh mengandung karakter berikut:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>%1 Baru</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Tidak semua item diganti namanya (%1 dari %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Tidak dapat mengganti nama: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>dan %1 lainnya</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Tidak dicoba: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Item yang sudah diganti namanya tetap memakai nama barunya.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Grafik kecepatan transfer</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Dijeda</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Kecepatan: menghitung…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Menyalin</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Memindahkan</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Membuat tautan ke</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Memindahkan ke Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Menghapus</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Memulihkan</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Mengubah atribut</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Menemukan item</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% selesai</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Detail lainnya</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Jeda</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Jeda operasi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Detail lebih sedikit</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>memindahkan ke Recycle Bin</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>menghapus</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Bersiap untuk %1 dari %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 dari %3 ke %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 dari %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Nama: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Sisa waktu:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Item tersisa: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Item tersisa: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% selesai</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Membatalkan - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Dijeda - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Menjeda - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Menjeda…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Lanjutkan</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Lanjutkan operasi</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Kesalahan</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Operasi tidak dapat diselesaikan.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Berkas Sedang Digunakan</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Tindakan tidak dapat diselesaikan karena berkas terbuka di program lain.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Tutup berkas lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Anda memerlukan izin</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Anda memerlukan izin untuk melakukan tindakan ini.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Kecepatan: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Kecepatan: %1 item/dtk</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Kecepatan: %1 item/dtk</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 detik</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 detik</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 menit</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 menit</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 jam</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 jam</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 dan %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Sisa waktu: Menghitung…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Sisa waktu: Sekitar %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Memuat…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Folder lain tidak ditampilkan (batas %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Tidak dapat membuka folder</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Folder tidak merespons (waktu habis)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Beranda</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>PC ini</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumen</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Gambar</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musik</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Jaringan</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Lokasi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Perangkat dan drive</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Lokasi jaringan</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Buka</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Buka di &amp;tab baru</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Buka di &amp;jendela baru</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Lepas sematan dari Akses cepat</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Sematkan ke &amp;Akses cepat</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Putuskan</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Keluarkan</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>Pr&amp;operti</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Tampilan</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>Urut&amp;kan menurut</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Naik</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Turun</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>Kelompo&amp;kkan menurut</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Jenis</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Tidak ada)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>Se&amp;garkan</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Tempel</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Tambahkan &amp;lokasi jaringan</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Folder ini kosong.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Tidak ada item yang cocok dengan pencarian Anda.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ikon ekstra besar</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Ikon besar</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Ikon sedang</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Ikon kecil</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Daftar</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Ubin</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Konten</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Ukuran total</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Ruang bebas</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Tanggal dimodifikasi</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Tanggal dibuat</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Tanggal dihapus</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Ukuran</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Jenis</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Pemilik</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grup</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Naik</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Turun</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Folder dahulu</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Tersembunyi terakhir</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Peka huruf besar/kecil</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Panel detail</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Hapus Folder</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Hapus Berkas</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Anda yakin ingin memindahkan folder ini ke Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Anda yakin ingin memindahkan berkas ini ke Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Anda yakin ingin menghapus folder ini secara permanen?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Anda yakin ingin menghapus berkas ini secara permanen?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Tanggal dibuat: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Tanggal dimodifikasi: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Jenis: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Ukuran: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Lokasi asli:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Hapus Beberapa Item</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Anda yakin ingin memindahkan %1 item ini ke Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Anda yakin ingin menghapus %1 item ini secara permanen?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Anda yakin ingin menghapus secara permanen semua item di Recycle Bin?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ya</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Tidak</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Tidak dapat memverifikasi bahwa folder ini dapat dipindahkan ke Recycle Bin. Anda yakin ingin menghapusnya secara permanen?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Tidak dapat memverifikasi bahwa berkas ini dapat dipindahkan ke Recycle Bin. Anda yakin ingin menghapusnya secara permanen?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Tidak dapat memverifikasi bahwa %1 item ini dapat dipindahkan ke Recycle Bin. Anda yakin ingin menghapusnya secara permanen?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Kosongkan Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Folder ini terlalu besar untuk Recycle Bin.
+
+Apakah Anda ingin menghapusnya secara permanen?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Berkas ini terlalu besar untuk Recycle Bin.
+
+Apakah Anda ingin menghapusnya secara permanen?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>dan %1 lainnya</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Item berubah setelah Anda menjawab dan tidak dihapus:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Item berubah setelah Anda menjawab dan tidak dihapus:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Hapus</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumen</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Gambar</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musik</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Disimpan secara lokal</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Semua Jenis Berkas</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Gambar</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filter menurut jenis berkas</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Beranda</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Terbaru</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Favorit</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Dibagikan</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Tidak dapat menampilkan aktivitas terbaru</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Berkas terbaru Anda akan muncul di sini.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Favorit Anda akan muncul di sini.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Belum ada berkas yang dibagikan</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Tidak ada item yang cocok dengan pencarian Anda.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>File Explorer memerlukan izin untuk menampilkan berkas yang baru Anda gunakan di sini.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Berkas yang Anda buka akan muncul di sini untuk akses cepat.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Pilih berkas lalu pilih Tambahkan ke Favorit untuk mengaksesnya di sini.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Saat berkas dibagikan ke akun Anda, Anda dapat dengan cepat mengaksesnya di sini.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Buka pengaturan privasi di Opsi Folder</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Disematkan</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Jalur: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Buka lokasi berkas</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Lihat tindakan lainnya untuk berkas ini</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Tampilan</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Ubin</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Konten</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Urutkan &amp;menurut</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Kelompokkan m&amp;enurut</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Segarkan</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Tempel</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Buka</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Buka di &amp;tab baru</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Buka di &amp;jendela baru</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Lepas sematan dari Akses cepat</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Sematkan ke &amp;Akses cepat</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Hapus dari Akses cepat</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Salin sebagai &amp;jalur</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Salin</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>Pr&amp;operti</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Hapus dari &amp;Favorit</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Tambahkan ke Favorit</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Hapus dari daftar</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Buka &amp;lokasi berkas</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Akses cepat</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Tanggal diakses</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Aktivitas</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Gunakan ikon Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Mengunduh ikon…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Memverifikasi dan menerapkan ikon…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Mengunduh ikon… (%1 dari %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Tema Fluent masih digunakan.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Ikon Windows akan diunduh sekarang dari internet. Baca ini sebelum melanjutkan.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Ikon adalah milik Microsoft. Ikon BUKAN bagian dari perangkat lunak ini dan tidak didistribusikan olehnya.
+• Ikon akan diunduh dari repositori pihak ketiga (%1, versi %2) yang tidak menyatakan lisensi apa pun dan tidak berafiliasi dengan proyek ini maupun Microsoft.
+• Anda menggunakannya dengan risiko sendiri dan hanya untuk penggunaan pribadi. Pastikan hal ini diizinkan oleh ketentuan Microsoft dan hukum negara Anda.
+• Tidak ada data tentang Anda yang dikirim; hanya berkas ikon yang diunduh.
+• Anda dapat kembali ke tema Fluent dan menghapus ikon yang diunduh kapan saja.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Ikon Windows diunduh setelah Anda mengonfirmasi.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Hapus ikon yang diunduh</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (bawaan)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Unduh dan gunakan</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Ikon yang diunduh gagal diverifikasi dan telah dihapus (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>«%» menggantung di akhir; gunakan %% untuk % harfiah.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 tidak dapat digunakan di sini.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 diperluas menjadi beberapa argumen dan harus menjadi argumen tersendiri.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Placeholder %1 tidak dikenal.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Placeholder (masing-masing menjadi argumen terpisah, tidak pernah teks shell):
+  %f  jalur item pertama
+  %F  jalur semua item (sendirian dalam argumen)
+  %n  nama item pertama
+  %N  nama semua item (sendirian dalam argumen)
+      (nama di awal argumen diteruskan sebagai ./nama, sehingga tidak pernah dibaca sebagai opsi, perintah, atau berkas opsi)
+  %d  folder yang ditampilkan
+  %p  folder yang berisi item pertama
+  %u  URL item pertama
+  %U  URL semua item (sendirian dalam argumen)
+  %%  % harfiah
+Pada menu latar belakang folder, “item” adalah folder itu sendiri.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Pola kosong.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Pola terlalu panjang (maksimum %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Karakter kontrol atau tak terlihat tidak diizinkan.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Terlalu banyak tanda bintang dalam pola (maksimum %1): setiap «*» melipatgandakan kerja pencocokan nama.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Terlalu banyak tanda tanya dalam pola (maksimum %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Terlalu banyak kelas «[...]» dalam pola (maksimum %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Jenis MIME tidak valid (contoh: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Program tidak boleh kosong.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Program mengandung karakter null.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Program mengandung karakter kontrol atau tak terlihat (misalnya, karakter arah teks), yang dapat menyembunyikan apa yang dilakukannya.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Teks shell terlalu panjang.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Program terlalu panjang.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Program harus berupa jalur absolut (/usr/bin/x) atau hanya nama (x, dicari di PATH): jalur relatif seperti «%1» akan bergantung pada folder saat ini.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Program tidak boleh mengandung placeholder (jalur tidak pernah menjadi executable); gunakan %% untuk % harfiah.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Terlalu banyak argumen (maksimum %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Argumen %1 terlalu panjang.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Argumen %1 mengandung karakter null.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Argumen %1 mengandung karakter kontrol atau tak terlihat (misalnya, karakter arah teks).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argumen %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Direktori kerja tidak valid.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Direktori kerja: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Direktori kerja harus berupa jalur absolut (atau diawali %d atau %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[di terminal] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Pengenal tidak valid (gunakan huruf, angka, dan . _ : -, hingga %1 karakter).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Hanya submenu yang memiliki anak.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Pengenal «%1» dicadangkan untuk item standar.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Pengenal «%1» dicadangkan untuk pemisah standar.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Label tidak boleh kosong.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Label terlalu panjang (maksimum %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Karakter kontrol atau tak terlihat (termasuk karakter arah teks) tidak diizinkan dalam label.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Label «%1» sama dengan item menu standar; pilih yang lain agar tidak membingungkan pengguna menu.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Nama ikon terlalu panjang.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Gunakan nama ikon tema (huruf, angka, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Jenis «%1» tidak dikenal (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Jenis «%1» tidak ada di menu ini.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Terlalu banyak pola (maksimum %1 per daftar).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Di luar rentang yang diizinkan.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Nilai minimum lebih besar dari maksimum.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Entri tidak akan muncul di menu mana pun (klasik/modern).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenu bersarang terlalu dalam (maksimum %1 tingkat).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Item standar hanya dapat berada di tingkat akar menu.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Versi %1 bukan yang terkini (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Item standar «%1» tidak dikenal.</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Item standar «%1» berulang.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Pengenal «%1» ganda.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Terlalu banyak entri (maksimum %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Entri «%1» dinonaktifkan (perbaiki di editor): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Berkas terlalu besar (%1 byte; maksimum %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>JSON tidak valid (posisi %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Dokumen harus berupa objek JSON.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Tanpa versi: diperlakukan sebagai draf (versi 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Harus berupa bilangan bulat non-negatif.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Versi mendatang (%1): aplikasi versi ini memahami hingga %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Dokumen versi %1 dimigrasikan ke %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Diharapkan «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Bidang wajib diisi.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Harus berupa objek.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Item standar «%1» yang tidak dikenal diabaikan.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» adalah item standar dan dikembalikan ke tingkat akar.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» berulang; salinannya diabaikan.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Pengenal «%1» berulang atau tidak valid; diperbarui.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Item standar «%1» hilang dan dimasukkan kembali pada posisi bawaannya.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 item standar hilang dan dimasukkan kembali pada posisi bawaannya: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Tidak ada item yang dipilih.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Nama item bukan UTF-8 yang valid dan tidak dapat diteruskan ke perintah dengan aman.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Item bukan berkas lokal (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Item bukan berkas lokal (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Item tidak memiliki URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Folder saat ini tidak diketahui (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Nama folder bukan UTF-8 yang valid dan tidak dapat diteruskan ke perintah dengan aman.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Nama salah satu item bukan UTF-8 yang valid dan tidak dapat diteruskan ke perintah dengan aman.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Salah satu item bukan berkas lokal (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Salah satu item tidak memiliki URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Program «%1» harus berupa jalur absolut agar dapat dijalankan di terminal.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Emulator terminal belum dikonfigurasi (Preferensi &gt; Lanjutan).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal hanya menerima perintah sebagai satu teks (-e), yang tidak aman dengan nama berkas. Pilih emulator lain di Preferensi &gt; Lanjutan (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» tidak ada dalam urutan dan ditambahkan ke akhir.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Filter beberapa entri kustom memerlukan terlalu banyak kerja untuk pilihan ini; entri tersebut disembunyikan di menu ini.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Selesai, kode keluar %1. Tekan Enter untuk menutup]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Kunci tidak dikenal.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Bidang wajib diisi.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Harus berupa string.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Harus true atau false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Harus berupa bilangan bulat antara 0 dan %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Harus berupa daftar string.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Daftar terlalu panjang (maksimum %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Harus berupa objek.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Konteks «%1» tidak dikenal (gunakan classic atau modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Berjalan di shell: teks program diinterpretasikan oleh /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Terlalu banyak entri (maksimum %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Jenis «%1» tidak dikenal (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenu bersarang terlalu dalam (maksimum %1 tingkat).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Harus berupa daftar.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Kustomisasi menu konteks</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Peringatan tentang berkas konfigurasi</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Menu yang akan dikustomisasi</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Berkas, folder, dan drive</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Latar belakang folder</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Naik&amp;kan</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Memindahkan entri naik satu posisi (Alt+Atas)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Turun&amp;kan</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Memindahkan entri turun satu posisi (Alt+Bawah)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>Ku&amp;rangi indentasi</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Mengeluarkan entri dari submenu (Alt+Kiri)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Indentasi</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Memasukkan entri ke dalam submenu sebelumnya (Alt+Kanan)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Tambah &amp;entri</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Entri baru dengan perintah (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Tambah sub&amp;menu</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Submenu baru</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Tambah su&amp;bentri</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Entri baru di dalam submenu yang dipilih</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Tambah pemis&amp;ah</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Garis pemisah</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>D&amp;uplikat</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Salinan entri kustom (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>Ha&amp;pus</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Menghapus entri kustom (Delete). Item standar tidak dapat dihapus.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Urungkan</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Mengurungkan perubahan terakhir (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>Ula&amp;ngi</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Mengulangi perubahan yang diurungkan (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Entri menu</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Daftar entri menu konteks. Item dengan gembok bersifat standar dan hanya dapat diurutkan ulang.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Entri</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Jenis</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Properti dan pratinjau</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Properti</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Pratinjau untuk</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Berkas</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Drive</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Jumlah item yang dipilih</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Satu item</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Beberapa item (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Gaya menu</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klasik</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Nama contoh</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>Jenis MIME berasal dari ekstensi nama contoh.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Menu untuk:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Pilihan:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Gaya:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>&amp;Nama contoh:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Menu yang dihasilkan</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Pratinjau memakai mesin yang sama dengan menu sebenarnya dan menampilkan apa yang muncul untuk jenis item ini.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Pra&amp;tinjau</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Pesan</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Pulihkan &amp;bawaan…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Kembali ke menu pabrik (meminta konfirmasi)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Impor…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Membaca berkas JSON. Menampilkan apa yang akan diimpor dan meminta konfirmasi sebelum perubahan apa pun.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;kspor…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Menyimpan menu ke berkas JSON</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Terapkan</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>folder</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Disk lokal</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>folder saat ini</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>contoh.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Teks entri. Gunakan &amp; sebelum huruf pintasan.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Ikon</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>nama di tema ikon (opsional)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>Aktif&amp;kan (muncul di menu)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Label:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Ikon:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Perintah</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>mis. /usr/bin/convert atau eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumen, satu per baris</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>satu argumen per baris, mis.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Setiap baris adalah satu argumen (tanpa tanda kutip, tanpa shell). Gunakan \n untuk baris baru dan \\ untuk garis miring terbalik.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Placeholder: %f %F berkas · %n %N nama · %d folder · %p folder item · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Folder kerja</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>kosong = folder yang ditampilkan; jalur absolut, %d atau %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Jalankan di &amp;terminal</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Tunggu hingga selesai dan tampilkan kegagalan</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Jika tidak dicentang, program dimulai lalu dilepas (tidak memblokir dan tidak ada kesalahan keluar yang muncul).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Jalankan di &amp;shell (berbahaya)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Teks bidang Program menjadi skrip /bin/sh; argumen tiba sebagai $1, $2… (gunakan &quot;$@&quot;). Jangan menyusun perintah dengan %f di dalam skrip.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Peringatan: pada mode shell, teks program diinterpretasikan oleh /bin/sh. Berkas tetap tiba sebagai parameter ($1, $@), tidak pernah di dalam teks.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;gram:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;umen:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>&amp;Folder kerja:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Tempat muncul</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Hanya untuk (nama dan jenis MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>mis. *.png; *.jpg; image/*  (kosong = semua)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Pola dipisahkan dengan ;. Nama (*.png, laporan*) atau jenis MIME (image/*, text/plain). Jika beberapa item dipilih, semuanya harus cocok.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Jangan pernah untuk (nama dan jenis MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>mis. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Jika ada item terpilih yang cocok dengan salah satu pola ini, entri tidak muncul.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Jumlah minimum item yang dipilih</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>tanpa minimum</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Jumlah maksimum item yang dipilih</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>tanpa maksimum</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Menu klasik</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Menu modern</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Jenis:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Hanya untuk:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>Ja&amp;ngan pernah untuk:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>Item mi&amp;nimum:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Item mak&amp;simum:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Gaya menu:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Masalah pada entri</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Buang perubahan yang belum diterapkan?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Item standar hanya dapat berada di tingkat akar menu.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Entri tidak dapat dipindahkan ke dalam dirinya sendiri.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenu bersarang terlalu dalam (maksimum %1 tingkat).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Entri baru</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Subentri baru</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (salinan)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Item standar tidak dapat dihapus; hanya dapat diurutkan ulang.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Pulihkan bawaan</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Hapus semua entri kustom dan kembali ke urutan pabrik menu konteks? Perubahan baru berlaku setelah Terapkan, dan dapat diurungkan sebelum itu.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Menu bawaan dipulihkan (belum diterapkan).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Tidak dapat menerapkan: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Penerapan dibatalkan: berkas menu diubah oleh jendela atau program lain sejak editor ini membacanya.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Tidak dapat menyimpan konfigurasi: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Diterapkan. Berlaku mulai menu konteks berikutnya di semua jendela.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Berkas menu konteks diubah oleh jendela atau program lain setelah editor ini membukanya.
+
+Jika Anda menerapkan sekarang, perubahan tersebut akan hilang.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Muat ulang dari berkas (membuang perubahan saya)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Timpa dengan yang ada di sini</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Dimuat ulang dari berkas: perubahan yang dibuat di luar editor ini dimuat dan perubahan Anda dibuang.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ya</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Tidak</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Tidak dapat mengekspor: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Diekspor ke %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Ekspor menu</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Apa yang akan diekspor?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Semuanya (standar + kustom)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Hanya entri kustom</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Ekspor menu konteks</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Menu konteks (*.json);;Semua berkas (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Impor menu konteks</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Tidak dapat membaca %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: berkas terlalu besar (maksimum %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Impor ditolak</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Berkas %1 tidak diimpor: tidak lolos validasi. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Kesalahan menurut jalur</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Impor ditolak: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Diimpor (total %1 entri kustom); belum diterapkan.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Item menu standar: dapat diurutkan ulang, tetapi tidak dapat dihapus atau diubah.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  pemisah  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Pemisah standar: dapat dipindahkan atau dihapus.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Menghapus entri kustom (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Pilih entri di daftar, atau gunakan Tambah entri.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» adalah item menu konteks standar. Item ini dapat dipindahkan (Naikkan, Turunkan, seret), tetapi tidak dapat dihapus, diganti namanya, atau diubah.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Pemisah: garis di antara kelompok entri. Dapat dipindahkan, diduplikasi, atau dihapus.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n masalah yang harus diperbaiki sebelum diterapkan. Pertama: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>contoh</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(item sistem lainnya)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Buka</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Buka di tab baru</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Buka di jendela baru</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Sematkan ke Akses cepat</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Edit di editor teks</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Buka di Terminal</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Buka dengan</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Ekstrak Semua…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Ekstrak di sini</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Salin sebagai jalur</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Item sistem lainnya</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Kirim ke</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Baru</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Potong</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Salin</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Tempel</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Keluarkan</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Pulihkan</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Buat pintasan</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ganti nama</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Properti</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Tampilan</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Urutkan menurut</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Kelompokkan menurut</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Segarkan</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Pilih semua</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Tampilkan berkas tersembunyi</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Tambahkan lokasi jaringan</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Bawaan</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Pemisah</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Program «%1» tidak ditemukan di PATH (entri relatif, seperti «.» atau kosong, diabaikan).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Program «%1» bukan jalur absolut; jalur relatif akan bergantung pada folder kerja.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» tidak ada atau tidak dapat dijalankan.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Entri standar «%1» tidak ada dalam rencana dan dikembalikan ke akhir.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Menu konteks: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Folder kerja «%1» tidak ada.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Tidak dapat memulai: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Perintah selesai dengan kode %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Perintah diinterupsi.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Impor menu konteks</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Berkas: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>PERINGATAN: berkas ini membawa %n perintah. Perintah tetap berada di menu dan berjalan dengan izin Anda saat Anda memicunya. Tidak ada yang dijalankan sekarang, tetapi hanya impor berkas dari orang yang Anda percayai. Periksa daftar di bawah.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Perintah yang akan diimpor</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lokasi</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Entri</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Perintah</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NON-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[BARIS PANJANG] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Setiap perintah secara lengkap (tidak ada yang disingkat; disorot: karakter non-ASCII, jeda baris dan escape, baris panjang):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Perintah lengkap</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Saya mengerti bahwa perintah ini dapat dijalankan dan saya ingin mengimpornya</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Cara mengimpor</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Gabungkan</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Menambahkan entri kustom dari berkas ke entri yang ada. Urutan item standar tidak berubah.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Ganti</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Memakai urutan dan entri dari berkas. Item standar tetap ada di menu: tidak pernah hilang.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Impor</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 perintah, %2 submenu, %3 pemisah sendiri; posisi %4 item standar.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 perintah memakai shell.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Berkas adalah tautan simbolik dan tidak digunakan (juga tidak diubah); letakkan berkas biasa di sini.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Tidak dapat membaca berkas: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Jalur bukan berkas biasa (folder, pipa, atau perangkat) dan tidak digunakan.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Berkas milik pengguna lain (uid %1) dan tidak digunakan, bahkan oleh administrator.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Berkas dapat diubah oleh pengguna lain dan tidak dapat dibatasi (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Folder berkas dapat diubah oleh pengguna lain dan tidak dapat dibatasi.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Berkas kustomisasi menu konteks tidak dapat digunakan; menu bawaan sedang dipakai. Berkas disimpan agar Anda dapat memulihkannya: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Berkas terlalu besar.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Jalur kosong.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Tidak dapat membuat folder konfigurasi.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Berkas konfigurasi adalah tautan simbolik; hapus atau ganti dengan berkas biasa untuk menerapkan.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Jalur berkas konfigurasi bukan berkas biasa; hapus untuk menerapkan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Tidak dapat membaca berkas saat ini untuk pencadangan: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Tidak dapat membuat cadangan berkas saat ini: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Panel navigasi</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Lokasi tersemat, PC ini, dan Jaringan</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Beranda</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>PC ini</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Jaringan</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumen</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Gambar</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Musik</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 item dipilih</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 item dipilih</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 bebas</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>Ci&amp;utkan</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>Per&amp;luas</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Buka di &amp;proses baru</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Buka di &amp;tab baru</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Buka di &amp;jendela baru</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Sematkan folder saat ini ke Akses cepat</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>Lepas sematan dari &amp;Akses cepat</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Sematkan ke Akses cepat</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Sematkan ke &amp;Akses cepat</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>Hapu&amp;s dari Akses cepat</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Buka di &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Buka jendela Power&amp;Shell di sini</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Pindai dengan Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Aktifkan BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Berikan &amp;akses ke</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Pulihkan versi sebelum&amp;nya</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Sertakan dalam pustaka</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Sematkan ke &amp;Start</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Salin seba&amp;gai jalur</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>Ki&amp;rim ke</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>Po&amp;tong</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Salin</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Hapus</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Ganti &amp;nama</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>Ba&amp;ru</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>Pr&amp;operti</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>Fo&amp;rmat...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Keluarkan</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Putuskan</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>Ke&amp;lola</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Petakan &amp;drive jaringan...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Putuskan drive jaring&amp;an...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Tambahkan &amp;lokasi jaringan</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Kosongkan Recycle &amp;Bin</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Pulihkan pustaka bawaan</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Jangan tampilkan di panel navigasi</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Tampilkan &amp;pustaka</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Perluas &amp;semua folder</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Perluas ke &amp;folder saat ini</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Folder</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Pasang</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>File Explorer</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows tidak dapat menemukan '%1'. Periksa ejaannya lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Saat ini Anda tidak memiliki izin untuk mengakses folder ini.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Klik Lanjutkan untuk mendapatkan akses permanen ke folder ini.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Lanjutkan</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Kesalahan Jaringan</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows tidak dapat mengakses %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Periksa ejaan nama tersebut. Jika sudah benar, mungkin ada masalah dengan jaringan Anda. Untuk mencoba mengidentifikasi dan menyelesaikan masalah jaringan, klik Diagnosis.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Kode kesalahan: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Nama jaringan tidak ditemukan.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Jalur jaringan tidak ditemukan.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnosis</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Folder Sedang Digunakan</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Tindakan tidak dapat diselesaikan karena folder atau berkas di dalamnya terbuka di program lain.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Tutup folder atau berkas tersebut lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Coba Lagi</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Masalah Saat Mengeluarkan Perangkat Penyimpanan Massal USB</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Perangkat ini sedang digunakan. Tutup program, jendela, atau tab lain yang mungkin menggunakan perangkat, lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Lokasi tidak tersedia</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 tidak dapat diakses.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows tidak dapat mengakses '%1'.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Lihat detail</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Sembunyikan detail</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Tidak dapat membaca informasi item.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Tautan simbolik tidak memiliki izin sendiri: buka properti berkas target.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Folder tidak dijalankan sebagai program. Untuk folder, izin eksekusi sistem adalah akses ke folder tersebut (Edit…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Hanya berkas biasa yang dapat dijalankan sebagai program.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Sistem berkas item ini bersifat hanya baca.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Hanya pemilik atau administrator yang dapat mengubah izin.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>ini adalah tautan simbolik; izin dimiliki oleh berkas target</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>bukan berkas biasa</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>sistem berkas menerima perubahan tetapi tidak menerapkan izin eksekusi (umum pada vfat, ntfs, dan beberapa sistem berkas FUSE, yang memiliki satu mode tetap untuk semua berkas)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>tidak dapat mengubah izin: /proc tidak terpasang (diperlukan untuk mengubah berkas tanpa mengikuti tautan simbolik)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Nama berkas tidak boleh kosong atau mengandung “/”.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Item bernama “%1” sudah ada di folder ini.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Tidak dapat mengganti nama: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ya</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Tidak</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Properti</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Salin</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Folder berkas</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Berkas</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Jenis berkas:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Dibuka dengan:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Ukuran pada disk:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Dimodifikasi:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Diakses:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Dibuat:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Atribut:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Berisi:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 item</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Properti %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Umum</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Keamanan</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Terapkan</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Jenis:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Ubah…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Lokasi:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Ukuran:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Hanya baca</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Tersembunyi</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Di Linux, menyembunyikan item bergantung pada namanya (diawali titik). Ganti nama item untuk mengubahnya.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Semua berjenis %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Beberapa jenis</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Semua di %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Beberapa lokasi</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Menghitung…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Atribut hanya dapat diubah pada item lokal.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>Berkas %1</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>Berkas %1</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>Folder %1</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>Folder %1</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(tanpa aplikasi)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Eksekusi</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Izinkan menjalankan berkas sebagai program</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Tidak ada item terpilih yang mengizinkan perubahan eksekusi sebagai program.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Dicentang: pemilik, grup, dan lainnya yang dapat membaca berkas juga akan dapat menjalankannya. Tidak dicentang: tidak ada yang dapat menjalankannya.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Item memiliki status berbeda: tidak ada yang berubah sampai Anda mencentang atau menghapus centang.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 dari %2 item tidak akan diubah (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Beberapa item dipilih: izin pemilik, grup, dan lainnya diedit satu item per satu. Opsi di bawah berlaku untuk semua berkas biasa dalam pilihan.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Nama objek:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Nama grup atau pengguna:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Pemilik)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Grup)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Lainnya</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Edit…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Untuk mengubah izin, klik Edit.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Izin untuk
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Izinkan</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Tolak</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Izin di atas adalah bit akses sistem berkas (pemilik, grup, dan lainnya). “Tolak” berarti bit tidak diatur.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Baca</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Tulis</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Akses folder (eksekusi)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Eksekusi</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Pemilik</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grup</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Ubah izin</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Ubah izin “%1” dari %2 menjadi %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Properti</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Nilai</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Deskripsi</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Judul</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Subjek</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Peringkat</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Komentar</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Gambar</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensi</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Lebar</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Tinggi</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Resolusi horizontal</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Resolusi vertikal</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Kedalaman bit</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Jenis item</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Jalur folder</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Tanggal dibuat</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Tanggal dimodifikasi</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Tanggal diakses</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Ukuran</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Pemilik</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Izin untuk %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Menerapkan atribut</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Menghitung item…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Jika Anda membatalkan, yang sudah diubah tetap berubah: perubahan tidak diurungkan.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 item ditemukan</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 item ditemukan</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 dari 1 item</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 dari %2 item</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Mengatur sebagai hanya baca…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Menghapus pengaturan hanya baca…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Operasi dibatalkan</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Atribut diterapkan dengan kegagalan</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Atribut diterapkan</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 item diubah</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 item diubah</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 kegagalan</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 kegagalan</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 item sudah memiliki atribut ini.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 item sudah memiliki atribut ini.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 tautan simbolik dibiarkan apa adanya (tautan tidak pernah diikuti).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 tautan simbolik dibiarkan apa adanya (tautan tidak pernah diikuti).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 folder tidak dimasuki (titik pemasangan lain atau lebih dalam dari %2 tingkat).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 folder tidak dimasuki (titik pemasangan lain atau lebih dalam dari %2 tingkat).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Operasi dibatalkan. Item yang sudah diproses tetap berubah; perubahan tidak diurungkan.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Beberapa item tidak dapat diubah. Yang lainnya tetap berubah; perubahan tidak diurungkan.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… dan %1 lagi yang tidak tercantum.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… dan %1 lagi yang tidak tercantum.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Kegagalan:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Folder yang tidak dimasuki:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Membatalkan…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>titik pemasangan lain (tidak dimasuki)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>lebih dalam dari %1 tingkat (tidak dimasuki)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc tidak terpasang (diperlukan untuk mengubah berkas tanpa mengikuti tautan simbolik)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>sistem berkas menerima perubahan tetapi tidak menerapkannya (umum pada vfat, ntfs, dan beberapa pemasangan FUSE)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>tidak dapat membuka folder: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>tidak dapat membaca folder: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>izin tidak dapat diubah (tautan simbolik)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Konfirmasi Perubahan Atribut</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>atur sebagai hanya baca</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>hapus hanya baca</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Anda memilih untuk membuat perubahan atribut berikut:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Apakah Anda ingin menerapkan perubahan ini hanya ke folder ini, atau juga ke semua subfolder dan berkas?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Terapkan perubahan hanya ke folder ini</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Terapkan perubahan ke folder ini, subfolder, dan berkas</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Salin di sini</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Pindahkan ke sini</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Buat &amp;pintasan di sini</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>B&amp;atal</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Tutup tab</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Tutup tab lainnya</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Tutup tab di sebelah kanan</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Duplikat tab</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Buka dengan</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Ikon besar</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Tab baru</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Minimalkan</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Maksimalkan</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Pulihkan</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>folder data</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Pengunduhan dibatalkan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Tidak dapat menjangkau internet. Periksa koneksi Anda lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Pengunduhan terlalu lama dan dihentikan.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Berkas %1 tidak lagi ada di repositori. Repositori ini milik pihak ketiga dan mungkin telah diubah atau dihapus.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Server menjawab dengan kesalahan (%1) saat mengunduh %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Alamat pengunduhan tidak ada dalam daftar yang diizinkan dan ditolak.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Server mencoba mengalihkan pengunduhan ke alamat lain. Demi keamanan, hal ini ditolak.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Berkas %1 lebih besar dari batas yang diizinkan dan ditolak.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Berkas %1 bukan ikon (.ico) yang valid dan ditolak.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Berkas %1 tidak cocok dengan verifikasi (sha256) yang disematkan di program ini dan ditolak.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Tidak dapat menulis ikon ke folder data Anda.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Daftar ikon program ini tidak valid.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Pindahkan ke %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Salin ke %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Buat tautan di %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Anda tidak dapat memindahkan atau menyalin folder &quot;%1&quot; ke dalam dirinya sendiri atau ke salah satu subfoldernya.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Seret dan lepas</translation>
     </message>
 </context>
 </TS>

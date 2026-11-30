@@ -1114,6 +1114,16 @@ public:
         themePreference_ = pref;
     }
 
+    // [UI] Language: "en" (default, also for a profile without the key), "system" or a catalogue code (Preferências > Idioma / Language).
+    // Read at start-up by Application::init(); the EXPLORERQT_LANG environment variable wins over it.
+    QString language() const {
+        return language_;
+    }
+
+    void setLanguage(const QString& language) {
+        language_ = language;
+    }
+
     // Windows 10 style (classic) context menus; the Windows 11 style stays the default.
     bool classicContextMenu() const {
         return classicContextMenu_;
@@ -1350,6 +1360,7 @@ private:
     bool newTabOpensHome_ = true;
     bool windowsIconTheme_ = false;
     ThemePreference themePreference_ = ThemePreference::System;
+    QString language_ = QStringLiteral("en");
     int maxSearchHistory_;
     QStringList namePatterns_;
     QStringList contentPatterns_;

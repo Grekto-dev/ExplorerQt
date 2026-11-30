@@ -896,7 +896,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>&amp;Rejtett elemek megjelenítése</translation>
+        <translation>&amp;Rejtett elemek</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1046,47 +1046,47 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>Fájlnév szerint (&amp;B)</translation>
+        <translation>&amp;Név</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>&amp;Módosítási idő szerint</translation>
+        <translation>Módosítás &amp;dátuma</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>Létrehozási idő szerint (&amp;r)</translation>
+        <translation>Létrehozás d&amp;átuma</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>Tö&amp;rlés ideje szerint</translation>
+        <translation>Törlés &amp;ideje</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>Fájl &amp;Típus Szerint</translation>
+        <translation>&amp;Típus</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>&amp;Tulajdonos szerint</translation>
+        <translation>&amp;Tulajdonos</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>Cs&amp;oport szerint</translation>
+        <translation>&amp;Csoport</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>M&amp;appák előre</translation>
+        <translation>&amp;Mappák elöl</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>R&amp;ejtettek hátra</translation>
+        <translation>Rejtettek &amp;hátul</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1121,12 +1121,12 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>Na&amp;gybetűérzékeny</translation>
+        <translation>&amp;Kis- és nagybetűk megkülönböztetése</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>Fájl Méret &amp;Szerint</translation>
+        <translation>&amp;Méret</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1201,12 +1201,12 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>&amp;Bélyegképek megjelenítése</translation>
+        <translation>&amp;Miniatűrök</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Bélyegképek megjelenítése</translation>
+        <translation>Miniatűrök</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1423,7 +1423,7 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>&amp;Terminál megnyitása</translation>
+        <translation>Megnyitás a &amp;terminálban</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1500,6 +1500,10 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Fő eszköztár</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Megjelenítés</translation>
     </message>
 </context>
 <context>
@@ -1602,6 +1606,14 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>A terminál emulátor nincs beállítva.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>A letöltött Windows-ikonok nem mentek át az ellenőrzésen, ezért törölve lettek. A Fluent téma van használatban.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows-ikonok használata</translation>
     </message>
 </context>
 <context>
@@ -1879,6 +1891,202 @@ ha bal gombbal kattintanak rájuk, még akkor is, ha az nem az alapértelmezett 
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>A ZIP-fájlt nem sikerült létrehozni</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>A zip program nem található.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Jelöljön ki helyi elemeket ugyanabból a mappából.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Az egyik kijelölt név nem ábrázolható a helyi folyamatban.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>A(z) %1 helyen már van elem.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Ideiglenes fájlt nem sikerült létrehozni itt: %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>A zip program a fájl létrehozása nélkül fejeződött be.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>A(z) %1 nem írható meg meglévő elem cseréje nélkül.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Keresés: %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Áthelyezés a Lomtárba</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Vissza</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Előre</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Egy szinttel feljebb</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Frissítés</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>ez a mappa</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Fájlok szűrése ebben a mappában</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Helyi szűrés név szerint ebben a mappában. Rekurzív kereséshez használja a Fájlkeresést a speciális menüben.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Új</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Kivágás</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Másolás</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Beillesztés</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Átnevezés</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Megosztás</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Megosztás (ebben a verzióban nem érhető el)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Rendezés</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Nézet</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Speciális menü</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Tömörítés ZIP-fájlba</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Rögzítés a Gyorselérésben</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Hozzáadás a kedvencekhez</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>A fájlkedvencek még nem érhetők el.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Elérési út másolása</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Az összes kijelölése</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Egyik sem</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Kijelölés megfordítása</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Beállítások</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Részletek</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>A Részletek panel megjelenítése vagy elrejtése.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Címsor</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra nagy ikonok</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Nagy ikonok</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Közepes ikonok</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Kis ikonok</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Csempék</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Tartalom</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Továbbiak megtekintése</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1911,6 +2119,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Az automatikus csatolás és az adathordozók automatikus indítása a rendszer, nem ezen alkalmazás feladata marad.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Az „Igen” használata alapértelmezett gombként a törlés megerősítésekor</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Ki (a biztonságos alapérték): a kezdeti fókusz és az Enter billentyű a „Nem” gombon van. Be: az „Igen” gombon van, mint a Windowsban. Az Esc, az X és az Alt+F4 mindig „Nem” választ ad.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Ikontéma:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Kezdőlap</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Ez a mappa</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Amit a + gomb, a Ctrl+T és a lapsávon végzett dupla kattintás megnyit: a Kezdőlap vagy az aktuális lap mappája. Az Alt+Home mindig a Kezdőlapot nyitja meg.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Új lapok megnyitása itt:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Téma:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Rendszerbeállítás használata</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Világos</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Sötét</translation>
     </message>
 </context>
 <context>
@@ -1983,6 +2239,14 @@ They might be useful if those folders are created again.</source>
             <numerusform>%n elem kiválasztva</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ez a gép</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Kezdőlap</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2001,18 +2265,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Megnyi&amp;tás új lapon</translation>
+        <translation>Megnyitás új la&amp;pon</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>Megnyitás új a&amp;blakban</translation>
+        <translation>Megnyitás új &amp;ablakban</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Megnyitás terminá&amp;lban</translation>
+        <translation>Megnyitás a &amp;terminálban</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2607,6 +2871,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Fájlrendszer gyökere</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ez a gép</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Szűrő törlése</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Kivágás</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Másolás</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Átnevezés</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Rejtett szülőmappák</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Görgetés az elérési út végére</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Parancsikon létrehozása</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>A parancsikont nem sikerült létrehozni ehhez: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Asztal (parancsikon létrehozása)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentumok</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Tömörített mappa</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Parancsikon</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Megnyitás</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Megnyitás e&amp;zzel</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Megnyitás új la&amp;pon</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Megnyitás új &amp;ablakban</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Megnyitás a &amp;terminálban</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Ö&amp;sszes kibontása…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Kibontás &amp;ide</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;Kivágás</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Másolás</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Beillesztés</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Törlés</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Visszaállítás</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Át&amp;nevezés</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>Ú&amp;j</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Rögzítés feloldása a Gyorselérésből</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Rögzítés a &amp;Gyorselérésben</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>Szerkesztés &amp;szövegszerkesztőben</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Megnyílik az alapértelmezett szövegszerkesztőben: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Másolás e&amp;lérési útként</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;Küldés</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;Parancsikon létrehozása</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>Re&amp;ndezés</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Rejtett fájlok és mapp&amp;ák megjelenítése</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Az &amp;összes kijelölése</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Nézet</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>F&amp;rissítés</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Parancsikon</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fájl</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 fájl</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Jelöljön ki egyetlen fájlt, hogy további információkat kapjon, és megoszthassa a felhőtartalmát.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elem</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 elem kijelölve</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Lomtár</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Hálózat</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Fájl helye</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Módosítás dátuma</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Típus</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Fájlmappa</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Méret</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Felhasznált hely</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Szabad hely</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Teljes méret</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Fájlrendszer</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Megosztás</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Részletek</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Megosztás (ebben a verzióban nem érhető el)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Méretek</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>igen</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>nem</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Bejegyzés: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] a «Program» mező egy shellszkript (/bin/sh -c): értelmezve van, nem csak futtatva.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] a(z) «%1» beágyazott kódot (-c, -e...) kap, és szkriptként értelmezi.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Shellszkript:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Program: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumentumok (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ a(z) %1. argumentum %2 karakteres (hosszú sor): teljes terjedelmében alább látható</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Munkamappa: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(a megjelenített mappa)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Terminálban: %1   Várakozás a befejezésre: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Megjelenik ezeknél: %1 · menük: %2%3 · kijelölés: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>minden típus</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klasszikus</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, modern</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>modern</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Csak ezekhez: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Soha ezekhez: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Egyenértékű parancssor: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Kezdőlap</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>Az ExplorerQt egy független projekt, amelynek nincs köze a Microsofthoz, nem áll mögötte támogatás vagy jóváhagyás a Microsoft részéről. A „Windows” és az „Explorer” a Microsoft Corporation védjegyei, itt kizárólag annak jelzésére szerepelnek, hogy a program melyik megjelenést utánozza.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Nem regisztrálja magát alapértelmezett mappakezelőként, nem telepít szolgáltatásokat, és nem indul el a munkamenettel együtt.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Verzió</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (használatban)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>A projekt oldala</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Eredeti projekt</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Függvénytár</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows-ikonok</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>A Windows-ikonok nem részei az ExplorerQt-nek, és egyetlen csomagban sincsenek benne. A Beállításokban a „Windows” téma csak a számítógépére tölti le őket, és csak az Ön által elfogadott értesítés után (kb. 40 .ico fájl egy külső tárolóból). Ebben a témában ami nem lett letöltve, azt a projekt saját, kézzel készített ikonjai jelenítik meg, a Windowsból semmit sem másolva; az alapértelmezett téma kizárólag a Fluent-ikonokat használja.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Honnan származik ez a kód</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>Az ExplorerQt a PCManFM-Qt %1 származéka (fork), amely az LXQt projekt fájlkezelője, és a libfm-qt függvénytárat használja. A PCManFM-Qt-t Hong Jen Yee (PCMan) hozta létre, karbantartója az LXQt csapata, kódot írt hozzá tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa és még sokan mások: az alapig vezető git-előzmények %2 különböző szerzőnevet rögzítenek (lásd még az AUTHORS fájlt).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Mennyi változott (mérve)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Az alkalmazás kódjában (a pcmanfm/ .cpp, .h és .ui fájljai; eszköz: tools/origin_stats.py, git blame -w -M -C, a(z) %1 commitnál mérve, alapként a PCManFM-Qt %3 %2 commitjával): ma %4 sor van %5 fájlban. Ebből %6 % új, és %7 % még a PCManFM-Qt-ből származik. A másik oldalról nézve a PCManFM-Qt alapban meglévő %9 sorának %8 %-a még mindig a kódban van.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Abban, ami ténylegesen le van fordítva (%1 fájl, %2 sor), a sorok %3 %-a új. %4 új fájl van, %5 PCManFM-Qt-fájlt írtak át több mint felében, %6 el lett távolítva és %7 érintetlen. Emellett %8 tesztfájl (%9 sor) és %10 CTest-bejegyzés van; a PCManFM-Qt-nek nem voltak automatizált tesztjei.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Röviden: az ExplorerQt sokkal több kódot adott hozzá, mint amennyit átírt. A módszer és a pontos számok a docs/ORIGIN.md fájlban találhatók.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>A libfm-qt (LXQt, LGPL-2.1 vagy újabb, 2.4.0 verzió) függvénytárként van használva, %1 helyi javítással fordítva (+%2 −%3 sor):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: egy opcionális folyamatjelző ablak, hogy az ExplorerQt a saját másolási ablakát jeleníthesse meg.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: együttműködő szüneteltetés helyi fájl másolása közben.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: adatbiztonság a fájlműveletekben (másolás ideiglenes fájlon keresztül, nem törlődik semmi, ami nem a miénk, a hibák megjelennek).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: az oldalsáv már nem fagy le indításkor, ha a Lomtár nem válaszol.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: a függvénytár adatfájljait a .so fájl helyéből találja meg, így a csomag áthelyezhető.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Szintén használt</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>A Qt 6 (LGPL-3.0) a felület alapja. Az alapértelmezett téma a Fluent System Icons ikonokat használja (MIT, Copyright Microsoft), és a program beágyazza a Selawik betűtípust (SIL OFL 1.1, Microsoft). Oldalak: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Eredeti projekt:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Függvénytár:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>Az ExplorerQt szabad szoftver: a Free Software Foundation által közzétett GNU General Public License (GPL) 2. verziójának, vagy az Ön választása szerint bármely későbbi verziójának (GPL-2.0-or-later) feltételei szerint terjesztheti és módosíthatja, a PCManFM-Qt-hez hasonlóan. A szöveg a LICENSE fájlban és a következő címen található: %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Ezt a programot abban a reményben terjesztjük, hogy hasznos lesz, de GARANCIA NÉLKÜL; még a FORGALMAZHATÓSÁGRA vagy az ADOTT CÉLRA VALÓ ALKALMASSÁGRA vonatkozó hallgatólagos garancia nélkül is.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Összetevők</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>alapkód</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>függvénytár, helyi javításokkal</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>függvénytár, dinamikusan szerkesztve</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>az alapértelmezett téma ikonjai</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>beágyazott betűtípus</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>a csomag Qt-jével érkezik</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>A teljes szövegek és a külső felek közleményei a THIRD_PARTY_NOTICES.md fájlban találhatók (a csomagban, a /usr/share/doc/explorerqt/ alatt).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Védjegyek</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>A Windows, az Explorer, a Segoe és a Fluent a Microsoft Corporation védjegyei vagy nevei, és az ő tulajdonát képezik. Az ExplorerQt független, és nincs kapcsolata a Microsofttal.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Az ExplorerQt névjegye</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt-ikon</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>%1 verzió</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>%1 verzió (commit: %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Natív fájlkezelő Linuxra a Windows 11 Fájlkezelő felületével, Qt Widgets használatával készítve.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Névjegy</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Eredet és köszönetnyilvánítás</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Licencek</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Alkalmazások</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Egyetlen telepített alkalmazás sem jelzi, hogy támogatja ezt a fájltípust.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>További alkalmazások megjelenítése</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Alkalmazás kiválasztása a számítógépen</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Mindig</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Beállítás alapértelmezettként</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Csak most</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Alapértelmezett alkalmazás kiválasztása ehhez a fájltípushoz</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Alapértelmezett alkalmazás kiválasztása a(z) %1 fájlokhoz</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Válasszon alkalmazást a fájlok megnyitásához</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Válasszon alkalmazást a fájl megnyitásához</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Válasszon alkalmazást a(z) %1 fájl megnyitásához</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Alkalmazás kiválasztása</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Az alapértelmezett alkalmazást nem sikerült beállítani.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Alapértelmezett alkalmazás kiválasztása a(z) %1 fájlokhoz</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Ez a fájl általános típusú (%1): alapértelmezett alkalmazás kiválasztásával az ilyen típusú összes fájl alkalmazása megváltozna. Használja a „Csak most” lehetőséget.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>A(z) %1 típusú összes fájlra vonatkozik</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Helyi lemez</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Cserélhető lemez</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD-meghajtó</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Hálózati meghajtó</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Leválasztott hálózati meghajtó</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 szabad, összesen: %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Fájlrendszer</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>A meghajtó már nem érhető el.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Fájlok cseréje vagy kihagyása</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>A célhelyen már van „%1” nevű fájl</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>A célhelyen lévő fájl cseréje</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Fájl kihagyása</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>A két fájl adatainak összehasonlítása</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Legalább %1 azonos nevű fájl van</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Legalább %1 azonos nevű fájl van</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>A célhelyen %1 azonos nevű fájl van</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>A célhelyen %1 azonos nevű fájl van</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>A célhelyen lévő fájlok cseréje</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Ezen fájlok kihagyása</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Majd én döntök minden fájlnál</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Típus: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Méret: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Módosítás dátuma: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Újrapróbálkozás</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Kihagyás</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Kevesebb részlet</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 forrásmappa</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 célmappa</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 fájlütközés</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Összesen %1 fájlütközés</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Mely fájlokat szeretné megtartani?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Ha mindkét verziót kijelöli, a másolt fájl nevéhez egy szám lesz hozzáfűzve.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Fájlok innen:</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Már itt lévő fájlok:</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Fájlok innen: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Már itt lévő fájlok: %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Fájlütközések listája</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>A(z) %1 azonos dátumú és méretű fájl kihagyása</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Folytatás</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Létrehozás dátuma: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Üres mappa</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Elem típusa: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Típus: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Méretek: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Méret: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Módosítás dátuma: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Mappák: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Fájlok: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Bezárás</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Mappabeállítások</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Általános</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Nézet</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Keresés</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Alkalmaz</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Alapértékek visszaállítása</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>A Fájlkezelő megnyitása itt:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>A Fájlkezelő megnyitása itt</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Saját mappa</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>A Windows Kezdőlap és az Ez a gép oldal ebben az alkalmazásban nem indítási lehetőség.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Mappák böngészése</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Minden mappa megnyitása ugyanabban az ablakban</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Minden mappa megnyitása saját ablakban</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Ha egy mappaelemet nyit meg a listában. A címsor, az oldalsáv, a Megnyitás új lapon és a helyi menü Megnyitás parancsa nem követi ezt a beállítást.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Elemekre kattintás módja</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Egy kattintás az elem megnyitásához</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>A kijelölés késleltetését rámutatáskor a Beállításokban lehet megadni.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Az ikoncímek aláhúzása, ha rájuk mutatok</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>A kijelölés rámutatáskor beállítható, de a címek aláhúzása nem támogatott.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Dupla kattintás az elem megnyitásához</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Adatvédelem</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Gyakran használt mappák megjelenítése</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Fiókalapú javaslatok megjelenítése</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Az OneDrive- és a Microsoft-fiók javaslatai nem érhetők el.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Legutóbbi fájlok és keresések törlése</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Törli az alkalmazás legutóbbi fájljait és kereséseit. A törlést az Alkalmaz vagy az OK gombra kattintva kell megerősíteni; a rendszer előzményeit nem érinti.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Elemszám és szabad hely megjelenítése az állapotsoron</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Az állapotsor közepén megjeleníti a mappában lévő elemek számát és a meghajtó szabad helyét (például „9 elem, 52,5 GB szabad”). Ha ki van kapcsolva, a sáv csak az elemek számát mutatja, balra. A virtuális mappák, például az Ez a gép, nem mutatnak szabad helyet.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Klasszikus helyi menük használata
+(Windows 10 stílus)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Testreszabás…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Helyi menü testreszabása…
+Bejegyzések átrendezése, bejegyzések és albejegyzések hozzáadása saját parancsokkal, exportálás és importálás.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Helyi menü testreszabása</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Jobb gombos kattintáskor közvetlenül a klasszikus menüt nyitja meg a Windows 11 menü helyett. Minden megnyitott ablakra érvényes.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Mappanézetek</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Alkalmazás a mappákra</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Mappák alaphelyzetbe állítása</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Speciális beállítások:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Fájlok és mappák</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Titkosított vagy tömörített NTFS-fájlok színes megjelenítése</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>A beállítás a Windows NTFS-integrációjától függ.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Szinkronizálási szolgáltatói értesítések megjelenítése</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>Az OneDrive és a többi Windows-felhőszolgáltató nincs integrálva.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Védett operációs rendszerbeli fájlok elrejtése</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>A Windows rendszerfájlvédelme itt nincs konfigurálva.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Rejtett fájlok és mappák</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Rejtett fájlok és mappák megjelenítése</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Rejtett fájlok és mappák ne jelenjenek meg</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Az egyéni nézet nélküli mappák alapértelmezett beállítását adja meg.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Mindig ikonok megjelenítése, soha miniatűrök</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Előző mappaablakok visszaállítása bejelentkezéskor</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Az alkalmazás nem vezérli a bejelentkezést; a saját lapjainak újranyitása a Beállításokban érhető el.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Windows-könyvtárak megjelenítése</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>A Windows-könyvtárak nem érhetők el.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Keresés módja</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>A sávban lévő mező csak az aktuális mappában szűr név szerint. Külön kereséshez használja a Fájlkeresést (Ctrl+F).</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>A Windows Search indexének használata</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Az alkalmazás sem a Windows Search, sem a Windows indexelő szolgáltatását nem használja.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Fájlok keresésekor (index nélkül)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Almappákban is keressen</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Rejtett fájlok és mappák belefoglalása</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Keresés a tömörített fájlokban (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>A keresés nem olvassa a tömörített fájlok tartalmát.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Keresés a Cortana és az OneDrive használatával</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>A keresés nem használja a Cortanát, az OneDrive-ot és a felhőfiók-szolgáltatásokat.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Függőben</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>A beállításokat nem sikerült menteni. A módosítások csak erre a munkamenetre érvényesek; ellenőrizze a konfigurációs mappa engedélyeit, és próbálja újra az Alkalmaz gombot.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Ikontéma:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Ikontéma</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Visszavált a Fluent témára, és törli a letöltött Windows-ikonokat.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Beállítások</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Alkalmazásbeállítások</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Az alkalmazás viselkedése, megjelenése, felhasználói felülete, miniatűrjei, hangereje és a többi speciális beállítása.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Beállítások megnyitása…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Megnyitja a Beállítások ablakot ez fölött. Az itt végzett módosítások az Alkalmaz vagy az OK gombig függőben maradnak.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Legutóbb használt fájlok megjelenítése</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Új lapok megnyitása itt:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Új lapok megnyitása itt</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Kezdőlap</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Ez a mappa</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Amit a + gomb, a Ctrl+T és a lapsávon végzett dupla kattintás megnyit: a Kezdőlap vagy az aktuális lap mappája. Az Alt+Home mindig a Kezdőlapot nyitja meg.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Az aktuális nézet használata minden mappához, a mappánként megjegyzett nézet és rendezés elfelejtése. A mentett oszlopokat nem törli.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Visszaállítja az alapértelmezett nézetet, és elfelejti a mappánként megjegyzett nézetet és rendezést.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Minden mappa nézetbeállításainak megjegyzése</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Bekapcsolva: az egyes mappákban kiválasztott nézet (Ikonok, Lista, Részletek…) és rendezés visszatér, amikor a mappát újra megnyitja.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Új mappa</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Új szöveges dokumentum</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Fájlmappa</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Igen</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nem</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Átnevezés</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Ha módosítja a fájlnévkiterjesztést, a fájl használhatatlanná válhat.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Biztosan módosítja?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Mappa átnevezése</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Fájl átnevezése</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Át szeretné nevezni a(z) „%1” elemet „%2” névre?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Ezen a helyen már van azonos nevű mappa.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Ezen a helyen már van azonos nevű fájl.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Mappacsere megerősítése</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Ez a célhely már tartalmaz egy „%1” nevű mappát.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Ha vannak azonos nevű fájlok, rákérdez, hogy le szeretné-e cserélni őket.
+
+Még mindig egyesíteni szeretné ezt a mappát</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Létrehozás dátuma: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>ezzel?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>217|&amp;Újra Újrapróbálkozás</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>A mappa használatban van</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>A fájl használatban van</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>A művelet nem fejezhető be, mert a mappa vagy egy benne lévő fájl meg van nyitva egy másik programban.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Zárja be a mappát vagy a fájlt, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>A művelet nem fejezhető be, mert a fájl meg van nyitva egy másik programban.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>A művelet nem fejezhető be, mert a fájl meg van nyitva itt: %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Zárja be a fájlt, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Típus: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Méret: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Módosítás dátuma: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>A célmappa elérése megtagadva</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>A mappa elérése megtagadva</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>A fájl elérése megtagadva</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>A művelet végrehajtásához engedélyre van szüksége</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>A fájlnév túl hosszú.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Az elem nem található. Ellenőrizze az elem helyét, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Nincs elég lemezterület a művelet befejezéséhez.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>A műveletet nem sikerült befejezni.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Új</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>A fájlnév nem tartalmazhatja a következő karakterek egyikét sem:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Új %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Nem minden elem lett átnevezve (%1 / %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Nem sikerült átnevezni: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>és még %1</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Nem lett megkísérelve: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Az már átnevezett elemek megtartják új nevüket.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Átviteli sebesség grafikonja</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Szüneteltetve</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Sebesség: számítás…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Másolás</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Áthelyezés</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Hivatkozások létrehozása ide:</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Lomtárba helyezés</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Visszaállítás</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Attribútumok módosítása itt:</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Elemek keresése</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% kész</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>További részletek</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Szüneteltetés</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>A művelet szüneteltetése</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Kevesebb részlet</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>lomtárba helyezés</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>törlés</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Előkészületek: %1 innen: %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 innen: %3, ide: %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 innen: %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Név: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Hátralévő idő:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Hátralévő elemek: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Hátralévő elemek: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% kész</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Megszakítás - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Szüneteltetve - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Szüneteltetés - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Szüneteltetés…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Folytatás</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>A művelet folytatása</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Hiba</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>A műveletet nem sikerült befejezni.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>A fájl használatban van</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>A művelet nem fejezhető be, mert a fájl meg van nyitva egy másik programban.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Zárja be a fájlt, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Engedély szükséges</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>A művelet végrehajtásához engedélyre van szüksége.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Sebesség: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Sebesség: %1 elem/mp</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Sebesség: %1 elem/mp</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elem</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 másodperc</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 másodperc</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 perc</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 perc</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 óra</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 óra</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 és %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Hátralévő idő: számítás…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Hátralévő idő: körülbelül %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Betöltés…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>További mappák nem láthatók (korlát: %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>A mappát nem sikerült megnyitni</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>A mappa nem válaszolt (időtúllépés)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Kezdőlap</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ez a gép</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Asztal</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentumok</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Képek</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Zene</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videók</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Hálózat</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Lomtár</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Helyek</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Eszközök és meghajtók</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Hálózati helyek</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Megnyitás</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Megnyitás új &amp;lapon</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Megnyitás új &amp;ablakban</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Rögzítés feloldása a Gyorselérésből</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Rögzítés a &amp;Gyorselérésben</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Leválasztás</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Kiadás</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Nézet</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>Re&amp;ndezés</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Növekvő</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Csökkenő</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>Cs&amp;oportosítás</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Típus</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Nincs)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>F&amp;rissítés</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Beillesztés</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Hálózati &amp;hely hozzáadása</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Ez a mappa üres.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Nincs a keresésnek megfelelő elem.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Extra nagy ikonok</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Nagy ikonok</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Közepes ikonok</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Kis ikonok</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Részletek</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Csempék</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Tartalom</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Teljes méret</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Szabad hely</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Módosítás dátuma</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Létrehozás dátuma</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Törlés dátuma</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Méret</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Típus</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Tulajdonos</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Csoport</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Növekvő</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Csökkenő</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Mappák elöl</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Rejtettek hátul</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Kis- és nagybetűk megkülönböztetése</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Részletek panel</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Mappa törlése</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Fájl törlése</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Biztosan áthelyezi ezt a mappát a Lomtárba?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Biztosan áthelyezi ezt a fájlt a Lomtárba?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Biztosan véglegesen törli ezt a mappát?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Biztosan véglegesen törli ezt a fájlt?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Létrehozás dátuma: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Módosítás dátuma: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Típus: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Méret: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Eredeti hely:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Több elem törlése</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Biztosan áthelyezi ezt a(z) %1 elemet a Lomtárba?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Biztosan véglegesen törli ezt a(z) %1 elemet?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Biztosan véglegesen töröl minden elemet a Lomtárból?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Igen</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nem</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Nem sikerült ellenőrizni, hogy ez a mappa áthelyezhető-e a Lomtárba. Biztosan véglegesen törli?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Nem sikerült ellenőrizni, hogy ez a fájl áthelyezhető-e a Lomtárba. Biztosan véglegesen törli?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Nem sikerült ellenőrizni, hogy ez a(z) %1 elem áthelyezhető-e a Lomtárba. Biztosan véglegesen törli őket?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Lomtár ürítése</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Ez a mappa túl nagy a Lomtárhoz.
+
+Szeretné véglegesen törölni?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Ez a fájl túl nagy a Lomtárhoz.
+
+Szeretné véglegesen törölni?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>és még %1</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Az elem megváltozott a válasza után, és nem lett törölve:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Az elemek megváltoztak a válasza után, és nem lettek törölve:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Törlés</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Asztal</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentumok</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Képek</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Zene</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videók</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Helyben tárolva</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Minden fájltípus</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Képek</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videók</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Szűrés</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Szűrés fájltípus szerint</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Kezdőlap</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Legutóbbiak</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Kedvencek</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Megosztott</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>A legutóbbi tevékenység nem jeleníthető meg</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>A legutóbbi fájlok itt jelennek meg.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>A kedvencek itt jelennek meg.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Még nincsenek megosztott fájlok</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Nincs a keresésnek megfelelő elem.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>A Fájlkezelőnek engedélyre van szüksége a legutóbb használt fájlok itt való megjelenítéséhez.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>A megnyitott fájlok itt jelennek meg a gyors eléréshez.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Jelölje ki a fájlt, és válassza a Hozzáadás a kedvencekhez lehetőséget, hogy innen is elérhesse.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Ha egy fájlt megosztanak a fiókjával, itt gyorsan elérheti.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Adatvédelmi beállítások megnyitása a Mappabeállításokban</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Rögzítve</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Elérési út: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Fájl helyének megnyitása</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>További műveletek megtekintése ehhez a fájlhoz</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Nézet</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Csempék</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Tartalom</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Rendezés &amp;alapja</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Csoportosítás &amp;alapja</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Frissítés</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Beillesztés</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Megnyitás</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Megnyitás új &amp;lapon</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Megnyitás új &amp;ablakban</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Rögzítés feloldása a Gyorselérésből</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Rögzítés a &amp;Gyorselérésben</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Eltávolítás a Gyorselérésből</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Másolás &amp;elérési útként</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Másolás</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Eltávolítás a &amp;Kedvencekből</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Hozzáadás a Kedvencekhez</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Eltávolítás a listából</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Fájl &amp;helyének megnyitása</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Gyorselérés</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Hozzáférés dátuma</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Tevékenység</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows-ikonok használata</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Ikonok letöltése…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Ikonok ellenőrzése és alkalmazása…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Ikonok letöltése… (%1 / %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>A Fluent téma továbbra is használatban van.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>A Windows-ikonok letöltése most következik az internetről. Olvassa el ezt, mielőtt folytatja.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Az ikonok a Microsoft tulajdonát képezik. NEM részei ennek a szoftvernek, és nem is ez terjeszti őket.
+• Egy külső tárolóból (%1, %2 verzió) lesznek letöltve, amely nem tüntet fel licencet, és nincs kapcsolatban sem ezzel a projekttel, sem a Microsofttal.
+• Saját felelősségére és csak személyes használatra használhatja őket. Ellenőrizze, hogy ezt a Microsoft feltételei és az Ön országának joga megengedi-e.
+• Önről semmit sem küld el; csak az ikonfájlok töltődnek le.
+• Bármikor visszatérhet a Fluent témára, és törölheti a letöltött ikonokat.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>A Windows-ikonok megerősítése után töltődnek le.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Letöltött ikonok eltávolítása</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (alapértelmezett)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Letöltés és használat</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>A letöltött ikonok nem mentek át az ellenőrzésen, ezért törölve lettek (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Kóbor «%» a végén; a szó szerinti % jelhez használja a %% jelölést.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>A(z) %1 itt nem használható.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>A(z) %1 több argumentummá bővül, és önálló argumentumnak kell lennie.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Ismeretlen helyőrző: %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Helyőrzők (mindegyikből külön argumentumok lesznek, soha nem shellszöveg):
+  %f  az első elem elérési útja
+  %F  az összes elem elérési útja (egyedül az argumentumban)
+  %n  az első elem neve
+  %N  az összes elem neve (egyedül az argumentumban)
+      (az argumentum elején álló nevet ./név formában adja át, így soha nem értelmezhető kapcsolóként, parancsként vagy kapcsolófájlként)
+  %d  a megjelenített mappa
+  %p  az első elemet tartalmazó mappa
+  %u  az első elem URL-je
+  %U  az összes elem URL-je (egyedül az argumentumban)
+  %%  szó szerinti %
+A mappa hátterének menüjében „az elem” maga a mappa.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Üres minta.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>A minta túl hosszú (legfeljebb %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Vezérlő- vagy láthatatlan karakterek nem engedélyezettek.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Túl sok csillag a mintában (legfeljebb %1): minden «*» megsokszorozza a névegyeztetés munkáját.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Túl sok kérdőjel a mintában (legfeljebb %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Túl sok «[...]» osztály a mintában (legfeljebb %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Érvénytelen MIME-típus (példák: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>A program nem lehet üres.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>A program null karaktert tartalmaz.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>A program vezérlő- vagy láthatatlan karaktert tartalmaz (például szövegirány-karaktert), amely elrejtheti, hogy mit csinál.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>A shellszöveg túl hosszú.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>A program túl hosszú.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>A programnak abszolút elérési útnak (/usr/bin/x) vagy csak névnek (x, a PATH-ban keresve) kell lennie: egy relatív elérési út, például «%1», az aktuális mappától függne.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>A program nem tartalmazhat helyőrzőket (egy elérési út soha nem lesz a végrehajtható fájl); a szó szerinti % jelhez használja a %% jelölést.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Túl sok argumentum (legfeljebb %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>A(z) %1. argumentum túl hosszú.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>A(z) %1. argumentum null karaktert tartalmaz.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>A(z) %1. argumentum vezérlő- vagy láthatatlan karaktert tartalmaz (például szövegirány-karaktert).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>%1. argumentum: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Érvénytelen munkakönyvtár.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Munkakönyvtár: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>A munkakönyvtárnak abszolút elérési útnak kell lennie (vagy %d vagy %p jellel kell kezdődnie).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[terminálban] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Érvénytelen azonosító (használjon betűket, számjegyeket és . _ : - karaktereket, legfeljebb %1 karakter).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Csak az almenüknek vannak gyermekelemeik.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>A(z) «%1» azonosító egy szabványos elemnek van fenntartva.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>A(z) «%1» azonosító egy szabványos elválasztónak van fenntartva.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>A címke nem lehet üres.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>A címke túl hosszú (legfeljebb %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Vezérlő- vagy láthatatlan karakterek (a szövegirányt jelölőket is beleértve) nem engedélyezettek a címkében.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>A(z) «%1» címke megegyezik egy szabványos menüelemével; válasszon másikat, hogy ne zavarja meg a menü használóit.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Az ikon neve túl hosszú.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Használjon egy témaikon nevét (betűk, számjegyek, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Ismeretlen típus: «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>A(z) «%1» típus nem létezik ebben a menüben.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Túl sok minta (legfeljebb %1 listánként).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>A megengedett tartományon kívül.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>A minimum nagyobb, mint a maximum.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>A bejegyzés egyetlen menüben sem jelenne meg (klasszikus/modern).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Az almenük túl mélyen vannak egymásba ágyazva (legfeljebb %1 szint).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>A szabványos elemek csak a menü gyökérszintjén lehetnek.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>A(z) %1 verzió nem az aktuális (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Ismeretlen szabványos elem: «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>A(z) «%1» szabványos elem ismétlődik.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Ismétlődő azonosító: «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Túl sok bejegyzés (legfeljebb %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>A(z) «%1» bejegyzés le van tiltva (javítsa a szerkesztőben): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>A fájl túl nagy (%1 bájt; legfeljebb %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Érvénytelen JSON (%1. pozíció): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>A dokumentumnak JSON-objektumnak kell lennie.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Nincs verzió: vázlatként kezelve (0. verzió).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Nemnegatív egész számnak kell lennie.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Jövőbeli verzió (%1): az alkalmazás ezen verziója legfeljebb a(z) %2 verziót érti.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>A(z) %1 verziójú dokumentum át lett alakítva a(z) %2 verzióra.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Várt érték: «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Kötelező mező.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Objektumnak kell lennie.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Az ismeretlen «%1» szabványos elem figyelmen kívül hagyva.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>A(z) «%1» szabványos elem, és visszakerült a gyökérszintre.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>A(z) «%1» ismétlődött; a másolat figyelmen kívül hagyva.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>A(z) «%1» azonosító ismétlődik vagy érvénytelen; megújítva.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>A(z) «%1» szabványos elem hiányzott, és vissza lett szúrva az alapértelmezett helyére.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 szabványos elem hiányzott, és vissza lett szúrva az alapértelmezett helyére: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Nincs kijelölt elem.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Az elem neve nem érvényes UTF-8, és nem adható át biztonságosan a parancsnak.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Az elem nem helyi fájl (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Az elem nem helyi fájl (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Az elemnek nincs URL-je (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Az aktuális mappa ismeretlen (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>A mappa neve nem érvényes UTF-8, és nem adható át biztonságosan a parancsnak.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Az egyik elem neve nem érvényes UTF-8, és nem adható át biztonságosan a parancsnak.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Az egyik elem nem helyi fájl (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Az egyik elemnek nincs URL-je (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>A(z) «%1» programnak abszolút elérési útnak kell lennie a terminálban való futtatáshoz.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Nincs terminálemulátor beállítva (Beállítások &gt; Speciális).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>Az lxterminal a parancsot csak egyetlen szövegként kapja meg (-e), ami nem biztonságos fájlnevekkel. Válasszon másik emulátort a Beállítások &gt; Speciális részben (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>A(z) «%1» nem szerepelt a sorrendben, és a végére lett fűzve.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Egyes egyéni bejegyzések szűrői túl sok munkát igényelnek ehhez a kijelöléshez; el lettek rejtve ebben a menüben.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Befejezve, kilépési kód: %1. A bezáráshoz nyomja meg az Entert]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Ismeretlen kulcs.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Kötelező mező.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Karakterláncnak kell lennie.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>true vagy false értéknek kell lennie.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>0 és %1 közötti egész számnak kell lennie.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Karakterláncok listájának kell lennie.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>A lista túl hosszú (legfeljebb %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Objektumnak kell lennie.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Ismeretlen környezet: «%1» (használja a classic vagy modern értéket).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>A shellben fut: a program szövegét a /bin/sh értelmezi.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Túl sok bejegyzés (legfeljebb %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Ismeretlen típus: «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Az almenük túl mélyen vannak egymásba ágyazva (legfeljebb %1 szint).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Listának kell lennie.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Helyi menü testreszabása</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Figyelmeztetések a konfigurációs fájllal kapcsolatban</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Testreszabandó menü</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Fájlok, mappák és meghajtók</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Mappa háttere</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Mozgatás &amp;fel</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Egy pozícióval feljebb viszi a bejegyzést (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Mozgatás &amp;le</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Egy pozícióval lejjebb viszi a bejegyzést (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>Behúzás &amp;csökkentése</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Kiveszi a bejegyzést az almenüből (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Behúzás</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>A bejegyzést az előző almenübe teszi (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>&amp;Bejegyzés hozzáadása</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Új bejegyzés paranccsal (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>&amp;Almenü hozzáadása</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Új almenü</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Al&amp;bejegyzés hozzáadása</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Új bejegyzés a kijelölt almenüben</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>&amp;Elválasztó hozzáadása</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Elválasztóvonal</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Duplikálás</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Az egyéni bejegyzés másolata (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Eltávolítás</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Eltávolítja az egyéni bejegyzést (Delete). A szabványos elemek nem távolíthatók el.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Visszavonás</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Visszavonja az utolsó módosítást (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>Ú&amp;jra</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Újra végrehajtja a visszavont módosítást (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Menübejegyzések</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>A helyi menü bejegyzéseinek listája. A lakattal jelölt elemek szabványosak, és csak átrendezhetők.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Bejegyzés</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Típus</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Tulajdonságok és előnézet</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Előnézet ehhez:</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fájl</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Mappa</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Meghajtó</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Kijelölt elemek száma</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Egy elem</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Több elem (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Menü stílusa</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klasszikus</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Minta neve</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>A MIME-típus a minta nevének kiterjesztéséből származik.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Menü:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Kijelölés:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Stílus:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Minta &amp;neve:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Eredményül kapott menü</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Az előnézet ugyanazt a motort használja, mint a valódi menü, és azt mutatja, ami az ilyen típusú elemnél megjelenik.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;Előnézet</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Üzenet</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Alapértelmezett &amp;visszaállítása…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Visszatér a gyári menüre (megerősítést kér)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Importálás…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Beolvas egy JSON-fájlt. Megmutatja, mi lesz importálva, és módosítás előtt megerősítést kér.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;xportálás…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>A menüt JSON-fájlba menti</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Alkalmaz</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>mappa</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Helyi lemez</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>aktuális mappa</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>pelda.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Címke</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>A bejegyzés szövege. Használja a &amp; jelet a gyorsbetű előtt.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Ikon</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>név az ikontémában (nem kötelező)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Engedélyezve (megjelenik a menüben)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Címke:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Ikon:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Parancs</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>pl. /usr/bin/convert vagy eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumentumok, soronként egy</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>soronként egy argumentum, pl.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Minden sor egy argumentum (idézőjelek és shell nélkül). Sortöréshez használja a \n, fordított perjelhez a \\ jelölést.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Helyőrzők: %f %F fájl(ok) · %n %N név/nevek · %d mappa · %p az elem mappája · %u %U URL(ek) · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Munkamappa</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>üres = a megjelenített mappa; abszolút elérési út, %d vagy %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Futtatás &amp;terminálban</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Várakozás a befejezésre és a hibák megjelenítése</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Ha ki van kapcsolva, a program elindul, majd magára hagyja (nem blokkol, és nem jelenik meg kilépési hiba).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Futtatás a &amp;shellben (veszélyes)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>A Program mező szövege /bin/sh szkript lesz; az argumentumok $1, $2… néven érkeznek (használja a &quot;$@&quot; jelölést). Ne építsen parancsokat %f-fel a szkripten belül.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Figyelem: shell módban a program szövegét a /bin/sh értelmezi. A fájlok továbbra is paraméterként érkeznek ($1, $@), soha nem a szövegen belül.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;gram:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;umentumok:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Munka&amp;mappa:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Hol jelenik meg</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Csak ezekhez (nevek és MIME-típusok)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>pl. *.png; *.jpg; image/*  (üres = mind)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Pontosvesszővel (;) elválasztott minták. Nevek (*.png, jelentes*) vagy MIME-típusok (image/*, text/plain). Több kijelölt elemnél mindegyiknek egyeznie kell.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Soha ezekhez (nevek és MIME-típusok)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>pl. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Ha bármelyik kijelölt elem megfelel ezen minták valamelyikének, a bejegyzés nem jelenik meg.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>A kijelölt elemek minimális száma</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>nincs minimum</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>A kijelölt elemek maximális száma</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>nincs maximum</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Klasszikus menü</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Modern menü</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Típusok:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>Csa&amp;k ezekhez:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>Soha &amp;ezekhez:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>M&amp;inimális elemszám:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Ma&amp;ximális elemszám:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Menü stílusa:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>A bejegyzés problémái</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Elveti a még nem alkalmazott módosításokat?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>A szabványos elemek csak a menü gyökérszintjén lehetnek.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Egy bejegyzés nem helyezhető át önmagába.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Az almenük túl mélyen vannak egymásba ágyazva (legfeljebb %1 szint).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Új bejegyzés</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Új albejegyzés</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (másolat)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>A szabványos elemek nem távolíthatók el; csak átrendezhetők.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Alapértelmezett visszaállítása</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Eltávolítja az összes egyéni bejegyzést, és visszatér a helyi menü gyári sorrendjéhez? A módosítás csak az Alkalmaz után lép érvénybe, és addig visszavonható.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Az alapértelmezett menü vissza lett állítva (még nincs alkalmazva).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Nem alkalmazható: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Az alkalmazás megszakítva: a menüfájlt egy másik ablak vagy program módosította, mióta ez a szerkesztő beolvasta.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>A konfigurációt nem sikerült menteni: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Alkalmazva. A következő helyi menüktől kezdve lép érvénybe minden ablakban.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>A helyi menü fájlját egy másik ablak vagy program módosította, miután ez a szerkesztő megnyitotta.
+
+Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Újratöltés a fájlból (elveti a módosításaimat)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Felülírás az itt lévővel</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Újratöltve a fájlból: a szerkesztőn kívül végzett módosítások betöltődtek, az Önéi elvetődtek.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Igen</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Nem</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Nem sikerült exportálni: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Exportálva ide: %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Menü exportálása</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Mit exportál?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Mindent (szabványos + egyéni)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Csak az egyéni bejegyzéseket</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Helyi menü exportálása</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Helyi menü (*.json);;Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Helyi menü importálása</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Nem sikerült beolvasni: %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: a fájl túl nagy (legfeljebb %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Az importálás elutasítva</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>A(z) %1 fájl nem lett importálva: nem felelt meg az érvényesítésnek. Semmi sem módosult.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Hibák elérési út szerint</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Az importálás elutasítva: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Importálva (összesen %1 egyéni bejegyzés); még nincs alkalmazva.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Szabványos menüelem: átrendezhető, de nem távolítható el és nem módosítható.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  elválasztó  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Szabványos elválasztó: áthelyezhető vagy eltávolítható.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Eltávolítja az egyéni bejegyzést (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Jelöljön ki egy bejegyzést a listában, vagy használja a Bejegyzés hozzáadása parancsot.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>A(z) «%1» a helyi menü szabványos eleme. Áthelyezhető (Mozgatás fel, Mozgatás le, húzás), de nem távolítható el, nem nevezhető át és nem módosítható.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Elválasztó: egy vonal a bejegyzéscsoportok között. Áthelyezhető, duplikálható vagy eltávolítható.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>Alkalmazás előtt %n probléma javítandó. Az első: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>példa</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(egyéb rendszerelemek)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Megnyitás</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Megnyitás új lapon</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Megnyitás új ablakban</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Rögzítés a Gyorselérésben</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Szerkesztés szövegszerkesztőben</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Megnyitás a terminálban</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Megnyitás ezzel</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Összes kibontása…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Kibontás ide</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Másolás elérési útként</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Egyéb rendszerelemek</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Küldés</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Új</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Kivágás</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Másolás</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Beillesztés</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Kiadás</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Visszaállítás</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Parancsikon létrehozása</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Átnevezés</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Nézet</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Rendezés</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Csoportosítás</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Frissítés</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Az összes kijelölése</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Rejtett fájlok megjelenítése</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Hálózati hely hozzáadása</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Alapértelmezett</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Elválasztó</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>A(z) «%1» program nem található a PATH-ban (a relatív bejegyzések, például a «.» vagy az üres, figyelmen kívül maradnak).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>A(z) «%1» program nem abszolút elérési út; egy relatív elérési út a munkamappától függne.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>A(z) «%1» nem létezik vagy nem végrehajtható.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>A(z) «%1» szabványos bejegyzés nem szerepelt a tervben, és vissza lett téve a végére.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Helyi menü: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>A(z) «%1» munkamappa nem létezik.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Nem sikerült elindítani: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>A parancs a(z) %1 kóddal fejeződött be.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>A parancs megszakadt.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Helyi menü importálása</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Fájl: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>FIGYELEM: ez a fájl %n parancsot tartalmaz. A menüben marad, és az Ön jogosultságaival fut, amikor elindítja. Most semmi sem fut le, de csak olyanoktól importáljon fájlokat, akikben megbízik. Ellenőrizze az alábbi listát.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Importálandó parancsok</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Hely</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Bejegyzés</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Parancs</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NEM ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[HOSSZÚ SOR] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Minden parancs teljes terjedelmében (semmi sincs lerövidítve; kiemelve: nem ASCII karakterek, sortörések és escape-ek, hosszú sorok):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Parancsok teljes terjedelmében</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Tudomásul veszem, hogy ezek a parancsok lefuthatnak, és importálni szeretném őket</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Az importálás módja</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Egyesítés</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Hozzáadja a fájl egyéni bejegyzéseit a meglévőkhöz. A szabványos elemek sorrendje változatlan marad.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Csere</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>A fájl sorrendjét és bejegyzéseit használja. A szabványos elemek a menüben maradnak: soha nem tűnnek el.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Importálás</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 parancs, %2 almenü, %3 saját elválasztó; %4 szabványos elem pozíciója.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 parancs a shellt használja.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>A fájl szimbolikus link, ezért nem használható (és nem módosul); tegyen ide egy hagyományos fájlt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>A fájlt nem sikerült beolvasni: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Az elérési út nem hagyományos fájl (mappa, csővezeték vagy eszköz), ezért nem használható.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>A fájl egy másik felhasználóé (uid %1), ezért nem használható, még a rendszergazda által sem.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>A fájlt más felhasználók is módosíthatják, és nem sikerült korlátozni (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>A fájl mappáját más felhasználók is módosíthatják, és nem sikerült korlátozni.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>A helyi menü testreszabási fájlját nem sikerült használni; az alapértelmezett menü van használatban. A fájl megmaradt, hogy visszaállíthassa: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>A fájl túl nagy.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Üres elérési út.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>A konfigurációs mappát nem sikerült létrehozni.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>A konfigurációs fájl szimbolikus link; az alkalmazáshoz távolítsa el, vagy cserélje hagyományos fájlra.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>A konfigurációs fájl elérési útja nem hagyományos fájl; az alkalmazáshoz távolítsa el.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Az aktuális fájlt nem sikerült beolvasni a biztonsági mentéshez: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Az aktuális fájl biztonsági mentését nem sikerült létrehozni: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigációs ablaktábla</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Rögzített helyek, Ez a gép és Hálózat</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Kezdőlap</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Lomtár</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ez a gép</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Hálózat</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Asztal</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentumok</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Képek</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Zene</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videók</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elem</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 elem kijelölve</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 elem kijelölve</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 szabad</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>Ö&amp;sszecsukás</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Kibontás</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Megnyitás új &amp;folyamatban</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Megnyitás új &amp;lapon</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Megnyitás új &amp;ablakban</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Az aktuális mappa rögzítése a Gyorselérésben</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>Rögzítés &amp;feloldása a Gyorselérésből</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Rögzítés a Gyorselérésben</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Rögzítés a &amp;Gyorselérésben</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;Eltávolítás a Gyorselérésből</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Megnyitás a &amp;terminálban</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Power&amp;Shell-ablak megnyitása itt</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Vizsgálat a Microsoft Defenderrel...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>BitLoc&amp;ker bekapcsolása</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Hozzáférés &amp;megadása</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Előző &amp;verziók visszaállítása</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Felvétel könyvtárba</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Rögzítés a &amp;Start menüben</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Másolás e&amp;lérési útként</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;Küldés</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;Kivágás</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Másolás</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Törlés</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Át&amp;nevezés</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>Ú&amp;j</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Formázás...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Kiadás</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Leválasztás</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;Kezelés</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Hálózati &amp;meghajtó csatlakoztatása...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Hálózati meg&amp;hajtó leválasztása...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Hálózati &amp;hely hozzáadása</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>&amp;Lomtár ürítése</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Alapértelmezett könyvtárak visszaállítása</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Ne jelenjen meg a navigációs ablaktáblán</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>&amp;Könyvtárak megjelenítése</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Összes &amp;mappa kibontása</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Kibontás az aktuális &amp;mappáig</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mappa</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Csatolás</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Fájlkezelő</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>A Windows nem találja a(z) „%1” elemet. Ellenőrizze a helyesírást, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Jelenleg nincs engedélye a mappa eléréséhez.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>A mappához való végleges hozzáférés megszerzéséhez kattintson a Folytatás gombra.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Folytatás</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Hálózati hiba</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>A Windows nem fér hozzá a következőhöz: %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Ellenőrizze a név helyesírását. Egyébként probléma lehet a hálózattal. A hálózati problémák azonosításához és megoldásához kattintson a Diagnosztika gombra.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Hibakód: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>A hálózati név nem található.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>A hálózati elérési út nem található.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnosztika</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>A mappa használatban van</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>A művelet nem fejezhető be, mert a mappa vagy egy benne lévő fájl meg van nyitva egy másik programban.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Zárja be a mappát vagy a fájlt, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Újrapróbálkozás</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Probléma a USB-s háttértár kiadásakor</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Ez az eszköz jelenleg használatban van. Zárjon be minden programot, ablakot vagy egyéb lapot, amely az eszközt használhatja, majd próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>A hely nem érhető el</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>A(z) %1 nem érhető el.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>A Windows nem fér hozzá a következőhöz: „%1”.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Részletek megtekintése</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Részletek elrejtése</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Az elem adatait nem sikerült beolvasni.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>A szimbolikus linknek nincsenek saját engedélyei: nyissa meg a célfájl tulajdonságait.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>A mappák nem futnak programként. Mappa esetén a rendszer végrehajtási engedélye a hozzáférést jelenti (Szerkesztés…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Csak hagyományos fájlok futtathatók programként.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Az elem fájlrendszere csak olvasható.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Az engedélyeket csak a tulajdonos vagy egy rendszergazda módosíthatja.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>szimbolikus link; az engedély a célfájlhoz tartozik</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>nem hagyományos fájl</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>a fájlrendszer elfogadta a módosítást, de nem alkalmazta a végrehajtási engedélyt (gyakori vfat, ntfs és néhány FUSE-fájlrendszer esetén, amelyeknél minden fájlnak egy rögzített módja van)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>az engedélyt nem sikerült módosítani: a /proc nincs csatolva (szükséges a fájl szimbolikus linkek követése nélküli módosításához)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>A fájlnév nem lehet üres, és nem tartalmazhat „/” jelet.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Ebben a mappában már létezik „%1” nevű elem.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Nem sikerült átnevezni: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Igen</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Nem</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Másolás</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Fájlmappa</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fájl</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Fájl típusa:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Megnyitás ezzel:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Méret a lemezen:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Módosítva:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Hozzáférés:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Létrehozva:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Attribútumok:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Tartalma:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elem</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 tulajdonságai</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Általános</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Biztonság</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Részletek</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Alkalmaz</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Típus:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Módosítás…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Hely:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Méret:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Csak olvasható</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Rejtett</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linuxon egy elem elrejtése a nevétől függ (ponttal kezdődik). A módosításhoz nevezze át az elemet.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Mind a(z) %1 típusból</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Több típus</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Mind itt: %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Több hely</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Számítás…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Az attribútumok csak helyi elemeknél módosíthatók.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 fájl</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 fájl</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 mappa</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 mappa</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(nincs alkalmazás)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Végrehajtás</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>A fájl programként való végrehajtásának engedélyezése</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>A kijelölt elemek egyike sem teszi lehetővé a programként való végrehajtás módosítását.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Bejelölve: a tulajdonos, a csoport és mások is futtathatják a fájlt, akik olvashatják. Nincs bejelölve: senki sem futtathatja.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Az elemek állapota eltérő: addig nem változik semmi, amíg be nem jelöli vagy ki nem veszi a jelölést.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%2 elemből %1 nem fog módosulni (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Több elem van kijelölve: a tulajdonos, a csoport és mások engedélyei egyenként szerkeszthetők. Az alábbi beállítás a kijelölés összes hagyományos fájljára vonatkozik.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Objektum neve:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Csoportok vagy felhasználók nevei:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Tulajdonos)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Csoport)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Mások</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Szerkesztés…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Az engedélyek módosításához kattintson a Szerkesztés gombra.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Engedélyek:
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Engedélyezés</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Tiltás</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>A fenti engedélyek a fájlrendszer hozzáférési bitjei (tulajdonos, csoport és mások). A „Tiltás” azt jelenti, hogy a bit nincs beállítva.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Olvasás</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Írás</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Mappa elérése (végrehajtás)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Végrehajtás</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Tulajdonos</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Csoport</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Engedélyek módosítása</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Módosítja a(z) „%1” engedélyeit erről: %2, erre: %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Tulajdonság</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Érték</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Leírás</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Cím</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Tárgy</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Értékelés</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Címkék</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Megjegyzések</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Kép</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Méretek</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Szélesség</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Magasság</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Vízszintes felbontás</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Függőleges felbontás</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bitmélység</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Elem típusa</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Mappa elérési útja</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Létrehozás dátuma</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Módosítás dátuma</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Hozzáférés dátuma</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Méret</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Attribútumok</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Tulajdonos</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>%1 engedélyei</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Attribútumok alkalmazása</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Elemek számlálása…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Ha megszakítja, ami már módosult, az módosítva marad: a módosítások nem lesznek visszavonva.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 elem található</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 elem található</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 / 1 elem</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 / %2 elem</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Beállítás csak olvashatóként…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>A csak olvasható beállítás törlése…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>A művelet megszakítva</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Az attribútumok hibákkal lettek alkalmazva</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Az attribútumok alkalmazva</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 elem módosítva</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 elem módosítva</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 hiba</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 hiba</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 elemnek már megvolt ez az attribútuma.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 elemnek már megvolt ez az attribútuma.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 szimbolikus link változatlanul maradt (a linkeket soha nem követi).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 szimbolikus link változatlanul maradt (a linkeket soha nem követi).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 mappába nem lépett be (másik csatolási pont, vagy %2 szintnél mélyebben van).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 mappába nem lépett be (másik csatolási pont, vagy %2 szintnél mélyebben van).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>A művelet megszakítva. A már feldolgozott elemek módosítva maradnak; a módosítások nem lesznek visszavonva.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Néhány elemet nem sikerült módosítani. A többi módosítva marad; a módosítások nem lesznek visszavonva.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… és még %1, amely nincs felsorolva.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… és még %1, amely nincs felsorolva.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Hibák:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Mappák, amelyekbe nem lépett be:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Megszakítás…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>másik csatolási pont (nem lépett be)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>%1 szintnél mélyebben (nem lépett be)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>a /proc nincs csatolva (szükséges a fájl szimbolikus linkek követése nélküli módosításához)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>a fájlrendszer elfogadta a módosítást, de nem alkalmazta (gyakori vfat, ntfs és néhány FUSE-csatolás esetén)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>a mappát nem sikerült megnyitni: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>a mappát nem sikerült beolvasni: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>az engedélyek nem módosíthatók (szimbolikus link)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Attribútummódosítások megerősítése</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>beállítás csak olvashatóra</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>csak olvasható törlése</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>A következő attribútummódosításokat választotta:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Csak erre a mappára szeretné alkalmazni a módosítást, vagy az összes almappára és fájlra is?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Módosítások alkalmazása csak erre a mappára</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Módosítások alkalmazása erre a mappára, az almappákra és a fájlokra</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Másolás ide</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Áthelyezés ide</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>&amp;Parancsikonok létrehozása itt</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;Mégse</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Lap bezárása</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Többi lap bezárása</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Jobbra lévő lapok bezárása</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Lap megkettőzése</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Megnyitás ezzel</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Részletek</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Nagy ikonok</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Új lap</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Kis méret</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Teljes méret</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Visszaállítás</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>adatmappa</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>A letöltés meg lett szakítva.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Nem sikerült elérni az internetet. Ellenőrizze a kapcsolatot, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>A letöltés túl sokáig tartott, ezért le lett állítva.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>A(z) %1 fájl már nem létezik a tárolóban. A tároló harmadik félé, és lehet, hogy módosították vagy eltávolították.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>A kiszolgáló hibával válaszolt (%1) a(z) %2 letöltésekor.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>A letöltési cím nincs az engedélyezettek listáján, ezért el lett utasítva.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>A kiszolgáló megpróbálta a letöltést másik címre átirányítani. Biztonsági okokból ez el lett utasítva.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>A(z) %1 fájl nagyobb a megengedett határnál, ezért el lett utasítva.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>A(z) %1 fájl nem érvényes ikon (.ico), ezért el lett utasítva.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>A(z) %1 fájl nem egyezik a programba rögzített ellenőrzéssel (sha256), ezért el lett utasítva.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Az ikonokat nem sikerült az adatmappájába írni.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>A program ikonlistája érvénytelen.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Áthelyezés ide: %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Másolás ide: %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Hivatkozás létrehozása itt: %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>A(z) „%1” mappa nem helyezhető át és nem másolható önmagába vagy valamelyik almappájába.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Húzás és elengedés</translation>
     </message>
 </context>
 </TS>

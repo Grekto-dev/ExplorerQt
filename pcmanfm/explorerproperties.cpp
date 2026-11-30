@@ -916,7 +916,7 @@ public:
     int allowX() const { return qRound(211 * k()); }
     int denyX() const { return qRound(274 * k()); }
 protected:
-    QRectF labelRect(int i) const { return QRectF(qRound(10 * k()), 3 + i * rowH(), allowX() - qRound(10 * k()) - qRound(14 * k()), rowH()); }
+    QRectF labelRect(int i) const { return QRectF(qRound(10 * k()), 3 + i * rowH(), allowX() - qRound(10 * k()) - qRound(8 * k()), rowH()); }   // w29: 8 (was 14) px before the mark column: "Auf Ordner zugreifen (Ausführen)"
     void paintEvent(QPaintEvent*) override {
         QPainter p(this);
         const PropsLook::Tone t = PropsLook::toneFor(this);
@@ -1282,6 +1282,14 @@ private:
         auto* cancel = footerButton(tr("Cancelar"), apply - S(81), QStringLiteral("propsCancel"));
         apply_ = footerButton(tr("Aplicar"), apply, QStringLiteral("propsApply"));
         ok_->setDefault(true);
+        // w29: a language whose "Aplicar" / "Cancelar" is wider than the reference 75 px (German "Übernehmen") grows the three buttons together, from the right edge.
+        int width = S(75);
+        for(QPushButton* b : {ok_, cancel, apply_}) width = qMax(width, b->sizeHint().width());
+        int right = apply + S(75);
+        for(QPushButton* b : {apply_, cancel, ok_}) {
+            b->setGeometry(right - width, b->y(), width, b->height());
+            right -= width + S(6);
+        }
         apply_->setEnabled(false);
         connect(ok_, &QPushButton::clicked, this, &QDialog::accept);
         connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
@@ -1736,7 +1744,8 @@ private:
         }
         edit_ = new QPushButton(tr("Editar…"), page);
         edit_->setObjectName(QStringLiteral("propsEditPermissions"));
-        edit_->setGeometry(bodyRight() - S(75), S(148), S(75), S(23));
+        const int editWidth = qMax(S(75), edit_->sizeHint().width());   // w29: "Bearbeiten…" is wider than the reference button
+        edit_->setGeometry(bodyRight() - editWidth, S(148), editWidth, S(23));
         edit_->setAutoDefault(false);
         auto* hint = plainLabel(page, tr("Para alterar permissões, clique em Editar."), QRect(12, 151, 0, 16));
         hint->setGeometry(S(12), S(151), edit_->x() - S(12) - S(6), S(16));

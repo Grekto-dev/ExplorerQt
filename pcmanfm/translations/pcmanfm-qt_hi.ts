@@ -904,7 +904,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>&amp;छुपा हुआ दिखाएं</translation>
+        <translation>छिपे हुए &amp;आइटम</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1044,57 +1044,57 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation>आरोही क्रम (&amp;A)</translation>
+        <translation>&amp;आरोही</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation>अवरोही क्रम (&amp;D)</translation>
+        <translation>&amp;अवरोही</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>फ़ाइल के नाम से (&amp;B)</translation>
+        <translation>&amp;नाम</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>&amp;संशोधन समय के अनुसार</translation>
+        <translation>&amp;संशोधन की तारीख़</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>&amp;निर्माण समय के अनुसार</translation>
+        <translation>बनाए जाने की &amp;तारीख़</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>&amp;हटाए जाने के समय से</translation>
+        <translation>हटाए जाने का &amp;समय</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>फ़ाइल &amp;प्रकार के अनुसार</translation>
+        <translation>&amp;प्रकार</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>&amp;स्वामी द्वारा</translation>
+        <translation>&amp;स्वामी</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>&amp;समूह द्वारा</translation>
+        <translation>&amp;समूह</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>&amp;फ़ोल्डर सबसे पहले</translation>
+        <translation>&amp;फ़ोल्डर पहले</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>&amp;छुपा हुआ अंत में</translation>
+        <translation>छिपे हुए &amp;अंत में</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1129,12 +1129,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>&amp;अक्षर संवेदनशील</translation>
+        <translation>अक्षर-&amp;संवेदनशील</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>फ़ाइल &amp;आकार द्वारा</translation>
+        <translation>&amp;आकार</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1209,12 +1209,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>थंबने&amp;ल दिखाएँ</translation>
+        <translation>&amp;थंबनेल</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>थंबनेल दिखाएँ</translation>
+        <translation>थंबनेल</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1431,7 +1431,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>टर्मिनल खोलें (&amp;T)</translation>
+        <translation>&amp;टर्मिनल में खोलें</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1508,6 +1508,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>मुख्य टूलबार</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>दिखाएँ</translation>
     </message>
 </context>
 <context>
@@ -1610,6 +1614,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>टर्मिनल एम्यूलेटर सेट नहीं है।</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>डाउनलोड किए गए Windows आइकन सत्यापन में विफल रहे और हटा दिए गए। Fluent थीम उपयोग में है।</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows आइकन का उपयोग करें</translation>
     </message>
 </context>
 <context>
@@ -1889,6 +1901,202 @@ They might be useful if those folders are created again.</source>
         <translation>क्या आप अस्तित्वहीन फ़ोल्डरों की सेटिंग हटाना चाहते हैं?
 यदि उन फ़ोल्डरों को दोबारा बनाया जाए तो वे उपयोगी हो सकते हैं।</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>ZIP फ़ाइल नहीं बनाई जा सकी</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>zip प्रोग्राम नहीं मिला।</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>एक ही फ़ोल्डर से स्थानीय आइटम चुनें।</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>चुने गए नामों में से एक को स्थानीय प्रोसेस में निरूपित नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>%1 पर पहले से एक आइटम मौजूद है।</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>%1 में अस्थायी फ़ाइल नहीं बनाई जा सकी।</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>zip प्रोग्राम फ़ाइल बनाए बिना समाप्त हो गया।</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>किसी मौजूदा आइटम को बदले बिना %1 नहीं लिखा जा सका।</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 में खोजें</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>रीसायकल बिन में ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>हटाएँ</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>वापस</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>आगे</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>एक स्तर ऊपर</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>रीफ़्रेश करें</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>यह फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>इस फ़ोल्डर की फ़ाइलें फ़िल्टर करें</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>इस फ़ोल्डर में नाम के आधार पर स्थानीय फ़िल्टर। पुनरावर्ती खोज के लिए, उन्नत मेनू में फ़ाइलें खोजें का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>नया</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>काटें</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>चिपकाएँ</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>साझा करें</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>साझा करें (इस संस्करण में उपलब्ध नहीं)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>क्रमबद्ध करें</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>देखें</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>उन्नत मेनू</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>ZIP फ़ाइल में संपीड़ित करें</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>त्वरित पहुँच में पिन करें</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>पसंदीदा में जोड़ें</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>फ़ाइल पसंदीदा अभी उपलब्ध नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>पथ कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>सभी चुनें</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>कुछ नहीं चुनें</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>चयन उलटें</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>गुण</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>विकल्प</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>विवरण पैन दिखाएँ या छिपाएँ।</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>पता बार</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>अतिरिक्त बड़े आइकन</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>बड़े आइकन</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>मध्यम आइकन</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>छोटे आइकन</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>सूची</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>टाइल्स</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>सामग्री</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>और देखें</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1921,6 +2129,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>उपयोगकर्ता द्वारा परिभाषित सूची खोलें</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>स्वचालित माउंटिंग और मीडिया ऑटोरन की ज़िम्मेदारी सिस्टम की है, इस एप्लिकेशन की नहीं।</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>हटाने की पुष्टि में “हाँ” को डिफ़ॉल्ट बटन के रूप में उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>बंद (सुरक्षित डिफ़ॉल्ट): शुरुआती फ़ोकस और Enter कुंजी “नहीं” पर होती है। चालू: वे “हाँ” पर होती हैं, जैसा Windows में है। Esc, X और Alt+F4 हमेशा “नहीं” का उत्तर देते हैं।</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>आइकन थीम:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>होम</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>यह फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ बटन, Ctrl+T और टैब पट्टी पर डबल क्लिक से क्या खुलता है: होम पेज या वर्तमान टैब का फ़ोल्डर। Alt+Home हमेशा होम खोलता है।</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>नए टैब इसमें खोलें:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>थीम:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>सिस्टम सेटिंग का उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>हल्की</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>गहरी</translation>
     </message>
 </context>
 <context>
@@ -1996,6 +2252,14 @@ They might be useful if those folders are created again.</source>
             <numerusform>%n चयनित वस्तुएँ</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>यह पीसी</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>होम</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2015,18 +2279,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>नए टैब में खोलें (&amp;A)</translation>
+        <translation>नए टै&amp;ब में खोलें</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>नई विंडो में खोलें (&amp;D)</translation>
+        <translation>नई &amp;विंडो में खोलें</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>टर्मिनल में खोलें (&amp;L)</translation>
+        <translation>टर्मिन&amp;ल में खोलें</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2626,6 +2890,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>व्यवस्थापक के रूप में खोलने में असमर्थ।</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>फ़ाइल सिस्टम रूट</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>यह पीसी</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>साफ़ करें</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>फ़िल्टर साफ़ करें</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>काटें</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>हटाएँ</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>छिपे हुए पैरेंट फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>पथ के अंत तक स्क्रोल करें</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>शॉर्टकट बनाएँ</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>इसका शॉर्टकट नहीं बनाया जा सका: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>डेस्कटॉप (शॉर्टकट बनाएँ)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>दस्तावेज़</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>संपीड़ित फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - शॉर्टकट</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>इसके सा&amp;थ खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>नए टै&amp;ब में खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>नई &amp;विंडो में खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>टर्मिन&amp;ल में खोलें</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>सभी नि&amp;काले…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>यहाँ नि&amp;काले</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>का&amp;टें</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;चिपकाएँ</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;हटाएँ</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>नाम &amp;बदलें</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;गुण</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;नया</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>त्वरित पहुँच से &amp;अनपिन करें</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>&amp;त्वरित पहुँच में पिन करें</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>टेक्स्ट एडिटर में सं&amp;पादित करें</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>डिफ़ॉल्ट टेक्स्ट एडिटर में खुलता है: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>पथ के &amp;रूप में कॉपी करें</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>इन्हें &amp;भेजें</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;शॉर्टकट बनाएँ</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>इसके अनुसार &amp;क्रमबद्ध करें</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>छिपी हुई फ़ाइलें और फ़ोल्&amp;डर दिखाएँ</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>&amp;सभी चुनें</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;देखें</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>रीफ़्र&amp;ेश करें</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>शॉर्टकट</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>फ़ाइल</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 फ़ाइल</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>अधिक जानकारी पाने और उसकी क्लाउड सामग्री साझा करने के लिए कोई एक फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 आइटम</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 आइटम चुने गए</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>रीसायकल बिन</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>नेटवर्क</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>फ़ाइल का स्थान</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>संशोधन की तारीख़</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>प्रकार</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>फ़ाइल फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>आकार</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>उपयोग की गई जगह</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>खाली जगह</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>कुल आकार</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>फ़ाइल सिस्टम</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>साझा करें</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>गुण</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>साझा करें (इस संस्करण में उपलब्ध नहीं)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>आयाम</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>हाँ</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>नहीं</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>प्रविष्टि: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] «प्रोग्राम» फ़ील्ड एक शेल स्क्रिप्ट है (/bin/sh -c): इसकी व्याख्या की जाती है, केवल चलाया नहीं जाता।
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] «%1» को एम्बेडेड कोड (-c, -e...) मिलता है और वह उसे स्क्रिप्ट के रूप में चलाता है।
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>शेल स्क्रिप्ट:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>प्रोग्राम: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>तर्क (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ तर्क %1 में %2 वर्ण हैं (लंबी पंक्ति): नीचे पूरा दिखाया गया है</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>कार्य फ़ोल्डर: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(दिखाया गया फ़ोल्डर)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+टर्मिनल में: %1   समाप्त होने की प्रतीक्षा: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>इनके लिए दिखता है: %1 · मेनू: %2%3 · चयन: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>सभी प्रकार</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>क्लासिक</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, आधुनिक</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>आधुनिक</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>केवल इनके लिए: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>इनके लिए कभी नहीं: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>समतुल्य कमांड लाइन: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>होम</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt एक स्वतंत्र प्रोजेक्ट है; इसका Microsoft से कोई संबंध, प्रायोजन या समर्थन नहीं है। “Windows” और “Explorer” Microsoft Corporation के ट्रेडमार्क हैं, जिनका यहाँ केवल यह बताने के लिए उल्लेख है कि यह प्रोग्राम किस रूप-रंग की नकल करता है।</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>यह स्वयं को डिफ़ॉल्ट फ़ोल्डर हैंडलर के रूप में पंजीकृत नहीं करता, कोई सेवा इंस्टॉल नहीं करता और आपके सत्र के साथ शुरू नहीं होता।</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>संस्करण</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (उपयोग में)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>प्रोजेक्ट पेज</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>मूल प्रोजेक्ट</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>लाइब्रेरी</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows आइकन</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows आइकन ExplorerQt का हिस्सा नहीं हैं और किसी पैकेज में शामिल नहीं हैं। प्राथमिकताएँ में “Windows” थीम उन्हें केवल आपके कंप्यूटर पर और आपके द्वारा स्वीकार की गई सूचना के बाद ही डाउनलोड करती है (किसी तृतीय-पक्ष रिपॉज़िटरी से लगभग 40 .ico फ़ाइलें)। उस थीम में जो आइकन डाउनलोड नहीं हुआ, उसे प्रोजेक्ट के अपने आइकन से बनाया जाता है, जो Windows से कुछ भी कॉपी किए बिना हाथ से बनाए गए हैं; डिफ़ॉल्ट थीम केवल Fluent आइकन का उपयोग करती है।</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>यह कोड कहाँ से आया है</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt, LXQt प्रोजेक्ट के फ़ाइल प्रबंधक PCManFM-Qt %1 का व्युत्पन्न (फ़ोर्क) है और libfm-qt को लाइब्रेरी के रूप में उपयोग करता है। PCManFM-Qt को Hong Jen Yee (PCMan) ने बनाया था और इसे LXQt टीम सँभालती है; इसमें tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa और कई अन्य लोगों का कोड है: आधार तक का git इतिहास %2 अलग-अलग लेखक नाम दर्ज करता है (AUTHORS फ़ाइल भी देखें)।</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>कितना बदला (मापा गया)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>एप्लिकेशन कोड में (pcmanfm/ की .cpp, .h और .ui फ़ाइलें; टूल tools/origin_stats.py, git blame -w -M -C, कमिट %1 पर मापा गया, आधार के रूप में PCManFM-Qt %3 का कमिट %2): आज यह %5 फ़ाइलों में %4 पंक्तियाँ है। इनमें से %6 % नई हैं और %7 % अब भी PCManFM-Qt से आती हैं। दूसरी ओर से देखें तो आधार पर PCManFM-Qt की %9 पंक्तियों में से %8 % अब भी कोड में हैं।</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>वास्तव में कंपाइल होने वाले कोड में (%1 फ़ाइलें, %2 पंक्तियाँ), %3 % पंक्तियाँ नई हैं। %4 नई फ़ाइलें हैं, PCManFM-Qt की %5 फ़ाइलें आधे से अधिक दोबारा लिखी गई हैं, %6 हटाई गईं और %7 अछूती हैं। इसके अलावा %8 परीक्षण फ़ाइलें (%9 पंक्तियाँ) और %10 CTest प्रविष्टियाँ हैं; PCManFM-Qt में कोई स्वचालित परीक्षण नहीं थे।</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>संक्षेप में: ExplorerQt ने जितना कोड दोबारा लिखा, उससे कहीं अधिक नया जोड़ा। विधि और सटीक आँकड़े docs/ORIGIN.md में हैं।</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 या बाद का, संस्करण 2.4.0) लाइब्रेरी के रूप में उपयोग होती है, जिसे %1 स्थानीय पैचों के साथ बनाया गया है (+%2 −%3 पंक्तियाँ):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: एक वैकल्पिक प्रगति विंडो, ताकि ExplorerQt अपनी कॉपी विंडो दिखा सके।</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: किसी स्थानीय फ़ाइल को कॉपी करते समय सहयोगात्मक रोक (पॉज़)।</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: फ़ाइल संचालन में डेटा सुरक्षा (अस्थायी फ़ाइल के ज़रिए कॉपी करना, जो हमारा नहीं है उसे न हटाना, त्रुटियाँ दिखाना)।</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: रीसायकल बिन के जवाब न देने पर साइड पैन अब शुरू होते समय अटकता नहीं।</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: लाइब्रेरी की डेटा फ़ाइलें .so फ़ाइल से ही खोजी जाती हैं, ताकि पैकेज को कहीं भी ले जाया जा सके।</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>इनका भी उपयोग होता है</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) इंटरफ़ेस का आधार है। डिफ़ॉल्ट थीम Fluent System Icons (MIT, Copyright Microsoft) का उपयोग करती है और प्रोग्राम में Selawik फ़ॉन्ट (SIL OFL 1.1, Microsoft) एम्बेड है। पेज: %1, %2, %3।</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>मूल प्रोजेक्ट:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>लाइब्रेरी:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt मुक्त सॉफ़्टवेयर है: आप इसे Free Software Foundation द्वारा प्रकाशित GNU General Public License (GPL), संस्करण 2 या आपकी इच्छानुसार किसी भी बाद के संस्करण (GPL-2.0-or-later) की शर्तों के अंतर्गत, PCManFM-Qt की तरह, पुनर्वितरित और संशोधित कर सकते हैं। पाठ LICENSE फ़ाइल में और %1 पर है।</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>यह प्रोग्राम इस आशा से वितरित किया जाता है कि यह उपयोगी होगा, लेकिन बिना किसी वारंटी के; यहाँ तक कि व्यापारिकता या किसी विशेष उद्देश्य के लिए उपयुक्तता की निहित वारंटी भी नहीं है।</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>घटक</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>आधार कोड</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>लाइब्रेरी, स्थानीय पैचों के साथ</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>लाइब्रेरी, डायनामिक रूप से लिंक की गई</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>डिफ़ॉल्ट थीम के आइकन</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>एम्बेडेड फ़ॉन्ट</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>पैकेज के Qt के साथ आता है</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>पूर्ण पाठ और तृतीय-पक्ष सूचनाएँ THIRD_PARTY_NOTICES.md में हैं (पैकेज में, /usr/share/doc/explorerqt/ के अंतर्गत)।</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>ट्रेडमार्क</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe और Fluent, Microsoft Corporation के ट्रेडमार्क या नाम हैं और उसी के हैं। ExplorerQt स्वतंत्र है और इसका Microsoft से कोई संबंध नहीं है।</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>ExplorerQt के बारे में</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt आइकन</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>संस्करण %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>संस्करण %1 (कमिट %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Linux के लिए एक नेटिव फ़ाइल प्रबंधक, जिसमें Windows 11 फ़ाइल एक्सप्लोरर का इंटरफ़ेस है, Qt Widgets से बना।</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>परिचय</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>उत्पत्ति और श्रेय</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>लाइसेंस</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>ऐप्स</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>कोई भी इंस्टॉल किया हुआ ऐप इस फ़ाइल प्रकार के समर्थन की घोषणा नहीं करता।</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>और ऐप्स दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>अपने पीसी पर कोई ऐप चुनें</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>हमेशा</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>डिफ़ॉल्ट सेट करें</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>केवल इस बार</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>इस फ़ाइल प्रकार के लिए कोई डिफ़ॉल्ट ऐप चुनें</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>%1 फ़ाइलों के लिए कोई डिफ़ॉल्ट ऐप चुनें</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>इन फ़ाइलों को खोलने के लिए कोई ऐप चुनें</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>इस फ़ाइल को खोलने के लिए कोई ऐप चुनें</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>इस %1 फ़ाइल को खोलने के लिए कोई ऐप चुनें</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>कोई ऐप चुनें</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>डिफ़ॉल्ट ऐप सेट नहीं किया जा सका।</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>%1 फ़ाइलों के लिए कोई डिफ़ॉल्ट ऐप चुनें</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>यह फ़ाइल सामान्य प्रकार (%1) की है: डिफ़ॉल्ट ऐप चुनने से उस प्रकार की हर फ़ाइल का ऐप बदल जाएगा। “केवल इस बार” का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>%1 प्रकार की सभी फ़ाइलों पर लागू होता है</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>लोकल डिस्क</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>निकाली जा सकने वाली डिस्क</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>सीडी ड्राइव</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>नेटवर्क ड्राइव</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>डिस्कनेक्ट की गई नेटवर्क ड्राइव</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%2 में से %1 खाली</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>फ़ाइल सिस्टम</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>ड्राइव अब उपलब्ध नहीं है।</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>फ़ाइलें बदलें या छोड़ें</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>गंतव्य में “%1” नाम की फ़ाइल पहले से मौजूद है</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>गंतव्य में फ़ाइल बदलें</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>यह फ़ाइल छोड़ें</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>दोनों फ़ाइलों की जानकारी की तुलना करें</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>कम से कम %1 फ़ाइल का नाम वही है</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>कम से कम %1 फ़ाइलों के नाम वही हैं</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>गंतव्य में %1 फ़ाइल का नाम वही है</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>गंतव्य में %1 फ़ाइलों के नाम वही हैं</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>गंतव्य में फ़ाइलें बदलें</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>इन फ़ाइलों को छोड़ें</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>हर फ़ाइल के लिए मुझे तय करने दें</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>प्रकार: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>आकार: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>संशोधन की तारीख़: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>फिर से प्रयास करें</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>छोड़ें</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>कम विवरण</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 स्रोत फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 गंतव्य फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 फ़ाइल विरोध</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>कुल %1 फ़ाइल विरोध</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>आप कौन-सी फ़ाइलें रखना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>यदि आप दोनों संस्करण चुनते हैं, तो कॉपी की गई फ़ाइल के नाम में एक संख्या जोड़ दी जाएगी।</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>इनसे फ़ाइलें</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>पहले से मौजूद फ़ाइलें, यहाँ</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>%1 से फ़ाइलें</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>%1 में पहले से मौजूद फ़ाइलें</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>फ़ाइल विरोध सूची</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>समान तारीख़ और आकार वाली %1 फ़ाइलें छोड़ें</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>जारी रखें</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>बनाए जाने की तारीख़: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>खाली फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>आइटम प्रकार: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>प्रकार: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>आयाम: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>आकार: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>संशोधन की तारीख़: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>फ़ोल्डर: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>फ़ाइलें: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>बंद करें</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>फ़ोल्डर विकल्प</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>सामान्य</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>देखें</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>खोज</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>लागू करें</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>डिफ़ॉल्ट पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>फ़ाइल एक्सप्लोरर को इसमें खोलें:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>फ़ाइल एक्सप्लोरर को इसमें खोलें</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>होम फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>इस एप्लिकेशन में Windows होम और यह पीसी पेज स्टार्टअप विकल्प नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>फ़ोल्डर ब्राउज़ करें</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>हर फ़ोल्डर को उसी विंडो में खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>हर फ़ोल्डर को उसकी अपनी विंडो में खोलें</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>सूची में किसी फ़ोल्डर आइटम को खोलते समय। पता बार, साइडबार, नए टैब में खोलें और संदर्भ मेनू का खोलें आइटम इस विकल्प का पालन नहीं करते।</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>आइटम इस प्रकार क्लिक करें</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>आइटम खोलने के लिए एक बार क्लिक करें</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>पॉइंट करने पर चुनने की देरी प्राथमिकताएँ में सेट की जाती है।</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>पॉइंट करने पर आइकन शीर्षकों को रेखांकित करें</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>पॉइंट करने पर चुनना कॉन्फ़िगर किया जा सकता है, लेकिन शीर्षकों को रेखांकित करना समर्थित नहीं है।</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>आइटम खोलने के लिए दो बार क्लिक करें</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>गोपनीयता</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>अक्सर उपयोग किए गए फ़ोल्डर दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>खाता-आधारित अनुशंसाएँ दिखाएँ</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive और Microsoft खाते की अनुशंसाएँ उपलब्ध नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>हाल की फ़ाइलें और खोजें साफ़ करें</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>साफ़ करें</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>एप्लिकेशन की हाल की फ़ाइलें और खोजें साफ़ करता है। लागू करें या ठीक है पर क्लिक करने पर साफ़ करने की पुष्टि होती है; यह सिस्टम इतिहास को प्रभावित नहीं करता।</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>स्टेटस बार में आइटम गणना और खाली जगह दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>स्टेटस बार के बीच में फ़ोल्डर में आइटम की संख्या और जिस ड्राइव पर वह है उसकी खाली जगह दिखाता है (उदाहरण के लिए, “9 आइटम, 52.5 GB खाली”)। अनचेक होने पर बार केवल आइटम गणना, बाईं ओर दिखाता है। यह पीसी जैसे वर्चुअल फ़ोल्डर खाली जगह नहीं दिखाते।</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>क्लासिक संदर्भ मेनू का उपयोग करें
+(Windows 10 शैली)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>कस्टमाइज़ करें…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>संदर्भ मेनू कस्टमाइज़ करें…
+क्रम बदलें, अपने कमांड के साथ प्रविष्टियाँ और उप-प्रविष्टियाँ जोड़ें, निर्यात और आयात करें।</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>संदर्भ मेनू कस्टमाइज़ करें</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>राइट-क्लिक पर Windows 11 मेनू की जगह सीधे क्लासिक मेनू खोलता है। सभी खुली विंडो पर लागू होता है।</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>फ़ोल्डर दृश्य</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>फ़ोल्डरों पर लागू करें</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>फ़ोल्डर रीसेट करें</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>उन्नत सेटिंग:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>फ़ाइलें और फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>एन्क्रिप्टेड या संपीड़ित NTFS फ़ाइलें रंग में दिखाएँ</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>यह विकल्प Windows NTFS एकीकरण पर निर्भर है।</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>सिंक प्रदाता सूचनाएँ दिखाएँ</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive और अन्य Windows क्लाउड प्रदाता एकीकृत नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>संरक्षित ऑपरेटिंग सिस्टम फ़ाइलें छिपाएँ</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windows सिस्टम फ़ाइल सुरक्षा यहाँ कॉन्फ़िगर नहीं की गई है।</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>छिपी हुई फ़ाइलें और फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>छिपी हुई फ़ाइलें और फ़ोल्डर दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>छिपी हुई फ़ाइलें और फ़ोल्डर न दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>बिना कस्टम दृश्य वाले फ़ोल्डरों के लिए डिफ़ॉल्ट सेट करता है।</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>हमेशा आइकन दिखाएँ, थंबनेल कभी नहीं</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>लॉगऑन पर पिछली फ़ोल्डर विंडो पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>एप्लिकेशन लॉगऑन को नियंत्रित नहीं करता; अपने टैब दोबारा खोलना प्राथमिकताएँ में एक विकल्प है।</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Windows लाइब्रेरी दिखाएँ</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows लाइब्रेरी उपलब्ध नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>खोज कैसे करें</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>बार में मौजूद बॉक्स केवल वर्तमान फ़ोल्डर में नाम से फ़िल्टर करता है। अलग खोज के लिए फ़ाइलें खोजें (Ctrl+F) का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Windows Search इंडेक्स का उपयोग करें</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>एप्लिकेशन न तो Windows Search और न ही Windows इंडेक्सर का उपयोग करता है।</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>फ़ाइलें खोजते समय (इंडेक्स के बिना)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>उप-फ़ोल्डरों में भी खोजें</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>छिपी हुई फ़ाइलें और फ़ोल्डर शामिल करें</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>संपीड़ित फ़ाइलों (ZIP, CAB…) के अंदर खोजें</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>खोज संपीड़ित फ़ाइलों के अंदर नहीं पढ़ती।</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Cortana और OneDrive से खोजें</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>खोज Cortana, OneDrive या क्लाउड खाता सेवाओं का उपयोग नहीं करती।</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>लंबित</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>सेटिंग सहेजी नहीं जा सकीं। परिवर्तन केवल इस सत्र पर लागू होते हैं; कॉन्फ़िगरेशन फ़ोल्डर की अनुमतियाँ जाँचें और फिर से लागू करें आज़माएँ।</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>आइकन थीम:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>आइकन थीम</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Fluent थीम पर वापस जाता है और डाउनलोड किए गए Windows आइकन हटा देता है।</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>प्राथमिकताएँ</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>ऐप प्राथमिकताएँ</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>व्यवहार, प्रदर्शन, उपयोगकर्ता इंटरफ़ेस, थंबनेल, वॉल्यूम और ऐप की अन्य उन्नत सेटिंग।</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>प्राथमिकताएँ खोलें…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>इस विंडो के ऊपर प्राथमिकताएँ विंडो खोलता है। यहाँ किए गए परिवर्तन लागू करें या ठीक है तक लंबित रहते हैं।</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>हाल में उपयोग की गई फ़ाइलें दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>नए टैब इसमें खोलें:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>नए टैब इसमें खोलें</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>होम</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>यह फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ बटन, Ctrl+T और टैब पट्टी पर डबल क्लिक से क्या खुलता है: होम पेज या वर्तमान टैब का फ़ोल्डर। Alt+Home हमेशा होम खोलता है।</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>सभी फ़ोल्डरों के लिए वर्तमान दृश्य का उपयोग करें और हर फ़ोल्डर के लिए याद रखे गए दृश्य और क्रम को भूल जाएँ। यह सहेजे गए कॉलम नहीं मिटाता।</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>डिफ़ॉल्ट दृश्य पुनर्स्थापित करता है और हर फ़ोल्डर के लिए याद रखे गए दृश्य और क्रम को भूल जाता है।</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>हर फ़ोल्डर की दृश्य सेटिंग याद रखें</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>चालू: हर फ़ोल्डर में चुना गया दृश्य (आइकन, सूची, विवरण…) और क्रम उसके दोबारा खोले जाने पर वापस आ जाते हैं।</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>नया फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>नया टेक्स्ट दस्तावेज़</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>फ़ाइल फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;हाँ</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;नहीं</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>यदि आप फ़ाइल नाम का एक्सटेंशन बदलते हैं, तो फ़ाइल अनुपयोगी हो सकती है।</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>क्या आप वाकई इसे बदलना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>फ़ोल्डर का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>फ़ाइल का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>क्या आप “%1” का नाम बदलकर “%2” करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>इस स्थान पर उसी नाम का फ़ोल्डर पहले से मौजूद है।</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>इस स्थान पर उसी नाम की फ़ाइल पहले से मौजूद है।</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>फ़ोल्डर बदलने की पुष्टि करें</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>इस गंतव्य में '%1' नाम का फ़ोल्डर पहले से मौजूद है।</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>यदि किन्हीं फ़ाइलों के नाम समान हैं, तो आपसे पूछा जाएगा कि क्या आप उन्हें बदलना चाहते हैं।
+
+क्या आप फिर भी इस फ़ोल्डर को मर्ज करना चाहते हैं</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>बनाए जाने की तारीख़: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>इसके साथ?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;फिर से प्रयास करें</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>फ़ोल्डर उपयोग में है</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>फ़ाइल उपयोग में है</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>यह कार्रवाई पूरी नहीं हो सकती क्योंकि फ़ोल्डर या उसमें मौजूद कोई फ़ाइल किसी अन्य प्रोग्राम में खुली है।</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>फ़ोल्डर या फ़ाइल बंद करें और फिर से प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>यह कार्रवाई पूरी नहीं हो सकती क्योंकि फ़ाइल किसी अन्य प्रोग्राम में खुली है।</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>यह कार्रवाई पूरी नहीं हो सकती क्योंकि फ़ाइल %1 में खुली है।</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>फ़ाइल बंद करें और फिर से प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>प्रकार: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>आकार: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>संशोधन की तारीख़: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>गंतव्य फ़ोल्डर तक पहुँच अस्वीकृत</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>फ़ोल्डर तक पहुँच अस्वीकृत</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>फ़ाइल तक पहुँच अस्वीकृत</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>यह कार्रवाई करने के लिए आपको अनुमति की आवश्यकता है</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>फ़ाइल का नाम बहुत लंबा है।</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>आइटम नहीं मिला। आइटम का स्थान जाँचें और फिर से प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>यह संचालन पूरा करने के लिए डिस्क पर पर्याप्त जगह नहीं है।</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>संचालन पूरा नहीं हो सका।</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>नया</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>फ़ाइल नाम में निम्नलिखित में से कोई भी वर्ण नहीं हो सकता:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>नया %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>सभी आइटम का नाम नहीं बदला गया (%2 में से %1)।</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>नाम नहीं बदला जा सका: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>और %1 अन्य</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>प्रयास नहीं किया गया: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>जिन आइटम का नाम पहले ही बदला जा चुका है, वे अपने नए नाम रखते हैं।</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>स्थानांतरण गति ग्राफ़</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>रुका हुआ</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>गति: गणना हो रही है…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>कॉपी हो रहा है</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>स्थानांतरित हो रहा है</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>इनके लिंक बन रहे हैं</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>रीसायकल हो रहा है</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>हटाया जा रहा है</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>पुनर्स्थापित हो रहा है</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>इनके गुण बदले जा रहे हैं</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>आइटम खोजे जा रहे हैं</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% पूर्ण</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>अधिक विवरण</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>रोकें</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>संचालन रोकें</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>कम विवरण</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>रीसायकल करने</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>हटाने</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>%1 की तैयारी हो रही है (%2 से)</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 (%3 से %4 में)</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 (%3 से)</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>नाम: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>शेष समय:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>शेष आइटम: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>शेष आइटम: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% पूर्ण</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>रद्द हो रहा है - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>रुका हुआ - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>रुक रहा है - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>रुक रहा है…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>फिर शुरू करें</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>संचालन फिर शुरू करें</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>त्रुटि</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>संचालन पूरा नहीं हो सका।</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>फ़ाइल उपयोग में है</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>यह कार्रवाई पूरी नहीं हो सकती क्योंकि फ़ाइल किसी अन्य प्रोग्राम में खुली है।</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>फ़ाइल बंद करें और फिर से प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>आपको अनुमति की आवश्यकता है</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>यह कार्रवाई करने के लिए आपको अनुमति की आवश्यकता है।</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>गति: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>गति: %1 आइटम/से</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>गति: %1 आइटम/से</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 आइटम</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 सेकंड</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 सेकंड</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 मिनट</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 मिनट</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 घंटा</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 घंटे</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 और %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>शेष समय: गणना हो रही है…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>शेष समय: लगभग %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>लोड हो रहा है…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>और फ़ोल्डर सूचीबद्ध नहीं हैं (सीमा %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>फ़ोल्डर खोला नहीं जा सका</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>फ़ोल्डर ने जवाब नहीं दिया (समय समाप्त)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>होम</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>यह पीसी</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>डेस्कटॉप</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>दस्तावेज़</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>चित्र</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>संगीत</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>वीडियो</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>नेटवर्क</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>रीसायकल बिन</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>स्थान</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>डिवाइस और ड्राइव</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>नेटवर्क स्थान</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>नए &amp;टैब में खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>नई &amp;विंडो में खोलें</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>त्वरित पहुँच से &amp;अनपिन करें</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;त्वरित पहुँच में पिन करें</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;डिस्कनेक्ट करें</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;निकालें</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;गुण</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;देखें</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>इसके अनुसार &amp;क्रमबद्ध करें</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>आरोही</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>अवरोही</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>इसके अनुसार स&amp;मूहित करें</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>प्रकार</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(कोई नहीं)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>रीफ़्र&amp;ेश करें</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;चिपकाएँ</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>नेटवर्क &amp;स्थान जोड़ें</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>यह फ़ोल्डर खाली है।</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>कोई भी आइटम आपकी खोज से मेल नहीं खाता।</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>अतिरिक्त बड़े आइकन</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>बड़े आइकन</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>मध्यम आइकन</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>छोटे आइकन</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>सूची</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>टाइल्स</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>सामग्री</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>नाम</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>कुल आकार</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>खाली जगह</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>नाम</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>संशोधन की तारीख़</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>बनाए जाने की तारीख़</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>हटाए जाने की तारीख़</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>आकार</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>प्रकार</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>स्वामी</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>समूह</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>आरोही</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>अवरोही</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>फ़ोल्डर पहले</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>छिपे हुए अंत में</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>अक्षर-संवेदनशील</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>विवरण पैन</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>फ़ोल्डर हटाएँ</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>फ़ाइल हटाएँ</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>क्या आप वाकई इस फ़ोल्डर को रीसायकल बिन में ले जाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>क्या आप वाकई इस फ़ाइल को रीसायकल बिन में ले जाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>क्या आप वाकई इस फ़ोल्डर को स्थायी रूप से हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>क्या आप वाकई इस फ़ाइल को स्थायी रूप से हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>बनाए जाने की तारीख़: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>संशोधन की तारीख़: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>प्रकार: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>आकार: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>मूल स्थान:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>एकाधिक आइटम हटाएँ</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>क्या आप वाकई इन %1 आइटम को रीसायकल बिन में ले जाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>क्या आप वाकई इन %1 आइटम को स्थायी रूप से हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>क्या आप वाकई रीसायकल बिन के सभी आइटम को स्थायी रूप से हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;हाँ</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;नहीं</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>यह सत्यापित नहीं हो सका कि इस फ़ोल्डर को रीसायकल बिन में ले जाया जा सकता है। क्या आप वाकई इसे स्थायी रूप से हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>यह सत्यापित नहीं हो सका कि इस फ़ाइल को रीसायकल बिन में ले जाया जा सकता है। क्या आप वाकई इसे स्थायी रूप से हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>यह सत्यापित नहीं हो सका कि इन %1 आइटम को रीसायकल बिन में ले जाया जा सकता है। क्या आप वाकई इन्हें स्थायी रूप से हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>रीसायकल बिन खाली करें</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>यह फ़ोल्डर रीसायकल बिन के लिए बहुत बड़ा है।
+
+क्या आप इसे स्थायी रूप से हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>यह फ़ाइल रीसायकल बिन के लिए बहुत बड़ी है।
+
+क्या आप इसे स्थायी रूप से हटाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>और %1 अन्य</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>आपके उत्तर देने के बाद आइटम बदल गया और हटाया नहीं गया:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>आपके उत्तर देने के बाद आइटम बदल गए और हटाए नहीं गए:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>हटाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>डेस्कटॉप</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>दस्तावेज़</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>चित्र</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>संगीत</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>वीडियो</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>स्थानीय रूप से संग्रहीत</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>सभी फ़ाइल प्रकार</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>छवियाँ</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>वीडियो</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>फ़िल्टर</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>फ़ाइल प्रकार के अनुसार फ़िल्टर करें</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>होम</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>हाल के</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>पसंदीदा</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>साझा किए गए</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>हाल की गतिविधि नहीं दिखा सकते</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>आपकी हाल की फ़ाइलें यहाँ दिखाई देंगी।</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>आपके पसंदीदा यहाँ दिखाई देंगे।</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>अभी तक कोई साझा फ़ाइल नहीं</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>कोई भी आइटम आपकी खोज से मेल नहीं खाता।</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>फ़ाइल एक्सप्लोरर को यहाँ आपकी हाल में उपयोग की गई फ़ाइलें दिखाने के लिए अनुमति चाहिए।</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>आपके द्वारा खोली गई फ़ाइलें त्वरित पहुँच के लिए यहाँ दिखाई देंगी।</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>यहाँ से पहुँचने के लिए कोई फ़ाइल चुनें और पसंदीदा में जोड़ें चुनें।</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>जब कोई फ़ाइल आपके खाते के साथ साझा की जाएगी, तब आप उसे यहाँ तुरंत खोल सकेंगे।</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>फ़ोल्डर विकल्प में गोपनीयता सेटिंग खोलें</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>पिन किए गए</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>पथ: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>फ़ाइल का स्थान खोलें</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>इस फ़ाइल के लिए और कार्रवाइयाँ देखें</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;देखें</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>टाइल्स</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>सामग्री</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>इसके &amp;अनुसार क्रमबद्ध करें</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>इसके अनुसार स&amp;मूहित करें</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;रीफ़्रेश करें</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;चिपकाएँ</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>नए &amp;टैब में खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>नई &amp;विंडो में खोलें</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>त्वरित पहुँच से &amp;अनपिन करें</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;त्वरित पहुँच में पिन करें</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>त्वरित पहुँच से &amp;निकालें</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>&amp;पथ के रूप में कॉपी करें</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;गुण</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>&amp;पसंदीदा से निकालें</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;पसंदीदा में जोड़ें</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>सूची से &amp;निकालें</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>फ़ाइल का &amp;स्थान खोलें</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>त्वरित पहुँच</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>नाम</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>एक्सेस की तारीख़</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>गतिविधि</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows आइकन का उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>आइकन डाउनलोड हो रहे हैं…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>आइकन सत्यापित और लागू किए जा रहे हैं…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>आइकन डाउनलोड हो रहे हैं… (%2 में से %1)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent थीम अब भी उपयोग में है।</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windows आइकन अब इंटरनेट से डाउनलोड किए जाएँगे। आगे बढ़ने से पहले इसे पढ़ें।</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• ये आइकन Microsoft की संपत्ति हैं। ये इस सॉफ़्टवेयर का हिस्सा नहीं हैं और इसके द्वारा वितरित नहीं किए जाते।
+• इन्हें एक तृतीय-पक्ष रिपॉज़िटरी (%1, संस्करण %2) से डाउनलोड किया जाएगा, जो कोई लाइसेंस घोषित नहीं करती और इस प्रोजेक्ट या Microsoft से संबद्ध नहीं है।
+• आप इनका उपयोग अपने जोखिम पर और केवल व्यक्तिगत उपयोग के लिए करते हैं। जाँच लें कि यह Microsoft की शर्तों और आपके देश के कानून द्वारा अनुमत है।
+• आपके बारे में कुछ भी नहीं भेजा जाता; केवल आइकन फ़ाइलें डाउनलोड होती हैं।
+• आप जब चाहें Fluent थीम पर लौट सकते हैं और डाउनलोड किए गए आइकन हटा सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Windows आइकन आपकी पुष्टि के बाद डाउनलोड किए जाते हैं।</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>डाउनलोड किए गए आइकन हटाएँ</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (डिफ़ॉल्ट)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;डाउनलोड करें और उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>डाउनलोड किए गए आइकन सत्यापन में विफल रहे और हटा दिए गए (%1)।</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>अंत में अनचाहा «%»; शाब्दिक % के लिए %% का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 का यहाँ उपयोग नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 कई तर्कों में बदल जाता है और इसे अपने आप में एक अलग तर्क होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>अज्ञात प्लेसहोल्डर %1।</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>प्लेसहोल्डर (प्रत्येक अलग तर्क बन जाता है, कभी शेल टेक्स्ट नहीं):
+  %f  पहले आइटम का पथ
+  %F  सभी आइटम के पथ (तर्क में अकेले)
+  %n  पहले आइटम का नाम
+  %N  सभी आइटम के नाम (तर्क में अकेले)
+      (तर्क की शुरुआत में आने वाला नाम ./नाम के रूप में दिया जाता है, ताकि उसे कभी विकल्प, कमांड या विकल्प फ़ाइल न समझा जाए)
+  %d  दिखाया गया फ़ोल्डर
+  %p  पहले आइटम वाला फ़ोल्डर
+  %u  पहले आइटम का URL
+  %U  सभी आइटम के URL (तर्क में अकेले)
+  %%  शाब्दिक %
+फ़ोल्डर पृष्ठभूमि मेनू में, “आइटम” का अर्थ स्वयं फ़ोल्डर है।</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>खाली पैटर्न।</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>पैटर्न बहुत लंबा है (अधिकतम %1)।</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>नियंत्रण या अदृश्य वर्णों की अनुमति नहीं है।</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>पैटर्न में बहुत अधिक तारांकन हैं (अधिकतम %1): हर «*» नाम मिलान का काम कई गुना बढ़ा देता है।</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>पैटर्न में बहुत अधिक प्रश्नचिह्न हैं (अधिकतम %1)।</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>पैटर्न में बहुत अधिक «[...]» वर्ग हैं (अधिकतम %1)।</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>अमान्य MIME प्रकार (उदाहरण: image/*, text/plain)।</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>प्रोग्राम खाली नहीं हो सकता।</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>प्रोग्राम में एक null वर्ण है।</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>प्रोग्राम में एक नियंत्रण या अदृश्य वर्ण है (उदाहरण के लिए, टेक्स्ट दिशा वाला), जो यह छिपा सकता है कि वह क्या करता है।</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>शेल टेक्स्ट बहुत लंबा है।</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>प्रोग्राम बहुत लंबा है।</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>प्रोग्राम एक निरपेक्ष पथ (/usr/bin/x) या केवल नाम (x, PATH में खोजा जाता है) होना चाहिए: «%1» जैसा सापेक्ष पथ वर्तमान फ़ोल्डर पर निर्भर होगा।</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>प्रोग्राम में प्लेसहोल्डर नहीं हो सकते (पथ कभी निष्पादन योग्य फ़ाइल नहीं बनता); शाब्दिक % के लिए %% का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>बहुत अधिक तर्क (अधिकतम %1)।</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>तर्क %1 बहुत लंबा है।</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>तर्क %1 में एक null वर्ण है।</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>तर्क %1 में एक नियंत्रण या अदृश्य वर्ण है (उदाहरण के लिए, टेक्स्ट दिशा वाला)।</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>तर्क %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>अमान्य कार्य निर्देशिका।</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>कार्य निर्देशिका: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>कार्य निर्देशिका एक निरपेक्ष पथ होनी चाहिए (या %d या %p से शुरू हो)।</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[टर्मिनल में] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>अमान्य पहचानकर्ता (अक्षर, अंक और . _ : - का उपयोग करें, अधिकतम %1 वर्ण)।</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>केवल उप-मेनू में चाइल्ड हो सकते हैं।</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>पहचानकर्ता «%1» एक मानक आइटम के लिए आरक्षित है।</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>पहचानकर्ता «%1» एक मानक विभाजक के लिए आरक्षित है।</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>लेबल खाली नहीं हो सकता।</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>लेबल बहुत लंबा है (अधिकतम %1)।</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>लेबल में नियंत्रण या अदृश्य वर्णों (टेक्स्ट दिशा वाले सहित) की अनुमति नहीं है।</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>लेबल «%1» किसी मानक मेनू आइटम जैसा ही है; कोई दूसरा चुनें, ताकि मेनू का उपयोग करने वाले लोग भ्रमित न हों।</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>आइकन का नाम बहुत लंबा है।</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>थीम आइकन का नाम उपयोग करें (अक्षर, अंक, . _ -)।</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>अज्ञात प्रकार «%1» (file, folder, drive, background)।</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>प्रकार «%1» इस मेनू में मौजूद नहीं है।</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>बहुत अधिक पैटर्न (प्रति सूची अधिकतम %1)।</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>अनुमत सीमा से बाहर।</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>न्यूनतम, अधिकतम से बड़ा है।</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>यह प्रविष्टि किसी भी मेनू (क्लासिक/आधुनिक) में नहीं दिखेगी।</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>उप-मेनू बहुत गहराई तक नेस्ट किए गए हैं (अधिकतम %1 स्तर)।</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>मानक आइटम केवल मेनू के मूल स्तर पर हो सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>संस्करण %1 वर्तमान (%2) नहीं है।</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>अज्ञात मानक आइटम «%1»।</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>मानक आइटम «%1» दोहराया गया।</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>दोहराया गया पहचानकर्ता «%1»।</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>बहुत अधिक प्रविष्टियाँ (अधिकतम %1)।</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>प्रविष्टि «%1» अक्षम की गई (संपादक में ठीक करें): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>फ़ाइल बहुत बड़ी है (%1 बाइट; अधिकतम %2)।</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>अमान्य JSON (स्थिति %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>दस्तावेज़ एक JSON ऑब्जेक्ट होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>कोई संस्करण नहीं: ड्राफ़्ट माना गया (संस्करण 0)।</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>गैर-ऋणात्मक पूर्णांक होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>भविष्य का संस्करण (%1): एप्लिकेशन का यह संस्करण %2 तक समझता है।</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>संस्करण %1 का दस्तावेज़ %2 में माइग्रेट किया गया।</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>अपेक्षित «explorerqt.context-menu»।</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>आवश्यक फ़ील्ड।</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>ऑब्जेक्ट होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>अज्ञात मानक आइटम «%1» को अनदेखा किया गया।</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» एक मानक आइटम है और मूल स्तर पर वापस चला गया।</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» दोहराया गया था; प्रति को अनदेखा किया गया।</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>पहचानकर्ता «%1» दोहराया गया या अमान्य है; नया बनाया गया।</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>मानक आइटम «%1» गायब था और उसकी डिफ़ॉल्ट स्थिति में दोबारा जोड़ा गया।</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 मानक आइटम गायब थे और उनकी डिफ़ॉल्ट स्थिति में दोबारा जोड़े गए: %2।</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>कोई आइटम चुना नहीं गया है।</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>आइटम का नाम मान्य UTF-8 नहीं है और कमांड को सुरक्षित रूप से नहीं दिया जा सकता।</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>आइटम स्थानीय फ़ाइल नहीं है (%f)।</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>आइटम स्थानीय फ़ाइल नहीं है (%p)।</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>आइटम का कोई URL नहीं है (%u)।</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>वर्तमान फ़ोल्डर अज्ञात है (%d)।</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>फ़ोल्डर का नाम मान्य UTF-8 नहीं है और कमांड को सुरक्षित रूप से नहीं दिया जा सकता।</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>किसी एक आइटम का नाम मान्य UTF-8 नहीं है और कमांड को सुरक्षित रूप से नहीं दिया जा सकता।</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>कोई एक आइटम स्थानीय फ़ाइल नहीं है (%F)।</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>किसी एक आइटम का कोई URL नहीं है (%U)।</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>टर्मिनल में चलाने के लिए प्रोग्राम «%1» एक निरपेक्ष पथ होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>कोई टर्मिनल एमुलेटर कॉन्फ़िगर नहीं है (प्राथमिकताएँ &gt; उन्नत)।</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal कमांड को केवल एकल टेक्स्ट (-e) के रूप में प्राप्त करता है, जो फ़ाइल नामों के साथ सुरक्षित नहीं है। प्राथमिकताएँ &gt; उन्नत में कोई दूसरा एमुलेटर चुनें (xterm, konsole, xfce4-terminal, gnome-terminal...)।</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» क्रम में नहीं था और अंत में जोड़ा गया।</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>कुछ कस्टम प्रविष्टियों के फ़िल्टर को इस चयन के लिए बहुत अधिक काम चाहिए; उन्हें इस मेनू में छिपा दिया गया।</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[समाप्त, निकास कोड %1। बंद करने के लिए Enter दबाएँ]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>अज्ञात कुंजी।</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>आवश्यक फ़ील्ड।</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>स्ट्रिंग होनी चाहिए।</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>true या false होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>0 और %1 के बीच का पूर्णांक होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>स्ट्रिंग की सूची होनी चाहिए।</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>सूची बहुत लंबी है (अधिकतम %1)।</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>ऑब्जेक्ट होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>अज्ञात संदर्भ «%1» (classic या modern का उपयोग करें)।</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>शेल में चलता है: प्रोग्राम का टेक्स्ट /bin/sh द्वारा व्याख्या किया जाता है।</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>बहुत अधिक प्रविष्टियाँ (अधिकतम %1)।</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>अज्ञात प्रकार «%1» (builtin, custom, submenu, separator)।</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>उप-मेनू बहुत गहराई तक नेस्ट किए गए हैं (अधिकतम %1 स्तर)।</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>सूची होनी चाहिए।</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>संदर्भ मेनू कस्टमाइज़ करें</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>कॉन्फ़िगरेशन फ़ाइल के बारे में चेतावनियाँ</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>कस्टमाइज़ करने के लिए मेनू</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>फ़ाइलें, फ़ोल्डर और ड्राइव</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>फ़ोल्डर की पृष्ठभूमि</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>ऊपर &amp;ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>प्रविष्टि को एक स्थान ऊपर ले जाता है (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>नीचे ले &amp;जाएँ</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>प्रविष्टि को एक स्थान नीचे ले जाता है (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;बाहर निकालें</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>प्रविष्टि को उप-मेनू से बाहर निकालता है (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;अंदर करें</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>प्रविष्टि को पिछले उप-मेनू के अंदर रखता है (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>&amp;प्रविष्टि जोड़ें</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>कमांड के साथ नई प्रविष्टि (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>&amp;उप-मेनू जोड़ें</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>नया उप-मेनू</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>&amp;उप-प्रविष्टि जोड़ें</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>चुने गए उप-मेनू के अंदर नई प्रविष्टि</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>&amp;विभाजक जोड़ें</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>विभाजक रेखा</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;डुप्लिकेट करें</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>कस्टम प्रविष्टि की प्रति (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;हटाएँ</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>कस्टम प्रविष्टि हटाता है (Delete)। मानक आइटम हटाए नहीं जा सकते।</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;पूर्ववत करें</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>अंतिम परिवर्तन पूर्ववत करता है (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;फिर से करें</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>पूर्ववत किया गया परिवर्तन फिर से करता है (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>मेनू प्रविष्टियाँ</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>संदर्भ मेनू प्रविष्टियों की सूची। ताले वाले आइटम मानक हैं और केवल उनका क्रम बदला जा सकता है।</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>प्रविष्टि</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>प्रकार</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>गुण और पूर्वावलोकन</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;गुण</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>इसके लिए पूर्वावलोकन</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>फ़ाइल</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>ड्राइव</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>चुने गए आइटम की संख्या</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>एक आइटम</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>कई आइटम (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>मेनू शैली</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>क्लासिक</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>आधुनिक</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>नमूना नाम</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME प्रकार नमूना नाम के एक्सटेंशन से आता है।</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;मेनू:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;चयन:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;शैली:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>नमूना &amp;नाम:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>परिणामी मेनू</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>पूर्वावलोकन असली मेनू के समान इंजन का उपयोग करता है और दिखाता है कि इस प्रकार के आइटम के लिए क्या दिखाई देता है।</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;पूर्वावलोकन</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>संदेश</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>&amp;डिफ़ॉल्ट पुनर्स्थापित करें…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>फ़ैक्टरी मेनू पर वापस जाता है (पुष्टि माँगता है)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;आयात करें…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>एक JSON फ़ाइल पढ़ता है। कोई भी परिवर्तन करने से पहले दिखाता है कि क्या आयात होगा और पुष्टि माँगता है।</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>&amp;निर्यात करें…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>मेनू को JSON फ़ाइल में सहेजता है</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;लागू करें</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>लोकल डिस्क</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>वर्तमान फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>लेबल</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>प्रविष्टि का टेक्स्ट। शॉर्टकट अक्षर से पहले &amp; का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>आइकन</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>आइकन थीम में नाम (वैकल्पिक)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;सक्षम (मेनू में दिखता है)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;लेबल:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;आइकन:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>कमांड</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>प्रोग्राम</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>उदा. /usr/bin/convert या eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>तर्क, प्रति पंक्ति एक</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>प्रति पंक्ति एक तर्क, उदा.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+प्रत्येक पंक्ति एक तर्क है (कोई उद्धरण चिह्न नहीं, कोई शेल नहीं)। पंक्ति विराम के लिए \n और बैकस्लैश के लिए \\ का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>प्लेसहोल्डर: %f %F फ़ाइल(लें) · %n %N नाम · %d फ़ोल्डर · %p आइटम का फ़ोल्डर · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>कार्य फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>खाली = दिखाया गया फ़ोल्डर; निरपेक्ष पथ, %d या %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>&amp;टर्मिनल में चलाएँ</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>समाप्त होने की &amp;प्रतीक्षा करें और विफलताएँ दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>अनचेक होने पर प्रोग्राम शुरू करके छोड़ दिया जाता है (यह ब्लॉक नहीं करता और कोई निकास त्रुटि नहीं दिखती)।</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>&amp;शेल में चलाएँ (खतरनाक)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>प्रोग्राम फ़ील्ड का टेक्स्ट /bin/sh स्क्रिप्ट बन जाता है; तर्क $1, $2… के रूप में आते हैं (&quot;$@&quot; का उपयोग करें)। स्क्रिप्ट के अंदर %f के साथ कमांड न बनाएँ।</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>चेतावनी: शेल मोड में प्रोग्राम का टेक्स्ट /bin/sh द्वारा व्याख्या किया जाता है। फ़ाइलें फिर भी पैरामीटर ($1, $@) के रूप में आती हैं, टेक्स्ट के अंदर कभी नहीं।</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>&amp;प्रोग्राम:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>&amp;तर्क:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>&amp;कार्य फ़ोल्डर:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>कहाँ दिखता है</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>केवल इनके लिए (नाम और MIME प्रकार)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>उदा. *.png; *.jpg; image/*  (खाली = सभी)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>पैटर्न ; से अलग किए गए। नाम (*.png, report*) या MIME प्रकार (image/*, text/plain)। कई आइटम चुने होने पर, सभी का मेल खाना ज़रूरी है।</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>इनके लिए कभी नहीं (नाम और MIME प्रकार)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>उदा. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>यदि कोई चुना गया आइटम इन पैटर्न में से किसी से मेल खाता है, तो प्रविष्टि नहीं दिखती।</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>चुने गए आइटम की न्यूनतम संख्या</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>कोई न्यूनतम नहीं</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>चुने गए आइटम की अधिकतम संख्या</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>कोई अधिकतम नहीं</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>क्लासिक मेनू</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>आधुनिक मेनू</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;प्रकार:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;केवल इनके लिए:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>इनके &amp;लिए कभी नहीं:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>&amp;न्यूनतम आइटम:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>अधि&amp;कतम आइटम:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>मेनू शैली:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>प्रविष्टि की समस्याएँ</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>क्या अभी तक लागू न किए गए परिवर्तन छोड़ दें?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>मानक आइटम केवल मेनू के मूल स्तर पर हो सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>प्रविष्टि को स्वयं के अंदर नहीं ले जाया जा सकता।</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>उप-मेनू बहुत गहराई तक नेस्ट किए गए हैं (अधिकतम %1 स्तर)।</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>नई प्रविष्टि</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>नई उप-प्रविष्टि</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (प्रति)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>मानक आइटम हटाए नहीं जा सकते; केवल उनका क्रम बदला जा सकता है।</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>डिफ़ॉल्ट पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>सभी कस्टम प्रविष्टियाँ हटाकर संदर्भ मेनू के फ़ैक्टरी क्रम पर वापस जाएँ? परिवर्तन केवल लागू करें के बाद प्रभावी होता है, और उससे पहले पूर्ववत किया जा सकता है।</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>डिफ़ॉल्ट मेनू पुनर्स्थापित किया गया (अभी लागू नहीं किया गया)।</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>लागू नहीं किया जा सकता: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>लागू करना रद्द: इस संपादक के पढ़ने के बाद मेनू फ़ाइल किसी अन्य विंडो या प्रोग्राम द्वारा बदली गई।</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>कॉन्फ़िगरेशन सहेजा नहीं जा सका: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>लागू हो गया। यह सभी विंडो में अगले संदर्भ मेनू से प्रभावी होता है।</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>संदर्भ मेनू फ़ाइल को इस संपादक के खुलने के बाद किसी अन्य विंडो या प्रोग्राम ने बदला।
+
+यदि आप अभी लागू करते हैं, तो वे परिवर्तन खो जाएँगे।</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>फ़ाइल से &amp;फिर से लोड करें (मेरे परिवर्तन छोड़ दें)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>यहाँ जो है उससे &amp;अधिलेखित करें</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>फ़ाइल से फिर से लोड किया गया: इस संपादक के बाहर किए गए परिवर्तन लोड हुए और आपके परिवर्तन छोड़ दिए गए।</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>हाँ</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>नहीं</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>निर्यात नहीं हो सका: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>%1 में निर्यात किया गया</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>मेनू निर्यात करें</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>क्या निर्यात करें?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>सब कुछ (मानक + कस्टम)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>केवल कस्टम प्रविष्टियाँ</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>संदर्भ मेनू निर्यात करें</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>संदर्भ मेनू (*.json);;सभी फ़ाइलें (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>संदर्भ मेनू आयात करें</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>%1 पढ़ा नहीं जा सका: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: फ़ाइल बहुत बड़ी है (अधिकतम %2 KiB)।</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>आयात अस्वीकृत</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>फ़ाइल %1 आयात नहीं हुई: वह सत्यापन में उत्तीर्ण नहीं हुई। कुछ भी नहीं बदला गया।</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>पथ के अनुसार त्रुटियाँ</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>आयात अस्वीकृत: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>आयात हो गया (कुल %1 कस्टम प्रविष्टियाँ); अभी लागू नहीं किया गया।</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>मानक मेनू आइटम: इसका क्रम बदला जा सकता है, लेकिन इसे हटाया या बदला नहीं जा सकता।</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  विभाजक  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>मानक विभाजक: इसे हटाया या ले जाया जा सकता है।</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>कस्टम प्रविष्टि हटाता है (Delete)।</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>सूची में कोई प्रविष्टि चुनें, या प्रविष्टि जोड़ें का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» एक मानक संदर्भ मेनू आइटम है। इसे ले जाया जा सकता है (ऊपर ले जाएँ, नीचे ले जाएँ, खींचें), लेकिन हटाया, इसका नाम बदला या इसे बदला नहीं जा सकता।</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>विभाजक: प्रविष्टियों के समूहों के बीच एक रेखा। इसे ले जाया, डुप्लिकेट या हटाया जा सकता है।</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>लागू करने से पहले %n समस्या ठीक करनी है। पहली: %1</numerusform><numerusform>लागू करने से पहले %n समस्याएँ ठीक करनी हैं। पहली: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>उदाहरण</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(अन्य सिस्टम आइटम)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>नए टैब में खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>नई विंडो में खोलें</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>त्वरित पहुँच में पिन करें</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>टेक्स्ट एडिटर में संपादित करें</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>टर्मिनल में खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>इसके साथ खोलें</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>सभी निकालें…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>यहाँ निकालें</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>पथ के रूप में कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>अन्य सिस्टम आइटम</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>इन्हें भेजें</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>नया</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>काटें</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>चिपकाएँ</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>निकालें</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>शॉर्टकट बनाएँ</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>हटाएँ</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>गुण</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>देखें</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>इसके अनुसार क्रमबद्ध करें</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>इसके अनुसार समूहित करें</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>रीफ़्रेश करें</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>सभी चुनें</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>छिपी हुई फ़ाइलें दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>नेटवर्क स्थान जोड़ें</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>विभाजक</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>प्रोग्राम «%1» PATH में नहीं मिला (सापेक्ष प्रविष्टियाँ, जैसे «.» या खाली, अनदेखी की जाती हैं)।</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>प्रोग्राम «%1» निरपेक्ष पथ नहीं है; सापेक्ष पथ कार्य फ़ोल्डर पर निर्भर होगा।</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» मौजूद नहीं है या निष्पादन योग्य नहीं है।</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>मानक प्रविष्टि «%1» योजना में नहीं थी और अंत में वापस रखी गई।</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>संदर्भ मेनू: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>कार्य फ़ोल्डर «%1» मौजूद नहीं है।</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>शुरू नहीं हो सका: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>कमांड कोड %1 के साथ समाप्त हुआ।</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>कमांड बाधित हुआ।</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>संदर्भ मेनू आयात करें</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>फ़ाइल: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>चेतावनी: यह फ़ाइल %n कमांड लाती है। यह मेनू में रहता है और जब आप इसे चलाते हैं तो आपकी अनुमतियों के साथ चलता है। अभी कुछ भी नहीं चलाया जाता, लेकिन केवल उन्हीं लोगों की फ़ाइलें आयात करें जिन पर आप भरोसा करते हैं। नीचे दी गई सूची जाँचें।</numerusform><numerusform>चेतावनी: यह फ़ाइल %n कमांड लाती है। ये मेनू में रहते हैं और जब आप इन्हें चलाते हैं तो आपकी अनुमतियों के साथ चलते हैं। अभी कुछ भी नहीं चलाया जाता, लेकिन केवल उन्हीं लोगों की फ़ाइलें आयात करें जिन पर आप भरोसा करते हैं। नीचे दी गई सूची जाँचें।</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>जो कमांड आयात होंगे</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>स्थान</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>प्रविष्टि</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>कमांड</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[गैर-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[लंबी पंक्ति] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>हर कमांड पूरा (कुछ भी संक्षिप्त नहीं; हाइलाइट: गैर-ASCII वर्ण, पंक्ति विराम और एस्केप, लंबी पंक्तियाँ):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>पूरे कमांड</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>मैं समझता/समझती हूँ कि ये कमांड चल सकते हैं और मैं इन्हें आयात करना चाहता/चाहती हूँ</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>आयात कैसे करें</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;मर्ज करें</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>फ़ाइल की कस्टम प्रविष्टियों को मौजूदा प्रविष्टियों में जोड़ता है। मानक आइटम का क्रम जैसा है वैसा रहता है।</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;बदलें</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>फ़ाइल के क्रम और प्रविष्टियों का उपयोग करता है। मानक आइटम मेनू में बने रहते हैं: वे कभी गायब नहीं होते।</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;आयात करें</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 कमांड, %2 उप-मेनू, %3 अपने विभाजक; %4 मानक आइटम की स्थिति।</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 कमांड शेल का उपयोग करते हैं।</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>फ़ाइल एक सिंबॉलिक लिंक है और उसका उपयोग (या उसमें बदलाव) नहीं किया जाता; यहाँ एक नियमित फ़ाइल रखें।</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>फ़ाइल पढ़ी नहीं जा सकी: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>पथ नियमित फ़ाइल नहीं है (फ़ोल्डर, पाइप या डिवाइस) और उसका उपयोग नहीं किया जाता।</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>फ़ाइल किसी अन्य उपयोगकर्ता (uid %1) की है और उसका उपयोग नहीं किया जाता, व्यवस्थापक द्वारा भी नहीं।</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>फ़ाइल को अन्य उपयोगकर्ता बदल सकते हैं और उसे प्रतिबंधित नहीं किया जा सका (%1)।</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>फ़ाइल के फ़ोल्डर को अन्य उपयोगकर्ता बदल सकते हैं और उसे प्रतिबंधित नहीं किया जा सका।</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>संदर्भ मेनू कस्टमाइज़ेशन फ़ाइल का उपयोग नहीं किया जा सका; डिफ़ॉल्ट मेनू उपयोग में है। फ़ाइल को रखा गया है ताकि आप उसे पुनर्प्राप्त कर सकें: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>फ़ाइल बहुत बड़ी है।</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>खाली पथ।</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>कॉन्फ़िगरेशन फ़ोल्डर नहीं बनाया जा सका।</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>कॉन्फ़िगरेशन फ़ाइल एक सिंबॉलिक लिंक है; लागू करने के लिए उसे हटाएँ या नियमित फ़ाइल से बदलें।</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>कॉन्फ़िगरेशन फ़ाइल का पथ नियमित फ़ाइल नहीं है; लागू करने के लिए उसे हटाएँ।</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>बैकअप के लिए वर्तमान फ़ाइल पढ़ी नहीं जा सकी: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>वर्तमान फ़ाइल का बैकअप नहीं बनाया जा सका: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>नेविगेशन पैन</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>पिन किए गए स्थान, यह पीसी और नेटवर्क</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>होम</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>रीसायकल बिन</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>यह पीसी</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>नेटवर्क</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>डेस्कटॉप</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>दस्तावेज़</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>चित्र</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>संगीत</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>वीडियो</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 आइटम</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 आइटम चुना गया</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 आइटम चुने गए</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 खाली</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>सं&amp;कुचित करें</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;विस्तृत करें</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>नई &amp;प्रोसेस में खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>नए &amp;टैब में खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>नई &amp;विंडो में खोलें</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>वर्तमान फ़ोल्डर को त्वरित पहुँच में पिन करें</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;त्वरित पहुँच से अनपिन करें</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>त्वरित पहुँच में पिन करें</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;त्वरित पहुँच में पिन करें</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>त्वरित पहुँच से &amp;निकालें</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;टर्मिनल में खोलें</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>यहाँ Power&amp;Shell विंडो खोलें</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Microsoft Defender से स्कैन करें...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>BitLoc&amp;ker चालू करें</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>इन्हें पहुँच &amp;दें</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>पिछले सं&amp;स्करण पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>लाइब्रेरी में &amp;शामिल करें</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>&amp;Start पर पिन करें</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>पथ के रूप में &amp;कॉपी करें</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>इन्हें &amp;भेजें</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;काटें</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;कॉपी करें</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;हटाएँ</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>नाम &amp;बदलें</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;नया</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;गुण</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;फ़ॉर्मेट करें...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;निकालें</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;डिस्कनेक्ट करें</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;प्रबंधित करें</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>नेटवर्क &amp;ड्राइव मैप करें...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>नेटवर्क ड्रा&amp;इव डिस्कनेक्ट करें...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>नेटवर्क &amp;स्थान जोड़ें</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>रीसायकल &amp;बिन खाली करें</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>डिफ़ॉल्ट लाइब्रेरी &amp;पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>नेविगेशन पैन में न दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>&amp;लाइब्रेरी दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>&amp;सभी फ़ोल्डर विस्तृत करें</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>वर्तमान &amp;फ़ोल्डर तक विस्तृत करें</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;माउंट करें</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>फ़ाइल एक्सप्लोरर</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows '%1' नहीं खोज पा रहा है। वर्तनी जाँचें और फिर से प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>आपके पास अभी इस फ़ोल्डर तक पहुँचने की अनुमति नहीं है।</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>इस फ़ोल्डर तक स्थायी रूप से पहुँच पाने के लिए जारी रखें पर क्लिक करें।</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>जारी रखें</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>नेटवर्क त्रुटि</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows %1 तक नहीं पहुँच पा रहा है</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>नाम की वर्तनी जाँचें। अन्यथा, आपके नेटवर्क में कोई समस्या हो सकती है। नेटवर्क समस्याओं की पहचान और समाधान का प्रयास करने के लिए निदान करें पर क्लिक करें।</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>त्रुटि कोड: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>नेटवर्क नाम नहीं मिल सका।</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>नेटवर्क पथ नहीं मिला।</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>निदान करें</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>फ़ोल्डर उपयोग में है</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>यह कार्रवाई पूरी नहीं हो सकती क्योंकि फ़ोल्डर या उसमें मौजूद कोई फ़ाइल किसी अन्य प्रोग्राम में खुली है।</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>फ़ोल्डर या फ़ाइल बंद करें और फिर से प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>फिर से प्रयास करें</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>USB मास स्टोरेज डिवाइस निकालने में समस्या</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>यह डिवाइस अभी उपयोग में है। डिवाइस का उपयोग कर रहे किसी भी प्रोग्राम, विंडो या अन्य टैब को बंद करें, फिर दोबारा प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>स्थान उपलब्ध नहीं है</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 उपलब्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows '%1' तक नहीं पहुँच पा रहा है।</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>विवरण देखें</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>विवरण छिपाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>आइटम की जानकारी पढ़ी नहीं जा सकी।</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>सिंबॉलिक लिंक की अपनी कोई अनुमतियाँ नहीं होतीं: लक्ष्य फ़ाइल के गुण खोलें।</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>फ़ोल्डर प्रोग्राम के रूप में नहीं चलाए जाते। फ़ोल्डर के लिए, सिस्टम की निष्पादन अनुमति उस तक पहुँच है (संपादित करें…)।</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>केवल नियमित फ़ाइलें ही प्रोग्राम के रूप में चलाई जा सकती हैं।</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>इस आइटम का फ़ाइल सिस्टम केवल-पढ़ने योग्य है।</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>केवल स्वामी या व्यवस्थापक ही अनुमतियाँ बदल सकता है।</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>यह एक सिंबॉलिक लिंक है; अनुमति लक्ष्य फ़ाइल की होती है</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>यह नियमित फ़ाइल नहीं है</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>फ़ाइल सिस्टम ने परिवर्तन स्वीकार किया, लेकिन निष्पादन अनुमति लागू नहीं की (vfat, ntfs और कुछ FUSE फ़ाइल सिस्टम में आम, जिनमें सभी फ़ाइलों के लिए एक निश्चित मोड होता है)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>अनुमति बदली नहीं जा सकी: /proc माउंट नहीं है (सिंबॉलिक लिंक का अनुसरण किए बिना फ़ाइल बदलने के लिए यह आवश्यक है)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>फ़ाइल का नाम खाली नहीं हो सकता या उसमें “/” नहीं हो सकता।</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>इस फ़ोल्डर में “%1” नाम का आइटम पहले से मौजूद है।</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>नाम नहीं बदला जा सका: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>हाँ</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>नहीं</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>गुण</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>फ़ाइल फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>फ़ाइल</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>फ़ाइल का प्रकार:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>इसके साथ खुलती है:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>डिस्क पर आकार:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>संशोधित:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>एक्सेस की गई:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>बनाई गई:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>गुणधर्म:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>इसमें शामिल:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 आइटम</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 गुण</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>सामान्य</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>सुरक्षा</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>लागू करें</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>प्रकार:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>बदलें…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>स्थान:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>आकार:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>केवल-पढ़ने योग्य</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>छिपा हुआ</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linux पर किसी आइटम को छिपाना उसके नाम की बात है (बिंदु से शुरू होना)। इसे बदलने के लिए आइटम का नाम बदलें।</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>प्रकार %1 के सभी</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>एकाधिक प्रकार</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>%1 में सभी</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>एकाधिक स्थान</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>गणना हो रही है…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>गुणधर्म केवल स्थानीय आइटम पर बदले जा सकते हैं।</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 फ़ाइल</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 फ़ाइलें</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(कोई एप्लिकेशन नहीं)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>निष्पादित करें</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>फ़ाइल को प्रोग्राम के रूप में चलाने की अनुमति दें</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>चुने गए किसी भी आइटम में प्रोग्राम के रूप में निष्पादन बदलने की अनुमति नहीं है।</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>चेक किया गया: स्वामी, समूह और अन्य जो फ़ाइल पढ़ सकते हैं, वे उसे चला भी सकेंगे। अनचेक किया गया: कोई भी उसे नहीं चला सकेगा।</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+आइटम की स्थितियाँ अलग-अलग हैं: जब तक आप चेक या अनचेक नहीं करते, कुछ नहीं बदलेगा।</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%2 में से %1 आइटम नहीं बदले जाएँगे (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>एकाधिक आइटम चुने गए: स्वामी, समूह और अन्य की अनुमतियाँ एक-एक आइटम करके संपादित होती हैं। नीचे का विकल्प चयन की सभी नियमित फ़ाइलों पर लागू होता है।</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>ऑब्जेक्ट का नाम:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>समूह या उपयोगकर्ता नाम:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (स्वामी)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (समूह)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>अन्य</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>संपादित करें…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>अनुमतियाँ बदलने के लिए, संपादित करें पर क्लिक करें।</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>इनके लिए अनुमतियाँ
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>अनुमति दें</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>अस्वीकार करें</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>ऊपर की अनुमतियाँ फ़ाइल सिस्टम की पहुँच बिट्स हैं (स्वामी, समूह और अन्य)। “अस्वीकार करें” का अर्थ है कि बिट सेट नहीं है।</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>पढ़ें</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>लिखें</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>फ़ोल्डर तक पहुँचें (निष्पादित करें)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>निष्पादित करें</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>स्वामी</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>समूह</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>अनुमतियाँ बदलें</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>“%1” की अनुमतियाँ %2 से %3 में बदलें?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>गुण</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>मान</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>शीर्षक</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>विषय</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>रेटिंग</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>टैग</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>टिप्पणियाँ</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>छवि</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>आयाम</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>चौड़ाई</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>ऊँचाई</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>क्षैतिज रिज़ॉल्यूशन</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>ऊर्ध्वाधर रिज़ॉल्यूशन</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>बिट डेप्थ</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>नाम</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>आइटम प्रकार</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>फ़ोल्डर पथ</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>बनाए जाने की तारीख़</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>संशोधन की तारीख़</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>एक्सेस की तारीख़</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>आकार</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>गुणधर्म</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>स्वामी</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>%1 के लिए अनुमतियाँ</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>गुणधर्म लागू हो रहे हैं</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>आइटम गिने जा रहे हैं…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>यदि आप रद्द करते हैं, तो जो पहले ही बदल चुका है वह बदला हुआ रहेगा: परिवर्तन पूर्ववत नहीं होते।</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 आइटम मिला</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 आइटम मिले</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 में से 1 आइटम</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%2 में से %1 आइटम</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>केवल-पढ़ने योग्य के रूप में सेट हो रहा है…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>केवल-पढ़ने योग्य सेटिंग हटाई जा रही है…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>संचालन रद्द किया गया</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>गुणधर्म विफलताओं के साथ लागू हुए</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>गुणधर्म लागू हो गए</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 आइटम बदला गया</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 आइटम बदले गए</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 विफलता</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 विफलताएँ</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 आइटम में यह गुणधर्म पहले से था।</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 आइटम में यह गुणधर्म पहले से था।</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 सिंबॉलिक लिंक जैसा था वैसा छोड़ दिया गया (लिंक का कभी अनुसरण नहीं किया जाता)।</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 सिंबॉलिक लिंक जैसे थे वैसे छोड़ दिए गए (लिंक का कभी अनुसरण नहीं किया जाता)।</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 फ़ोल्डर में प्रवेश नहीं किया गया (दूसरा माउंट पॉइंट या %2 स्तरों से अधिक गहरा)।</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 फ़ोल्डरों में प्रवेश नहीं किया गया (दूसरा माउंट पॉइंट या %2 स्तरों से अधिक गहरा)।</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>संचालन रद्द कर दिया गया। जो आइटम पहले ही संसाधित हो चुके हैं वे बदले हुए रहेंगे; परिवर्तन पूर्ववत नहीं होते।</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>कुछ आइटम बदले नहीं जा सके। बाकी बदले हुए रहेंगे; परिवर्तन पूर्ववत नहीं होते।</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… और %1 अन्य, जो सूचीबद्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… और %1 अन्य, जो सूचीबद्ध नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>विफलताएँ:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>जिन फ़ोल्डरों में प्रवेश नहीं किया गया:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>रद्द हो रहा है…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>दूसरा माउंट पॉइंट (प्रवेश नहीं किया गया)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>%1 स्तरों से अधिक गहरा (प्रवेश नहीं किया गया)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc माउंट नहीं है (सिंबॉलिक लिंक का अनुसरण किए बिना फ़ाइल बदलने के लिए यह आवश्यक है)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>फ़ाइल सिस्टम ने परिवर्तन स्वीकार किया, लेकिन उसे लागू नहीं किया (vfat, ntfs और कुछ FUSE माउंट में आम)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>फ़ोल्डर खोला नहीं जा सका: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>फ़ोल्डर पढ़ा नहीं जा सका: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>अनुमतियाँ बदली नहीं जा सकतीं (सिंबॉलिक लिंक)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>गुणधर्म परिवर्तनों की पुष्टि करें</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>केवल-पढ़ने योग्य सेट करें</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>केवल-पढ़ने योग्य हटाएँ</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>आपने ये गुणधर्म परिवर्तन करने का चयन किया है:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>क्या आप इस परिवर्तन को केवल इस फ़ोल्डर पर लागू करना चाहते हैं, या सभी उप-फ़ोल्डरों और फ़ाइलों पर भी?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>परिवर्तन केवल इस फ़ोल्डर पर लागू करें</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>परिवर्तन इस फ़ोल्डर, उप-फ़ोल्डरों और फ़ाइलों पर लागू करें</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>यहाँ &amp;कॉपी करें</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>यहाँ &amp;ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>यहाँ &amp;शॉर्टकट बनाएँ</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>र&amp;द्द करें</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>टैब बंद करें</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>अन्य टैब बंद करें</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>दाईं ओर के टैब बंद करें</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>टैब डुप्लिकेट करें</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>इसके साथ खोलें</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>बड़े आइकन</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>नया टैब</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>छोटा करें</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>बड़ा करें</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>पुनर्स्थापित करें</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>डेटा फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>डाउनलोड रद्द कर दिया गया।</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>इंटरनेट तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>डाउनलोड में बहुत अधिक समय लगा और उसे रोक दिया गया।</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>फ़ाइल %1 अब रिपॉज़िटरी में मौजूद नहीं है। रिपॉज़िटरी किसी तृतीय पक्ष की है और हो सकता है उसे बदल या हटा दिया गया हो।</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>%2 डाउनलोड करते समय सर्वर ने त्रुटि (%1) के साथ उत्तर दिया।</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>डाउनलोड का पता अनुमत सूची में नहीं है और उसे अस्वीकार कर दिया गया।</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>सर्वर ने डाउनलोड को किसी अन्य पते पर रीडायरेक्ट करने का प्रयास किया। सुरक्षा के लिए इसे अस्वीकार कर दिया गया।</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>फ़ाइल %1 अनुमत सीमा से बड़ी है और उसे अस्वीकार कर दिया गया।</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>फ़ाइल %1 मान्य आइकन (.ico) नहीं है और उसे अस्वीकार कर दिया गया।</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>फ़ाइल %1 इस प्रोग्राम में पिन किए गए सत्यापन (sha256) से मेल नहीं खाती और उसे अस्वीकार कर दिया गया।</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>आइकन आपके डेटा फ़ोल्डर में नहीं लिखे जा सके।</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>इस प्रोग्राम की आइकन सूची अमान्य है।</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>%1 में ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>%1 में कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>%1 में लिंक बनाएँ</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>आप फ़ोल्डर &quot;%1&quot; को स्वयं में या उसके किसी उप-फ़ोल्डर में न ले जा सकते हैं, न कॉपी कर सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>खींचें और छोड़ें</translation>
     </message>
 </context>
 </TS>

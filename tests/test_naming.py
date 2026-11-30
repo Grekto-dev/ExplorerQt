@@ -96,9 +96,9 @@ class Naming(unittest.TestCase):
     def test_no_other_file_manager_is_named(self):
         # "no-other-fm-names": the owner's rule, nothing in the UI, docs, code or catalogues names another file manager. The pattern is built from
         # pieces so this file does not contain the words; it needs a non-letter before ("mnemonic" and "SidePaneMode" are not hits) and no
-        # lower-case letter after.
+        # letter after (Unicode: Slovak "nemožno" is not a hit).
         names = ('ne' + 'mo', 'naut' + 'ilus', 'dol' + 'phin', 'thu' + 'nar')
-        pattern = re.compile(r'(?<![A-Za-z])(?:' + '|'.join(names) + r')(?![a-z])', re.I)
+        pattern = re.compile(r'(?<![^\W\d_])(?:' + '|'.join(names) + r')(?![^\W\d_])', re.I)   # any Unicode letter around is not a hit (Slovak "nemo"+"žno")
         offenders = []
         for rel in tracked():
             if rel == 'tests/test_naming.py':

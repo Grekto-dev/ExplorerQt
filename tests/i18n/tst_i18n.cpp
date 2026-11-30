@@ -339,24 +339,24 @@ QMessageBox* boxNamed(const QString& name) {
 // said and must say again, plus the English the new en catalogue gives and the Portuguese the source itself is.
 struct Rekeyed { const char* ctx; const char* source; const char* de; const char* en; };
 const Rekeyed kRekeyed[] = {
-    {"MainWindow", "&Itens ocultos", "&Versteckte Dateien anzeigen", "Hidden &items"},
+    {"MainWindow", "&Itens ocultos", "Ausgeblendete &Elemente", "Hidden &items"},
     {"MainWindow", "&Crescente", "&Aufsteigend", "&Ascending"},
-    {"MainWindow", "&Decrescente", "Absteigen&d", "&Descending"},
-    {"MainWindow", "&Nome", "&Nach Dateiname", "&Name"},
-    {"MainWindow", "Data de &modificação", "Nach &Änderungszeit", "Date &modified"},
-    {"MainWindow", "Data de c&riação", "Nach E&rstellungszeit", "Date c&reated"},
-    {"MainWindow", "Hora da e&xclusão", "&Nach Löschzeit", "Dele&tion time"},
-    {"MainWindow", "&Tipo", "Nach Datei&typ", "T&ype"},
-    {"MainWindow", "&Proprietário", "Nach &Besitzer", "&Owner"},
-    {"MainWindow", "&Grupo", "Nach &Gruppe", "&Group"},
-    {"MainWindow", "Pastas pr&imeiro", "&Ordner zuerst", "Folders &first"},
-    {"MainWindow", "&Ocultos por último", "Versteckte Dateien zuletzt", "Hidden &last"},
-    {"MainWindow", "Di&ferenciar maiúsculas e minúsculas", "Groß- /Kleinschreibung bea&chten", "Case-&sensitive"},
-    {"MainWindow", "Tam&anho", "Nach Datei&größe", "Si&ze"},
-    {"MainWindow", "Abrir no &Terminal", "&Terminal öffnen", "Open in &Terminal"},
-    {"MainWindow", "Mi&niaturas", "Vorschaubilder a&nzeigen", "Thumb&nails"},
-    {"MainWindow", "Miniaturas", "Vorschaubilder anzeigen", "Thumbnails"},
-    {"PCManFM::View", "Abrir em nova &guia", "Öffnen in neuem &Reiter", "Open in new ta&b"},
+    {"MainWindow", "&Decrescente", "&Absteigend", "&Descending"},
+    {"MainWindow", "&Nome", "&Name", "&Name"},
+    {"MainWindow", "Data de &modificação", "Änderungs&datum", "Date &modified"},
+    {"MainWindow", "Data de c&riação", "&Erstellungsdatum", "Date c&reated"},
+    {"MainWindow", "Hora da e&xclusão", "&Löschzeitpunkt", "Dele&tion time"},
+    {"MainWindow", "&Tipo", "&Typ", "T&ype"},
+    {"MainWindow", "&Proprietário", "&Besitzer", "&Owner"},
+    {"MainWindow", "&Grupo", "&Gruppe", "&Group"},
+    {"MainWindow", "Pastas pr&imeiro", "Ordner zu&erst", "Folders &first"},
+    {"MainWindow", "&Ocultos por último", "Ausgeblendete zu&letzt", "Hidden &last"},
+    {"MainWindow", "Di&ferenciar maiúsculas e minúsculas", "&Groß-/Kleinschreibung beachten", "Case-&sensitive"},
+    {"MainWindow", "Tam&anho", "Grö&ße", "Si&ze"},
+    {"MainWindow", "Abrir no &Terminal", "Im &Terminal öffnen", "Open in &Terminal"},
+    {"MainWindow", "Mi&niaturas", "&Miniaturansichten", "Thumb&nails"},
+    {"MainWindow", "Miniaturas", "Miniaturansichten", "Thumbnails"},
+    {"PCManFM::View", "Abrir em nova &guia", "In neuem Ta&b öffnen", "Open in new ta&b"},
     {"PCManFM::View", "Abrir em nova &janela", "In neuem &Fenster öffnen", "Open in new &window"},
     {"PCManFM::View", "Abrir no &Terminal", "Im Termina&l öffnen", "Open in Termina&l"},
 };
@@ -532,10 +532,10 @@ private Q_SLOTS:
         const Row rows[] = {
             {"actionAscending", "Crescente", "Ascending", "Aufsteigend"},
             {"actionDescending", "Decrescente", "Descending", "Absteigend"},
-            {"actionByFileName", "Nome", "Name", "Nach Dateiname"},
-            {"actionByMTime", "Data de modificação", "Date modified", "Nach Änderungszeit"},
-            {"actionShowHidden", "Itens ocultos", "Hidden items", "Versteckte Dateien anzeigen"},
-            {"actionShowThumbnails", "Miniaturas", "Thumbnails", "Vorschaubilder anzeigen"},
+            {"actionByFileName", "Nome", "Name", "Name"},
+            {"actionByMTime", "Data de modificação", "Date modified", "Änderungsdatum"},
+            {"actionShowHidden", "Itens ocultos", "Hidden items", "Ausgeblendete Elemente"},
+            {"actionShowThumbnails", "Miniaturas", "Thumbnails", "Miniaturansichten"},
             {"actionFolderFirst", "Pastas primeiro", "Folders first", "Ordner zuerst"},
         };
         const struct { const char* locale; int col; } langs[] = {{"pt_BR", 0}, {"en", 1}, {"de", 2}};
@@ -581,8 +581,8 @@ private Q_SLOTS:
             {"en_US.UTF-8", {"libfm.open=Open", "libfm.showhidden=Show Hidden", "libfm.output=Output", "qt.cancel=Cancel", "qt.yes=&Yes",
                              "app.ascending=Ascending", "app.sortbyname=Name", "app.show=Show", "app.recycling=Recycling"}},
             {"de_DE.UTF-8", {"libfm.open=Öffnen", "libfm.showhidden=Versteckte anzeigen", "libfm.output=Ausgabe", "qt.cancel=Abbrechen", "qt.yes=&Ja",
-                             "app.ascending=Aufsteigend", "app.sortbyname=Nach Dateiname",
-                             "app.show=Show", "app.recycling=Recycling"}},     // German where de has the string, English (not Portuguese) where it has not
+                             "app.ascending=Aufsteigend", "app.sortbyname=Name",
+                             "app.show=Einblenden", "app.recycling=Verschieben in den Papierkorb"}},     // w29: de has the app's own strings now (machine translation)
             // W7R-04: no app catalogue for the locale (fr has no pcmanfm-qt .qm in this prefix; sv_SE neither): the app's own strings in English, never
             // Portuguese (libfm-qt and Qt may still find their own fr catalogues in the SDK).
             {"fr_FR.UTF-8", {"app.ascending=Ascending", "app.sortbyname=Name",

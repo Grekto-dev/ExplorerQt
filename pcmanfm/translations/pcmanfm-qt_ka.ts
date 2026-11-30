@@ -903,7 +903,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>დამა&amp;ლულების ჩვენება</translation>
+        <translation>დამალული &amp;ელემენტები</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1043,57 +1043,57 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation>&amp;აღმავალი</translation>
+        <translation>&amp;ზრდადობით</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation>&amp;დაღმავალი</translation>
+        <translation>&amp;კლებადობით</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>&amp;ფაილის სახელით</translation>
+        <translation>&amp;სახელი</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>&amp;ცვლილების დროით</translation>
+        <translation>&amp;ცვლილების თარიღი</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>შექმნის დ&amp;როით</translation>
+        <translation>&amp;შექმნის თარიღი</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>&amp;წაშლის დროით</translation>
+        <translation>&amp;წაშლის დრო</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>ფაილის &amp;ტიპით</translation>
+        <translation>&amp;ტიპი</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>მფლ&amp;ოფელით</translation>
+        <translation>&amp;მფლობელი</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>ჯ&amp;გუფით</translation>
+        <translation>&amp;ჯგუფი</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>ჯერ სა&amp;ქაღალდეები</translation>
+        <translation>საქაღალდეები &amp;პირველად</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>დამალულები &amp;ბოლოში</translation>
+        <translation>დამალულები &amp;ბოლოს</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1128,12 +1128,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>რეგისტრ&amp;ზე დამოკიდებული</translation>
+        <translation>რეგისტრის &amp;გათვალისწინებით</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>ფაილი&amp;ს ზომით</translation>
+        <translation>&amp;ზომა</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1208,12 +1208,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>მი&amp;ნიატურების ჩვენება</translation>
+        <translation>&amp;მინიატურები</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>მინიატურების ჩვენება</translation>
+        <translation>მინიატურები</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1430,7 +1430,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>&amp;ტერმინალის გახსნა</translation>
+        <translation>&amp;ტერმინალში გახსნა</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1507,6 +1507,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>ხელსაწყოთა მთავარი ზოლი</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>ჩვენება</translation>
     </message>
 </context>
 <context>
@@ -1609,6 +1613,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>ტერმინალის ემულატორი დაყენებული არაა.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>ჩამოტვირთულმა Windows-ის ხატულებმა შემოწმება ვერ გაიარა და წაიშალა. გამოიყენება Fluent თემა.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows-ის ხატულების გამოყენება</translation>
     </message>
 </context>
 <context>
@@ -1888,6 +1900,202 @@ They might be useful if those folders are created again.</source>
         <translation>გნებავთ წაშალოთ პარამეტრები არარსებული საქაღალდეებისთვის?
 ისინი, შეიძლება, გამოგადგეთ, თუ საქაღალდეებს თავიდან შექმნით.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>ZIP ფაილის შექმნა ვერ მოხერხდა</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>პროგრამა zip ვერ მოიძებნა.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>აირჩიეთ ლოკალური ელემენტები ერთი საქაღალდიდან.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>ერთ-ერთი მონიშნული სახელის წარმოდგენა ლოკალურ პროცესში შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>მისამართზე %1 ელემენტი უკვე არსებობს.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>დროებითი ფაილის შექმნა %1-ში ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>პროგრამა zip დასრულდა ფაილის შექმნის გარეშე.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>%1-ის ჩაწერა არსებული ელემენტის ჩანაცვლების გარეშე ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>ძიება: %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>ნაგვის ურნაში გადატანა</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>წაშლა</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>უკან</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>წინ</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>ერთი დონით ზემოთ</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>განახლება</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>ეს საქაღალდე</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>ამ საქაღალდეში ფაილების გაფილტვრა</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>ლოკალური ფილტრი სახელით ამ საქაღალდეში. რეკურსიული ძიებისთვის გამოიყენეთ „ფაილების პოვნა“ დამატებით მენიუში.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>ახალი</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>ამოჭრა</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>კოპირება</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>ჩასმა</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>გადარქმევა</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>გაზიარება</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>გაზიარება (ამ ვერსიაში მიუწვდომელია)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>დახარისხება</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>ხედი</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>დამატებითი მენიუ</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>შეკუმშვა ZIP ფაილად</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>სწრაფ წვდომაზე მიმაგრება</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>რჩეულებში დამატება</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>ფაილების რჩეულები ჯერ მიუწვდომელია.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>გზის კოპირება</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>ყველას მონიშვნა</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>მონიშვნის მოხსნა</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>მონიშვნის ინვერსია</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>თვისებები</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>პარამეტრები</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>დეტალები</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>დეტალების პანელის ჩვენება ან დამალვა.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>მისამართების ზოლი</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>ძალიან დიდი ხატულები</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>დიდი ხატულები</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>საშუალო ხატულები</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>პატარა ხატულები</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>სია</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>ფილები</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>შინაარსი</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>მეტის ნახვა</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1920,6 +2128,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>მომხმარებლის აღწერილი სიის გახსნა</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>ავტომატური მიმაგრება და მედიის ავტომატური გაშვება რჩება სისტემის პასუხისმგებლობად და არა ამ აპლიკაციისა.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>„დიახ“-ის გამოყენება ნაგულისხმევ ღილაკად წაშლის დადასტურებებში</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>გამორთულია (უსაფრთხო ნაგულისხმევი): საწყისი ფოკუსი და Enter ღილაკი „არა“-ზეა. ჩართულია: ისინი „დიახ“-ზეა, როგორც Windows-ში. Esc, X და Alt+F4 ყოველთვის „არა“-ს პასუხობენ.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>ხატულების თემა:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>მთავარი</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>ეს საქაღალდე</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>რას ხსნის ღილაკი +, Ctrl+T და ორმაგი დაწკაპუნება ჩანართების ზოლზე: მთავარ გვერდს ან მიმდინარე ჩანართის საქაღალდეს. Alt+Home ყოველთვის მთავარს ხსნის.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>ახალი ჩანართების გახსნა აქ:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>თემა:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>სისტემის პარამეტრის გამოყენება</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>ღია</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>მუქი</translation>
     </message>
 </context>
 <context>
@@ -1995,6 +2251,14 @@ They might be useful if those folders are created again.</source>
             <numerusform>მონიშნულია %n ელემენტი</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>ეს კომპიუტერი</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>მთავარი</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2014,18 +2278,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>გახსნა ახალ &amp;ჩანართში</translation>
+        <translation>გახსნა ახალ ჩან&amp;ართში</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>გახსნა &amp;ახალ ფანჯარაში</translation>
+        <translation>გახსნა ახალ &amp;ფანჯარაში</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>ტერმინა&amp;ლში გახსნა</translation>
+        <translation>გახსნა ტერმინა&amp;ლში</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2630,6 +2894,4740 @@ lxsudo dbus-run-session --%s</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>ადმინისტრატორის სახელით გახსნა შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>ფაილური სისტემის ძირი</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>ეს კომპიუტერი</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>გასუფთავება</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>ფილტრის გასუფთავება</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>ამოჭრა</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>კოპირება</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>გადარქმევა</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>წაშლა</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>დამალული მშობელი საქაღალდეები</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>გზის ბოლომდე გადახვევა</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>მალსახმობის შექმნა</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>მალსახმობის შექმნა ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>სამუშაო მაგიდა (მალსახმობის შექმნა)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>დოკუმენტები</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>შეკუმშული საქაღალდე</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 — მალსახმობი</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;გახსნა</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>გახსნა &amp;პროგრამით</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>გახსნა ახალ ჩან&amp;ართში</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>გახსნა ახალ &amp;ფანჯარაში</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>გახსნა ტერმინა&amp;ლში</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>&amp;ყველაფრის ამოღება…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>&amp;აქ ამოღება</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>ა&amp;მოჭრა</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;კოპირება</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;ჩასმა</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;წაშლა</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;აღდგენა</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>გადა&amp;რქმევა</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;თვისებები</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;ახალი</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;სწრაფი წვდომიდან მოხსნა</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>&amp;სწრაფ წვდომაზე მიმაგრება</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>&amp;რედაქტირება ტექსტურ რედაქტორში</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>იხსნება ნაგულისხმევ ტექსტურ რედაქტორში: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>კოპირება &amp;გზის სახით</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;გაგზავნა</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;მალსახმობის შექმნა</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;დახარისხება</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>დამალული ფაილებისა და საქაღალდეების &amp;ჩვენება</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>&amp;ყველას მონიშვნა</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;ხედი</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;განახლება</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>მალსახმობი</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ფაილი</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 ფაილი</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>აირჩიეთ ერთი ფაილი მეტი ინფორმაციის მისაღებად და მისი ღრუბლოვანი შინაარსის გასაზიარებლად.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>მონიშნულია ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ნაგვის ურნა</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>ქსელი</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>ფაილის მდებარეობა</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>ცვლილების თარიღი</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>ტიპი</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ფაილების საქაღალდე</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>ზომა</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>დაკავებული ადგილი</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>თავისუფალი ადგილი</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>საერთო ზომა</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>ფაილური სისტემა</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>გაზიარება</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>დეტალები</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>თვისებები</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>გაზიარება (ამ ვერსიაში მიუწვდომელია)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>განზომილებები</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>დიახ</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>არა</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>ჩანაწერი: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] ველი «პროგრამა» shell-სკრიპტია (/bin/sh -c): ის განიმარტება და არა უბრალოდ სრულდება.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] «%1» იღებს ჩაშენებულ კოდს (-c, -e...) და განმარტავს მას სკრიპტად.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Shell-სკრიპტი:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>პროგრამა: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>არგუმენტები (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ არგუმენტს %1 აქვს %2 სიმბოლო (გრძელი ხაზი): სრულად ნაჩვენებია ქვემოთ</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>სამუშაო საქაღალდე: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(ნაჩვენები საქაღალდე)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+ტერმინალში: %1   დასრულების ლოდინი: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>გამოჩნდება: %1 · მენიუები: %2%3 · მონიშვნა: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>ყველა ტიპი</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>კლასიკური</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, თანამედროვე</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>თანამედროვე</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>მხოლოდ ამისთვის: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>არასოდეს ამისთვის: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>ეკვივალენტური ბრძანების ხაზი: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>მთავარი</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt დამოუკიდებელი პროექტია, არ არის დაკავშირებული Microsoft-თან და არ არის მის მიერ დაფინანსებული ან დამტკიცებული. „Windows“ და „Explorer“ Microsoft Corporation-ის სავაჭრო ნიშნებია და აქ მოხსენიებულია მხოლოდ იმის საჩვენებლად, რომელი იერსახის მიბაძვას ცდილობს ეს პროგრამა.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>ის არ რეგისტრირდება საქაღალდეების ნაგულისხმევ დამმუშავებლად, არ აყენებს სერვისებს და არ იწყება თქვენს სესიასთან ერთად.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>ვერსია</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (გამოიყენება)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>პროექტის გვერდი</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>ორიგინალური პროექტი</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>ბიბლიოთეკა</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows-ის ხატულები</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows-ის ხატულები ExplorerQt-ის ნაწილი არ არის და არც ერთ პაკეტში არ შედის. პარამეტრებში თემა „Windows“ მათ მხოლოდ თქვენს კომპიუტერზე და მხოლოდ თქვენ მიერ დადასტურებული შეტყობინების შემდეგ ჩამოტვირთავს (დაახლოებით 40 .ico ფაილი მესამე მხარის რეპოზიტორიიდან). ამ თემაში ყველაფერი, რაც არ ჩამოიტვირთა, იხატება პროექტის საკუთარი ხატულებით, რომლებიც ხელით არის შექმნილი Windows-იდან არაფრის კოპირების გარეშე; ნაგულისხმევი თემა მხოლოდ Fluent-ის ხატულებს იყენებს.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>საიდან არის ეს კოდი</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt არის PCManFM-Qt %1-ის წარმოებული (fork), LXQt-ის პროექტის ფაილების მმართველისა, და libfm-qt-ს ბიბლიოთეკად იყენებს. PCManFM-Qt შექმნა Hong Jen Yee-მ (PCMan) და მას LXQt-ის გუნდი ინახავს; მასში არის კოდი tsujan-ის, Alf Gaida-ს, Luís Pereira-ს, Jerome Leclanche-ის, Palo Kisa-ს და მრავალი სხვა ადამიანისგან: git-ის ისტორია ბაზამდე %2 განსხვავებულ ავტორის სახელს აფიქსირებს (იხილეთ ასევე ფაილი AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>რამდენი შეიცვალა (გაზომილი)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>აპლიკაციის კოდში (pcmanfm/-ის .cpp, .h და .ui ფაილები; ხელსაწყო tools/origin_stats.py, git blame -w -M -C, გაზომილია კომიტზე %1, ბაზად PCManFM-Qt %3-ის კომიტით %2): დღეს ეს არის %4 ხაზი %5 ფაილში. მათგან %6 % ახალია, ხოლო %7 % ჯერ კიდევ PCManFM-Qt-იდან მოდის. მეორე მხრიდან, PCManFM-Qt-ის ბაზაში არსებული %9 ხაზიდან %8 % ჯერ კიდევ კოდშია.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>იმაში, რაც რეალურად კომპილირდება (%1 ფაილი, %2 ხაზი), ხაზების %3 % ახალია. არის %4 ახალი ფაილი, %5 PCManFM-Qt-ის ფაილი, გადაწერილი ნახევარზე მეტად, %6 წაშლილი და %7 შეუხებელი. ასევე არის %8 სატესტო ფაილი (%9 ხაზი) და %10 CTest ჩანაწერი; PCManFM-Qt-ს ავტომატური ტესტები არ ჰქონდა.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>მოკლედ: ExplorerQt-მა გაცილებით მეტი კოდი დაამატა, ვიდრე გადაწერა. მეთოდი და ზუსტი რიცხვები docs/ORIGIN.md-შია.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 ან უფრო ახალი, ვერსია 2.4.0) გამოიყენება ბიბლიოთეკად, აგებული %1 ლოკალური პატჩით (+%2 −%3 ხაზი):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: არასავალდებულო პროგრესის ფანჯარა, რათა ExplorerQt-ს საკუთარი კოპირების ფანჯრის ჩვენება შეეძლოს.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: კოოპერაციული პაუზა ლოკალური ფაილის კოპირებისას.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: მონაცემთა უსაფრთხოება ფაილურ ოპერაციებში (კოპირება დროებითი ფაილით, არაფერი იშლება, რაც ჩვენი არ არის, შეცდომები ნაჩვენებია).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: გვერდითა პანელი აღარ ჭედავს გაშვებისას, როცა ნაგვის ურნა არ პასუხობს.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: ბიბლიოთეკის მონაცემთა ფაილები მოიძებნება თვით .so ფაილიდან, ამიტომ პაკეტის გადატანა შესაძლებელია.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>ასევე გამოიყენება</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) ინტერფეისის საფუძველია. ნაგულისხმევი თემა იყენებს Fluent System Icons-ს (MIT, Copyright Microsoft), ხოლო პროგრამა ჩაშენებულად შეიცავს შრიფტ Selawik-ს (SIL OFL 1.1, Microsoft). გვერდები: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>ორიგინალური პროექტი:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>ბიბლიოთეკა:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt არის თავისუფალი პროგრამული უზრუნველყოფა: შეგიძლიათ გაავრცელოთ და შეცვალოთ იგი GNU-ს ზოგადი საჯარო ლიცენზიის (GPL) პირობებით, როგორც ის გამოქვეყნებულია Free Software Foundation-ის მიერ, ვერსია 2 ან, თქვენი არჩევით, ნებისმიერი უფრო ახალი ვერსია (GPL-2.0-or-later), PCManFM-Qt-ის მსგავსად. ტექსტი არის ფაილში LICENSE და მისამართზე %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>ეს პროგრამა ვრცელდება იმ იმედით, რომ სასარგებლო იქნება, მაგრამ ყოველგვარი გარანტიის გარეშე; მათ შორის მიუთითებელი გარანტიის გარეშეც, რომელიც შეეხება გაყიდვადობას ან კონკრეტული მიზნისთვისვარგისიანობას.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>კომპონენტები</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>ბაზისური კოდი</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>ბიბლიოთეკა, ლოკალური პატჩებით</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>ბიბლიოთეკა, დინამიკურად დაკავშირებული</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>ნაგულისხმევი თემის ხატულები</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>ჩაშენებული შრიფტი</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>მოყვება პაკეტის Qt-ს</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>სრული ტექსტები და მესამე მხარის შეტყობინებები არის THIRD_PARTY_NOTICES.md-ში (პაკეტში, /usr/share/doc/explorerqt/-ში).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>სავაჭრო ნიშნები</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe და Fluent Microsoft Corporation-ის სავაჭრო ნიშნები ან სახელებია და მას ეკუთვნის. ExplorerQt დამოუკიდებელია და Microsoft-თან კავშირი არ აქვს.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>ExplorerQt-ის შესახებ</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt-ის ხატულა</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>ვერსია %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>ვერსია %1 (კომიტი %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>მშობლიური ფაილების მმართველი Linux-ისთვის Windows 11-ის ფაილების მკვლევარის ინტერფეისით, აგებული Qt Widgets-ით.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>შესახებ</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>წარმოშობა და მადლობები</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>ლიცენზიები</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>აპები</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>არც ერთი დაყენებული აპი არ აცხადებს ამ ტიპის ფაილის მხარდაჭერას.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>მეტი აპის ჩვენება</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>აირჩიეთ აპი ამ კომპიუტერზე</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>ყოველთვის</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>ნაგულისხმევად დაყენება</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>მხოლოდ ერთხელ</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>აირჩიეთ ნაგულისხმევი აპი ამ ტიპის ფაილისთვის</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>აირჩიეთ ნაგულისხმევი აპი %1 ფაილებისთვის</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>აირჩიეთ აპი ამ ფაილების გასახსნელად</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>აირჩიეთ აპი ამ ფაილის გასახსნელად</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>აირჩიეთ აპი ამ %1 ფაილის გასახსნელად</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>აირჩიეთ აპი</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>ნაგულისხმევი აპის დაყენება ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>აირჩიეთ ნაგულისხმევი აპი %1 ფაილებისთვის</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>ეს ფაილი ზოგადი ტიპისაა (%1): ნაგულისხმევი აპის არჩევა ამ ტიპის ყველა ფაილის აპს შეცვლიდა. გამოიყენეთ „მხოლოდ ერთხელ“.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>ეხება ტიპის %1 ყველა ფაილს</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>ლოკალური დისკი</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>მოსახსნელი დისკი</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD დისკამძრავი</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>ქსელური დისკი</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>გათიშული ქსელური დისკი</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>თავისუფალია %1, სულ %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>ფაილური სისტემა</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>დისკი აღარ არის ხელმისაწვდომი.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>ფაილების ჩანაცვლება ან გამოტოვება</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>დანიშნულების ადგილას უკვე არის ფაილი სახელით „%1“</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>ფაილის ჩანაცვლება დანიშნულების ადგილას</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>ამ ფაილის გამოტოვება</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>ორივე ფაილის ინფორმაციის შედარება</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>არის სულ მცირე %1 ფაილი იგივე სახელით</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>იგივე სახელების მქონე ფაილები, სულ მცირე: %1</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>დანიშნულების ადგილას არის %1 ფაილი იგივე სახელით</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>იგივე სახელების მქონე ფაილები დანიშნულების ადგილას: %1</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>ფაილების ჩანაცვლება დანიშნულების ადგილას</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>ამ ფაილების გამოტოვება</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>თითოეულ ფაილზე თავად გადავწყვეტ</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>ტიპი: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>ზომა: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>ცვლილების თარიღი: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>ხელახლა ცდა</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>გამოტოვება</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>ნაკლები დეტალი</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>წყარო საქაღალდეები: %1</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>დანიშნულების საქაღალდეები: %1</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 ფაილის კონფლიქტი</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>ფაილების კონფლიქტები სულ: %1</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>რომელი ფაილების შენარჩუნება გსურთ?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>თუ ორივე ვერსიას აირჩევთ, დაკოპირებული ფაილის სახელს რიცხვი დაემატება.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>ფაილები აქედან</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>უკვე არსებული ფაილები აქ</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>ფაილები აქედან: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>ფაილები, რომლებიც უკვე არის აქ: %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>ფაილების კონფლიქტების სია</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>ერთნაირი თარიღისა და ზომის ფაილების გამოტოვება: %1</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>გაგრძელება</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>შექმნის თარიღი: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>ცარიელი საქაღალდე</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>ელემენტის ტიპი: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>ტიპი: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>განზომილებები: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>ზომა: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>ცვლილების თარიღი: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>საქაღალდეები: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>ფაილები: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>დახურვა</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>საქაღალდის პარამეტრები</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>ზოგადი</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>ხედი</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>ძებნა</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>გამოყენება</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>ნაგულისხმევის აღდგენა</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>ფაილების მკვლევარის გახსნა აქ:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>ფაილების მკვლევარის გახსნა აქ</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>საწყისი საქაღალდე</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Windows-ის „მთავარი“ და „ეს კომპიუტერი“ გვერდები ამ აპლიკაციაში გაშვების პარამეტრები არ არის.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>საქაღალდეების დათვალიერება</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>ყოველი საქაღალდის გახსნა იმავე ფანჯარაში</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>ყოველი საქაღალდის გახსნა საკუთარ ფანჯარაში</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>სიაში საქაღალდის ელემენტის გახსნისას. მისამართების ზოლი, გვერდითა ზოლი, „გახსნა ახალ ჩანართში“ და კონტექსტური მენიუს „გახსნა“ ამ პარამეტრს არ მიჰყვება.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>ელემენტებზე დაწკაპუნება</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>ერთი დაწკაპუნება ელემენტის გასახსნელად</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>მაჩვენებლის მიტანისას მონიშვნის დაყოვნება პარამეტრებში დგინდება.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>ხატულების სათაურების ხაზგასმა მაჩვენებლის მიტანისას</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>მაჩვენებლის მიტანისას მონიშვნის კონფიგურაცია შესაძლებელია, მაგრამ სათაურების ხაზგასმა არ არის მხარდაჭერილი.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>ორმაგი დაწკაპუნება ელემენტის გასახსნელად</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>კონფიდენციალურობა</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>ხშირად გამოყენებული საქაღალდეების ჩვენება</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>ანგარიშზე დაფუძნებული რეკომენდაციების ჩვენება</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive-ისა და Microsoft-ის ანგარიშის რეკომენდაციები ხელმისაწვდომი არ არის.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>ბოლო ფაილებისა და ძიებების გასუფთავება</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>გასუფთავება</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>ასუფთავებს აპლიკაციის ბოლო ფაილებსა და ძიებებს. გასუფთავება დასტურდება „გამოყენება“-ზე ან „კარგი“-ზე დაწკაპუნებისას; ის სისტემის ისტორიაზე არ მოქმედებს.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>ელემენტების რაოდენობისა და თავისუფალი ადგილის ჩვენება სტატუსის ზოლში</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>სტატუსის ზოლის ცენტრში აჩვენებს საქაღალდეში ელემენტების რაოდენობას და იმ დისკის თავისუფალ ადგილს, რომელზეც ის არის (მაგალითად, „9 ელემენტი, თავისუფალია 52,5 GB“). გამორთვისას ზოლი აჩვენებს მხოლოდ ელემენტების რაოდენობას, მარცხნივ. ვირტუალური საქაღალდეები, მაგალითად „ეს კომპიუტერი“, თავისუფალ ადგილს არ აჩვენებს.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>კლასიკური კონტექსტური მენიუების გამოყენება
+(Windows 10-ის სტილი)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>მორგება…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>კონტექსტური მენიუს მორგება…
+გადააწყვეთ, დაამატეთ ჩანაწერები და ქვეჩანაწერები საკუთარი ბრძანებებით, გაიტანეთ და შემოიტანეთ.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>კონტექსტური მენიუს მორგება</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>მარჯვენა დაწკაპუნებისას პირდაპირ კლასიკურ მენიუს ხსნის Windows 11-ის მენიუს ნაცვლად. ვრცელდება ყველა ღია ფანჯარაზე.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>საქაღალდეების ხედები</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>საქაღალდეებზე გამოყენება</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>საქაღალდეების გადატვირთვა</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>დამატებითი პარამეტრები:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>ფაილები და საქაღალდეები</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>დაშიფრული ან შეკუმშული NTFS ფაილების ფერადად ჩვენება</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>ეს პარამეტრი დამოკიდებულია Windows NTFS-ის ინტეგრაციაზე.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>სინქრონიზაციის პროვაიდერის შეტყობინებების ჩვენება</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive და Windows-ის სხვა ღრუბლოვანი პროვაიდერები ინტეგრირებული არ არის.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>დაცული ოპერაციული სისტემის ფაილების დამალვა</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windows-ის სისტემური ფაილების დაცვა აქ კონფიგურირებული არ არის.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>დამალული ფაილები და საქაღალდეები</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>დამალული ფაილებისა და საქაღალდეების ჩვენება</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>დამალული ფაილებისა და საქაღალდეების არ ჩვენება</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>ადგენს ნაგულისხმევს საქაღალდეებისთვის, რომლებსაც მორგებული ხედი არ აქვთ.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>ყოველთვის ხატულების ჩვენება, არასოდეს მინიატურების</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>წინა საქაღალდეების ფანჯრების აღდგენა სისტემაში შესვლისას</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>აპლიკაცია სისტემაში შესვლას არ აკონტროლებს; საკუთარი ჩანართების ხელახლა გახსნა პარამეტრია პარამეტრებში.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Windows-ის ბიბლიოთეკების ჩვენება</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows-ის ბიბლიოთეკები ხელმისაწვდომი არ არის.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>როგორ ვიძიოთ</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>ზოლში არსებული ველი ფილტრავს მხოლოდ სახელით მიმდინარე საქაღალდეში. ცალკე ძიებისთვის გამოიყენეთ „ფაილების პოვნა“ (Ctrl+F).</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Windows Search-ის ინდექსის გამოყენება</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>აპლიკაცია არც Windows Search-ს იყენებს და არც Windows-ის ინდექსატორს.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>ფაილების ძიებისას (ინდექსის გარეშე)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>ქვესაქაღალდეებშიც ძიება</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>დამალული ფაილებისა და საქაღალდეების ჩართვა</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>ძიება შეკუმშულ ფაილებში (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>ძიება შეკუმშული ფაილების შიგნით არ კითხულობს.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>ძიება Cortana-სა და OneDrive-ით</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>ძიება არ იყენებს Cortana-ს, OneDrive-ს ან ღრუბლოვანი ანგარიშის სერვისებს.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>მოლოდინში</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>პარამეტრების შენახვა ვერ მოხერხდა. ცვლილებები ვრცელდება მხოლოდ ამ სესიაზე; შეამოწმეთ კონფიგურაციის საქაღალდის უფლებები და სცადეთ „გამოყენება“ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>ხატულების თემა:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>ხატულების თემა</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>უბრუნდება Fluent თემას და შლის ჩამოტვირთულ Windows-ის ხატულებს.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>პარამეტრები</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>აპის პარამეტრები</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>ქცევა, ჩვენება, მომხმარებლის ინტერფეისი, მინიატურები, ხმის სიძლიერე და აპის სხვა დამატებითი პარამეტრები.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>პარამეტრების გახსნა…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>ხსნის პარამეტრების ფანჯარას ამის ზემოთ. აქ შეტანილი ცვლილებები მოლოდინში რჩება „გამოყენებამდე“ ან „კარგამდე“.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>ბოლოს გამოყენებული ფაილების ჩვენება</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>ახალი ჩანართების გახსნა აქ:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>ახალი ჩანართების გახსნა აქ</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>მთავარი</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>ეს საქაღალდე</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>რას ხსნის ღილაკი +, Ctrl+T და ორმაგი დაწკაპუნება ჩანართების ზოლზე: მთავარ გვერდს ან მიმდინარე ჩანართის საქაღალდეს. Alt+Home ყოველთვის მთავარს ხსნის.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>მიმდინარე ხედის გამოყენება ყველა საქაღალდისთვის და თითოეული საქაღალდისთვის დამახსოვრებული ხედისა და დალაგების დავიწყება. შენახულ სვეტებს არ შლის.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>აღადგენს ნაგულისხმევ ხედს და ივიწყებს თითოეული საქაღალდისთვის დამახსოვრებულ ხედსა და დალაგებას.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>თითოეული საქაღალდის ხედის პარამეტრების დამახსოვრება</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>ჩართულია: თითოეულ საქაღალდეში არჩეული ხედი (ხატულები, სია, დეტალები…) და დალაგება ბრუნდება მისი ხელახლა გახსნისას.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>ახალი საქაღალდე</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>ახალი ტექსტური დოკუმენტი</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ფაილების საქაღალდე</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;დიახ</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;არა</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>გადარქმევა</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>თუ ფაილის სახელის გაფართოებას შეცვლით, ფაილი შესაძლოა გამოუსადეგარი გახდეს.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>დარწმუნებული ხართ, რომ გსურთ მისი შეცვლა?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>საქაღალდის გადარქმევა</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>ფაილის გადარქმევა</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>გსურთ „%1“-ის გადარქმევა „%2“-ად?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>ამ ადგილას უკვე არის საქაღალდე იგივე სახელით.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>ამ ადგილას უკვე არის ფაილი იგივე სახელით.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>საქაღალდის ჩანაცვლების დადასტურება</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>ამ დანიშნულების ადგილას უკვე არის საქაღალდე სახელით „%1“.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>თუ რომელიმე ფაილს იგივე სახელი აქვს, გკითხავთ, გსურთ თუ არა მათი ჩანაცვლება.
+
+მაინც გსურთ ამ საქაღალდის შერწყმა</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>შექმნის თარიღი: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>ამასთან?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;ხელახლა ცდა</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>საქაღალდე გამოიყენება</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>ფაილი გამოიყენება</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>მოქმედების დასრულება შეუძლებელია, რადგან საქაღალდე ან მასში არსებული ფაილი ღიაა სხვა პროგრამაში.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>დახურეთ საქაღალდე ან ფაილი და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>მოქმედების დასრულება შეუძლებელია, რადგან ფაილი ღიაა სხვა პროგრამაში.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>მოქმედების დასრულება შეუძლებელია, რადგან ფაილი ღიაა პროგრამაში %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>დახურეთ ფაილი და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>ტიპი: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>ზომა: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>ცვლილების თარიღი: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>დანიშნულების საქაღალდეზე წვდომა უარყოფილია</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>საქაღალდეზე წვდომა უარყოფილია</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>ფაილზე წვდომა უარყოფილია</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>ამ მოქმედების შესასრულებლად გჭირდებათ ნებართვა</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>ფაილის სახელი ძალიან გრძელია.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>ელემენტი ვერ მოიძებნა. შეამოწმეთ ელემენტის მდებარეობა და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>დისკზე არ არის საკმარისი ადგილი ამ ოპერაციის დასასრულებლად.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>ოპერაციის დასრულება ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>ახალი</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>ფაილის სახელი ვერ შეიცავს ქვემოთ ჩამოთვლილ სიმბოლოებიდან ვერცერთს:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>ახალი %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>ყველა ელემენტი ვერ გადაერქვა (%1 %2-დან).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>გადარქმევა ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>და კიდევ %1</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>არ იყო ცდა: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>უკვე გადარქმეული ელემენტები ახალ სახელებს ინარჩუნებენ.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>გადაცემის სიჩქარის გრაფიკი</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>დაპაუზებულია</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>სიჩქარე: გამოითვლება…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>კოპირება</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>გადატანა</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>ბმულების შექმნა აქ:</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>ნაგვის ურნაში გადატანა</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>წაშლა</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>აღდგენა</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>ატრიბუტების შეცვლა</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>ელემენტების აღმოჩენა</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>დასრულებულია 0 %</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>მეტი დეტალი</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>პაუზა</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>ოპერაციის დაპაუზება</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>ნაკლები დეტალი</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>ნაგვის ურნაში გადასატანად</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>წასაშლელად</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>მზადება: %1, %2-დან</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2, %3-დან %4-ში</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2, %3-დან</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>სახელი: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>დარჩენილი დრო:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>დარჩენილი ელემენტები: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>დარჩენილი ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>დასრულებულია %1 %</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>გაუქმება — %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>დაპაუზებულია — %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>პაუზა — %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>პაუზა…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>გაგრძელება</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>ოპერაციის გაგრძელება</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>შეცდომა</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>ოპერაციის დასრულება ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>ფაილი გამოიყენება</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>მოქმედების დასრულება შეუძლებელია, რადგან ფაილი ღიაა სხვა პროგრამაში.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>დახურეთ ფაილი და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>გჭირდებათ ნებართვა</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>ამ მოქმედების შესასრულებლად გჭირდებათ ნებართვა.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>სიჩქარე: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>სიჩქარე: %1 ელემენტი/წმ</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>სიჩქარე: %1 ელემენტი/წმ</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 წმ</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 წმ</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 წთ</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 წთ</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 სთ</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 სთ</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 და %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>დარჩენილი დრო: გამოითვლება…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>დარჩენილი დრო: დაახლოებით %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>იტვირთება…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>დამატებითი საქაღალდეები ჩამოთვლილი არ არის (ლიმიტი %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>საქაღალდის გახსნა ვერ მოხერხდა</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>საქაღალდემ არ უპასუხა (დრო ამოიწურა)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>მთავარი</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>ეს კომპიუტერი</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>სამუშაო მაგიდა</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>დოკუმენტები</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>სურათები</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>მუსიკა</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>ვიდეოები</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>ქსელი</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ნაგვის ურნა</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>ადგილები</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>მოწყობილობები და დისკები</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>ქსელური მდებარეობები</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;გახსნა</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>გახსნა ახალ &amp;ჩანართში</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>გახსნა ახალ &amp;ფანჯარაში</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;სწრაფი წვდომიდან მოხსნა</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;სწრაფ წვდომაზე მიმაგრება</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;გათიშვა</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;გამოღება</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;თვისებები</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;ხედი</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;დახარისხება</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>ზრდადობით</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>კლებადობით</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;დაჯგუფება</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>ტიპი</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(არცერთი)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;განახლება</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;ჩასმა</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>ქსელური &amp;მდებარეობის დამატება</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>ეს საქაღალდე ცარიელია.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>არცერთი ელემენტი არ შეესაბამება თქვენს ძიებას.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>ძალიან დიდი ხატულები</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>დიდი ხატულები</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>საშუალო ხატულები</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>პატარა ხატულები</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>სია</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>დეტალები</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>ფილები</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>შინაარსი</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>სახელი</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>საერთო ზომა</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>თავისუფალი ადგილი</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>სახელი</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>ცვლილების თარიღი</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>შექმნის თარიღი</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>წაშლის თარიღი</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>ზომა</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>ტიპი</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>მფლობელი</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>ჯგუფი</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>ზრდადობით</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>კლებადობით</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>საქაღალდეები პირველად</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>დამალულები ბოლოს</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>რეგისტრის გათვალისწინებით</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>დეტალების პანელი</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>საქაღალდის წაშლა</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>ფაილის წაშლა</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>დარწმუნებული ხართ, რომ გსურთ ამ საქაღალდის ნაგვის ურნაში გადატანა?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>დარწმუნებული ხართ, რომ გსურთ ამ ფაილის ნაგვის ურნაში გადატანა?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>დარწმუნებული ხართ, რომ გსურთ ამ საქაღალდის სამუდამოდ წაშლა?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>დარწმუნებული ხართ, რომ გსურთ ამ ფაილის სამუდამოდ წაშლა?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>შექმნის თარიღი: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>ცვლილების თარიღი: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>ტიპი: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>ზომა: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>ორიგინალური მდებარეობა:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>რამდენიმე ელემენტის წაშლა</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>დარწმუნებული ხართ, რომ გსურთ ამ ელემენტების (%1) ნაგვის ურნაში გადატანა?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>დარწმუნებული ხართ, რომ გსურთ ამ ელემენტების (%1) სამუდამოდ წაშლა?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>დარწმუნებული ხართ, რომ გსურთ ნაგვის ურნის ყველა ელემენტის სამუდამოდ წაშლა?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;დიახ</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;არა</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>ვერ დადასტურდა, რომ ეს საქაღალდე შეიძლება ნაგვის ურნაში გადავიდეს. დარწმუნებული ხართ, რომ გსურთ მისი სამუდამოდ წაშლა?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>ვერ დადასტურდა, რომ ეს ფაილი შეიძლება ნაგვის ურნაში გადავიდეს. დარწმუნებული ხართ, რომ გსურთ მისი სამუდამოდ წაშლა?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>ვერ დადასტურდა, რომ ეს ელემენტები (%1) შეიძლება ნაგვის ურნაში გადავიდეს. დარწმუნებული ხართ, რომ გსურთ მათი სამუდამოდ წაშლა?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>ნაგვის ურნის გასუფთავება</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>ეს საქაღალდე ძალიან დიდია ნაგვის ურნისთვის.
+
+გსურთ მისი სამუდამოდ წაშლა?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>ეს ფაილი ძალიან დიდია ნაგვის ურნისთვის.
+
+გსურთ მისი სამუდამოდ წაშლა?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>და კიდევ %1</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>ელემენტი შეიცვალა თქვენი პასუხის შემდეგ და არ წაშლილა:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>ელემენტები შეიცვალა თქვენი პასუხის შემდეგ და არ წაშლილა:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>წაშლა</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>სამუშაო მაგიდა</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>დოკუმენტები</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>სურათები</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>მუსიკა</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>ვიდეოები</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>ლოკალურად შენახული</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>ფაილის ყველა ტიპი</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>სურათები</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>ვიდეოები</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>ფილტრი</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>ფილტრი ფაილის ტიპით</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>მთავარი</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>ბოლო</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>რჩეულები</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>გაზიარებული</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>ბოლო აქტივობის ჩვენება შეუძლებელია</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>თქვენი ბოლო ფაილები აქ გამოჩნდება.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>თქვენი რჩეულები აქ გამოჩნდება.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>გაზიარებული ფაილები ჯერ არ არის</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>არცერთი ელემენტი არ შეესაბამება თქვენს ძიებას.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>ფაილების მკვლევარს სჭირდება ნებართვა, რომ აქ აჩვენოს თქვენ მიერ ბოლოს გამოყენებული ფაილები.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>ფაილები, რომლებსაც გახსნით, აქ გამოჩნდება სწრაფი წვდომისთვის.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>აირჩიეთ ფაილი და აირჩიეთ „რჩეულებში დამატება“, რომ აქედან მიუდგეთ.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>როცა ფაილი თქვენს ანგარიშს გაუზიარდება, შეძლებთ აქ სწრაფად მიუდგეთ.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>კონფიდენციალურობის პარამეტრების გახსნა საქაღალდის პარამეტრებში</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>მიმაგრებული</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>გზა: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>ფაილის მდებარეობის გახსნა</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>ამ ფაილის სხვა მოქმედებების ნახვა</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;ხედი</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>ფილები</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>შინაარსი</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>დახარისხება &amp;ამით</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>დაჯგუფება &amp;ამით</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;განახლება</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;ჩასმა</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;გახსნა</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>გახსნა ახალ &amp;ჩანართში</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>გახსნა ახალ &amp;ფანჯარაში</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;სწრაფი წვდომიდან მოხსნა</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;სწრაფ წვდომაზე მიმაგრება</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;სწრაფი წვდომიდან ამოშლა</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>კოპირება &amp;გზის სახით</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;კოპირება</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;თვისებები</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>&amp;რჩეულებიდან ამოშლა</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;რჩეულებში დამატება</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>სიიდან &amp;ამოშლა</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>ფაილის &amp;მდებარეობის გახსნა</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>სწრაფი წვდომა</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>სახელი</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>წვდომის თარიღი</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>აქტივობა</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows-ის ხატულების გამოყენება</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>ხატულები იტვირთება…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>ხატულების შემოწმება და გამოყენება…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>ხატულები იტვირთება… (%1 %2-დან)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent თემა კვლავ გამოიყენება.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windows-ის ხატულები ახლა ინტერნეტიდან ჩამოიტვირთება. გააგრძელებამდე წაიკითხეთ ეს.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• ხატულები Microsoft-ის საკუთრებაა. ისინი ამ პროგრამის ნაწილი არ არის და მის მიერ არ ვრცელდება.
+• ისინი ჩამოიტვირთება მესამე მხარის რეპოზიტორიიდან (%1, ვერსია %2), რომელიც ლიცენზიას არ აცხადებს და არ არის დაკავშირებული ამ პროექტთან ან Microsoft-თან.
+• თქვენ მათ საკუთარი რისკით და მხოლოდ პირადი გამოყენებისთვის იყენებთ. შეამოწმეთ, რომ ეს ნებადართულია Microsoft-ის პირობებითა და თქვენი ქვეყნის კანონით.
+• თქვენ შესახებ არაფერი იგზავნება; მხოლოდ ხატულის ფაილები იტვირთება.
+• ნებისმიერ დროს შეგიძლიათ დაუბრუნდეთ Fluent თემას და წაშალოთ ჩამოტვირთული ხატულები.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Windows-ის ხატულები ჩამოიტვირთება თქვენი დადასტურების შემდეგ.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>ჩამოტვირთული ხატულების ამოშლა</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (ნაგულისხმევი)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;ჩამოტვირთვა და გამოყენება</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>ჩამოტვირთულმა ხატულებმა შემოწმება ვერ გაიარა და წაიშალა (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>ზედმეტი «%» ბოლოს; ლიტერალური %-ისთვის გამოიყენეთ %%.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 აქ ვერ გამოიყენება.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 რამდენიმე არგუმენტად ფართოვდება და უნდა იყოს ცალკე არგუმენტი.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>უცნობი ადგილის მარქერი %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>ადგილის მარქერები (თითოეული ცალკე არგუმენტებად იქცევა, არასოდეს shell-ის ტექსტად):
+  %f  პირველი ელემენტის გზა
+  %F  ყველა ელემენტის გზები (არგუმენტში მარტო)
+  %n  პირველი ელემენტის სახელი
+  %N  ყველა ელემენტის სახელები (არგუმენტში მარტო)
+      (არგუმენტის დასაწყისში არსებული სახელი გადაეცემა როგორც ./სახელი, ასე რომ ის არასოდეს იკითხება როგორც პარამეტრი, ბრძანება ან პარამეტრების ფაილი)
+  %d  ნაჩვენები საქაღალდე
+  %p  საქაღალდე, რომელიც პირველ ელემენტს შეიცავს
+  %u  პირველი ელემენტის URL
+  %U  ყველა ელემენტის URL-ები (არგუმენტში მარტო)
+  %%  ლიტერალური %
+საქაღალდის ფონის მენიუში „ელემენტი“ თვით საქაღალდეა.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>ცარიელი შაბლონი.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>შაბლონი ძალიან გრძელია (მაქსიმუმ %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>მმართველი ან უხილავი სიმბოლოები დაუშვებელია.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>შაბლონში ძალიან ბევრი ვარსკვლავია (მაქსიმუმ %1): თითოეული «*» ამრავლებს სახელის შედარების სამუშაოს.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>შაბლონში ძალიან ბევრი კითხვის ნიშანია (მაქსიმუმ %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>შაბლონში ძალიან ბევრი «[...]» კლასია (მაქსიმუმ %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>არასწორი MIME ტიპი (მაგალითები: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>პროგრამა არ შეიძლება იყოს ცარიელი.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>პროგრამა შეიცავს ნულოვან სიმბოლოს.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>პროგრამა შეიცავს მმართველ ან უხილავ სიმბოლოს (მაგალითად, ტექსტის მიმართულების), რომელმაც შეიძლება დამალოს, რას აკეთებს ის.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>shell-ის ტექსტი ძალიან გრძელია.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>პროგრამა ძალიან გრძელია.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>პროგრამა უნდა იყოს აბსოლუტური გზა (/usr/bin/x) ან მხოლოდ სახელი (x, იძებნება PATH-ში): ფარდობითი გზა, მაგალითად «%1», მიმდინარე საქაღალდეზე იქნებოდა დამოკიდებული.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>პროგრამა ვერ შეიცავს ადგილის მარქერებს (გზა არასოდეს ხდება შესასრულებელი ფაილი); ლიტერალური %-ისთვის გამოიყენეთ %%.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>ძალიან ბევრი არგუმენტი (მაქსიმუმ %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>არგუმენტი %1 ძალიან გრძელია.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>არგუმენტი %1 შეიცავს ნულოვან სიმბოლოს.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>არგუმენტი %1 შეიცავს მმართველ ან უხილავ სიმბოლოს (მაგალითად, ტექსტის მიმართულების).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>არგუმენტი %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>არასწორი სამუშაო დირექტორია.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>სამუშაო დირექტორია: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>სამუშაო დირექტორია უნდა იყოს აბსოლუტური გზა (ან იწყებოდეს %d ან %p-ით).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[ტერმინალში] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>არასწორი იდენტიფიკატორი (გამოიყენეთ ასოები, ციფრები და . _ : -, %1 სიმბოლომდე).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>მხოლოდ ქვემენიუებს აქვთ შვილობილი ელემენტები.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>იდენტიფიკატორი «%1» დაცულია სტანდარტული ელემენტისთვის.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>იდენტიფიკატორი «%1» დაცულია სტანდარტული გამყოფისთვის.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>ეტიკეტი არ შეიძლება იყოს ცარიელი.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>ეტიკეტი ძალიან გრძელია (მაქსიმუმ %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>მმართველი ან უხილავი სიმბოლოები (ტექსტის მიმართულების ჩათვლით) ეტიკეტში დაუშვებელია.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>ეტიკეტი «%1» იგივეა, რაც სტანდარტული მენიუს ელემენტი; აირჩიეთ სხვა, რომ მენიუს მომხმარებლები არ დაიბნენ.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>ხატულის სახელი ძალიან გრძელია.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>გამოიყენეთ თემის ხატულის სახელი (ასოები, ციფრები, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>უცნობი ტიპი «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>ტიპი «%1» ამ მენიუში არ არსებობს.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>ძალიან ბევრი შაბლონი (მაქსიმუმ %1 სიაზე).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>დასაშვები დიაპაზონის გარეთ.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>მინიმუმი მაქსიმუმზე მეტია.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>ჩანაწერი არცერთ მენიუში არ გამოჩნდებოდა (კლასიკური/თანამედროვე).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>ქვემენიუები ძალიან ღრმადაა ჩადგმული (მაქსიმუმ %1 დონე).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>სტანდარტული ელემენტები მხოლოდ მენიუს ძირეულ დონეზე შეიძლება იყოს.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>ვერსია %1 მიმდინარე არ არის (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>უცნობი სტანდარტული ელემენტი «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>სტანდარტული ელემენტი «%1» განმეორდა.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>დუბლირებული იდენტიფიკატორი «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>ძალიან ბევრი ჩანაწერი (მაქსიმუმ %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>ჩანაწერი «%1» გამორთულია (გამოასწორეთ რედაქტორში): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>ფაილი ძალიან დიდია (%1 ბაიტი; მაქსიმუმ %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>არასწორი JSON (პოზიცია %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>დოკუმენტი უნდა იყოს JSON ობიექტი.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>ვერსია არ არის: განიხილება შავად (ვერსია 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>უნდა იყოს არაუარყოფითი მთელი რიცხვი.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>მომავალი ვერსია (%1): აპლიკაციის ეს ვერსია იგებს %2-მდე.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>ვერსიის %1 დოკუმენტი მიგრირებულია %2-ზე.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>მოსალოდნელი იყო «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>სავალდებულო ველი.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>უნდა იყოს ობიექტი.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>უცნობი სტანდარტული ელემენტი «%1» იგნორირებულია.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» სტანდარტული ელემენტია და ძირეულ დონეზე დაბრუნდა.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» განმეორდა; ასლი იგნორირებულია.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>იდენტიფიკატორი «%1» განმეორდა ან არასწორია; განახლდა.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>სტანდარტული ელემენტი «%1» აკლდა და ნაგულისხმევ პოზიციაზე ხელახლა ჩაემატა.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>აკლდა სტანდარტული ელემენტები (%1) და ნაგულისხმევ პოზიციაზე ხელახლა ჩაემატა: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>არცერთი ელემენტი არ არის მონიშნული.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>ელემენტის სახელი არ არის სწორი UTF-8 და ბრძანებას უსაფრთხოდ ვერ გადაეცემა.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>ელემენტი არ არის ლოკალური ფაილი (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>ელემენტი არ არის ლოკალური ფაილი (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>ელემენტს URL არ აქვს (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>მიმდინარე საქაღალდე უცნობია (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>საქაღალდის სახელი არ არის სწორი UTF-8 და ბრძანებას უსაფრთხოდ ვერ გადაეცემა.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>ერთ-ერთი ელემენტის სახელი არ არის სწორი UTF-8 და ბრძანებას უსაფრთხოდ ვერ გადაეცემა.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>ერთ-ერთი ელემენტი არ არის ლოკალური ფაილი (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>ერთ-ერთ ელემენტს URL არ აქვს (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>პროგრამა «%1» უნდა იყოს აბსოლუტური გზა, რომ ტერმინალში გაეშვას.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>ტერმინალის ემულატორი კონფიგურირებული არ არის (პარამეტრები &gt; დამატებითი).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal ბრძანებას იღებს მხოლოდ ერთიან ტექსტად (-e), რაც ფაილების სახელებთან უსაფრთხო არ არის. აირჩიეთ სხვა ემულატორი პარამეტრებში &gt; დამატებითი (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» რიგში არ იყო და ბოლოში დაემატა.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>ზოგიერთი მორგებული ჩანაწერის ფილტრები ამ მონიშვნისთვის ძალიან დიდ სამუშაოს მოითხოვს; ისინი ამ მენიუში დამალულია.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[დასრულდა, გასვლის კოდი %1. დასახურად დააჭირეთ Enter-ს]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>უცნობი გასაღები.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>სავალდებულო ველი.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>უნდა იყოს სტრიქონი.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>უნდა იყოს true ან false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>უნდა იყოს მთელი რიცხვი 0-სა და %1-ს შორის.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>უნდა იყოს სტრიქონების სია.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>სია ძალიან გრძელია (მაქსიმუმ %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>უნდა იყოს ობიექტი.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>უცნობი კონტექსტი «%1» (გამოიყენეთ classic ან modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>სრულდება shell-ში: პროგრამის ტექსტს /bin/sh განმარტავს.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>ძალიან ბევრი ჩანაწერი (მაქსიმუმ %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>უცნობი ტიპი «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>ქვემენიუები ძალიან ღრმადაა ჩადგმული (მაქსიმუმ %1 დონე).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>უნდა იყოს სია.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>კონტექსტური მენიუს მორგება</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>გაფრთხილებები კონფიგურაციის ფაილის შესახებ</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>მისაწყობი მენიუ</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>ფაილები, საქაღალდეები და დისკები</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>საქაღალდის ფონი</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>&amp;ზემოთ გადატანა</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>ჩანაწერს ერთი პოზიციით ზემოთ გადააქვს (Alt+ზემოთ)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>&amp;ქვემოთ გადატანა</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>ჩანაწერს ერთი პოზიციით ქვემოთ გადააქვს (Alt+ქვემოთ)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;გამოტანა</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>ჩანაწერს ქვემენიუდან გამოაქვს (Alt+მარცხნივ)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;შეტანა</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>ჩანაწერს წინა ქვემენიუში აქცევს (Alt+მარჯვნივ)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>&amp;ჩანაწერის დამატება</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>ახალი ჩანაწერი ბრძანებით (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>&amp;ქვემენიუს დამატება</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>ახალი ქვემენიუ</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>&amp;ქვეჩანაწერის დამატება</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>ახალი ჩანაწერი არჩეული ქვემენიუს შიგნით</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>&amp;გამყოფის დამატება</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>გამყოფი ხაზი</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;დუბლირება</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>მორგებული ჩანაწერის ასლი (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;ამოშლა</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>შლის მორგებულ ჩანაწერს (Delete). სტანდარტული ელემენტების ამოშლა შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;დაბრუნება</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>აუქმებს ბოლო ცვლილებას (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;გამეორება</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>იმეორებს გაუქმებულ ცვლილებას (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>მენიუს ჩანაწერები</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>კონტექსტური მენიუს ჩანაწერების სია. ბოქლომიანი ელემენტები სტანდარტულია და მხოლოდ გადაწყობა შეიძლება.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>ჩანაწერი</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>ტიპი</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>თვისებები და გადახედვა</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;თვისებები</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>გადახედვა:</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ფაილი</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>საქაღალდე</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>დისკი</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>მონიშნული ელემენტების რაოდენობა</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>ერთი ელემენტი</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>რამდენიმე ელემენტი (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>მენიუს სტილი</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>კლასიკური</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>თანამედროვე</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>სახელის ნიმუში</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME ტიპი მიიღება სახელის ნიმუშის გაფართოებიდან.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;მენიუ:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;მონიშვნა:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;სტილი:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>&amp;სახელის ნიმუში:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>მიღებული მენიუ</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>გადახედვა იგივე ძრავას იყენებს, რასაც რეალური მენიუ, და აჩვენებს, რა გამოჩნდება ამ ტიპის ელემენტისთვის.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;გადახედვა</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>შეტყობინება</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>&amp;ნაგულისხმევის აღდგენა…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>უბრუნდება ქარხნულ მენიუს (ადასტურებს)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;შემოტანა…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>კითხულობს JSON ფაილს. აჩვენებს, რა შემოვა და ნებისმიერ ცვლილებამდე დადასტურებას ითხოვს.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>&amp;გატანა…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>ინახავს მენიუს JSON ფაილში</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;გამოყენება</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>საქაღალდე</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>ლოკალური დისკი</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>მიმდინარე საქაღალდე</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>ეტიკეტი</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>ჩანაწერის ტექსტი. გამოიყენეთ &amp; მალსახმობი ასოს წინ.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>ხატულა</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>სახელი ხატულების თემაში (არასავალდებულო)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;ჩართულია (მენიუში გამოჩნდება)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;ეტიკეტი:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;ხატულა:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>ბრძანება</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>პროგრამა</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>მაგ., /usr/bin/convert ან eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>არგუმენტები, თითო თითო ხაზზე</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>ერთი არგუმენტი ხაზზე, მაგ.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+თითოეული ხაზი ერთი არგუმენტია (ბრჭყალების გარეშე, shell-ის გარეშე). ხაზის გადასატანად გამოიყენეთ \n, ხოლო უკუხაზისთვის \\.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>ადგილის მარქერები: %f %F ფაილი(ები) · %n %N სახელი(ები) · %d საქაღალდე · %p ელემენტის საქაღალდე · %u %U URL(ები) · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>სამუშაო საქაღალდე</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>ცარიელი = ნაჩვენები საქაღალდე; აბსოლუტური გზა, %d ან %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>&amp;ტერმინალში გაშვება</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;დასრულების ლოდინი და წარუმატებლობების ჩვენება</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>გამორთვისას პროგრამა გაეშვება და მიიშვება (არ ბლოკავს და გასვლის შეცდომა არ გამოჩნდება).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>&amp;shell-ში გაშვება (საშიში)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>ველის „პროგრამა“ ტექსტი ხდება /bin/sh სკრიპტი; არგუმენტები მოდის როგორც $1, $2… (გამოიყენეთ &quot;$@&quot;). სკრიპტის შიგნით ბრძანებებს %f-ით ნუ ააგებთ.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>გაფრთხილება: shell რეჟიმში პროგრამის ტექსტს /bin/sh განმარტავს. ფაილები მაინც პარამეტრებად მოდის ($1, $@), არასოდეს ტექსტის შიგნით.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>პრო&amp;გრამა:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>არ&amp;გუმენტები:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>სამუშაო &amp;საქაღალდე:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>სად გამოჩნდება</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>მხოლოდ ამისთვის (სახელები და MIME ტიპები)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>მაგ., *.png; *.jpg; image/*  (ცარიელი = ყველა)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>შაბლონები გამოყოფილი ;-ით. სახელები (*.png, report*) ან MIME ტიპები (image/*, text/plain). რამდენიმე ელემენტის მონიშვნისას ყველა უნდა ემთხვეოდეს.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>არასოდეს ამისთვის (სახელები და MIME ტიპები)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>მაგ., *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>თუ რომელიმე მონიშნული ელემენტი ამ შაბლონებიდან ერთ-ერთს ემთხვევა, ჩანაწერი არ გამოჩნდება.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>მონიშნული ელემენტების მინიმალური რაოდენობა</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>მინიმუმის გარეშე</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>მონიშნული ელემენტების მაქსიმალური რაოდენობა</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>მაქსიმუმის გარეშე</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>კლასიკური მენიუ</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>თანამედროვე მენიუ</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;ტიპები:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;მხოლოდ ამისთვის:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>&amp;არასოდეს ამისთვის:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>მ&amp;ინ. ელემენტები:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>მა&amp;ქს. ელემენტები:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>მენიუს სტილი:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>პრობლემები ჩანაწერთან</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>გაუქმდეს ცვლილებები, რომლებიც ჯერ არ გამოყენებულა?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>სტანდარტული ელემენტები მხოლოდ მენიუს ძირეულ დონეზე შეიძლება იყოს.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>ჩანაწერი ვერ გადაადგილდება საკუთარ თავში.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>ქვემენიუები ძალიან ღრმადაა ჩადგმული (მაქსიმუმ %1 დონე).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>ახალი ჩანაწერი</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>ახალი ქვეჩანაწერი</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (ასლი)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>სტანდარტული ელემენტების ამოშლა შეუძლებელია; მხოლოდ გადაწყობა შეიძლება.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>ნაგულისხმევის აღდგენა</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>წაიშალოს ყველა მორგებული ჩანაწერი და დაუბრუნდეს კონტექსტური მენიუს ქარხნული თანმიმდევრობა? ცვლილება ძალაში შედის მხოლოდ „გამოყენების“ შემდეგ და მის წინ შეიძლება გაუქმდეს.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>ნაგულისხმევი მენიუ აღდგენილია (ჯერ არ გამოყენებულა).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>გამოყენება შეუძლებელია: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>გამოყენება გაუქმდა: მენიუს ფაილი შეცვალა სხვა ფანჯარამ ან პროგრამამ მას შემდეგ, რაც ამ რედაქტორმა წაიკითხა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>კონფიგურაციის შენახვა ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>გამოყენებულია. ძალაში შედის ყველა ფანჯარაში შემდეგი კონტექსტური მენიუდან.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>კონტექსტური მენიუს ფაილი შეცვალა სხვა ფანჯარამ ან პროგრამამ მას შემდეგ, რაც ამ რედაქტორმა გახსნა.
+
+თუ ახლა გამოიყენებთ, ეს ცვლილებები დაიკარგება.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;ფაილიდან თავიდან ჩატვირთვა (ჩემი ცვლილებები გაუქმდება)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;აქ არსებულით გადაწერა</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>ფაილიდან თავიდან ჩაიტვირთა: ამ რედაქტორის გარეთ შეტანილი ცვლილებები ჩაიტვირთა, თქვენი კი გაუქმდა.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>დიახ</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>არა</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>გატანა ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>გატანილია აქ: %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>მენიუს გატანა</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>რა გატანილ იქნას?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>ყველაფერი (სტანდარტული + მორგებული)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>მხოლოდ მორგებული ჩანაწერები</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>კონტექსტური მენიუს გატანა</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>კონტექსტური მენიუ (*.json);;ყველა ფაილი (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>კონტექსტური მენიუს შემოტანა</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>%1-ის წაკითხვა ვერ მოხერხდა: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: ფაილი ძალიან დიდია (მაქსიმუმ %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>შემოტანა უარყოფილია</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>ფაილი %1 არ შემოტანილა: მან ვალიდაცია ვერ გაიარა. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>შეცდომები გზის მიხედვით</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>შემოტანა უარყოფილია: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>შემოტანილია (მორგებული ჩანაწერები სულ: %1); ჯერ არ გამოყენებულა.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>სტანდარტული მენიუს ელემენტი: მისი გადაწყობა შეიძლება, მაგრამ ამოშლა ან შეცვლა არა.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  გამყოფი  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>სტანდარტული გამყოფი: მისი გადატანა ან ამოშლა შეიძლება.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>შლის მორგებულ ჩანაწერს (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>აირჩიეთ ჩანაწერი სიაში ან გამოიყენეთ „ჩანაწერის დამატება“.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» კონტექსტური მენიუს სტანდარტული ელემენტია. მისი გადატანა შეიძლება (ზემოთ გადატანა, ქვემოთ გადატანა, ჩათრევა), მაგრამ ამოშლა, გადარქმევა ან შეცვლა არა.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>გამყოფი: ხაზი ჩანაწერთა ჯგუფებს შორის. მისი გადატანა, დუბლირება ან ამოშლა შეიძლება.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>გამოყენებამდე გამოსასწორებელია პრობლემა: %n. პირველი: %1</numerusform><numerusform>გამოყენებამდე გამოსასწორებელია პრობლემა: %n. პირველი: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>მაგალითი</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(სხვა სისტემური ელემენტები)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>გახსნა</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>გახსნა ახალ ჩანართში</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>გახსნა ახალ ფანჯარაში</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>სწრაფ წვდომაზე მიმაგრება</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>რედაქტირება ტექსტურ რედაქტორში</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>ტერმინალში გახსნა</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>გახსნა პროგრამით</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>ყველაფრის ამოღება…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>აქ ამოღება</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>კოპირება გზის სახით</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>სხვა სისტემური ელემენტები</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>გაგზავნა</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>ახალი</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>ამოჭრა</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>კოპირება</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>ჩასმა</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>გამოღება</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>აღდგენა</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>მალსახმობის შექმნა</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>წაშლა</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>გადარქმევა</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>თვისებები</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>ხედი</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>დახარისხება</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>დაჯგუფება</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>განახლება</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>ყველას მონიშვნა</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>დამალული ფაილების ჩვენება</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>ქსელური მდებარეობის დამატება</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>დახურვა</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>ნაგულისხმევი</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>გამყოფი</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>პროგრამა «%1» PATH-ში ვერ მოიძებნა (ფარდობითი ჩანაწერები, მაგალითად «.» ან ცარიელი, იგნორირებულია).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>პროგრამა «%1» არ არის აბსოლუტური გზა; ფარდობითი გზა სამუშაო საქაღალდეზე იქნებოდა დამოკიდებული.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» არ არსებობს ან არ არის შესრულებადი.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>სტანდარტული ჩანაწერი «%1» გეგმაში არ იყო და ბოლოში დაბრუნდა.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>კონტექსტური მენიუ: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>სამუშაო საქაღალდე «%1» არ არსებობს.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>გაშვება ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>ბრძანება დასრულდა კოდით %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>ბრძანება შეწყდა.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>კონტექსტური მენიუს შემოტანა</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>ფაილი: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>გაფრთხილება: ეს ფაილი შეიცავს ბრძანებებს: %n. ისინი მენიუში რჩება და თქვენი უფლებებით სრულდება, როცა გააქტიურებთ. ახლა არაფერი სრულდება, მაგრამ შემოიტანეთ ფაილები მხოლოდ იმ ადამიანებისგან, ვისაც ენდობით. შეამოწმეთ ქვემოთ მოცემული სია.</numerusform><numerusform>გაფრთხილება: ეს ფაილი შეიცავს ბრძანებებს: %n. ისინი მენიუში რჩება და თქვენი უფლებებით სრულდება, როცა გააქტიურებთ. ახლა არაფერი სრულდება, მაგრამ შემოიტანეთ ფაილები მხოლოდ იმ ადამიანებისგან, ვისაც ენდობით. შეამოწმეთ ქვემოთ მოცემული სია.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>ბრძანებები, რომლებიც შემოვა</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>მდებარეობა</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>ჩანაწერი</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>ბრძანება</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[არა-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[გრძელი ხაზი] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>თითოეული ბრძანება სრულად (არაფერი შემოკლებულია; გამოყოფილია: არა-ASCII სიმბოლოები, ხაზის გადატანები და escape-ები, გრძელი ხაზები):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>ბრძანებები სრულად</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>ვხვდები, რომ ეს ბრძანებები შეიძლება შესრულდეს და მინდა მათი შემოტანა</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>როგორ შემოვიტანოთ</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;შერწყმა</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>ფაილის მორგებულ ჩანაწერებს ამატებს არსებულებს. სტანდარტული ელემენტების თანმიმდევრობა უცვლელი რჩება.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;ჩანაცვლება</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>იყენებს ფაილის თანმიმდევრობასა და ჩანაწერებს. სტანდარტული ელემენტები მენიუში რჩება: ისინი არასოდეს ქრება.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;შემოტანა</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>ბრძანებები: %1, ქვემენიუები: %2, საკუთარი გამყოფები: %3; სტანდარტული ელემენტების პოზიცია: %4.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>ბრძანებები, რომლებიც shell-ს იყენებს: %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>ფაილი სიმბოლური ბმულია და არ გამოიყენება (არც იცვლება); აქ ჩასვით ჩვეულებრივი ფაილი.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>ფაილის წაკითხვა ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>გზა ჩვეულებრივი ფაილი არ არის (საქაღალდე, არხი ან მოწყობილობა) და არ გამოიყენება.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>ფაილი სხვა მომხმარებელს ეკუთვნის (uid %1) და არ გამოიყენება, ადმინისტრატორის მიერაც კი.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>ფაილის შეცვლა სხვა მომხმარებლებს შეუძლიათ და მისი შეზღუდვა ვერ მოხერხდა (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>ფაილის საქაღალდის შეცვლა სხვა მომხმარებლებს შეუძლიათ და მისი შეზღუდვა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>კონტექსტური მენიუს მორგების ფაილის გამოყენება ვერ მოხერხდა; გამოიყენება ნაგულისხმევი მენიუ. ფაილი შენარჩუნდა, რათა აღადგინოთ: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>ფაილი ძალიან დიდია.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>ცარიელი გზა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>კონფიგურაციის საქაღალდის შექმნა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>კონფიგურაციის ფაილი სიმბოლური ბმულია; გამოსაყენებლად წაშალეთ ის ან ჩაანაცვლეთ ჩვეულებრივი ფაილით.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>კონფიგურაციის ფაილის გზა ჩვეულებრივი ფაილი არ არის; გამოსაყენებლად წაშალეთ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>მიმდინარე ფაილის წაკითხვა სარეზერვო ასლისთვის ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>მიმდინარე ფაილის სარეზერვო ასლის შექმნა ვერ მოხერხდა: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>ნავიგაციის პანელი</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>მიმაგრებული მდებარეობები, ეს კომპიუტერი და ქსელი</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>მთავარი</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ნაგვის ურნა</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>ეს კომპიუტერი</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>ქსელი</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>სამუშაო მაგიდა</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>დოკუმენტები</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>სურათები</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>მუსიკა</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>ვიდეოები</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>მონიშნულია 1 ელემენტი</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>მონიშნულია ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>თავისუფალია %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;ჩაკეცვა</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;გაშლა</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>გახსნა ახალ &amp;პროცესში</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>გახსნა ახალ &amp;ჩანართში</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>გახსნა ახალ &amp;ფანჯარაში</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>მიმდინარე საქაღალდის სწრაფ წვდომაზე მიმაგრება</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;სწრაფი წვდომიდან მოხსნა</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>სწრაფ წვდომაზე მიმაგრება</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;სწრაფ წვდომაზე მიმაგრება</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;სწრაფი წვდომიდან ამოშლა</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;ტერმინალში გახსნა</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Power&amp;Shell-ის ფანჯრის გახსნა აქ</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>სკანირება Microsoft Defender-ით...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>BitLoc&amp;ker-ის ჩართვა</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>&amp;წვდომის მიცემა</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>წინა &amp;ვერსიების აღდგენა</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>ბიბლიოთეკაში &amp;ჩართვა</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>მიმაგრება &amp;დაწყებაზე</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>კოპირება &amp;გზის სახით</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;გაგზავნა</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>ა&amp;მოჭრა</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;კოპირება</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;წაშლა</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>გადა&amp;რქმევა</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;ახალი</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;თვისებები</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;ფორმატირება...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;გამოღება</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;გათიშვა</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;მართვა</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>ქსელური &amp;დისკის მიბმა...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>ქსელური დისკის &amp;გათიშვა...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>ქსელური &amp;მდებარეობის დამატება</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>&amp;ნაგვის ურნის გასუფთავება</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;ნაგულისხმევი ბიბლიოთეკების აღდგენა</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>ნავიგაციის პანელში არ ჩვენება</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>&amp;ბიბლიოთეკების ჩვენება</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>&amp;ყველა საქაღალდის გაშლა</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>მიმდინარე &amp;საქაღალდემდე გაშლა</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;საქაღალდე</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;მიმაგრება (mount)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>ფაილების მკვლევარი</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows ვერ პოულობს „%1“-ს. შეამოწმეთ მართლწერა და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>ამჟამად არ გაქვთ ამ საქაღალდეზე წვდომის ნებართვა.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>დააწკაპუნეთ „გაგრძელებაზე“, რომ ამ საქაღალდეზე სამუდამო წვდომა მიიღოთ.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>გაგრძელება</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>ქსელის შეცდომა</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows-ს არ შეუძლია %1-ზე წვდომა</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>შეამოწმეთ სახელის მართლწერა. წინააღმდეგ შემთხვევაში, შესაძლოა პრობლემა იყოს თქვენს ქსელში. ქსელის პრობლემების დასადგენად და გადასაჭრელად დააწკაპუნეთ „დიაგნოსტიკაზე“.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>შეცდომის კოდი: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>ქსელის სახელი ვერ მოიძებნა.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>ქსელის გზა ვერ მოიძებნა.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>დიაგნოსტიკა</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>საქაღალდე გამოიყენება</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>მოქმედების დასრულება შეუძლებელია, რადგან საქაღალდე ან მასში არსებული ფაილი ღიაა სხვა პროგრამაში.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>დახურეთ საქაღალდე ან ფაილი და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>ხელახლა ცდა</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>პრობლემა USB მასობრივი შენახვის მოწყობილობის გამოღებისას</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>ეს მოწყობილობა ამჟამად გამოიყენება. დახურეთ ყველა პროგრამა, ფანჯარა ან სხვა ჩანართი, რომელმაც შეიძლება მოწყობილობა გამოიყენოს, და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>მდებარეობა მიუწვდომელია</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 მიუწვდომელია.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows-ს არ შეუძლია „%1“-ზე წვდომა.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>დეტალების ნახვა</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>დეტალების დამალვა</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>ელემენტის ინფორმაციის წაკითხვა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>სიმბოლურ ბმულს საკუთარი უფლებები არ აქვს: გახსენით სამიზნე ფაილის თვისებები.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>საქაღალდეები პროგრამებად არ გაიშვება. საქაღალდისთვის სისტემის შესრულების უფლება მასზე წვდომაა (რედაქტირება…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>პროგრამად მხოლოდ ჩვეულებრივი ფაილების გაშვება შეიძლება.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>ამ ელემენტის ფაილური სისტემა მხოლოდ წასაკითხია.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>უფლებების შეცვლა მხოლოდ მფლობელს ან ადმინისტრატორს შეუძლია.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>ის სიმბოლური ბმულია; უფლება სამიზნე ფაილს ეკუთვნის</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>ის ჩვეულებრივი ფაილი არ არის</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>ფაილურმა სისტემამ ცვლილება მიიღო, მაგრამ შესრულების უფლება არ გამოიყენა (გავრცელებულია vfat-ზე, ntfs-ზე და ზოგიერთ FUSE ფაილურ სისტემაზე, რომლებსაც ყველა ფაილისთვის ერთი ფიქსირებული რეჟიმი აქვთ)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>უფლების შეცვლა ვერ მოხერხდა: /proc მიმაგრებული არ არის (საჭიროა ფაილის შესაცვლელად სიმბოლური ბმულების მიყოლის გარეშე)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>ფაილის სახელი არ შეიძლება იყოს ცარიელი ან შეიცავდეს „/“-ს.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>ამ საქაღალდეში უკვე არსებობს ელემენტი სახელით „%1“.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>გადარქმევა ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>დიახ</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>არა</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>თვისებები</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>კოპირება</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ფაილების საქაღალდე</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ფაილი</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>ფაილის ტიპი:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>იხსნება პროგრამით:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>ზომა დისკზე:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>შეცვლილია:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>წვდომა:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>შექმნილია:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>ატრიბუტები:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>შეიცავს:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>დახურვა</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 — თვისებები</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>ზოგადი</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>უსაფრთხოება</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>დეტალები</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>გამოყენება</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>ტიპი:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>შეცვლა…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>მდებარეობა:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>ზომა:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>მხოლოდ წასაკითხი</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>დამალული</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linux-ზე ელემენტის დამალვა მისი სახელის საქმეა (იწყება წერტილით). შესაცვლელად გადაარქვით სახელი ელემენტს.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>ყველა ტიპის %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>მრავალი ტიპი</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>ყველა აქ: %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>მრავალი მდებარეობა</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>გამოითვლება…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>ატრიბუტების შეცვლა მხოლოდ ლოკალურ ელემენტებზეა შესაძლებელი.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 ფაილი</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>ფაილები: %1</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 საქაღალდე</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>საქაღალდეები: %1</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(აპლიკაციის გარეშე)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>შესრულება</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>ფაილის პროგრამად შესრულების დაშვება</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>არცერთი მონიშნული ელემენტი არ იძლევა პროგრამად შესრულების შეცვლის საშუალებას.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>მონიშნულია: მფლობელს, ჯგუფსა და სხვებს, ვისაც ფაილის წაკითხვა შეუძლია, მისი გაშვებაც შეეძლებათ. მოუნიშნავია: ვერავინ გაუშვებს.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+ელემენტებს სხვადასხვა მდგომარეობა აქვთ: არაფერი შეიცვლება, სანამ არ მონიშნავთ ან მონიშვნას არ მოხსნით.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+არ შეიცვლება ელემენტები: %1 %2-დან (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>მონიშნულია რამდენიმე ელემენტი: მფლობელის, ჯგუფისა და სხვების უფლებები რედაქტირდება ელემენტ-ელემენტად. ქვემოთ მოცემული პარამეტრი ვრცელდება მონიშვნის ყველა ჩვეულებრივ ფაილზე.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>ობიექტის სახელი:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>ჯგუფების ან მომხმარებლების სახელები:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (მფლობელი)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (ჯგუფი)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>სხვები</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>რედაქტირება…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>უფლებების შესაცვლელად დააწკაპუნეთ „რედაქტირებაზე“.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>უფლებები:
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>დაშვება</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>აკრძალვა</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>ზემოთ მოცემული უფლებები ფაილური სისტემის წვდომის ბიტებია (მფლობელი, ჯგუფი და სხვები). „აკრძალვა“ ნიშნავს, რომ ბიტი დაყენებული არ არის.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>წაკითხვა</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>ჩაწერა</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>საქაღალდეზე წვდომა (შესრულება)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>შესრულება</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>მფლობელი</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>ჯგუფი</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>უფლებების შეცვლა</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>შეიცვალოს „%1“-ის უფლებები %2-დან %3-ზე?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>თვისება</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>მნიშვნელობა</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>აღწერა</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>სათაური</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>თემა</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>რეიტინგი</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>ტეგები</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>კომენტარები</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>სურათი</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>განზომილებები</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>სიგანე</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>სიმაღლე</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>ჰორიზონტალური გარჩევადობა</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>ვერტიკალური გარჩევადობა</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>ბიტური სიღრმე</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>სახელი</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>ელემენტის ტიპი</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>საქაღალდის გზა</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>შექმნის თარიღი</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>ცვლილების თარიღი</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>წვდომის თარიღი</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>ზომა</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>ატრიბუტები</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>მფლობელი</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>უფლებები: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>ატრიბუტების გამოყენება</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>ელემენტები ითვლება…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>თუ გააუქმებთ, უკვე შეცვლილი რჩება შეცვლილი: ცვლილებები არ უქმდება.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>ნაპოვნია ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>ნაპოვნია ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 ელემენტიდან 1</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 %2 ელემენტიდან</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>დაყენდება „მხოლოდ წასაკითხად“…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>„მხოლოდ წასაკითხის“ პარამეტრი იხსნება…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>ოპერაცია გაუქმდა</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>ატრიბუტები გამოყენებულია წარუმატებლობებით</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>ატრიბუტები გამოყენებულია</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>შეცვლილია ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>შეცვლილია ელემენტები: %1</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>წარუმატებლობები: %1</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>წარუმატებლობები: %1</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>ელემენტები, რომლებსაც ეს ატრიბუტი უკვე ჰქონდათ: %1.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>ელემენტები, რომლებსაც ეს ატრიბუტი უკვე ჰქონდათ: %1.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>სიმბოლური ბმულები, რომლებიც უცვლელად დარჩა: %1 (ბმულებს არასოდეს მიჰყვებიან).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>სიმბოლური ბმულები, რომლებიც უცვლელად დარჩა: %1 (ბმულებს არასოდეს მიჰყვებიან).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>საქაღალდეები, რომლებშიც არ შესულან: %1 (სხვა მიმაგრების წერტილი ან %2 დონეზე უფრო ღრმა).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>საქაღალდეები, რომლებშიც არ შესულან: %1 (სხვა მიმაგრების წერტილი ან %2 დონეზე უფრო ღრმა).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>ოპერაცია გაუქმდა. უკვე დამუშავებული ელემენტები შეცვლილი რჩება; ცვლილებები არ უქმდება.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>ზოგიერთი ელემენტის შეცვლა ვერ მოხერხდა. დანარჩენები შეცვლილი რჩება; ცვლილებები არ უქმდება.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… და კიდევ %1, რომელიც ჩამოთვლილი არ არის.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… და კიდევ %1, რომლებიც ჩამოთვლილი არ არის.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>წარუმატებლობები:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>საქაღალდეები, რომლებშიც არ შესულან:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>უქმდება…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>სხვა მიმაგრების წერტილი (არ შესულან)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>%1 დონეზე უფრო ღრმა (არ შესულან)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc მიმაგრებული არ არის (საჭიროა ფაილის შესაცვლელად სიმბოლური ბმულების მიყოლის გარეშე)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>ფაილურმა სისტემამ ცვლილება მიიღო, მაგრამ არ გამოიყენა (გავრცელებულია vfat-ზე, ntfs-ზე და ზოგიერთ FUSE მიმაგრებაზე)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>საქაღალდის გახსნა ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>საქაღალდის წაკითხვა ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>უფლებების შეცვლა შეუძლებელია (სიმბოლური ბმული)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>ატრიბუტების ცვლილებების დადასტურება</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>„მხოლოდ წასაკითხად“ დაყენება</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>„მხოლოდ წასაკითხის“ მოხსნა</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>თქვენ აირჩიეთ ატრიბუტების შემდეგი ცვლილებების შეტანა:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>გსურთ ამ ცვლილების გამოყენება მხოლოდ ამ საქაღალდეზე, თუ ყველა ქვესაქაღალდესა და ფაილზეც?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>ცვლილებების გამოყენება მხოლოდ ამ საქაღალდეზე</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>ცვლილებების გამოყენება ამ საქაღალდეზე, ქვესაქაღალდეებსა და ფაილებზე</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;კოპირება აქ</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;გადატანა აქ</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>&amp;მალსახმობების შექმნა აქ</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;გაუქმება</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>ჩანართის დახურვა</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>სხვა ჩანართების დახურვა</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>მარჯვენა ჩანართების დახურვა</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>ჩანართის დუბლირება</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>გახსნა პროგრამით</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>დეტალები</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>დიდი ხატულები</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>ახალი ჩანართი</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>ჩაკეცვა</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>გაშლა</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>დახურვა</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>აღდგენა</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>მონაცემთა საქაღალდე</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>ჩამოტვირთვა გაუქმდა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>ინტერნეტთან დაკავშირება ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>ჩამოტვირთვა ძალიან დიდხანს გაგრძელდა და შეწყდა.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>ფაილი %1 რეპოზიტორიაში აღარ არსებობს. რეპოზიტორია მესამე მხარეს ეკუთვნის და შეიძლება შეცვლილი ან წაშლილი იყოს.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>სერვერმა უპასუხა შეცდომით (%1) %2-ის ჩამოტვირთვისას.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>ჩამოტვირთვის მისამართი დაშვებულთა სიაში არ არის და უარყოფილია.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>სერვერმა სცადა ჩამოტვირთვის სხვა მისამართზე გადამისამართება. უსაფრთხოების მიზნით ეს უარყოფილია.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>ფაილი %1 დაშვებულ ლიმიტზე დიდია და უარყოფილია.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>ფაილი %1 არ არის სწორი ხატულა (.ico) და უარყოფილია.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>ფაილი %1 არ ემთხვევა ამ პროგრამაში მიმაგრებულ შემოწმებას (sha256) და უარყოფილია.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>ხატულების ჩაწერა თქვენს მონაცემთა საქაღალდეში ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>ამ პროგრამის ხატულების სია არასწორია.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>გადატანა: %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>კოპირება: %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>ბმულის შექმნა: %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>საქაღალდე „%1“ ვერ გადაიტანება ან დაკოპირდება საკუთარ თავში ან მის რომელიმე ქვესაქაღალდეში.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>ჩათრევა და ჩაგდება</translation>
     </message>
 </context>
 </TS>

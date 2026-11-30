@@ -875,7 +875,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation type="unfinished"></translation>
+        <translation>يوشۇرۇن &amp;تۈرلەر</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1015,57 +1015,57 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ئۆسۈش تەرتىپى</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;كېمىيىش تەرتىپى</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ئىسىم</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation type="unfinished"></translation>
+        <translation>ئۆزگەرتىلگەن &amp;چېسلا</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation type="unfinished"></translation>
+        <translation>قۇرۇلغان &amp;چېسلا</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation type="unfinished"></translation>
+        <translation>ئۆچۈرۈلگەن &amp;ۋاقىت</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;تىپ</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ئىگىسى</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;گۇرۇپپا</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation type="unfinished"></translation>
+        <translation>قىسقۇچلار &amp;ئالدىدا</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation type="unfinished"></translation>
+        <translation>يوشۇرۇنلار &amp;ئاخىردا</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1100,12 +1100,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation type="unfinished"></translation>
+        <translation>چوڭ-كىچىك &amp;ھەرپكە سەزگۈر</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;چوڭلۇقى</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1180,12 +1180,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;كىچىك رەسىملەر</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>كىچىك رەسىملەر</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1402,7 +1402,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;تېرمىنالدا ئاچ</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1479,6 +1479,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>كۆرسەت</translation>
     </message>
 </context>
 <context>
@@ -1581,6 +1585,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>چۈشۈرۈلگەن Windows سىنبەلگىلىرى دەلىللەشتىن ئۆتمىدى ھەمدە ئۆچۈرۈلدى. Fluent ئۇسلۇبى ئىشلىتىلىۋاتىدۇ.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows سىنبەلگىلىرىنى ئىشلەت</translation>
     </message>
 </context>
 <context>
@@ -1858,6 +1870,202 @@ are left clicked, even when it is not the default file manager.</source>
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>ZIP ھۆججىتىنى قۇرالمىدى</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>zip پروگراممىسى تېپىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>ئوخشاش قىسقۇچتىن يەرلىك تۈرلەرنى تاللاڭ.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>تاللانغان ئىسىملارنىڭ بىرىنى يەرلىك جەريانىدا ئىپادىلىگىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>%1 دە تۈر ئاللىبۇرۇن بار.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>%1 دە ۋاقىتلىق ھۆججەت قۇرالمىدى.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>zip پروگراممىسى ھۆججەتنى قۇرماستىن ئاخىرلاشتى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>مەۋجۇت تۈرنى ئالماشتۇرماي %1 نى يازالمىدى.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>%1 دا ئىزدە</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>ئەخلەت ساندۇقىغا يۆتكە</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>ئارقىغا</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>ئالدىغا</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>بىر قاتلام يۇقىرى</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>يېڭىلا</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>بۇ قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>بۇ قىسقۇچتىكى ھۆججەتلەرنى سۈز</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>بۇ قىسقۇچتا ئىسىم بويىچە يەرلىك سۈزۈش. قايتىلانما ئىزدەش ئۈچۈن ئىلغار تىزىملىكتىكى «ھۆججەت ئىزدە» نى ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>يېڭى</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>كېس</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>كۆچۈر</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>چاپلا</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>ئاتىنى ئۆزگەرت</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>ھەمبەھىرلە</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>ھەمبەھىرلە (بۇ نەشرىدە ئىشلەتكىلى بولمايدۇ)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>تەرتىپلە</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>كۆرۈنۈش</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>ئىلغار تىزىملىك</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>ZIP ھۆججىتىگە پىرىسلا</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>تېز زىيارەتكە مىخلا</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>ياقتۇرىدىغانلارغا قوش</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>ھۆججەت ياقتۇرىدىغانلىرىنى تېخى ئىشلەتكىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>يولنى كۆچۈر</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>ھەممىنى تاللا</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>ھېچنېمە تاللىما</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>تاللاشنى ئەكسىچە قىل</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>خاسلىق</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>تاللانمىلار</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>تەپسىلات</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>تەپسىلات تاختىسىنى كۆرسەت ياكى يوشۇر.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>ئادرېس بالدىقى</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>ئىنتايىن چوڭ سىنبەلگىلەر</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>چوڭ سىنبەلگىلەر</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>ئوتتۇرا سىنبەلگىلەر</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>كىچىك سىنبەلگىلەر</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>تىزىملىك</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>كاتەكچىلەر</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>مەزمۇن</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>تېخىمۇ كۆپ كۆرسەت</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1890,6 +2098,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>ئاپتوماتىك ئۇلاش ۋە ۋاسىتە ئاپتوماتىك قوزغىتىش سىستېمىنىڭ مەسئۇلىيىتى بولۇپ قالىدۇ، بۇ ئەپنىڭ ئەمەس.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>ئۆچۈرۈشنى جەزملەشتە «ھەئە» نى كۆڭۈلدىكى كۇنۇپكا قىلىپ ئىشلەت</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>تاقاق (بىخەتەر كۆڭۈلدىكى): دەسلەپكى فوكۇس ۋە Enter كۇنۇپكىسى «ياق» تا. ئوچۇق: ئۇلار Windows تىكىگە ئوخشاش «ھەئە» دە. Esc، X ۋە Alt+F4 ھەمىشە «ياق» دەپ جاۋاب بېرىدۇ.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>سىنبەلگە ئۇسلۇبى:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>باش بەت</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>بۇ قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ كۇنۇپكىسى، Ctrl+T ۋە بەتكۈچ بالدىقىنى قوش چېكىش ئاچىدىغان نەرسە: باش بەت ياكى نۆۋەتتىكى بەتكۈچنىڭ قىسقۇچى. Alt+Home ھەمىشە باش بەتنى ئاچىدۇ.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>يېڭى بەتكۈچلەرنى مۇنۇ يەردە ئاچ:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>ئۇسلۇب:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>سىستېما تەڭشىكىنى ئىشلەت</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>يورۇق</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>قاراڭغۇ</translation>
     </message>
 </context>
 <context>
@@ -1962,6 +2218,14 @@ They might be useful if those folders are created again.</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>بۇ كومپيۇتېر</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>باش بەت</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1980,18 +2244,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation type="unfinished"></translation>
+        <translation>يېڭى بەت&amp;كۈچتە ئاچ</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation type="unfinished"></translation>
+        <translation>يېڭى &amp;كۆزنەكتە ئاچ</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>تېرمىنال&amp;دا ئاچ</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2585,6 +2849,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>ھۆججەت سىستېمىسىنىڭ يىلتىزى</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>بۇ كومپيۇتېر</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>تازىلا</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>سۈزگۈچنى تازىلا</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>كېس</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>كۆچۈر</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>ئاتىنى ئۆزگەرت</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>يوشۇرۇن ئاتا قىسقۇچلار</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>يولنىڭ ئاخىرىغا دومىلات</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>تېزلەتمە قۇر</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>مۇنۇ يەرگە تېزلەتمە قۇرالمىدى: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>ئۈستەل يۈزى (تېزلەتمە قۇر)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>پۈتۈكلەر</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>پىرىسلانغان قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - تېزلەتمە</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>بۇنىڭ بىلەن ئا&amp;چ</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>يېڭى بەت&amp;كۈچتە ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>يېڭى &amp;كۆزنەكتە ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>تېرمىنال&amp;دا ئاچ</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>ھەممىنى &amp;يېيىش…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>بۇ يەرگە &amp;يېيىش</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;كېس</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;كۆچۈر</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;چاپلا</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>ئاتىنى &amp;ئۆزگەرت</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;خاسلىق</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;يېڭى</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>تېز زىيارەتتىن &amp;ئۈزۈۋەت</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>&amp;تېز زىيارەتكە مىخلا</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>تېكىست تەھرىرلىگۈچتە &amp;تەھرىرلە</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>كۆڭۈلدىكى تېكىست تەھرىرلىگۈچتە ئېچىلىدۇ: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>&amp;يول سۈپىتىدە كۆچۈر</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;ئەۋەت</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;تېزلەتمە قۇر</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;تەرتىپلە</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>يوشۇرۇن ھۆججەت ۋە قىسقۇ&amp;چلارنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>&amp;ھەممىنى تاللا</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;كۆرۈنۈش</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;يېڭىلا</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>تېزلەتمە</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ھۆججەت</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 ھۆججىتى</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>تېخىمۇ كۆپ ئۇچۇرغا ئېرىشىش ۋە ئۇنىڭ بۇلۇت مەزمۇنىنى ھەمبەھىرلەش ئۈچۈن بىر ھۆججەت تاللاڭ.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 تۈر</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 تۈر تاللاندى</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ئەخلەت ساندۇقى</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>تور</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>ھۆججەت ئورنى</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>ئۆزگەرتىلگەن چېسلا</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>تىپ</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ھۆججەت قىسقۇچى</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>چوڭلۇقى</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>ئىشلىتىلگەن بوشلۇق</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>بوش ئورۇن</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>جەمئىي چوڭلۇقى</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>ھۆججەت سىستېمىسى</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>ھەمبەھىرلە</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>تەپسىلات</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>خاسلىق</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>ھەمبەھىرلە (بۇ نەشرىدە ئىشلەتكىلى بولمايدۇ)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>ئۆلچىمى</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>ھەئە</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>ياق</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>تۈر: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] «پروگرامما» مەيدانى shell سىكرىپتى (/bin/sh -c): ئۇ پەقەت ئىجرا قىلىنماستىن، چۈشەندۈرۈلىدۇ.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] «%1» سىڭدۈرۈلگەن كودنى (-c، -e...) قوبۇل قىلىپ، ئۇنى سىكرىپت سۈپىتىدە چۈشەندۈرىدۇ.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Shell سىكرىپتى:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>پروگرامما: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>پارامېتىرلار (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ %1-پارامېتىردا %2 ھەرپ-بەلگە بار (ئۇزۇن قۇر): تۆۋەندە تولۇق كۆرسىتىلدى</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>خىزمەت قىسقۇچى: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(كۆرسىتىلىۋاتقان قىسقۇچ)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+تېرمىنالدا: %1   ئاخىرلىشىشنى كۈت: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>مۇشۇلار ئۈچۈن كۆرۈنىدۇ: %1 · تىزىملىكلەر: %2%3 · تاللاش: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>بارلىق تىپلار</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>كلاسسىك</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>، زامانىۋى</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>زامانىۋى</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>پەقەت مۇشۇلار ئۈچۈن: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>ھەرگىز مۇشۇلار ئۈچۈن ئەمەس: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>ئوخشاش بۇيرۇق قۇرى: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>باش بەت</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt مۇستەقىل تۈر بولۇپ، Microsoft بىلەن ھېچقانداق مۇناسىۋىتى يوق، Microsoft تەرىپىدىن ھامىيلىق قىلىنمىغان ياكى ماقۇللانمىغان. «Windows» ۋە «Explorer» Microsoft Corporation نىڭ تاۋار ماركىسى بولۇپ، بۇ يەردە پەقەت بۇ پروگرامما قايسى كۆرۈنۈشنى دوراشنى بىلدۈرۈش ئۈچۈنلا تىلغا ئېلىندى.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>ئۇ ئۆزىنى كۆڭۈلدىكى قىسقۇچ باشقۇرغۇچ قىلىپ تىزىملىمايدۇ، مۇلازىمەت ئورناتمايدۇ، ھەمدە سىزنىڭ ئولتۇرۇشىڭىز بىلەن بىللە قوزغالمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>نەشرى</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (ئىشلىتىلىۋاتقان)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>تۈر بېتى</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>ئەسلى تۈر</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>ئامبار</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows سىنبەلگىلىرى</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows سىنبەلگىلىرى ExplorerQt نىڭ بىر قىسمى ئەمەس، ھەمدە ھېچقانداق بوغچىدا يوق. تەڭشەكلەردىكى «Windows» ئۇسلۇبى ئۇلارنى پەقەت كومپيۇتېرىڭىزغىلا، سىز قوبۇل قىلغان ئەسكەرتىشتىن كېيىن چۈشۈرىدۇ (ئۈچىنچى تەرەپ ئامبىرىدىن تەخمىنەن 40 .ico ھۆججىتى). بۇ ئۇسلۇبتا چۈشۈرۈلمىگەنلىرى تۈرنىڭ ئۆزىنىڭ، Windows تىن ھېچنېمە كۆچۈرمەي قولدا ياسالغان سىنبەلگىلىرى بىلەن سىزىلىدۇ؛ كۆڭۈلدىكى ئۇسلۇب پەقەت Fluent سىنبەلگىلىرىنىلا ئىشلىتىدۇ.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>بۇ كودنىڭ كېلىش مەنبەسى</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt LXQt تۈرىنىڭ ھۆججەت باشقۇرغۇچىسى PCManFM-Qt %1 نىڭ ھاسىلاتى (fork) بولۇپ، libfm-qt نى ئامبار سۈپىتىدە ئىشلىتىدۇ. PCManFM-Qt نى Hong Jen Yee (PCMan) يارىتقان بولۇپ، LXQt گۇرۇپپىسى ئاسرايدۇ؛ tsujan، Alf Gaida، Luís Pereira، Jerome Leclanche، Palo Kisa ۋە يەنە نۇرغۇن كىشىلەرنىڭ كودى بار: ئاساسقىچە بولغان git تارىخىدا %2 ئوخشىمىغان ئاپتور ئىسمى خاتىرىلەنگەن (AUTHORS ھۆججىتىنىمۇ كۆرۈڭ).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>قانچىلىك ئۆزگەردى (ئۆلچەنگەن)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>ئەپ كودىدا (pcmanfm/ نىڭ .cpp، .h ۋە .ui ھۆججەتلىرى؛ قورال tools/origin_stats.py، git blame -w -M -C، PCManFM-Qt %3 نىڭ %2 commit ىنى ئاساس قىلىپ %1 commit ىدا ئۆلچەندى): بۈگۈن %5 ھۆججەتتە %4 قۇر بار. ئۇلارنىڭ %6 % ى يېڭى، %7 % ى يەنىلا PCManFM-Qt تىن كەلگەن. يەنە بىر تەرەپتىن قارىغاندا، PCManFM-Qt نىڭ ئاساستىكى %9 قۇرىنىڭ %8 % ى يەنىلا كودتا بار.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>ھەقىقىي كومپىيۇتېرلانغان قىسىمدا (%1 ھۆججەت، %2 قۇر) قۇرلارنىڭ %3 % ى يېڭى. يېڭى ھۆججەت %4، يېرىمىدىن كۆپى قايتا يېزىلغان PCManFM-Qt ھۆججىتى %5، ئېلىۋېتىلگەن %6 ۋە تېگىلمىگەن %7 بار. يەنە %8 سىناق ھۆججىتى (%9 قۇر) ۋە %10 CTest تۈرى بار؛ PCManFM-Qt نىڭ ئاپتوماتىك سىنىقى يوق ئىدى.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>قىسقىسى: ExplorerQt قايتا يازغانلىرىدىن نەچچە ھەسسە كۆپ كود قوشتى. ئۇسۇل ۋە ئېنىق سانلار docs/ORIGIN.md دا.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt، LGPL-2.1 ياكى ئۇنىڭدىن كېيىنكى، 2.4.0 نەشرى) ئامبار سۈپىتىدە ئىشلىتىلىدۇ، %1 يەرلىك ياماق بىلەن قۇرۇلغان (+%2 −%3 قۇر):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: ئىختىيارى ئىلگىرىلەش كۆزنىكى، شۇنىڭ بىلەن ExplorerQt ئۆزىنىڭ كۆچۈرۈش كۆزنىكىنى كۆرسىتەلەيدۇ.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: يەرلىك ھۆججەتنى كۆچۈرۈۋاتقاندا ھەمكارلىق ۋاقىتلىق توختىتىش.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: ھۆججەت مەشغۇلاتىدىكى سانلىق مەلۇمات بىخەتەرلىكى (ۋاقىتلىق ھۆججەت ئارقىلىق كۆچۈرۈش، بىزگە مەنسۇپ بولمىغان ھېچنېمىنى ئۆچۈرمەسلىك، خاتالىقلارنى كۆرسىتىش).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: ئەخلەت ساندۇقى جاۋاب قايتۇرمىغاندا يان تاختا ئەمدى قوزغالغاندا قېتىپ قالمايدۇ.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: ئامبارنىڭ سانلىق مەلۇمات ھۆججەتلىرى .so ھۆججىتىنىڭ ئۆزىدىن تېپىلىدۇ، شۇڭا بوغچىنى يۆتكىگىلى بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>يەنە ئىشلىتىلگەنلەر</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) كۆرۈنمە يۈزنىڭ ئاساسى. كۆڭۈلدىكى ئۇسلۇب Fluent System Icons (MIT، Copyright Microsoft) نى ئىشلىتىدۇ، پروگرامما Selawik خەت نۇسخىسىنى (SIL OFL 1.1، Microsoft) سىڭدۈرگەن. بەتلەر: %1، %2، %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>ئەسلى تۈر:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>ئامبار:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt ئەركىن يۇمشاق دېتال: سىز ئۇنى PCManFM-Qt غا ئوخشاش، Free Software Foundation ئېلان قىلغان GNU General Public License (GPL) نىڭ 2-نەشرى ياكى ئىختىيارىڭىز بويىچە كېيىنكى ھەر قانداق نەشرىنىڭ (GPL-2.0-or-later) شەرتلىرى بويىچە تارقىتىشقا ۋە ئۆزگەرتىشكە بولىدۇ. تېكىست LICENSE ھۆججىتىدە ۋە %1 دە.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>بۇ پروگرامما پايدىلىق بولىدۇ دېگەن ئۈمىد بىلەن تارقىتىلىدۇ، ئەمما ھېچقانداق كاپالەت يوق؛ سودىلىنىشقا ياكى مەلۇم مەقسەتكە ماس كېلىشكە دائىر ئوتتۇرىغا قويۇلمىغان كاپالەتمۇ يوق.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>زاپچاسلار</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>ئاساسىي كود</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>ئامبار، يەرلىك ياماقلار بىلەن</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>ئامبار، دىنامىك ئۇلانغان</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>كۆڭۈلدىكى ئۇسلۇبنىڭ سىنبەلگىلىرى</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>سىڭدۈرۈلگەن خەت نۇسخىسى</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>بوغچىنىڭ Qt سى بىلەن بىللە كېلىدۇ</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>تولۇق تېكىستلەر ۋە ئۈچىنچى تەرەپ ئۇقتۇرۇشلىرى THIRD_PARTY_NOTICES.md دا (بوغچىدا، /usr/share/doc/explorerqt/ ئاستىدا).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>تاۋار ماركىلىرى</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows، Explorer، Segoe ۋە Fluent Microsoft Corporation نىڭ تاۋار ماركىسى ياكى نامى بولۇپ، ئۇنىڭغا تەۋە. ExplorerQt مۇستەقىل بولۇپ، Microsoft بىلەن ھېچقانداق مۇناسىۋىتى يوق.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>ExplorerQt ھەققىدە</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt سىنبەلگىسى</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>نەشرى %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>نەشرى %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Linux ئۈچۈن Windows 11 File Explorer كۆرۈنمە يۈزىگە ئىگە، Qt Widgets بىلەن قۇرۇلغان ئەسلى ھۆججەت باشقۇرغۇچ.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>ھەققىدە</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>كېلىپ چىقىشى ۋە رەھمەتلەر</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>ئىجازەتنامىلەر</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>ئەپلەر</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>ئورنىتىلغان ھېچقانداق ئەپ بۇ ھۆججەت تىپىنى قوللايدىغانلىقىنى ئېلان قىلمىغان.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>تېخىمۇ كۆپ ئەپلەرنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>بۇ كومپيۇتېردىن ئەپ تاللاش</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>ھەمىشە</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>كۆڭۈلدىكى قىلىپ بەلگىلە</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>بىر قېتىملا</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>بۇ ھۆججەت تىپى ئۈچۈن كۆڭۈلدىكى ئەپنى تاللاڭ</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>%1 ھۆججەتلىرى ئۈچۈن كۆڭۈلدىكى ئەپنى تاللاڭ</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>بۇ ھۆججەتلەرنى ئېچىش ئۈچۈن ئەپ تاللاڭ</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>بۇ ھۆججەتنى ئېچىش ئۈچۈن ئەپ تاللاڭ</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>بۇ %1 ھۆججىتىنى ئېچىش ئۈچۈن ئەپ تاللاڭ</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>ئەپ تاللاڭ</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>كۆڭۈلدىكى ئەپنى بەلگىلىگىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>%1 ھۆججەتلىرى ئۈچۈن كۆڭۈلدىكى ئەپنى تاللاڭ</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>بۇ ھۆججەت ئومۇمىي تىپتا (%1): كۆڭۈلدىكى ئەپنى تاللىسا، ئۇ تىپتىكى بارلىق ھۆججەتلەرنىڭ ئەپ ئۆزگىرىدۇ. «بىر قېتىملا» نى ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>%1 تىپىدىكى بارلىق ھۆججەتلەرگە ئىشلىتىلىدۇ</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>يەرلىك دىسكا</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>يۆتكىگىلى بولىدىغان دىسكا</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD قوزغاتقۇچ</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>تور قوزغاتقۇچ</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>ئۇلىنىشى ئۈزۈلگەن تور قوزغاتقۇچ</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%2 نىڭ %1 ى بوش</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>ھۆججەت سىستېمىسى</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>قوزغاتقۇچ ئەمدى ئىشلەتكىلى بولمايدۇ.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>ھۆججەتلەرنى ئالماشتۇرۇش ياكى ئاتلاش</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>نىشاندا «%1» دېگەن ھۆججەت ئاللىبۇرۇن بار</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>نىشانىدىكى ھۆججەتنى ئالماشتۇر</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>بۇ ھۆججەتتىن ئاتلا</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>ئىككى ھۆججەتنىڭ ئۇچۇرىنى سېلىشتۇر</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>ئوخشاش ئىسىملىق ھۆججەت كەم دېگەندە %1 بار</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>ئوخشاش ئىسىملىق ھۆججەتلەر كەم دېگەندە %1 بار</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>نىشاندا ئوخشاش ئىسىملىق %1 ھۆججەت بار</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>نىشاندا ئوخشاش ئىسىملىق %1 ھۆججەت بار</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>نىشاندىكى ھۆججەتلەرنى ئالماشتۇر</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>بۇ ھۆججەتلەردىن ئاتلا</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>ھەر بىر ھۆججەت ئۈچۈن ئۆزۈم قارار قىلاي</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>تىپى: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>چوڭلۇقى: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>ئۆزگەرتىلگەن چېسلا: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>قايتا سىنا</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>ئاتلا</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>ئاز تەپسىلات</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 مەنبە قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 نىشان قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 ھۆججەت توقۇنۇشى</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>جەمئىي %1 ھۆججەت توقۇنۇشى</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>قايسى ھۆججەتلەرنى ساقلىماقچى؟</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>ئىككى نەشرىنىمۇ تاللىسىڭىز، كۆچۈرۈلگەن ھۆججەتنىڭ ئىسمىغا بىر سان قوشۇلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>ھۆججەتلەر مەنبەسى</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>ئاللىبۇرۇن بار ھۆججەتلەر</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>%1 دىكى ھۆججەتلەر</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>ئاللىبۇرۇن %1 دە بار ھۆججەتلەر</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>ھۆججەت توقۇنۇشى تىزىملىكى</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>چېسلاسى ۋە چوڭلۇقى ئوخشاش %1 ھۆججەتتىن ئاتلا</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>داۋاملاشتۇر</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>قۇرۇلغان چېسلا: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>قۇرۇق قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>تۈر تىپى: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>تىپى: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>ئۆلچىمى: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>چوڭلۇقى: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>ئۆزگەرتىلگەن چېسلا: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>قىسقۇچلار: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>ھۆججەتلەر: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>ياپ</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>قىسقۇچ تاللانمىلىرى</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>ئومۇمىي</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>كۆرۈنۈش</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>ئىزدە</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>ئىشلەت</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>كۆڭۈلدىكىنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>File Explorer نى مۇنۇ يەردە ئاچ:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>File Explorer نى مۇنۇ يەردە ئاچ</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>ئائىلە قىسقۇچى</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Windows باش بەت ۋە بۇ كومپيۇتېر بەتلىرى بۇ ئەپتە قوزغىتىش تاللانمىسى ئەمەس.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>قىسقۇچلارنى كۆرۈش</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>ھەر بىر قىسقۇچنى ئوخشاش كۆزنەكتە ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>ھەر بىر قىسقۇچنى ئۆز كۆزنىكىدە ئاچ</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>تىزىملىكتە قىسقۇچ تۈرىنى ئاچقاندا. ئادرېس بالدىقى، يان بالداق، «يېڭى بەتكۈچتە ئاچ» ۋە مەزمۇن تىزىملىكىنىڭ «ئاچ» تۈرى بۇ تاللانمىغا ئەگەشمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>تۈرلەرنى چېكىش ئۇسۇلى</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>بىر تۈرنى ئېچىش ئۈچۈن بىر قېتىم چېكىش</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>كۆرسەتكۈچ ئۈستىگە كەلگەندە تاللاش كېچىكتۈرۈلۈشى تەڭشەكلەردە بەلگىلىنىدۇ.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>سىنبەلگە ماۋزۇلىرىنى كۆرسەتكۈچ بىلەن كۆرسەتكەندە ئاستىغا سىزىق سىز</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>كۆرسەتكۈچ ئۈستىگە كەلگەندە تاللاشنى سەپلىگىلى بولىدۇ، ئەمما ماۋزۇلارنىڭ ئاستىغا سىزىق سىزىش قوللانمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>بىر تۈرنى ئېچىش ئۈچۈن قوش چېكىش</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>مەخپىيەتلىك</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>دائىم ئىشلىتىلىدىغان قىسقۇچلارنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>ھېسابات ئاساسىدىكى تەۋسىيەلەرنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive ۋە Microsoft ھېساباتى تەۋسىيەلىرىنى ئىشلەتكىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>يېقىنقى ھۆججەت ۋە ئىزدەشلەرنى تازىلا</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>تازىلا</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>ئەپنىڭ يېقىنقى ھۆججەت ۋە ئىزدەشلىرىنى تازىلايدۇ. تازىلاش «ئىشلەت» ياكى «جەزملە» نى چەككەندە جەزملىنىدۇ؛ ئۇ سىستېما تارىخىغا تەسىر قىلمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>ھالەت بالدىقىدا تۈر سانى ۋە بوش ئورۇننى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>ھالەت بالدىقىنىڭ ئوتتۇرىسىدا قىسقۇچتىكى تۈر سانى ۋە ئۇ تۇرغان قوزغاتقۇچنىڭ بوش ئورنىنى كۆرسىتىدۇ (مەسىلەن، «9 تۈر، 52.5 GB بوش»). بەلگە ئېلىۋېتىلسە، بالداق پەقەت تۈر سانىنىلا سول تەرەپتە كۆرسىتىدۇ. بۇ كومپيۇتېر قاتارلىق مەۋھۇم قىسقۇچلار بوش ئورۇننى كۆرسەتمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>كلاسسىك مەزمۇن تىزىملىكىلەرنى ئىشلەت
+(Windows 10 ئۇسلۇبى)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>ئۆزلەشتۈرۈش…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>مەزمۇن تىزىملىكىنى ئۆزلەشتۈرۈش…
+تۈرلەرنى قايتا تەرتىپلەش، ئۆز بۇيرۇقىڭىز بىلەن تۈر ۋە تارماق تۈر قوشۇش، چىقىرىش ۋە ئىمپورت قىلىش.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>مەزمۇن تىزىملىكىنى ئۆزلەشتۈرۈش</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>ئوڭ چەككەندە Windows 11 تىزىملىكىنىڭ ئورنىغا كلاسسىك تىزىملىكنى بىۋاسىتە ئاچىدۇ. بارلىق ئوچۇق كۆزنەكلەرگە ئىشلىتىلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>قىسقۇچ كۆرۈنۈشلىرى</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>قىسقۇچلارغا ئىشلەت</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>قىسقۇچلارنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>ئىلغار تەڭشەكلەر:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>ھۆججەت ۋە قىسقۇچلار</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>مەخپىيلەشتۈرۈلگەن ياكى پىرىسلانغان NTFS ھۆججەتلىرىنى رەڭلىك كۆرسەت</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>بۇ تاللانما Windows NTFS بىرلەشتۈرۈلۈشىگە باغلىق.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>ماسقەدەملەش تەمىنلىگۈچى ئۇقتۇرۇشلىرىنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive ۋە باشقا Windows بۇلۇت تەمىنلىگۈچىلىرى بىرلەشتۈرۈلمىگەن.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>قوغدالغان مەشغۇلات سىستېمىسى ھۆججەتلىرىنى يوشۇر</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windows سىستېما ھۆججىتىنى قوغداش بۇ يەردە سەپلەنمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>يوشۇرۇن ھۆججەت ۋە قىسقۇچلار</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>يوشۇرۇن ھۆججەت ۋە قىسقۇچلارنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>يوشۇرۇن ھۆججەت ۋە قىسقۇچلارنى كۆرسەتمە</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>ئۆزلەشتۈرۈلگەن كۆرۈنۈشى يوق قىسقۇچلار ئۈچۈن كۆڭۈلدىكىنى بەلگىلەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>ھەمىشە سىنبەلگە كۆرسەت، ھەرگىز كىچىك رەسىم كۆرسەتمە</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>كىرگەندە ئالدىنقى قىسقۇچ كۆزنەكلىرىنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>ئەپ كىرىشنى كونترول قىلمايدۇ؛ ئۆزىنىڭ بەتكۈچلىرىنى قايتا ئېچىش تەڭشەكلەردىكى بىر تاللانما.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Windows ئامبارلىرىنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows ئامبارلىرىنى ئىشلەتكىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>قانداق ئىزدەش</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>بالداقتىكى رامكا پەقەت نۆۋەتتىكى قىسقۇچتا ئىسىم بويىچە سۈزىدۇ. ئايرىم ئىزدەش ئۈچۈن «ھۆججەت ئىزدە» (Ctrl+F) نى ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Windows Search ئىندېكسىنى ئىشلەت</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>ئەپ Windows Search نىمۇ، Windows ئىندېكسلىغۇچىنىمۇ ئىشلەتمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>ھۆججەت ئىزدىگەندە (ئىندېكسسىز)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>تارماق قىسقۇچلارنىمۇ ئىزدە</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>يوشۇرۇن ھۆججەت ۋە قىسقۇچلارنى ئۆز ئىچىگە ئال</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>پىرىسلانغان ھۆججەتلەرنىڭ ئىچىدىن ئىزدە (ZIP، CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>ئىزدەش پىرىسلانغان ھۆججەتلەرنىڭ ئىچىنى ئوقۇمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Cortana ۋە OneDrive بىلەن ئىزدە</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>ئىزدەش Cortana، OneDrive ياكى بۇلۇت ھېسابات مۇلازىمىتىنى ئىشلەتمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>كۈتۈۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>تەڭشەكلەرنى ساقلىغىلى بولمىدى. ئۆزگەرتىشلەر پەقەت بۇ ئولتۇرۇشقىلا ئىشلەيدۇ؛ سەپلىمە قىسقۇچىنىڭ ئىجازىتىنى تەكشۈرۈپ، «ئىشلەت» نى قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>سىنبەلگە ئۇسلۇبى:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>سىنبەلگە ئۇسلۇبى</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Fluent ئۇسلۇبىغا قايتىدۇ ۋە چۈشۈرۈلگەن Windows سىنبەلگىلىرىنى ئۆچۈرىدۇ.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>تەڭشەكلەر</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>ئەپ تەڭشەكلىرى</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>ئەپنىڭ ھەرىكىتى، كۆرسىتىلىشى، ئىشلەتكۈچى كۆرۈنمە يۈزى، كىچىك رەسىملىرى، ئاۋاز مىقدارى ۋە باشقا ئىلغار تەڭشەكلىرى.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>تەڭشەكلەرنى ئاچ…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>تەڭشەك كۆزنىكىنى بۇنىڭ ئۈستىدە ئاچىدۇ. بۇ يەردە قىلىنغان ئۆزگەرتىشلەر «ئىشلەت» ياكى «جەزملە» غىچە كۈتۈشتە تۇرىدۇ.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>يېقىندا ئىشلىتىلگەن ھۆججەتلەرنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>يېڭى بەتكۈچلەرنى مۇنۇ يەردە ئاچ:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>يېڭى بەتكۈچلەرنى مۇنۇ يەردە ئاچ</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>باش بەت</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>بۇ قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ كۇنۇپكىسى، Ctrl+T ۋە بەتكۈچ بالدىقىنى قوش چېكىش ئاچىدىغان نەرسە: باش بەت ياكى نۆۋەتتىكى بەتكۈچنىڭ قىسقۇچى. Alt+Home ھەمىشە باش بەتنى ئاچىدۇ.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>نۆۋەتتىكى كۆرۈنۈشنى بارلىق قىسقۇچلارغا ئىشلىتىپ، ھەر بىر قىسقۇچ ئۈچۈن ئەستە قالغان كۆرۈنۈش ۋە تەرتىپنى ئۇنتۇ. ساقلانغان رەتلەرنى ئۆچۈرمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>كۆڭۈلدىكى كۆرۈنۈشنى ئەسلىگە كەلتۈرۈپ، ھەر بىر قىسقۇچ ئۈچۈن ئەستە قالغان كۆرۈنۈش ۋە تەرتىپنى ئۇنتۇيدۇ.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>ھەر بىر قىسقۇچنىڭ كۆرۈنۈش تەڭشەكلىرىنى ئەستە ساقلا</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>ئوچۇق: ھەر بىر قىسقۇچتا تاللانغان كۆرۈنۈش (سىنبەلگە، تىزىملىك، تەپسىلات…) ۋە تەرتىپ قىسقۇچنى قايتا ئاچقاندا قايتىپ كېلىدۇ.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>يېڭى قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>يېڭى تېكىست پۈتۈكى</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ھۆججەت قىسقۇچى</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;ھەئە</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;ياق</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>ئاتىنى ئۆزگەرت</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>ھۆججەت ئىسمىنىڭ كېڭەيتىلمىسىنى ئۆزگەرتسىڭىز، ھۆججەت ئىشلەتكىلى بولمايدىغان بولۇپ قېلىشى مۇمكىن.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>ئۇنى ئۆزگەرتمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>قىسقۇچنىڭ ئاتىنى ئۆزگەرت</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>ھۆججەتنىڭ ئاتىنى ئۆزگەرت</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>«%1» نىڭ ئاتىنى «%2» قىلىپ ئۆزگەرتمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>بۇ ئورۇندا ئوخشاش ئىسىملىق قىسقۇچ ئاللىبۇرۇن بار.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>بۇ ئورۇندا ئوخشاش ئىسىملىق ھۆججەت ئاللىبۇرۇن بار.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>قىسقۇچ ئالماشتۇرۇشنى جەزملە</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>بۇ نىشاندا «%1» دېگەن قىسقۇچ ئاللىبۇرۇن بار.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>ئەگەر ئوخشاش ئىسىملىق ھۆججەتلەر بولسا، ئۇلارنى ئالماشتۇرۇش-ئالماشتۇرماسلىقىڭىز سورىلىدۇ.
+
+بۇ قىسقۇچنى يەنىلا بىرلەشتۈرمەكچىمۇ</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>قۇرۇلغان چېسلا: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>بۇنىڭ بىلەن؟</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;قايتا سىنا</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>قىسقۇچ ئىشلىتىلىۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>ھۆججەت ئىشلىتىلىۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>قىسقۇچ ياكى ئۇنىڭدىكى ھۆججەت باشقا پروگراممىدا ئېچىلغان بولغاچقا، مەشغۇلاتنى تاماملىغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>قىسقۇچ ياكى ھۆججەتنى يېپىپ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>ھۆججەت باشقا پروگراممىدا ئېچىلغان بولغاچقا، مەشغۇلاتنى تاماملىغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>ھۆججەت %1 دە ئېچىلغان بولغاچقا، مەشغۇلاتنى تاماملىغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>ھۆججەتنى يېپىپ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>تىپى: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>چوڭلۇقى: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>ئۆزگەرتىلگەن چېسلا: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>نىشان قىسقۇچقا كىرىش رەت قىلىندى</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>قىسقۇچقا كىرىش رەت قىلىندى</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>ھۆججەتكە كىرىش رەت قىلىندى</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>بۇ مەشغۇلاتنى ئورۇنداش ئۈچۈن ئىجازەت كېرەك</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>ھۆججەت ئىسمى بەك ئۇزۇن.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>تۈر تېپىلمىدى. تۈرنىڭ ئورنىنى تەكشۈرۈپ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>بۇ مەشغۇلاتنى تاماملاشقا يېتەرلىك دىسكا بوشلۇقى يوق.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>مەشغۇلاتنى تاماملىغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>يېڭى</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>ھۆججەت ئىسمىدا تۆۋەندىكى ھەرپ-بەلگىلەرنىڭ ھېچقايسىسى بولسا بولمايدۇ:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>يېڭى %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>بارلىق تۈرلەرنىڭ ئاتى ئۆزگەرتىلمىدى (%2 نىڭ %1 ى).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>ئاتىنى ئۆزگەرتكىلى بولمىدى: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>ۋە يەنە %1</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>سىناپ كۆرۈلمىدى: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>ئاتى ئاللىبۇرۇن ئۆزگەرتىلگەن تۈرلەر يېڭى ئىسمىنى ساقلايدۇ.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>يەتكۈزۈش تېزلىكى گرافىكى</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>ۋاقىتلىق توختىتىلدى</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>تېزلىك: ھېسابلاۋاتىدۇ…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>كۆچۈرۈۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>يۆتكەۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>مۇنۇ يەرگە ئۇلىنىش قۇرۇۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>ئەخلەت ساندۇقىغا يۆتكەۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>ئۆچۈرۈۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>ئەسلىگە كەلتۈرۈۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>ئاتىرىبۇتلارنى ئۆزگەرتىۋاتىدۇ:</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>تۈرلەرنى بايقاۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% تامام</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>تېخىمۇ كۆپ تەپسىلات</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>ۋاقىتلىق توختات</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>مەشغۇلاتنى ۋاقىتلىق توختات</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>ئاز تەپسىلات</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>ئەخلەت ساندۇقىغا تاشلا</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>%2 دىن %1 غا تەييارلىنىۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%3 دىن %4 غا %1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%3 دىن %1 %2</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>ئىسمى: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>قالغان ۋاقىت:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>قالغان تۈر: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>قالغان تۈر: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% تامام</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>بىكار قىلىۋاتىدۇ - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>ۋاقىتلىق توختىتىلدى - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>ۋاقىتلىق توختىتىۋاتىدۇ - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>ۋاقىتلىق توختىتىۋاتىدۇ…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>داۋاملاشتۇر</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>مەشغۇلاتنى داۋاملاشتۇر</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>خاتالىق</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>مەشغۇلاتنى تاماملىغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>ھۆججەت ئىشلىتىلىۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>ھۆججەت باشقا پروگراممىدا ئېچىلغان بولغاچقا، مەشغۇلاتنى تاماملىغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>ھۆججەتنى يېپىپ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>ئىجازەت كېرەك</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>بۇ مەشغۇلاتنى ئورۇنداش ئۈچۈن ئىجازەت كېرەك.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>تېزلىك: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>تېزلىك: سېكۇنتىغا %1 تۈر</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>تېزلىك: سېكۇنتىغا %1 تۈر</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 تۈر</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 سېكۇنت</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 سېكۇنت</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 مىنۇت</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 مىنۇت</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 سائەت</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 سائەت</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 ۋە %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>قالغان ۋاقىت: ھېسابلاۋاتىدۇ…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>قالغان ۋاقىت: تەخمىنەن %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>يۈكلەۋاتىدۇ…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>تىزىملىكتە كۆرسىتىلمىگەن تېخىمۇ كۆپ قىسقۇچ بار (چەك %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>قىسقۇچنى ئاچقىلى بولمىدى</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>قىسقۇچ جاۋاب قايتۇرمىدى (ۋاقىت ئاشتى)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>باش بەت</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>بۇ كومپيۇتېر</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>ئۈستەل يۈزى</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>پۈتۈكلەر</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>سۈرەتلەر</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>مۇزىكا</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>سىنلار</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>تور</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ئەخلەت ساندۇقى</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>ئورۇنلار</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>ئۈسكۈنە ۋە قوزغاتقۇچلار</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>تور ئورۇنلىرى</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>يېڭى &amp;بەتكۈچتە ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>يېڭى &amp;كۆزنەكتە ئاچ</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>تېز زىيارەتتىن &amp;ئۈزۈۋەت</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;تېز زىيارەتكە مىخلا</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>ئۇلىنىشنى &amp;ئۈز</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;چىقار</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;خاسلىق</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;كۆرۈنۈش</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;تەرتىپلە</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>ئۆسۈش تەرتىپى</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>كېمىيىش تەرتىپى</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;گۇرۇپپىلا</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>تىپ</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(يوق)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;يېڭىلا</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;چاپلا</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>تور &amp;ئورنى قوش</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>بۇ قىسقۇچ قۇرۇق.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>ئىزدىگىنىڭىزگە ماس كېلىدىغان تۈر يوق.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>ئىنتايىن چوڭ سىنبەلگىلەر</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>چوڭ سىنبەلگىلەر</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>ئوتتۇرا سىنبەلگىلەر</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>كىچىك سىنبەلگىلەر</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>تىزىملىك</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>تەپسىلات</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>كاتەكچىلەر</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>مەزمۇن</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>ئىسىم</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>جەمئىي چوڭلۇقى</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>بوش ئورۇن</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>ئىسىم</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>ئۆزگەرتىلگەن چېسلا</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>قۇرۇلغان چېسلا</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>ئۆچۈرۈلگەن چېسلا</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>چوڭلۇقى</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>تىپ</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>ئىگىسى</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>گۇرۇپپا</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>ئۆسۈش تەرتىپى</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>كېمىيىش تەرتىپى</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>قىسقۇچلار ئالدىدا</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>يوشۇرۇنلار ئاخىردا</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>چوڭ-كىچىك ھەرپكە سەزگۈر</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>تەپسىلات تاختىسى</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>قىسقۇچنى ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>ھۆججەتنى ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>بۇ قىسقۇچنى ئەخلەت ساندۇقىغا يۆتكىمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>بۇ ھۆججەتنى ئەخلەت ساندۇقىغا يۆتكىمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>بۇ قىسقۇچنى مەڭگۈلۈك ئۆچۈرمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>بۇ ھۆججەتنى مەڭگۈلۈك ئۆچۈرمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>قۇرۇلغان چېسلا: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>ئۆزگەرتىلگەن چېسلا: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>تىپى: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>چوڭلۇقى: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>ئەسلى ئورنى:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>كۆپ تۈرنى ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>بۇ %1 تۈرنى ئەخلەت ساندۇقىغا يۆتكىمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>بۇ %1 تۈرنى مەڭگۈلۈك ئۆچۈرمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>ئەخلەت ساندۇقىدىكى بارلىق تۈرلەرنى مەڭگۈلۈك ئۆچۈرمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;ھەئە</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;ياق</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>بۇ قىسقۇچنى ئەخلەت ساندۇقىغا يۆتكىگىلى بولىدىغانلىقىنى دەلىللىگىلى بولمىدى. ئۇنى مەڭگۈلۈك ئۆچۈرمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>بۇ ھۆججەتنى ئەخلەت ساندۇقىغا يۆتكىگىلى بولىدىغانلىقىنى دەلىللىگىلى بولمىدى. ئۇنى مەڭگۈلۈك ئۆچۈرمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>بۇ %1 تۈرنى ئەخلەت ساندۇقىغا يۆتكىگىلى بولىدىغانلىقىنى دەلىللىگىلى بولمىدى. ئۇلارنى مەڭگۈلۈك ئۆچۈرمەكچىمۇ؟</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>ئەخلەت ساندۇقىنى بوشات</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>بۇ قىسقۇچ ئەخلەت ساندۇقى ئۈچۈن بەك چوڭ.
+
+ئۇنى مەڭگۈلۈك ئۆچۈرەمسىز؟</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>بۇ ھۆججەت ئەخلەت ساندۇقى ئۈچۈن بەك چوڭ.
+
+ئۇنى مەڭگۈلۈك ئۆچۈرەمسىز؟</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>ۋە يەنە %1</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>سىز جاۋاب بەرگەندىن كېيىن تۈر ئۆزگەردى ۋە ئۆچۈرۈلمىدى:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>سىز جاۋاب بەرگەندىن كېيىن تۈرلەر ئۆزگەردى ۋە ئۆچۈرۈلمىدى:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>ئۆچۈر</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>ئۈستەل يۈزى</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>پۈتۈكلەر</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>سۈرەتلەر</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>مۇزىكا</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>سىنلار</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>يەرلىكتە ساقلانغان</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>بارلىق ھۆججەت تىپلىرى</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>سۈرەتلەر</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>سىنلار</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>سۈز</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>ھۆججەت تىپى بويىچە سۈز</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>باش بەت</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>يېقىنقى</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>ياقتۇرىدىغانلار</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>ھەمبەھىرلەنگەن</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>يېقىنقى پائالىيەتنى كۆرسەتكىلى بولمايدۇ</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>يېقىنقى ھۆججەتلىرىڭىز بۇ يەردە كۆرۈنىدۇ.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>ياقتۇرىدىغانلىرىڭىز بۇ يەردە كۆرۈنىدۇ.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>تېخى ھەمبەھىرلەنگەن ھۆججەت يوق</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>ئىزدىگىنىڭىزگە ماس كېلىدىغان تۈر يوق.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>File Explorer نىڭ يېقىندا ئىشلەتكەن ھۆججەتلىرىڭىزنى بۇ يەردە كۆرسىتىشى ئۈچۈن ئىجازەت كېرەك.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>ئاچقان ھۆججەتلىرىڭىز تېز زىيارەت ئۈچۈن بۇ يەردە كۆرۈنىدۇ.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>ھۆججەت تاللاپ، ئۇنى بۇ يەردىن زىيارەت قىلىش ئۈچۈن «ياقتۇرىدىغانلارغا قوش» نى تاللاڭ.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>ھۆججەت ھېساباتىڭىز بىلەن ھەمبەھىرلەنگەندە، ئۇنى بۇ يەردىن تېز زىيارەت قىلالايسىز.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>قىسقۇچ تاللانمىلىرىدا مەخپىيەتلىك تەڭشەكلىرىنى ئاچ</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>مىخلانغان</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>يول: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>ھۆججەت ئورنىنى ئاچ</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>بۇ ھۆججەتنىڭ باشقا مەشغۇلاتلىرىنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;كۆرۈنۈش</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>كاتەكچىلەر</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>مەزمۇن</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>&amp;تەرتىپلەش ئاساسى</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>&amp;گۇرۇپپىلاش ئاساسى</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;يېڭىلا</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;چاپلا</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>يېڭى &amp;بەتكۈچتە ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>يېڭى &amp;كۆزنەكتە ئاچ</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>تېز زىيارەتتىن &amp;ئۈزۈۋەت</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;تېز زىيارەتكە مىخلا</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>تېز زىيارەتتىن &amp;ئېلىۋەت</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>&amp;يول سۈپىتىدە كۆچۈر</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;كۆچۈر</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;خاسلىق</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>ياقتۇرىدىغانلاردىن &amp;ئېلىۋەت</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>ياقتۇرىدىغانلارغا &amp;قوش</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>تىزىملىكتىن &amp;ئېلىۋەت</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>ھۆججەت &amp;ئورنىنى ئاچ</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>تېز زىيارەت</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>ئىسىم</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>زىيارەت قىلىنغان چېسلا</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>پائالىيەت</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Windows سىنبەلگىلىرىنى ئىشلەت</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>سىنبەلگىلەرنى چۈشۈرۈۋاتىدۇ…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>سىنبەلگىلەرنى دەلىللەپ قوللىنىۋاتىدۇ…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>سىنبەلگىلەرنى چۈشۈرۈۋاتىدۇ… (%2 نىڭ %1 ى)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent ئۇسلۇبى يەنىلا ئىشلىتىلىۋاتىدۇ.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windows سىنبەلگىلىرى ھازىر ئىنتېرنېتتىن چۈشۈرۈلىدۇ. داۋاملاشتۇرۇشتىن بۇرۇن بۇنى ئوقۇڭ.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• سىنبەلگىلەر Microsoft نىڭ مۈلكى. ئۇلار بۇ يۇمشاق دېتالنىڭ بىر قىسمى ئەمەس ۋە ئۇ تەرىپىدىن تارقىتىلمايدۇ.
+• ئۇلار ئىجازەتنامىسىنى ئېلان قىلمىغان، بۇ تۈر ياكى Microsoft بىلەن مۇناسىۋىتى يوق ئۈچىنچى تەرەپ ئامبىرىدىن (%1، %2 نەشرى) چۈشۈرۈلىدۇ.
+• ئۇلارنى ئۆز مەسئۇلىيىتىڭىز ئاستىدا، پەقەت شەخسىي ئىشلىتىش ئۈچۈنلا ئىشلىتىسىز. بۇنىڭ Microsoft نىڭ شەرتلىرى ۋە دۆلىتىڭىزنىڭ قانۇنى بويىچە يول قويۇلغان-قويۇلمىغانلىقىنى تەكشۈرۈڭ.
+• سىز ھەققىدە ھېچنېمە ئەۋەتىلمەيدۇ؛ پەقەت سىنبەلگە ھۆججەتلىرىلا چۈشۈرۈلىدۇ.
+• خالىغان ۋاقىتتا Fluent ئۇسلۇبىغا قايتىپ، چۈشۈرۈلگەن سىنبەلگىلەرنى ئۆچۈرەلەيسىز.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Windows سىنبەلگىلىرى سىز جەزملىگەندىن كېيىن چۈشۈرۈلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>چۈشۈرۈلگەن سىنبەلگىلەرنى ئېلىۋەت</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (كۆڭۈلدىكى)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;چۈشۈر ۋە ئىشلەت</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>چۈشۈرۈلگەن سىنبەلگىلەر دەلىللەشتىن ئۆتمىدى ھەمدە ئۆچۈرۈلدى (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>ئاخىرىدا يالغۇز «%» بار؛ ھەرپتىكى % ئۈچۈن %% ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 نى بۇ يەردە ئىشلەتكىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 بىر نەچچە پارامېتىرغا كېڭىيىدۇ ھەمدە مۇستەقىل پارامېتىر بولۇشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>نامەلۇم ئورۇن بەلگىسى %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>ئورۇن بەلگىلىرى (ھەر بىرى ئايرىم پارامېتىرغا ئايلىنىدۇ، ھەرگىز shell تېكىستى بولمايدۇ):
+  %f  بىرىنچى تۈرنىڭ يولى
+  %F  بارلىق تۈرلەرنىڭ يولى (پارامېتىردا يالغۇز)
+  %n  بىرىنچى تۈرنىڭ ئىسمى
+  %N  بارلىق تۈرلەرنىڭ ئىسمى (پارامېتىردا يالغۇز)
+      (پارامېتىرنىڭ بېشىدىكى ئىسىم ./ئىسىم شەكلىدە يوللىنىدۇ، شۇڭا ھەرگىز تاللانما، بۇيرۇق ياكى تاللانما ھۆججىتى دەپ ئوقۇلمايدۇ)
+  %d  كۆرسىتىلىۋاتقان قىسقۇچ
+  %p  بىرىنچى تۈرنى ئۆز ئىچىگە ئالغان قىسقۇچ
+  %u  بىرىنچى تۈرنىڭ URL ى
+  %U  بارلىق تۈرلەرنىڭ URL لىرى (پارامېتىردا يالغۇز)
+  %%  ھەرپتىكى %
+قىسقۇچ تەگلىكى تىزىملىكىدە «تۈر» قىسقۇچنىڭ ئۆزى.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>قۇرۇق ئەندىزە.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>ئەندىزە بەك ئۇزۇن (ئەڭ كۆپ %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>كونترول ياكى كۆرۈنمەيدىغان ھەرپ-بەلگىلەرگە يول قويۇلمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>ئەندىزىدە يۇلتۇز بەك كۆپ (ئەڭ كۆپ %1): ھەر بىر «*» ئىسىم ماسلاشتۇرۇش خىزمىتىنى كۆپەيتىدۇ.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>ئەندىزىدە سوئال بەلگىسى بەك كۆپ (ئەڭ كۆپ %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>ئەندىزىدە «[...]» سىنىپى بەك كۆپ (ئەڭ كۆپ %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>ئىناۋەتسىز MIME تىپى (مىسال: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>پروگرامما قۇرۇق بولسا بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>پروگراممىدا null ھەرپ-بەلگىسى بار.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>پروگراممىدا نېمە قىلىدىغانلىقىنى يوشۇرىدىغان كونترول ياكى كۆرۈنمەيدىغان ھەرپ-بەلگە (مەسىلەن، تېكىست يۆنىلىشى بەلگىسى) بار.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>shell تېكىستى بەك ئۇزۇن.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>پروگرامما بەك ئۇزۇن.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>پروگرامما مۇتلەق يول (/usr/bin/x) ياكى پەقەت ئىسىم (x، PATH دىن ئىزدىلىدۇ) بولۇشى كېرەك: «%1» غا ئوخشاش نىسپىي يول نۆۋەتتىكى قىسقۇچقا باغلىق بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>پروگراممىدا ئورۇن بەلگىلىرى بولسا بولمايدۇ (يول ھەرگىز ئىجرا قىلىنىدىغان ھۆججەت بولمايدۇ)؛ ھەرپتىكى % ئۈچۈن %% ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>پارامېتىر بەك كۆپ (ئەڭ كۆپ %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>%1-پارامېتىر بەك ئۇزۇن.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>%1-پارامېتىردا null ھەرپ-بەلگىسى بار.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>%1-پارامېتىردا كونترول ياكى كۆرۈنمەيدىغان ھەرپ-بەلگە (مەسىلەن، تېكىست يۆنىلىشى بەلگىسى) بار.</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>%1-پارامېتىر: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>ئىناۋەتسىز خىزمەت مۇندەرىجىسى.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>خىزمەت مۇندەرىجىسى: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>خىزمەت مۇندەرىجىسى مۇتلەق يول بولۇشى كېرەك (ياكى %d ياكى %p بىلەن باشلىنىشى كېرەك).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[تېرمىنالدا] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>ئىناۋەتسىز پەرقلەندۈرگۈچ (ھەرپ، رەقەم ۋە . _ : - ئىشلىتىڭ، ئەڭ كۆپ %1 ھەرپ-بەلگە).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>پەقەت تارماق تىزىملىكلەردىلا تارماق تۈر بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>«%1» پەرقلەندۈرگۈچ ئۆلچەملىك تۈر ئۈچۈن ساقلانغان.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>«%1» پەرقلەندۈرگۈچ ئۆلچەملىك ئايرىغۇچ ئۈچۈن ساقلانغان.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>بەلگە قۇرۇق بولسا بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>بەلگە بەك ئۇزۇن (ئەڭ كۆپ %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>بەلگىدە كونترول ياكى كۆرۈنمەيدىغان ھەرپ-بەلگىلەرگە (تېكىست يۆنىلىشى بەلگىلىرىنىمۇ ئۆز ئىچىگە ئالىدۇ) يول قويۇلمايدۇ.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>«%1» بەلگىسى ئۆلچەملىك تىزىملىك تۈرىگە ئوخشاش؛ تىزىملىكنى ئىشلەتكۈچىلەرنى قالايمىقانلاشتۇرماسلىق ئۈچۈن باشقىسىنى تاللاڭ.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>سىنبەلگە ئىسمى بەك ئۇزۇن.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>ئۇسلۇب سىنبەلگىسىنىڭ ئىسمىنى ئىشلىتىڭ (ھەرپ، رەقەم، . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>نامەلۇم تىپ «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>«%1» تىپى بۇ تىزىملىكتە يوق.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>ئەندىزە بەك كۆپ (ھەر بىر تىزىملىككە ئەڭ كۆپ %1).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>رۇخسەت قىلىنغان دائىرىدىن سىرت.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>ئەڭ كىچىكى ئەڭ چوڭىدىن چوڭ.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>بۇ تۈر ھېچقانداق تىزىملىكتە كۆرۈنمەيدۇ (كلاسسىك/زامانىۋى).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>تارماق تىزىملىكلەر بەك چوڭقۇر ئۇۋىلانغان (ئەڭ كۆپ %1 قاتلام).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>ئۆلچەملىك تۈرلەر پەقەت تىزىملىكنىڭ يىلتىز قاتلىمىدىلا بولالايدۇ.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>%1-نەشرى نۆۋەتتىكى نەشر ئەمەس (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>نامەلۇم ئۆلچەملىك تۈر «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>ئۆلچەملىك تۈر «%1» تەكرارلانغان.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>تەكرارلانغان پەرقلەندۈرگۈچ «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>تۈر بەك كۆپ (ئەڭ كۆپ %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>«%1» تۈرى چەكلەنگەن (تەھرىرلىگۈچتە ئوڭشاڭ): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>ھۆججەت بەك چوڭ (%1 بايت؛ ئەڭ كۆپ %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>ئىناۋەتسىز JSON (ئورنى %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>پۈتۈك JSON ئوبيېكتى بولۇشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>نەشرى يوق: لايىھە دەپ قارىلىدۇ (نەشرى 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>مەنپىي بولمىغان پۈتۈن سان بولۇشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>كەلگۈسى نەشر (%1): ئەپنىڭ بۇ نەشرى %2 غىچە چۈشىنىدۇ.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>%1-نەشرىدىكى پۈتۈك %2 غا يۆتكەلدى.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>«explorerqt.context-menu» كۈتۈلگەنىدى.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>زۆرۈر مەيدان.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>ئوبيېكت بولۇشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>نامەلۇم ئۆلچەملىك تۈر «%1» نەزەردىن ساقىت قىلىندى.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» ئۆلچەملىك تۈر بولۇپ، يىلتىز قاتلامغا قايتۇرۇلدى.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» تەكرارلاندى؛ نۇسخىسى نەزەردىن ساقىت قىلىندى.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>«%1» پەرقلەندۈرگۈچ تەكرارلانغان ياكى ئىناۋەتسىز؛ يېڭىلاندى.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>ئۆلچەملىك تۈر «%1» كەم ئىدى ھەمدە كۆڭۈلدىكى ئورنىغا قايتا قىستۇرۇلدى.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 ئۆلچەملىك تۈر كەم ئىدى ھەمدە كۆڭۈلدىكى ئورنىغا قايتا قىستۇرۇلدى: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>ھېچقانداق تۈر تاللانمىغان.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>تۈرنىڭ ئىسمى ئىناۋەتلىك UTF-8 ئەمەس، بۇيرۇققا بىخەتەر يوللىغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>تۈر يەرلىك ھۆججەت ئەمەس (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>تۈر يەرلىك ھۆججەت ئەمەس (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>تۈرنىڭ URL ى يوق (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>نۆۋەتتىكى قىسقۇچ نامەلۇم (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>قىسقۇچنىڭ ئىسمى ئىناۋەتلىك UTF-8 ئەمەس، بۇيرۇققا بىخەتەر يوللىغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>تۈرلەرنىڭ بىرىنىڭ ئىسمى ئىناۋەتلىك UTF-8 ئەمەس، بۇيرۇققا بىخەتەر يوللىغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>تۈرلەرنىڭ بىرى يەرلىك ھۆججەت ئەمەس (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>تۈرلەرنىڭ بىرىنىڭ URL ى يوق (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>«%1» پروگراممىسى تېرمىنالدا ئىجرا بولۇشى ئۈچۈن مۇتلەق يول بولۇشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>تېرمىنال دوراش پروگراممىسى سەپلەنمىگەن (تەڭشەكلەر &gt; ئىلغار).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal بۇيرۇقنى پەقەت بىر پارچە تېكىست سۈپىتىدە (-e) قوبۇل قىلىدۇ، بۇ ھۆججەت ئىسىملىرى بىلەن بىخەتەر ئەمەس. تەڭشەكلەر &gt; ئىلغار دا باشقا دوراش پروگراممىسى تاللاڭ (xterm، konsole، xfce4-terminal، gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» تەرتىپتە يوق ئىدى ھەمدە ئاخىرىغا قوشۇلدى.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>بەزى ئۆزلەشتۈرۈلگەن تۈرلەرنىڭ سۈزگۈچلىرى بۇ تاللاش ئۈچۈن بەك كۆپ خىزمەت تەلەپ قىلىدۇ؛ ئۇلار بۇ تىزىملىكتە يوشۇرۇلدى.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[ئاخىرلاشتى، چىقىش كودى %1. يېپىش ئۈچۈن Enter بېسىڭ]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>نامەلۇم ئاچقۇچ.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>زۆرۈر مەيدان.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>ھەرپ-بەلگە تىزمىسى بولۇشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>true ياكى false بولۇشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>0 بىلەن %1 ئارىسىدىكى پۈتۈن سان بولۇشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>ھەرپ-بەلگە تىزمىلىرىنىڭ تىزىملىكى بولۇشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>تىزىملىك بەك ئۇزۇن (ئەڭ كۆپ %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>ئوبيېكت بولۇشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>نامەلۇم مەزمۇن «%1» (classic ياكى modern ئىشلىتىڭ).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>shell دا ئىجرا بولىدۇ: پروگرامما تېكىستىنى /bin/sh چۈشەندۈرىدۇ.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>تۈر بەك كۆپ (ئەڭ كۆپ %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>نامەلۇم تىپ «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>تارماق تىزىملىكلەر بەك چوڭقۇر ئۇۋىلانغان (ئەڭ كۆپ %1 قاتلام).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>تىزىملىك بولۇشى كېرەك.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>مەزمۇن تىزىملىكىنى ئۆزلەشتۈرۈش</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>سەپلىمە ھۆججىتى ھەققىدىكى ئاگاھلاندۇرۇشلار</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>ئۆزلەشتۈرۈلىدىغان تىزىملىك</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>ھۆججەت، قىسقۇچ ۋە قوزغاتقۇچلار</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>قىسقۇچ تەگلىكى</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>&amp;يۇقىرى يۆتكە</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>تۈرنى بىر ئورۇن يۇقىرى يۆتكەيدۇ (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>&amp;تۆۋەن يۆتكە</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>تۈرنى بىر ئورۇن تۆۋەن يۆتكەيدۇ (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;ئىچكىرىلەشنى ئازايت</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>تۈرنى تارماق تىزىملىكتىن چىقىرىدۇ (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;ئىچكىرىلەت</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>تۈرنى ئالدىنقى تارماق تىزىملىكنىڭ ئىچىگە قويىدۇ (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>&amp;تۈر قوش</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>بۇيرۇقلۇق يېڭى تۈر (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>&amp;تارماق تىزىملىك قوش</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>يېڭى تارماق تىزىملىك</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>تارماق &amp;تۈر قوش</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>تاللانغان تارماق تىزىملىكنىڭ ئىچىدە يېڭى تۈر</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>&amp;ئايرىغۇچ قوش</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>ئايرىش سىزىقى</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;نۇسخىلا</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>ئۆزلەشتۈرۈلگەن تۈرنىڭ نۇسخىسى (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;ئېلىۋەت</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>ئۆزلەشتۈرۈلگەن تۈرنى ئېلىۋېتىدۇ (Delete). ئۆلچەملىك تۈرلەرنى ئېلىۋەتكىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;ئەسلىگە قايت</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>ئاخىرقى ئۆزگەرتىشنى ئەسلىگە قايتۇرىدۇ (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;قايتىلا</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>ئەسلىگە قايتۇرۇلغان ئۆزگەرتىشنى قايتا ئىجرا قىلىدۇ (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>تىزىملىك تۈرلىرى</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>مەزمۇن تىزىملىكى تۈرلىرىنىڭ تىزىملىكى. قۇلۇپ بەلگىسى بار تۈرلەر ئۆلچەملىك بولۇپ، پەقەت قايتا تەرتىپلىگىلى بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>تۈر</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>تىپ</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>خاسلىق ۋە ئالدىن كۆرۈش</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;خاسلىق</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>ئالدىن كۆرۈش:</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ھۆججەت</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>قوزغاتقۇچ</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>تاللانغان تۈر سانى</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>بىر تۈر</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>بىر نەچچە تۈر (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>تىزىملىك ئۇسلۇبى</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>كلاسسىك</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>زامانىۋى</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>ئۈلگە ئىسىم</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME تىپى ئۈلگە ئىسىمنىڭ كېڭەيتىلمىسىدىن كېلىدۇ.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;تىزىملىك:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;تاللاش:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;ئۇسلۇب:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>ئۈلگە &amp;ئىسىم:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>ھاسىل بولغان تىزىملىك</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>ئالدىن كۆرۈش ھەقىقىي تىزىملىك بىلەن ئوخشاش ماتورنى ئىشلىتىپ، بۇ خىل تۈر ئۈچۈن كۆرۈنىدىغان نەرسىنى كۆرسىتىدۇ.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;ئالدىن كۆرۈش</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>ئۇچۇر</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>&amp;كۆڭۈلدىكىنى ئەسلىگە كەلتۈر…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>زاۋۇت تىزىملىكىگە قايتىدۇ (جەزملەشنى سورايدۇ)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;ئىمپورت قىل…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>JSON ھۆججىتىنى ئوقۇيدۇ. نېمىلەرنىڭ ئىمپورت قىلىنىدىغانلىقىنى كۆرسىتىپ، ھەر قانداق ئۆزگەرتىشتىن بۇرۇن جەزملەشنى سورايدۇ.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>&amp;چىقىرىش…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>تىزىملىكنى JSON ھۆججىتىگە ساقلايدۇ</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;ئىشلەت</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>يەرلىك دىسكا</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>نۆۋەتتىكى قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>بەلگە</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>تۈرنىڭ تېكىستى. تېزلەتمە ھەرپىدىن ئىلگىرى &amp; ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>سىنبەلگە</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>سىنبەلگە ئۇسلۇبىدىكى ئىسىم (ئىختىيارىي)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;قوزغىتىلغان (تىزىملىكتە كۆرۈنىدۇ)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;بەلگە:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;سىنبەلگە:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>بۇيرۇق</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>پروگرامما</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>مەسىلەن /usr/bin/convert ياكى eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>پارامېتىرلار، ھەر قۇرغا بىرى</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>ھەر قۇرغا بىر پارامېتىر، مەسىلەن:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+ھەر بىر قۇر بىر پارامېتىر (تىرناقسىز، shell سىز). قۇر ئۈزۈش ئۈچۈن \n، ئەكسىچە سىزىق ئۈچۈن \\ ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>ئورۇن بەلگىلىرى: %f %F ھۆججەت(لەر) · %n %N ئىسىم(لار) · %d قىسقۇچ · %p تۈرنىڭ قىسقۇچى · %u %U URL(لار) · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>خىزمەت قىسقۇچى</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>قۇرۇق = كۆرسىتىلىۋاتقان قىسقۇچ؛ مۇتلەق يول، %d ياكى %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>&amp;تېرمىنالدا ئىجرا قىل</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;ئاخىرلىشىشنى كۈت ۋە مەغلۇبىيەتلەرنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>بەلگە ئېلىۋېتىلسە، پروگرامما قوزغىتىلىپ قويۇپ بېرىلىدۇ (توسمايدۇ ھەمدە چىقىش خاتالىقى كۆرۈنمەيدۇ).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>&amp;shell دا ئىجرا قىل (خەتەرلىك)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>«پروگرامما» مەيدانىنىڭ تېكىستى /bin/sh سىكرىپتىغا ئايلىنىدۇ؛ پارامېتىرلار $1، $2… شەكلىدە كېلىدۇ (&quot;$@&quot; ئىشلىتىڭ). سىكرىپتنىڭ ئىچىدە %f بىلەن بۇيرۇق قۇرماڭ.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>ئاگاھلاندۇرۇش: shell ھالىتىدە پروگرامما تېكىستىنى /bin/sh چۈشەندۈرىدۇ. ھۆججەتلەر يەنىلا پارامېتىر سۈپىتىدە ($1، $@) كېلىدۇ، ھەرگىز تېكىستنىڭ ئىچىدە ئەمەس.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>پرو&amp;گرامما:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>پارا&amp;مېتىرلار:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>خىزمەت &amp;قىسقۇچى:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>قەيەردە كۆرۈنىدۇ</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>پەقەت مۇشۇلار ئۈچۈن (ئىسىم ۋە MIME تىپلىرى)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>مەسىلەن *.png; *.jpg; image/*  (قۇرۇق = ھەممىسى)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>; بىلەن ئايرىلغان ئەندىزىلەر. ئىسىملار (*.png, report*) ياكى MIME تىپلىرى (image/*, text/plain). بىر نەچچە تۈر تاللانغاندا، ھەممىسى ماس كېلىشى كېرەك.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>ھەرگىز مۇشۇلار ئۈچۈن ئەمەس (ئىسىم ۋە MIME تىپلىرى)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>مەسىلەن *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>ئەگەر تاللانغان ھەر قانداق تۈر بۇ ئەندىزىلەرنىڭ بىرىگە ماس كەلسە، بۇ تۈر كۆرۈنمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>تاللانغان تۈرلەرنىڭ ئەڭ ئاز سانى</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>ئەڭ ئازى يوق</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>تاللانغان تۈرلەرنىڭ ئەڭ كۆپ سانى</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>ئەڭ كۆپى يوق</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>كلاسسىك تىزىملىك</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>زامانىۋى تىزىملىك</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;تىپلار:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;پەقەت مۇشۇلار ئۈچۈن:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>ھەرگىز &amp;مۇشۇلار ئۈچۈن ئەمەس:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>ئەڭ &amp;ئاز تۈر:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>ئەڭ &amp;كۆپ تۈر:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>تىزىملىك ئۇسلۇبى:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>تۈردىكى مەسىلىلەر</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>تېخى ئىشلىتىلمىگەن ئۆزگەرتىشلەرنى تاشلىۋېتەمسىز؟</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>ئۆلچەملىك تۈرلەر پەقەت تىزىملىكنىڭ يىلتىز قاتلىمىدىلا بولالايدۇ.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>تۈرنى ئۆزىنىڭ ئىچىگە يۆتكىگىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>تارماق تىزىملىكلەر بەك چوڭقۇر ئۇۋىلانغان (ئەڭ كۆپ %1 قاتلام).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>يېڭى تۈر</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>يېڭى تارماق تۈر</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (نۇسخا)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>ئۆلچەملىك تۈرلەرنى ئېلىۋەتكىلى بولمايدۇ؛ پەقەت قايتا تەرتىپلىگىلى بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>كۆڭۈلدىكىنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>بارلىق ئۆزلەشتۈرۈلگەن تۈرلەرنى ئېلىۋېتىپ، مەزمۇن تىزىملىكىنىڭ زاۋۇت تەرتىپىگە قايتامسىز؟ ئۆزگەرتىش پەقەت «ئىشلەت» تىن كېيىن كۈچكە ئىگە بولىدۇ، ئۇنىڭدىن ئىلگىرى ئەسلىگە قايتۇرغىلى بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>كۆڭۈلدىكى تىزىملىك ئەسلىگە كەلتۈرۈلدى (تېخى ئىشلىتىلمىدى).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>ئىشلىتەلمىدى: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>ئىشلىتىش بىكار قىلىندى: بۇ تەھرىرلىگۈچ ئوقۇغاندىن كېيىن تىزىملىك ھۆججىتى باشقا كۆزنەك ياكى پروگرامما تەرىپىدىن ئۆزگەرتىلگەن.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>سەپلىمىنى ساقلىغىلى بولمىدى: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>ئىشلىتىلدى. بارلىق كۆزنەكلەردە كېيىنكى مەزمۇن تىزىملىكىدىن باشلاپ كۈچكە ئىگە بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>بۇ تەھرىرلىگۈچ ئاچقاندىن كېيىن مەزمۇن تىزىملىكى ھۆججىتى باشقا كۆزنەك ياكى پروگرامما تەرىپىدىن ئۆزگەرتىلگەن.
+
+ھازىر ئىشلەتسىڭىز، بۇ ئۆزگەرتىشلەر يوقىلىدۇ.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;ھۆججەتتىن قايتا يۈكلە (ئۆزگەرتىشلىرىمنى تاشلايدۇ)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;بۇ يەردىكىسى بىلەن ئۈستىگە يېز</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>ھۆججەتتىن قايتا يۈكلەندى: بۇ تەھرىرلىگۈچتىن سىرت قىلىنغان ئۆزگەرتىشلەر يۈكلەندى، سىزنىڭكى تاشلىۋېتىلدى.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>ھەئە</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>ياق</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>چىقىرالمىدى: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>%1 غا چىقىرىلدى</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>تىزىملىكنى چىقىرىش</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>نېمە چىقىرىلىدۇ؟</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>ھەممىسى (ئۆلچەملىك + ئۆزلەشتۈرۈلگەن)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>پەقەت ئۆزلەشتۈرۈلگەن تۈرلەر</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>مەزمۇن تىزىملىكىنى چىقىرىش</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>مەزمۇن تىزىملىكى (*.json);;بارلىق ھۆججەتلەر (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>مەزمۇن تىزىملىكىنى ئىمپورت قىلىش</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>%1 نى ئوقۇغىلى بولمىدى: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: ھۆججەت بەك چوڭ (ئەڭ كۆپ %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>ئىمپورت قىلىش رەت قىلىندى</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>%1 ھۆججىتى ئىمپورت قىلىنمىدى: ئۇ دەلىللەشتىن ئۆتمىدى. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>يول بويىچە خاتالىقلار</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>ئىمپورت قىلىش رەت قىلىندى: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>ئىمپورت قىلىندى (جەمئىي %1 ئۆزلەشتۈرۈلگەن تۈر)؛ تېخى ئىشلىتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>ئۆلچەملىك تىزىملىك تۈرى: ئۇنى قايتا تەرتىپلىگىلى بولىدۇ، ئەمما ئېلىۋەتكىلى ياكى ئۆزگەرتكىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  ئايرىغۇچ  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>ئۆلچەملىك ئايرىغۇچ: ئۇنى يۆتكىگىلى ياكى ئېلىۋەتكىلى بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>ئۆزلەشتۈرۈلگەن تۈرنى ئېلىۋېتىدۇ (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>تىزىملىكتىن بىر تۈر تاللاڭ، ياكى «تۈر قوش» نى ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» مەزمۇن تىزىملىكىنىڭ ئۆلچەملىك تۈرى. ئۇنى يۆتكىگىلى بولىدۇ (يۇقىرى يۆتكە، تۆۋەن يۆتكە، سۆرەش)، ئەمما ئېلىۋەتكىلى، ئاتىنى ئۆزگەرتكىلى ياكى ئۆزگەرتكىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>ئايرىغۇچ: تۈر گۇرۇپپىلىرى ئارىسىدىكى سىزىق. ئۇنى يۆتكىگىلى، نۇسخىلىغىلى ياكى ئېلىۋەتكىلى بولىدۇ.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>ئىشلىتىشتىن ئىلگىرى ئوڭشاشقا تېگىشلىك %n مەسىلە بار. بىرىنچىسى: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>مىسال</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(باشقا سىستېما تۈرلىرى)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>يېڭى بەتكۈچتە ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>يېڭى كۆزنەكتە ئاچ</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>تېز زىيارەتكە مىخلا</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>تېكىست تەھرىرلىگۈچتە تەھرىرلە</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>تېرمىنالدا ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>بۇنىڭ بىلەن ئاچ</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>ھەممىنى يېيىش…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>بۇ يەرگە يېيىش</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>يول سۈپىتىدە كۆچۈر</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>باشقا سىستېما تۈرلىرى</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>ئەۋەتىش</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>يېڭى</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>كېس</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>كۆچۈر</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>چاپلا</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>چىقار</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>تېزلەتمە قۇر</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>ئاتىنى ئۆزگەرت</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>خاسلىق</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>كۆرۈنۈش</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>تەرتىپلە</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>گۇرۇپپىلا</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>يېڭىلا</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>ھەممىنى تاللا</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>يوشۇرۇن ھۆججەتلەرنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>تور ئورنى قوش</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>ياپ</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>كۆڭۈلدىكى</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>ئايرىغۇچ</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>«%1» پروگراممىسى PATH دىن تېپىلمىدى (نىسپىي تۈرلەر، مەسىلەن «.» ياكى قۇرۇقلىرى نەزەردىن ساقىت قىلىنىدۇ).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>«%1» پروگراممىسى مۇتلەق يول ئەمەس؛ نىسپىي يول خىزمەت قىسقۇچىغا باغلىق بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» يوق ياكى ئىجرا قىلغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>ئۆلچەملىك تۈر «%1» پىلاندا يوق ئىدى ھەمدە ئاخىرىغا قايتۇرۇلدى.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>مەزمۇن تىزىملىكى: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>خىزمەت قىسقۇچى «%1» يوق.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>قوزغىتالمىدى: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>بۇيرۇق %1 كودى بىلەن ئاخىرلاشتى.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>بۇيرۇق ئۈزۈلدى.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>مەزمۇن تىزىملىكىنى ئىمپورت قىلىش</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>ھۆججەت: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>ئاگاھلاندۇرۇش: بۇ ھۆججەت %n بۇيرۇق ئېلىپ كېلىدۇ. ئۇلار تىزىملىكتە قالىدۇ ھەمدە سىز ئىجرا قىلغاندا ئىجازىتىڭىز بىلەن ئىجرا بولىدۇ. ھازىر ھېچنېمە ئىجرا قىلىنمايدۇ، ئەمما پەقەت ئىشەنچلىك كىشىلەرنىڭ ھۆججىتىنىلا ئىمپورت قىلىڭ. تۆۋەندىكى تىزىملىكنى تەكشۈرۈڭ.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>ئىمپورت قىلىنىدىغان بۇيرۇقلار</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>ئورنى</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>تۈر</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>بۇيرۇق</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[ASCII ئەمەس] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[ئۇزۇن قۇر] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>ھەر بىر بۇيرۇق تولۇق (ھېچنېمە قىسقارتىلمىغان؛ گەۋدىلەندۈرۈلگەن: ASCII ئەمەس ھەرپ-بەلگىلەر، قۇر ئۈزۈش ۋە قاچۇرۇش بەلگىلىرى، ئۇزۇن قۇرلار):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>بۇيرۇقلار تولۇق</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>بۇ بۇيرۇقلارنىڭ ئىجرا قىلىنىشى مۇمكىنلىكىنى چۈشىنىمەن ھەمدە ئۇلارنى ئىمپورت قىلماقچىمەن</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>قانداق ئىمپورت قىلىش</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;بىرلەشتۈر</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>ھۆججەتتىكى ئۆزلەشتۈرۈلگەن تۈرلەرنى مەۋجۇتلىرىغا قوشىدۇ. ئۆلچەملىك تۈرلەرنىڭ تەرتىپى ئۆز پېتى قالىدۇ.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;ئالماشتۇر</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>ھۆججەتنىڭ تەرتىپى ۋە تۈرلىرىنى ئىشلىتىدۇ. ئۆلچەملىك تۈرلەر تىزىملىكتە قالىدۇ: ئۇلار ھەرگىز يوقالمايدۇ.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;ئىمپورت قىل</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 بۇيرۇق، %2 تارماق تىزىملىك، %3 ئۆزىنىڭ ئايرىغۇچى؛ %4 ئۆلچەملىك تۈرنىڭ ئورنى.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 بۇيرۇق shell نى ئىشلىتىدۇ.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>ھۆججەت سىمۋوللۇق ئۇلىنىش (symbolic link) بولۇپ، ئىشلىتىلمەيدۇ (ئۆزگەرتىلمەيدۇ)؛ بۇ يەرگە ئادەتتىكى ھۆججەت قويۇڭ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>ھۆججەتنى ئوقۇغىلى بولمىدى: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>يول ئادەتتىكى ھۆججەت ئەمەس (قىسقۇچ، تۇرۇبا ياكى ئۈسكۈنە) ھەمدە ئىشلىتىلمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>ھۆججەت باشقا ئىشلەتكۈچىگە تەۋە (uid %1) ھەمدە باشقۇرغۇچى تەرىپىدىنمۇ ئىشلىتىلمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>ھۆججەتنى باشقا ئىشلەتكۈچىلەر ئۆزگەرتەلەيدۇ ھەمدە ئۇنى چەكلىگىلى بولمىدى (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>ھۆججەتنىڭ قىسقۇچىنى باشقا ئىشلەتكۈچىلەر ئۆزگەرتەلەيدۇ ھەمدە ئۇنى چەكلىگىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>مەزمۇن تىزىملىكىنى ئۆزلەشتۈرۈش ھۆججىتىنى ئىشلەتكىلى بولمىدى؛ كۆڭۈلدىكى تىزىملىك ئىشلىتىلىۋاتىدۇ. ھۆججەت ئەسلىگە كەلتۈرەلەيدىغان قىلىپ ساقلاندى: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>ھۆججەت بەك چوڭ.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>قۇرۇق يول.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>سەپلىمە قىسقۇچىنى قۇرالمىدى.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>سەپلىمە ھۆججىتى سىمۋوللۇق ئۇلىنىش؛ ئىشلىتىش ئۈچۈن ئۇنى ئېلىۋېتىڭ ياكى ئادەتتىكى ھۆججەتكە ئالماشتۇرۇڭ.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>سەپلىمە ھۆججىتىنىڭ يولى ئادەتتىكى ھۆججەت ئەمەس؛ ئىشلىتىش ئۈچۈن ئۇنى ئېلىۋېتىڭ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>زاپاسلاش ئۈچۈن نۆۋەتتىكى ھۆججەتنى ئوقۇغىلى بولمىدى: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>نۆۋەتتىكى ھۆججەتنىڭ زاپىسىنى قۇرالمىدى: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>يېتەكلەش تاختىسى</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>مىخلانغان ئورۇنلار، بۇ كومپيۇتېر ۋە تور</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>باش بەت</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>ئەخلەت ساندۇقى</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>بۇ كومپيۇتېر</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>تور</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>ئۈستەل يۈزى</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>پۈتۈكلەر</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>سۈرەتلەر</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>مۇزىكا</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>سىنلار</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 تۈر</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 تۈر تاللاندى</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 تۈر تاللاندى</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 بوش</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;قاتلا</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;يېيىش</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>يېڭى &amp;جەرياندا ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>يېڭى &amp;بەتكۈچتە ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>يېڭى &amp;كۆزنەكتە ئاچ</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>نۆۋەتتىكى قىسقۇچنى تېز زىيارەتكە مىخلا</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>تېز زىيارەتتىن &amp;ئۈزۈۋەت</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>تېز زىيارەتكە مىخلا</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>&amp;تېز زىيارەتكە مىخلا</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>تېز زىيارەتتىن &amp;ئېلىۋەت</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;تېرمىنالدا ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>بۇ يەردە Power&amp;Shell كۆزنىكىنى ئاچ</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Microsoft Defender بىلەن سايىلە...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>BitLoc&amp;ker نى ئاچ</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>زىيارەت ھوقۇقى &amp;بەر</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>ئالدىنقى &amp;نەشرىنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>ئامبارغا &amp;قوش</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>&amp;باشلاشقا مىخلا</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>&amp;يول سۈپىتىدە كۆچۈر</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;ئەۋەت</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;كېس</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;كۆچۈر</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>ئاتىنى &amp;ئۆزگەرت</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;يېڭى</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;خاسلىق</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;فورماتلا...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;چىقار</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>ئۇلىنىشنى &amp;ئۈز</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;باشقۇر</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>تور &amp;قوزغاتقۇچىنى تەسۋىرلە...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>تور &amp;قوزغاتقۇچنىڭ ئۇلىنىشىنى ئۈز...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>تور &amp;ئورنى قوش</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>ئەخلەت &amp;ساندۇقىنى بوشات</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;كۆڭۈلدىكى ئامبارلارنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>يېتەكلەش تاختىسىدا كۆرسەتمە</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>&amp;ئامبارلارنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>&amp;بارلىق قىسقۇچلارنى يېيىش</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>نۆۋەتتىكى &amp;قىسقۇچقىچە يېيىش</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;ئۇلا</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>File Explorer</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows «%1» نى تاپالمىدى. ئىملانى تەكشۈرۈپ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>سىزدە بۇ قىسقۇچقا كىرىش ئىجازىتى يوق.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>بۇ قىسقۇچقا مەڭگۈلۈك كىرىش ھوقۇقىغا ئېرىشىش ئۈچۈن «داۋاملاشتۇر» نى چېكىڭ.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>داۋاملاشتۇر</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>تور خاتالىقى</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows %1 غا كىرەلمەيدۇ</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>ئىسىمنىڭ ئىملاسىنى تەكشۈرۈڭ. بولمىسا تورىڭىزدا مەسىلە بولۇشى مۇمكىن. تور مەسىلىلىرىنى ئېنىقلاپ ھەل قىلىپ بېقىش ئۈچۈن «دىئاگنوز» نى چېكىڭ.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>خاتالىق كودى: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>تور ئىسمى تېپىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>تور يولى تېپىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>دىئاگنوز</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>قىسقۇچ ئىشلىتىلىۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>قىسقۇچ ياكى ئۇنىڭدىكى ھۆججەت باشقا پروگراممىدا ئېچىلغان بولغاچقا، مەشغۇلاتنى تاماملىغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>قىسقۇچ ياكى ھۆججەتنى يېپىپ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>قايتا سىنا</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>USB ئاممىۋى ساقلاش ئۈسكۈنىسىنى چىقىرىشتا مەسىلە</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>بۇ ئۈسكۈنە ھازىر ئىشلىتىلىۋاتىدۇ. ئۈسكۈنىنى ئىشلىتىۋاتقان بارلىق پروگرامما، كۆزنەك ياكى باشقا بەتكۈچلەرنى يېپىپ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>ئورۇننى ئىشلەتكىلى بولمايدۇ</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 غا كىرگىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows «%1» غا كىرەلمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>تەپسىلاتنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>تەپسىلاتنى يوشۇر</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>تۈرنىڭ ئۇچۇرىنى ئوقۇغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>سىمۋوللۇق ئۇلىنىشنىڭ ئۆز ئىجازىتى يوق: نىشان ھۆججەتنىڭ خاسلىقىنى ئېچىڭ.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>قىسقۇچلار پروگرامما سۈپىتىدە ئىجرا قىلىنمايدۇ. قىسقۇچ ئۈچۈن سىستېمىنىڭ ئىجرا قىلىش ئىجازىتى ئۇنىڭغا كىرىشتۇر (تەھرىرلە…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>پەقەت ئادەتتىكى ھۆججەتلەرنىلا پروگرامما سۈپىتىدە ئىجرا قىلغىلى بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>بۇ تۈرنىڭ ھۆججەت سىستېمىسى پەقەت ئوقۇشقا بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>ئىجازەتنى پەقەت ئىگىسى ياكى باشقۇرغۇچىلا ئۆزگەرتەلەيدۇ.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>ئۇ سىمۋوللۇق ئۇلىنىش؛ ئىجازەت نىشان ھۆججەتكە تەۋە</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>ئۇ ئادەتتىكى ھۆججەت ئەمەس</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>ھۆججەت سىستېمىسى ئۆزگەرتىشنى قوبۇل قىلدى، ئەمما ئىجرا قىلىش ئىجازىتىنى ئىشلەتمىدى (بارلىق ھۆججەتكە بىر مۇقىم ھالەت بولغان vfat، ntfs ۋە بەزى FUSE ھۆججەت سىستېمىلىرىدا ئادەتتىكى ئىش)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>ئىجازەتنى ئۆزگەرتكىلى بولمىدى: /proc ئۇلانمىغان (ھۆججەتنى سىمۋوللۇق ئۇلىنىشلارغا ئەگەشمەي ئۆزگەرتىش ئۈچۈن كېرەك)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>ھۆججەت ئىسمى قۇرۇق بولسا ياكى «/» نى ئۆز ئىچىگە ئالسا بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>بۇ قىسقۇچتا «%1» دېگەن تۈر ئاللىبۇرۇن بار.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>ئاتىنى ئۆزگەرتكىلى بولمىدى: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>ھەئە</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>ياق</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>خاسلىق</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>كۆچۈر</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>ھۆججەت قىسقۇچى</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>ھۆججەت</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>ھۆججەت تىپى:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>بۇنىڭ بىلەن ئېچىلىدۇ:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>دىسكىدىكى چوڭلۇقى:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>ئۆزگەرتىلگەن:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>زىيارەت قىلىنغان:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>قۇرۇلغان:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>ئاتىرىبۇتلار:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>ئۆز ئىچىگە ئالىدۇ:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>ياپ</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 تۈر</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 نىڭ خاسلىقى</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>ئومۇمىي</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>بىخەتەرلىك</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>تەپسىلات</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>ئىشلەت</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>تىپى:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>ئۆزگەرت…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>ئورنى:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>چوڭلۇقى:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>پەقەت ئوقۇشقا بولىدۇ</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>يوشۇرۇن</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linux تا تۈرنى يوشۇرۇش ئۇنىڭ ئىسمىغا باغلىق (چېكىت بىلەن باشلىنىدۇ). ئۆزگەرتىش ئۈچۈن تۈرنىڭ ئاتىنى ئۆزگەرتىڭ.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>%1 تىپىدىكى ھەممىسى</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>كۆپ تىپ</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>%1 دىكى ھەممىسى</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>كۆپ ئورۇن</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>ھېسابلاۋاتىدۇ…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>ئاتىرىبۇتلارنى پەقەت يەرلىك تۈرلەردىلا ئۆزگەرتكىلى بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 ھۆججەت</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 ھۆججەت</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(ئەپ يوق)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>ئىجرا قىلىش</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>ھۆججەتنى پروگرامما سۈپىتىدە ئىجرا قىلىشقا يول قوي</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>تاللانغان تۈرلەرنىڭ ھېچقايسىسى پروگرامما سۈپىتىدە ئىجرا قىلىشنى ئۆزگەرتىشكە يول قويمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>بەلگە قويۇلغان: ئىگىسى، گۇرۇپپا ۋە ھۆججەتنى ئوقۇيالايدىغان باشقىلار ئۇنى ئىجرا قىلالايدۇ. بەلگە قويۇلمىغان: ھېچكىم ئىجرا قىلالمايدۇ.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+تۈرلەرنىڭ ھالىتى ئوخشىمايدۇ: سىز بەلگە قويمىغۇچە ياكى بەلگىنى ئېلىۋەتمىگۈچە ھېچنېمە ئۆزگەرمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%2 تۈرنىڭ %1 ى ئۆزگەرتىلمەيدۇ (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>كۆپ تۈر تاللاندى: ئىگىسى، گۇرۇپپا ۋە باشقىلارنىڭ ئىجازىتى بىرمۇبىر تەھرىرلىنىدۇ. تۆۋەندىكى تاللانما تاللاشتىكى بارلىق ئادەتتىكى ھۆججەتلەرگە ئىشلىتىلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>ئوبيېكت ئىسمى:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>گۇرۇپپا ياكى ئىشلەتكۈچى ئىسىملىرى:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (ئىگىسى)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (گۇرۇپپا)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>باشقىلار</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>تەھرىرلە…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>ئىجازەتنى ئۆزگەرتىش ئۈچۈن «تەھرىرلە» نى چېكىڭ.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>مۇنۇنىڭ ئىجازىتى
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>يول قوي</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>رەت قىل</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>يۇقىرىدىكى ئىجازەتلەر ھۆججەت سىستېمىسىنىڭ زىيارەت بىتلىرى (ئىگىسى، گۇرۇپپا ۋە باشقىلار). «رەت قىل» بىتنىڭ بەلگىلەنمىگەنلىكىنى بىلدۈرىدۇ.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>ئوقۇش</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>يېزىش</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>قىسقۇچقا كىرىش (ئىجرا قىلىش)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>ئىجرا قىلىش</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>ئىگىسى</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>گۇرۇپپا</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>ئىجازەتنى ئۆزگەرتىش</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>«%1» نىڭ ئىجازىتىنى %2 دىن %3 كە ئۆزگەرتەمسىز؟</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>خاسلىق</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>قىممىتى</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>چۈشەندۈرۈش</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>ماۋزۇ</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>تېما</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>باھا</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>خەتكۈچلەر</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>ئىزاھلار</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>رەسىم</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>ئۆلچىمى</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>كەڭلىك</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>ئېگىزلىك</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>توغرىسىغا ئېنىقلىق</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>بويىغا ئېنىقلىق</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>بىت چوڭقۇرلۇقى</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>ئىسىم</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>تۈر تىپى</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>قىسقۇچ يولى</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>قۇرۇلغان چېسلا</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>ئۆزگەرتىلگەن چېسلا</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>زىيارەت قىلىنغان چېسلا</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>چوڭلۇقى</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>ئاتىرىبۇتلار</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>ئىگىسى</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>%1 نىڭ ئىجازىتى</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>ئاتىرىبۇتلارنى ئىشلىتىۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>تۈرلەرنى ساناۋاتىدۇ…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>ئەگەر بىكار قىلساڭىز، ئاللىبۇرۇن ئۆزگەرتىلگەنلەر ئۆزگەرگەن پېتى قالىدۇ: ئۆزگەرتىشلەر ئەسلىگە قايتۇرۇلمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 تۈر تېپىلدى</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 تۈر تېپىلدى</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 تۈرنىڭ 1 ى</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%2 تۈرنىڭ %1 ى</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>پەقەت ئوقۇشقا بولىدىغان قىلىپ بەلگىلەۋاتىدۇ…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>پەقەت ئوقۇشقا بولىدىغان بەلگىنى تازىلاۋاتىدۇ…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>مەشغۇلات بىكار قىلىندى</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>ئاتىرىبۇتلار مەغلۇبىيەت بىلەن ئىشلىتىلدى</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>ئاتىرىبۇتلار ئىشلىتىلدى</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 تۈر ئۆزگەرتىلدى</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 تۈر ئۆزگەرتىلدى</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 مەغلۇبىيەت</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 مەغلۇبىيەت</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 تۈردە بۇ ئاتىرىبۇت ئاللىبۇرۇن بار ئىدى.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 تۈردە بۇ ئاتىرىبۇت ئاللىبۇرۇن بار ئىدى.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 سىمۋوللۇق ئۇلىنىش ئۆز پېتى قالدۇرۇلدى (ئۇلىنىشلارغا ھەرگىز ئەگەشمەيدۇ).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 سىمۋوللۇق ئۇلىنىش ئۆز پېتى قالدۇرۇلدى (ئۇلىنىشلارغا ھەرگىز ئەگەشمەيدۇ).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 قىسقۇچقا كىرىلمىدى (باشقا ئۇلاش نۇقتىسى ياكى %2 قاتلامدىن چوڭقۇر).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 قىسقۇچقا كىرىلمىدى (باشقا ئۇلاش نۇقتىسى ياكى %2 قاتلامدىن چوڭقۇر).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>مەشغۇلات بىكار قىلىندى. ئاللىبۇرۇن بىر تەرەپ قىلىنغان تۈرلەر ئۆزگەرگەن پېتى قالىدۇ؛ ئۆزگەرتىشلەر ئەسلىگە قايتۇرۇلمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>بەزى تۈرلەرنى ئۆزگەرتكىلى بولمىدى. قالغانلىرى ئۆزگەرگەن پېتى قالىدۇ؛ ئۆزگەرتىشلەر ئەسلىگە قايتۇرۇلمايدۇ.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… ۋە تىزىملىكتە كۆرسىتىلمىگەن يەنە %1.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… ۋە تىزىملىكتە كۆرسىتىلمىگەن يەنە %1.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>مەغلۇبىيەتلەر:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>كىرىلمىگەن قىسقۇچلار:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>بىكار قىلىۋاتىدۇ…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>باشقا ئۇلاش نۇقتىسى (كىرىلمىدى)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>%1 قاتلامدىن چوڭقۇر (كىرىلمىدى)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc ئۇلانمىغان (ھۆججەتنى سىمۋوللۇق ئۇلىنىشلارغا ئەگەشمەي ئۆزگەرتىش ئۈچۈن كېرەك)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>ھۆججەت سىستېمىسى ئۆزگەرتىشنى قوبۇل قىلدى، ئەمما ئىشلەتمىدى (vfat، ntfs ۋە بەزى FUSE ئۇلاشلىرىدا ئادەتتىكى ئىش)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>قىسقۇچنى ئاچقىلى بولمىدى: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>قىسقۇچنى ئوقۇغىلى بولمىدى: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>ئىجازەتنى ئۆزگەرتكىلى بولمايدۇ (سىمۋوللۇق ئۇلىنىش)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>ئاتىرىبۇت ئۆزگەرتىشلىرىنى جەزملە</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>پەقەت ئوقۇشقا بولىدىغان قىلىپ بەلگىلە</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>پەقەت ئوقۇشقا بولىدىغان بەلگىنى تازىلا</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>تۆۋەندىكى ئاتىرىبۇت ئۆزگەرتىشلىرىنى قىلىشنى تاللىدىڭىز:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>بۇ ئۆزگەرتىشنى پەقەت بۇ قىسقۇچقىلا ئىشلىتەمسىز ياكى بارلىق تارماق قىسقۇچ ۋە ھۆججەتلەرگىمۇ ئىشلىتەمسىز؟</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>ئۆزگەرتىشلەرنى پەقەت بۇ قىسقۇچقىلا ئىشلەت</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>ئۆزگەرتىشلەرنى بۇ قىسقۇچقا، تارماق قىسقۇچ ۋە ھۆججەتلەرگە ئىشلەت</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>بۇ يەرگە &amp;كۆچۈر</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>بۇ يەرگە &amp;يۆتكە</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>بۇ يەردە &amp;تېزلەتمە قۇر</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>بەتكۈچنى يۇم</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>باشقا بەتكۈچلەرنى يۇم</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>ئوڭدىكى بەتكۈچلەرنى يۇم</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>بەتكۈچنى نۇسخىلا</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>بۇنىڭ بىلەن ئاچ</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>تەپسىلات</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>چوڭ سىنبەلگىلەر</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>يېڭى بەتكۈچ</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>كىچىكلەت</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>چوڭايت</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>ياپ</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>ئەسلىگە كەلتۈر</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>سانلىق مەلۇمات قىسقۇچى</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>چۈشۈرۈش بىكار قىلىندى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>ئىنتېرنېتقا ئۇلىنالمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>چۈشۈرۈش بەك ئۇزۇنغا سوزۇلدى ھەمدە توختىتىلدى.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>%1 ھۆججىتى ئامبارىدا ئەمدى يوق. ئامبار ئۈچىنچى تەرەپكە تەۋە بولۇپ، ئۆزگەرتىلگەن ياكى ئېلىۋېتىلگەن بولۇشى مۇمكىن.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>%2 نى چۈشۈرگەندە مۇلازىمېتىر خاتالىق (%1) بىلەن جاۋاب قايتۇردى.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>چۈشۈرۈش ئادرېسى رۇخسەت قىلىنغان تىزىملىكتە يوق ھەمدە رەت قىلىندى.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>مۇلازىمېتىر چۈشۈرۈشنى باشقا ئادرېسقا يوللىماقچى بولدى. بىخەتەرلىك ئۈچۈن بۇ رەت قىلىندى.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>%1 ھۆججىتى رۇخسەت قىلىنغان چەكتىن چوڭ ھەمدە رەت قىلىندى.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>%1 ھۆججىتى ئىناۋەتلىك سىنبەلگە (.ico) ئەمەس ھەمدە رەت قىلىندى.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>%1 ھۆججىتى بۇ پروگراممىغا مىخلانغان دەلىللەشكە (sha256) ماس كەلمەيدۇ ھەمدە رەت قىلىندى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>سىنبەلگىلەرنى سانلىق مەلۇمات قىسقۇچىڭىزغا يازالمىدى.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>بۇ پروگراممىنىڭ سىنبەلگە تىزىملىكى ئىناۋەتسىز.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>%1 غا يۆتكە</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>%1 غا كۆچۈر</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>%1 دە ئۇلىنىش قۇر</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>«%1» قىسقۇچىنى ئۆزىنىڭ ئىچىگە ياكى ئۇنىڭ تارماق قىسقۇچلىرىنىڭ بىرىگە يۆتكىيەلمەيسىز ياكى كۆچۈرەلمەيسىز.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>سۆرەپ تاشلاش</translation>
     </message>
 </context>
 </TS>

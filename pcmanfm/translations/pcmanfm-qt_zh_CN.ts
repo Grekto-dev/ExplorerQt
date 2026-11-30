@@ -900,7 +900,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>显示隐藏文件(&amp;H)</translation>
+        <translation>隐藏的项目(&amp;I)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1050,37 +1050,37 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>以文件名( &amp;B)</translation>
+        <translation>名称(&amp;N)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>以修改时间 (&amp;M)</translation>
+        <translation>修改日期(&amp;M)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>以创建时间(&amp;R)</translation>
+        <translation>创建日期(&amp;R)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>按删除时间(&amp;N)</translation>
+        <translation>删除时间(&amp;T)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>以文件类型 (&amp;T)</translation>
+        <translation>类型(&amp;Y)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>按所有者(&amp;O)</translation>
+        <translation>所有者(&amp;O)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>按组(&amp;G)</translation>
+        <translation>组(&amp;G)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
@@ -1090,7 +1090,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>隐藏文件次后(&amp;H)</translation>
+        <translation>隐藏项在后(&amp;L)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1125,12 +1125,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>区分大小写(&amp;C)</translation>
+        <translation>区分大小写(&amp;S)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>以文件大小 (&amp;S)</translation>
+        <translation>大小(&amp;Z)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1205,12 +1205,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>显示缩略图(&amp;N)</translation>
+        <translation>缩略图(&amp;N)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>显示缩略图</translation>
+        <translation>缩略图</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1427,7 +1427,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>打开终端(&amp;T)</translation>
+        <translation>在终端中打开(&amp;T)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1504,6 +1504,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>主工具栏</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>显示</translation>
     </message>
 </context>
 <context>
@@ -1606,6 +1610,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>终端模拟器未设置。</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>下载的 Windows 图标未通过验证，已被删除。正在使用 Fluent 主题。</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>使用 Windows 图标</translation>
     </message>
 </context>
 <context>
@@ -1883,6 +1895,202 @@ are left clicked, even when it is not the default file manager.</source>
 They might be useful if those folders are created again.</source>
         <translation>是否要删除不存在的文件夹的设置? 如果再次创建这些文件夹，它们可能会很有用。</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>无法创建 ZIP 文件</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>找不到 zip 程序。</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>请从同一文件夹中选择本地项目。</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>所选名称之一无法在本地进程中表示。</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>%1 处已存在项目。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>无法在 %1 中创建临时文件。</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>zip 程序已结束，但未创建文件。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>无法在不替换现有项目的情况下写入 %1。</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>搜索 %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>移到回收站</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>后退</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>前进</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>向上一级</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>此文件夹</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>筛选此文件夹中的文件</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>按名称在此文件夹中进行本地筛选。如需递归搜索，请使用高级菜单中的“查找文件”。</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>剪切</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>粘贴</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>共享</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>共享（此版本中不可用）</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>排序</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>查看</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>高级菜单</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>压缩为 ZIP 文件</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>固定到快速访问</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>添加到收藏夹</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>文件收藏夹尚不可用。</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>复制路径</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>全选</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>全部取消</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>反向选择</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>选项</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>详细信息</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>显示或隐藏详细信息窗格。</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>地址栏</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>超大图标</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>大图标</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>中等图标</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>小图标</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>平铺</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>内容</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>查看更多</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1915,6 +2123,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>打开用户定义列表</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>自动挂载和媒体自动运行仍由系统负责，而非本应用程序。</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>在删除确认中将“是”用作默认按钮</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>关闭（安全的默认设置）：初始焦点和 Enter 键位于“否”。开启：位于“是”，与 Windows 中相同。Esc、X 和 Alt+F4 始终回答“否”。</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>图标主题：</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>主页</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>此文件夹</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ 按钮、Ctrl+T 和双击选项卡栏所打开的内容：“主页”或当前选项卡的文件夹。Alt+Home 始终打开“主页”。</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>在以下位置打开新选项卡：</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>主题：</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>使用系统设置</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>浅色</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>深色</translation>
     </message>
 </context>
 <context>
@@ -1987,6 +2243,14 @@ They might be useful if those folders are created again.</source>
             <numerusform>已选中 %n 个项目</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>此电脑</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>主页</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2005,12 +2269,12 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>在新标签页中打开(&amp;A)</translation>
+        <translation>在新选项卡中打开(&amp;B)</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>在新窗口中打开(&amp;D)</translation>
+        <translation>在新窗口中打开(&amp;W)</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
@@ -2620,6 +2884,4740 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>无法以管理员身份打开。</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>文件系统根目录</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>此电脑</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>清除筛选</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>剪切</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>隐藏的父文件夹</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>滚动到路径末尾</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>创建快捷方式</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>无法创建指向以下位置的快捷方式：%1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>桌面（创建快捷方式）</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>压缩文件夹</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - 快捷方式</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>打开(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>打开方式(&amp;H)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>在新选项卡中打开(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>在新窗口中打开(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>在终端中打开(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>全部提取(&amp;X)…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>提取到此处(&amp;E)</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>剪切(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>复制(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>粘贴(&amp;P)</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>删除(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>还原(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>重命名(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>属性(&amp;R)</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>新建(&amp;E)</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>从快速访问取消固定(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>固定到快速访问(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>在文本编辑器中编辑(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>在默认文本编辑器中打开：%1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>复制为路径(&amp;A)</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>发送到(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>创建快捷方式(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>排序方式(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>显示隐藏的文件和文件夹(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>全选(&amp;A)</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>查看(&amp;V)</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>刷新(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>快捷方式</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 文件</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>选择单个文件以获取更多信息并共享其云内容。</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 个项目</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>已选择 %1 个项目</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>回收站</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>网络</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>文件位置</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>修改日期</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>文件夹</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>已用空间</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>可用空间</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>总大小</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>文件系统</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>共享</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>详细信息</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>共享（此版本中不可用）</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>尺寸</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>条目：«</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] “程序”字段是 shell 脚本 (/bin/sh -c)：它会被解释，而不仅仅是运行。
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] “%1”接收嵌入式代码 (-c, -e...) 并将其作为脚本解释。
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Shell 脚本：
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>程序：</translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>参数 (%1)：
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ 参数 %1 有 %2 个字符（长行）：在下方完整显示</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>工作文件夹：</translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>（显示的文件夹）</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+在终端中：%1   等待结束：%2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>显示于：%1 · 菜单：%2%3 · 选择：%4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>所有类型</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>经典</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>，现代</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>现代</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>仅适用于：</translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>从不适用于：</translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>等效命令行：</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>主页</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt 是一个独立项目，与 Microsoft 没有任何关联，也未获得其赞助或认可。“Windows”和“Explorer”是 Microsoft Corporation 的商标，此处仅用于说明本程序模仿的外观。</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>它不会将自身注册为默认的文件夹处理程序，不安装任何服务，也不会随会话启动。</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>版本</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt（正在使用）</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>项目页面</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>原始项目</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>库</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows 图标</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows 图标不属于 ExplorerQt，也不包含在任何软件包中。首选项中的“Windows”主题仅在您接受提示后，才会将它们下载到您的计算机上（约 40 个来自第三方存储库的 .ico 文件）。在该主题中，未下载的部分将使用项目自己的图标绘制，这些图标均为手工制作，没有复制 Windows 的任何内容；默认主题仅使用 Fluent 图标。</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>这些代码的来源</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt 是 LXQt 项目的文件管理器 PCManFM-Qt %1 的衍生版本（分支），并使用 libfm-qt 作为库。PCManFM-Qt 由 Hong Jen Yee (PCMan) 创建，由 LXQt 团队维护，代码来自 tsujan、Alf Gaida、Luís Pereira、Jerome Leclanche、Palo Kisa 以及许多其他人：截至基线的 git 历史记录了 %2 个不同的作者名称（另请参阅 AUTHORS 文件）。</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>变更了多少（实测）</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>应用程序代码中（pcmanfm/ 的 .cpp、.h 和 .ui 文件；工具 tools/origin_stats.py，git blame -w -M -C，在提交 %1 处测量，以 PCManFM-Qt %3 的提交 %2 为基线）：目前共有 %4 行，分布在 %5 个文件中。其中 %6 % 为新增，%7 % 仍来自 PCManFM-Qt。反过来看，PCManFM-Qt 在基线时的 %9 行中，仍有 %8 % 保留在代码中。</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>在实际编译的内容中（%1 个文件，%2 行），%3 % 的行是新增的。其中有 %4 个新文件、%5 个被重写超过一半的 PCManFM-Qt 文件、%6 个已删除的文件和 %7 个未改动的文件。另有 %8 个测试文件（%9 行）和 %10 个 CTest 条目；PCManFM-Qt 没有自动化测试。</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>简而言之：ExplorerQt 新增的代码远多于重写的代码。方法和确切数字见 docs/ORIGIN.md。</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt（LXQt，LGPL-2.1 或更高版本，版本 2.4.0）作为库使用，并带有 %1 个本地补丁（+%2 −%3 行）：</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001：可选的进度窗口，使 ExplorerQt 能显示自己的复制窗口。</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002：复制本地文件时的协作式暂停。</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003：文件操作的数据安全（通过临时文件复制，不删除不属于我们的内容，显示错误）。</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004：当回收站无响应时，侧边窗格不再在启动时挂起。</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005：库的数据文件直接从 .so 文件本身查找，因此软件包可以移动。</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>另外使用</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) 是界面的基础。默认主题使用 Fluent System Icons（MIT，版权所有 Microsoft），程序内嵌 Selawik 字体（SIL OFL 1.1，Microsoft）。页面：%1、%2、%3。</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>原始项目：</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>库：</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt 是自由软件：您可以根据自由软件基金会发布的 GNU 通用公共许可证（GPL）第 2 版或（由您选择的）任何更高版本（GPL-2.0-or-later）的条款重新分发和修改它，与 PCManFM-Qt 相同。许可证文本位于 LICENSE 文件中，也可在 %1 查看。</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>发布本程序是希望它有用，但不提供任何担保；甚至不附带适销性或特定用途适用性的默示担保。</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>组件</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>基础代码</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>库，带本地补丁</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>库，动态链接</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>默认主题的图标</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>内嵌字体</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>随软件包的 Qt 一起提供</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>完整文本和第三方声明位于 THIRD_PARTY_NOTICES.md（在软件包中，位于 /usr/share/doc/explorerqt/ 下）。</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>商标</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows、Explorer、Segoe 和 Fluent 是 Microsoft Corporation 的商标或名称，归其所有。ExplorerQt 是独立的，与 Microsoft 没有任何关联。</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>关于 ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt 图标</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>版本 %1（提交 %2）</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>适用于 Linux 的原生文件管理器，采用 Windows 11 文件资源管理器界面，使用 Qt Widgets 构建。</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>关于</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>来源与致谢</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>许可证</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>没有已安装的应用声明支持此文件类型。</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>显示更多应用</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>在这台电脑上选择应用</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>始终</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>设为默认值</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>仅一次</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>为此文件类型选择默认应用</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>为 %1 文件选择默认应用</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>选择用于打开这些文件的应用</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>选择用于打开此文件的应用</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>选择用于打开此 %1 文件的应用</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>选择应用</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>无法设置默认应用。</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>为 %1 文件选择默认应用</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>此文件属于通用类型 (%1)：选择默认应用会更改该类型所有文件的应用。请使用“仅一次”。</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>适用于类型为 %1 的所有文件</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>本地磁盘</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>可移动磁盘</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD 驱动器</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>网络驱动器</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>已断开连接的网络驱动器</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>可用 %1，共 %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>文件系统</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>该驱动器已不可用。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>替换或跳过文件</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>目标位置已有名为“%1”的文件</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>替换目标位置中的文件</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>跳过此文件</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>比较这两个文件的信息</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>至少有 %1 个文件同名</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>至少有 %1 个文件同名</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>目标位置有 %1 个同名文件</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>目标位置有 %1 个同名文件</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>替换目标位置中的文件</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>跳过这些文件</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>让我决定每个文件</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>类型：%1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>大小：%1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>修改日期：%1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>跳过</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>简略信息</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 个源文件夹</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 个目标文件夹</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 个文件冲突</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>共 %1 个文件冲突</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>您要保留哪些文件？</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>如果您同时选择两个版本，则会在复制的文件名后添加一个数字。</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>来自以下位置的文件</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>已存在于以下位置的文件</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>来自 %1 的文件</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>已在 %1 中的文件</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>文件冲突列表</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>跳过 %1 个日期和大小相同的文件</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>创建日期：%1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>空文件夹</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>项目类型：%1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>类型：%1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>尺寸：%1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>大小：%1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>修改日期：%1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>文件夹：%1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>文件：%1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>文件夹选项</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>常规</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>查看</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>还原为默认值</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>打开文件资源管理器时显示：</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>打开文件资源管理器时显示</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>主文件夹</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>此应用程序中，Windows 的“主页”和“此电脑”页面不是启动选项。</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>浏览文件夹</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>在同一窗口中打开每个文件夹</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>在不同窗口中打开每个文件夹</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>在列表中打开文件夹项目时适用。地址栏、侧边栏、“在新选项卡中打开”以及右键菜单中的“打开”项不遵循此选项。</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>按如下方式单击项目</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>单击打开项目</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>悬停选择的延迟在“首选项”中设置。</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>仅当我指向图标标题时才为其添加下划线</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>可以配置悬停选择，但不支持为标题添加下划线。</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>双击打开项目</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>隐私</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>显示常用文件夹</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>显示基于帐户的推荐项</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive 和 Microsoft 帐户推荐项不可用。</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>清除最近使用的文件和搜索记录</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>清除应用程序的最近使用文件和搜索记录。单击“应用”或“确定”时会确认清除；这不会影响系统历史记录。</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>在状态栏中显示项目数和可用空间</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>在状态栏中居中显示文件夹中的项目数及其所在驱动器的可用空间（例如“9 个项目，52.5 GB 可用”）。取消选中时，状态栏仅在左侧显示项目数。“此电脑”等虚拟文件夹不显示可用空间。</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>使用经典右键菜单
+（Windows 10 样式）</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>自定义…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>自定义右键菜单…
+重新排序，添加包含您自己命令的条目和子条目，导出和导入。</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>自定义右键菜单</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>右键单击时直接打开经典菜单，而不是 Windows 11 菜单。适用于所有已打开的窗口。</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>文件夹视图</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>应用到文件夹</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>重置文件夹</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>高级设置：</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>文件和文件夹</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>用颜色显示加密或压缩的 NTFS 文件</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>此选项依赖于 Windows NTFS 集成。</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>显示同步提供程序通知</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>未集成 OneDrive 和其他 Windows 云提供程序。</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>隐藏受保护的操作系统文件</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>此处未配置 Windows 系统文件保护。</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>隐藏的文件和文件夹</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>显示隐藏的文件和文件夹</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>不显示隐藏的文件和文件夹</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>设置没有自定义视图的文件夹的默认值。</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>始终显示图标，从不显示缩略图</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>登录时还原上一次的文件夹窗口</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>应用程序不控制登录；重新打开其自身的选项卡是“首选项”中的一个选项。</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>显示 Windows 库</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows 库不可用。</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>搜索方式</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>栏中的搜索框仅在当前文件夹中按名称筛选。如需单独搜索，请使用“查找文件”(Ctrl+F)。</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>使用 Windows 搜索索引</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>应用程序既不使用 Windows 搜索，也不使用 Windows 索引器。</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>搜索文件时（无索引）</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>同时搜索子文件夹</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>包括隐藏的文件和文件夹</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>在压缩文件中搜索（ZIP、CAB…）</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>搜索不会读取压缩文件内部。</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>使用 Cortana 和 OneDrive 搜索</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>搜索不使用 Cortana、OneDrive 或云帐户服务。</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>待处理</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>无法保存设置。更改仅对本次会话有效；请检查配置文件夹的权限，然后再次尝试“应用”。</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>图标主题：</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>图标主题</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>返回 Fluent 主题并删除已下载的 Windows 图标。</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>首选项</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>应用首选项</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>应用的行为、显示、用户界面、缩略图、音量及其他高级设置。</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>打开首选项…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>在此窗口上方打开“首选项”窗口。在此所做的更改会保持待定状态，直到单击“应用”或“确定”。</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>显示最近使用的文件</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>在以下位置打开新选项卡：</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>在以下位置打开新选项卡</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>主页</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>此文件夹</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>+ 按钮、Ctrl+T 和双击选项卡栏所打开的内容：“主页”或当前选项卡的文件夹。Alt+Home 始终打开“主页”。</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>将当前视图用于所有文件夹，并忘记为每个文件夹记住的视图和排序方式。不会清除已保存的列。</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>还原默认视图，并忘记为每个文件夹记住的视图和排序方式。</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>记住每个文件夹的视图设置</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>开启：再次打开某个文件夹时，会恢复在该文件夹中选择的视图（图标、列表、详细信息…）和排序方式。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>新建文件夹</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>新建文本文档</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>文件夹</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>是(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>否(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>如果更改文件扩展名，文件可能会变得不可用。</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>确实要更改吗？</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>重命名文件夹</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>重命名文件</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>要将“%1”重命名为“%2”吗？</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>此位置已存在同名文件夹。</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>此位置已存在同名文件。</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>确认文件夹替换</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>此目标位置已包含名为“%1”的文件夹。</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>如果有任何文件同名，系统会询问您是否要替换它们。
+
+仍要将此文件夹</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>创建日期：%1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>与此文件夹合并吗？</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>重试(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>文件夹正在使用</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>文件正在使用</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>无法完成操作，因为该文件夹或其中的文件已在另一个程序中打开。</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>请关闭该文件夹或文件，然后重试。</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>无法完成操作，因为该文件已在另一个程序中打开。</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>无法完成操作，因为该文件已在 %1 中打开。</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>请关闭该文件，然后重试。</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>类型：%1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>大小：%1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>修改日期：%1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>目标文件夹访问被拒绝</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>文件夹访问被拒绝</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>文件访问被拒绝</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>您需要权限才能执行此操作</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>文件名太长。</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>找不到该项目。请检查项目的位置，然后重试。</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>磁盘空间不足，无法完成此操作。</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>无法完成该操作。</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>文件名不能包含下列任何字符：</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>新建 %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>并非所有项目都已重命名（%1/%2）。</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>无法重命名：%1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>以及另外 %1 项</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>未尝试：%1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>已重命名的项目将保留其新名称。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>传输速度图</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>速度：正在计算…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>正在复制</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>正在移动</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>正在创建指向以下位置的链接</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>正在回收</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>正在删除</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>正在还原</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>正在更改以下项目的属性</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>正在发现项目</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>已完成 0%</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>详细信息</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>暂停操作</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>简略信息</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>回收</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>正在准备从 %2 %1</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 从 %3 到 %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 从 %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>名称：%1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>剩余时间：</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>剩余项目：%1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>剩余项目：%1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>已完成 %1%</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>正在取消 - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>已暂停 - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>正在暂停 - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>正在暂停…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>继续操作</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>无法完成该操作。</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>文件正在使用</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>无法完成操作，因为该文件已在另一个程序中打开。</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>请关闭该文件，然后重试。</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>需要权限</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>您需要权限才能执行此操作。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>速度：%1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>速度：%1 项/秒</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>速度：%1 项/秒</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 个项目</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 小时</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 小时</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 和 %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>剩余时间：正在计算…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>剩余时间：约 %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>还有更多文件夹未列出（上限为 %1）</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>无法打开该文件夹</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>该文件夹无响应（超时）</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>主页</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>此电脑</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>桌面</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>音乐</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>视频</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>网络</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>回收站</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>位置</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>设备和驱动器</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>网络位置</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>打开(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>在新选项卡中打开(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>在新窗口中打开(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>从快速访问取消固定(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>固定到快速访问(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>断开连接(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>弹出(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>属性(&amp;R)</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>查看(&amp;V)</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>排序方式(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>升序</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>降序</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>分组依据(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>（无）</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>刷新(&amp;F)</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>粘贴(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>添加网络位置(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>此文件夹为空。</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>没有与搜索条件匹配的项。</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>超大图标</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>大图标</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>中等图标</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>小图标</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>详细信息</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>平铺</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>内容</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>总大小</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>可用空间</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>修改日期</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>创建日期</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>删除日期</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>所有者</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>组</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>升序</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>降序</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>文件夹优先</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>隐藏项在后</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>区分大小写</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>详细信息窗格</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>删除文件夹</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>删除文件</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>确实要将此文件夹移到回收站吗？</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>确实要将此文件移到回收站吗？</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>确实要永久删除此文件夹吗？</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>确实要永久删除此文件吗？</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>创建日期：%1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>修改日期：%1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>类型：%1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>大小：%1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>原位置：</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>删除多个项目</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>确实要将这 %1 项移到回收站吗？</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>确实要永久删除这 %1 项吗？</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>确实要永久删除回收站中的所有项目吗？</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>是(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>否(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>无法验证此文件夹能否移到回收站。确实要永久删除它吗？</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>无法验证此文件能否移到回收站。确实要永久删除它吗？</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>无法验证这 %1 项能否移到回收站。确实要永久删除它们吗？</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>清空回收站</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>此文件夹太大，无法放入回收站。
+
+要永久删除它吗？</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>此文件太大，无法放入回收站。
+
+要永久删除它吗？</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>以及另外 %1 项</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>该项目在您回答后发生了变化，未被删除：</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>这些项目在您回答后发生了变化，未被删除：</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>删除</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>桌面</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>音乐</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>视频</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>本地存储</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>所有文件类型</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>图像</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>视频</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>按文件类型筛选</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>主页</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>最近</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>收藏夹</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>共享</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>无法显示最近的活动</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>您最近使用的文件将显示在此处。</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>您的收藏项将显示在此处。</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>尚无共享文件</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>没有与搜索条件匹配的项。</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>文件资源管理器需要获得权限，才能在此处显示您最近使用的文件。</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>您打开的文件将显示在此处，以便快速访问。</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>选择一个文件，然后选择“添加到收藏夹”，即可在此处访问它。</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>当有文件与您的帐户共享时，您可以在此处快速访问。</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>在“文件夹选项”中打开隐私设置</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>已固定</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>路径：%1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>打开文件位置</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>查看此文件的更多操作</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>查看(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>平铺</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>内容</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>排序方式(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>分组依据(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>刷新(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>粘贴(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>打开(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>在新选项卡中打开(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>在新窗口中打开(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>从快速访问取消固定(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>固定到快速访问(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>从快速访问中删除(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>复制为路径(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>复制(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>属性(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>从收藏夹中删除(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>添加到收藏夹(&amp;A)</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>从列表中删除(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>打开文件位置(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>快速访问</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>访问日期</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>活动</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>使用 Windows 图标</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>正在下载图标…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>正在验证并应用图标…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>正在下载图标…（%1/%2）</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>仍在使用 Fluent 主题。</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>现在将从 Internet 下载 Windows 图标。继续之前请阅读以下内容。</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• 这些图标是 Microsoft 的财产。它们不属于本软件，也不由本软件分发。
+• 它们将从第三方存储库（%1，版本 %2）下载，该存储库未声明任何许可证，且与本项目或 Microsoft 无关。
+• 使用它们的风险由您自行承担，且仅限个人使用。请确认 Microsoft 的条款和您所在国家/地区的法律是否允许。
+• 不会发送任何有关您的信息；仅下载图标文件。
+• 您可以随时返回 Fluent 主题并删除已下载的图标。</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>确认后将下载 Windows 图标。</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>删除已下载的图标</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent（默认）</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>下载并使用(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>下载的图标未通过验证，已被删除 (%1)。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>末尾有多余的“%”；若要表示字面的 %，请使用 %%。</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>此处不能使用 %1。</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 会展开为多个参数，必须单独作为一个参数。</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>未知占位符 %1。</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>占位符（每个都会变成独立的参数，绝不会成为 shell 文本）：
+  %f  第一个项目的路径
+  %F  所有项目的路径（单独作为一个参数）
+  %n  第一个项目的名称
+  %N  所有项目的名称（单独作为一个参数）
+      （位于参数开头的名称会以 ./name 传递，因此绝不会被当作选项、命令或选项文件）
+  %d  显示的文件夹
+  %p  包含第一个项目的文件夹
+  %u  第一个项目的 URL
+  %U  所有项目的 URL（单独作为一个参数）
+  %%  字面的 %
+在文件夹背景菜单中，“项目”指文件夹本身。</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>模式为空。</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>模式太长（最多 %1）。</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>不允许使用控制字符或不可见字符。</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>模式中的星号太多（最多 %1）：每个“*”都会使名称匹配的工作量成倍增加。</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>模式中的问号太多（最多 %1）。</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>模式中的“[...]”类太多（最多 %1）。</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>无效的 MIME 类型（示例：image/*、text/plain）。</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>程序不能为空。</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>程序包含空字符。</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>程序包含控制字符或不可见字符（例如文字方向字符），这可能会掩盖其实际行为。</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>shell 文本太长。</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>程序太长。</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>程序必须是绝对路径 (/usr/bin/x) 或仅为名称（x，将在 PATH 中查找）：像“%1”这样的相对路径会取决于当前文件夹。</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>程序不能包含占位符（路径绝不会成为可执行文件）；若要表示字面的 %，请使用 %%。</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>参数太多（最多 %1）。</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>参数 %1 太长。</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>参数 %1 包含空字符。</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>参数 %1 包含控制字符或不可见字符（例如文字方向字符）。</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>参数 %1：%2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>工作目录无效。</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>工作目录：%1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>工作目录必须是绝对路径（或以 %d 或 %p 开头）。</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[在终端中] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>标识符无效（请使用字母、数字以及 . _ : -，最多 %1 个字符）。</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>只有子菜单才有子项。</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>标识符“%1”已保留给标准项。</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>标识符“%1”已保留给标准分隔符。</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>标签不能为空。</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>标签太长（最多 %1）。</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>标签中不允许使用控制字符或不可见字符（包括文字方向字符）。</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>标签“%1”与标准菜单项相同；请选择其他名称，以免使用菜单的人感到困惑。</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>图标名称太长。</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>请使用主题图标的名称（字母、数字、. _ -）。</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>未知类型“%1”（file、folder、drive、background）。</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>此菜单中不存在类型“%1”。</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>模式太多（每个列表最多 %1 个）。</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>超出允许的范围。</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>最小值大于最大值。</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>该条目不会出现在任何菜单中（经典/现代）。</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>子菜单嵌套太深（最多 %1 层）。</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>标准项只能位于菜单的根级别。</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>版本 %1 不是当前版本 (%2)。</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>未知的标准项“%1”。</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>标准项“%1”重复。</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>标识符“%1”重复。</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>条目太多（最多 %1）。</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>条目“%1”已禁用（请在编辑器中修复）：%2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>文件太大（%1 字节；最大 %2）。</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>JSON 无效（位置 %1）：%2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>文档必须是 JSON 对象。</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>没有版本：视为草稿（版本 0）。</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>必须是非负整数。</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>未来版本 (%1)：此版本的应用程序最高支持 %2。</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>版本 %1 的文档已迁移到 %2。</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>应为“explorerqt.context-menu”。</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>必填字段。</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>必须是对象。</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>已忽略未知的标准项“%1”。</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>“%1”是标准项，已移回根级别。</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>“%1”重复；副本已被忽略。</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>标识符“%1”重复或无效；已重新生成。</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>标准项“%1”缺失，已重新插入到其默认位置。</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>缺少 %1 个标准项，已重新插入到其默认位置：%2。</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>未选择任何项目。</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>项目名称不是有效的 UTF-8，无法安全地传递给命令。</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>该项目不是本地文件 (%f)。</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>该项目不是本地文件 (%p)。</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>该项目没有 URL (%u)。</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>当前文件夹未知 (%d)。</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>文件夹名称不是有效的 UTF-8，无法安全地传递给命令。</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>其中一个项目的名称不是有效的 UTF-8，无法安全地传递给命令。</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>其中一个项目不是本地文件 (%F)。</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>其中一个项目没有 URL (%U)。</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>程序“%1”必须是绝对路径才能在终端中运行。</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>未配置终端模拟器（首选项 &gt; 高级）。</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal 只接收单个文本形式的命令 (-e)，这对文件名来说不安全。请在“首选项 &gt; 高级”中选择其他模拟器（xterm、konsole、xfce4-terminal、gnome-terminal…）。</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>“%1”不在顺序中，已追加到末尾。</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>某些自定义条目的筛选条件对当前所选内容来说运算量过大；它们已在此菜单中隐藏。</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[已完成，退出代码 %1。按 Enter 关闭]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>未知键。</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>必填字段。</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>必须是字符串。</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>必须是 true 或 false。</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>必须是 0 到 %1 之间的整数。</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>必须是字符串列表。</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>列表太长（最多 %1）。</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>必须是对象。</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>未知上下文“%1”（请使用 classic 或 modern）。</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>在 shell 中运行：程序文本由 /bin/sh 解释。</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>条目太多（最多 %1）。</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>未知类型“%1”（builtin、custom、submenu、separator）。</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>子菜单嵌套太深（最多 %1 层）。</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>必须是列表。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>自定义右键菜单</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>关于配置文件的警告</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>要自定义的菜单</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>文件、文件夹和驱动器</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>文件夹背景</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>上移(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>将条目上移一个位置 (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>下移(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>将条目下移一个位置 (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>减少缩进(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>将条目移出子菜单 (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>增加缩进(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>将条目放入上一个子菜单 (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>添加条目(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>带命令的新条目 (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>添加子菜单(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>新建子菜单</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>添加子条目(&amp;B)</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>在所选子菜单中新建条目</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>添加分隔符(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>分隔线</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>重复(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>复制自定义条目 (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>删除(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>删除自定义条目 (Delete)。标准项无法删除。</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>撤消(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>撤消上一次更改 (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>重做(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>重做已撤消的更改 (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>菜单条目</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>右键菜单条目列表。带挂锁的项为标准项，只能重新排序。</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>条目</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>属性和预览</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>属性(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>预览对象</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>文件夹</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>驱动器</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>所选项目数</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>一个项目</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>多个项目（3）</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>菜单样式</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>经典</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>现代</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>示例名称</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME 类型来自示例名称的扩展名。</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>菜单对象(&amp;M)：</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>选择(&amp;S)：</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>样式(&amp;T)：</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>示例名称(&amp;N)：</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>生成的菜单</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>预览使用与真实菜单相同的引擎，显示此类项目会出现的内容。</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>预览(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>消息</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>还原默认值(&amp;D)…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>恢复为出厂菜单（会要求确认）</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>导入(&amp;I)…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>读取 JSON 文件。会显示将要导入的内容，并在进行任何更改之前要求确认。</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>导出(&amp;X)…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>将菜单保存到 JSON 文件</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>应用(&amp;A)</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>文件夹</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>本地磁盘</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>当前文件夹</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>条目的文本。在快捷键字母前使用 &amp;。</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>图标</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>图标主题中的名称（可选）</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>启用(&amp;B)（显示在菜单中）</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>标签(&amp;L)：</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>图标(&amp;I)：</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>命令</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>程序</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>例如 /usr/bin/convert 或 eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>参数，每行一个</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>每行一个参数，例如：
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+每行是一个参数（无引号，无 shell）。使用 \n 表示换行，使用 \\ 表示反斜杠。</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>占位符：%f %F 文件 · %n %N 名称 · %d 文件夹 · %p 项目所在文件夹 · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>工作文件夹</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>空 = 显示的文件夹；绝对路径、%d 或 %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>在终端中运行(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>等待完成并显示失败(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>取消选中时，程序启动后即释放（不会阻塞，也不会出现退出错误）。</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>在 shell 中运行（危险）(&amp;S)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>“程序”字段的文本会成为 /bin/sh 脚本；参数以 $1、$2… 的形式传入（请使用 &quot;$@&quot;）。不要在脚本内使用 %f 构造命令。</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>警告：在 shell 模式下，程序文本由 /bin/sh 解释。文件仍作为参数 ($1, $@) 传入，绝不会出现在文本中。</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>程序(&amp;G)：</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>参数(&amp;U)：</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>工作文件夹(&amp;K)：</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>显示位置</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>仅适用于（名称和 MIME 类型）</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>例如 *.png; *.jpg; image/*（空 = 全部）</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>以 ; 分隔的模式。名称（*.png、report*）或 MIME 类型（image/*、text/plain）。选择多个项目时，所有项目都必须匹配。</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>从不适用于（名称和 MIME 类型）</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>例如 *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>如果任何所选项目与这些模式之一匹配，则不显示该条目。</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>所选项目的最小数量</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>无最小值</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>所选项目的最大数量</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>无最大值</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>经典菜单</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>现代菜单</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>类型(&amp;T)：</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>仅适用于(&amp;O)：</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>从不适用于(&amp;V)：</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>最少项目数(&amp;I)：</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>最多项目数(&amp;X)：</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>菜单样式：</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>条目存在的问题</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>要放弃尚未应用的更改吗？</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>标准项只能位于菜单的根级别。</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>条目不能移动到其自身内部。</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>子菜单嵌套太深（最多 %1 层）。</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>新条目</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>新子条目</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1（副本）</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>标准项无法删除，只能重新排序。</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>还原默认值</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>要删除所有自定义条目并恢复右键菜单的出厂顺序吗？此更改仅在“应用”后生效，在此之前可以撤消。</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>已还原默认菜单（尚未应用）。</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>无法应用：%1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>应用已取消：自此编辑器读取菜单文件以来，该文件已被其他窗口或程序更改。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>无法保存配置：%1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>已应用。将从所有窗口的下一个右键菜单开始生效。</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>在此编辑器打开后，右键菜单文件已被其他窗口或程序更改。
+
+如果现在应用，这些更改将丢失。</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>从文件重新加载（放弃我的更改）(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>用此处的内容覆盖(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>已从文件重新加载：已载入在此编辑器之外所做的更改，您的更改已被放弃。</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>无法导出：%1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>已导出到 %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>导出菜单</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>要导出什么？</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>全部（标准项 + 自定义项）</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>仅自定义条目</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>导出右键菜单</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>右键菜单 (*.json);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>导入右键菜单</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>无法读取 %1：%2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1：文件太大（最大 %2 KiB）。</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>导入被拒绝</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>文件 %1 未导入：它未通过验证。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>按路径列出的错误</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>导入被拒绝：%1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>已导入（共 %1 个自定义条目）；尚未应用。</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>标准菜单项：可以重新排序，但不能删除或更改。</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  分隔符  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>标准分隔符：可以移动或删除。</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>删除自定义条目 (Delete)。</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>请在列表中选择一个条目，或使用“添加条目”。</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>“%1”是标准右键菜单项。可以移动（上移、下移、拖动），但不能删除、重命名或更改。</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>分隔符：条目组之间的一条线。可以移动、复制或删除。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>有 %n 个问题需要修复后才能应用。第一个：%1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>示例</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>（其他系统项）</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>在新选项卡中打开</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>在新窗口中打开</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>固定到快速访问</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>在文本编辑器中编辑</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>在终端中打开</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>打开方式</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>全部提取…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>提取到此处</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>复制为路径</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>其他系统项</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>发送到</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>剪切</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>粘贴</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>弹出</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>还原</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>创建快捷方式</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>查看</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>排序方式</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>分组依据</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>全选</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>显示隐藏的文件</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>添加网络位置</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>分隔符</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>在 PATH 中找不到程序“%1”（相对条目，例如“.”或空条目，将被忽略）。</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>程序“%1”不是绝对路径；相对路径会取决于工作文件夹。</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>“%1”不存在或不可执行。</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>标准条目“%1”不在计划中，已放回末尾。</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>右键菜单：%1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>工作文件夹“%1”不存在。</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>无法启动：%1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>命令已结束，代码为 %1。</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>命令已被中断。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>导入右键菜单</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>文件：%1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>警告：此文件带有 %n 条命令。它们会保留在菜单中，并在您触发时以您的权限运行。现在不会运行任何内容，但请只导入来自您信任的人的文件。请检查下面的列表。</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>将要导入的命令</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>条目</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>命令</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[非 ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[长行] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>每条命令的完整内容（不做任何省略；高亮显示：非 ASCII 字符、换行和转义、长行）：</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>完整命令</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>我了解这些命令可能会被运行，并希望导入它们</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>导入方式</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>合并(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>将文件中的自定义条目添加到现有条目中。标准项的顺序保持不变。</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>替换(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>使用文件中的顺序和条目。标准项会保留在菜单中：它们永远不会消失。</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>导入(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 条命令、%2 个子菜单、%3 个自有分隔符；%4 个标准项的位置。</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 条命令使用 shell。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>该文件是符号链接，不会被使用（也不会被更改）；请在此放置常规文件。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>无法读取该文件：%1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>该路径不是常规文件（文件夹、管道或设备），不会被使用。</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>该文件属于其他用户 (uid %1)，不会被使用，管理员也不例外。</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>该文件可被其他用户更改，且无法限制其权限 (%1)。</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>该文件所在的文件夹可被其他用户更改，且无法限制其权限。</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>无法使用右键菜单自定义文件；正在使用默认菜单。该文件已保留，以便您恢复：%1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>文件太大。</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>路径为空。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>无法创建配置文件夹。</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>配置文件是符号链接；请将其删除或替换为常规文件以便应用。</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>配置文件的路径不是常规文件；请将其删除以便应用。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>无法读取当前文件以进行备份：%1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>无法创建当前文件的备份：%1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>导航窗格</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>已固定的位置、此电脑和网络</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>主页</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>回收站</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>此电脑</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>网络</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>桌面</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>音乐</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>视频</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 个项目</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>已选择 1 个项目</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>已选择 %1 个项目</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>可用 %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>折叠(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>展开(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>在新进程中打开(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>在新选项卡中打开(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>在新窗口中打开(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>将当前文件夹固定到快速访问</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>从快速访问取消固定(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>固定到快速访问</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>固定到快速访问(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>从快速访问中删除(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>在终端中打开(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>在此处打开 PowerShell 窗口(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>使用 Microsoft Defender 扫描...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>启用 BitLocker(&amp;K)</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>授予访问权限(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>还原以前的版本(&amp;V)</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>包含到库中(&amp;I)</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>固定到“开始”屏幕(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>复制为路径(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>发送到(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>剪切(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>复制(&amp;C)</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>删除(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>重命名(&amp;M)</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>新建(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>属性(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>格式化(&amp;M)...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>弹出(&amp;E)</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>断开连接(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>管理(&amp;G)</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>映射网络驱动器(&amp;D)...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>断开网络驱动器的连接(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>添加网络位置(&amp;L)</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>清空回收站(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>还原默认库(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>不在导航窗格中显示</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>显示库(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>展开所有文件夹(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>展开到当前文件夹(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>文件夹(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>装载(&amp;M)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>文件资源管理器</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows 找不到“%1”。请检查拼写，然后重试。</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>您目前没有访问此文件夹的权限。</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>单击“继续”可永久获得对此文件夹的访问权限。</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>网络错误</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows 无法访问 %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>请检查名称的拼写。否则，您的网络可能存在问题。若要尝试识别并解决网络问题，请单击“诊断”。</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>错误代码：%1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>找不到网络名称。</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>找不到网络路径。</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>诊断</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>文件夹正在使用</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>无法完成操作，因为该文件夹或其中的文件已在另一个程序中打开。</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>请关闭该文件夹或文件，然后重试。</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>弹出 USB 大容量存储设备时出现问题</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>此设备当前正在使用。请关闭可能正在使用该设备的任何程序、窗口或其他选项卡，然后重试。</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>位置不可用</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 不可访问。</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows 无法访问“%1”。</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>查看详细信息</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>隐藏详细信息</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>无法读取该项目的信息。</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>符号链接没有自己的权限：请打开目标文件的属性。</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>文件夹不能作为程序运行。对于文件夹，系统的执行权限即为访问它的权限（编辑…）。</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>只有常规文件才能作为程序运行。</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>此项目的文件系统为只读。</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>只有所有者或管理员才能更改权限。</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>它是符号链接；权限属于目标文件</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>它不是常规文件</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>文件系统接受了更改，但未应用执行权限（在 vfat、ntfs 和某些 FUSE 文件系统上很常见，这些文件系统对所有文件使用一个固定的模式）</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>无法更改权限：未挂载 /proc（在不跟随符号链接的情况下更改文件需要它）</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>文件名不能为空，也不能包含“/”。</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>此文件夹中已存在名为“%1”的项目。</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>无法重命名：%1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>文件夹</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>文件类型：</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>打开方式：</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>占用空间：</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>修改时间：</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>访问时间：</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>创建时间：</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>属性：</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>包含：</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 个项目</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 属性</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>常规</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>安全</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>详细信息</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>类型：</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>更改…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>位置：</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>大小：</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>只读</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>隐藏</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>在 Linux 上，隐藏项目取决于其名称（以点开头）。请重命名该项目以进行更改。</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>所有类型为 %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>多种类型</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>所有位于 %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>多个位置</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>正在计算…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>只能更改本地项目的属性。</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 个文件</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 个文件</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 个文件夹</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 个文件夹</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>（无应用程序）</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>执行</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>允许将文件作为程序执行</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>所选项目均不允许更改作为程序的执行权限。</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>选中：所有者、组以及其他可读取该文件的用户也将能够运行它。取消选中：任何人都无法运行它。</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+这些项目的状态不同：在您选中或取消选中之前不会有任何更改。</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%2 项中有 %1 项不会被更改 (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>已选择多个项目：所有者、组和其他用户的权限一次只能编辑一个项目。下面的选项适用于所选内容中的所有常规文件。</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>对象名称：</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>组或用户名：</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1（所有者）</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1（组）</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>编辑…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>若要更改权限，请单击“编辑”。</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>%1
+的权限</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>允许</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>拒绝</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>上述权限是文件系统的访问位（所有者、组和其他）。“拒绝”表示未设置该位。</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>读取</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>写入</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>访问文件夹（执行）</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>执行</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>所有者</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>组</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>更改权限</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>要将“%1”的权限从 %2 更改为 %3 吗？</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>主题</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>分级</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>标记</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>图像</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>尺寸</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>宽度</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>高度</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>水平分辨率</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>垂直分辨率</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>位深度</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>项目类型</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>文件夹路径</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>创建日期</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>修改日期</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>访问日期</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>所有者</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>%1 的权限</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>正在应用属性</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>正在计数项目…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>如果取消，已更改的内容将保持更改状态：更改不会被撤消。</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>找到 %1 个项目</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>找到 %1 个项目</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>第 1 项，共 1 项</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>第 %1 项，共 %2 项</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>正在设置为只读…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>正在清除只读设置…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>操作已取消</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>应用属性时出现失败</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>已应用属性</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>已更改 %1 个项目</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>已更改 %1 个项目</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 个失败</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 个失败</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 个项目已具有此属性。</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 个项目已具有此属性。</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 个符号链接保持原样（从不跟随链接）。</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 个符号链接保持原样（从不跟随链接）。</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 个文件夹未进入（位于另一个挂载点或深度超过 %2 层）。</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 个文件夹未进入（位于另一个挂载点或深度超过 %2 层）。</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>操作已取消。已处理的项目保持更改状态；更改不会被撤消。</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>某些项目无法更改。其他项目保持更改状态；更改不会被撤消。</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>…另有 %1 项未列出。</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>…另有 %1 项未列出。</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>失败：</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>未进入的文件夹：</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>正在取消…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>另一个挂载点（未进入）</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>深度超过 %1 层（未进入）</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>未挂载 /proc（在不跟随符号链接的情况下更改文件需要它）</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>文件系统接受了更改，但未应用（在 vfat、ntfs 和某些 FUSE 挂载上很常见）</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>无法打开文件夹：%1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>无法读取文件夹：%1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>无法更改权限（符号链接）</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>确认属性更改</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>设置为只读</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>清除只读</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>您已选择进行以下属性更改：</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>是否仅将此更改应用于此文件夹，还是同时应用于所有子文件夹和文件？</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>仅将更改应用于此文件夹</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>将更改应用于此文件夹、子文件夹和文件</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>复制到此处(&amp;C)</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>移动到此处(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>在此处创建快捷方式(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>取消(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>关闭选项卡</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>关闭其他选项卡</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>关闭右侧的选项卡</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>复制选项卡</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>打开方式</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>详细信息</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>大图标</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>新建选项卡</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>最小化</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>最大化</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>还原</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>数据文件夹</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>下载已取消。</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>无法连接到 Internet。请检查您的连接，然后重试。</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>下载耗时过长，已停止。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>文件 %1 在存储库中已不存在。该存储库属于第三方，可能已被更改或删除。</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>下载 %2 时服务器返回错误 (%1)。</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>下载地址不在允许列表中，已被拒绝。</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>服务器试图将下载重定向到另一个地址。出于安全考虑，已拒绝此操作。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>文件 %1 超过允许的限制，已被拒绝。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>文件 %1 不是有效的图标 (.ico)，已被拒绝。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>文件 %1 与此程序中固定的验证 (sha256) 不匹配，已被拒绝。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>无法将图标写入您的数据文件夹。</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>此程序的图标列表无效。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>移动到 %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>复制到 %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>在 %1 中创建链接</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>无法将文件夹“%1”移动或复制到其自身或其子文件夹中。</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>拖放</translation>
     </message>
 </context>
 </TS>
