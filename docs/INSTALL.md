@@ -51,11 +51,25 @@ To build the `.deb` yourself from an existing build:
 
 **Updating** = repeat steps 1-2. `make-portable-prefix.sh` assembles the new prefix in a sibling directory (`.<name>.new.<pid>`), self-verifies it, and only then swaps it in with `rename` (the old one becomes `.<name>.prev` and is removed at the end); if any step fails, the prefix in use stays intact. **Close the app before updating**: the old prefix is deleted at the end and a running instance would lose the plugins and translations it loads on demand. **Swap window**: the swap is two consecutive `rename` calls, so for a few milliseconds the prefix path does not exist; if the process is killed exactly then (SIGKILL, power loss), only `.<name>.prev` (and `.<name>.new.<pid>`) exist. **Recovery**: `mv .<name>.prev <name>` (back to the previous prefix) or `mv .<name>.new.<pid> <name>` (if the self-verification had already passed); the next `make-portable-prefix.sh` also reverts an orphan `.prev` by itself and removes `.new.<pid>` of dead processes. A `.prev` is deleted only if it carries a valid `.explorerqt-prefix` marker. The script replaces only a directory with a valid marker, resolves the destination physically (symlinks) and refuses a destination in or containing `.deps`, `.state`, `.git`, the repository, the install dir or the overlay.
 
+## File chooser portal (optional)
+
+The `.deb` installs `libexec/explorerqt-portal` plus two inert data files (`/usr/share/xdg-desktop-portal/portals/explorerqt.portal` and `/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service`). They change nothing by themselves. To let other applications use ExplorerQt's open/save dialog through the desktop portal:
+
+```bash
+/opt/explorerqt/libexec/explorerqt-portal --status     # what would be written, and whether the system files are complete
+/opt/explorerqt/libexec/explorerqt-portal --enable     # writes only ~/.config/xdg-desktop-portal/portals.conf (existing file backed up)
+systemctl --user restart xdg-desktop-portal             # or log out and in: the portal reads its configuration at start only
+/opt/explorerqt/libexec/explorerqt-portal --disable    # undo (then restart the portal again)
+```
+
+For a per-user prefix the two data files must be copied by an administrator once; `~/.local/opt/explorerqt/current/share/explorerqt/portal/portal-system-files.sh install --prefix ~/.local/opt/explorerqt/current` prints the exact `sudo` commands and asks before running them (`remove` undoes it). The program never restarts the portal and refuses to edit a `portals.conf` that somebody else changed after it wrote it. Design, limits and what is unproven: [fidelity/file-dialog-portal.md](fidelity/file-dialog-portal.md) (Portuguese).
+
 ## Prefix layout
 
 ```
 bin/explorerqt        sh wrapper (finds itself, strips QT_PLUGIN_PATH/QT_QPA_PLATFORM_PLUGIN_PATH, runs libexec/ with -style Fusion)
 libexec/explorerqt    ELF (DT_RPATH $ORIGIN/../lib) + qt.conf (Prefix=.., Plugins=plugins, Libraries=lib)
+libexec/explorerqt-portal   ELF, the optional file chooser portal backend and its opt-in command line (see "File chooser portal")
 lib/                  private libfm-qt6 (overlay with cooperative pause; its data in share/libfm-qt6 next to lib/), Qt 6.8.3
                       (Core DBus Gui Network Svg Widgets XcbQpa), ICU 73, libmenu-cache.so.3 (user prefix only), all with DT_RPATH $ORIGIN
 lib/debug/*.debug     separate symbols (binaries are stripped with .gnu_debuglink)
