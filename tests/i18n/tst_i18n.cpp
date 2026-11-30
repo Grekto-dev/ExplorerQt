@@ -4,6 +4,9 @@
 #include "application.h"
 #include "explorerattrdialog.h"
 #include "explorerattrjob.h"
+#include "explorerfiledialog.h"
+#include "explorerportalpage.h"
+#include "preferencesdialog.h"
 #include "launcher.h"
 #include "mainwindow.h"
 #include "explorermessagebox.h"
@@ -19,6 +22,7 @@
 #include <QTreeWidget>
 #include <QTreeWidgetItemIterator>
 #include <QLabel>
+#include <QListWidget>
 #include <QTreeView>
 #include <gio/gio.h>
 #include <QAbstractItemModel>
@@ -692,7 +696,7 @@ private Q_SLOTS:
         QVERIFY(QFile::copy(QCoreApplication::applicationFilePath(), exe));
         QFile::setPermissions(exe, QFile::permissions(QCoreApplication::applicationFilePath()));
         const QStringList enforced{QStringLiteral("main"), QStringLiteral("props-file"), QStringLiteral("props-folder"), QStringLiteral("props-image"), QStringLiteral("props-two"),
-                                   QStringLiteral("transfer")};
+                                   QStringLiteral("transfer"), QStringLiteral("fd-open"), QStringLiteral("fd-save"), QStringLiteral("fd-folder"), QStringLiteral("prefs-portal")};
         for(const char* locale : {"en_US.UTF-8", "en_GB.UTF-8"}) {
             QProcess child;
             QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
@@ -715,6 +719,7 @@ private Q_SLOTS:
             // Each window that was scanned looked at enough texts (a window that did not build would pass with nothing examined).
             const QHash<QString, int> atLeast{{QStringLiteral("main"), 400}, {QStringLiteral("props-file"), 100}, {QStringLiteral("props-folder"), 40},
                                               {QStringLiteral("props-image"), 100}, {QStringLiteral("props-two"), 25}, {QStringLiteral("transfer"), 20},
+                                              {QStringLiteral("fd-open"), 250}, {QStringLiteral("fd-save"), 250}, {QStringLiteral("fd-folder"), 200}, {QStringLiteral("prefs-portal"), 25},
                                               {QStringLiteral("transfer-graph"), 4}, {QStringLiteral("attr-progress"), 6}, {QStringLiteral("attr-report"), 8}};
             for(auto it = atLeast.cbegin(); it != atLeast.cend(); ++it) {
                 const QRegularExpressionMatch examined = QRegularExpression(QStringLiteral("EXAMINED %1 (\\d+)").arg(it.key())).match(out);
@@ -994,6 +999,32 @@ int main(int argc, char** argv) {
             scanChrome(*dialog, out, QString::fromLatin1(c.label));
             out << "TITLE " << c.label << ' ' << dialog->windowTitle() << '\n';
             dialog->close();
+        }
+        // w31 FD-6: the Open / Save as / Select folder dialog (every footer and command-bar text, the folder-view message) and the Preferences page
+        // "Other apps" (the portal opt-in): no Portuguese in an English session.
+        {
+            const struct { const char* label; QFileDialog::AcceptMode accept; QFileDialog::FileMode mode; } fd[] = {
+                {"fd-open", QFileDialog::AcceptOpen, QFileDialog::ExistingFile}, {"fd-save", QFileDialog::AcceptSave, QFileDialog::AnyFile},
+                {"fd-folder", QFileDialog::AcceptOpen, QFileDialog::Directory}};
+            for(const auto& c : fd) {
+                ExplorerFileDialog dialog(&window, QString(), folder.path(), QString());
+                dialog.setAcceptMode(c.accept);
+                dialog.setFileMode(c.mode);
+                dialog.show();
+                QTest::qWait(400);
+                scanChrome(dialog, out, QString::fromLatin1(c.label));
+                out << "TITLE " << c.label << ' ' << dialog.windowTitle() << '\n';
+                dialog.close();
+            }
+            auto* prefs = new PCManFM::PreferencesDialog(QStringLiteral("portal"), &window);
+            prefs->show();
+            QTest::qWait(200);
+            if(auto* page = prefs->findChild<PCManFM::ExplorerPortalPage*>()) {
+                scanChrome(*page, out, QStringLiteral("prefs-portal"));
+                for(const QListWidget* list : prefs->findChildren<QListWidget*>())
+                    for(int i = 0; i < list->count(); ++i) out << "PAGE " << list->item(i)->text() << '\n';
+            } else out << "NOTREADY prefs-portal page missing\n";
+            prefs->close();
         }
         // The recursive "Somente leitura" (w17a): the progress box while it runs, then the report of a run with a failure and links.
         {

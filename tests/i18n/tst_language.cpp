@@ -34,12 +34,43 @@ QString libfmQm() { return QStringLiteral(LIBFM_QM_DIR); }
 
 QString T(const char* ctx, const char* src) { return QCoreApplication::translate(ctx, src); }
 QString plain(QString s) { return s.remove(QLatin1Char('&')); }
+QString oneLine(QString s) { return s.replace(QLatin1Char('\n'), QStringLiteral("\\n")); }   // the probe prints one line per value
+
+struct NewString { const char* key; const char* english; const char* portuguese; };
+QList<NewString> newStrings() {
+    return {{"fd.saveas", "Save As", "Salvar como"}, {"fd.name", "File &name:", "&Nome:"}, {"fd.confirm", "Confirm Save As", "Confirmar Salvar como"},
+            {"fd.exists", "%1 already exists.\nDo you want to replace it?", "%1 já existe.\nDeseja substituí-lo?"},
+            {"fd.notfound", "File not found.\nCheck the file name and try again.", "Arquivo não encontrado.\nVerifique o nome do arquivo e tente novamente."},
+            {"portal.title", "Use this dialog in other apps", "Usar este diálogo em outros aplicativos"}, {"portal.enable", "Turn on", "Ativar"},
+            {"prefs.other", "Other apps", "Outros aplicativos"}, {"cli.already", "It was already enabled.", "Já estava ativado."}};
+}
+// The catalogue of `lang` without the contexts/messages of this wave (what it was before the translators delivered them), as a .qm in `share`.
+bool installWithoutTheNewStrings(const QString& lang, const QString& share) {
+    QFile in(QStringLiteral(TS_DIR) + QStringLiteral("/pcmanfm-qt_") + lang + QStringLiteral(".ts"));
+    if(!in.open(QIODevice::ReadOnly)) return false;
+    QString ts = QString::fromUtf8(in.readAll());
+    ts.remove(QRegularExpression(QStringLiteral("<context>\\s*<name>(?:ExplorerFileDialog|PCManFM::ExplorerPortalPage|ExplorerPortalOptIn)</name>.*?</context>\\s*"),
+                                 QRegularExpression::DotMatchesEverythingOption));
+    ts.remove(QRegularExpression(QStringLiteral("<message>\\s*<source>Outros aplicativos</source>.*?</message>\\s*"), QRegularExpression::DotMatchesEverythingOption));
+    QTemporaryDir tmp;
+    if(!tmp.isValid()) return false;
+    const QString tsPath = tmp.filePath(QStringLiteral("x.ts"));
+    QFile out(tsPath);
+    if(!out.open(QIODevice::WriteOnly)) return false;
+    out.write(ts.toUtf8());
+    out.close();
+    QProcess p;
+    p.start(QStringLiteral(LRELEASE_EXE), {tsPath, QStringLiteral("-qm"), share + QStringLiteral("/pcmanfm-qt_") + lang + QStringLiteral(".qm")});
+    return p.waitForFinished(60000) && p.exitCode() == 0 && !ts.contains(QStringLiteral("<name>ExplorerFileDialog</name>"));
+}
 }  // namespace
 
 class LanguageTest : public QObject {
     Q_OBJECT
     QTemporaryDir prefix_;
     QString exe_;
+    QString exeOverride_;   // the second prefix of aLanguageThatLacksTheNewDialogStringsShowsEnglish (catalogues without them)
+    QTemporaryDir strippedPrefix_;
 
     struct Run { QStringList lines; QString err; int code; };
     QString lineValue(const Run& r, const QString& key) const {
@@ -68,7 +99,7 @@ class LanguageTest : public QObject {
         if(!lcAll.isEmpty()) { e.insert(QStringLiteral("LC_ALL"), lcAll); e.insert(QStringLiteral("LANGUAGE"), lcAll.section(QLatin1Char('.'), 0, 0)); }
         if(!env.isEmpty()) e.insert(QStringLiteral("EXPLORERQT_LANG"), env);
         child.setProcessEnvironment(e);
-        child.start(exe_, QStringList{mode, QStringLiteral("--profile"), QStringLiteral("langtest")} + extra);
+        child.start(exeOverride_.isEmpty() ? exe_ : exeOverride_, QStringList{mode, QStringLiteral("--profile"), QStringLiteral("langtest")} + extra);
         if(!child.waitForFinished(90000)) { child.kill(); return {{}, QStringLiteral("timeout"), -1}; }
         Run r;
         r.code = child.exitCode();
@@ -191,6 +222,46 @@ private Q_SLOTS:
         QCOMPARE(r.code, 0);
         QCOMPARE(lineValue(r, QStringLiteral("about.original")), QStringLiteral("Original project"));   // long/credits text: kept in English by the translator
         QVERIFY2(lineValue(r, QStringLiteral("app.ascending")) != QStringLiteral("Crescente"), qPrintable(shown(r)));
+    }
+    // ---- w31 FD-6: the strings of the Open/Save dialog and of the portal page ------------------------------------------------------------------------------
+    // Their source is Portuguese, like the rest of the app. A language that has not translated them (the batch of the other 50 languages comes later)
+    // must show the ENGLISH of the catalogue installed under it, never the Portuguese source; one that has translated them shows its own text.
+    void aLanguageThatLacksTheNewDialogStringsShowsEnglish() {
+        QVERIFY(strippedPrefix_.isValid());
+        const QString share = strippedPrefix_.filePath(QStringLiteral("share/explorerqt/translations"));
+        QVERIFY(QDir().mkpath(share));
+        QVERIFY(QDir().mkpath(strippedPrefix_.filePath(QStringLiteral("bin"))));
+        for(const QFileInfo& f : QDir(prefix_.filePath(QStringLiteral("share/explorerqt/translations"))).entryInfoList(QDir::Files))
+            QVERIFY(QFile::copy(f.absoluteFilePath(), share + QLatin1Char('/') + f.fileName()));
+        const QString exe = strippedPrefix_.filePath(QStringLiteral("bin/tst_language"));
+        QVERIFY(QFile::copy(QCoreApplication::applicationFilePath(), exe));
+        QFile::setPermissions(exe, QFile::permissions(QCoreApplication::applicationFilePath()));
+        for(const char* lang : {"de", "ja", "ar"}) QVERIFY2(installWithoutTheNewStrings(QString::fromLatin1(lang), share), lang);
+        exeOverride_ = exe;
+        for(const char* lang : {"de", "ja", "ar"}) {
+            const Run r = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), QString(), QString::fromLatin1(lang));   // a pt_BR desktop: Portuguese must not leak in
+            QVERIFY2(r.code == 0, qPrintable(shown(r)));
+            QCOMPARE(lineValue(r, QStringLiteral("choice")), QString::fromLatin1(lang));
+            QVERIFY2(lineValue(r, QStringLiteral("app.ascending")) != QStringLiteral("Crescente"), lang);   // the language itself is installed...
+            for(const NewString& s : newStrings())
+                QCOMPARE(lineValue(r, QString::fromLatin1(s.key)), oneLine(QString::fromUtf8(s.english)));        // ...and what it lacks answers in English
+        }
+        exeOverride_.clear();
+    }
+    void theRealCatalogueNeverShowsThePortugueseOfTheNewStrings() {
+        // with whatever the shipped catalogue holds (nothing yet, or the translators' text later): not Portuguese, and not an empty string
+        for(const char* lang : {"de", "ja", "ar", "he", "es", "fr", "arn", "kab", "lg", "en", "en_GB"}) {
+            const Run r = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), QString(), QString::fromLatin1(lang));
+            QVERIFY2(r.code == 0, qPrintable(shown(r)));
+            for(const NewString& s : newStrings()) {
+                const QString v = lineValue(r, QString::fromLatin1(s.key));
+                QVERIFY2(!v.isEmpty() && v != oneLine(QString::fromUtf8(s.portuguese)) && !v.startsWith(QLatin1String("<missing")), qPrintable(QStringLiteral("%1 %2 = %3").arg(QString::fromLatin1(lang), QString::fromLatin1(s.key), v)));
+            }
+        }
+        const Run en = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), QString(), QStringLiteral("en"));   // English is the catalogue itself
+        for(const NewString& s : newStrings()) QCOMPARE(lineValue(en, QString::fromLatin1(s.key)), oneLine(QString::fromUtf8(s.english)));
+        const Run pt = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), QString(), QStringLiteral("pt_BR"));   // pt_BR: the source itself
+        for(const NewString& s : newStrings()) QCOMPARE(lineValue(pt, QString::fromLatin1(s.key)), oneLine(QString::fromUtf8(s.portuguese)));
     }
     void spellingsOfTheCodeAreAccepted() {
         for(const char* spelling : {"de_DE.UTF-8", "DE", "de-DE"}) {
@@ -366,6 +437,16 @@ static int probe(PCManFM::Application& app, const QStringList& args) {
         line("qt.cancel", T("QPlatformTheme", "Cancel"));
         line("app.show", T("MainWindow", "Mostrar"));
         line("about.original", T("ExplorerAboutDialog", "Projeto original"));
+        // w31 FD-6: the Open/Save dialog, the portal page and the command line sentences (Portuguese sources; a language that lacks them shows English)
+        line("fd.saveas", T("ExplorerFileDialog", "Salvar como"));
+        line("fd.name", T("ExplorerFileDialog", "&Nome:"));
+        line("fd.confirm", T("ExplorerFileDialog", "Confirmar Salvar como"));
+        line("fd.exists", oneLine(T("ExplorerFileDialog", "%1 já existe.\nDeseja substituí-lo?")));
+        line("fd.notfound", oneLine(T("ExplorerFileDialog", "Arquivo não encontrado.\nVerifique o nome do arquivo e tente novamente.")));
+        line("portal.title", T("PCManFM::ExplorerPortalPage", "Usar este diálogo em outros aplicativos"));
+        line("portal.enable", T("PCManFM::ExplorerPortalPage", "Ativar"));
+        line("prefs.other", T("PCManFM::PreferencesDialog", "Outros aplicativos"));
+        line("cli.already", T("ExplorerPortalOptIn", "Já estava ativado."));
         QTemporaryDir folder;
         for(const char* name : {"Alpha", "Beta"}) QDir().mkpath(folder.filePath(QString::fromLatin1(name)));
         PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.path().toUtf8().constData()));
