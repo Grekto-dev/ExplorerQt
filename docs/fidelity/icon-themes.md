@@ -285,3 +285,15 @@ e do Fluent, em tempo de execução; os `.ico` baixados não são tocados nem re
 [icon-sizing.md](icon-sizing.md). Consequências para este documento: (1) um papel do Hayden é reescalado/centrado pelo quadro, usando o maior quadro embutido do `.ico`
 reduzido com suavização (nunca ampliado além de 256 px sem aviso); (2) o redesenho e o Fluent passam pelo mesmo normalizador para ficarem na mesma escala; (3) as visões
 de arquivos do libfm deixam de usar o tema freedesktop gerado (onde um quadro de 64 px ficava em 64 px numa caixa de 106) e usam `ExplorerFileIcon::fromInfo`.
+
+
+## O diálogo Abrir / Salvar segue o tema escolhido no app (W31-icons)
+
+Regra: o diálogo comum (`ExplorerFileDialog`) usa **sempre** o tema de ícones (e o esquema claro/escuro) escolhido no app principal, por qualquer caminho:
+
+* **Dentro do app** («Abrir com», editor de menu de contexto, entrada de desktop): já seguia, porque o processo é o próprio app (`Application::applyIconThemeAtStartup`, troca ao vivo por `setWindowsIconTheme`, que também chega a um diálogo aberto).
+* **`explorerqt --file-dialog open|save|folder [--profile NOME]`** (o processo que o backend de portal inicia para OUTROS aplicativos): até a 0.2.0 **ignorava** o perfil e ficava sempre em Fluent claro. Agora, depois do parse e do `QApplication` (como o idioma, `ExplorerLanguage::effectiveForDialog`), `ExplorerTheme::savedForDialog` + `ExplorerIconTheme::applyForDialog` leem `[Appearance] Theme` e `IconTheme` do `settings.conf` do perfil padrão ou de `--profile NOME` (**somente leitura**: nenhum `Settings`, nada criado ou gravado; arquivo ausente ou que não é regular = nada salvo = Fluent / sistema; nome de perfil inseguro = perfil padrão). `EXPLORER_ICON_SET` vale como no app.
+* **Cache validado**: `WindowsIcons::loadReadOnly` confere os 41 hashes (e o cabeçalho ICO) como o app, **sem** apagar o cache inválido, **sem** renovar o carimbo (`~/.cache/explorerqt/windows-icons.verified` é do app), **sem** regenerar o tema por nome e **sem rede**: cache ausente, inválido ou com tema gerado desatualizado (o app o regenera no próximo início) = Fluent inteiro, a mesma regra do app. O CLI nunca baixa nada nem abre popup.
+* **Quem decide cada ícone**: painel de navegação, barra de endereço, barra de comandos e rodapé pedem o ícone por **papel** (`ExplorerIcons::icon`, decide a cada pintura: Hayden > redesenho > Fluent); a lista de arquivos (pastas, tipos) pede por **nome de tema** (win11-windows → win11-redrawn[-dark] → Fluent), instalado por `ExplorerIcons::installTheme()`, que o CLI agora chama.
+* Teste: `tests/filedialog/tst_fdicons.cpp` (`fd-icons`): ícones SINTÉTICOS (uma cor sólida por `.ico`), pixels do diálogo real, no app (Abrir/Salvar, claro/escuro, troca ao vivo) e no processo `explorerqt --file-dialog` com HOME e `settings.conf` privados (ganchos `EXPLORERQT_FD_TEST_ICONMANIFEST`, `EXPLORERQT_FD_TEST_GRAB`; só com `EXPLORER_TEST_HOOKS`). Para capturas, `EXPLORERQT_TEST_OPEN_FILE_DIALOG=open|save|folder` abre o diálogo do app sobre a primeira janela.
+* Fora do alcance: a posição/tamanho do diálogo, o idioma (ver `file-dialog-core.md`) e o divisor da barra lateral não mudam.

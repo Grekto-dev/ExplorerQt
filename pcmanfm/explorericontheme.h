@@ -10,6 +10,7 @@
 #include <QCoreApplication>
 #include <QObject>
 #include <QString>
+#include <QStringList>
 
 class QWidget;
 class ExplorerMessageBox;
@@ -32,6 +33,16 @@ public:
     // Files of a downloaded set are on disk (valid or not): the "Remover ícones baixados" button is enabled by this.
     static bool hasDownloaded();
     static bool windowsActive();
+
+    // W31-icons: the icon theme of `explorerqt --file-dialog` (the portal backend runs it for other applications) = the one chosen in the app.
+    // `arguments` = argv (argv[0] first, only what comes BEFORE --file-dialog, for `-p/--profile NAME`). savedWindowsChoice reads
+    // [Appearance] IconTheme of that profile's settings.conf the way Settings does (\"windows\" exactly, anything else = Fluent); READ ONLY: no
+    // Settings object, nothing created or written. applyForDialog also honours EXPLORER_ICON_SET, verifies the downloaded cache in full with
+    // WindowsIcons::loadReadOnly (never deletes, renews, regenerates or DOWNLOADS anything: an invalid, absent or stale cache = Fluent, like the
+    // app's own start-up fallback minus the notice), then installs the theme (ExplorerIcons::installTheme) and keeps it in step with the colour
+    // scheme. Needs the QApplication, never creates one. True when the Windows theme is in use afterwards.
+    static bool savedWindowsChoice(const QStringList& arguments);
+    static bool applyForDialog(const QStringList& arguments, QString* why = nullptr);
 
     // The disclaimer, built but not shown (the tests drive it like the user does). Default and Esc button: Cancelar.
     static constexpr int kInputShieldMs = 400;

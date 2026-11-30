@@ -49,7 +49,8 @@ inline QColor colorFor(const QString& path) {
 
 class Set {
 public:
-    Set() {
+    // `root` (optional): where the cache goes, e.g. <XDG_DATA_HOME>/explorerqt/icons-windows, so that a real child process finds it.
+    explicit Set(const QString& root = QString()) {
         if(!dir_.isValid()) return;
         const PCManFM::WindowsIcons::Manifest real = PCManFM::WindowsIcons::manifest();
         PCManFM::WindowsIcons::Manifest m = real;
@@ -61,7 +62,7 @@ public:
             f.sha256 = PCManFM::WindowsIcons::sha256Hex(ico);
         }
         PCManFM::WindowsIcons::setManifestForTest(m);
-        PCManFM::WindowsIcons::setCacheRootForTest(dir_.filePath(QStringLiteral("icons-windows")));
+        PCManFM::WindowsIcons::setCacheRootForTest(root.isEmpty() ? dir_.filePath(QStringLiteral("icons-windows")) : root);
         const QString stage = PCManFM::WindowsIcons::makeStageDir();
         if(stage.isEmpty()) return;
         for(const auto& f : std::as_const(m.files))

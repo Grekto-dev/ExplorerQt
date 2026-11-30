@@ -3,7 +3,9 @@
 #include "explorericontheme.h"
 #include "application.h"
 #include "explorericons.h"
+#include "explorerlanguage.h"
 #include "explorermessagebox.h"
+#include "settings.h"
 #include "explorerwindowsicondownload.h"
 #include "explorerwindowsicons.h"
 #include <QDialog>
@@ -13,7 +15,10 @@
 #include <QKeyEvent>
 #include <QLabel>
 #include <QPointer>
+#include <QGuiApplication>
 #include <QProgressBar>
+#include <QSettings>
+#include <QStyleHints>
 #include <QPushButton>
 #include <QTimer>
 #include <QVBoxLayout>
@@ -141,6 +146,29 @@ ExplorerMessageBox* ExplorerIconTheme::createDisclaimer(QWidget* parent) {
 }
 
 bool ExplorerIconTheme::windowsActive() { return ExplorerIcons::windowsSetActive(); }
+
+bool ExplorerIconTheme::savedWindowsChoice(const QStringList& arguments) {
+    const QString file = Settings::profileDir(ExplorerLanguage::profileFromArguments(arguments), true) + QStringLiteral("/settings.conf");
+    if(!QFileInfo(file).isFile()) return false;   // nothing saved (a fifo must never be opened, a folder cannot be read)
+    QSettings settings(file, QSettings::IniFormat);
+    settings.beginGroup(QStringLiteral("Appearance"));
+    return settings.value(QStringLiteral("IconTheme")).toString().trimmed().compare(QStringLiteral("windows"), Qt::CaseInsensitive) == 0;
+}
+
+bool ExplorerIconTheme::applyForDialog(const QStringList& arguments, QString* why) {
+    const QString env = qEnvironmentVariable("EXPLORER_ICON_SET").trimmed().toLower();
+    const bool saved = savedWindowsChoice(arguments);
+    bool windows = false;
+    if(env != QLatin1String("fluent") && (saved || env == QLatin1String("windows"))) {
+        windows = WindowsIcons::loadReadOnly(why);   // false: Fluent
+    }
+    ExplorerIcons::setWindowsSetPreferred(saved && windows);
+    ExplorerIcons::installTheme();
+    if(auto* hints = QGuiApplication::styleHints()) {
+        QObject::connect(hints, &QStyleHints::colorSchemeChanged, qApp, [] { ExplorerIcons::installTheme(); });   // as Application::init does
+    }
+    return ExplorerIcons::windowsSetActive();
+}
 
 bool ExplorerIconTheme::hasDownloaded() {
     return QFileInfo::exists(WindowsIcons::cacheRoot()) || QFileInfo(WindowsIcons::cacheRoot()).isSymLink();

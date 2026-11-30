@@ -9,6 +9,7 @@
 #define EXPLORERTHEME_H
 
 #include <QString>
+#include <QStringList>
 
 namespace PCManFM {
 
@@ -18,6 +19,10 @@ namespace ExplorerTheme {
 ThemePreference fromString(const QString& value);   // anything unknown = System
 QString toString(ThemePreference pref);              // "system" | "light" | "dark"
 void apply(ThemePreference pref);                    // GUI thread; idempotent
+// The saved [Appearance] Theme of the default profile / of the `-p|--profile NAME` in `arguments` (argv, argv[0] first; only what comes before
+// --file-dialog), for `explorerqt --file-dialog`, which runs for other applications without loading the profile: READ ONLY (no Settings object, nothing
+// created; a missing or non-regular settings.conf = System, an unsafe profile name = the default profile, as in the app).
+ThemePreference savedForDialog(const QStringList& arguments);
 }   // namespace ExplorerTheme
 
 }   // namespace PCManFM

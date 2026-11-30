@@ -65,6 +65,7 @@
 #include "startupguard.h"
 #include "explorerbreadcrumb.h"
 #include "explorerdialogskin.h"
+#include "explorerfiledialog.h"
 #include "explorerlegacymigration.h"
 #include "explorermessagebox.h"
 #include "explorertransient.h"
@@ -1257,6 +1258,22 @@ void Application::applyIconThemeAtStartup() {
     }
     ExplorerIcons::setWindowsSetPreferred(settings_.windowsIconTheme());
     ExplorerIcons::installTheme();
+#ifdef EXPLORER_TEST_HOOKS
+    // Test builds only: EXPLORERQT_TEST_OPEN_FILE_DIALOG=open|save|folder opens the app's own file dialog (the one "Abrir com", the menu editor and the
+    // desktop entry dialog use) over the first window once it is up, so a capture can show it with the theme the profile chose.
+    if(const QByteArray mode = qgetenv("EXPLORERQT_TEST_OPEN_FILE_DIALOG"); !mode.isEmpty()) {
+        QTimer::singleShot(2500, this, [this, mode] {
+            ExplorerFileDialog dlg(activeWindow());
+            dlg.setAcceptMode(mode == "save" ? QFileDialog::AcceptSave : QFileDialog::AcceptOpen);
+            dlg.setFileMode(mode == "folder" ? QFileDialog::Directory : (mode == "save" ? QFileDialog::AnyFile : QFileDialog::ExistingFile));
+            if(mode == "open") dlg.setNameFilter(QStringLiteral("Texto (*.txt *.md);;Todos os arquivos (*)"));
+            if(mode == "save") dlg.selectFile(QStringLiteral("Documento.txt"));
+            if(mode == "folder") dlg.setOption(QFileDialog::ShowDirsOnly, true);
+            dlg.setDirectory(QDir::homePath() + QStringLiteral("/Documents"));
+            dlg.exec();
+        });
+    }
+#endif
     if(!iconThemeNotice_.isEmpty()) {
         QTimer::singleShot(1200, this, [this] {
             const QString text = takeIconThemeNotice();

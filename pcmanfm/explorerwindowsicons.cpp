@@ -399,7 +399,7 @@ static CacheState verifyRoot(const QString& root, QString* why) {
 CacheState cacheState(QString* why) { return verifyRoot(cacheRoot(), why); }
 
 // The check load() runs at start: the stamp (stat only) when it matches, else the full verification, which then renews the stamp.
-static CacheState cacheStateForLoad(QString* why) {
+static CacheState cacheStateForLoad(QString* why, bool readOnly = false) {
     const QString root = cacheRoot();
     g_lastLoadUsedStamp = false;
     struct stat st;
@@ -410,6 +410,7 @@ static CacheState cacheStateForLoad(QString* why) {
         return CacheState::Valid;
     }
     const CacheState state = verifyRoot(root, why);
+    if(readOnly) return state;   // the dialog process of another application: it may only look, the stamp is the app's own accelerator
     if(state == CacheState::Valid) writeStamp(root);
     else removeStamp();
     return state;
@@ -502,6 +503,24 @@ bool load(QString* why, bool deleteIfInvalid) {
     if(!themeIsCurrent(cacheRoot()) && !generateTheme(cacheRoot(), &reason)) {
         if(why) *why = reason;
         if(deleteIfInvalid) removeCache();
+        return false;
+    }
+    g_loaded = true;
+    return true;
+}
+
+bool loadReadOnly(QString* why) {
+    unload();
+    QString reason;
+    const CacheState state = cacheStateForLoad(&reason, true);
+    if(state != CacheState::Valid) {
+        if(why) *why = state == CacheState::Absent ? QStringLiteral("no downloaded icons") : reason;
+        return false;
+    }
+    // The generated theme belongs to the app (it writes it at its own start): a stale or missing one is NOT regenerated here, and then the
+    // Windows theme stays off, because a half theme (roles from the .ico files, file views from the redraw) would not be the app's.
+    if(!themeIsCurrent(cacheRoot())) {
+        if(why) *why = QStringLiteral("the generated theme is not current (the app regenerates it at its next start)");
         return false;
     }
     g_loaded = true;

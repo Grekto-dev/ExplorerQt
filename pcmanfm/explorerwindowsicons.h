@@ -91,6 +91,9 @@ bool writeStagedFile(const QString& stageDir, const FileEntry& entry, const QByt
 // Verifies the cache and makes it the source of the Windows roles (frames are decoded lazily). On failure the cache is deleted when
 // `deleteIfInvalid`, loaded() stays false and *why tells the reason.
 bool load(QString* why = nullptr, bool deleteIfInvalid = true);
+// The same check for a process that only LOOKS (the `--file-dialog` of another application's request): verifies in full when the stamp does not
+// match, but never deletes, renews the stamp, regenerates the theme or writes anything; an invalid / absent cache or a stale generated theme = false.
+bool loadReadOnly(QString* why = nullptr);
 void unload();
 bool loaded();
 // Role/alias -> the decoded frames of its ICO ({} when not loaded or without equivalent). Sizes are the real frame sizes.
