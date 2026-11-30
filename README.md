@@ -76,9 +76,9 @@ ExplorerQt is a **fork of [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt) 2.4.1
 
 How much of the original code is left was **measured** with `git blame -w -M -C` over the application sources (`pcmanfm/*.cpp|h|ui`); method and full numbers are in [docs/ORIGIN.md](docs/ORIGIN.md) and [docs/origin-stats.json](docs/origin-stats.json), and in the app under *About > Origin and credits*:
 
-- **71.8 %** of the current application code (42,487 of 59,134 lines) was written after the fork;
-- **94.9 %** of the original PCManFM-Qt 2.4.1 lines are still present: the original code was extended much more than it was rewritten;
-- 123 test files with 62,355 lines (upstream had no automated tests at the fork point).
+- **72.6 %** of the current application code (43,976 of 60,603 lines) was written after the fork;
+- **94.8 %** of the original PCManFM-Qt 2.4.1 lines are still present: the original code was extended much more than it was rewritten;
+- 129 test files with 64,892 lines (upstream had no automated tests at the fork point).
 
 ## License
 

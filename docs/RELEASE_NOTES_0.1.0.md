@@ -12,7 +12,7 @@ ExplorerQt is an independent project. It is not affiliated with, sponsored by or
 - Default icons are Fluent UI System Icons (MIT). An optional "Windows" icon theme downloads icons onto your own computer, only after your confirmation (see below).
 - English by default (the language is chosen in Preferences), plus 52 translations (4 of them partial; Mapudungun has none yet).
 - Does not replace your file manager, does not become the default folder handler, no autostart and no services.
-- About 72 % of the application code is new since the fork, and about 95 % of the original PCManFM-Qt lines are still there (method: [ORIGIN.md](ORIGIN.md)). The complete upstream history is preserved in this repository.
+- About 73 % of the application code is new since the fork, and about 95 % of the original PCManFM-Qt lines are still there (method: [ORIGIN.md](ORIGIN.md)). The complete upstream history is preserved in this repository.
 
 ## Download
 

@@ -22,7 +22,7 @@ First public release. Forked from PCManFM-Qt 2.4.1 (see [docs/ORIGIN.md](docs/OR
 - **Selawik** (SIL OFL) as the interface font and Fluent UI System Icons (MIT) as the default icons.
 - **52 translations** (48 complete and 4 partial: fil, ie, kab, lg; machine-generated, not reviewed; Mapudungun `arn` has none yet), a language selector in Preferences and English as the default; the About page lists the origin of the code and the credits.
 - **Packaging**: a self-contained per-user prefix (`scripts/make-portable-prefix.sh`, `scripts/install-user.sh`) and a `.deb` for Ubuntu 24.04 / Linux Mint 22 (amd64) with Qt 6.8 and the patched libfm-qt under `/opt/explorerqt`.
-- **Test suite**: 235 CTest entries (Qt Test and Python) covering behavior, pixels, translations, licenses, naming and packaging.
+- **Test suite**: 241 CTest entries (Qt Test and Python) covering behavior, pixels, translations, licenses, naming and packaging.
 
 ### Changed
 
