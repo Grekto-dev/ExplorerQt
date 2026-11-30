@@ -651,6 +651,65 @@ class IdleTests(Base):
         self.assertGreaterEqual(c.t_response, 2.4)
 
 
+QT_SDK = os.path.join(REPO, '.deps', 'Qt', '6.8.3', 'gcc_64')
+
+
+@unittest.skipUnless(ROOT and os.path.isdir(QT_SDK) and os.path.exists('/usr/bin/g++'), 'Qt 6.8 SDK or g++ missing')
+class QtClientTests(Base):
+    """Qt 6.8 with the xdgdesktopportal theme (the client of the 150 ms rule: it subscribes to Response only after it got the handle)."""
+    N = 8
+    client = None
+
+    @classmethod
+    def setUpClass(cls):
+        out = os.path.join(ROOT, 'qt_open_test')
+        r = subprocess.run(['g++', '-std=c++17', '-fPIC', os.path.join(REPO, 'tools/portal-spike/qt_open_test.cpp'), '-o', out,
+                            '-I' + QT_SDK + '/include', '-I' + QT_SDK + '/include/QtCore', '-I' + QT_SDK + '/include/QtGui',
+                            '-I' + QT_SDK + '/include/QtWidgets', '-L' + QT_SDK + '/lib', '-lQt6Widgets', '-lQt6Gui', '-lQt6Core',
+                            '-Wl,-rpath,' + QT_SDK + '/lib'], capture_output=True, text=True)
+        if r.returncode:
+            raise unittest.SkipTest('cannot build the Qt client: ' + r.stderr[-300:])
+        cls.client = out
+
+    def run_qt(self, sb, mode='open', timeout=6):
+        env = dict(sb.env, QT_QPA_PLATFORM='offscreen', QT_QPA_PLATFORMTHEME='xdgdesktopportal', QT_PLUGIN_PATH=QT_SDK + '/plugins',
+                   LD_LIBRARY_PATH=QT_SDK + '/lib', NO_AT_BRIDGE='1')
+        env.pop('DISPLAY', None)
+        try:
+            p = subprocess.run([self.client, mode], env=env, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return None
+        return [l[len('RESULT '):] for l in p.stdout.splitlines() if l.startswith('RESULT')]
+
+    def rounds(self, sb, mode='open'):
+        res = [self.run_qt(sb, mode) for _ in range(self.N)]
+        return res, sum(1 for r in res if r is None)
+
+    def test_qt_client_gets_the_dialog_and_the_cancel(self):
+        sb = self.new(files=['/tmp/qt/chosen.txt'])
+        res, hung = self.rounds(sb)
+        self.assertEqual(hung, 0, 'Qt 6.8 hung %d/%d times waiting for Response' % (hung, self.N))
+        self.assertTrue(all(r == ['/tmp/qt/chosen.txt'] for r in res), res)
+        a = self.argv()
+        self.assertEqual(self.opt(a, '--title'), 'Abrir (Qt spike)')
+        self.assertEqual(self.opt(a, '--filter').split(';;')[0], 'Texto (*.txt *.md)')
+        sb.set_dialog('cancel')
+        res, hung = self.rounds(sb)
+        self.assertEqual((hung, [r for r in res if r != ['']]), (0, []))      # cancelled: an empty string, never a hang
+        sb.set_dialog('ok', ['/tmp/qt/a.txt', '/tmp/qt/b.txt'])
+        self.assertEqual(self.run_qt(sb, 'openmulti'), ['/tmp/qt/a.txt', '/tmp/qt/b.txt', ''])
+
+    def test_qt_client_fast_failure_path_does_not_hang(self):
+        # the dangerous case of the spike: an answer that is ready in ~1 ms (here: no display -> instant answer of the reference backend)
+        sb = self.new(display=None)
+        sb.stop_proc(sb.backend)
+        sb.start_backend({'EXPLORERQT_PORTAL_SYSTEMCTL': '/bin/false'}, display=None)
+        res, hung = self.rounds(sb)
+        self.assertEqual(hung, 0, 'Qt 6.8 hung %d/%d times: the answer came before it subscribed to Response' % (hung, self.N))
+        self.assertTrue(all(r == ['/tmp/gtk-fake/from-gtk.txt'] for r in res), res)
+        self.assertEqual(sb.dialog_calls(), [])
+
+
 @unittest.skipUnless(ROOT and os.path.exists('/usr/bin/zenity') and os.path.exists('/usr/bin/Xephyr'), 'zenity/Xephyr missing')
 class ZenityTests(Base):
     def run_zenity(self, sb, *args, timeout=25):
