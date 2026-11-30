@@ -11,6 +11,7 @@
 #include <libfm-qt6/folderview.h>
 
 #include <QColor>
+#include <QList>
 #include <QString>
 #include <QStringList>
 #include <QWidget>
@@ -119,6 +120,10 @@ public:
     QStringList visibleNames() const;     // file names in the order of the view
     int itemCount() const;
     bool isLoading() const;
+
+    // The Tab stops of the whole upper part in the MEASURED order (Subir, address crumbs, search, commands, navigation pane, list last). The owner
+    // chains its footer in front of it with QWidget::setTabOrder (the chain is rebuilt by the parts whenever the crumbs / the list are recreated).
+    QList<QWidget*> tabChain() const;
 
     // ---- children (objectNames explorerFdAddressRow, explorerFdCommandBar, explorerFdNavPane, explorerFdSearch, ...) ----
     QWidget* addressRow() const;

@@ -25,6 +25,9 @@
 #include <QScreen>
 #include <QSignalSpy>
 #include <QTemporaryDir>
+#include <QToolButton>
+
+#include <libfm-qt6/pathbar.h>
 #include <QWindow>
 #include <QtTest>
 
@@ -206,7 +209,7 @@ private Q_SLOTS:
         QCOMPARE(dlg.defaultSuffix(), u"json"_s);
         dlg.setSupportedSchemes({u"file"_s, u"sftp"_s});
         QCOMPARE(dlg.supportedSchemes(), (QStringList{u"file"_s, u"sftp"_s}));
-        if(!realFooter(dlg)) QSKIP("the footer is still a stub");
+        QVERIFY(realFooter(dlg));
         QCOMPARE(dlg.footer()->acceptButton()->text().remove(u'&'), u"Importar"_s);
     }
 
@@ -435,7 +438,7 @@ private Q_SLOTS:
         Q_EMIT dlg.parts()->activated(home_.path() + u"/act/inner"_s, true);
         QCOMPARE(dlg.directoryPath(), home_.path() + u"/act/inner"_s);
         QVERIFY(dlg.result() != QDialog::Accepted);   // never accepted by entering a folder
-        if(!realFooter(dlg)) QSKIP("the footer is still a stub (the file half needs its setSelectionFromView / submit)");
+        QVERIFY(realFooter(dlg));
         Q_EMIT dlg.parts()->activated(home_.path() + u"/act/inner/f.txt"_s, false);
         // a file: its name goes to the footer, which decides (a new name in Save mode is accepted at once)
         const bool named = dlg.footer()->fileName() == u"f.txt"_s;
@@ -678,7 +681,7 @@ private Q_SLOTS:
     void escapeWithTheTypeComboFocusedStillCloses() {   // measured on Windows: Esc in the Type combo closes the dialog
         ExplorerFileDialog dlg(nullptr, u"t"_s, QString(), u"A (*.a);;B (*.b)"_s);
         QVERIFY(showAndWait(&dlg));
-        if(!realFooter(dlg)) QSKIP("the footer is still a stub");
+        QVERIFY(realFooter(dlg));
         dlg.footer()->typeCombo()->setFocus();
         QSignalSpy rejected(&dlg, &QDialog::rejected);
         QTest::keyClick(dlg.footer()->typeCombo(), Qt::Key_Escape);
@@ -755,7 +758,7 @@ private Q_SLOTS:
         ExplorerFileDialog dlg;
         dlg.setAcceptMode(ExplorerFileDialog::AcceptMode(accept));
         dlg.setFileMode(ExplorerFileDialog::FileMode(mode));
-        if(!realFooter(dlg)) QSKIP("the footer is still a stub");
+        QVERIFY(realFooter(dlg));
         QVERIFY(showAndWait(&dlg));
         dlg.activateWindow();
         QTRY_VERIFY(dlg.focusWidget());
@@ -767,7 +770,7 @@ private Q_SLOTS:
         ExplorerFileDialog dlg;
         dlg.setAcceptMode(QFileDialog::AcceptSave);
         dlg.selectFile(u"relatorio-novo.txt"_s);
-        if(!realFooter(dlg)) QSKIP("the footer is still a stub");
+        QVERIFY(realFooter(dlg));
         QVERIFY(showAndWait(&dlg));
         auto* edit = dlg.footer()->nameCombo()->lineEdit();
         QVERIFY(edit);
@@ -775,24 +778,46 @@ private Q_SLOTS:
     }
     void tabOrderIsTheMeasuredOne() {
         ExplorerFileDialog dlg;
-        if(!realFooter(dlg) || !dlg.parts()->view()) QSKIP("the footer / parts are still stubs");
+        QVERIFY(realFooter(dlg) && dlg.parts()->view());
         QVERIFY(showAndWait(&dlg));
-        // measured (round2/F): Nome -> Tipo -> Abrir -> Cancelar -> the address bar and the rest of the upper part (list last)
-        QList<QWidget*> chain;
-        QWidget* start = dlg.footer()->nameCombo()->lineEdit() ? static_cast<QWidget*>(dlg.footer()->nameCombo()->lineEdit()) : dlg.footer()->nameCombo();
-        QWidget* w = start;
-        do {
-            if(w->isVisibleTo(&dlg) && w->isEnabled() && (w->focusPolicy() & Qt::TabFocus) && !(qobject_cast<QLineEdit*>(w) && qobject_cast<QComboBox*>(w->parentWidget()) && w != start))
-                chain << w;
-            w = w->nextInFocusChain();
-        } while(w != start && chain.size() < 200);
-        QVERIFY(chain.size() >= 6);
-        QCOMPARE(chain[0], start);
-        QVERIFY(chain[1] == dlg.footer()->typeCombo() || dlg.footer()->typeCombo()->isAncestorOf(chain[1]));
-        QCOMPARE(chain[2], static_cast<QWidget*>(dlg.footer()->acceptButton()));
-        QCOMPARE(chain[3], static_cast<QWidget*>(dlg.footer()->cancelButton()));
-        QVERIFY(dlg.parts()->isAncestorOf(chain[4]));
-        QVERIFY(dlg.parts()->isAncestorOf(chain.last()));
+        dlg.activateWindow();
+        QTRY_VERIFY(dlg.isActiveWindow());
+        QTRY_VERIFY(dlg.parts()->navTree() != nullptr);   // the navigation pane is built one event-loop turn after the show
+        QTest::qWait(150);
+        dlg.footer()->nameCombo()->setFocus(Qt::OtherFocusReason);
+        // measured (round2/F, real focus by GetGUIThreadInfo): Nome -> Tipo -> Abrir -> Cancelar -> Subir -> address crumbs -> search -> commands ->
+        // navigation pane -> list, then back to Nome. The REAL Tab key walks it (Qt's own focus chain jumped from Cancelar to the list).
+        const auto where = [&](QWidget* fw) -> QString {
+            const auto& f = *dlg.footer();
+            if(!fw) return u"none"_s;
+            if(fw == f.nameCombo() || f.nameCombo()->isAncestorOf(fw)) return u"name"_s;
+            if(fw == f.typeCombo() || f.typeCombo()->isAncestorOf(fw)) return u"type"_s;
+            if(fw == f.acceptButton()) return u"accept"_s;
+            if(fw == f.cancelButton()) return u"cancel"_s;
+            const auto& p = *dlg.parts();
+            if(fw == p.upButton()) return u"up"_s;
+            if(p.pathBar()->isAncestorOf(fw) || fw == p.pathBar()) return u"address"_s;
+            if(fw == p.searchBox()) return u"search"_s;
+            if(fw == p.organizeButton() || fw == p.newFolderButton() || fw == p.viewModeButton()) return u"command"_s;
+            if(fw == p.navTree()) return u"pane"_s;
+            if(fw == p.view()->childView() || p.view()->isAncestorOf(fw)) return u"list"_s;
+            return u"other:"_s + QString::fromLatin1(fw->metaObject()->className());
+        };
+        QStringList seen;
+        for(int i = 0; i < 40 && (i == 0 || seen.last() != u"name"_s); ++i) {
+            QTest::keyClick(QApplication::focusWidget(), Qt::Key_Tab);
+            const QString w = where(dlg.focusWidget());
+            if(seen.isEmpty() || seen.last() != w) seen << w;   // several crumbs / commands in a row count once
+        }
+        QCOMPARE(seen, (QStringList{u"type"_s, u"accept"_s, u"cancel"_s, u"up"_s, u"address"_s, u"search"_s, u"command"_s, u"pane"_s, u"list"_s, u"name"_s}));
+        // Shift+Tab goes back the same way
+        QStringList back;
+        for(int i = 0; i < 40 && (i == 0 || back.last() != u"name"_s); ++i) {
+            QTest::keyClick(QApplication::focusWidget(), Qt::Key_Tab, Qt::ShiftModifier);
+            const QString w = where(dlg.focusWidget());
+            if(back.isEmpty() || back.last() != w) back << w;
+        }
+        QCOMPARE(back, (QStringList{u"list"_s, u"pane"_s, u"command"_s, u"search"_s, u"address"_s, u"up"_s, u"cancel"_s, u"accept"_s, u"type"_s, u"name"_s}));
     }
 
     // ---- live theme: the frame, the footer band --------------------------------------------------------------------------------------

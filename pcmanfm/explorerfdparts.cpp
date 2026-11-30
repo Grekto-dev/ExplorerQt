@@ -447,6 +447,7 @@ public:
     void updateEmpty();
     QLabel* ensureEmptyLabel();
     void applyTabOrder();
+    QList<QWidget*> tabChain() const;
     void applyFilter();
     void applyTheme();
     void buildAddressRow();
@@ -915,7 +916,7 @@ bool ExplorerFdParts::Private::navigate(const QString& raw, bool record) {
 }
 
 // MEDIDO (round2/F, Tab from the footer): Subir -> the address bar (its crumbs) -> search -> the command bar -> the navigation pane -> the list (last).
-void ExplorerFdParts::Private::applyTabOrder() {
+QList<QWidget*> ExplorerFdParts::Private::tabChain() const {
     QList<QWidget*> order;
     order << up;
     if(auto* more = bar->findChild<QToolButton*>(QStringLiteral("explorerPathMore"))) order << more;   // the overflow "..." comes first (it hides the first crumbs)
@@ -928,6 +929,11 @@ void ExplorerFdParts::Private::applyTabOrder() {
     order << search << organize << newFolder << viewButton;
     if(QTreeView* tree = PCManFM::explorerNavTree(side)) order << tree;
     if(view->childView()) order << view->childView();
+    return order;
+}
+
+void ExplorerFdParts::Private::applyTabOrder() {
+    const QList<QWidget*> order = tabChain();
     for(int i = 0; i + 1 < order.size(); ++i) QWidget::setTabOrder(order.at(i), order.at(i + 1));
 }
 
@@ -1115,6 +1121,8 @@ void ExplorerFdParts::Private::updateEmpty() {
 QString ExplorerFdParts::emptyText() const { return d->emptyMessage(); }
 int ExplorerFdParts::itemCount() const { return d->itemCountNow(); }
 bool ExplorerFdParts::isLoading() const { return d->folder && !d->errored && !d->folder->isLoaded(); }
+
+QList<QWidget*> ExplorerFdParts::tabChain() const { return d->tabChain(); }
 
 QStringList ExplorerFdParts::visibleNames() const {
     QStringList out;

@@ -125,6 +125,7 @@ protected:
     void showEvent(QShowEvent* event) override;
     void hideEvent(QHideEvent* event) override;
     void done(int result) override;
+    bool focusNextPrevChild(bool next) override;   // Tab / Shift+Tab walk the MEASURED order (Nome, Tipo, Abrir, Cancelar, Subir ... lista)
 
 Q_SIGNALS:
     void fileSelected(const QString& file);

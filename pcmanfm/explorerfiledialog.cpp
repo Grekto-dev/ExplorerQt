@@ -299,22 +299,43 @@ public:
     }
 
     void applyTabOrder() {
-        QWidget* seq[] = {footer->nameCombo(), footer->typeCombo(), footer->acceptButton(), footer->cancelButton()};   // measured (round2/F): Nome, Tipo, Abrir, Cancelar, then the upper part
+        // measured (round2/F): Nome, Tipo, Abrir, Cancelar, then the upper part (Subir ... the list last). The footer's editable combos take the
+        // focus themselves; the parts report their own measured chain (it changes when the crumbs or the list are recreated: they re-chain themselves).
+        QList<QWidget*> seq{footer->nameCombo(), footer->typeCombo(), footer->acceptButton(), footer->cancelButton()};
+        seq << parts->tabChain();
         QWidget* prev = nullptr;
-        for(QWidget* w : seq) {
+        for(QWidget* w : std::as_const(seq)) {
             if(!w) continue;
             if(prev) QWidget::setTabOrder(prev, w);
             prev = w;
         }
-        if(!prev) return;
-        QWidget* next = prev->nextInFocusChain();
-        QWidget* w = next;
-        for(int i = 0; i < 500 && w && w != prev; ++i, w = w->nextInFocusChain()) {
-            if(parts->isAncestorOf(w) && (w->focusPolicy() & Qt::TabFocus)) {
-                if(w != next) QWidget::setTabOrder(prev, w);
-                break;
-            }
+    }
+
+    // The measured Tab stops in order. Qt's own chain is NOT trusted for the walk (it jumped from Cancelar straight to the list in the real
+    // dialog although nextInFocusChain() had Subir next): the dialog walks THIS list in focusNextPrevChild().
+    QList<QWidget*> tabSequence() const {
+        QList<QWidget*> seq{footer->nameCombo(), footer->typeCombo(), footer->acceptButton(), footer->cancelButton()};
+        seq << parts->tabChain();
+        QList<QWidget*> out;
+        for(QWidget* w : std::as_const(seq))
+            if(w && !out.contains(w)) out << w;
+        return out;
+    }
+    bool walk(bool next) {
+        const QList<QWidget*> seq = tabSequence();
+        QWidget* cur = QApplication::focusWidget();
+        if(!cur || !q->isAncestorOf(cur)) return false;
+        int at = -1;
+        for(int i = 0; i < seq.size() && at < 0; ++i) if(seq.at(i) == cur) at = i;
+        for(int i = 0; i < seq.size() && at < 0; ++i) if(seq.at(i)->isAncestorOf(cur)) at = i;   // an inner widget (the line edit of a combo, a header, a crumb flyout)
+        if(at < 0) return false;
+        for(int k = 1; k <= seq.size(); ++k) {
+            QWidget* w = seq.at(((at + (next ? k : -k)) % seq.size() + seq.size()) % seq.size());
+            if(w == cur || !w->isVisibleTo(q) || !w->isEnabled() || w->focusPolicy() == Qt::NoFocus) continue;
+            w->setFocus(next ? Qt::TabFocusReason : Qt::BacktabFocusReason);
+            return true;
         }
+        return false;
     }
 
     void firstShow() {
@@ -602,6 +623,11 @@ void ExplorerFileDialog::showEvent(QShowEvent* e) {
         if(QLineEdit* edit = name->lineEdit())
             if(!edit->text().isEmpty()) edit->selectAll();   // a suggested name is selected WHOLE, extension included
     }
+}
+
+bool ExplorerFileDialog::focusNextPrevChild(bool next) {
+    if(d->walk(next)) return true;
+    return QDialog::focusNextPrevChild(next);
 }
 
 void ExplorerFileDialog::hideEvent(QHideEvent* e) {
