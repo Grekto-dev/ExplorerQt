@@ -994,6 +994,28 @@ QStringList ExplorerFdParts::selection() const {
     return out;
 }
 
+QStringList ExplorerFdParts::selectionInListOrder() const {
+    QStringList sel = selection();
+    if(sel.size() < 2) return sel;
+    const QStringList names = visibleNames();   // the view's order (the sort the user sees)
+    const QString dir = d->current.endsWith(QLatin1Char('/')) ? d->current : d->current + QLatin1Char('/');
+    std::stable_sort(sel.begin(), sel.end(), [&](const QString& a, const QString& b) {
+        const qsizetype ia = names.indexOf(a.startsWith(dir) ? a.mid(dir.size()) : a), ib = names.indexOf(b.startsWith(dir) ? b.mid(dir.size()) : b);
+        return (ia < 0 ? names.size() : ia) < (ib < 0 ? names.size() : ib);
+    });
+    return sel;
+}
+
+QString ExplorerFdParts::currentPath() const {
+    QAbstractItemView* c = d->view->childView();
+    if(!c || !c->currentIndex().isValid() || !c->selectionModel() || !c->selectionModel()->isSelected(c->currentIndex())) return QString();
+    const QStringList names = visibleNames();
+    const int row = c->currentIndex().row();
+    if(row < 0 || row >= names.size()) return QString();
+    const QString dir = d->current.endsWith(QLatin1Char('/')) ? d->current : d->current + QLatin1Char('/');
+    return dir + names.at(row);
+}
+
 void ExplorerFdParts::Private::applyFilter() {
     proxy->updateFilters();
     updateEmpty();

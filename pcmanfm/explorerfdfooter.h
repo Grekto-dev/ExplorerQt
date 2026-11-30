@@ -49,7 +49,8 @@ public:
     // (a worker may be stuck in a hung folder: it is abandoned, never killed).
     void setFs(const ExplorerFd::Fs* fs);
     void setLabelText(QFileDialog::DialogLabel label, const QString& text);   // PlainText
-    void setSelectionFromView(const QStringList& absolutePaths);   // fills "File name" (several names between quotes)
+    // Fills "File name" from the list's selection (given in LIST order; several names between quotes, the one at `focusIndex` first; -1 = none).
+    void setSelectionFromView(const QStringList& absolutePaths, int focusIndex = -1);
 
     QComboBox* nameCombo() const;
     QComboBox* typeCombo() const;

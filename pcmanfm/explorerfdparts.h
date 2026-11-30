@@ -88,6 +88,8 @@ public:
     void setDirectory(const QString& path);
     QString directory() const;
     QStringList selection() const;                          // absolute paths, in the view's selection order
+    QStringList selectionInListOrder() const;               // the same paths in the order of the list (what the Windows dialog returns)
+    QString currentPath() const;                            // the item with the focus when it is selected (the field shows it first); else empty
     void setNameFilter(const ExplorerFd::NameFilter& filter);   // what the "Type" combo selected; an empty filter shows everything
     void setShowOnlyDirs(bool on);                          // Directory mode + ShowDirsOnly
     bool showOnlyDirs() const;

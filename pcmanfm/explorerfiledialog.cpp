@@ -207,7 +207,7 @@ public:
     QStringList selectedFiles;
     QList<QUrl> selectedUrls;
     QString rememberKey;
-    bool explicitTitle = false, settingTitle = false, placed = false;
+    bool explicitTitle = false, settingTitle = false, placed = false, typedFilterActive = false;
 
     // what was last pushed to the children (they may do real work on a setter: only changes go through)
     struct Pushed { int fileMode = -1, acceptMode = -1, filter = -2; bool dirsOnly = false, multi = false, readOnly = false, confirm = true, haveBool = false; QString suffix; } pushed;
@@ -243,6 +243,7 @@ public:
         footer->setNameFilters(parsed);
         footer->setCurrentFilter(idx);
         parts->setNameFilter(effectiveFilter());
+        typedFilterActive = false;   // the Type combo (re)decides the filter: a typed pattern is gone
         pushed.filter = idx;
     }
     void pushMode() {
@@ -423,8 +424,8 @@ ExplorerFileDialog::ExplorerFileDialog(QWidget* parent, const QString& caption, 
         Q_EMIT directoryEntered(p);
     });
     connect(d->parts, &ExplorerFdParts::selectionChanged, this, [this] {
-        const QStringList sel = d->parts->selection();
-        if(!sel.isEmpty()) d->footer->setSelectionFromView(sel);   // an emptied selection leaves what the user typed alone
+        const QStringList sel = d->parts->selectionInListOrder();
+        if(!sel.isEmpty()) d->footer->setSelectionFromView(sel, int(sel.indexOf(d->parts->currentPath())));   // an emptied selection leaves what the user typed alone
         Q_EMIT currentChanged(sel.value(0));
     });
     connect(d->parts, &ExplorerFdParts::activated, this, [this](const QString& path, bool isDir) {
@@ -435,9 +436,9 @@ ExplorerFileDialog::ExplorerFileDialog(QWidget* parent, const QString& caption, 
             return;
         }
         if(coreMode(d->fileMode) == ExplorerFd::FileMode::Directory) return;
-        QStringList sel = d->parts->selection();
+        QStringList sel = d->parts->selectionInListOrder();
         if(!sel.contains(path)) sel = QStringList{path};
-        d->footer->setSelectionFromView(sel);
+        d->footer->setSelectionFromView(sel, int(sel.indexOf(path)));
         d->footer->submit();   // the footer resolves, asks (overwrite / not found) and only then emits acceptRequested
     });
     connect(d->parts, &ExplorerFdParts::currentPathEdited, this, [this](const QString& text) {
@@ -459,8 +460,17 @@ ExplorerFileDialog::ExplorerFileDialog(QWidget* parent, const QString& caption, 
         d->parts->setDirectory(p);
         if(changed) Q_EMIT directoryEntered(p);
     });
+    connect(d->footer, &ExplorerFdFooter::wildcardApplied, this, [this](const QString& pattern) {
+        // a typed `*.log` + Enter filters the list and the filter PERSISTS while the user navigates (measured); the Type combo replaces it
+        const ExplorerFd::NameFilter f = ExplorerFd::filterFromWildcard(pattern);
+        if(f.patterns.isEmpty()) return;
+        d->typedFilterActive = true;
+        d->parts->setNameFilter(f);
+    });
     connect(d->footer, &ExplorerFdFooter::filterChanged, this, [this](int index) {
-        if(index < 0 || index >= d->rawFilters.size() || index == d->filterIndex) return;
+        if(index < 0 || index >= d->rawFilters.size()) return;
+        if(index == d->filterIndex && !d->typedFilterActive) return;
+        d->typedFilterActive = false;
         d->filterIndex = index;
         d->parts->setNameFilter(d->effectiveFilter());
         Q_EMIT filterSelected(d->rawFilters.at(index));
@@ -593,6 +603,11 @@ void ExplorerFileDialog::done(int result) {
 int ExplorerFileDialog::exec() {
     d->selectedFiles.clear();
     d->selectedUrls.clear();
+    if(scriptHook()) {   // tests and the CLI: the script drives the dialog INSTEAD of an event loop (same hook as the statics; instances built by hand use exec())
+        setResult(QDialog::Rejected);
+        scriptHook()(*this);
+        return result();
+    }
     return QDialog::exec();
 }
 
@@ -638,14 +653,7 @@ void ExplorerFileDialog::hideEvent(QHideEvent* e) {
 namespace {
 // Common tail of every static: run the script (tests / CLI) or exec(), report whether something was accepted.
 bool runStatic(ExplorerFileDialog& dlg, QString* selectedFilter) {
-    int result = QDialog::Rejected;
-    if(scriptHook()) {
-        scriptHook()(dlg);
-        result = dlg.result();
-    }
-    else {
-        result = dlg.exec();
-    }
+    const int result = dlg.exec();   // exec() runs the test script when one is set
     if(result != QDialog::Accepted || dlg.selectedFiles().isEmpty()) {
         return false;
     }

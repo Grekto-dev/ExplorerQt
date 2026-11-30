@@ -1076,7 +1076,7 @@ void ExplorerFdFooter::setLabelText(QFileDialog::DialogLabel label, const QStrin
     update();
 }
 
-void ExplorerFdFooter::setSelectionFromView(const QStringList& absolutePaths) {
+void ExplorerFdFooter::setSelectionFromView(const QStringList& absolutePaths, int focusIndex) {
     if(absolutePaths.isEmpty()) return;
     QStringList shown;
     for(const QString& p : absolutePaths) shown << showable(baseName(p));
@@ -1084,7 +1084,9 @@ void ExplorerFdFooter::setSelectionFromView(const QStringList& absolutePaths) {
     if(shown.size() == 1) {
         text = shown.first();
     } else {
-        text = ExplorerFd::joinTypedNames(shown);   // measured: every name between quotes, separated by a space (a quote inside a name is doubled)
+        // measured: every name between quotes, separated by a space; the item WITH FOCUS first, then the others in list order. The answer stays in
+        // list order while the field is untouched (overrideItems below), as the Windows dialog returned it.
+        text = ExplorerFd::selectionFieldText(shown, focusIndex);
     }
     d->hasOverride = true;
     d->overrideText = text;

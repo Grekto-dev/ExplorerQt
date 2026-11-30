@@ -26,6 +26,7 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QToolButton>
+#include <QTreeView>
 
 #include <libfm-qt6/pathbar.h>
 #include <QWindow>
@@ -818,6 +819,123 @@ private Q_SLOTS:
             if(back.isEmpty() || back.last() != w) back << w;
         }
         QCOMPARE(back, (QStringList{u"list"_s, u"pane"_s, u"command"_s, u"search"_s, u"address"_s, u"up"_s, u"cancel"_s, u"accept"_s, u"type"_s, u"name"_s}));
+    }
+
+    // ---- FD-3: what the shell wires between the children (found by the batch reports) ----------------------------------------------
+    static void touchFile(const QString& path) { QFile f(path); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
+    static QTreeView* listOf(ExplorerFileDialog& d) { return qobject_cast<QTreeView*>(d.parts()->view()->childView()); }
+    static QStringList fileNames(ExplorerFileDialog& d) {
+        QStringList out;
+        for(const QString& n : d.parts()->visibleNames()) if(n.contains(u'.')) out << n;   // the fixtures' folders have no dot
+        return out;
+    }
+    static bool waitForNames(ExplorerFileDialog& d, const QStringList& want) {
+        for(int i = 0; i < 100; ++i) {
+            if(fileNames(d) == want) return true;
+            QTest::qWait(30);
+        }
+        return false;
+    }
+
+    void aTypedWildcardFiltersTheListAndSurvivesNavigation() {   // measured: `*.log` + Enter filters, the filter stays when another folder is opened
+        QTemporaryDir dir(QDir::tempPath() + u"/fdw-XXXXXX"_s);
+        QVERIFY(dir.isValid());
+        QVERIFY(QDir(dir.path()).mkpath(u"sub"_s));
+        touchFile(dir.path() + u"/a.log"_s); touchFile(dir.path() + u"/b.txt"_s);
+        touchFile(dir.path() + u"/sub/c.log"_s); touchFile(dir.path() + u"/sub/d.txt"_s);
+        ExplorerFileDialog dlg(nullptr, u"t"_s, dir.path(), u"Texto (*.txt);;Todos (*)"_s);
+        QVERIFY(showAndWait(&dlg));
+        QVERIFY2(waitForNames(dlg, {u"b.txt"_s}), qPrintable(fileNames(dlg).join(u',')));
+        dlg.footer()->nameCombo()->lineEdit()->setText(u"*.log"_s);
+        dlg.footer()->submit();
+        QVERIFY2(waitForNames(dlg, {u"a.log"_s}), qPrintable(fileNames(dlg).join(u',')));
+        QCOMPARE(dlg.result(), int(QDialog::Rejected));   // a pattern never accepts
+        dlg.parts()->setDirectory(dir.path() + u"/sub"_s);
+        QVERIFY2(waitForNames(dlg, {u"c.log"_s}), qPrintable(fileNames(dlg).join(u',')));   // it persisted
+        dlg.footer()->typeCombo()->setCurrentIndex(1);   // the user picks a Type: it replaces the typed pattern
+        Q_EMIT dlg.footer()->filterChanged(1);
+        QVERIFY2(waitForNames(dlg, {u"c.log"_s, u"d.txt"_s}), qPrintable(fileNames(dlg).join(u',')));
+    }
+    void theFooterHasTheMeasuredHeightInEveryMode_data() {
+        QTest::addColumn<int>("accept");
+        QTest::addColumn<int>("mode");
+        QTest::addColumn<int>("height");
+        QTest::newRow("open") << int(QFileDialog::AcceptOpen) << int(QFileDialog::ExistingFile) << 82;
+        QTest::newRow("folder") << int(QFileDialog::AcceptOpen) << int(QFileDialog::Directory) << 82;
+        QTest::newRow("save") << int(QFileDialog::AcceptSave) << int(QFileDialog::AnyFile) << 158;   // Windows: the list ends 76 px higher (UIA: pane 198 px vs 274)
+    }
+    void theFooterHasTheMeasuredHeightInEveryMode() {
+        QFETCH(int, accept);
+        QFETCH(int, mode);
+        QFETCH(int, height);
+        ExplorerFileDialog dlg;
+        dlg.setAcceptMode(ExplorerFileDialog::AcceptMode(accept));
+        dlg.setFileMode(ExplorerFileDialog::FileMode(mode));
+        QVERIFY(showAndWait(&dlg));
+        QTest::qWait(100);
+        QCOMPARE(dlg.footer()->height(), height);
+        QCOMPARE(dlg.footer()->height(), ExplorerFdFooter::heightFor(ExplorerFd::FileMode(mode), accept == QFileDialog::AcceptSave ? ExplorerFd::AcceptMode::AcceptSave : ExplorerFd::AcceptMode::AcceptOpen));
+        QCOMPARE(dlg.visibleSize(), QSize(706, 473));   // the window is the same size; the list gives the room
+        auto* c = ExplorerDialogSkin::chromeOf(&dlg);
+        QVERIFY(c);
+        const QRect parts = dlg.parts()->geometry();
+        QCOMPARE(dlg.footer()->mapTo(&dlg, QPoint(0, 0)).y(), parts.bottom() + 1);
+        QCOMPARE(dlg.footer()->mapTo(&dlg, QPoint(0, 0)).y() + height + 1, c->frameRect().bottom() + 1);   // + the 1 px border of the frame
+        // switching the mode of a SHOWN dialog moves the same boundary
+        dlg.setAcceptMode(accept == QFileDialog::AcceptSave ? QFileDialog::AcceptOpen : QFileDialog::AcceptSave);
+        dlg.setFileMode(accept == QFileDialog::AcceptSave ? QFileDialog::ExistingFile : QFileDialog::AnyFile);
+        QTest::qWait(100);
+        QCOMPARE(dlg.footer()->height(), accept == QFileDialog::AcceptSave ? 82 : 158);
+        QCOMPARE(dlg.visibleSize(), QSize(706, 473));
+    }
+    void execRunsTheTestScriptToo() {   // the CLI and the callers that build an instance (the "Abrir com" picker) use exec(), not a static
+        ExplorerFileDialog dlg;
+        dlg.setFileMode(QFileDialog::ExistingFile);
+        int ran = 0;
+        ScriptScope scope([&](ExplorerFileDialog& d) { ++ran; acceptWith(d, {home_.path() + u"/x.txt"_s}); });
+        QCOMPARE(dlg.exec(), int(QDialog::Accepted));   // no event loop, no window
+        QCOMPARE(ran, 1);
+        QCOMPARE(dlg.selectedFiles(), QStringList{home_.path() + u"/x.txt"_s});
+        ExplorerFileDialog second;
+        ExplorerFileDialog::setScriptForTesting([&](ExplorerFileDialog&) { ++ran; });   // does nothing: the dialog stays rejected
+        QCOMPARE(second.exec(), int(QDialog::Rejected));
+        QVERIFY(second.selectedFiles().isEmpty());
+        QVERIFY(!second.isVisible());
+    }
+    void severalSelectedFilesShowTheFocusedOneFirstAndComeBackInListOrder() {   // measured (extras): field = focused first, return = the list's order
+        QTemporaryDir dir(QDir::tempPath() + u"/fdo-XXXXXX"_s);
+        QVERIFY(dir.isValid());
+        touchFile(dir.path() + u"/a.txt"_s);
+        touchFile(dir.path() + u"/a\u00e7\u00facar e caf\u00e9.txt"_s);
+        touchFile(dir.path() + u"/apresentacao.pptx"_s);
+        ExplorerFileDialog dlg(nullptr, u"t"_s, dir.path());
+        dlg.setFileMode(QFileDialog::ExistingFiles);
+        QVERIFY(showAndWait(&dlg));
+        QTRY_COMPARE(fileNames(dlg).size(), 3);
+        const QStringList order = fileNames(dlg);   // whatever the list's sort puts first: the answer must follow IT
+        QTreeView* tv = listOf(dlg);
+        QVERIFY(tv && tv->model()->rowCount() == 3);
+        // select in a different order than the list, focus (current item) on the LAST one
+        tv->selectionModel()->select(tv->model()->index(1, 0), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        tv->selectionModel()->select(tv->model()->index(0, 0), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        tv->selectionModel()->setCurrentIndex(tv->model()->index(2, 0), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        QTRY_VERIFY(!dlg.footer()->fileName().isEmpty());
+        QCOMPARE(dlg.footer()->fileName(), ExplorerFd::selectionFieldText(order, 2));
+        QVERIFY(dlg.footer()->fileName().startsWith(u'"' + order.at(2) + u'"'));
+        dlg.accept();   // the field is untouched: the answer is the list's order
+        QCOMPARE(dlg.result(), int(QDialog::Accepted));
+        QCOMPARE(dlg.selectedFiles(), (QStringList{dir.path() + u'/' + order.at(0), dir.path() + u'/' + order.at(1), dir.path() + u'/' + order.at(2)}));
+    }
+    void editedFieldWinsTheOrder() {
+        QTemporaryDir dir(QDir::tempPath() + u"/fdo-XXXXXX"_s);
+        QVERIFY(dir.isValid());
+        touchFile(dir.path() + u"/a.txt"_s); touchFile(dir.path() + u"/b.txt"_s);
+        ExplorerFileDialog dlg(nullptr, u"t"_s, dir.path());
+        dlg.setFileMode(QFileDialog::ExistingFiles);
+        QVERIFY(showAndWait(&dlg));
+        dlg.footer()->nameCombo()->lineEdit()->setText(u"\"b.txt\" \"a.txt\""_s);
+        dlg.accept();
+        QCOMPARE(dlg.selectedFiles(), (QStringList{dir.path() + u"/b.txt"_s, dir.path() + u"/a.txt"_s}));   // typed order
     }
 
     // ---- live theme: the frame, the footer band --------------------------------------------------------------------------------------
