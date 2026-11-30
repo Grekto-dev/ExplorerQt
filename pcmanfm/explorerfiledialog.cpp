@@ -110,7 +110,7 @@ QString memoryFile() {
     const QString dir = ExplorerFd::environment().storageDir;
     return dir.isEmpty() ? QString() : dir + QStringLiteral("/file-dialog-windows.json");
 }
-struct Remembered { QString key; QRect rect; };
+struct Remembered { QString key; QRect rect; int nav = 0; };   // nav: the pane width the user dragged to (0: none)
 QList<Remembered> loadMemory() {
     QList<Remembered> out;
     const QString path = memoryFile();
@@ -126,21 +126,25 @@ QList<Remembered> loadMemory() {
         const auto num = [&](const char* name) { return o.value(QLatin1String(name)).toDouble(0); };
         const double x = num("x"), y = num("y"), w = num("w"), h = num("h");
         if(w < 1 || h < 1 || w > 100000 || h > 100000 || x < -1e6 || x > 1e6 || y < -1e6 || y > 1e6) continue;
-        out.push_back({key, QRect(int(x), int(y), int(w), int(h))});
+        const double nav = num("nav");
+        out.push_back({key, QRect(int(x), int(y), int(w), int(h)), (nav >= 1 && nav <= 10000) ? int(nav) : 0});
         if(out.size() >= kMaxRemembered) break;
     }
     return out;
 }
-void saveMemory(const QString& key, const QRect& rect) {
+void saveMemory(const QString& key, const QRect& rect, int nav) {
     const QString path = memoryFile();
     if(path.isEmpty() || !validKey(key)) return;
     QList<Remembered> all = loadMemory();
     all.erase(std::remove_if(all.begin(), all.end(), [&](const Remembered& r) { return r.key == key; }), all.end());
-    all.push_back({key, rect});
+    all.push_back({key, rect, nav});
     while(all.size() > kMaxRemembered) all.removeFirst();   // the oldest goes
     QJsonArray arr;
-    for(const Remembered& r : all)
-        arr.append(QJsonObject{{QStringLiteral("key"), r.key}, {QStringLiteral("x"), r.rect.x()}, {QStringLiteral("y"), r.rect.y()}, {QStringLiteral("w"), r.rect.width()}, {QStringLiteral("h"), r.rect.height()}});
+    for(const Remembered& r : all) {
+        QJsonObject o{{QStringLiteral("key"), r.key}, {QStringLiteral("x"), r.rect.x()}, {QStringLiteral("y"), r.rect.y()}, {QStringLiteral("w"), r.rect.width()}, {QStringLiteral("h"), r.rect.height()}};
+        if(r.nav > 0) o.insert(QStringLiteral("nav"), r.nav);
+        arr.append(o);
+    }
     QDir().mkpath(QFileInfo(path).absolutePath());
     QSaveFile f(path);
     if(!f.open(QIODevice::WriteOnly)) return;
@@ -403,6 +407,7 @@ public:
             for(const Remembered& r : loadMemory()) {
                 if(r.key != rememberKey) continue;
                 vis = r.rect.size();
+                if(r.nav > 0) parts->setNavWidth(r.nav);   // the pane the user dragged: before the minimum is computed
                 remembered = r.rect.topLeft();
                 haveRemembered = true;
             }
@@ -444,7 +449,7 @@ public:
 
     void remember() {
         if(!placed || foldersHidden || !q->isVisible() || q->isMaximized() || q->isFullScreen() || !validKey(rememberKey)) return;   // the short window (hidden folders) is not the layout to remember
-        saveMemory(rememberKey, q->visibleFrameGlobal());
+        saveMemory(rememberKey, q->visibleFrameGlobal(), parts->chosenNavWidth());
     }
 };
 
@@ -471,6 +476,11 @@ ExplorerFileDialog::ExplorerFileDialog(QWidget* parent, const QString& caption, 
     layout->addWidget(d->band, 0);
     d->shield = new Shield(this);
 
+    connect(d->parts, &ExplorerFdParts::navWidthDragged, this, [this](int) {
+        d->followNav = false;   // the user chose the width: the window does not follow the rows any more
+        d->updateMinimum();
+        d->remember();
+    });
     connect(d->parts, &ExplorerFdParts::navExtraWidthChanged, this, [this](int extra) {
         if(!d->placed) return;
         d->updateMinimum();

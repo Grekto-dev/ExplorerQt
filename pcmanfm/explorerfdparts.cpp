@@ -223,6 +223,45 @@ private:
     std::function<void()> fn_;
 };
 
+// The catch area of the divider between the navigation pane and the list: invisible (nothing is painted; the gap stays the colour of the parts),
+// horizontal-resize cursor, a real drag (press, move, release) that reports the width the pane should have. In a mirrored layout the pane is at the
+// right and the x movement counts the other way.
+class NavGrip final : public QWidget {
+public:
+    NavGrip(QWidget* parent, std::function<int()> width, std::function<void(int)> set, std::function<void(int)> done)
+        : QWidget(parent), width_(std::move(width)), set_(std::move(set)), done_(std::move(done)) {
+        setObjectName(QStringLiteral("explorerFdNavGrip"));
+        setCursor(Qt::SplitHCursor);
+        setFocusPolicy(Qt::NoFocus);
+    }
+protected:
+    void mousePressEvent(QMouseEvent* e) override {
+        if(e->button() != Qt::LeftButton) { e->ignore(); return; }
+        dragging_ = true;
+        startX_ = e->globalPosition().x();
+        startWidth_ = width_();
+        e->accept();
+    }
+    void mouseMoveEvent(QMouseEvent* e) override {
+        if(!dragging_) { e->ignore(); return; }
+        const int dx = qRound(e->globalPosition().x() - startX_);
+        set_(startWidth_ + (isRightToLeft() ? -dx : dx));
+        e->accept();
+    }
+    void mouseReleaseEvent(QMouseEvent* e) override {
+        if(!dragging_ || e->button() != Qt::LeftButton) { e->ignore(); return; }
+        dragging_ = false;
+        done_(width_());
+        e->accept();
+    }
+private:
+    std::function<int()> width_;
+    std::function<void(int)> set_, done_;
+    bool dragging_ = false;
+    qreal startX_ = 0;
+    int startWidth_ = 0;
+};
+
 // Plain-text tooltips: a folder named "<b>x" must not be rendered as HTML (item 36(c) of the build skill): the text stays in toolTip(),
 // the tip shown is the escaped rich text of it.
 class PlainTips final : public QObject {
@@ -510,6 +549,10 @@ public:
     void buildCommandBar();
     void buildNavPane();
     int navWidthNow() const;
+    int navMaxNow() const;                        // half the parts, never the list under 240 px, never under the minimum
+    void setUserNav(int width);                   // a drag step: clamp, remember, lay out again
+    int userNav = 0;                              // the width the user chose (0: automatic, see navWidthNow)
+    QWidget* grip = nullptr;
     std::function<void()> relayout;               // the layout of the parts (the resize hook runs it)
     QPointer<QAbstractItemModel> navModelHooked;
     bool relayoutQueued = false;
@@ -893,8 +936,16 @@ void ExplorerFdParts::Private::buildNavPane() {
 // pinned row), plus the frame and the scroll bar of the tree. Never narrower than the measured width.
 int ExplorerFdParts::Private::navWidthNow() const {
     QTreeView* tree = side ? PCManFM::explorerNavTree(side) : nullptr;
+    if(userNav > 0) return qBound(kNavMinWidth, userNav, navMaxNow());   // what the user dragged to wins over what the rows need (their labels are cut, as in Windows)
     if(!tree || !tree->model()) return kNavPaneWidth;
     return qMax(kNavPaneWidth, PCManFM::explorerNavWidthFor(tree));
+}
+int ExplorerFdParts::Private::navMaxNow() const {
+    return qMax(int(kNavMinWidth), qMin(q->width() / 2, q->width() - 6 - 240));
+}
+void ExplorerFdParts::Private::setUserNav(int width) {
+    userNav = qBound(int(kNavMinWidth), width, navMaxNow());
+    if(relayout) relayout();
 }
 void ExplorerFdParts::Private::hookNavModel() {
     QTreeView* tree = side ? PCManFM::explorerNavTree(side) : nullptr;
@@ -918,12 +969,19 @@ void ExplorerFdParts::Private::hookNavModel() {
 }
 int ExplorerFdParts::navExtraWidth() const {
     if(!d->navVisible || d->browserHidden) return 0;
+    if(d->userNav > 0) return 0;   // a width the user chose: the window is not widened behind their back
     return qMax(0, d->navWidthNow() - kNavPaneWidth);
 }
+int ExplorerFdParts::chosenNavWidth() const { return d->userNav; }
+void ExplorerFdParts::setNavWidth(int width) {
+    d->userNav = width > 0 ? qBound(int(kNavMinWidth), width, 10000) : 0;   // the upper limit is applied against the width the parts have at each layout
+    if(d->relayout) d->relayout();
+}
+QWidget* ExplorerFdParts::navGrip() const { return d->grip; }
 // What the parts need to show everything without overlap: the address row (buttons + a 100 px crumb box + the search box), and the pane + 240 px of list.
 QSize ExplorerFdParts::minimumSizeHint() const {
     const int row = 4 + 96 + 36 + 1 + 100 + 11 + kSearchWidth + 11;
-    const int navAndList = (d->navVisible ? d->navWidthNow() + 6 : 2) + 240;
+    const int navAndList = (d->navVisible ? (d->userNav > 0 ? int(kNavMinWidth) : d->navWidthNow()) + 6 : 2) + 240;   // a pane the user sized may shrink down to the minimum
     if(d->browserHidden) return QSize(row, kAddressRowHeight);
     return QSize(qMax(row, navAndList), kAddressRowHeight + kCommandBarHeight + 25);   // 25 px of list: the measured Save minimum (299 = 31 + 111 + 156 + 1)
 }
@@ -952,6 +1010,7 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
     d->buildAddressRow();
     d->buildCommandBar();
     d->buildNavPane();
+    d->grip = new NavGrip(this, [this] { return d->nav->width(); }, [this](int w) { d->setUserNav(w); }, [this](int w) { Q_EMIT navWidthDragged(w); });
 
     d->relayout = [this] {
         d->hookNavModel();
@@ -964,6 +1023,9 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
         d->nav->setVisible(d->navVisible && !d->browserHidden);
         const int navW = d->navWidthNow();
         if(d->navVisible) { d->nav->setFixedWidth(navW); d->nav->setGeometry(mirrored(this, 2, navW), top, navW, qMax(0, h - top)); }
+        d->grip->setVisible(d->navVisible && !d->browserHidden);
+        d->grip->setGeometry(mirrored(this, 2 + navW, kNavGripWidth), top, kNavGripWidth, qMax(0, h - top));   // the gap (4 px) + the first px of the list
+        d->grip->raise();
         const int left = d->navVisible ? navW + 6 : 2;   // 160 at the measured 154 px pane
         d->view->setGeometry(mirrored(this, left, qMax(0, w - left)), top, qMax(0, w - left), qMax(0, h - top));
         if(const int extra = navExtraWidth(); extra != d->lastNavExtra) { d->lastNavExtra = extra; Q_EMIT navExtraWidthChanged(extra); }   // the owner widens the window by it
@@ -1284,6 +1346,7 @@ void ExplorerFdParts::setNavigationPaneVisible(bool on) {
     d->navVisible = on;
     if(d->actNavPane->isChecked() != on) { QSignalBlocker b(d->actNavPane); d->actNavPane->setChecked(on); }
     d->nav->setVisible(on);
+    d->grip->setVisible(on && !d->browserHidden);
     QResizeEvent ev(size(), size());
     QCoreApplication::sendEvent(this, &ev);
 }

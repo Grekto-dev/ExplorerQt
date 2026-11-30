@@ -600,6 +600,50 @@ private Q_SLOTS:
             QCOMPARE(dlg.visibleSize(), QSize(706, 473));
         }
     }
+    // The pane the user dragged to a width comes back at that width under the same key (with the size and position), and only under it.
+    void theNavPaneWidthTheUserChoseIsRememberedWithTheWindow() {
+        const auto gap = [](ExplorerFileDialog& dlg) {   // a point of the divider, in the dialog's coordinates
+            QWidget* nav = dlg.parts()->navPane();
+            return dlg.parts()->mapTo(&dlg, QPoint(nav->geometry().right() + 3, nav->geometry().center().y()));
+        };
+        const QString key = u"{5d1f0e60-4f89-11d3-9a0c-0305e82c3301}"_s;
+        int chosen = 0;
+        {
+            ExplorerFileDialog dlg;
+            dlg.setRememberKey(key);
+            QVERIFY(showAndWait(&dlg));
+            QTest::qWait(150);
+            if(dlg.devicePixelRatioF() != 1.0) QSKIP("real mouse events are asserted at DPR 1 only");
+            const int before = dlg.parts()->navPane()->width();
+            const QPoint from = gap(dlg);
+            QWindow* win = dlg.windowHandle();   // the platform window delivers to the child under the point (QTest's widget overloads do not)
+            QVERIFY(win);
+            QTest::mousePress(win, Qt::LeftButton, Qt::NoModifier, from);
+            for(int i = 1; i <= 8; ++i) { QTest::mouseMove(win, from + QPoint(10 * i, 0)); QCoreApplication::processEvents(); }
+            QTest::mouseRelease(win, Qt::LeftButton, Qt::NoModifier, from + QPoint(80, 0));
+            QCoreApplication::processEvents();
+            chosen = dlg.parts()->navPane()->width();
+            QVERIFY2(qAbs(chosen - (before + 80)) <= 2, qPrintable(u"%1 -> %2"_s.arg(before).arg(chosen)));
+            dlg.reject();
+        }
+        {
+            ExplorerFileDialog dlg;
+            dlg.setRememberKey(key);
+            QVERIFY(showAndWait(&dlg));
+            QTest::qWait(150);
+            QCOMPARE(dlg.parts()->navPane()->width(), chosen);
+            QVERIFY(dlg.parts()->view()->width() >= 240);
+            dlg.reject();
+        }
+        {
+            ExplorerFileDialog dlg;   // another key: the default width
+            dlg.setRememberKey(u"{other-nav}"_s);
+            QVERIFY(showAndWait(&dlg));
+            QTest::qWait(150);
+            QVERIFY(dlg.parts()->navPane()->width() < chosen);
+            dlg.reject();
+        }
+    }
     void anInvalidKeyOrNoStorageRemembersNothing() {
         const QStringList before = treeOf(storage_.path());
         const QStringList keys{u"../x"_s, u"a/b"_s, u"x y"_s, QString(81, u'k'), u"ç"_s, u"a\nb"_s};

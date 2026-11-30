@@ -81,6 +81,11 @@ public:
     static constexpr int kSearchWidth = 204, kSearchHeight = 36;
     static constexpr int kCommandBarHeight = 31;
     static constexpr int kNavPaneWidth = 154;
+    // The divider between the pane and the list is draggable (Windows: a thin line with a wider catch area). The line is not drawn here; the catch
+    // area is kNavGripWidth px (the 4 px between the pane and the list + 1 px of the list), the pane stays between kNavMinWidth (the main window's
+    // minimum) and half the width of the parts (and never leaves the list under 240 px).
+    static constexpr int kNavMinWidth = 100;
+    static constexpr int kNavGripWidth = 5;
 
     explicit ExplorerFdParts(QWidget* parent = nullptr);
     QSize minimumSizeHint() const override;   // grows with the font: pane + list, and the address row
@@ -137,6 +142,10 @@ public:
     // How many px the pane is wider than the measured 154 (pt-BR labels, a scroll bar, a bigger font): the dialog grows by the same amount so the
     // LIST keeps the measured width. 0 while the pane or the browser is hidden.
     int navExtraWidth() const;
+    // The width the user dragged the pane to (0 = none: the pane is as wide as its rows need). setNavWidth() restores a remembered one (clamped).
+    int chosenNavWidth() const;
+    void setNavWidth(int width);
+    QWidget* navGrip() const;             // the invisible catch area of the divider (cursor: horizontal resize)
     QTreeView* navTree() const;           // the Windows-like places tree (null until the first event-loop turn)
     Fm::PathBar* pathBar() const;
     QToolButton* backButton() const;
@@ -155,6 +164,7 @@ Q_SIGNALS:
     void currentPathEdited(const QString& text);            // the address bar was edited by hand
     void directoryChanged(const QString& path);             // navigation finished (also when the footer asked for it)
     void selectionChanged();
+    void navWidthDragged(int width);                        // the user let go of the divider at this pane width (the owner remembers it)
     void navExtraWidthChanged(int extra);                   // the pane needs more / less room than before (see navExtraWidth)
 
 protected:

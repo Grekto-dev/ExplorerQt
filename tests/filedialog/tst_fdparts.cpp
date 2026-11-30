@@ -939,6 +939,101 @@ private Q_SLOTS:
         QCOMPARE(t->visualRect(t->model()->index(0, 0)).height(), 28);
         QCOMPARE(t->visualRect(t->model()->index(1, 0)).top() - t->visualRect(t->model()->index(0, 0)).top(), 28);
     }
+
+    // ---- the divider between the navigation pane and the list: real mouse events through the window, at the points the user can hit ----
+    // The pane could not be resized at all (a fixed width, no handle). The Windows divider is a thin line with a wider invisible catch area: a 1 px
+    // hit area is not something a person can aim at, so the catch area is at least 5 px (the 4 px between the pane and the list + 1 px of the list).
+    static QPoint gapPoint(const ExplorerFdParts& p, int px) { return QPoint(p.navPane()->geometry().right() + 1 + px, p.navPane()->geometry().center().y()); }   // px = 0..3 the gap, 4 = the first px of the list
+    // through the QWINDOW (QTest's widget overloads hand the event straight to the widget they are given, without looking at what is under the pointer):
+    // the platform window delivers to the child under the point, as with a real mouse. `from` is in the coordinates of the top-level widget.
+    static void mouseDrag(QWidget* top, QPoint from, int dx) {
+        QWindow* w = top->windowHandle();
+        QVERIFY(w);
+        QTest::mousePress(w, Qt::LeftButton, Qt::NoModifier, from);
+        for(int i = 1; i <= 8; ++i) { QTest::mouseMove(w, from + QPoint(dx * i / 8, 0)); QCoreApplication::processEvents(); }
+        QTest::mouseRelease(w, Qt::LeftButton, Qt::NoModifier, from + QPoint(dx, 0));
+        QCoreApplication::processEvents();
+    }
+    void draggingTheDividerResizesTheNavigationPane() {
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        if(parts.devicePixelRatioF() != 1.0) QSKIP("real mouse events are asserted at DPR 1 only (the offscreen screen of the scaled runs is 800x600 device px)");
+        QTRY_VERIFY(parts.navTree() != nullptr);
+        QTest::qWait(150);
+        const int before = parts.navPane()->width();
+        mouseDrag(&parts, gapPoint(parts, 2), +60);
+        const int wider = parts.navPane()->width();
+        QVERIFY2(qAbs(wider - (before + 60)) <= 2, qPrintable(u"%1 -> %2"_s.arg(before).arg(wider)));
+        // the list follows the pane: it starts right after it and keeps its right edge
+        QCOMPARE(parts.view()->geometry().left(), parts.navPane()->geometry().right() + 1 + 4);
+        QCOMPARE(parts.view()->geometry().right(), parts.width() - 1);
+        mouseDrag(&parts, gapPoint(parts, 2), -90);
+        const int narrower = parts.navPane()->width();
+        QVERIFY2(qAbs(narrower - (wider - 90)) <= 2, qPrintable(u"%1 -> %2"_s.arg(wider).arg(narrower)));
+        QCOMPARE(parts.navExtraWidth(), 0);   // a width the user chose is not something the window widens itself for
+    }
+    void theCatchAreaOfTheDividerIsAtLeastFivePixelsWide() {
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        if(parts.devicePixelRatioF() != 1.0) QSKIP("real mouse events are asserted at DPR 1 only");
+        QTRY_VERIFY(parts.navTree() != nullptr);
+        QTest::qWait(150);
+        QStringList missed;
+        int hit = 0;
+        for(int px = 0; px <= 4; ++px) {   // the 4 px between the pane and the list, and the first px of the list
+            const int before = parts.navPane()->width();
+            mouseDrag(&parts, gapPoint(parts, px), +20);
+            const int after = parts.navPane()->width();
+            if(after - before >= 18 && after - before <= 22) ++hit; else missed << u"x+%1: %2 -> %3"_s.arg(px).arg(before).arg(after);
+            const int back = parts.navPane()->width() - before;
+            if(back) mouseDrag(&parts, gapPoint(parts, px), -back);
+        }
+        QVERIFY2(hit >= 5, qPrintable(u"only %1 of 5 px catch the mouse: %2"_s.arg(hit).arg(missed.join(u"; "_s))));
+    }
+    void theCursorOverTheDividerIsTheHorizontalResizeOne() {
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        QTRY_VERIFY(parts.navTree() != nullptr);
+        QTest::qWait(150);
+        QWidget* over = parts.childAt(gapPoint(parts, 2));
+        QVERIFY2(over, "nothing is under the gap between the pane and the list (no divider)");
+        QCOMPARE(over->cursor().shape(), Qt::SplitHCursor);
+        // the scroll bar at the right edge of the pane and the first column of the list are not stolen by the divider
+        QWidget* inPane = parts.childAt(QPoint(parts.navPane()->geometry().right() - 1, parts.navPane()->geometry().center().y()));
+        QVERIFY(inPane && (inPane == parts.navPane() || parts.navPane()->isAncestorOf(inPane)));
+        QWidget* inList = parts.childAt(QPoint(parts.view()->geometry().left() + 3, parts.view()->geometry().center().y()));
+        QVERIFY(inList && (inList == parts.view() || parts.view()->isAncestorOf(inList)));
+    }
+    void theDividerStaysBetweenAMinimumAndHalfTheWidth() {
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        if(parts.devicePixelRatioF() != 1.0) QSKIP("real mouse events are asserted at DPR 1 only");
+        QTRY_VERIFY(parts.navTree() != nullptr);
+        QTest::qWait(150);
+        mouseDrag(&parts, gapPoint(parts, 2), -700);
+        QCOMPARE(parts.navPane()->width(), 100);   // the main window's minimum (explorerchrome MainWindow::navPaneMinWidth)
+        mouseDrag(&parts, gapPoint(parts, 2), +900);
+        QVERIFY2(parts.navPane()->width() <= parts.width() / 2 && parts.navPane()->width() >= parts.width() / 2 - 2, qPrintable(QString::number(parts.navPane()->width())));
+        QVERIFY(parts.view()->width() >= 240);   // the list keeps its minimum
+        // a smaller window pulls a wide pane back (never the list under 240 px) and the pane does not move when the window grows
+        parts.resize(560, 400);
+        QTest::qWait(100);
+        QVERIFY2(parts.navPane()->width() <= 280, qPrintable(QString::number(parts.navPane()->width())));
+        QVERIFY(parts.view()->width() >= 240);
+    }
+    void theDividerWorksMirroredToo() {
+        ExplorerFdParts parts;
+        parts.setLayoutDirection(Qt::RightToLeft);
+        showAndActivate(parts);
+        if(parts.devicePixelRatioF() != 1.0) QSKIP("real mouse events are asserted at DPR 1 only");
+        QTRY_VERIFY(parts.navTree() != nullptr);
+        QTest::qWait(150);
+        const QRect nav = parts.navPane()->geometry();
+        QVERIFY(nav.left() > parts.width() / 2);   // the pane is at the right
+        const int before = nav.width();
+        mouseDrag(&parts, QPoint(nav.left() - 3, nav.center().y()), -40);   // towards the list = wider pane
+        QVERIFY2(qAbs(parts.navPane()->width() - (before + 40)) <= 2, qPrintable(u"%1 -> %2"_s.arg(before).arg(parts.navPane()->width())));
+    }
 };
 
 QTEST_MAIN(TstFdParts)

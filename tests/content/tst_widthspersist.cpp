@@ -171,6 +171,28 @@ private Q_SLOTS:
         w = open(dirs_.at(0));
         QVERIFY2(qAbs(paneWidth(*w) - after) <= 1, qPrintable(u"restored %1, saved %2"_s.arg(paneWidth(*w)).arg(after)));
     }
+    // Guard (user report "cannot resize the left bar"): the MAIN window's divider is a 1 px line with a 5 px catch area; the pointer is delivered by the
+    // platform window to whatever is under it (QTest's widget overloads would hand the event to the widget they are given), at both edges of the area.
+    void theMainDividerCatchesTheRealPointerAcrossItsWholeFiveByFiveArea() {
+        auto w = open(dirs_.at(0));
+        if(w->devicePixelRatioF() != 1.0) QSKIP("real pointer events are asserted at DPR 1 (the offscreen screen of the scaled runs is 800x600 device px)");
+        QWidget* h = splitterOf(*w)->handle(1);
+        QVERIFY(h->width() >= 5);
+        QCOMPARE(h->cursor().shape(), Qt::SplitHCursor);
+        QWindow* win = w->windowHandle();
+        QVERIFY(win);
+        for(int px : {0, h->width() / 2, h->width() - 1}) {
+            const int before = paneWidth(*w);
+            const QPoint from = h->mapTo(w.get(), QPoint(px, h->height() / 2));
+            QCOMPARE(QApplication::widgetAt(w->mapToGlobal(from)), h);
+            QTest::mousePress(win, Qt::LeftButton, Qt::NoModifier, from);
+            for(int i = 1; i <= 6; ++i) { QTest::mouseMove(win, from + QPoint(10 * i, 0)); QCoreApplication::processEvents(); }
+            QTest::mouseRelease(win, Qt::LeftButton, Qt::NoModifier, from + QPoint(60, 0));
+            QCoreApplication::processEvents();
+            QVERIFY2(qAbs(paneWidth(*w) - (before + 60)) <= 3, qPrintable(u"px %1: %2 -> %3"_s.arg(px).arg(before).arg(paneWidth(*w))));
+            QTRY_COMPARE_WITH_TIMEOUT(storedNavWidth(), paneWidth(*w), 1500);
+        }
+    }
     void aDragThatEndsRightBeforeClosingIsFlushedByTheClose() {
         auto w = open(dirs_.at(0));
         dragHandle(*w, -40);
