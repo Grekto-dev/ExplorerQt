@@ -402,6 +402,7 @@ private Q_SLOTS:
         };
         clickSection(0);   // Nome
         QTRY_COMPARE(h->sortIndicatorSection(), 0);
+        QVERIFY(h->isSortIndicatorShown());                                  // the arrow (the content style draws it centred on the section)
         const Qt::SortOrder first = h->sortIndicatorOrder();
         const QStringList ascending = names(parts);
         QCOMPARE(ascending.first(), u"zdir"_s);                              // folders first
@@ -488,6 +489,23 @@ private Q_SLOTS:
         QCOMPARE(tree(parts)->header()->sectionSize(0), 272);                // the columns came back
         QCOMPARE(tree(parts)->visualRect(tree(parts)->model()->index(0, 0)).height(), 28);
     }
+    // libfm deletes the child view (and everything parented to its viewport) when the mode crosses list <-> tree: the empty message survives that
+    void theEmptyMessageSurvivesEveryModeSwitch() {
+        Fixture fx; fx.mkdir(u"vazia"_s);
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        load(parts, fx.path(u"vazia"_s));
+        const auto shown = [&parts] {
+            auto* label = parts.view()->childView()->viewport()->findChild<QLabel*>(u"explorerFdEmptyLabel"_s);
+            return label && label->isVisibleTo(parts.view()->childView()->viewport()) && label->text() == u"Esta pasta está vazia."_s;
+        };
+        QTRY_VERIFY(shown());
+        for(const auto mode : {ExplorerFdParts::ViewMode::Icons, ExplorerFdParts::ViewMode::List, ExplorerFdParts::ViewMode::Details, ExplorerFdParts::ViewMode::List, ExplorerFdParts::ViewMode::Icons, ExplorerFdParts::ViewMode::Details}) {
+            parts.setViewMode(mode);
+            QTRY_VERIFY(shown());
+        }
+    }
+
     void newFolderUsesTheMeasuredNameAndEditsInline() {
         Fixture fx;
         ExplorerFdParts parts;
@@ -689,6 +707,37 @@ private Q_SLOTS:
         QTest::keyClick(edit, Qt::Key_Return);
         QTest::qWait(100);
         QCOMPARE(parts.directory(), fx.path(u"ok"_s));
+    }
+
+    // ---- live theme: a switch of the application palette repaints every part (the sheet first, the palette second, one turn later) ----
+    void liveThemeSwitchEqualsAWindowOpenedAfterIt() {
+        Fixture fx; fx.mkdir(u"pasta"_s); touch(fx.path(u"a.txt"_s));
+        const auto strips = [](ExplorerFdParts& p) {
+            const QImage row = p.addressRow()->grab().toImage(), cmd = p.commandBar()->grab().toImage(), list = tree(p)->viewport()->grab().toImage();
+            const qreal dpr = row.devicePixelRatio();
+            return QList<QColor>{pixelAt(row, QPointF(130, 2), dpr), pixelAt(cmd, QPointF(300, 15), dpr), pixelAt(list, QPointF(300, 100), dpr)};
+        };
+        QList<QColor> live;
+        {
+            setPalette(false);
+            ExplorerFdParts parts;
+            showAndActivate(parts);
+            load(parts, fx.path());
+            QTRY_COMPARE(tree(parts)->model()->rowCount(), 2);
+            QCOMPARE(hex(strips(parts).at(0)), u"#FFFFFF"_s);
+            setPalette(true);
+            QTRY_VERIFY(parts.view()->dark());
+            QTRY_COMPARE_WITH_TIMEOUT(hex(strips(parts).at(0)), u"#191919"_s, 3000);
+            live = strips(parts);
+        }
+        ExplorerFdParts fresh;
+        showAndActivate(fresh);
+        load(fresh, fx.path());
+        QTRY_COMPARE(tree(fresh)->model()->rowCount(), 2);
+        const QList<QColor> reference = strips(fresh);
+        for(int i = 0; i < live.size(); ++i) QCOMPARE(hex(live.at(i)), hex(reference.at(i)));
+        QCOMPARE(hex(live.at(1)), u"#202020"_s);                            // MEDIDO: barra de comandos escura
+        QCOMPARE(hex(live.at(2)), u"#191919"_s);                            // MEDIDO: lista escura
     }
 
     // A picture of the parts for the reviewer (only when FDPARTS_SHOTS names a folder): light and dark, with a selection and a hover.

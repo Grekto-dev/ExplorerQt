@@ -414,7 +414,7 @@ public:
     QAction *actCut = nullptr, *actCopy = nullptr, *actPaste = nullptr, *actUndo = nullptr, *actRedo = nullptr, *actSelectAll = nullptr, *actLayout = nullptr, *actOptions = nullptr,
             *actDelete = nullptr, *actRename = nullptr, *actRemoveProps = nullptr, *actProps = nullptr, *actClose = nullptr, *actNavPane = nullptr;
     Fm::SidePane* side = nullptr;
-    QLabel* emptyLabel = nullptr;
+    QPointer<QLabel> emptyLabel;         // libfm deletes the child view (and this label with its viewport) when the mode crosses list <-> tree
     ExplorerFdView* view = nullptr;
     // model
     PCManFM::ExplorerFolderProxy* proxy = nullptr;
@@ -444,6 +444,7 @@ public:
     void leaveFolder();
     void syncChrome();
     void updateEmpty();
+    QLabel* ensureEmptyLabel();
     void applyFilter();
     void applyTheme();
     void buildAddressRow();
@@ -668,7 +669,6 @@ void ExplorerFdParts::Private::buildCommandBar() {
             mode = m.mode;
             view->setIconSize(m.libfm, QSize(m.icon, m.icon));
             view->setMode(m.libfm);
-            if(emptyLabel && view->childView()) emptyLabel->setParent(view->childView()->viewport());
             updateEmpty();
         });
     }
@@ -765,11 +765,6 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
     d->view = new ExplorerFdView(this);
     d->view->useModel(d->proxy);
     d->proxy->sort(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder);
-    d->emptyLabel = new QLabel(d->view->childView()->viewport());
-    d->emptyLabel->setObjectName(QStringLiteral("explorerFdEmptyLabel"));
-    d->emptyLabel->setTextFormat(Qt::PlainText);
-    d->emptyLabel->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
-    d->emptyLabel->hide();
     d->buildAddressRow();
     d->buildCommandBar();
     d->buildNavPane();
@@ -846,9 +841,11 @@ void ExplorerFdParts::Private::applyTheme() {
     up->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("up")));
     viewButton->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("view")));
     PCManFM::applyExplorerNavStyle(side, nullptr, darkNow);
-    QPalette p = emptyLabel->palette();
-    p.setColor(QPalette::WindowText, PCManFM::explorerContentTokens(darkNow).secondaryText);
-    emptyLabel->setPalette(p);
+    if(emptyLabel) {
+        QPalette p = emptyLabel->palette();
+        p.setColor(QPalette::WindowText, PCManFM::explorerContentTokens(darkNow).secondaryText);
+        emptyLabel->setPalette(p);
+    }
 }
 
 void ExplorerFdParts::changeEvent(QEvent* e) {
@@ -1062,16 +1059,33 @@ QString ExplorerFdParts::Private::emptyMessage() const {
     return QCoreApplication::translate("ExplorerFileDialog", "Esta pasta está vazia.");                                                                    // INFERIDO (the VM text was lost, round2/E)
 }
 
+QLabel* ExplorerFdParts::Private::ensureEmptyLabel() {
+    QWidget* viewport = view->childView() ? view->childView()->viewport() : nullptr;
+    if(!viewport) return nullptr;
+    if(!emptyLabel || emptyLabel->parentWidget() != viewport) {
+        if(emptyLabel) delete emptyLabel;
+        emptyLabel = new QLabel(viewport);
+        emptyLabel->setObjectName(QStringLiteral("explorerFdEmptyLabel"));
+        emptyLabel->setTextFormat(Qt::PlainText);   // the message can carry a folder name one day: never markup
+        emptyLabel->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
+        QPalette p = emptyLabel->palette();
+        p.setColor(QPalette::WindowText, PCManFM::explorerContentTokens(paletteDark()).secondaryText);
+        emptyLabel->setPalette(p);
+        emptyLabel->hide();
+    }
+    return emptyLabel;
+}
+
 void ExplorerFdParts::Private::updateEmpty() {
-    if(!emptyLabel || !view->childView()) return;
-    if(emptyLabel->parentWidget() != view->childView()->viewport()) emptyLabel->setParent(view->childView()->viewport());
     const QString text = emptyMessage();
-    emptyLabel->setText(text);
-    if(text.isEmpty()) { emptyLabel->hide(); return; }
-    emptyLabel->adjustSize();
-    emptyLabel->move((view->childView()->viewport()->width() - emptyLabel->width()) / 2, 10);
-    emptyLabel->show();
-    emptyLabel->raise();
+    QLabel* label = text.isEmpty() ? emptyLabel.data() : ensureEmptyLabel();
+    if(!label) return;
+    if(text.isEmpty()) { label->hide(); return; }
+    label->setText(text);
+    label->adjustSize();
+    label->move((view->childView()->viewport()->width() - label->width()) / 2, 10);
+    label->show();
+    label->raise();
 }
 
 QString ExplorerFdParts::emptyText() const { return d->emptyMessage(); }
