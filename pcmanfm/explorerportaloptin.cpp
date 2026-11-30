@@ -212,7 +212,16 @@ struct Lock {
         QFile::setPermissions(d.stateDir, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
         file.setStaleLockTime(30000);
         held = file.tryLock(3000);
+        stateDir = d.stateDir;
     }
+    ~Lock()
+    {
+        file.unlock();
+        // an operation that changed nothing leaves nothing behind (rmdir fails, harmlessly, while the record or the backup is there)
+        QDir().rmdir(stateDir);
+        QDir().rmdir(QFileInfo(stateDir).absolutePath());
+    }
+    QString stateDir;
 };
 
 Result refuse(const char* code, const QString& detail = {}) { return {Outcome::Refused, L(code), detail, {}, false}; }
@@ -586,7 +595,6 @@ Result disable(const Dirs& d)
         }
     }
     removeRecord(d);
-    rmdirIfEmpty(d.stateDir);
     return {Outcome::Done, L("disabled"), r.target, r.target, true};
 }
 

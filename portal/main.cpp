@@ -75,6 +75,7 @@ int runOptIn(const QString& action, bool json)
             o.insert(QStringLiteral("recordedTarget"), s.recordedTarget);
             o.insert(QStringLiteral("baseSourceChanged"), s.baseSourceChanged);
             o.insert(QStringLiteral("problem"), s.problem);
+            o.insert(QStringLiteral("searchOrder"), QJsonArray::fromStringList(OptIn::searchOrder(dirs)));
             QJsonObject h;
             h.insert(QStringLiteral("ok"), s.health.ok());
             h.insert(QStringLiteral("portalFile"), s.health.portalFile);
