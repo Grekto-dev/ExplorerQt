@@ -558,18 +558,57 @@ int runFileDialogCli(int& argc, char** argv) {
     ExplorerMessageBoxFilter::install(&app);
     ExplorerDialogSkin::install(&app);
     ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);
-    // language: EXPLORERQT_LANG, else English (the app's default); only the app's own catalogue (pt-BR is the source language of the strings)
-    const QString choice = PCManFM::ExplorerLanguage::effective(QString());
-    const QString locale = PCManFM::ExplorerLanguage::localeName(choice);
-    if(choice != PCManFM::ExplorerLanguage::systemCode()) {
-        QLocale::setDefault(QLocale(locale));   // dates and numbers follow the chosen language, as in the main window (not the desktop's)
+    // Language, like the app (the portal backend runs this process: a pt-BR user must not see English): EXPLORERQT_LANG, else the language saved in the
+    // settings.conf of the default profile / of `--profile NAME` (read only, nothing is created), else the desktop's locale. A language without a
+    // catalogue (and C/POSIX) is English, never a half-translated mix.
+    QStringList profileArgs{QStringLiteral("explorerqt")};
+    profileArgs << args.mid(0, start);
+    const QString choice = PCManFM::ExplorerLanguage::effectiveForDialog(profileArgs);
+    QString locale = PCManFM::ExplorerLanguage::localeName(choice);
+    QStringList dirs = PCManFM::Application::translationDirs();
+#ifdef EXPLORER_TEST_HOOKS
+    if(const QByteArray qmDir = qgetenv("EXPLORERQT_FD_TEST_QMDIR"); !qmDir.isEmpty()) dirs.prepend(QFile::decodeName(qmDir));   // a build tree has no share/explorerqt/translations
+#endif
+    const QStringList installed = PCManFM::ExplorerLanguage::installedCodes(dirs);
+    if(locale.isEmpty() || (!installed.contains(locale) && !installed.contains(locale.section(QLatin1Char('_'), 0, 0)))) {
+        locale = PCManFM::ExplorerLanguage::englishCode();
     }
-    QTranslator translator;
+    QLocale::setDefault(QLocale(locale));   // dates and numbers follow the chosen language, as in the main window
+    QGuiApplication::setLayoutDirection(PCManFM::ExplorerLanguage::isRightToLeft(locale) ? Qt::RightToLeft : Qt::LeftToRight);
+    // Every locale that is neither Portuguese nor English gets the English catalogue as the base (the dialog's own strings are pt-BR in the source), the
+    // locale's own entries win where they exist: the same safety net as the main window (Application::installLanguage).
+    QTranslator fallback, translator;
+    if(!PCManFM::Application::usesSourceLanguageOrEnglish(locale) && PCManFM::Application::loadCatalogue(fallback, QStringLiteral("pcmanfm-qt"), QStringLiteral("en"), dirs)) {
+        app.installTranslator(&fallback);
+    }
     // The catalogue is loaded for pt* too: the dialog's own strings are pt-BR in the source (no entry: they stay), but the list texts (columns, "File folder",
-    // \"Text Document\") are English in the source and have their pt_BR entries (the main window loads it the same way).
-    if(PCManFM::Application::loadCatalogue(translator, QStringLiteral("pcmanfm-qt"), locale, PCManFM::Application::translationDirs())) {
+    // "Text Document") are English in the source and have their pt_BR entries (the main window loads it the same way).
+    if(PCManFM::Application::loadCatalogue(translator, QStringLiteral("pcmanfm-qt"), locale, dirs)) {
         app.installTranslator(&translator);
     }
+#ifdef EXPLORER_TEST_HOOKS
+    // Test builds only: EXPLORERQT_FD_TEST_LANGDUMP=<file> writes what the process resolved (language, locale, the real dialog's title and a few labels)
+    // and exits, without showing anything: the language tests need no display.
+    if(const QByteArray dump = qgetenv("EXPLORERQT_FD_TEST_LANGDUMP"); !dump.isEmpty()) {
+        installFdEnvironment();
+        ExplorerFileDialog probe(nullptr, p.request.title, p.request.dir, p.request.filter);
+        probe.setAcceptMode(p.request.mode == Mode::Save ? QFileDialog::AcceptSave : QFileDialog::AcceptOpen);
+        QJsonObject o;
+        o.insert(QStringLiteral("choice"), choice);
+        o.insert(QStringLiteral("locale"), locale);
+        o.insert(QStringLiteral("qlocale"), QLocale().name());
+        o.insert(QStringLiteral("title"), probe.windowTitle());
+        o.insert(QStringLiteral("videos"), QCoreApplication::translate("PCManFM::ExplorerNav", "Vídeos"));
+        QFile f(QFile::decodeName(dump));
+        if(f.open(QIODevice::WriteOnly | QIODevice::Truncate)) f.write(QJsonDocument(o).toJson(QJsonDocument::Compact));
+        f.close();
+        if(const int ms = qEnvironmentVariableIntValue("EXPLORERQT_FD_TEST_LANGWAIT_MS"); ms > 0) {   // lets a test look at the process (bus name, sockets) while it is alive
+            struct timespec ts = {ms / 1000, long(ms % 1000) * 1000000L};
+            nanosleep(&ts, nullptr);
+        }
+        return Cancelled;
+    }
+#endif
     installFdEnvironment();
     // The parts of the dialog (Fm::FolderView / PathBar / places) need libfm-qt initialised in THIS process (the main window gets it from
     // PCManFM::Application): its icon theme, MIME data, translator and the GIO glue. Created only when a real window will be shown.

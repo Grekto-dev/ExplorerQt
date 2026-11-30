@@ -175,7 +175,7 @@ public:
     static const QList<int> & iconSizes(IconType type);
     static int wallpaperModeFromString(const QString str);
 
-    QString profileDir(QString profile, bool useFallback = false);
+    static QString profileDir(QString profile, bool useFallback = false);   // static: the CLI reads the language of a profile without a Settings object
 
     // setter/getter functions
     QString profileName() const {

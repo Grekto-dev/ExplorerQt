@@ -23,6 +23,11 @@ QString fromEnvironment();
 QString readFromFile(const QString& settingsFile);
 // What the app uses: the environment, else the file's value, else English (the owner's decision, also for a profile that has no key).
 QString effective(const QString& fileValue);
+// What `explorerqt --file-dialog` uses (FD-10; the portal backend runs it, so the user must see the language of the app): the environment, else the
+// [UI] Language saved in the settings.conf of the default profile or of the "-p/--profile NAME" in `arguments` (argv, argv[0] first, only what comes
+// BEFORE --file-dialog), else "system" (the desktop locale; the caller falls back to English for C/POSIX or a locale without a catalogue).
+// READ ONLY: no Settings object, no profile directory, no file is created or written (a missing file is just "nothing saved").
+QString effectiveForDialog(const QStringList& arguments);
 // The locale name the catalogues are looked up with: QLocale::system().name() for "system", the code itself otherwise.
 QString localeName(const QString& choice);
 // The "-p NAME" / "--profile NAME" / "--profile=NAME" of the command line, "default" when there is none.

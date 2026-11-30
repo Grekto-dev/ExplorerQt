@@ -284,6 +284,113 @@ class FileDialogCli(unittest.TestCase):
         self.assertEqual(proc.returncode, 1, err)
         self.assertEqual(out, '')
 
+    # ---- FD-10: the language of the CLI = the app's (env, then the profile's saved language, then the desktop locale), read only ----------------------
+    # The dialog the portal backend opens must speak the language the user saved in the app. EXPLORERQT_FD_TEST_LANGDUMP makes the real process (after
+    # the QApplication, before any window) write what it resolved; EXPLORERQT_FD_TEST_QMDIR points at the build's catalogues.
+    def lang(self, saved=None, arguments=('open',), profile='default', env=None, before=()):
+        import json
+        if saved is not None:
+            folder = os.path.join(self.cfg['cfg'], 'explorerqt', profile)
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, 'settings.conf'), 'w') as handle:
+                handle.write('[UI]\nLanguage=%s\n' % saved)
+        dump = os.path.join(self.home, 'lang.json')
+        if os.path.exists(dump):
+            os.unlink(dump)
+        e = self.env(EXPLORERQT_FD_TEST_LANGDUMP=dump, EXPLORERQT_FD_TEST_QMDIR=str(BINARY.parent), LC_ALL='C.UTF-8', LANG='C.UTF-8')
+        for key in ('EXPLORERQT_LANG', 'LANGUAGE', 'LC_MESSAGES'):
+            e.pop(key, None)
+        e.update(env or {})
+        r = subprocess.run([str(BINARY), *before, '--file-dialog', *arguments], env=e, text=True, capture_output=True, timeout=30, check=False)
+        self.assertEqual(r.returncode, 1, r.stderr)
+        with open(dump) as handle:
+            return json.load(handle)
+
+    def tree(self, root):
+        out = {}
+        for base, dirs, files in os.walk(root):
+            for name in dirs + files:
+                p = os.path.join(base, name)
+                st = os.lstat(p)
+                out[os.path.relpath(p, root)] = (st.st_mode, st.st_size, st.st_mtime_ns)
+        return out
+
+    def test_the_saved_language_of_the_profile_is_the_dialogs_language(self):
+        got = self.lang(saved='de')
+        self.assertEqual((got['choice'], got['locale'], got['title'], got['videos']), ('de', 'de', 'Öffnen', 'Videos'), got)
+        self.assertEqual(self.lang(saved='pt-br')['title'], 'Abrir')   # the source language of the strings
+        self.assertEqual(self.lang(saved='en')['title'], 'Open')
+        self.assertEqual(self.lang(saved='de', arguments=['save'])['title'], 'Speichern unter')
+
+    def test_without_a_saved_language_the_desktop_locale_decides(self):
+        got = self.lang(env={'LC_ALL': 'pt_BR.UTF-8', 'LANG': 'pt_BR.UTF-8'})
+        self.assertEqual((got['choice'], got['locale'], got['title']), ('system', 'pt_BR', 'Abrir'), got)
+        self.assertEqual(self.lang(env={'LC_ALL': 'de_DE.UTF-8'})['title'], 'Öffnen')
+        for locale in ('C.UTF-8', 'POSIX', 'xx_XX.UTF-8'):   # no language, or one without a catalogue: English, never a half-translated mix
+            with self.subTest(locale=locale):
+                got = self.lang(env={'LC_ALL': locale, 'LANG': locale})
+                self.assertEqual((got['locale'], got['title']), ('en', 'Open'), got)
+
+    def test_the_environment_beats_the_saved_language_and_system_follows_the_desktop(self):
+        self.assertEqual(self.lang(saved='pt_BR', env={'EXPLORERQT_LANG': 'de'})['title'], 'Öffnen')
+        got = self.lang(saved='system', env={'LC_ALL': 'de_DE.UTF-8'})
+        self.assertEqual((got['choice'], got['title']), ('system', 'Öffnen'), got)
+        self.assertEqual(self.lang(saved='zz_ZZ')['locale'], 'en')   # saved, but no catalogue (any more): English, like the main window
+
+    def test_the_profile_of_the_command_line_is_the_one_read(self):
+        self.lang(saved='pt_BR', profile='default')
+        self.lang(saved='de', profile='work')
+        self.assertEqual(self.lang(before=['--profile', 'work'])['title'], 'Öffnen')
+        self.assertEqual(self.lang(before=['-p', 'work'])['title'], 'Öffnen')
+        self.assertEqual(self.lang(before=['--profile=work'])['title'], 'Öffnen')
+        self.assertEqual(self.lang()['title'], 'Abrir')
+        self.assertEqual(self.lang(before=['--profile', '../work'])['title'], 'Abrir')   # an unsafe name is the default profile, as in the app
+        self.assertEqual(self.lang(before=['--profile', 'missing'])['locale'], 'en')   # no file in that profile: nothing saved -> the desktop (C here)
+
+    def test_reading_the_language_writes_nothing_and_creates_nothing(self):
+        before = self.tree(self.cfg['cfg'])
+        self.lang()   # no profile at all
+        self.assertEqual(self.tree(self.cfg['cfg']), before)
+        self.assertFalse(os.path.exists(os.path.join(self.cfg['cfg'], 'explorerqt')))
+        self.lang(saved='de')
+        settings = os.path.join(self.cfg['cfg'], 'explorerqt', 'default', 'settings.conf')
+        before = self.tree(self.cfg['cfg'])
+        with open(settings, 'rb') as handle:
+            content = handle.read()
+        for _ in range(2):
+            self.lang()
+        self.assertEqual(self.tree(self.cfg['cfg']), before)
+        with open(settings, 'rb') as handle:
+            self.assertEqual(handle.read(), content)
+        self.assertEqual(sorted(os.listdir(os.path.join(self.cfg['cfg'], 'explorerqt'))), ['default'])
+        # a settings.conf that is not a regular file (a fifo would block a reader, a folder cannot be read) is nothing saved
+        os.unlink(settings)
+        os.mkfifo(settings)
+        self.assertEqual(self.lang()['locale'], 'en')
+        os.unlink(settings)
+        os.mkdir(settings)
+        self.assertEqual(self.lang()['locale'], 'en')
+
+    def test_resolving_the_language_never_registers_the_service(self):
+        # the language is resolved after the QApplication and before any window: nobody owns org.grekto.ExplorerQt while the process is alive
+        dump = os.path.join(self.home, 'lang.json')
+        self.lang(saved='de')
+        os.unlink(dump)
+        env = self.env(EXPLORERQT_FD_TEST_LANGDUMP=dump, EXPLORERQT_FD_TEST_LANGWAIT_MS='3000', EXPLORERQT_FD_TEST_QMDIR=str(BINARY.parent), LC_ALL='C.UTF-8')
+        proc = subprocess.Popen([str(BINARY), '--file-dialog', 'open'], env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.addCleanup(RunningInstance.stop, proc)
+        deadline = time.time() + 20
+        while not os.path.exists(dump) and time.time() < deadline and proc.poll() is None:
+            time.sleep(0.05)
+        self.assertTrue(os.path.exists(dump), 'the process never resolved the language')
+        time.sleep(0.3)
+        self.assertIsNone(proc.poll(), 'the process should still be waiting')
+        owned = self.bus(env, 'NameHasOwner', self.SERVICE)
+        self.assertEqual(owned.returncode, 0, owned.stderr)
+        self.assertIn('false', owned.stdout, 'the dialog process registered the single-instance service')
+        proc.communicate(timeout=15)
+        self.assertEqual(proc.returncode, 1)
+
     def test_a_running_primary_instance_is_not_contacted_and_nothing_is_written(self):
         with tempfile.TemporaryDirectory(prefix='fd-primary-') as phome:
             penv = dict(os.environ, QT_QPA_PLATFORM='offscreen', HOME=phome, XDG_CONFIG_HOME=phome + '/cfg',

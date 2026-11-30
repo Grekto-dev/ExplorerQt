@@ -138,5 +138,5 @@ Limites: 64 argumentos; `--title` 1024 e `--selected-filter` 1024 caracteres; `-
 todos os modos).
 Sem efeitos colaterais: sai em `main()` **antes** de `PCManFM::Application` (não registra o serviço D-Bus, não repassa à instância primária, não lê nem grava perfil, histórico, recentes ou favoritos);
 `Environment::storageDir` fica vazio (nada é lembrado) e `rememberLastFolderPerCaller=false`. Erro de uso é detectado **antes** de criar qualquer objeto Qt (não abre display).
-Idioma: `EXPLORERQT_LANG`, senão inglês (padrão do app); `pt*` usa o idioma-fonte.
+Idioma: `EXPLORERQT_LANG`, senão o idioma salvo em `[UI] Language` do `settings.conf` do perfil padrão ou do `--profile` (leitura apenas: nada é criado nem gravado), senão o locale do sistema (C/POSIX ou sem catálogo = inglês); `pt*` usa o idioma-fonte. Vale para `explorerqt --file-dialog` (o backend de portal chama o CLI).
 Testes sem GUI: `setDialogRunnerForTesting` (C++) e, só com `EXPLORER_TEST_HOOKS`, `EXPLORERQT_FD_TEST_SCRIPT` / `EXPLORERQT_FD_TEST_DUMP` (processo real, `tests/test_cli.py`).

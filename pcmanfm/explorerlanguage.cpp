@@ -3,6 +3,7 @@
 
 #include <QCollator>
 #include <QDir>
+#include <QFileInfo>
 #include <QLocale>
 #include <QSettings>
 #include <QTranslator>
@@ -10,6 +11,7 @@
 #include <algorithm>
 
 #include "application.h"
+#include "settings.h"
 
 namespace PCManFM {
 namespace ExplorerLanguage {
@@ -59,6 +61,7 @@ QString fromEnvironment() {
 }
 
 QString readFromFile(const QString& settingsFile) {
+    if(!QFileInfo(settingsFile).isFile()) return QString();   // nothing saved (QSettings would not create it, but a fifo / dir must never be opened either)
     QSettings settings(settingsFile, QSettings::IniFormat);
     settings.beginGroup(QStringLiteral("UI"));
     return normalize(settings.value(QStringLiteral("Language")).toString());
@@ -69,6 +72,13 @@ QString effective(const QString& fileValue) {
     if(!env.isEmpty()) return env;
     const QString v = normalize(fileValue);
     return v.isEmpty() ? englishCode() : v;
+}
+
+QString effectiveForDialog(const QStringList& arguments) {
+    const QString env = fromEnvironment();
+    if(!env.isEmpty()) return env;
+    const QString saved = readFromFile(Settings::profileDir(profileFromArguments(arguments), true) + QStringLiteral("/settings.conf"));
+    return saved.isEmpty() ? systemCode() : saved;
 }
 
 QString localeName(const QString& choice) {
