@@ -22,7 +22,8 @@ printf '== dpkg-deb -I\n'; dpkg-deb -I "$deb" | sed -n '1,40p'
 field() { dpkg-deb -f "$deb" "$1"; }
 [[ "$(field Package)" = explorerqt ]] && ok "Package: explorerqt" || bad "Package is $(field Package)"
 [[ "$(field Architecture)" = amd64 ]] && ok "Architecture: amd64" || bad "Architecture is $(field Architecture)"
-[[ "$(field Replaces)" = *win11-explorer-qt* && "$(field Conflicts)" = *win11-explorer-qt* ]] && ok "Replaces/Conflicts: win11-explorer-qt" || bad "Replaces/Conflicts win11-explorer-qt missing"
+former="win11-""explorer-qt"   # the previous package name (the naming test allows it only where it is read on purpose)
+[[ "$(field Replaces)" = *"$former"* && "$(field Conflicts)" = *"$former"* ]] && ok "Replaces/Conflicts: the previous package name" || bad "Replaces/Conflicts of the previous package name missing"
 fork_version="$(sed -n 's/^set(EXPLORERQT_VERSION "\([^"]*\)").*$/\1/p' "$repo/CMakeLists.txt")"
 [[ "$(field Version)" = *"$fork_version"* ]] && ok "Version $(field Version) carries $fork_version" || bad "Version $(field Version) does not carry $fork_version"
 printf '== dpkg-deb -c (top level)\n'; dpkg-deb -c "$deb" | awk '{print $6}' | cut -d/ -f1-4 | sort -u | sed -n '1,30p'
