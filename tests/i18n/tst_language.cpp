@@ -304,17 +304,47 @@ private Q_SLOTS:
         QVERIFY(isRightToLeft(QStringLiteral("ar")) && isRightToLeft(QStringLiteral("he_IL")) && isRightToLeft(QStringLiteral("ug")));
         QVERIFY(!isRightToLeft(QStringLiteral("de")) && !isRightToLeft(QStringLiteral("C")));
     }
+    // The build makes one .qm per .ts (56 languages: English, English UK, Portuguese x2 and the 52 others). Each one must load, carry ITS language and a
+    // native name, and (a "full" language of docs/i18n-translations.md) translate a known message of the app; the one nobody translated (arn) is empty.
     void everyCatalogueOfTheBuildLoadsAndHasAName() {
-        const QStringList codes = PCManFM::ExplorerLanguage::installedCodes({appQm()});
-        QVERIFY2(codes.size() >= 50, qPrintable(QString::number(codes.size())));
-        for(const QString& code : codes) {
-            if(code != QLatin1String("en") || QFileInfo::exists(appQm() + QStringLiteral("/pcmanfm-qt_en.qm"))) {
-                QTranslator t;
-                QVERIFY2(t.load(QStringLiteral("pcmanfm-qt_") + code, appQm()), qPrintable(code));
+        QDir dir(appQm());
+        const QStringList files = dir.entryList({QStringLiteral("pcmanfm-qt_*.qm")}, QDir::Files);
+        QCOMPARE(files.size(), 56);
+        QMap<QString, QString> kind;   // code -> full|partial|none, from the generated table
+        QFile doc(QStringLiteral(DOC_PATH));
+        QVERIFY(doc.open(QIODevice::ReadOnly));
+        for(const QString& line : QString::fromUtf8(doc.readAll()).split(QLatin1Char('\n'))) {
+            const QStringList cells = line.split(QLatin1Char('|'));
+            if(line.startsWith(QLatin1String("| ")) && cells.size() > 4) kind.insert(cells.at(1).trimmed(), cells.at(3).trimmed());
+        }
+        QStringList summary;
+        int loaded = 0, empty = 0;
+        for(const QString& f : files) {
+            const QString code = f.mid(11, f.size() - 14);
+            QTranslator t;
+            QVERIFY2(t.load(dir.filePath(f)), qPrintable(f));
+            if(t.isEmpty()) {
+                QVERIFY2(code == QLatin1String("arn"), qPrintable(f + QStringLiteral(" is empty")));
+                QVERIFY(kind.value(code).startsWith(QLatin1String("none")));
+                ++empty;
+                continue;
             }
+            ++loaded;
+            QCOMPARE(t.language(), code);                                                   // it is the catalogue of that language
             const QString name = PCManFM::ExplorerLanguage::nativeName(code);
             QVERIFY2(!name.isEmpty() && name != code, qPrintable(code + QStringLiteral(" has no native name: ") + name));
+            const QString version = t.translate("ExplorerAboutDialog", "Versão");
+            if(kind.value(code) == QLatin1String("full")) {
+                QVERIFY2(!version.isEmpty(), qPrintable(code + QStringLiteral(": 'Versão' is not translated")));
+                if(!code.startsWith(QLatin1String("pt"))) QVERIFY2(version != QStringLiteral("Versão"), qPrintable(code + QStringLiteral(" still shows the Portuguese source")));
+            }
+            summary << code + QLatin1Char('=') + (version.isEmpty() ? QStringLiteral("-") : version);
         }
+        QCOMPARE(loaded, 55);
+        QCOMPARE(empty, 1);
+        qInfo().noquote() << "catalogues:" << files.size() << "loaded:" << loaded << "empty:" << empty << "\n" << summary.join(QStringLiteral("  "));
+        // the codes the Preferences combo would offer from this directory are exactly the non-empty ones
+        QCOMPARE(PCManFM::ExplorerLanguage::installedCodes({appQm()}).size(), loaded);
     }
 
 };

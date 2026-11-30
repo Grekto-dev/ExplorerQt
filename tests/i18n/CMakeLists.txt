@@ -22,7 +22,7 @@ set_tests_properties(i18n-install-catalogues PROPERTIES TIMEOUT 120)
 add_executable(tst_language tst_language.cpp)
 target_compile_options(tst_language PRIVATE -fexceptions)
 target_include_directories(tst_language PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
-target_compile_definitions(tst_language PRIVATE APP_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm" LIBFM_QM_DIR="${EXPLORER_LIBFM_QM_DIR}")
+target_compile_definitions(tst_language PRIVATE DOC_PATH="${PROJECT_SOURCE_DIR}/docs/i18n-translations.md" APP_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm" LIBFM_QM_DIR="${EXPLORER_LIBFM_QM_DIR}")
 target_link_libraries(tst_language PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME i18n-language COMMAND tst_language)
 set_tests_properties(i18n-language PROPERTIES TIMEOUT 300 LABELS "w29-language"
