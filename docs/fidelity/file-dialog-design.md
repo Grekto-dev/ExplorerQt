@@ -152,6 +152,18 @@ Regras que a VM tem de confirmar (§7) ficam em `Policy` (um struct de decisões
 `explorerfdfooter.{h,cpp}` (Nome + Tipo + botões + autocompletar + caixas) · `explorerfdcli.{h,cpp}` (§4.1). Sem `Application*>(qApp)` em nenhum deles (a fase (b) depende disto): configuração entra por um
 `ExplorerFd::Environment` (ponteiros para o armazenamento, tema, ícones) que o app preenche uma vez.
 
+### 3.3 L0 (feito): API congelada nos cabeçalhos e diferenças em relação ao texto acima
+
+Os cabeçalhos `pcmanfm/explorerfd{core,parts,footer,cli}.h` e `explorerfiledialog.h` (ramo `phase8/w31-fd`, commits `chore(w31-L0)`) são **a** fonte da API; onde divergem do §3/§3.1 vale o cabeçalho:
+- **Tipos que o §3.1 usava sem declarar** foram declarados em `explorerfdcore.h`: `FileMode`/`AcceptMode` (enums próprios do núcleo, `enum class`, valores numéricos = os do `QFileDialog`, porque o núcleo é só QtCore; `AcceptMode::AcceptOpen/AcceptSave`),
+  `Fs` (classe com `lstat`/`stat`/`list` virtuais + `Fs::real()`), `FileFacts` (+ `FileType`, `sameIdentity`), `Listing`, `Policy` (campos nomeados com os valores padrão), `Confirmation`, `Result{Status,paths,toConfirm,reason}`, `Environment` (+ `setEnvironment/environment`).
+- `commit(const QStringList& finalPaths, const QList<Confirmation>& confirmed, FileMode, AcceptMode, bool confirmOverwrite, const Fs&) -> Result` (o `...` do §3.1); `orderForReturn(typedOrder, viewSelection)`; `matches`, `validComponent`, `withDefaultSuffix`, `overwritePolicy`, `splitTypedNames`, `parseNameFilters`, `resolveTyped` como no §3.1.
+- `Environment` (QtCore): `homeDir`, `storageDir`, `darkTheme()`, `safeText()`, `isRemoteMount()`, `rememberLastFolderPerCaller` (padrão **falso**, decisão 3 do §9). Ícones/tema vivo ficam com as unidades de UI (`ExplorerIcons`, `ExplorerDialogTheme`): não entram no núcleo.
+- `ExplorerFileDialog` (§3) **acrescenta** só getters (`fileMode`, `acceptMode`, `options`, `testOption`, `nameFilters`, `defaultSuffix`, `labelText`, `supportedSchemes`, `confirmOverwrite`) e um destrutor/`exec()` explícitos; o estado interno é um `Private` (pimpl): os lotes não mudam o cabeçalho para acrescentar membros. Os estáticos de URL levam `supportedSchemes` como no `QFileDialog`.
+- `ExplorerFdParts`/`ExplorerFdFooter` (§3.2/§5.1) têm a interface listada nos cabeçalhos (sinais `activated`, `currentPathEdited`, `directoryChanged`, `selectionChanged`; `acceptRequested(QStringList)`, `rejectRequested`, `directoryChanged`, `filterChanged`, `typedTextChanged`). O rodapé e as partes usam os enums do núcleo, não os do `QFileDialog`.
+- **Ponto de entrada do CLI (muda o §4.1/§5.3):** o gancho **não** fica em `application.cpp`: fica em `pcmanfm/pcmanfm.cpp` `main()`, antes de `PCManFM::Application app(argc, argv)` (`ExplorerFdCli::wantsFileDialog(argc, argv)` → `runFileDialogCli(argc, argv)`), que é anterior ao registro D-Bus e ao `parseCommandLineArgs()`. `application.cpp` não precisa de hunk; o FD-5 só edita `explorerfdcli.*` (o `runFileDialogCli(argc, argv)` cria o próprio `QApplication` com o visual do app).
+- Testes: `tests/filedialog/CMakeLists.txt` (`fd_add_test`): `fd-core`, `filedialog-api`, `fd-parts`, `fd-footer`, `filedialog-look`, todos `TIMEOUT 600`.
+
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
 ## 4. Formas de integração
@@ -237,13 +249,13 @@ Interface: `ExplorerFdParts` expõe `setDirectory/directory`, `selection`, `setN
 **FD-2c Rodapé, autocompletar, avisos** — `explorerfdfooter.{h,cpp}`, `tests/filedialog/tst_fdfooter.cpp`.
 Interface: recebe `Resolved` do FD-1; mostra `ExplorerMessageBox` (sobrescrever, não existe, nome inválido, sem permissão); `QCompleter` sobre modelo alimentado por `CrumbIO::scan` (assíncrono, limitado). Pronto: combo Nome (texto pré-selecionado conforme VM; vários nomes entre aspas ao selecionar vários), combo Tipo (filtros), botões 86×24, mnemônicos, popup do autocompletar com Tab/Esc coerentes, «Confirmar Salvar como» com **Não** como padrão e Esc que **não** fecha (M-E §2). Estimativa: **8-12 h**.
 
-**FD-3 Integração** — `pcmanfm/desktopentrydialog.cpp`, `explorermenueditor.cpp`, `explorerchooser.cpp`, `desktoppreferencesdialog.cpp` (só sintaxe), `launcher.cpp` (include), `explorerdialogskin.cpp` (hunks: propriedade em vez de `qobject_cast<QFileDialog*>` nos 4 pontos; 706×473; folha escura), `tests/dialogtheme/tst_dialogtheme.cpp` (+linha), `tests/dialogskin/tst_dialogskin.cpp` (+casos), `application.cpp` (o único hunk do CLI, ver FD-5), `tests/dialogs` se preciso.
+**FD-3 Integração** — `pcmanfm/desktopentrydialog.cpp`, `explorermenueditor.cpp`, `explorerchooser.cpp`, `desktoppreferencesdialog.cpp` (só sintaxe), `launcher.cpp` (include), `explorerdialogskin.cpp` (hunks: propriedade em vez de `qobject_cast<QFileDialog*>` nos 4 pontos; 706×473; folha escura), `tests/dialogtheme/tst_dialogtheme.cpp` (+linha), `tests/dialogskin/tst_dialogskin.cpp` (+casos), `application.cpp` (nada: o gancho do CLI está em `pcmanfm.cpp`, §3.3), `tests/dialogs` se preciso.
 Interface: só a API do §3. Pronto: 6 chamadas trocadas; `EXPLORER_FILE_DIALOG=qt` mantém o retorno; testes existentes verdes; teste do item 6 (seletor «Abrir com» não fecha). RED: teste que exige `ExplorerFileDialog` em cada chamador (via `setScriptForTesting`) e que o seletor sobrevive. Estimativa: **3-4 h** (depende de FD-2a ter a API).
 
 **FD-4 Testes de fidelidade/robustez** — `tests/filedialog/tst_fdlook.cpp` (pixel, foco/Tab, textfit), linhas novas em `tests/textfit`, `tests/dialogtheme`.
 Pronto: DPR 1/1,5/2 × fonte 100/120/150 % (entradas CTest `filedialog-dpr-*` e `filedialog-textfit-dpr*-font*` como `dialogskin`), claro e escuro, foco visível (varredura do w19), ordem de Tab = a medida, texto hostil (`<b>x&amp;`, U+202E, `\n`), nomes de 255 bytes, elisão **declarada**. TIMEOUT 600 nas entradas (item 37(h)). Começa quando FD-2a/b/c têm primeira versão; roda pelos dois sabores do build (`fluent`/`clean`). Estimativa: **6-9 h** (+ ajustes depois da medição da VM).
 
-**FD-5 CLI** — `explorerfdcli.{h,cpp}`, **um** hunk em `application.cpp` (opção + saída antes do encaminhamento D-Bus), `tests/test_cli.py` (+casos), `explorerqt.1.in` (man). Pronto: contrato do §4.1, códigos de saída, `--json`/`--print0`, nada de efeitos colaterais (não abre janela principal, não grava histórico, não consulta a instância primária). Testes: Python via `dbus-run-session`, diálogo dirigido por `setScriptForTesting` + variável de ambiente só em build de teste; abuso de argv (aspas, `--`, nomes com `\n`). Estimativa: **3-5 h**.
+**FD-5 CLI** — `explorerfdcli.{h,cpp}` (o hunk de `pcmanfm.cpp` antes do `Application` já existe, §3.3), `tests/test_cli.py` (+casos), `explorerqt.1.in` (man). Pronto: contrato do §4.1, códigos de saída, `--json`/`--print0`, nada de efeitos colaterais (não abre janela principal, não grava histórico, não consulta a instância primária). Testes: Python via `dbus-run-session`, diálogo dirigido por `setScriptForTesting` + variável de ambiente só em build de teste; abuso de argv (aspas, `--`, nomes com `\n`). Estimativa: **3-5 h**.
 
 **FD-6 i18n** — `pcmanfm/translations/*.ts` (57 arquivos), `tools/i18n/en_catalog.py`. **Só depois do congelamento de strings** (fim de FD-2/FD-3). Todas as strings em `QCoreApplication::translate("ExplorerFileDialog", "...")` com literal (lupdate não vê variável de contexto, item 34(e)); um arquivo `explorerfdstrings.h` não ajuda (lupdate); fazer `lupdate` → `ts_merge_new.py` → `fill_en.py` com os dois caminhos `.ts` e varredura em tempo de execução em `en_US` (item 18). Os demais idiomas ficam com a fonte (pt-BR) até tradução real: dizer isso ao usuário. Estimativa: **2-3 h** + 1 h de revisão do en/en_GB.
 
@@ -258,7 +270,7 @@ Sem a medição da VM, FD-1/FD-2a/FD-5 já podem andar com `Policy` padrão; **F
 | arquivo | quem toca | como evitar |
 |---|---|---|
 | `pcmanfm/CMakeLists.txt`, `tests/CMakeLists.txt` | todos os lotes que criam arquivo | **L0** lista tudo de uma vez |
-| `pcmanfm/application.cpp` | FD-5 (opção CLI) e FD-3 (nada, só chamadores) | só FD-5 edita; hunk único |
+| `pcmanfm/pcmanfm.cpp` (`application.cpp` não) | FD-5 (CLI) | o hunk já existe desde o L0 (§3.3); só FD-5 mexe no corpo em `explorerfdcli.*` |
 | `pcmanfm/explorerdialogskin.cpp` | FD-3 (propriedade/tamanho) | só FD-3; FD-2a só define a propriedade |
 | `pcmanfm/explorerbreadcrumb.*`, `explorerstyle_nav.*` | FD-2b, se precisar de hunk | só FD-2b; mudança mínima e com teste do app principal (`bars`, `nav-ui`) |
 | `pcmanfm/translations/*.ts`, `tools/i18n/en_catalog.py` | FD-6 (e qualquer lote que acrescente `tr`) | os outros lotes **não** regeneram `.ts`; FD-6 roda no fim (`--ours` + lupdate, item 35) |
