@@ -1,0 +1,55 @@
+name: CI (quick)
+
+# Light check on every push and pull request: Debug build of the application and a handful of fast offscreen tests
+# (the contract tests of the packaging/naming/licences plus a few Qt tests). The full 230-entry suite is the maintainers' gate
+# (docs/VERIFICATION.md); the Release/.deb build is build-deb.yml.
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  debug-quick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build environment (apt packages, cached Qt SDK, .deps)
+        uses: ./.github/actions/setup-build
+
+      - name: Verify the bundled assets (offline hash check)
+        run: |
+          python3 scripts/fetch_fluent_icons.py --check
+          python3 scripts/fetch_selawik.py --check
+
+      - name: Debug build (application + the quick tests only)
+        env:
+          EXPLORERQT_JOBS: '4'
+        run: |
+          scripts/build.sh Debug --no-heavy-tests \
+            --targets "explorerqt tst_libfmdata tst_legacymigration tst_about tst_i18n tst_cosmdates tst_themepref tst_menuconfig"
+
+      - name: Quick tests (offscreen)
+        run: |
+          set -euo pipefail
+          source .deps/env.sh
+          export LD_LIBRARY_PATH="$PWD/.state/libfm-overlay-prefix/lib:$LD_LIBRARY_PATH"
+          unset LANGUAGE
+          export LC_ALL=C.UTF-8 LANG=C.UTF-8 QT_QPA_PLATFORM=offscreen
+          home="$(mktemp -d)"; chmod 700 "$home"
+          cd .state/build
+          env HOME="$home" XDG_CONFIG_HOME="$home/c" XDG_CACHE_HOME="$home/k" XDG_DATA_HOME="$home/d" TMPDIR="$home" \
+            dbus-run-session -- ctest --output-on-failure --timeout 300 --no-tests=error -R \
+            '^(libfm-data-dir|legacy-migration|explorer-about|i18n-catalogues|cosm-dates|explorer-theme-pref|menu-config-model|packaging-contract|isolation-contract|naming-contract|no-other-fm-names|license-headers|selawik-manifest|fluent-icons-contract|windows-icons-contract|overlay-path-safety|private-libfm-.*)$'

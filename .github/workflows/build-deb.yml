@@ -26,7 +26,10 @@ concurrency:
 
 env:
   # CTest subset run on the Release build (names of docs/PACKAGING.md; offscreen, no X server needed)
-  CTEST_SUBSET: '@@CTEST_SUBSET@@'
+  CTEST_SUBSET: '^(explorer-ui|explorer-content|explorer-hover|explorer-large-icons|explorer-view-persist|explorer-theme-pref|nav-ui|explorer-about|explorer-chrome|explorer-addressbar|explorer-computer|explorer-ctxmenu|explorer-dnd|explorer-home|explorer-icons|fluent-app|explorer-navmenu|explorer-folder-options|explorer-transferdlg|explorer-w27int|w19int|w17int|attrjob|i18n-catalogues|libfm-data-dir|legacy-migration|startup-block|menu-config-model|cosm-dates|packaging-contract|isolation-contract|naming-contract|no-other-fm-names|license-headers|selawik-manifest|fluent-icons-contract|windows-icons-contract|overlay-path-safety|private-libfm-.*)$'
+  # The tests built next to the application (same tree: what is tested is what is shipped, with no test hooks). explorer-properties
+  # needs the test hooks, which a distributed build never has, so it runs only in the maintainers' full gate.
+  TEST_TARGETS: 'tst_explorer tst_content tst_hover tst_largeicons tst_viewpersist tst_themepref tst_nav tst_about tst_explorerchrome tst_addressbar tst_computer tst_ctxmenu tst_dnd tst_home tst_explorericons tst_fluentapp tst_navmenu tst_explorerfolderoptions tst_transferdlg tst_w27int tst_w19int tst_w17int tst_attrjob tst_i18n tst_libfmdata tst_legacymigration tst_startupblock tst_menuconfig tst_cosmdates'
   EXPLORERQT_JOBS: '4'
   DEBIAN_FRONTEND: noninteractive
 
@@ -61,37 +64,8 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "ExplorerQt $version ($tag) from $(git rev-parse --short=7 HEAD)"
 
-      - name: Install build dependencies (apt)
-        shell: bash
-        run: |
-          set -euxo pipefail
-          sudo apt-get update
-          # build: toolchain, cmake>=3.18 (24.04: 3.28), development files of the libraries the app and libfm-qt use
-          # test: Python with Pillow/python-xlib/numpy (the CTest suite), dbus session, xvfb
-          # package: patchelf, dpkg tools, desktop-file-utils, man, lintian (informational), the runtime libraries the
-          #          Qt xcb platform plugin needs (the .deb Depends on them; the smoke test loads the plugin)
-          sudo apt-get install -y --no-install-recommends \
-            build-essential cmake ninja-build git curl ca-certificates pkg-config \
-            python3 python3-venv python3-pil python3-xlib python3-numpy \
-            libglib2.0-dev libexif-dev libmenu-cache-dev libmenu-cache3 libxkbcommon-dev libxkbcommon-x11-dev libxcb-util-dev \
-            libgl-dev libegl-dev libopengl-dev libvulkan-dev libfontconfig-dev libfreetype-dev libx11-xcb-dev libdbus-1-dev \
-            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-sync1 \
-            libxcb-xfixes0 libxcb-xinerama0 libxcb-randr0 libxcb-xkb1 libgssapi-krb5-2 libopengl0 libgl1 libegl1 \
-            patchelf binutils dpkg-dev desktop-file-utils man-db xz-utils zstd \
-            dbus dbus-x11 xvfb xauth gvfs lintian
-          cmake --version | head -1; g++ --version | head -1; patchelf --version
-
-      - name: Cache Qt SDK
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
-        with:
-          path: |
-            .deps/Qt
-            .deps/downloads
-          key: qt-6.8.3-${{ hashFiles('scripts/ci/setup-deps.sh', 'scripts/ci/requirements-aqt.txt') }}
-
-      - name: Build the SDK layout (.deps)
-        shell: bash
-        run: scripts/ci/setup-deps.sh
+      - name: Build environment (apt packages, cached Qt SDK, .deps)
+        uses: ./.github/actions/setup-build
 
       - name: Verify the bundled assets (Fluent icons, Selawik fonts)
         shell: bash
@@ -114,7 +88,8 @@ jobs:
           scripts/build.sh Release \
             --overlay-prefix .state/libfm-overlay-release \
             --build-dir .state/build-release \
-            --install-dir .state/install-release
+            --install-dir .state/install-release \
+            --targets "explorerqt $TEST_TARGETS"
           ls -l .state/install-release/bin/explorerqt .state/libfm-overlay-release/lib/
 
       - name: Smoke test (offscreen)

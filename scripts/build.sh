@@ -7,7 +7,7 @@ if (($#)) && [[ "$1" != --* ]]; then
     build_type="$1"
     shift
 fi
-usage="Usage: $0 [Debug|RelWithDebInfo|Release] [--overlay-prefix PATH] [--build-dir PATH] [--install-dir PATH] [--no-heavy-tests]   (Release: no heavy test, no test hooks)"
+usage="Usage: $0 [Debug|RelWithDebInfo|Release] [--overlay-prefix PATH] [--build-dir PATH] [--install-dir PATH] [--no-heavy-tests] [--targets LIST] [--reuse-overlay]   (Release: no heavy test, no test hooks)"
 case "$build_type" in
     Debug|RelWithDebInfo|Release) ;;
     *) printf '%s\n' "$usage" >&2; exit 2 ;;
@@ -15,6 +15,8 @@ esac
 # Release = "-O2 -DNDEBUG" and nothing else (no -g; the packaging step strips what is left). docs/PACKAGING.md.
 # EXPLORERQT_JOBS (default 2) sets the compile parallelism of the overlay and of the app.
 jobs="${EXPLORERQT_JOBS:-2}"
+reuse_overlay=0
+targets=""   # --targets "explorerqt tst_x ...": build only these (the quick CI); default = everything
 # A Release build is a distributable build: no test hooks (the Windows-icon download hook is never shipped) and no 2 GiB
 # transfer test (the overlay script runs it at its end); the other CTest entries are built and run normally.
 heavy_tests=ON; test_hooks=ON
@@ -37,6 +39,8 @@ while (($#)); do
             case "$1" in --build-dir) build_dir="$requested_dir" ;; *) install_dir="$requested_dir" ;; esac
             shift 2 ;;
         --no-heavy-tests) heavy_tests=OFF; shift ;;
+        --reuse-overlay) reuse_overlay=1; shift ;;
+        --targets) (($# >= 2)) || { printf '%s requires a list\n' "$1" >&2; exit 2; }; targets="$2"; shift 2 ;;
         *) printf 'Unknown option: %s\n%s\n' "$1" "$usage" >&2; exit 2 ;;
     esac
 done
@@ -73,7 +77,12 @@ export LIBFMQT_OVERLAY_PREFIX="$overlay_prefix"
 export LIBFMQT_OVERLAY_BUILD_TYPE="$build_type"
 export EXPLORERQT_JOBS="$jobs"
 [[ "$heavy_tests" = OFF ]] && export LIBFMQT_OVERLAY_SKIP_TESTS=1
-"$repo/scripts/fidelity/build-libfm-overlay.sh"
+if ((reuse_overlay)) && compgen -G "$overlay_prefix/lib/libfm-qt6.so.*.*" >/dev/null \
+        && [[ -f "$overlay_prefix/include/libfm-qt6/core/filetransferjob.h" ]]; then
+    printf 'Reusing the private libfm-qt overlay already built in %s (--reuse-overlay)\n' "$overlay_prefix"
+else
+    "$repo/scripts/fidelity/build-libfm-overlay.sh"
+fi
 overlay_source="$overlay_prefix/include/libfm-qt6"
 if [[ ! -f "$overlay_source/core/filetransferjob.h" || ! -f "$overlay_prefix/include/libfm-qt6/fm-qt6_export.h" ]]; then
     printf 'Private libfm-qt overlay is incomplete; refusing ABI-mismatched application build.\n' >&2
@@ -93,7 +102,8 @@ if ! "$cmake_cmd" -S "$repo" -B "$build_dir" -DCMAKE_BUILD_TYPE="$build_type" \
     printf 'CMake configuration failed. Verify the private overlay and Qt/libfm-qt SDK; see docs/BUILDING.md.\n' >&2
     exit 1
 fi
-if ! "$cmake_cmd" --build "$build_dir" --parallel "$jobs"; then
+# shellcheck disable=SC2086
+if ! "$cmake_cmd" --build "$build_dir" --parallel "$jobs" ${targets:+--target $targets}; then
     printf 'Build failed; see docs/BUILDING.md for SDK requirements.\n' >&2
     exit 1
 fi
