@@ -17,3 +17,15 @@
 /build              export-ignore
 /temp               export-ignore
 /tmp                export-ignore
+
+# binary assets: never diff, merge or convert line endings
+*.png               binary
+*.ttf               binary
+*.otf               binary
+*.ico               binary
+*.deb               binary
+*.qm                binary
+
+# scripts must keep LF line endings
+*.sh                text eol=lf
+*.py                text eol=lf
