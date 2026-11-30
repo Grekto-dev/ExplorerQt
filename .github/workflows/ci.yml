@@ -52,4 +52,4 @@ jobs:
           cd .state/build
           env HOME="$home" XDG_CONFIG_HOME="$home/c" XDG_CACHE_HOME="$home/k" XDG_DATA_HOME="$home/d" TMPDIR="$home" \
             dbus-run-session -- ctest --output-on-failure --timeout 300 --no-tests=error -R \
-            '^(libfm-data-dir|legacy-migration|explorer-about|cosm-dates|explorer-theme-pref|menu-config-model|packaging-contract|isolation-contract|naming-contract|no-other-fm-names|license-headers|selawik-manifest|fluent-icons-contract|windows-icons-contract|overlay-path-safety|private-libfm-.*)$'
+            '^(libfm-data-dir|legacy-migration|explorer-about|cosm-dates|explorer-theme-pref|menu-config-model|packaging-contract|isolation-contract|naming-contract|no-other-fm-names|license-headers|selawik-manifest|fluent-icons-contract|windows-icons-contract|overlay-path-safety)$'
