@@ -27,7 +27,7 @@
 #include "settings.h"
 
 namespace {
-const char* kLangs[] = {"en", "en_GB", "pt_BR", "pt", "de", "ja", "ar", "he", "es", "fr"};
+const char* kLangs[] = {"en", "en_GB", "pt_BR", "pt", "de", "ja", "ar", "he", "es", "fr", "arn", "kab", "lg"};
 
 QString appQm() { return QStringLiteral(APP_QM_DIR); }
 QString libfmQm() { return QStringLiteral(LIBFM_QM_DIR); }
@@ -176,6 +176,22 @@ private Q_SLOTS:
         r = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), QString(), QStringLiteral("zz"));
         QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Ascending"));
     }
+    void aLanguageNobodyTranslatedShowsEnglish() {
+        // arn: its catalogue holds no translation (docs/i18n-translations.md: none). Saved or in the environment, the app shows English, the safety net.
+        for(int viaEnv = 0; viaEnv < 2; ++viaEnv) {
+            const Run r = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), viaEnv ? QString() : QStringLiteral("arn"), viaEnv ? QStringLiteral("arn") : QString());
+            QCOMPARE(r.code, 0);
+            QCOMPARE(lineValue(r, QStringLiteral("app.ascending")), QStringLiteral("Ascending"));
+            QCOMPARE(lineValue(r, QStringLiteral("about.original")), QStringLiteral("Original project"));
+        }
+    }
+    void aPartialLanguageFallsBackToEnglishForWhatItLacks() {
+        // lg (Luganda): 34% translated. A string it does not have shows English, one it has shows Luganda; the two differ from Portuguese either way.
+        const Run r = run(QStringLiteral("--lang-probe"), QStringLiteral("pt_BR.UTF-8"), QString(), QStringLiteral("lg"));
+        QCOMPARE(r.code, 0);
+        QCOMPARE(lineValue(r, QStringLiteral("about.original")), QStringLiteral("Original project"));   // long/credits text: kept in English by the translator
+        QVERIFY2(lineValue(r, QStringLiteral("app.ascending")) != QStringLiteral("Crescente"), qPrintable(shown(r)));
+    }
     void spellingsOfTheCodeAreAccepted() {
         for(const char* spelling : {"de_DE.UTF-8", "DE", "de-DE"}) {
             const Run r = run(QStringLiteral("--lang-probe"), QString(), QString(), QString::fromLatin1(spelling));
@@ -218,8 +234,13 @@ private Q_SLOTS:
         QCOMPARE(got.at(1), QStringLiteral("system|Seguir o sistema / Follow system"));
         // what is installed in the prefix + English, no more, no less
         QStringList want;
-        for(const QString& f : QDir(prefix_.filePath(QStringLiteral("share/explorerqt/translations"))).entryList({QStringLiteral("pcmanfm-qt_*.qm")}))
-            want << f.mid(11, f.size() - 14);
+        const QString share = prefix_.filePath(QStringLiteral("share/explorerqt/translations"));
+        for(const QString& f : QDir(share).entryList({QStringLiteral("pcmanfm-qt_*.qm")})) {
+            QTranslator t;
+            if(t.load(share + QLatin1Char('/') + f) && !t.isEmpty()) want << f.mid(11, f.size() - 14);   // an empty catalogue is no language
+        }
+        QVERIFY(QFileInfo::exists(share + QStringLiteral("/pcmanfm-qt_arn.qm")));   // installed, but nobody translated it
+        QVERIFY2(!got.filter(QStringLiteral("arn|")).size(), "arn (a copy of English) must not be offered");
         if(!want.contains(QStringLiteral("en"))) want << QStringLiteral("en");
         QStringList codes;
         for(const QString& g : got.mid(1)) codes << g.section(QLatin1Char('|'), 0, 0);
@@ -314,6 +335,7 @@ static int probe(PCManFM::Application& app, const QStringList& args) {
         line("libfm.open", T("Fm::FileMenu", "Open"));
         line("qt.cancel", T("QPlatformTheme", "Cancel"));
         line("app.show", T("MainWindow", "Mostrar"));
+        line("about.original", T("ExplorerAboutDialog", "Projeto original"));
         QTemporaryDir folder;
         for(const char* name : {"Alpha", "Beta"}) QDir().mkpath(folder.filePath(QString::fromLatin1(name)));
         PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.path().toUtf8().constData()));

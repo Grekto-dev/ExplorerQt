@@ -5,6 +5,7 @@
 #include <QDir>
 #include <QLocale>
 #include <QSettings>
+#include <QTranslator>
 #include <QtGlobal>
 #include <algorithm>
 
@@ -103,7 +104,12 @@ QStringList installedCodes(const QStringList& dirs) {
         const QStringList files = QDir(dir).entryList(QStringList{QStringLiteral("pcmanfm-qt_*.qm")}, QDir::Files);
         for(const QString& f : files) {
             const QString code = f.mid(11, f.size() - 11 - 3);   // pcmanfm-qt_<code>.qm
-            if(!code.isEmpty() && !codes.contains(code)) codes << code;
+            if(code.isEmpty() || codes.contains(code)) continue;
+            // A catalogue without a single translation (a language nobody translated: lrelease writes an empty .qm) is not a language to offer: the
+            // app would show English under its name. Loading is a cheap mmap.
+            QTranslator probe;
+            if(!probe.load(QDir(dir).filePath(f)) || probe.isEmpty()) continue;
+            codes << code;
         }
     }
     std::sort(codes.begin(), codes.end());

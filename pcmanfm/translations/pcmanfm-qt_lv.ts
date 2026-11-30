@@ -896,7 +896,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation type="unfinished"></translation>
+        <translation>Slēptie &amp;vienumi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1036,57 +1036,57 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Augošā secībā</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Dilstošā secībā</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nosaukums</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Modificēšanas datums</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Izveides datums</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Dzēšanas laiks</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tips</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Īpašnieks</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Grupa</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation type="unfinished"></translation>
+        <translation>Mapes &amp;pirmās</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation type="unfinished"></translation>
+        <translation>Slēptie &amp;pēdējie</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1121,12 +1121,12 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation type="unfinished"></translation>
+        <translation>Reģistrjutīgi (&amp;lielie/mazie burti)</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation type="unfinished"></translation>
+        <translation>I&amp;zmērs</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1201,12 +1201,12 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Sīktēli</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>Sīktēli</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1423,7 +1423,7 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Atvērt &amp;terminālī</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1500,6 +1500,10 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Rādīt</translation>
     </message>
 </context>
 <context>
@@ -1602,6 +1606,14 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Lejupielādētās Windows ikonas neizturēja pārbaudi un tika izdzēstas. Tiek izmantota Fluent tēma.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Izmantot Windows ikonas</translation>
     </message>
 </context>
 <context>
@@ -1881,6 +1893,202 @@ pat ja PCManFM-Qt nav noklusējuma failu pārvaldnieks.</translation>
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Neizdevās izveidot ZIP failu</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Programma zip netika atrasta.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Atlasiet lokālus vienumus no vienas mapes.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Vienu no atlasītajiem nosaukumiem nevar attēlot lokālajā procesā.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Vietā %1 jau ir vienums.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Neizdevās izveidot pagaidu failu %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Programma zip beidza darbu, neizveidojot failu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Neizdevās ierakstīt %1, neaizstājot esošu vienumu.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Meklēt %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Pārvietot uz Atkritni</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dzēst</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Atpakaļ</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Uz priekšu</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Viens līmenis uz augšu</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Atsvaidzināt</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>šī mape</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filtrēt failus šajā mapē</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Lokāls filtrs pēc nosaukuma šajā mapē. Rekursīvai meklēšanai izmantojiet «Atrast failus» papildu izvēlnē.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Jauns</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Izgriezt</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopēt</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Ielīmēt</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pārsaukt</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Kopīgot</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Kopīgot (šajā versijā nav pieejams)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Kārtot</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Skats</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Papildu izvēlne</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Saspiest ZIP failā</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Piespraust Ātrajai piekļuvei</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Pievienot izlasei</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Failu izlase vēl nav pieejama.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Kopēt ceļu</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Atlasīt visu</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Neatlasīt neko</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Apgriezt atlasi</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Rekvizīti</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opcijas</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaļas</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Rādīt vai slēpt detaļu rūti.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adreses josla</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ļoti lielas ikonas</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Lielas ikonas</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Vidējas ikonas</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Mazas ikonas</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Saraksts</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Flīzes</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Saturs</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Skatīt vairāk</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1913,6 +2121,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Automātiskā montēšana un datu nesēju automātiskā palaišana paliek sistēmas, nevis šīs lietojumprogrammas atbildība.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Izmantot «Jā» kā noklusējuma pogu dzēšanas apstiprinājumos</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Izslēgts (drošais noklusējums): sākotnējais fokuss un taustiņš Enter ir uz «Nē». Ieslēgts: tie ir uz «Jā», kā Windows. Esc, X un Alt+F4 vienmēr atbild «Nē».</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Ikonu tēma:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Sākums</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Šī mape</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Ko atver poga +, Ctrl+T un dubultklikšķis uz cilņu joslas: lapu Sākums vai pašreizējās cilnes mapi. Alt+Home vienmēr atver Sākumu.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Atvērt jaunas cilnes sadaļā:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Tēma:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Izmantot sistēmas iestatījumu</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Gaiša</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Tumša</translation>
     </message>
 </context>
 <context>
@@ -1991,6 +2247,14 @@ They might be useful if those folders are created again.</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Šis dators</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Sākums</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2011,18 +2275,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation type="unfinished"></translation>
+        <translation>Atvērt jaunā ci&amp;lnē</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation type="unfinished"></translation>
+        <translation>Atvērt jaunā &amp;logā</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Atvērt termina&amp;lī</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2617,6 +2881,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Failu sistēmas sakne</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Šis dators</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Notīrīt</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Notīrīt filtru</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Izgriezt</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopēt</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pārsaukt</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dzēst</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Slēptās vecākmapes</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Ritināt līdz ceļa beigām</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Izveidot saīsni</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Neizdevās izveidot saīsni uz: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Darbvirsma (izveidot saīsni)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenti</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Saspiesta mape</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 – saīsne</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Atvērt</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Atvērt &amp;ar</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Atvērt jaunā ci&amp;lnē</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Atvērt jaunā &amp;logā</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Atvērt termina&amp;lī</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>I&amp;zvilkt visu…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Izvilkt &amp;šeit</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>Iz&amp;griezt</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Kopēt</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Ielīmēt</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Dzēst</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Atjaunot</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Pār&amp;saukt</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Rekvizīti</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Jauns</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Atspraust no Ātrās piekļuves</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Piespraust &amp;Ātrajai piekļuvei</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>Re&amp;ģēt teksta redaktorā</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Atveras noklusējuma teksta redaktorā: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopēt kā &amp;ceļu</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>Sū&amp;tīt uz</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Izveidot &amp;saīsni</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Kārtot pēc</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Rādīt slēptos failus un map&amp;es</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Atlasīt &amp;visu</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Skats</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Atsvaidzināt</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Saīsne</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fails</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 fails</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Atlasiet vienu failu, lai iegūtu vairāk informācijas un kopīgotu tā mākoņa saturu.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Vienumu: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Atlasīti vienumi: %1</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Atkritne</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Tīkls</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Faila atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Modificēšanas datums</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tips</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Failu mape</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Izmērs</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Izmantotā vieta</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Brīvā vieta</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Kopējais izmērs</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Failu sistēma</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Kopīgot</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaļas</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Rekvizīti</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Kopīgot (šajā versijā nav pieejams)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Izmēri</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>jā</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>nē</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Ieraksts: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[ČAULA] Lauks «Programma» ir čaulas skripts (/bin/sh -c): tas tiek interpretēts, ne tikai palaists.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[ČAULA] «%1» saņem iegultu kodu (-c, -e...) un interpretē to kā skriptu.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Čaulas skripts:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Programma: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumenti (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ arguments %1 satur %2 rakstzīmes (gara rinda): pilnībā parādīts zemāk</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Darba mape: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(parādītā mape)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Terminālī: %1   Gaidīt beigas: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Parādās priekš: %1 · izvēlnes: %2%3 · atlase: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>visi tipi</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klasiska</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, moderna</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>moderna</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Tikai priekš: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Nekad priekš: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Ekvivalenta komandrinda: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Sākums</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt ir neatkarīgs projekts, kam nav saistības ar Microsoft, tas nav tās sponsorēts vai apstiprināts. «Windows» un «Explorer» ir Microsoft Corporation preču zīmes, kas šeit minētas tikai tāpēc, lai norādītu, kādu izskatu šī programma atdarina.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Tā nereģistrējas kā noklusējuma mapju apstrādātājs, neinstalē pakalpojumus un nestartē kopā ar jūsu sesiju.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Versija</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (izmantots)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Projekta lapa</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Oriģinālais projekts</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Bibliotēka</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windows ikonas</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windows ikonas nav ExplorerQt daļa un nav nevienā pakotnē. Tēma «Windows» sadaļā Preferences lejupielādē tās tikai jūsu datorā un tikai pēc paziņojuma, kuru apstiprināt (apmēram 40 .ico faili no trešās puses krātuves). Šajā tēmā viss, kas netika lejupielādēts, tiek zīmēts ar paša projekta ikonām, kas veidotas ar roku, neko nekopējot no Windows; noklusējuma tēma izmanto tikai Fluent ikonas.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>No kurienes nāk šis kods</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt ir PCManFM-Qt %1 atvasinājums (fork), LXQt projekta failu pārvaldnieka, un izmanto libfm-qt kā bibliotēku. PCManFM-Qt izveidoja Hong Jen Yee (PCMan), un to uztur LXQt komanda, ar kodu no tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa un daudziem citiem: git vēsture līdz bāzei reģistrē %2 dažādus autoru vārdus (skatiet arī failu AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Cik daudz mainīts (izmērīts)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Lietojumprogrammas kodā (pcmanfm/ faili .cpp, .h un .ui; rīks tools/origin_stats.py, git blame -w -M -C, izmērīts pie komita %1 ar PCManFM-Qt %3 komitu %2 kā bāzi): šodien tās ir %4 rindas %5 failos. No tām %6 % ir jaunas un %7 % joprojām nāk no PCManFM-Qt. No otras puses raugoties, %8 % no %9 rindām, kas PCManFM-Qt bija bāzē, joprojām ir kodā.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Tajā, kas faktiski tiek kompilēts (%1 faili, %2 rindas), %3 % rindu ir jaunas. Ir %4 jauni faili, %5 PCManFM-Qt faili pārrakstīti vairāk nekā uz pusi, %6 noņemti un %7 neskarti. Ir arī %8 testu faili (%9 rindas) un %10 CTest ieraksti; PCManFM-Qt nebija automatizētu testu.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Īsi sakot: ExplorerQt pievienoja daudz vairāk koda, nekā pārrakstīja. Metode un precīzie skaitļi ir failā docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 vai jaunāka, versija 2.4.0) tiek izmantota kā bibliotēka, būvēta ar %1 lokāliem ielāpiem (+%2 −%3 rindas):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: neobligāts norises logs, lai ExplorerQt varētu rādīt savu kopēšanas logu.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: sadarbīga pauze, kopējot lokālu failu.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: datu drošība failu darbībās (kopēšana caur pagaidu failu, nekas netiek dzēsts, kas nav mūsu, kļūdu rādīšana).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: sānjosla vairs neuzkaras startēšanas laikā, kad Atkritne neatbild.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: bibliotēkas datu faili tiek atrasti no paša .so faila, tāpēc pakotni var pārvietot.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Izmantots arī</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) ir saskarnes pamats. Noklusējuma tēma izmanto Fluent System Icons (MIT, Copyright Microsoft), un programma iegulst fontu Selawik (SIL OFL 1.1, Microsoft). Lapas: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Oriģinālais projekts:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Bibliotēka:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt ir brīva programmatūra: varat to izplatīt un modificēt saskaņā ar GNU vispārējās publiskās licences (GPL) noteikumiem, kā to publicējis Free Software Foundation, 2. versiju vai, pēc jūsu izvēles, jebkuru jaunāku versiju (GPL-2.0-or-later), tāpat kā PCManFM-Qt. Teksts ir failā LICENSE un vietnē %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Šī programma tiek izplatīta cerībā, ka tā būs noderīga, taču BEZ JEBKĀDAS GARANTIJAS; pat bez netiešās TIRDZNIECISKĀS DERĪGUMA vai PIEMĒROTĪBAS KONKRĒTAM MĒRĶIM garantijas.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Komponenti</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>pamata kods</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>bibliotēka, ar lokāliem ielāpiem</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>bibliotēka, dinamiski saistīta</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>noklusējuma tēmas ikonas</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>iegultais fonts</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>nāk kopā ar pakotnes Qt</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Pilnie teksti un trešo pušu paziņojumi ir failā THIRD_PARTY_NOTICES.md (pakotnē, mapē /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Preču zīmes</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe un Fluent ir Microsoft Corporation preču zīmes vai nosaukumi un pieder tai. ExplorerQt ir neatkarīgs un nav saistīts ar Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Par ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt ikona</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Versija %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Versija %1 (komits %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Vietējs failu pārvaldnieks Linux sistēmai ar Windows 11 File Explorer saskarni, veidots ar Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Par programmu</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Izcelsme un autori</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Licences</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Lietotnes</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Neviena instalētā lietotne nedeklarē atbalstu šim faila tipam.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Rādīt vairāk lietotņu</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Izvēlēties lietotni šajā datorā</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Vienmēr</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Iestatīt kā noklusējumu</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Tikai vienreiz</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Izvēlieties noklusējuma lietotni šim faila tipam</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Izvēlieties noklusējuma lietotni %1 failiem</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Izvēlieties lietotni šo failu atvēršanai</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Izvēlieties lietotni šī faila atvēršanai</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Izvēlieties lietotni šī %1 faila atvēršanai</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Izvēlieties lietotni</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Neizdevās iestatīt noklusējuma lietotni.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Izvēlieties noklusējuma lietotni %1 failiem</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Šis fails ir vispārīga tipa (%1): noklusējuma lietotnes izvēle mainītu katra šī tipa faila lietotni. Izmantojiet «Tikai vienreiz».</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Attiecas uz visiem %1 tipa failiem</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Lokālais disks</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Noņemamais disks</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD diskdzinis</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Tīkla disks</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Atvienots tīkla disks</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>Brīvs: %1 no %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Failu sistēma</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Disks vairs nav pieejams.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Aizstāt vai izlaist failus</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Mērķī jau ir fails ar nosaukumu «%1»</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Aizstāt failu mērķī</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Izlaist šo failu</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Salīdzināt informāciju par abiem failiem</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Ir vismaz %1 fails ar tādu pašu nosaukumu</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Failu ar tādiem pašiem nosaukumiem ir vismaz: %1</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Mērķī ir %1 fails ar tādu pašu nosaukumu</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Failu ar tādiem pašiem nosaukumiem mērķī: %1</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Aizstāt failus mērķī</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Izlaist šos failus</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Ļaut man izlemt par katru failu</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tips: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Izmērs: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Modificēšanas datums: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Mēģināt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Izlaist</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Mazāk detaļu</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>Avota mapju: %1</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>Mērķa mapju: %1</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 failu konflikts</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Kopā failu konfliktu: %1</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Kurus failus vēlaties paturēt?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Ja izvēlēsieties abas versijas, nokopētā faila nosaukumam tiks pievienots skaitlis.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Faili no</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Faili, kas jau ir</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Faili no %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Faili, kas jau ir %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Failu konfliktu saraksts</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Izlaist failus ar tādu pašu datumu un izmēru: %1</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Turpināt</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Izveides datums: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Tukša mape</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Vienuma tips: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tips: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Izmēri: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Izmērs: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Modificēšanas datums: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Mapes: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Faili: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Aizvērt</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Mapes opcijas</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Vispārīgi</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Skats</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Meklēšana</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Lietot</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Atjaunot noklusējumus</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Atvērt File Explorer sadaļā:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Atvērt File Explorer sadaļā</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Sākuma mape</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Windows lapas «Sākums» un «Šis dators» šajā lietojumprogrammā nav startēšanas opcijas.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Mapju pārlūkošana</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Atvērt katru mapi tajā pašā logā</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Atvērt katru mapi savā logā</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Atverot mapes vienumu sarakstā. Adreses josla, sānjosla, «Atvērt jaunā cilnē» un konteksta izvēlnes vienums «Atvērt» šo opciju neievēro.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Vienumu klikšķināšana</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Viens klikšķis, lai atvērtu vienumu</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Atlases aizkave, norādot ar kursoru, tiek iestatīta sadaļā Preferences.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Pasvītrot ikonu nosaukumus, kad norādu uz tiem</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Atlasi, norādot ar kursoru, var konfigurēt, taču nosaukumu pasvītrošana netiek atbalstīta.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Dubultklikšķis, lai atvērtu vienumu</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Konfidencialitāte</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Rādīt bieži izmantotās mapes</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Rādīt ieteikumus, pamatojoties uz kontu</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive un Microsoft konta ieteikumi nav pieejami.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Notīrīt nesenos failus un meklēšanas</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Notīrīt</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Notīra lietojumprogrammas nesenos failus un meklēšanas. Notīrīšana tiek apstiprināta, noklikšķinot uz Lietot vai Labi; tā neietekmē sistēmas vēsturi.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Rādīt vienumu skaitu un brīvo vietu statusa joslā</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Statusa joslas vidū rāda vienumu skaitu mapē un tā diska brīvo vietu, kurā tā atrodas (piemēram, «9 vienumi, brīvs 52,5 GB»). Ja izslēgts, josla rāda tikai vienumu skaitu kreisajā pusē. Virtuālās mapes, piemēram, «Šis dators», brīvo vietu nerāda.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Izmantot klasiskās konteksta izvēlnes
+(Windows 10 stils)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Pielāgot…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Pielāgot konteksta izvēlni…
+Pārkārtojiet, pievienojiet ierakstus un apakšierakstus ar savām komandām, eksportējiet un importējiet.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Pielāgot konteksta izvēlni</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Ar labo peles pogu uzreiz atver klasisko izvēlni Windows 11 izvēlnes vietā. Attiecas uz visiem atvērtajiem logiem.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Mapju skati</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Lietot mapēm</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Atiestatīt mapes</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Papildu iestatījumi:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Faili un mapes</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Rādīt šifrētos vai saspiestos NTFS failus ar krāsu</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Opcija ir atkarīga no Windows NTFS integrācijas.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Rādīt sinhronizācijas nodrošinātāja paziņojumus</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive un citi Windows mākoņa nodrošinātāji nav integrēti.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Paslēpt aizsargātos operētājsistēmas failus</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windows sistēmas failu aizsardzība šeit nav konfigurēta.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Slēptie faili un mapes</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Rādīt slēptos failus un mapes</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Nerādīt slēptos failus un mapes</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Iestata noklusējumu mapēm bez pielāgota skata.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Vienmēr rādīt ikonas, nekad sīktēlus</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Atjaunot iepriekšējos mapju logus pēc pieteikšanās</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Lietojumprogramma nevada pieteikšanos; savu cilņu atkārtota atvēršana ir opcija sadaļā Preferences.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Rādīt Windows bibliotēkas</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windows bibliotēkas nav pieejamas.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Kā meklēt</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Lodziņš joslā filtrē tikai pēc nosaukuma pašreizējā mapē. Atsevišķai meklēšanai izmantojiet «Atrast failus» (Ctrl+F).</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Izmantot Windows Search indeksu</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Lietojumprogramma neizmanto ne Windows Search, ne Windows indeksētāju.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Meklējot failus (bez indeksa)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Meklēt arī apakšmapēs</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Iekļaut slēptos failus un mapes</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Meklēt saspiestos failos (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Meklēšana nelasa saspiestu failu saturu.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Meklēt ar Cortana un OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Meklēšana neizmanto Cortana, OneDrive vai mākoņa konta pakalpojumus.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Gaida</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Neizdevās saglabāt iestatījumus. Izmaiņas attiecas tikai uz šo sesiju; pārbaudiet konfigurācijas mapes atļaujas un vēlreiz mēģiniet Lietot.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Ikonu tēma:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Ikonu tēma</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Atgriežas pie Fluent tēmas un izdzēš lejupielādētās Windows ikonas.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Preferences</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Lietotnes preferences</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Uzvedība, attēlojums, lietotāja saskarne, sīktēli, skaļums un citi lietotnes papildu iestatījumi.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Atvērt Preferences…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Atver preferenču logu virs šī. Šeit veiktās izmaiņas paliek gaidīšanas stāvoklī līdz Lietot vai Labi.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Rādīt nesen izmantotos failus</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Atvērt jaunas cilnes sadaļā:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Atvērt jaunas cilnes sadaļā</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Sākums</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Šī mape</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Ko atver poga +, Ctrl+T un dubultklikšķis uz cilņu joslas: lapu Sākums vai pašreizējās cilnes mapi. Alt+Home vienmēr atver Sākumu.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Izmantot pašreizējo skatu visām mapēm un aizmirst katras mapes atcerēto skatu un kārtojumu. Tas neizdzēš saglabātās kolonnas.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Atjauno noklusējuma skatu un aizmirst katras mapes atcerēto skatu un kārtojumu.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Atcerēties katras mapes skata iestatījumus</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Ieslēgts: katrā mapē izvēlētais skats (Ikonas, Saraksts, Detaļas…) un kārtojums atgriežas, kad mape tiek atvērta vēlreiz.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Jauna mape</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Jauns teksta dokuments</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Failu mape</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Jā</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nē</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pārsaukt</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Ja mainīsit faila nosaukuma paplašinājumu, fails var kļūt nelietojams.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Vai tiešām vēlaties to mainīt?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Pārsaukt mapi</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Pārsaukt failu</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Vai vēlaties pārsaukt «%1» par «%2»?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Šajā vietā jau ir mape ar tādu pašu nosaukumu.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Šajā vietā jau ir fails ar tādu pašu nosaukumu.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Apstiprināt mapes aizstāšanu</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Šajā mērķī jau ir mape ar nosaukumu «%1».</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Ja kādiem failiem ir vienādi nosaukumi, tiks jautāts, vai vēlaties tos aizstāt.
+
+Vai tomēr vēlaties apvienot šo mapi</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Izveides datums: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>ar šo?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Mēģināt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Mape tiek izmantota</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Fails tiek izmantots</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Darbību nevar pabeigt, jo mape vai kāds tajā esošs fails ir atvērts citā programmā.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Aizveriet mapi vai failu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Darbību nevar pabeigt, jo fails ir atvērts citā programmā.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Darbību nevar pabeigt, jo fails ir atvērts programmā %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Aizveriet failu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tips: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Izmērs: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Modificēšanas datums: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Piekļuve mērķa mapei liegta</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Piekļuve mapei liegta</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Piekļuve failam liegta</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Lai veiktu šo darbību, nepieciešama atļauja</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Faila nosaukums ir pārāk garš.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Vienums netika atrasts. Pārbaudiet vienuma atrašanās vietu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Diskā nepietiek vietas, lai pabeigtu šo darbību.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Darbību neizdevās pabeigt.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Jauns</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Faila nosaukumā nedrīkst būt neviena no šīm rakstzīmēm:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Jauns %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Ne visi vienumi tika pārsaukti (%1 no %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Neizdevās pārsaukt: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>un vēl %1</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Nav mēģināts: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Vienumi, kas jau pārsaukti, saglabā jaunos nosaukumus.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Pārsūtīšanas ātruma grafiks</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Apturēts</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Ātrums: aprēķina…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Kopēšana</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Pārvietošana</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Saišu izveide uz</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Pārvietošana uz Atkritni</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Dzēšana</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Atjaunošana</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Atribūtu maiņa</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Vienumu atklāšana</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>Pabeigts 0 %</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Vairāk detaļu</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Apturēt</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Apturēt darbību</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Mazāk detaļu</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>pārvietošanai uz Atkritni</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>dzēšanai</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Gatavošanās: %1 no %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 no %3 uz %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 no %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Nosaukums: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Atlikušais laiks:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Atlikušie vienumi: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Atlikušie vienumi: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>Pabeigts %1 %</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Atcelšana — %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Apturēts — %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Apturēšana — %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Apturēšana…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Atsākt</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Atsākt darbību</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Kļūda</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Darbību neizdevās pabeigt.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Fails tiek izmantots</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Darbību nevar pabeigt, jo fails ir atvērts citā programmā.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Aizveriet failu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Nepieciešama atļauja</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Lai veiktu šo darbību, nepieciešama atļauja.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Ātrums: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Ātrums: %1 vienumi/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Ātrums: %1 vienumi/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Vienumu: %1</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 h</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 h</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 un %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Atlikušais laiks: aprēķina…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Atlikušais laiks: aptuveni %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Ielādē…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Papildu mapes nav norādītas (ierobežojums %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Neizdevās atvērt mapi</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Mape neatbildēja (noildze)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Sākums</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Šis dators</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Darbvirsma</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenti</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Attēli</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Mūzika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Tīkls</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Atkritne</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Vietas</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Ierīces un diskdziņi</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Tīkla atrašanās vietas</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Atvērt</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Atvērt jaunā &amp;cilnē</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Atvērt jaunā &amp;logā</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Atspraust no Ātrās piekļuves</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Piespraust &amp;Ātrajai piekļuvei</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Atvienot</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Izgrūst</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Rekvizīti</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Skats</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>Kār&amp;tot pēc</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Augošā secībā</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Dilstošā secībā</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;Grupēt pēc</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tips</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Nav)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;Atsvaidzināt</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Ielīmēt</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Pievienot tīkla &amp;atrašanās vietu</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Šī mape ir tukša.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Neviens vienums neatbilst jūsu meklēšanai.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ļoti lielas ikonas</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Lielas ikonas</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Vidējas ikonas</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Mazas ikonas</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Saraksts</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaļas</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Flīzes</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Saturs</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nosaukums</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Kopējais izmērs</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Brīvā vieta</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Nosaukums</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Modificēšanas datums</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Izveides datums</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Dzēšanas datums</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Izmērs</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tips</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Īpašnieks</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupa</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Augošā secībā</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Dilstošā secībā</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Mapes pirmās</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Slēptie pēdējie</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Reģistrjutīgi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Detaļu rūts</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Dzēst mapi</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Dzēst failu</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Vai tiešām vēlaties pārvietot šo mapi uz Atkritni?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Vai tiešām vēlaties pārvietot šo failu uz Atkritni?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Vai tiešām vēlaties neatgriezeniski izdzēst šo mapi?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Vai tiešām vēlaties neatgriezeniski izdzēst šo failu?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Izveides datums: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Modificēšanas datums: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tips: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Izmērs: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Sākotnējā atrašanās vieta:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Dzēst vairākus vienumus</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Vai tiešām vēlaties pārvietot šos vienumus (%1) uz Atkritni?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Vai tiešām vēlaties neatgriezeniski izdzēst šos vienumus (%1)?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Vai tiešām vēlaties neatgriezeniski izdzēst visus Atkritnes vienumus?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Jā</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nē</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Neizdevās pārbaudīt, vai šo mapi var pārvietot uz Atkritni. Vai tiešām vēlaties to neatgriezeniski izdzēst?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Neizdevās pārbaudīt, vai šo failu var pārvietot uz Atkritni. Vai tiešām vēlaties to neatgriezeniski izdzēst?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Neizdevās pārbaudīt, vai šos vienumus (%1) var pārvietot uz Atkritni. Vai tiešām vēlaties tos neatgriezeniski izdzēst?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Iztukšot Atkritni</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Šī mape ir pārāk liela Atkritnei.
+
+Vai vēlaties to neatgriezeniski izdzēst?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Šis fails ir pārāk liels Atkritnei.
+
+Vai vēlaties to neatgriezeniski izdzēst?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>un vēl %1</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Vienums mainījās pēc jūsu atbildes un netika izdzēsts:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Vienumi mainījās pēc jūsu atbildes un netika izdzēsti:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dzēst</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Darbvirsma</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenti</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Attēli</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Mūzika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Glabāts lokāli</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Visi failu tipi</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Attēli</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filtrs</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filtrēt pēc faila tipa</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Sākums</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Nesenie</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Izlase</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Koplietotie</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Nevar parādīt nesenās darbības</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Šeit tiks rādīti jūsu nesenie faili.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Šeit tiks rādīta jūsu izlase.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Vēl nav koplietotu failu</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Neviens vienums neatbilst jūsu meklēšanai.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>File Explorer ir nepieciešama atļauja, lai šeit rādītu nesen izmantotos failus.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Faili, ko atverat, šeit tiks rādīti ātrai piekļuvei.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Atlasiet failu un izvēlieties «Pievienot izlasei», lai tam piekļūtu šeit.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Kad fails tiks koplietots ar jūsu kontu, varēsit tam ātri piekļūt šeit.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Atvērt konfidencialitātes iestatījumus sadaļā Mapes opcijas</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Piespraustie</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Ceļš: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Atvērt faila atrašanās vietu</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Skatīt citas darbības šim failam</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Skats</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Flīzes</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Saturs</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Kārtot &amp;pēc</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Grupēt p&amp;ēc</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Atsvaidzināt</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Ielīmēt</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Atvērt</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Atvērt jaunā &amp;cilnē</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Atvērt jaunā &amp;logā</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Atspraust no Ātrās piekļuves</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Piespraust &amp;Ātrajai piekļuvei</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Noņemt no Ātrās piekļuves</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopēt kā &amp;ceļu</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopēt</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Rekvizīti</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Noņemt no &amp;izlases</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Pievienot izlasei</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Noņemt no saraksta</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Atvērt faila &amp;atrašanās vietu</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Ātrā piekļuve</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nosaukums</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Piekļuves datums</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Darbība</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Izmantot Windows ikonas</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Lejupielādē ikonas…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Pārbauda un lieto ikonas…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Lejupielādē ikonas… (%1 no %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent tēma joprojām tiek izmantota.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windows ikonas tagad tiks lejupielādētas no interneta. Izlasiet šo, pirms turpināt.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Ikonas ir Microsoft īpašums. Tās NAV šīs programmatūras daļa, un tā tās neizplata.
+• Tās tiks lejupielādētas no trešās puses krātuves (%1, versija %2), kas nedeklarē nekādu licenci un nav saistīta ne ar šo projektu, ne ar Microsoft.
+• Jūs tās izmantojat uz savu atbildību un tikai personiskai lietošanai. Pārbaudiet, vai to atļauj Microsoft noteikumi un jūsu valsts likumi.
+• Nekas par jums netiek nosūtīts; tiek lejupielādēti tikai ikonu faili.
+• Jūs jebkurā laikā varat atgriezties pie Fluent tēmas un izdzēst lejupielādētās ikonas.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Windows ikonas tiek lejupielādētas pēc jūsu apstiprinājuma.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Noņemt lejupielādētās ikonas</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (noklusējums)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Lejupielādēt un izmantot</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Lejupielādētās ikonas neizturēja pārbaudi un tika izdzēstas (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Pārpalikusi zīme «%» beigās; izmantojiet %% burtiskam %.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 šeit nevar izmantot.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 izvēršas vairākos argumentos un tam jābūt atsevišķam argumentam.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Nezināms vietturis %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Vietturi (katrs kļūst par atsevišķiem argumentiem, nekad par čaulas tekstu):
+  %f  pirmā vienuma ceļš
+  %F  visu vienumu ceļi (vieni paši argumentā)
+  %n  pirmā vienuma nosaukums
+  %N  visu vienumu nosaukumi (vieni paši argumentā)
+      (nosaukums argumenta sākumā tiek nodots kā ./nosaukums, tāpēc to nekad nelasa kā opciju, komandu vai opciju failu)
+  %d  parādītā mape
+  %p  mape, kas satur pirmo vienumu
+  %u  pirmā vienuma URL
+  %U  visu vienumu URL (vieni paši argumentā)
+  %%  burtisks %
+Mapes fona izvēlnē «vienums» ir pati mape.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Tukšs šablons.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Šablons ir pārāk garš (maksimums %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Vadības vai neredzamas rakstzīmes nav atļautas.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Pārāk daudz zvaigznīšu šablonā (maksimums %1): katra «*» reizina nosaukuma salīdzināšanas darbu.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Pārāk daudz jautājuma zīmju šablonā (maksimums %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Pārāk daudz «[...]» klašu šablonā (maksimums %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Nederīgs MIME tips (piemēri: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Programma nevar būt tukša.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Programma satur nulles rakstzīmi.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Programma satur vadības vai neredzamu rakstzīmi (piemēram, teksta virziena), kas varētu slēpt, ko tā dara.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Čaulas teksts ir pārāk garš.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Programma ir pārāk gara.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Programmai jābūt absolūtam ceļam (/usr/bin/x) vai tikai nosaukumam (x, meklē PATH): relatīvs ceļš, piemēram, «%1», būtu atkarīgs no pašreizējās mapes.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Programma nevar saturēt vietturus (ceļš nekad nekļūst par izpildāmo failu); izmantojiet %% burtiskam %.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Pārāk daudz argumentu (maksimums %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Arguments %1 ir pārāk garš.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Arguments %1 satur nulles rakstzīmi.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Arguments %1 satur vadības vai neredzamu rakstzīmi (piemēram, teksta virziena).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Arguments %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Nederīgs darba direktorijs.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Darba direktorijs: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Darba direktorijam jābūt absolūtam ceļam (vai jāsākas ar %d vai %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[terminālī] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Nederīgs identifikators (izmantojiet burtus, ciparus un . _ : -, līdz %1 rakstzīmēm).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Tikai apakšizvēlnēm ir pakārtotie elementi.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Identifikators «%1» ir rezervēts standarta vienumam.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Identifikators «%1» ir rezervēts standarta atdalītājam.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Etiķete nevar būt tukša.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Etiķete ir pārāk gara (maksimums %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Vadības vai neredzamas rakstzīmes (tostarp teksta virziena) etiķetē nav atļautas.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Etiķete «%1» ir tāda pati kā standarta izvēlnes vienumam; izvēlieties citu, lai nemulsinātu izvēlnes lietotājus.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Ikonas nosaukums ir pārāk garš.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Izmantojiet tēmas ikonas nosaukumu (burti, cipari, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Nezināms tips «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Tips «%1» šajā izvēlnē neeksistē.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Pārāk daudz šablonu (maksimums %1 uz sarakstu).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Ārpus atļautā diapazona.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Minimums ir lielāks par maksimumu.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Ieraksts neparādītos nevienā izvēlnē (klasiskā/modernā).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Apakšizvēlnes ir ievietotas pārāk dziļi (maksimums %1 līmeņi).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standarta vienumi var būt tikai izvēlnes saknes līmenī.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Versija %1 nav pašreizējā (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Nezināms standarta vienums «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Standarta vienums «%1» atkārtots.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Dublēts identifikators «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Pārāk daudz ierakstu (maksimums %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Ieraksts «%1» atspējots (labojiet to redaktorā): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Fails ir pārāk liels (%1 baiti; maksimums %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Nederīgs JSON (pozīcija %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Dokumentam jābūt JSON objektam.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Nav versijas: uzskatīts par melnrakstu (versija 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Jābūt nenegatīvam veselam skaitlim.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Nākotnes versija (%1): šī lietojumprogrammas versija saprot līdz %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Versijas %1 dokuments migrēts uz %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Gaidīts «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Obligāts lauks.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Jābūt objektam.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Nezināms standarta vienums «%1» ignorēts.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» ir standarta vienums un atgriezts saknes līmenī.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» tika atkārtots; kopija ignorēta.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Identifikators «%1» atkārtots vai nederīgs; atjaunots.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Standarta vienuma «%1» trūka, un tas ievietots atpakaļ noklusējuma pozīcijā.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>Trūka standarta vienumu (%1), un tie ievietoti atpakaļ noklusējuma pozīcijā: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Neviens vienums nav atlasīts.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Vienuma nosaukums nav derīgs UTF-8, un to nevar droši nodot komandai.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Vienums nav lokāls fails (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Vienums nav lokāls fails (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Vienumam nav URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Pašreizējā mape nav zināma (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Mapes nosaukums nav derīgs UTF-8, un to nevar droši nodot komandai.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Viena no vienumu nosaukumiem nav derīgs UTF-8, un to nevar droši nodot komandai.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Viens no vienumiem nav lokāls fails (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Vienam no vienumiem nav URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Programmai «%1» jābūt absolūtam ceļam, lai to palaistu terminālī.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Termināļa emulators nav konfigurēts (Preferences &gt; Papildu).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal saņem komandu tikai kā vienu tekstu (-e), kas nav drošs ar failu nosaukumiem. Izvēlieties citu emulatoru sadaļā Preferences &gt; Papildu (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» nebija secībā un tika pievienots beigās.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Dažu pielāgoto ierakstu filtri šai atlasei prasa pārāk daudz darba; tie šajā izvēlnē tika paslēpti.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Pabeigts, izejas kods %1. Nospiediet Enter, lai aizvērtu]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Nezināma atslēga.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Obligāts lauks.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Jābūt virknei.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Jābūt true vai false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Jābūt veselam skaitlim no 0 līdz %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Jābūt virkņu sarakstam.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Saraksts ir pārāk garš (maksimums %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Jābūt objektam.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Nezināms konteksts «%1» (izmantojiet classic vai modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Darbojas čaulā: programmas tekstu interpretē /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Pārāk daudz ierakstu (maksimums %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Nezināms tips «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Apakšizvēlnes ir ievietotas pārāk dziļi (maksimums %1 līmeņi).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Jābūt sarakstam.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Pielāgot konteksta izvēlni</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Brīdinājumi par konfigurācijas failu</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Pielāgojamā izvēlne</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Faili, mapes un diskdziņi</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Mapes fons</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Pārvietot &amp;uz augšu</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Pārvieto ierakstu vienu pozīciju uz augšu (Alt+Uz augšu)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Pārvietot &amp;uz leju</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Pārvieto ierakstu vienu pozīciju uz leju (Alt+Uz leju)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;Izvilkt</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Izņem ierakstu no apakšizvēlnes (Alt+Pa kreisi)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Ievilkt</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Ievieto ierakstu iepriekšējā apakšizvēlnē (Alt+Pa labi)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Pievienot &amp;ierakstu</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Jauns ieraksts ar komandu (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Pievienot &amp;apakšizvēlni</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Jauna apakšizvēlne</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Pievienot ap&amp;akšierakstu</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Jauns ieraksts atlasītajā apakšizvēlnē</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Pievienot &amp;atdalītāju</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Atdalītāja līnija</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Dublēt</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Pielāgotā ieraksta kopija (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Noņemt</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Noņem pielāgoto ierakstu (Delete). Standarta vienumus nevar noņemt.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Atsaukt</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Atsauc pēdējo izmaiņu (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Atkārtot</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Atkārto atsaukto izmaiņu (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Izvēlnes ieraksti</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Konteksta izvēlnes ierakstu saraksts. Vienumi ar atslēgu ir standarta, un tos var tikai pārkārtot.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Ieraksts</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tips</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Rekvizīti un priekšskatījums</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Rekvizīti</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Priekšskatījums priekš</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fails</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Mape</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Diskdzinis</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Atlasīto vienumu skaits</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Viens vienums</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Vairāki vienumi (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Izvēlnes stils</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klasiska</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Moderna</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Parauga nosaukums</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME tips ir iegūts no parauga nosaukuma paplašinājuma.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Izvēlne priekš:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Atlase:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Stils:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Parauga &amp;nosaukums:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Iegūtā izvēlne</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Priekšskatījums izmanto to pašu dzinēju kā īstā izvēlne un rāda, kas parādās šāda veida vienumam.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Pri&amp;ekšskatījums</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Ziņojums</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Atjaunot &amp;noklusējumu…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Atgriežas pie rūpnīcas izvēlnes (prasa apstiprinājumu)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Importēt…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Nolasa JSON failu. Parāda, kas tiks importēts, un pirms jebkādām izmaiņām prasa apstiprinājumu.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;ksportēt…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Saglabā izvēlni JSON failā</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Lietot</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>mape</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Lokālais disks</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>pašreizējā mape</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Etiķete</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Ieraksta teksts. Izmantojiet &amp; pirms saīsnes burta.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Ikona</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>nosaukums ikonu tēmā (neobligāti)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Iespējots (parādās izvēlnē)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Etiķete:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Ikona:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Komanda</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Programma</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>piem., /usr/bin/convert vai eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumenti, viens katrā rindā</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>viens arguments rindā, piem.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Katra rinda ir viens arguments (bez pēdiņām, bez čaulas). Izmantojiet \n rindas pārtraukumam un \\ atpakaļsvītrai.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Vietturi: %f %F fails(-i) · %n %N nosaukums(-i) · %d mape · %p vienuma mape · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Darba mape</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>tukšs = parādītā mape; absolūts ceļš, %d vai %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Palaist &amp;terminālī</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Gaidīt beigas un rādīt kļūmes</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Ja izslēgts, programma tiek palaista un atlaista (tā nebloķē un izejas kļūda neparādās).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Palaist &amp;čaulā (bīstami)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Lauka «Programma» teksts kļūst par /bin/sh skriptu; argumenti nonāk kā $1, $2… (izmantojiet &quot;$@&quot;). Neveidojiet komandas ar %f skripta iekšpusē.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Brīdinājums: čaulas režīmā programmas tekstu interpretē /bin/sh. Faili joprojām nonāk kā parametri ($1, $@), nekad teksta iekšpusē.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;gramma:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;umenti:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Darba &amp;mape:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Kur tas parādās</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Tikai priekš (nosaukumi un MIME tipi)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>piem., *.png; *.jpg; image/*  (tukšs = visi)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Šabloni, atdalīti ar ;. Nosaukumi (*.png, report*) vai MIME tipi (image/*, text/plain). Ja atlasīti vairāki vienumi, jāatbilst visiem.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Nekad priekš (nosaukumi un MIME tipi)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>piem., *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Ja kāds atlasītais vienums atbilst vienam no šiem šabloniem, ieraksts neparādās.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Minimālais atlasīto vienumu skaits</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>nav minimuma</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Maksimālais atlasīto vienumu skaits</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>nav maksimuma</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Klasiskā izvēlne</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Modernā izvēlne</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Tipi:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Tikai priekš:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>&amp;Nekad priekš:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>&amp;Min. vienumu:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Ma&amp;ks. vienumu:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Izvēlnes stils:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Problēmas ar ierakstu</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Atmest izmaiņas, kas vēl nav lietotas?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standarta vienumi var būt tikai izvēlnes saknes līmenī.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Ierakstu nevar pārvietot pašā sevī.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Apakšizvēlnes ir ievietotas pārāk dziļi (maksimums %1 līmeņi).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Jauns ieraksts</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Jauns apakšieraksts</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (kopija)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Standarta vienumus nevar noņemt; tikai pārkārtot.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Atjaunot noklusējumu</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Noņemt visus pielāgotos ierakstus un atgriezties pie konteksta izvēlnes rūpnīcas secības? Izmaiņas stājas spēkā tikai pēc Lietot, un līdz tam tās var atsaukt.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Noklusējuma izvēlne atjaunota (vēl nav lietota).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Nevar lietot: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Lietošana atcelta: izvēlnes failu ir mainījis cits logs vai programma kopš šis redaktors to nolasīja.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Neizdevās saglabāt konfigurāciju: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Lietots. Stājas spēkā no nākamās konteksta izvēlnes visos logos.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Konteksta izvēlnes failu ir mainījis cits logs vai programma pēc tam, kad šis redaktors to atvēra.
+
+Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Pārlādēt no faila (atmet manas izmaiņas)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Pārrakstīt ar šeit esošo</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Pārlādēts no faila: izmaiņas, kas veiktas ārpus šī redaktora, tika ielādētas, bet jūsējās atmestas.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Jā</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Nē</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Neizdevās eksportēt: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Eksportēts uz %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Eksportēt izvēlni</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Ko eksportēt?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Visu (standarta + pielāgoto)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Tikai pielāgotos ierakstus</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Eksportēt konteksta izvēlni</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Konteksta izvēlne (*.json);;Visi faili (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importēt konteksta izvēlni</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Neizdevās nolasīt %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: fails ir pārāk liels (maksimums %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Imports noraidīts</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Fails %1 netika importēts: tas neizturēja validāciju. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Kļūdas pēc ceļa</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Imports noraidīts: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Importēts (kopā pielāgoto ierakstu: %1); vēl nav lietots.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Standarta izvēlnes vienums: to var pārkārtot, bet nevar noņemt vai mainīt.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  atdalītājs  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Standarta atdalītājs: to var pārvietot vai noņemt.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Noņem pielāgoto ierakstu (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Atlasiet ierakstu sarakstā vai izmantojiet Pievienot ierakstu.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» ir standarta konteksta izvēlnes vienums. To var pārvietot (Pārvietot uz augšu, Pārvietot uz leju, vilkšana), bet nevar noņemt, pārsaukt vai mainīt.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Atdalītājs: līnija starp ierakstu grupām. To var pārvietot, dublēt vai noņemt.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>Problēmu, kas jālabo pirms lietošanas: %n. Pirmā: %1</numerusform><numerusform>Problēmu, kas jālabo pirms lietošanas: %n. Pirmā: %1</numerusform><numerusform>Problēmu, kas jālabo pirms lietošanas: %n. Pirmā: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>piemērs</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(citi sistēmas vienumi)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Atvērt</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Atvērt jaunā cilnē</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Atvērt jaunā logā</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Piespraust Ātrajai piekļuvei</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Rediģēt teksta redaktorā</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Atvērt terminālī</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Atvērt ar</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Izvilkt visu…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Izvilkt šeit</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Kopēt kā ceļu</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Citi sistēmas vienumi</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Sūtīt uz</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Jauns</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Izgriezt</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopēt</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Ielīmēt</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Izgrūst</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Atjaunot</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Izveidot saīsni</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dzēst</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pārsaukt</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Rekvizīti</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Skats</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Kārtot pēc</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Grupēt pēc</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Atsvaidzināt</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Atlasīt visu</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Rādīt slēptos failus</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Pievienot tīkla atrašanās vietu</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Noklusējums</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Atdalītājs</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Programma «%1» netika atrasta PATH (relatīvie ieraksti, piemēram, «.» vai tukši, tiek ignorēti).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Programma «%1» nav absolūts ceļš; relatīvs ceļš būtu atkarīgs no darba mapes.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» neeksistē vai nav izpildāms.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Standarta ieraksts «%1» nebija plānā un tika ievietots atpakaļ beigās.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Konteksta izvēlne: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Darba mape «%1» neeksistē.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Neizdevās palaist: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Komanda beidzās ar kodu %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Komanda tika pārtraukta.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importēt konteksta izvēlni</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Fails: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>BRĪDINĀJUMS: šis fails ienes %n komandu. Tā paliek izvēlnē un darbojas ar jūsu atļaujām, kad to aktivizējat. Tagad nekas netiek izpildīts, bet importējiet failus tikai no cilvēkiem, kam uzticaties. Pārbaudiet sarakstu zemāk.</numerusform><numerusform>BRĪDINĀJUMS: šis fails ienes %n komandas. Tās paliek izvēlnē un darbojas ar jūsu atļaujām, kad tās aktivizējat. Tagad nekas netiek izpildīts, bet importējiet failus tikai no cilvēkiem, kam uzticaties. Pārbaudiet sarakstu zemāk.</numerusform><numerusform>BRĪDINĀJUMS: šis fails ienes %n komandu. Tās paliek izvēlnē un darbojas ar jūsu atļaujām, kad tās aktivizējat. Tagad nekas netiek izpildīts, bet importējiet failus tikai no cilvēkiem, kam uzticaties. Pārbaudiet sarakstu zemāk.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Komandas, kas tiks importētas</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Ieraksts</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Komanda</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NE-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[GARA RINDA] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Katra komanda pilnībā (nekas netiek saīsināts; izcelts: ne-ASCII rakstzīmes, rindu pārtraukumi un izbēgšanas secības, garas rindas):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Komandas pilnībā</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Es saprotu, ka šīs komandas var tikt izpildītas, un vēlos tās importēt</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Kā importēt</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Apvienot</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Pievieno faila pielāgotos ierakstus esošajiem. Standarta vienumu secība paliek nemainīga.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Aizstāt</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Izmanto faila secību un ierakstus. Standarta vienumi paliek izvēlnē: tie nekad nepazūd.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Importēt</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>Komandu: %1, apakšizvēlņu: %2, savu atdalītāju: %3; standarta vienumu pozīcija: %4.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>Komandu, kas izmanto čaulu: %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Fails ir simboliska saite un netiek izmantots (ne mainīts); ievietojiet šeit parastu failu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Neizdevās nolasīt failu: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Ceļš nav parasts fails (mape, kanāls vai ierīce) un netiek izmantots.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Fails pieder citam lietotājam (uid %1) un netiek izmantots, pat ne administratora.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Failu var mainīt citi lietotāji, un to neizdevās ierobežot (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Faila mapi var mainīt citi lietotāji, un to neizdevās ierobežot.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Konteksta izvēlnes pielāgošanas failu neizdevās izmantot; tiek izmantota noklusējuma izvēlne. Fails tika saglabāts, lai jūs varētu to atgūt: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Fails ir pārāk liels.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Tukšs ceļš.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Neizdevās izveidot konfigurācijas mapi.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Konfigurācijas fails ir simboliska saite; noņemiet to vai aizstājiet ar parastu failu, lai lietotu.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Konfigurācijas faila ceļš nav parasts fails; noņemiet to, lai lietotu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Neizdevās nolasīt pašreizējo failu rezerves kopijai: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Neizdevās izveidot pašreizējā faila rezerves kopiju: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigācijas rūts</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Piespraustās vietas, Šis dators un Tīkls</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Sākums</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Atkritne</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Šis dators</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Tīkls</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Darbvirsma</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumenti</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Attēli</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Mūzika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Vienumu: %1</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>Atlasīts 1 vienums</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Atlasīti vienumi: %1</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>Brīvs: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Sakļaut</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Izvērst</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Atvērt jaunā &amp;procesā</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Atvērt jaunā &amp;cilnē</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Atvērt jaunā &amp;logā</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Piespraust pašreizējo mapi Ātrajai piekļuvei</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Atspraust no Ātrās piekļuves</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Piespraust Ātrajai piekļuvei</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Piespraust &amp;Ātrajai piekļuvei</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;Noņemt no Ātrās piekļuves</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Atvērt &amp;terminālī</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Atvērt Power&amp;Shell logu šeit</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Skenēt ar Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Ieslēgt BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Pie&amp;šķirt piekļuvi</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Atjaunot iepriekšējās &amp;versijas</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Iekļaut bibliotēkā</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Piespraust izvēlnei &amp;Sākt</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Kopēt kā &amp;ceļu</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>Sū&amp;tīt uz</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>Iz&amp;griezt</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopēt</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Dzēst</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Pār&amp;saukt</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Jauns</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Rekvizīti</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Formatēt...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Izgrūst</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Atvienot</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;Pārvaldīt</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Kartēt tīkla &amp;disku...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Atvienot tīkla d&amp;isku...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Pievienot tīkla &amp;atrašanās vietu</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Iztukšot &amp;Atkritni</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Atjaunot noklusējuma bibliotēkas</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Nerādīt navigācijas rūtī</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Rādīt &amp;bibliotēkas</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Izvērst &amp;visas mapes</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Izvērst līdz pašreizējai &amp;mapei</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mape</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Montēt</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>File Explorer</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows nevar atrast «%1». Pārbaudiet pareizrakstību un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Pašlaik jums nav atļaujas piekļūt šai mapei.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Noklikšķiniet uz Turpināt, lai pastāvīgi iegūtu piekļuvi šai mapei.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Turpināt</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Tīkla kļūda</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows nevar piekļūt %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Pārbaudiet nosaukuma pareizrakstību. Pretējā gadījumā var būt problēma ar jūsu tīklu. Lai mēģinātu noteikt un novērst tīkla problēmas, noklikšķiniet uz Diagnosticēt.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Kļūdas kods: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Tīkla nosaukums netika atrasts.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Tīkla ceļš netika atrasts.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnosticēt</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Mape tiek izmantota</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Darbību nevar pabeigt, jo mape vai kāds tajā esošs fails ir atvērts citā programmā.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Aizveriet mapi vai failu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Mēģināt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problēma, izgrūžot USB masu krātuves ierīci</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Šī ierīce pašlaik tiek izmantota. Aizveriet visas programmas, logus vai citas cilnes, kas varētu izmantot ierīci, un pēc tam mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Atrašanās vieta nav pieejama</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 nav pieejams.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows nevar piekļūt «%1».</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Skatīt detaļas</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Slēpt detaļas</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Neizdevās nolasīt vienuma informāciju.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Simboliskai saitei nav savu atļauju: atveriet mērķa faila rekvizītus.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Mapes netiek palaistas kā programmas. Mapei sistēmas izpildes atļauja ir piekļuve tai (Rediģēt…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Kā programmu var palaist tikai parastus failus.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Šī vienuma failu sistēma ir tikai lasāma.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Atļaujas var mainīt tikai īpašnieks vai administrators.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>tā ir simboliska saite; atļauja pieder mērķa failam</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>tas nav parasts fails</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>failu sistēma pieņēma izmaiņu, bet nepiemēroja izpildes atļauju (bieži vfat, ntfs un dažās FUSE failu sistēmās, kurām ir viens fiksēts režīms visiem failiem)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>neizdevās mainīt atļauju: /proc nav piemontēts (tas nepieciešams, lai mainītu failu, neizsekojot simboliskām saitēm)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Faila nosaukums nedrīkst būt tukšs vai saturēt «/».</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Šajā mapē jau ir vienums ar nosaukumu «%1».</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Neizdevās pārsaukt: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Jā</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Nē</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Rekvizīti</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopēt</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Failu mape</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fails</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Faila tips:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Atver ar:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Izmērs diskā:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Modificēts:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Piekļūts:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Izveidots:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Atribūti:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Satur:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Vienumu: %1</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 rekvizīti</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Vispārīgi</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Drošība</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaļas</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Lietot</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tips:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Mainīt…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Atrašanās vieta:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Izmērs:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Tikai lasāms</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Slēpts</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linux sistēmā vienuma slēpšana ir atkarīga no tā nosaukuma (sākas ar punktu). Pārsauciet vienumu, lai to mainītu.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Visi %1 tipa</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Vairāki tipi</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Visi %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Vairākas atrašanās vietas</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Aprēķina…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Atribūtus var mainīt tikai lokāliem vienumiem.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 fails</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>Faili: %1</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 mape</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>Mapes: %1</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(nav lietotnes)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Izpildīt</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Atļaut faila izpildi kā programmu</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Neviens no atlasītajiem vienumiem neļauj mainīt izpildi kā programmu.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Atzīmēts: īpašnieks, grupa un citi, kas var lasīt failu, varēs to arī palaist. Neatzīmēts: neviens nevarēs to palaist.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Vienumiem ir dažādi stāvokļi: nekas nemainīsies, līdz atzīmēsit vai noņemsit atzīmi.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+Netiks mainīti vienumi: %1 no %2 (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Atlasīti vairāki vienumi: īpašnieka, grupas un citu atļaujas tiek rediģētas pa vienam vienumam. Zemāk esošā opcija attiecas uz visiem atlases parastajiem failiem.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Objekta nosaukums:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Grupu vai lietotāju vārdi:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (īpašnieks)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (grupa)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Citi</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Rediģēt…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Lai mainītu atļaujas, noklikšķiniet uz Rediģēt.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Atļaujas priekš
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Atļaut</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Liegt</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Iepriekš minētās atļaujas ir failu sistēmas piekļuves biti (īpašnieks, grupa un citi). «Liegt» nozīmē, ka bits nav iestatīts.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Lasīšana</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Rakstīšana</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Piekļuve mapei (izpilde)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Izpilde</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Īpašnieks</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupa</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Mainīt atļaujas</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Mainīt «%1» atļaujas no %2 uz %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Rekvizīts</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Vērtība</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Apraksts</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Nosaukums</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Temats</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Vērtējums</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Atzīmes</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Komentāri</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Attēls</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Izmēri</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Platums</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Augstums</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Horizontālā izšķirtspēja</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Vertikālā izšķirtspēja</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bitu dziļums</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nosaukums</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Vienuma tips</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Mapes ceļš</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Izveides datums</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Modificēšanas datums</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Piekļuves datums</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Izmērs</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Atribūti</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Īpašnieks</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Atļaujas priekš %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Atribūtu lietošana</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Skaita vienumus…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Ja atcelsiet, tas, kas jau mainīts, paliek mainīts: izmaiņas netiek atsauktas.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>Atrasti vienumi: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>Atrasti vienumi: %1</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 no 1 vienuma</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 no %2 vienumiem</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Iestata kā tikai lasāmu…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Noņem iestatījumu «tikai lasāms»…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Darbība atcelta</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Atribūti lietoti ar kļūmēm</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Atribūti lietoti</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>Mainīti vienumi: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>Mainīti vienumi: %1</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>Kļūmju: %1</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>Kļūmju: %1</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>Vienumu, kuriem šis atribūts jau bija: %1.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>Vienumu, kuriem šis atribūts jau bija: %1.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>Simbolisko saišu, kas atstātas kā ir: %1 (saites nekad netiek sekotas).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>Simbolisko saišu, kas atstātas kā ir: %1 (saites nekad netiek sekotas).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Mapju, kurās netika ieiets: %1 (cits montēšanas punkts vai dziļāk par %2 līmeņiem).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Mapju, kurās netika ieiets: %1 (cits montēšanas punkts vai dziļāk par %2 līmeņiem).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Darbība tika atcelta. Jau apstrādātie vienumi paliek mainīti; izmaiņas netiek atsauktas.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Dažus vienumus neizdevās mainīt. Pārējie paliek mainīti; izmaiņas netiek atsauktas.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… un vēl %1, kas nav uzskaitīts.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… un vēl %1, kas nav uzskaitīti.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Kļūmes:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Mapes, kurās netika ieiets:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Atceļ…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>cits montēšanas punkts (netika ieiets)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>dziļāk par %1 līmeņiem (netika ieiets)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc nav piemontēts (tas nepieciešams, lai mainītu failu, neizsekojot simboliskām saitēm)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>failu sistēma pieņēma izmaiņu, bet nepiemēroja to (bieži vfat, ntfs un dažos FUSE montējumos)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>neizdevās atvērt mapi: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>neizdevās nolasīt mapi: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>atļaujas nevar mainīt (simboliska saite)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Apstiprināt atribūtu izmaiņas</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>iestatīt kā tikai lasāmu</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>noņemt «tikai lasāms»</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Jūs esat izvēlējies veikt šādas atribūtu izmaiņas:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Vai vēlaties lietot šo izmaiņu tikai šai mapei vai arī visām apakšmapēm un failiem?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Lietot izmaiņas tikai šai mapei</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Lietot izmaiņas šai mapei, apakšmapēm un failiem</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Kopēt šeit</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Pārvietot šeit</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Izveidot &amp;saīsnes šeit</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>A&amp;tcelt</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Aizvērt cilni</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Aizvērt citas cilnes</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Aizvērt cilnes pa labi</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Dublēt cilni</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Atvērt ar</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaļas</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Lielas ikonas</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Jauna cilne</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Minimizēt</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Maksimizēt</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Atjaunot</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>datu mape</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Lejupielāde tika atcelta.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Neizdevās sasniegt internetu. Pārbaudiet savienojumu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Lejupielāde ilga pārāk ilgi un tika apturēta.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Faila %1 krātuvē vairs nav. Krātuve pieder trešajai pusei, un tā var būt mainīta vai noņemta.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Serveris atbildēja ar kļūdu (%1), lejupielādējot %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Lejupielādes adrese nav atļauto sarakstā un tika noraidīta.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Serveris mēģināja novirzīt lejupielādi uz citu adresi. Drošības nolūkos tas tika noraidīts.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Fails %1 ir lielāks par atļauto ierobežojumu un tika noraidīts.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Fails %1 nav derīga ikona (.ico) un tika noraidīts.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Fails %1 neatbilst šajā programmā fiksētajai pārbaudei (sha256) un tika noraidīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Neizdevās ierakstīt ikonas jūsu datu mapē.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Šīs programmas ikonu saraksts ir nederīgs.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Pārvietot uz %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Kopēt uz %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Izveidot saiti sadaļā %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Mapi «%1» nevar pārvietot vai kopēt pašā sevī vai kādā no tās apakšmapēm.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Vilkšana un nomešana</translation>
     </message>
 </context>
 </TS>

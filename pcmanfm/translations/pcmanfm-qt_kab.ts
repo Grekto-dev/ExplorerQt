@@ -838,7 +838,7 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>Sken u&amp;ffir</translation>
+        <translation>Iferdisen &amp;yeffren</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -958,27 +958,27 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     <message>
         <location filename="../main-win.ui" line="526"/>
         <source>&amp;Crescente</source>
-        <translation>&amp;Amizzwer yettalin</translation>
+        <translation>&amp;Ɣer ufella</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Decrescente</source>
-        <translation>Amizzwer yettadren (&amp;D)</translation>
+        <translation>&amp;Ɣer wadda</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Nome</source>
-        <translation>&amp;S yisem n ufaylu</translation>
+        <translation>&amp;Isem</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="558"/>
         <source>Data de &amp;modificação</source>
-        <translation>S &amp;wakud n ubeddel</translation>
+        <translation>Azemz n &amp;usnifel</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="566"/>
         <source>Data de c&amp;riação</source>
-        <translation>S wakud n tmerna</translation>
+        <translation>Azemz n &amp;tmerna</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="574"/>
@@ -988,27 +988,27 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     <message>
         <location filename="../main-win.ui" line="582"/>
         <source>&amp;Tipo</source>
-        <translation>&amp;S wanaw n ufaylu</translation>
+        <translation>&amp;Anaw</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="590"/>
         <source>&amp;Proprietário</source>
-        <translation>S &amp;Bab</translation>
+        <translation>&amp;Bab</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="598"/>
         <source>&amp;Grupo</source>
-        <translation>S u&amp;graw</translation>
+        <translation>&amp;Agraw</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="606"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>A&amp;karam amezwaru</translation>
+        <translation>Ikaramen &amp;izwiren</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="614"/>
         <source>&amp;Ocultos por último</source>
-        <translation>Uffir aneggaru (&amp;H)</translation>
+        <translation>Yeffren &amp;taggara</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="927"/>
@@ -1048,7 +1048,7 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     <message>
         <location filename="../main-win.ui" line="736"/>
         <source>Tam&amp;anho</source>
-        <translation>S &amp;tiddi n ufaylu</translation>
+        <translation>&amp;Teɣzi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="745"/>
@@ -1123,12 +1123,12 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     <message>
         <location filename="../main-win.ui" line="975"/>
         <source>Mi&amp;niaturas</source>
-        <translation>Sken ti&amp;nfulin</translation>
+        <translation>&amp;Tinfaliyin</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="978"/>
         <source>Miniaturas</source>
-        <translation>Sken tinfulin</translation>
+        <translation>Tinfaliyin</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="986"/>
@@ -1345,7 +1345,7 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
     <message>
         <location filename="../main-win.ui" line="762"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Ldi &amp;Tadiwent</translation>
+        <translation>Ldi deg &amp;tdiwent</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="765"/>
@@ -1422,6 +1422,10 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Afeggag n ifecka agejdan</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Sken</translation>
     </message>
 </context>
 <context>
@@ -1522,6 +1526,10 @@ usiti d azelmaḍ, xas ma mačči d asefrak n ifuyla amezwer.</translation>
         <location filename="../application.cpp" line="663"/>
         <source>Terminal emulator is not set.</source>
         <translation>Amtellal n tdiwent ur yettusbadu ara.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Seqdec tignitin n Windows</translation>
     </message>
 </context>
 <context>
@@ -1801,6 +1809,174 @@ They might be useful if those folders are created again.</source>
         <translation>Tebɣiḍ ad tekkseḍ iɣewwaren n ikaramen ur nelli ara?
 Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Ur izmir ara ad yettwasnulfu ufaylu ZIP</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Ahil zip ulac-it.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Nadi deg %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Smutti ɣer Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kkes</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Ɣer deffir</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Ɣer sdat</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Yiwen n uswir ɣer ufella</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Smiren</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>akaram-a</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Sizdeg ifuyla deg ukaram-a</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Amaynut</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Gzem</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Nɣel</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Senteḍ</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Beddel isem</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Bḍu</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Bḍu (ulac-it deg lqem-a)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Smizzwer</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Askan</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Umuɣ yedmen</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Sekkr ɣer ufaylu ZIP</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Senṭeḍ ɣer unekcum arurad</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Rnu ɣer inurifen</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Inurifen n yifuyla ulac-iten akka tura.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Nɣel abrid</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Fren akk</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Ur fernen ara</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Snifel afran</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Iraten</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Tinefrunin</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Talqayt</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Sken neɣ ffer agalis n tlqayin.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Ɣer n tansa</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Tignitin meqqrit aṭas</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Tignitin timeqqranin</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Tignitin tiwaslatin</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Tignitin tizemmar</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Tabdart</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Tilebdiwin</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Agbur</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Wali ugar</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1833,6 +2009,38 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
         <location filename="../preferencesdialog.cpp" line="332"/>
         <source>Open user-defined list</source>
         <translation>Ldi tabdart n useqdac yettusbadun</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Asentel n tignitin:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Agejdan</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Akaram-a</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Ldi iccaren imaynuten deg:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Asentel:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Seqdec iɣewwaren n unagraw</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Aceɛlal</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Aberkan</translation>
     </message>
 </context>
 <context>
@@ -1908,6 +2116,14 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
             <numerusform>%n n iferdisen ttwafernen</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Aselkim-a</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Agejdan</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1927,18 +2143,18 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
     <message>
         <location filename="../view.cpp" line="122"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Ldi deg yi&amp;ccer amaynut</translation>
+        <translation>Ldi deg yiccer &amp;amaynut</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="126"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>Ldi deg us&amp;faylu amaynut</translation>
+        <translation>Ldi deg usfaylu &amp;amaynut</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="134"/>
         <location filename="../view.cpp" line="152"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Ldi deg yi&amp;xef</translation>
+        <translation>Ldi deg tdiwen&amp;t</translation>
     </message>
 </context>
 <context>
@@ -2501,6 +2717,2775 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../tabpage.cpp" line="1143"/>
         <source>Cannot open as Admin.</source>
         <translation>Ur yezmir ara ad yeldi am unedbal.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Aẓar n unagraw n yifuyla</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Aselkim-a</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Sfeḍ</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Sfeḍ amsizdeg</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Gzem</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Nɣel</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Beddel isem</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kkes</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Snulfu anegzum</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Tafelwit (snulfu anegzum)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Isemliyen</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Akaram yettwasekkren</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Anegzum</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ldi</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Ldi &amp;s</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ldi deg yiccer &amp;amaynut</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Ldi deg usfaylu &amp;amaynut</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ldi deg tdiwen&amp;t</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;Gzem</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Nɣel</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Senteḍ</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Kkes</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Err-d</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>&amp;Beddel isem</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Iraten</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Amaynut</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Nɣel am &amp;ubrid</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;Azen ɣer</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Snulfu &amp;anegzum</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Smizzwer s</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Fren &amp;akk</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Askan</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Smiren</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Anegzum</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Afaylu</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>Afaylu %1</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Iferdisen: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Iferdisen yettwafernen: %1</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Aẓeṭṭa</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Adig n ufaylu</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Azemz n usnifel</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Anaw</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Akaram n yifuyla</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Teɣzi</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Tallunt yettwaseqdacen</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Tallunt tilelli</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Teɣzi tamatut</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Anagraw n yifuyla</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Bḍu</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Talqayt</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Iraten</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Bḍu (ulac-it deg lqem-a)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Tisekta</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>ih</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>uhu</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Ahil: </translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Akaram n umahil: </translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>anawen akk</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>aklasik</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, amaynut</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>amaynut</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Agejdan</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>Versão</source>
+        <translation>Lqem</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (yettwaseqdac)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Asebter n usenfar</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Asenfar aneẓli</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Tamkarḍit</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Tignitin n Windows</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Anda i d-yekka useklu-a</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Acu i d-yettwabeddel (yettwasekkil)</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Yettwaseqdac daɣen</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Asenfar aneẓli:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Tamkarḍit:</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Iferdisen</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>aseklu aẓẓayan</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>tignitin n usentel amezwer</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>tafont yettwamsen</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Tijewwaqin</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Ɣef ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Tignit n ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Lqem %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Lqem %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Ɣef</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Aɣbalu d tanmirt</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Turagin</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Isnasen</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Ulac asnas yettwasebded i d-yesbidden anaw-a n ufaylu.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Sken ugar n yisnasen</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Fren asnas deg uselkim-a</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Yal tikkelt</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Sbadu d amezwer</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Tikkelt kan</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Fren asnas amezwer i unaw-a n ufaylu</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Fren asnas amezwer i yifuyla %1</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Fren asnas i wakken ad teldiḍ ifuyla-a</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Fren asnas i wakken ad teldiḍ afaylu-a</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Fren asnas i wakken ad teldiḍ afaylu-a %1</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Fren asnas</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Ur izmir ara ad yettusbadu usnas amezwer.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Yetteddu ɣef yifuyla meṛṛa n unaw %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Aqerru adigan</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Aqerru yettwakksen</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>Aɣenjaw CD</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Aqerru n uẓeṭṭa</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Aqerru n uẓeṭṭa yettwasenser</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 d ilelli seg %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Anagraw n yifuyla</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Aɣenjaw ulac-it yakan.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Semselsi neɣ zgel ifuyla</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Yella yakan wafaylu isem-is &quot;%1&quot; deg wanda ara yettwaruḥ</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Semselsi afaylu deg wanda ara yettwaruḥ</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Zgel afaylu-a</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Serwes talɣut n yifuyla sin</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Yella ma drus %1 wafaylu s yisem kif-kif</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Ifuyla s yismawen kif-kif, ma drus: %1</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Deg wanda ara yettwaruḥ llan %1 yifuyla s yisem kif-kif</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Ifuyla s yismawen kif-kif deg wanda ara yettwaruḥ: %1</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Semselsi ifuyla deg wanda ara yettwaruḥ</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Zgel ifuyla-a</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Eǧǧ-iyi ad d-fruɣ i yal afaylu</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Anaw: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Teɣzi: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Azemz n usnifel: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Ɛreḍ tikkelt-nniḍen</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Zgel</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Drus n tlqayin</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>Ikaramen aɣbalu: %1</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>Ikaramen n unnar: %1</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 n umgirred n yifuyla</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Imgirred n yifuyla, aṭas: %1</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Ifuyla acu i tebɣiḍ ad teǧǧeḍ?</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Ifuyla seg</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Ifuyla yellan yakan deg</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Ifuyla seg %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Ifuyla yellan yakan deg %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Tabdart n imgirred n yifuyla</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Kemmel</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Azemz n tmerna: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Akaram ilem</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Anaw n uferdis: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Anaw: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Tisekta: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Teɣzi: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Azemz n usnifel: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Ikaramen: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Ifuyla: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Mdel</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Tinefrunin n ukaram</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Amatu</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Askan</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Anadi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Snes</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Err-d ayen yellan s wudem amezwer</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Akaram agejdan</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Snirem ikaramen</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Ldi yal akaram deg yiwen n usfaylu</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Ldi yal akaram deg usfaylu-is</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Ssuref ɣef yiferdisen s wudem-a</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Yiwen n usiti i wakken ad teldiḍ aferdis</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Sin n yisitiyen i wakken ad teldiḍ aferdis</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Tabaḍnit</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Sken ikaramen i d-yettwaseqdacen aṭas</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Sfeḍ ifuyla d unadiyen n melmi kan</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Sfeḍ</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Sagen…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Sagen umuɣ n ugbur</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Timeẓriwin n ikaramen</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Snes ɣef ikaramen</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Wennez ikaramen</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Iɣewwaren leqqayen:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Ifuyla d ikaramen</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Ifuyla d ikaramen yeffren</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Sken ifuyla d ikaramen yeffren</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Ur sekneɣ ara ifuyla d ikaramen yeffren</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Sken kan tignitin, ur sekneɣ ara tinfaliyin</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Sken tilbaditin n Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Tilbaditin n Windows ulac-itent.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Amek ara tnadiḍ</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Seqdec amatar n Windows Search</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Nadi daɣen deg yiḥricen</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Seddu ifuyla d ikaramen yeffren</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Nadi deg yifuyla yettwasekkren (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Yettraju</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Asentel n tignitin:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Asentel n tignitin</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Ismenyifen</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Ismenyifen n usnas</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Ldi ismenyifen…</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Sken ifuyla i yettwaseqdacen melmi kan</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Ldi iccaren imaynuten deg:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Ldi iccaren imaynuten deg</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Agejdan</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Akaram-a</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Cfu ɣef yiɣewwaren n uskan n yal akaram</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Akaram amaynut</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Isemli n uḍris amaynut</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Akaram n yifuyla</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ih</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Uhu</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Beddel isem</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Beddel isem n ukaram</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Beddel isem n ufaylu</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Tebɣiḍ ad tbeddleḍ isem &quot;%1&quot; ɣer &quot;%2&quot;?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Yella yakan wakaram s yisem kif-kif deg wanda-a.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Yella yakan wafaylu s yisem kif-kif deg wanda-a.</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Azemz n tmerna: %1</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Ɛreḍ tikkelt-nniḍen</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Akaram yettwaseqdac</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Afaylu yettwaseqdac</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Mdel akaram neɣ afaylu sakkin ɛreḍ tikkelt-nniḍen.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Mdel afaylu sakkin ɛreḍ tikkelt-nniḍen.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Anaw: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Teɣzi: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Azemz n usnifel: %1</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Isem n ufaylu ɣezzif aṭas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Tamhelt ur tezmir ara ad tettwaččar.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Amaynut</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>%1 amaynut</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>d %1 nniḍen</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Awerdiq n uzzla n uččuran</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Yeḥbes ccwiṭ</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Azzla: asiḍen…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Anɣal</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Armuy</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Timerna n yinsiyen ɣer</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Asuffeɣ ɣer Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Tukksa</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Tuɣalin</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Abeddel n yiraten n</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Taftalt n yiferdisen</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% yemmed</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Ugar n tlqayin</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Ḥbes ccwiṭ</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Ḥbes ccwiṭ i tmahilt</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Drus n tlqayin</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Isem: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Akud i d-yeqqimen:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Iferdisen i d-yeqqimen: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Iferdisen i d-yeqqimen: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% yemmed</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Asefsex - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Yeḥbes ccwiṭ - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Aḥbas ccwiṭ - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Aḥbas ccwiṭ…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Kemmel</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Kemmel tamahilt</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Tuccḍa</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Afaylu yettwaseqdac</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Mdel afaylu sakkin ɛreḍ tikkelt-nniḍen.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Azzla: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Iferdisen: %1</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 tamesdat</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 tamesdat</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 asrag</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 asrag</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 d %2</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Asali…</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Ur izmir ara ad yeldi ukaram</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Agejdan</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Aselkim-a</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Tafelwit</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Isemliyen</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Tugniwin</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Aẓawan</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Tividyutin</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Aẓeṭṭa</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Imukan</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Allalen d yiqerrayen</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Imukan n uẓeṭṭa</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ldi</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ldi deg yiccer &amp;amaynut</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ldi deg usfaylu &amp;amaynut</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Senser</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Ffeɣ</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Iraten</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Askan</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Smizzwer s</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Ɣer ufella</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Ɣer wadda</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;Sdukkel s</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Anaw</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Ulac)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;Smiren</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Senteḍ</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Akaram-a d ilem.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Ulac aferdis yemṣadan d unadi-inek.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Tignitin meqqrit aṭas</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Tignitin timeqqranin</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Tignitin tiwaslatin</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Tignitin tizemmar</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Tabdart</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Talqayt</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Agbur</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Isem</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Teɣzi tamatut</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Tallunt tilelli</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Isem</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Azemz n usnifel</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Azemz n tmerna</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Azemz n tukksa</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Teɣzi</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Anaw</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Bab</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Agraw</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Ɣer ufella</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Ɣer wadda</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Ikaramen izwiren</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Yeffren taggara</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Agalis n tlqayin</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Kkes akaram</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Kkes afaylu</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Azemz n tmerna: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Azemz n usnifel: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Anaw: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Teɣzi: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Adig aneẓli:</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Ih</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Uhu</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>d %1 nniḍen</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kkes</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Tafelwit</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Isemliyen</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Tugniwin</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Aẓawan</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Tividyutin</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Yettwaḥrez deg wudem adigan</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Anawen akk n yifuyla</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Tugniwin</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Tividyutin</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Imsizdeg</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Sizdeg s unaw n ufaylu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Agejdan</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Melmi kan</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Inurifen</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Yettwabḍa</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Ulac ifuyla yettwabḍan akka tura</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Ulac aferdis yemṣadan d unadi-inek.</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Yettwasenṭeḍ</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Abrid: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Ldi adig n ufaylu</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Askan</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Tilebdiwin</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Agbur</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Smizzwer &amp;s</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Sdukkel &amp;s</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Smiren</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Senteḍ</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ldi</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ldi deg yiccer &amp;amaynut</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ldi deg usfaylu &amp;amaynut</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Nɣel am &amp;ubrid</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Nɣel</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Iraten</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Kkes seg tebdart</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Ldi &amp;adig n ufaylu</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Isem</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Azemz n unekcum</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Armud</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Seqdec tignitin n Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Asali n tignitin…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Aselken d usnes n tignitin…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Asali n tignitin… (%1 seg %2)</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Tignitin n Windows ttwaslin ticki tesbaduḍ.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Kkes tignitin yettwaslin</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (amezwer)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Sali sakkin seqdec</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Tamkarḍit ilem.</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Ur izmir ara ad yili wahil d ilem.</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[deg tdiwent] </translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Tabzimt ur tezmir ara ad tili d tilemt.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Isem n tignit ɣezzif aṭas.</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Berra n tlisa yettwasirgen.</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Afaylu meqqer aṭas (%1 n tbaytin; ugar-is %2).</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Urti yettwasra.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Ulac aferdis yettwafernen.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Sagen umuɣ n ugbur</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Umuɣ ara tesagneḍ</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Ifuyla, ikaramen d yiqerrayen</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Agilal n ukaram</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Sali &amp;d asawen</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Sali &amp;d akessar</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;Ffeɣ seg wumuɣ</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Ger deg wumuɣ</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Rnu &amp;tabdert</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Rnu &amp;umuɣ aneggaru</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Umuɣ aneggaru amaynut</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Rnu &amp;amfaraq</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Izirig amfaraq</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Sin</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Kkes</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Sefsex</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Err</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Tibdarin n wumuɣ</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Tabdart</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Anaw</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Iraten d tuskant</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Iraten</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Afaylu</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Akaram</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Aqerru</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Amḍan n yiferdisen yettwafernen</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Yiwen n uferdis</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Aɣanib n wumuɣ</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Aklasik</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Amaynut</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Isem n wawal</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Umuɣ n:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Afran:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Aɣanib:</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;Taskant</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Izen</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Kter…</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>&amp;Ssufeɣ…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Snes</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>akaram</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Aqerru adigan</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>akaram amiran</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Tabzimt</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Tignit</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Tabzimt:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Tignit:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Taladna</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Ahil</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Imseqdacen, yiwen i yal izirig</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Akaram n umahil</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Smiren deg &amp;tdiwent</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>&amp;Ahil:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>&amp;Imseqdacen:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>&amp;Akaram n umahil:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Anda i d-yettban</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Umuɣ aklasik</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Umuɣ amaynut</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Anawen:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Kan i:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Aɣanib n wumuɣ:</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Aferdis amaynut</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Aferdis aneggaru amaynut</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (anɣal)</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Err-d ayen yellan s wudem amezwer</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Ur izmir ara ad yettwasnes: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Ur izmir ara ad yettwasekles usbadu: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ih</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Uhu</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Ur izmir ara ad yettwassufeɣ: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Yettwassufeɣ ɣer %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Ssufeɣ umuɣ</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>D acu ara yettwassufeɣ?</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Iferdisen yettwasagen kan</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Ssufeɣ umuɣ n ugbur</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Kter umuɣ n ugbur</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Ur izmir ara ad yettwɣer %1: %2</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Taktert tettwagedlen</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Taktert tettwagedlen: %1</translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>amedya</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Ldi</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Ldi deg yiccer amaynut</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Ldi deg usfaylu amaynut</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Ldi deg tdiwent</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Ldi s</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Nɣel am ubrid</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Azen ɣer</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Amaynut</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Gzem</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Nɣel</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Senteḍ</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Ffeɣ</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Err-d</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Snulfu anegzum</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kkes</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Beddel isem</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Iraten</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Askan</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Smizzwer s</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Sdukkel s</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Smiren</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Fren akk</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Sken ifuyla yeffren</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Rnu amkan n uẓeṭṭa</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Mdel</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Amezwer</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Amfaraq</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Umuɣ n ugbur: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Ur izmir ara ad yebdu: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Kter umuɣ n ugbur</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Afaylu: %1
+%2</translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Tiludnin ara yettwakteren</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Adig</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Aferdis</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Taladna</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Amek ara ikter</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Ṣṣemma</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Semselsi</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Kter</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Agalis n tunigin</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Imukan yettwasenṭeḍen, Aselkim-a d Uẓeṭṭa</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Agejdan</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Aselkim-a</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Aẓeṭṭa</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Tafelwit</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Isemliyen</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Tugniwin</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Aẓawan</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Tividyutin</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Iferdisen: %1</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 n uferdis yettwafernen</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Iferdisen yettwafernen: %1</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 d ilelli</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Sker</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Snernu</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Ldi deg ukala &amp;amaynut</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ldi deg yiccer &amp;amaynut</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ldi deg usfaylu &amp;amaynut</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ldi deg &amp;tdiwent</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Ldi asfaylu Power&amp;Shell dagi</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Sekyed s Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Nɣel am &amp;ubrid</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;Azen ɣer</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;Gzem</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Nɣel</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Kkes</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>&amp;Beddel isem</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Amaynut</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Iraten</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Fermet...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Ffeɣ</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Senser</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;Sefrek</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Rnu &amp;amkan n uẓeṭṭa</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Sfeḍ &amp;Recycle Bin</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Akaram</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Continuar</source>
+        <translation>Kemmel</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Tuccḍa n uẓeṭṭa</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Tangalt n tuccḍa: %1</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Sekyed</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Akaram yettwaseqdac</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Ɛreḍ tikkelt-nniḍen</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Adig ulac-it</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 ulac anekcum ɣer-s.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Wali talqayin</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Ffer talqayin</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Ur izmir ara ad yettwɣer telɣut n uferdis.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Ur izmir ara ad yettwabeddel yisem: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Ih</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Uhu</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Iraten</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Nɣel</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Akaram n yifuyla</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Afaylu</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Anaw n ufaylu:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Yeldi s:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Teɣzi ɣef uqerru:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Yettwabeddel:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Yettwaldi:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Yettwasnulfu:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Iraten:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Yeṭṭef:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Mdel</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Iferdisen: %1</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Iraten n %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Amatu</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Aɣellsan</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Talqayt</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Snes</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Anaw:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Beddel…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Adig:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Teɣzi:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Taɣuri kan</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Yeffren</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Akk n unaw %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Anawen aṭas</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Akk deg %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Adigen aṭas</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Asiḍen…</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 n ufaylu</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>Ifuyla: %1</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 n ukaram</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>Ikaramen: %1</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(ulac asnas)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Selkem</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Isem n tɣawsa:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Ismawen n yimeggayen neɣ n yimseqdacen:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Bab)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Agraw)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Wiyaḍ</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Ẓreg…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>I wakken ad tbeddleḍ tisirag, sit ɣef Ẓreg.</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Sireg</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Agi</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Γeṛ</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Aru</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Selkem</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Bab</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Agraw</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Beddel tisirag</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Ameẓlu</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Azal</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Aglam</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Azwel</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Asentel</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Asenqed</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Tabzimin</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Iwenniten</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Tugna</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Tisekta</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Tehri</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Aɣawas</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Tazrawt tafarsant</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Tazrawt tazzigzawt</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Tuzzma n yibitten</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Isem</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Anaw n uferdis</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Abrid n ukaram</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Azemz n tmerna</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Azemz n usnifel</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Azemz n unekcum</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Teɣzi</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Iraten</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Bab</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Tisirag n %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Asnes n yiraten</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Aṭṭuccu n yiferdisen…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Tamahilt tettwasefsex</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Iraten ttwasnen</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>Ifuyla ur nteddu ara: %1</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Ur ddan ara:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Asefsex…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Sentem abeddel n yiraten</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Nɣel dagi</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Smutti dagi</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Snulfu &amp;inegzumen dagi</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>S&amp;efsex</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Mdel iccer</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Mdel iccaren-nniḍen</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Mdel iccaren ɣer yefus</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Sin iccer</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Ldi s</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Talqayt</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Tignitin timeqqranin</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Iccer amaynut</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Semẓi</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Semɣer</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Mdel</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Err-d</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>akaram n isefka</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Asali yettwasefsex.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Smutti ɣer %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Nɣel ɣer %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Snulfu aseɣwen deg %1</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Zuɣer sakkin eǧǧ</translation>
     </message>
 </context>
 </TS>

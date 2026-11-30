@@ -5592,7 +5592,7 @@ Trong menu nền thư mục, “mục” chính là thư mục đó.</translatio
     </message>
     <message>
         <source>Move a entrada uma posição para cima (Alt+Cima)</source>
-        <translation>Di chuyển mục lên một vị trí (Alt+Lên)</translation>
+        <translation>Di chuyển mục lên một vị trí (Alt+Up)</translation>
     </message>
     <message>
         <source>&amp;Descer</source>
@@ -5600,7 +5600,7 @@ Trong menu nền thư mục, “mục” chính là thư mục đó.</translatio
     </message>
     <message>
         <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
-        <translation>Di chuyển mục xuống một vị trí (Alt+Xuống)</translation>
+        <translation>Di chuyển mục xuống một vị trí (Alt+Down)</translation>
     </message>
     <message>
         <source>&amp;Recuar</source>
@@ -5608,7 +5608,7 @@ Trong menu nền thư mục, “mục” chính là thư mục đó.</translatio
     </message>
     <message>
         <source>Tira a entrada do submenu (Alt+Esquerda)</source>
-        <translation>Đưa mục ra khỏi menu con (Alt+Trái)</translation>
+        <translation>Đưa mục ra khỏi menu con (Alt+Left)</translation>
     </message>
     <message>
         <source>&amp;Avançar</source>
@@ -5616,7 +5616,7 @@ Trong menu nền thư mục, “mục” chính là thư mục đó.</translatio
     </message>
     <message>
         <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
-        <translation>Đặt mục vào bên trong menu con phía trước (Alt+Phải)</translation>
+        <translation>Đặt mục vào bên trong menu con phía trước (Alt+Right)</translation>
     </message>
     <message>
         <source>Adicionar &amp;entrada</source>

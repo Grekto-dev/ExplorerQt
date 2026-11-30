@@ -903,7 +903,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>Kuva &amp;peidetud failid</translation>
+        <translation>Peidetud &amp;üksused</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1053,47 +1053,47 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>&amp;Failinime alusel</translation>
+        <translation>&amp;Nimi</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>&amp;Muutmise aja alusel</translation>
+        <translation>Muutmise &amp;kuupäev</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>&amp;Loomise aja alusel</translation>
+        <translation>Loomise ku&amp;upäev</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>&amp;Kustutamise aja alusel</translation>
+        <translation>Kust&amp;utamise aeg</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>Faili&amp;tüübi alusel</translation>
+        <translation>&amp;Tüüp</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>&amp;Omaniku järgi</translation>
+        <translation>&amp;Omanik</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>&amp;Rühma alusel</translation>
+        <translation>&amp;Grupp</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>&amp;Kaustad ees</translation>
+        <translation>Kaustad &amp;enne</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>&amp;Peidetud failid lõpus</translation>
+        <translation>Peidetud &amp;lõppu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1133,7 +1133,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>Faili &amp;suuruse alusel</translation>
+        <translation>&amp;Suurus</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1208,12 +1208,12 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>&amp;Näita pisipilte</translation>
+        <translation>&amp;Pisipildid</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Näita pisipilte</translation>
+        <translation>Pisipildid</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1430,7 +1430,7 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Ava &amp;terminal</translation>
+        <translation>Ava &amp;terminalis</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1507,6 +1507,10 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Põhiline tööriistariba</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Kuva</translation>
     </message>
 </context>
 <context>
@@ -1609,6 +1613,14 @@ PCManFM-Qt rakendusega ka siis, kui ta pole vaikimisi failihaldur.</translation>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>Terminalimulaatorit pole määratud.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Alla laaditud Windowsi ikoonid ei läbinud kontrolli ja kustutati. Kasutusel on Fluent-teema.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Kasuta Windowsi ikoone</translation>
     </message>
 </context>
 <context>
@@ -1888,6 +1900,202 @@ They might be useful if those folders are created again.</source>
         <translation>Kas sa soovid eemaldada olematute kaustade seadistused?
 Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>ZIP-faili ei õnnestunud luua</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Programmi zip ei leitud.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Valige kohalikud üksused samast kaustast.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Üht valitud nimedest ei saa kohalikus protsessis esitada.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Asukohas %1 on juba üksus.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Ajutist faili ei õnnestunud asukohas %1 luua.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Programm zip lõpetas faili loomata.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Faili %1 ei õnnestunud kirjutada olemasolevat üksust asendamata.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Otsi: %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Teisalda prügikasti</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kustuta</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Tagasi</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Edasi</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Üks tase üles</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Värskenda</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>see kaust</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filtreeri selle kausta faile</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Kohalik filtreerimine nime järgi selles kaustas. Rekursiivseks otsinguks kasutage täpsema menüü käsku Otsi faile.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Uus</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Lõika</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopeeri</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Kleebi</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Nimeta ümber</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Jaga</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Jaga (selles versioonis pole saadaval)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Järjesta</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Vaade</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Täpsem menüü</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Tihenda ZIP-failiks</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Kinnita kiirpääsu</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Lisa lemmikutesse</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Failide lemmikud pole veel saadaval.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Kopeeri tee</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Vali kõik</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Ära vali midagi</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Pööra valik ümber</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Atribuudid</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Suvandid</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Üksikasjad</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Kuva või peida üksikasjade paan.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Aadressiriba</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Eriti suured ikoonid</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Suured ikoonid</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Keskmise suurusega ikoonid</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Väikesed ikoonid</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Loend</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Paanid</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Sisu</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Kuva rohkem</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1920,6 +2128,54 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>Ava kasutaja poolt loodud loend</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Automaatne haakimine ja andmekandjate automaatkäivitus jäävad süsteemi, mitte selle rakenduse vastutusele.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Kasuta kustutamiskinnitustes vaikenupuna „Jah“</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Väljas (turvaline vaikeväärtus): algne fookus ja Enter-klahv on nupul „Ei“. Sees: need on nupul „Jah“, nagu Windowsis. Esc, X ja Alt+F4 vastavad alati „Ei“.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Ikooniteema:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Avaleht</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>See kaust</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Mida nupp +, Ctrl+T ja topeltklõps vahekaardiribal avavad: avaleht või praeguse vahekaardi kaust. Alt+Home avab alati avalehe.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Ava uued vahekaardid asukohas:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Teema:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Kasuta süsteemi sätet</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Hele</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Tume</translation>
     </message>
 </context>
 <context>
@@ -1995,6 +2251,14 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
             <numerusform>%n kirjet valitud</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>See arvuti</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Avaleht</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2014,7 +2278,7 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Ava uuel &amp;kaardil</translation>
+        <translation>Ava uuel vaheka&amp;ardil</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
@@ -2025,7 +2289,7 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Ava uues termina&amp;lis</translation>
+        <translation>Ava &amp;terminalis</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2629,6 +2893,4740 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>Ei saa avada administraatorina.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Failisüsteemi juur</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>See arvuti</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Tühjenda</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Tühjenda filter</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Lõika</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopeeri</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Nimeta ümber</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kustuta</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Peidetud ülemkaustad</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Keri tee lõppu</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Loo otsetee</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Otsetee loomine ebaõnnestus: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Töölaud (loo otsetee)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumendid</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Tihendatud kaust</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - otsetee</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ava</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Ava rakendu&amp;sega</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ava uuel vaheka&amp;ardil</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Ava uues &amp;aknas</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ava &amp;terminalis</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Paki kõik &amp;lahti…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Paki &amp;siia lahti</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;Lõika</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Kopeeri</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Kleebi</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Kustuta</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Taasta</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Nimeta &amp;ümber</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Atribuudid</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Uus</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Eemalda kiirpääsust</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Kinnita &amp;kiirpääsu</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>&amp;Muuda tekstiredaktoris</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Avatakse vaiketekstiredaktoris: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopeeri &amp;teena</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;Saada</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Loo &amp;otsetee</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Järjesta</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Kuva peidetud failid ja kau&amp;stad</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>&amp;Vali kõik</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vaade</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>Värs&amp;ka</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Otsetee</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fail</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1-fail</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Valige üks fail, et saada rohkem teavet ja jagada selle pilvesisu.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 üksust</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 üksust valitud</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Prügikast</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Võrk</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Faili asukoht</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Muutmise kuupäev</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tüüp</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Failikaust</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Suurus</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Kasutatud ruum</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Vaba ruum</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Kogusuurus</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Failisüsteem</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Jaga</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Üksikasjad</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Atribuudid</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Jaga (selles versioonis pole saadaval)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Mõõtmed</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>jah</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>ei</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Kirje: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[KESTA] väli «Programm» on kestaskript (/bin/sh -c): seda tõlgendatakse, mitte lihtsalt ei käivitata.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[KESTA] «%1» saab põimitud koodi (-c, -e...) ja tõlgendab seda skriptina.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Kestaskript:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Programm: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumendid (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ argumendil %1 on %2 märki (pikk rida): kuvatakse allpool täielikult</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Töökaust: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(kuvatav kaust)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Terminalis: %1   Oota lõpuni: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Kuvatakse: %1 · menüüd: %2%3 · valik: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>kõik tüübid</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klassikaline</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, kaasaegne</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>kaasaegne</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Ainult: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Mitte kunagi: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Samaväärne käsurida: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Avaleht</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt on sõltumatu projekt, millel puudub side Microsoftiga ning mida Microsoft ei toeta ega kinnita. „Windows“ ja „Explorer“ on Microsoft Corporationi kaubamärgid ning neid mainitakse siin ainult selleks, et öelda, millist välimust see programm jäljendab.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>See ei registreeri ennast vaikimisi kaustahalduriks, ei paigalda teenuseid ega käivitu koos teie seansiga.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Versioon</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (kasutusel)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Projekti leht</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Algne projekt</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Teek</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Windowsi ikoonid</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Windowsi ikoonid ei kuulu ExplorerQt koosseisu ega ole üheski paketis. Seadete teema „Windows“ laadib need alla ainult teie arvutisse ja alles pärast teadet, mille te heaks kiidate (umbes 40 .ico-faili kolmanda osapoole hoidlast). Selles teemas joonistatakse alla laadimata jäänu projekti enda ikoonidega, mis on tehtud käsitsi ilma midagi Windowsist kopeerimata; vaiketeema kasutab ainult Fluent-ikoone.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Kust see kood pärineb</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt on PCManFM-Qt %1 tuletis (fork); see on LXQt projekti failihaldur ja ExplorerQt kasutab teegina libfm-qt-d. PCManFM-Qt lõi Hong Jen Yee (PCMan) ning seda haldab LXQt meeskond, koodi on andnud tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa ja paljud teised: git-ajalugu kuni baasini sisaldab %2 erinevat autorinime (vt ka faili AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Kui palju on muutunud (mõõdetud)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Rakenduse koodis (kataloogi pcmanfm/ failid .cpp, .h ja .ui; tööriist tools/origin_stats.py, git blame -w -M -C, mõõdetud commitil %1, baasiks PCManFM-Qt %3 commit %2): täna on %4 rida %5 failis. Neist %6 % on uued ja %7 % pärineb endiselt PCManFM-Qt-st. Teiselt poolt vaadates on PCManFM-Qt baasis olnud %9 reast %8 % veel koodis alles.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Selles, mis tegelikult kompileeritakse (%1 faili, %2 rida), on %3 % ridadest uued. Uusi faile on %4, üle poole ümber kirjutatud PCManFM-Qt faile %5, eemaldatud %6 ja puutumata %7. Lisaks on %8 testifaili (%9 rida) ja %10 CTesti kirjet; PCManFM-Qt-l polnud automaattestimist.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Lühidalt: ExplorerQt lisas palju rohkem koodi, kui ta ümber kirjutas. Meetod ja täpsed arvud on failis docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 või uuem, versioon 2.4.0) on kasutusel teegina, ehitatud %1 kohaliku paigaga (+%2 −%3 rida):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: valikuline edenemisaken, et ExplorerQt saaks näidata oma kopeerimisakent.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: koostööl põhinev peatamine kohaliku faili kopeerimisel.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: andmete turvalisus failitoimingutes (kopeerimine ajutise faili kaudu, midagi ei kustutata, mis pole meie oma, vead kuvatakse).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: külgpaan ei hangu enam käivitamisel, kui Prügikast ei vasta.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: teegi andmefailid leitakse .so-faili enda asukoha järgi, nii et paketti saab teisaldada.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Kasutatakse ka</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) on liidese alus. Vaiketeema kasutab Fluent System Icons ikoone (MIT, Copyright Microsoft) ja programm sisaldab kirjatüüpi Selawik (SIL OFL 1.1, Microsoft). Lehed: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Algne projekt:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Teek:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt on vaba tarkvara: võite seda levitada ja muuta Free Software Foundationi avaldatud GNU üldise avaliku litsentsi (GPL) versiooni 2 või teie valikul mis tahes hilisema versiooni (GPL-2.0-or-later) tingimustel, nagu PCManFM-Qt. Tekst on failis LICENSE ja aadressil %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Seda programmi levitatakse lootuses, et see on kasulik, kuid ILMA IGASUGUSE GARANTIITA; isegi ilma kaudse garantiita KAUBANDUSLIKU KVALITEEDI või KINDLAKS OTSTARBEKS SOBIVUSE kohta.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Komponendid</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>põhikood</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>teek, kohalike paikadega</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>teek, dünaamiliselt lingitud</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>vaiketeema ikoonid</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>põimitud kirjatüüp</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>tuleb paketi Qt-ga kaasa</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Täistekstid ja kolmandate osapoolte teated on failis THIRD_PARTY_NOTICES.md (paketis, kataloogis /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Kaubamärgid</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe ja Fluent on Microsoft Corporationi kaubamärgid või nimed ning kuuluvad sellele. ExplorerQt on sõltumatu ja tal puudub side Microsoftiga.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Teave ExplorerQt kohta</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>ExplorerQt ikoon</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Versioon %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Versioon %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Linuxi natiivne failihaldur Windows 11 failihalduri liidesega, ehitatud Qt Widgetsiga.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Teave</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Päritolu ja autorid</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Litsentsid</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Rakendused</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Ükski installitud rakendus ei deklareeri selle failitüübi toetamist.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Kuva rohkem rakendusi</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Vali selles arvutis rakendus</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Alati</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Määra vaikimisi</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Ainult üks kord</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Valige selle failitüübi vaikerakendus</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Valige %1-failide vaikerakendus</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Valige nende failide avamiseks rakendus</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Valige selle faili avamiseks rakendus</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Valige selle %1-faili avamiseks rakendus</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Valige rakendus</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Vaikerakendust ei õnnestunud määrata.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Valige %1-failide vaikerakendus</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>See fail on üldist tüüpi (%1): vaikerakenduse valimine muudaks kõigi selle tüübi failide rakendust. Kasutage valikut „Ainult üks kord“.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Kehtib kõigile tüüpi %1 failidele</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Kohalik ketas</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Eemaldatav ketas</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD-draiv</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Võrgudraiv</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Ühenduseta võrgudraiv</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 vaba (kokku %2)</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Failisüsteem</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Draiv pole enam saadaval.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Failide asendamine või vahelejätmine</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Sihtkohas on juba fail nimega „%1“</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Asenda sihtkoha fail</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Jäta see fail vahele</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Võrdle mõlema faili teavet</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Sama nimega faile on vähemalt %1</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Sama nimega faile on vähemalt %1</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Sihtkohas on %1 sama nimega fail</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Sihtkohas on %1 sama nimega faili</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Asenda sihtkoha failid</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Jäta need failid vahele</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Luba mul iga faili kohta otsustada</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tüüp: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Suurus: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Muutmise kuupäev: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Proovi uuesti</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Jäta vahele</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Vähem üksikasju</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 lähtekausta</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 sihtkausta</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 failikonflikt</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Kokku %1 failikonflikti</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Milliseid faile soovite alles jätta?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Kui valite mõlemad versioonid, lisatakse kopeeritud faili nimele number.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Failid asukohast</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Failid, mis on juba asukohas</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Failid asukohast %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Failid, mis on juba asukohas %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Failikonfliktide loend</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Jäta vahele %1 sama kuupäeva ja suurusega faili</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Jätka</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Loomise kuupäev: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Tühi kaust</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Üksuse tüüp: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tüüp: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Mõõtmed: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Suurus: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Muutmise kuupäev: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Kaustad: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Failid: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Sule</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Kausta suvandid</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Üldine</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Vaade</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Otsing</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Rakenda</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Taasta vaikeväärtused</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Ava Failihaldur asukohas:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Ava Failihaldur asukohas</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Kodukaust</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Windowsi avalehte ja lehte See arvuti selles rakenduses käivitussuvanditena ei kasutata.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Kaustade sirvimine</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Ava iga kaust samas aknas</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Ava iga kaust oma aknas</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Loendis kaustaüksuse avamisel. Aadressiriba, külgriba, Ava uuel vahekaardil ja kontekstimenüü üksus Ava seda suvandit ei järgi.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Üksustel klõpsamine järgmiselt</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Üksuse avamiseks ühekordne klõps</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Hõljutamisel valimise viivitus määratakse eelistustes.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Allajoonita ikooninimed, kui osutan neile</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Hõljutamisel valimist saab seadistada, kuid pealkirjade allajoonimist ei toetata.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Üksuse avamiseks topeltklõps</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Privaatsus</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Kuva sageli kasutatavad kaustad</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Kuva kontopõhised soovitused</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>OneDrive'i ja Microsofti konto soovitused pole saadaval.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Tühjenda hiljutised failid ja otsingud</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Tühjenda</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Tühjendab rakenduse hiljutised failid ja otsingud. Tühjendamine kinnitatakse, kui klõpsate nuppu Rakenda või OK; see ei mõjuta süsteemi ajalugu.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Kuva olekuribal üksuste arv ja vaba ruum</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Kuvab olekuriba keskel kausta üksuste arvu ja draivi vaba ruumi, kus kaust asub (näiteks „9 üksust, 52,5 GB vaba“). Kui märge on eemaldatud, näitab riba ainult üksuste arvu vasakul. Virtuaalsed kaustad, nagu See arvuti, ei näita vaba ruumi.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Kasuta klassikalisi kontekstimenüüsid
+(Windows 10 stiil)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Kohanda…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Kohanda kontekstimenüüd…
+Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi ja impordi.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Kohanda kontekstimenüüd</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Avab paremklõpsuga otse klassikalise menüü Windows 11 menüü asemel. Kehtib kõigile avatud akendele.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Kaustavaated</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Rakenda kaustadele</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Lähtesta kaustad</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Täpsemad sätted:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Failid ja kaustad</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Kuva krüptitud või tihendatud NTFS-faile värviliselt</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Suvand sõltub Windowsi NTFS-i integratsioonist.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Kuva sünkroonimisteenuse pakkuja teated</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive ja teised Windowsi pilveteenuse pakkujad pole integreeritud.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Peida kaitstud operatsioonisüsteemi failid</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Windowsi süsteemifailide kaitset siin ei seadistata.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Peidetud failid ja kaustad</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Kuva peidetud failid ja kaustad</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Ära kuva peidetud faile ega kaustu</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Määrab vaikeväärtuse kaustadele, millel pole kohandatud vaadet.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Kuva alati ikoone, mitte kunagi pisipilte</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Taasta sisselogimisel eelmised kaustaaknad</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Rakendus ei juhi sisselogimist; oma vahekaartide uuesti avamine on suvand eelistustes.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Kuva Windowsi teegid</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Windowsi teegid pole saadaval.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Otsimise viis</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Riba väli filtreerib nime järgi ainult praeguses kaustas. Eraldi otsinguks kasutage käsku Otsi faile (Ctrl+F).</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Kasuta Windows Searchi indeksit</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Rakendus ei kasuta ei Windows Searchi ega Windowsi indekseerijat.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Failide otsimisel (ilma indeksita)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Otsi ka alamkaustadest</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Kaasa peidetud failid ja kaustad</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Otsi tihendatud failide seest (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Otsing ei loe tihendatud failide sisu.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Otsi Cortana ja OneDrive'iga</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Otsing ei kasuta Cortanat, OneDrive'i ega pilvekonto teenuseid.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Ootel</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Sätteid ei õnnestunud salvestada. Muudatused kehtivad ainult sellele seansile; kontrollige konfiguratsioonikausta õigusi ja proovige uuesti Rakenda.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Ikooniteema:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Ikooniteema</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Läheb tagasi Fluent-teema juurde ja kustutab alla laaditud Windowsi ikoonid.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Eelistused</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Rakenduse eelistused</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Rakenduse käitumine, kuva, kasutajaliides, pisipildid, helitugevus ja muud täpsemad sätted.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Ava eelistused…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Avab eelistuste akna selle peal. Siin tehtud muudatused jäävad ootele, kuni vajutate Rakenda või OK.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Kuva hiljuti kasutatud failid</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Ava uued vahekaardid asukohas:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Ava uued vahekaardid asukohas</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Avaleht</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>See kaust</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Mida nupp +, Ctrl+T ja topeltklõps vahekaardiribal avavad: avaleht või praeguse vahekaardi kaust. Alt+Home avab alati avalehe.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Kasuta praegust vaadet kõigi kaustade jaoks ja unusta iga kausta jaoks meelde jäetud vaade ja sortimine. See ei kustuta salvestatud veerge.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Taastab vaikevaate ja unustab iga kausta jaoks meelde jäetud vaate ja sortimise.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Jäta iga kausta vaatesätted meelde</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Sees: igas kaustas valitud vaade (Ikoonid, Loend, Üksikasjad…) ja sortimine tulevad tagasi, kui kaust uuesti avatakse.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Uus kaust</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Uus tekstidokument</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Failikaust</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Jah</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ei</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Nimeta ümber</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Kui muudate failinime laiendit, ei pruugi fail enam kasutatav olla.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Kas soovite kindlasti seda muuta?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Kausta ümbernimetamine</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Faili ümbernimetamine</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Kas soovite nimetada „%1“ ümber nimeks „%2“?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Selles asukohas on juba sama nimega kaust.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Selles asukohas on juba sama nimega fail.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Kausta asendamise kinnitamine</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Selles sihtkohas on juba kaust nimega „%1“.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Kui mõnel failil on sama nimi, küsitakse, kas soovite need asendada.
+
+Kas soovite selle kausta ikkagi ühendada</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Loomise kuupäev: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>selle kaustaga?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Proovi uuesti</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Kaust on kasutusel</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Fail on kasutusel</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Toimingut ei saa lõpule viia, sest kaust või selles olev fail on avatud teises programmis.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Sulgege kaust või fail ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Toimingut ei saa lõpule viia, sest fail on avatud teises programmis.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Toimingut ei saa lõpule viia, sest fail on avatud rakenduses %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Sulgege fail ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tüüp: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Suurus: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Muutmise kuupäev: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Sihtkausta juurdepääs keelati</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Kausta juurdepääs keelati</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Faili juurdepääs keelati</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Selle toimingu tegemiseks on vaja luba</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Failinimi on liiga pikk.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Üksust ei leitud. Kontrollige üksuse asukohta ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Selle toimingu lõpuleviimiseks pole piisavalt kettaruumi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Toimingut ei õnnestunud lõpule viia.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Uus</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Failinimi ei tohi sisaldada ühtegi järgmistest märkidest:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Uus %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Kõiki üksusi ei nimetatud ümber (%1 / %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Ümbernimetamine ebaõnnestus: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>ja veel %1</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Ei proovitud: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Juba ümber nimetatud üksused säilitavad oma uued nimed.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Ülekandekiiruse graafik</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Peatatud</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Kiirus: arvutamine…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Kopeerimine</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Teisaldamine</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Linkide loomine sihtkohta</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Prügikasti teisaldamine</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Kustutamine</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Taastamine</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Atribuutide muutmine:</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Üksuste tuvastamine</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% valmis</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Rohkem üksikasju</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Peata</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Peata toiming</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Vähem üksikasju</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>teisalda prügikasti</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>kustuta</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Valmistumine toiminguks %1 asukohast %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 asukohast %3 asukohta %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 asukohast %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Nimi: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Järelejäänud aeg:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Järelejäänud üksusi: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Järelejäänud üksusi: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% valmis</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Tühistamine - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Peatatud - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Peatamine - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Peatamine…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Jätka</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Jätka toimingut</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Viga</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Toimingut ei õnnestunud lõpule viia.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Fail on kasutusel</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Toimingut ei saa lõpule viia, sest fail on avatud teises programmis.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Sulgege fail ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Vaja on luba</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Selle toimingu tegemiseks on vaja luba.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Kiirus: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Kiirus: %1 üksust/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Kiirus: %1 üksust/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 üksust</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 sekund</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 sekundit</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 minut</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 minutit</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 tund</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 tundi</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 ja %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Järelejäänud aeg: arvutamine…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Järelejäänud aeg: umbes %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Laadimine…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Rohkem kaustu pole loetletud (piir: %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Kausta ei õnnestunud avada</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Kaust ei vastanud (ajalõpp)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Avaleht</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>See arvuti</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Töölaud</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumendid</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Pildid</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muusika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videod</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Võrk</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Prügikast</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Asukohad</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Seadmed ja draivid</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Võrgukohad</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ava</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ava uuel &amp;vahekaardil</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ava uues &amp;aknas</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Eemalda kiirpääsust</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Kinnita &amp;kiirpääsu</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Katkesta ühendus</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Väljuta</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Atribuudid</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vaade</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Järjesta</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Kasvav</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Kahanev</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;Rühmita</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tüüp</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Puudub)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>Värs&amp;ka</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Kleebi</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Lisa võrgu&amp;koht</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>See kaust on tühi.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Teie otsingule ei vasta ükski üksus.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Eriti suured ikoonid</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Suured ikoonid</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Keskmise suurusega ikoonid</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Väikesed ikoonid</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Loend</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Üksikasjad</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Paanid</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Sisu</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nimi</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Kogusuurus</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Vaba ruum</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Nimi</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Muutmise kuupäev</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Loomise kuupäev</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Kustutamise kuupäev</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Suurus</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tüüp</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Omanik</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupp</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Kasvav</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Kahanev</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Kaustad enne</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Peidetud lõppu</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Tõstutundlik</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Üksikasjade paan</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Kausta kustutamine</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Faili kustutamine</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Kas soovite kindlasti selle kausta prügikasti teisaldada?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Kas soovite kindlasti selle faili prügikasti teisaldada?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Kas soovite kindlasti selle kausta jäädavalt kustutada?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Kas soovite kindlasti selle faili jäädavalt kustutada?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Loomise kuupäev: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Muutmise kuupäev: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tüüp: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Suurus: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Algne asukoht:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Mitme üksuse kustutamine</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Kas soovite kindlasti need %1 üksust prügikasti teisaldada?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Kas soovite kindlasti need %1 üksust jäädavalt kustutada?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Kas soovite kindlasti kõik prügikasti üksused jäädavalt kustutada?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Jah</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ei</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Ei õnnestunud kontrollida, kas selle kausta saab prügikasti teisaldada. Kas soovite selle kindlasti jäädavalt kustutada?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Ei õnnestunud kontrollida, kas selle faili saab prügikasti teisaldada. Kas soovite selle kindlasti jäädavalt kustutada?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Ei õnnestunud kontrollida, kas neid %1 üksust saab prügikasti teisaldada. Kas soovite need kindlasti jäädavalt kustutada?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Tühjenda prügikast</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>See kaust on prügikasti jaoks liiga suur.
+
+Kas soovite selle jäädavalt kustutada?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>See fail on prügikasti jaoks liiga suur.
+
+Kas soovite selle jäädavalt kustutada?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>ja veel %1</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Üksus muutus pärast teie vastust ja seda ei kustutatud:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Üksused muutusid pärast teie vastust ja neid ei kustutatud:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kustuta</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Töölaud</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumendid</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Pildid</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muusika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videod</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Salvestatud kohapeal</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Kõik failitüübid</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Pildid</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videod</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filtreeri</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filtreeri failitüübi järgi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Avaleht</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Hiljutised</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Lemmikud</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Jagatud</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Hiljutist tegevust ei saa kuvada</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Teie hiljutised failid kuvatakse siin.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Teie lemmikud kuvatakse siin.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Jagatud faile veel pole</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Teie otsingule ei vasta ükski üksus.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Failihaldur vajab luba, et siin teie hiljuti kasutatud faile kuvada.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Teie avatud failid kuvatakse siin kiireks juurdepääsuks.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Valige fail ja valige Lisa lemmikutesse, et sellele siit juurde pääseda.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Kui fail jagatakse teie kontoga, pääsete sellele siit kiiresti juurde.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Ava privaatsussätted kausta suvandites</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Kinnitatud</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Tee: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Ava faili asukoht</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Kuva selle faili rohkem toiminguid</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vaade</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Paanid</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Sisu</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Järjesta &amp;alusel</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Rühmita &amp;alusel</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Värskenda</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Kleebi</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ava</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ava uuel &amp;vahekaardil</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ava uues &amp;aknas</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Eemalda kiirpääsust</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Kinnita &amp;kiirpääsu</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Eemalda kiirpääsust</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopeeri &amp;teena</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopeeri</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Atribuudid</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Eemalda &amp;lemmikutest</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Lisa lemmikutesse</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Eemalda loendist</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Ava faili &amp;asukoht</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Kiirpääs</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nimi</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Juurdepääsu kuupäev</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Tegevus</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Kasuta Windowsi ikoone</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Ikoonide allalaadimine…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Ikoonide kontrollimine ja rakendamine…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Ikoonide allalaadimine… (%1 / %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Fluent-teema on endiselt kasutusel.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Windowsi ikoonid laaditakse nüüd internetist alla. Lugege see enne jätkamist läbi.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Ikoonid on Microsofti omand. Need EI kuulu selle tarkvara koosseisu ja seda ei levita ka tarkvara ise.
+• Need laaditakse alla kolmanda osapoole hoidlast (%1, versioon %2), mis ei deklareeri litsentsi ega ole seotud selle projekti ega Microsoftiga.
+• Kasutate neid omal vastutusel ja ainult isiklikuks otstarbeks. Kontrollige, et see on lubatud Microsofti tingimustega ja teie riigi seadusega.
+• Teie kohta ei saadeta midagi; alla laaditakse ainult ikoonifailid.
+• Võite igal ajal Fluent-teema juurde tagasi minna ja alla laaditud ikoonid kustutada.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Windowsi ikoonid laaditakse alla pärast teie kinnitust.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Eemalda alla laaditud ikoonid</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (vaikimisi)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Laadi alla ja kasuta</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Alla laaditud ikoonid ei läbinud kontrolli ja kustutati (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Eksinud «%» lõpus; sõna-sõnalise % jaoks kasutage %%.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 ei saa siin kasutada.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 laieneb mitmeks argumendiks ja peab olema eraldi argument.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Tundmatu kohahoidja %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Kohahoidjad (igaüks muutub eraldi argumentideks, mitte kunagi kesta tekstiks):
+  %f  esimese üksuse tee
+  %F  kõigi üksuste teed (üksi argumendis)
+  %n  esimese üksuse nimi
+  %N  kõigi üksuste nimed (üksi argumendis)
+      (argumendi alguses olev nimi antakse edasi kujul ./nimi, nii et seda ei loeta kunagi suvandiks, käsuks ega suvandifailiks)
+  %d  kuvatav kaust
+  %p  kaust, mis sisaldab esimest üksust
+  %u  esimese üksuse URL
+  %U  kõigi üksuste URL-id (üksi argumendis)
+  %%  sõna-sõnaline %
+Kausta tausta menüüs on „üksus“ kaust ise.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Tühi muster.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Muster on liiga pikk (maksimaalselt %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Juht- või nähtamatud märgid pole lubatud.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Mustris on liiga palju tärne (maksimaalselt %1): iga «*» korrutab nime sobitamise töömahtu.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Mustris on liiga palju küsimärke (maksimaalselt %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Mustris on liiga palju «[...]» klasse (maksimaalselt %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Sobimatu MIME-tüüp (näited: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Programm ei tohi olla tühi.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Programm sisaldab null-märki.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Programm sisaldab juht- või nähtamatut märki (näiteks teksti suuna märki), mis võib varjata, mida see teeb.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Kesta tekst on liiga pikk.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Programm on liiga pikk.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Programm peab olema absoluutne tee (/usr/bin/x) või ainult nimi (x, otsitakse PATH-ist): suhteline tee, nagu «%1», sõltuks praegusest kaustast.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Programm ei tohi sisaldada kohahoidjaid (tee ei muutu kunagi käivitatavaks failiks); sõna-sõnalise % jaoks kasutage %%.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Liiga palju argumente (maksimaalselt %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Argument %1 on liiga pikk.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Argument %1 sisaldab null-märki.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Argument %1 sisaldab juht- või nähtamatut märki (näiteks teksti suuna märki).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argument %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Sobimatu töökaust.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Töökaust: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Töökaust peab olema absoluutne tee (või algama %d või %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[terminalis] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Sobimatu identifikaator (kasutage tähti, numbreid ja . _ : -, kuni %1 märki).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Ainult alammenüüdel on alamüksused.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Identifikaator «%1» on reserveeritud standardüksusele.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Identifikaator «%1» on reserveeritud standarderaldajale.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Silt ei tohi olla tühi.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Silt on liiga pikk (maksimaalselt %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Juht- või nähtamatud märgid (sh teksti suuna märgid) pole sildis lubatud.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Silt «%1» on sama mis standardmenüü üksusel; valige mõni muu, et menüü kasutajaid mitte segadusse ajada.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Ikooni nimi on liiga pikk.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Kasutage teemaikooni nime (tähed, numbrid, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Tundmatu tüüp «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Tüüpi «%1» selles menüüs ei ole.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Liiga palju mustreid (maksimaalselt %1 loendi kohta).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Lubatud vahemikust väljas.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Miinimum on suurem kui maksimum.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Kirje ei kuvataks üheski menüüs (klassikaline/kaasaegne).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Alammenüüd on liiga sügavalt pesastatud (maksimaalselt %1 taset).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standardüksused võivad olla ainult menüü juurtasemel.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Versioon %1 pole praegune (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Tundmatu standardüksus «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Standardüksus «%1» kordub.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Korduv identifikaator «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Liiga palju kirjeid (maksimaalselt %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Kirje «%1» on keelatud (parandage see redaktoris): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Fail on liiga suur (%1 baiti; maksimaalselt %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Sobimatu JSON (positsioon %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Dokument peab olema JSON-objekt.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Versioon puudub: käsitletakse mustandina (versioon 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Peab olema mittenegatiivne täisarv.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Tulevane versioon (%1): rakenduse see versioon mõistab kuni versioonini %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Versiooni %1 dokument migreeriti versiooni %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Oodati väärtust «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Kohustuslik väli.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Peab olema objekt.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Tundmatu standardüksus «%1» ignoreeriti.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» on standardüksus ja viidi tagasi juurtasemele.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» kordus; koopiat ignoreeriti.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Identifikaator «%1» kordub või on sobimatu; uuendati.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Standardüksus «%1» puudus ja lisati tagasi vaikepositsioonile.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 standardüksust puudus ja need lisati tagasi vaikepositsioonile: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Ühtegi üksust pole valitud.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Üksuse nimi pole kehtiv UTF-8 ja seda ei saa käsule turvaliselt edasi anda.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Üksus pole kohalik fail (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Üksus pole kohalik fail (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Üksusel puudub URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Praegune kaust on teadmata (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Kausta nimi pole kehtiv UTF-8 ja seda ei saa käsule turvaliselt edasi anda.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Ühe üksuse nimi pole kehtiv UTF-8 ja seda ei saa käsule turvaliselt edasi anda.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Üks üksustest pole kohalik fail (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Ühel üksustest puudub URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Programm «%1» peab terminalis käivitamiseks olema absoluutne tee.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Terminaliemulaatorit pole seadistatud (Eelistused &gt; Täpsemad).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal saab käsu ainult ühe tekstina (-e), mis pole failinimedega turvaline. Valige mõni muu emulaator menüüs Eelistused &gt; Täpsemad (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» polnud järjestuses ja lisati lõppu.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Mõne kohandatud kirje filtrid nõuavad selle valiku jaoks liiga palju tööd; need peideti selles menüüs.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Lõpetatud, väljumiskood %1. Sulgemiseks vajutage Enter]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Tundmatu võti.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Kohustuslik väli.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Peab olema string.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Peab olema true või false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Peab olema täisarv vahemikus 0 kuni %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Peab olema stringide loend.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Loend on liiga pikk (maksimaalselt %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Peab olema objekt.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Tundmatu kontekst «%1» (kasutage classic või modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Käitub kestas: programmi teksti tõlgendab /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Liiga palju kirjeid (maksimaalselt %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Tundmatu tüüp «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Alammenüüd on liiga sügavalt pesastatud (maksimaalselt %1 taset).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Peab olema loend.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Kohanda kontekstimenüüd</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Hoiatused konfiguratsioonifaili kohta</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Kohandatav menüü</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Failid, kaustad ja draivid</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Kausta taust</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Teisalda &amp;üles</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Teisaldab kirje ühe koha võrra üles (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Teisalda &amp;alla</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Teisaldab kirje ühe koha võrra alla (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>Vähenda &amp;taanet</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Võtab kirje alammenüüst välja (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Taane</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Paneb kirje eelmise alammenüü sisse (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Lisa &amp;kirje</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Uus kirje käsuga (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Lisa &amp;alammenüü</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Uus alammenüü</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Lisa ala&amp;mkirje</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Uus kirje valitud alammenüü sees</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Lisa &amp;eraldaja</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Eraldusjoon</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Dubleeri</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Kohandatud kirje koopia (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>Ee&amp;malda</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Eemaldab kohandatud kirje (Delete). Standardüksusi ei saa eemaldada.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Võta tagasi</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Võtab viimase muudatuse tagasi (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>Tee &amp;uuesti</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Teeb tagasi võetud muudatuse uuesti (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Menüükirjed</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Kontekstimenüü kirjete loend. Tabaluku ikooniga üksused on standardsed ja neid saab ainult ümber järjestada.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Kirje</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tüüp</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Atribuudid ja eelvaade</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Atribuudid</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Eelvaade:</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fail</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Kaust</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Draiv</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Valitud üksuste arv</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Üks üksus</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Mitu üksust (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Menüü stiil</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klassikaline</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Kaasaegne</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Näidisnimi</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME-tüüp tuleb näidisnime laiendist.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Menüü:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Valik:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Stiil:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Näidis&amp;nimi:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Tulemuseks olev menüü</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Eelvaade kasutab sama mootorit nagu tegelik menüü ja näitab, mis sellist tüüpi üksuse puhul kuvatakse.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;Eelvaade</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Teade</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Taasta &amp;vaikimisi…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Läheb tagasi tehasemenüü juurde (küsib kinnitust)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Impordi…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Loeb JSON-faili. Näitab, mis imporditakse, ja küsib enne muutmist kinnitust.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;kspordi…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Salvestab menüü JSON-faili</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Rakenda</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>kaust</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Kohalik ketas</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>praegune kaust</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>naide.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Silt</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Kirje tekst. Kasutage &amp; kiirklahvi tähe ees.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Ikoon</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>nimi ikooniteemas (valikuline)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Lubatud (kuvatakse menüüs)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Silt:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Ikoon:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Käsk</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Programm</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>nt /usr/bin/convert või eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumendid, üks rea kohta</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>üks argument rea kohta, nt:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Iga rida on üks argument (ilma jutumärkideta, ilma kestata). Reavahetuse jaoks kasutage \n ja kurakaldkriipsu jaoks \\.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Kohahoidjad: %f %F fail(id) · %n %N nimi/nimed · %d kaust · %p üksuse kaust · %u %U URL(id) · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Töökaust</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>tühi = kuvatav kaust; absoluutne tee, %d või %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Käivita &amp;terminalis</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Oota lõpuni ja kuva tõrked</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Kui märge on eemaldatud, programm käivitatakse ja jäetakse (see ei blokeeri ja väljumisviga ei kuvata).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Käivita &amp;kestas (ohtlik)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Välja „Programm“ tekstist saab /bin/sh skript; argumendid saabuvad kujul $1, $2… (kasutage &quot;$@&quot;). Ärge koostage skripti sees käske %f abil.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Hoiatus: kestarežiimis tõlgendab programmi teksti /bin/sh. Failid saabuvad endiselt parameetritena ($1, $@), mitte kunagi teksti sees.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;gramm:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;umendid:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Töö&amp;kaust:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Kus see kuvatakse</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Ainult (nimed ja MIME-tüübid)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>nt *.png; *.jpg; image/*  (tühi = kõik)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Mustrid eraldatud märgiga ;. Nimed (*.png, aruanne*) või MIME-tüübid (image/*, text/plain). Mitme valitud üksuse puhul peavad kõik sobima.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Mitte kunagi (nimed ja MIME-tüübid)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>nt *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Kui mõni valitud üksus sobib ühe nende mustritega, kirjet ei kuvata.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Valitud üksuste miinimumarv</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>miinimumi pole</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Valitud üksuste maksimumarv</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>maksimumi pole</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Klassikaline menüü</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Kaasaegne menüü</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Tüübid:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>A&amp;inult:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>Mi&amp;tte kunagi:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>M&amp;iinimumarv üksusi:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Ma&amp;ksimumarv üksusi:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Menüü stiil:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Kirje probleemid</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Kas jätta rakendamata muudatused kõrvale?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standardüksused võivad olla ainult menüü juurtasemel.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Kirjet ei saa iseendasse teisaldada.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Alammenüüd on liiga sügavalt pesastatud (maksimaalselt %1 taset).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Uus kirje</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Uus alamkirje</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (koopia)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Standardüksusi ei saa eemaldada; neid saab ainult ümber järjestada.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Taasta vaikimisi</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Kas eemaldada kõik kohandatud kirjed ja minna kontekstimenüü tehasejärjestuse juurde? Muudatus jõustub alles pärast nuppu Rakenda ja seda saab enne seda tagasi võtta.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Vaikemenüü taastati (veel rakendamata).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Ei saa rakendada: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Rakendamine tühistati: menüüfaili muutis teine aken või programm pärast seda, kui see redaktor selle luges.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Konfiguratsiooni ei õnnestunud salvestada: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Rakendatud. Jõustub kõigis akendes järgmisest kontekstimenüüst alates.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Kontekstimenüü faili muutis teine aken või programm pärast selle redaktori avamist.
+
+Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Laadi failist uuesti (loobub minu muudatustest)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Kirjuta üle siinsega</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Laaditud failist uuesti: väljaspool seda redaktorit tehtud muudatused laaditi ja teie omad jäeti kõrvale.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Jah</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ei</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Eksportimine ebaõnnestus: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Eksporditud asukohta %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Menüü eksportimine</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Mida eksportida?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Kõik (standardsed + kohandatud)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Ainult kohandatud kirjed</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Kontekstimenüü eksportimine</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Kontekstimenüü (*.json);;Kõik failid (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Kontekstimenüü importimine</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Faili %1 ei õnnestunud lugeda: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: fail on liiga suur (maksimaalselt %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Import lükati tagasi</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Faili %1 ei imporditud: see ei läbinud valideerimist. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Vead tee järgi</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Import lükati tagasi: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Imporditud (kokku %1 kohandatud kirjet); veel rakendamata.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Standardmenüü üksus: seda saab ümber järjestada, kuid mitte eemaldada ega muuta.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  eraldaja  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Standarderaldaja: seda saab teisaldada või eemaldada.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Eemaldab kohandatud kirje (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Valige loendist kirje või kasutage käsku Lisa kirje.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» on kontekstimenüü standardüksus. Seda saab teisaldada (Teisalda üles, Teisalda alla, lohistamine), kuid mitte eemaldada, ümber nimetada ega muuta.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Eraldaja: joon kirjete rühmade vahel. Seda saab teisaldada, dubleerida või eemaldada.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>Enne rakendamist tuleb parandada %n probleem. Esimene: %1</numerusform><numerusform>Enne rakendamist tuleb parandada %n probleemi. Esimene: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>näide</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(muud süsteemiüksused)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Ava</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Ava uuel vahekaardil</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Ava uues aknas</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Kinnita kiirpääsu</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Muuda tekstiredaktoris</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Ava terminalis</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Ava rakendusega</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Paki kõik lahti…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Paki siia lahti</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Kopeeri teena</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Muud süsteemiüksused</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Saada</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Uus</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Lõika</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopeeri</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Kleebi</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Väljuta</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Taasta</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Loo otsetee</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kustuta</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Nimeta ümber</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Atribuudid</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Vaade</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Järjesta</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Rühmita</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Värskenda</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Vali kõik</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Kuva peidetud failid</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Lisa võrgukoht</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Sule</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Vaikimisi</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Eraldaja</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Programmi «%1» ei leitud PATH-ist (suhtelisi kirjeid, nagu «.» või tühje, ignoreeritakse).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Programm «%1» pole absoluutne tee; suhteline tee sõltuks töökaustast.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» ei ole olemas või ei ole käivitatav.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Standardkirjet «%1» polnud plaanis ja see pandi tagasi lõppu.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Kontekstimenüü: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Töökausta «%1» ei ole olemas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Käivitamine ebaõnnestus: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Käsk lõppes koodiga %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Käsk katkestati.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Kontekstimenüü importimine</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Fail: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>HOIATUS: see fail toob kaasa %n käsu. See jääb menüüsse ja töötab teie õigustega, kui selle käivitate. Praegu ei käivitata midagi, kuid importige faile ainult inimestelt, keda usaldate. Kontrollige allolevat loendit.</numerusform><numerusform>HOIATUS: see fail toob kaasa %n käsku. Need jäävad menüüsse ja töötavad teie õigustega, kui need käivitate. Praegu ei käivitata midagi, kuid importige faile ainult inimestelt, keda usaldate. Kontrollige allolevat loendit.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Imporditavad käsud</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Asukoht</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Kirje</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Käsk</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[MITTE-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[PIKK RIDA] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Iga käsk täielikult (midagi ei lühendata; esile tõstetud: mitte-ASCII märgid, reavahetused ja paojadad, pikad read):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Käsud täielikult</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Saan aru, et neid käske võidakse käivitada, ja soovin need importida</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Kuidas importida</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Ühenda</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Lisab faili kohandatud kirjed olemasolevatele. Standardüksuste järjekord jääb samaks.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Asenda</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Kasutab faili järjekorda ja kirjeid. Standardüksused jäävad menüüsse: need ei kao kunagi.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Impordi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 käsku, %2 alammenüüd, %3 oma eraldajat; %4 standardüksuse positsioon.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 käsku kasutab kesta.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Fail on sümbollink ja seda ei kasutata (ega muudeta); pange siia tavaline fail.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Faili ei õnnestunud lugeda: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Tee ei ole tavaline fail (kaust, toru või seade) ja seda ei kasutata.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Fail kuulub teisele kasutajale (uid %1) ja seda ei kasutata, isegi mitte administraatori poolt.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Faili saavad muuta teised kasutajad ja seda ei õnnestunud piirata (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Faili kausta saavad muuta teised kasutajad ja seda ei õnnestunud piirata.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Kontekstimenüü kohandamise faili ei saanud kasutada; kasutusel on vaikemenüü. Fail jäeti alles, et saaksite selle taastada: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Fail on liiga suur.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Tühi tee.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Konfiguratsioonikausta ei õnnestunud luua.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Konfiguratsioonifail on sümbollink; rakendamiseks eemaldage see või asendage tavalise failiga.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Konfiguratsioonifaili tee ei ole tavaline fail; rakendamiseks eemaldage see.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Praegust faili ei õnnestunud varukoopia jaoks lugeda: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Praeguse faili varukoopiat ei õnnestunud luua: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigeerimispaan</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Kinnitatud asukohad, See arvuti ja Võrk</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Avaleht</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Prügikast</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>See arvuti</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Võrk</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Töölaud</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumendid</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Pildid</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muusika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videod</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 üksust</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 üksus valitud</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 üksust valitud</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 vaba</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>Ahenda</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Laienda</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Ava uues &amp;protsessis</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ava uuel &amp;vahekaardil</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ava uues &amp;aknas</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Kinnita praegune kaust kiirpääsu</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Eemalda kiirpääsust</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Kinnita kiirpääsu</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Kinnita &amp;kiirpääsu</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;Eemalda kiirpääsust</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ava &amp;terminalis</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Ava siin Power&amp;Shelli aken</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Skanni Microsoft Defenderiga...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Lülita sisse BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>And&amp;a juurdepääs</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Taasta &amp;eelmised versioonid</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Kaasa teeki</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Kinnita &amp;menüüsse Start</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Kopeeri &amp;teena</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;Saada</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;Lõika</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopeeri</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Kustuta</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Nimeta &amp;ümber</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Uus</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Atribuudid</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Vorminda...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Väljuta</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Katkesta ühendus</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>Ha&amp;ldamine</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Ühenda &amp;võrgudraiv...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Katkesta võrgu&amp;draivi ühendus...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Lisa võrgu&amp;koht</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Tühjenda &amp;prügikast</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Taasta vaiketeegid</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Ära kuva navigeerimispaanil</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Kuva &amp;teegid</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Laienda &amp;kõik kaustad</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Laienda praeguse &amp;kaustani</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Kaust</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Haagi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Failihaldur</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows ei leia üksust „%1“. Kontrollige õigekirja ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Teil pole praegu luba sellele kaustale juurde pääseda.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Sellele kaustale püsiva juurdepääsu saamiseks klõpsake nuppu Jätka.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Jätka</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Võrguviga</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows ei pääse juurde asukohale %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Kontrollige nime õigekirja. Vastasel juhul võib teie võrgus olla probleem. Võrguprobleemide tuvastamiseks ja lahendamiseks klõpsake nuppu Diagnoosi.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Veakood: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Võrgunime ei leitud.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Võrgutee ei leitud.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnoosi</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Kaust on kasutusel</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Toimingut ei saa lõpule viia, sest kaust või selles olev fail on avatud teises programmis.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Sulgege kaust või fail ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Proovi uuesti</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Probleem USB-massmäluseadme väljastamisel</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>See seade on praegu kasutusel. Sulgege kõik programmid, aknad või muud vahekaardid, mis võivad seadet kasutada, ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Asukoht pole saadaval</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 pole juurdepääsetav.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows ei pääse juurde asukohale „%1“.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Kuva üksikasjad</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Peida üksikasjad</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Üksuse teavet ei õnnestunud lugeda.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Sümbollingil pole omi õigusi: avage sihtfaili atribuudid.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Kaustu ei käivitata programmidena. Kausta puhul on süsteemi käivitusõigus juurdepääs sellele (Muuda…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Programmina saab käivitada ainult tavafaile.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Selle üksuse failisüsteem on kirjutuskaitstud.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Õigusi saab muuta ainult omanik või administraator.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>see on sümbollink; õigus kuulub sihtfailile</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>see ei ole tavaline fail</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>failisüsteem võttis muudatuse vastu, kuid ei rakendanud käivitusõigust (tavaline vfat-, ntfs- ja mõne FUSE-failisüsteemi puhul, millel on kõigi failide jaoks üks fikseeritud režiim)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>õigust ei õnnestunud muuta: /proc pole haagitud (seda on vaja faili muutmiseks sümbollinke järgimata)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Failinimi ei tohi olla tühi ega sisaldada märki „/“.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Selles kaustas on juba üksus nimega „%1“.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Ümbernimetamine ebaõnnestus: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Jah</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ei</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Atribuudid</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopeeri</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Failikaust</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fail</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Failitüüp:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Avatakse rakendusega:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Suurus kettal:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Muudetud:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Avatud:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Loodud:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Atribuudid:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Sisaldab:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Sule</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 üksust</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 atribuudid</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Üldine</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Turve</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Üksikasjad</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Rakenda</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tüüp:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Muuda…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Asukoht:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Suurus:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Kirjutuskaitstud</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Peidetud</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Linuxis sõltub üksuse peitmine selle nimest (algab punktiga). Selle muutmiseks nimetage üksus ümber.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Kõik tüüpi %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Mitu tüüpi</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Kõik asukohas %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Mitu asukohta</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Arvutamine…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Atribuute saab muuta ainult kohalikel üksustel.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 fail</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 faili</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 kaust</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 kausta</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(rakendus puudub)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Käivitamine</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Luba faili käivitamine programmina</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Ükski valitud üksustest ei võimalda käivitamist programmina muuta.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Märgitud: omanik, grupp ja teised, kes saavad faili lugeda, saavad seda ka käivitada. Märkimata: keegi ei saa seda käivitada.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Üksustel on erinev olek: midagi ei muutu, enne kui märgite või eemaldate märke.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 üksust %2-st ei muudeta (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Valitud on mitu üksust: omaniku, grupi ja teiste õigusi muudetakse ühe üksuse kaupa. Allolev suvand kehtib kõigile valiku tavafailidele.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Objekti nimi:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Gruppide või kasutajate nimed:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Omanik)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Grupp)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Teised</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Muuda…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Õiguste muutmiseks klõpsake nuppu Muuda.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Õigused objektile
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Luba</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Keela</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Ülaltoodud õigused on failisüsteemi juurdepääsubitid (omanik, grupp ja teised). „Keela“ tähendab, et bitt pole seatud.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Lugemine</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Kirjutamine</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Juurdepääs kaustale (käivitamine)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Käivitamine</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Omanik</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupp</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Muuda õigusi</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Kas muuta „%1“ õigused väärtuselt %2 väärtusele %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Atribuut</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Väärtus</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Kirjeldus</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Pealkiri</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Teema</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Hinnang</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Sildid</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Kommentaarid</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Pilt</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Mõõtmed</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Laius</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Kõrgus</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Horisontaalne eraldusvõime</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Vertikaalne eraldusvõime</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bitisügavus</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nimi</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Üksuse tüüp</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Kausta tee</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Loomise kuupäev</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Muutmise kuupäev</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Juurdepääsu kuupäev</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Suurus</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Atribuudid</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Omanik</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Objekti %1 õigused</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Atribuutide rakendamine</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Üksuste loendamine…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Kui tühistate, jääb juba muudetu muudetuks: muudatusi ei võeta tagasi.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>Leiti %1 üksus</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>Leiti %1 üksust</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 / 1 üksus</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 / %2 üksust</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Kirjutuskaitstuks seadmine…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Kirjutuskaitse eemaldamine…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Toiming tühistati</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Atribuudid rakendati tõrgetega</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Atribuudid rakendati</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 üksus muudeti</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 üksust muudeti</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 tõrge</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 tõrget</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 üksusel oli see atribuut juba olemas.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 üksusel oli see atribuut juba olemas.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 sümbollink jäeti nii, nagu see on (linke ei järgita kunagi).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 sümbollinki jäeti nii, nagu need on (linke ei järgita kunagi).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 kausta ei sisenetud (teine haakepunkt või sügavamal kui %2 taset).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 kausta ei sisenetud (teine haakepunkt või sügavamal kui %2 taset).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Toiming tühistati. Juba töödeldud üksused jäävad muudetuks; muudatusi ei võeta tagasi.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Mõnda üksust ei õnnestunud muuta. Ülejäänud jäävad muudetuks; muudatusi ei võeta tagasi.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… ja veel %1, mida ei loetleta.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… ja veel %1, mida ei loetleta.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Tõrked:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Kaustad, kuhu ei sisenetud:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Tühistamine…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>teine haakepunkt (ei sisenetud)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>sügavamal kui %1 taset (ei sisenetud)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc pole haagitud (seda on vaja faili muutmiseks sümbollinke järgimata)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>failisüsteem võttis muudatuse vastu, kuid ei rakendanud seda (tavaline vfat-, ntfs- ja mõne FUSE-haakimise puhul)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>kausta ei õnnestunud avada: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>kausta ei õnnestunud lugeda: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>õigusi ei saa muuta (sümbollink)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Atribuudimuudatuste kinnitamine</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>sea kirjutuskaitstuks</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>eemalda kirjutuskaitse</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Olete otsustanud teha järgmised atribuudimuudatused:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Kas soovite selle muudatuse rakendada ainult sellele kaustale või ka kõigile alamkaustadele ja failidele?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Rakenda muudatused ainult sellele kaustale</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Rakenda muudatused sellele kaustale, alamkaustadele ja failidele</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Kopeeri siia</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Teisalda siia</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Loo siia &amp;otseteed</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;Loobu</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Sulge vahekaart</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Sulge muud vahekaardid</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Sulge paremal olevad vahekaardid</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Dubleeri vahekaart</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Ava rakendusega</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Üksikasjad</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Suured ikoonid</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Uus vahekaart</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Minimeeri</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Maksimeeri</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Sule</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Taasta</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>andmekaust</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Allalaadimine tühistati.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Internetti ei õnnestunud ühenduda. Kontrollige ühendust ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Allalaadimine võttis liiga kaua aega ja peatati.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Faili %1 pole hoidlas enam olemas. Hoidla kuulub kolmandale osapoolele ja seda võidi muuta või eemaldada.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Server vastas veaga (%1) faili %2 allalaadimisel.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Allalaadimise aadress pole lubatud loendis ja lükati tagasi.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Server üritas allalaadimist teisele aadressile ümber suunata. Turvalisuse huvides lükati see tagasi.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Fail %1 on lubatud piirist suurem ja lükati tagasi.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Fail %1 pole kehtiv ikoon (.ico) ja lükati tagasi.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Fail %1 ei vasta sellesse programmi kinnitatud kontrollile (sha256) ja lükati tagasi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Ikoone ei õnnestunud teie andmekausta kirjutada.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Selle programmi ikoonide loend on sobimatu.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Teisalda asukohta %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Kopeeri asukohta %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Loo link asukohta %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Te ei saa kausta „%1“ teisaldada ega kopeerida iseendasse ega ühte selle alamkaustadest.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Lohistamine</translation>
     </message>
 </context>
 </TS>

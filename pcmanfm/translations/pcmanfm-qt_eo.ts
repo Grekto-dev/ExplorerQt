@@ -877,7 +877,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation type="unfinished"></translation>
+        <translation>Kaŝitaj &amp;eroj</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1017,57 +1017,57 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Kreskanta</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Malkreskanta</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nomo</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation type="unfinished"></translation>
+        <translation>Dato de &amp;modifo</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation type="unfinished"></translation>
+        <translation>Dato de &amp;kreo</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo de &amp;forigo</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tipo</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Posedanto</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Grupo</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation type="unfinished"></translation>
+        <translation>Dosierujoj &amp;unue</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation type="unfinished"></translation>
+        <translation>Kaŝitaj &amp;laste</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1102,12 +1102,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Distingi usklecon</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Grando</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1182,12 +1182,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Bildetoj</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>Bildetoj</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1404,7 +1404,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Malfermi en &amp;Terminalo</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1481,6 +1481,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Montri</translation>
     </message>
 </context>
 <context>
@@ -1583,6 +1587,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>La elŝutitaj piktogramoj de Windows malsukcesis en la kontrolo kaj estis forigitaj. La etoso Fluent estas uzata.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Uzi piktogramojn de Windows</translation>
     </message>
 </context>
 <context>
@@ -1861,6 +1873,202 @@ are left clicked, even when it is not the default file manager.</source>
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Ne eblis krei la ZIP-dosieron</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>La programo zip ne troviĝis.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Elektu lokajn erojn el la sama dosierujo.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Unu el la elektitaj nomoj ne povas esti prezentita en la loka procezo.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Ero jam ekzistas ĉe %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Ne eblis krei provizoran dosieron en %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>La programo zip finiĝis sen krei la dosieron.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Ne eblis skribi %1 sen anstataŭigi ekzistantan eron.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Serĉi %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Movi al Rubujo</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Forigi</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Reen</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Antaŭen</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Supren unu nivelon</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Aktualigi</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>ĉi tiu dosierujo</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filtri dosierojn en ĉi tiu dosierujo</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Loka filtrilo laŭ nomo en ĉi tiu dosierujo. Por rekursia serĉo, uzu Serĉi dosierojn en la altnivela menuo.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nova</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Eltondi</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopii</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Alglui</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Alinomi</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Kunhavigi</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Kunhavigi (ne disponebla en ĉi tiu versio)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Ordigi</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Vido</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Altnivela menuo</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Densigi al ZIP-dosiero</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Alpingli al Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Aldoni al plej ŝatataj</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Dosieraj plej ŝatataj ankoraŭ ne disponeblas.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Kopii vojon</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Elekti ĉion</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Elekti nenion</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Inversigi elekton</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ecoj</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opcioj</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaloj</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Montri aŭ kaŝi la detalan panelon.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adresbreto</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ege grandaj piktogramoj</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Grandaj piktogramoj</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Mezgrandaj piktogramoj</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Malgrandaj piktogramoj</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Listo</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Kaheloj</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Enhavo</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Vidi pli</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1893,6 +2101,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Aŭtomata surmetado kaj aŭtomata lanĉo de aŭdvidaĵoj restas respondeco de la sistemo, ne de ĉi tiu aplikaĵo.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Uzi “Jes” kiel implicitan butonon en forigaj konfirmoj</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Malŝaltita (la sekura implicito): la komenca fokuso kaj la klavo Enter estas sur “Ne”. Ŝaltita: ili estas sur “Jes”, kiel en Windows. Esc, la X kaj Alt+F4 ĉiam respondas “Ne”.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Piktograma etoso:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hejmo</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Ĉi tiu dosierujo</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Kion malfermas la butono +, Ctrl+T kaj duobla alklako sur la langetstrio: la paĝon Hejmo aŭ la dosierujon de la nuna langeto. Alt+Home ĉiam malfermas Hejmon.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Malfermi novajn langetojn en:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Etoso:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Uzi sisteman agordon</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Hela</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Malhela</translation>
     </message>
 </context>
 <context>
@@ -1968,6 +2224,14 @@ They might be useful if those folders are created again.</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ĉi tiu komputilo</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hejmo</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1987,18 +2251,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation type="unfinished"></translation>
+        <translation>Malfermi en nova lange&amp;to</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation type="unfinished"></translation>
+        <translation>Malfermi en nova &amp;fenestro</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Malfermi en Termina&amp;lo</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2592,6 +2856,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Radiko de la dosiersistemo</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ĉi tiu komputilo</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Vakigi</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Vakigi filtrilon</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Eltondi</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopii</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Alinomi</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Forigi</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Kaŝitaj patraj dosierujoj</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Rulumi al la fino de la vojo</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Krei ŝparvojon</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Ne eblis krei la ŝparvojon al: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Labortablo (krei ŝparvojon)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentoj</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Densigita dosierujo</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Ŝparvojo</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Malfermi</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Malfermi &amp;per</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Malfermi en nova lange&amp;to</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Malfermi en nova &amp;fenestro</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Malfermi en Termina&amp;lo</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Ĉerpi ĉ&amp;ion…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Ĉerpi ĉi &amp;tie</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;Eltondi</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Kopii</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Alglui</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Forigi</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Restaŭri</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>&amp;Alinomi</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Ecoj</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Nova</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Depingli de Rapida aliro</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Alpingli al &amp;Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>&amp;Redakti en tekstredaktilo</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Malfermiĝas en la implicita tekstredaktilo: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopii kiel &amp;vojon</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;Sendi al</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Krei &amp;ŝparvojon</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Ordigi laŭ</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Montri kaŝitajn dosierojn kaj dosier&amp;ujojn</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Elekti &amp;ĉion</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vido</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Aktualigi</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Ŝparvojo</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Dosiero</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1-dosiero</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Elektu unusolan dosieron por ricevi pliajn informojn kaj kunhavigi ĝian nuban enhavon.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 eroj</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 eroj elektitaj</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Rubujo</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Reto</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Loko de la dosiero</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Dato de modifo</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Dosierujo</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Grando</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Uzata spaco</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Libera spaco</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Tuta grando</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Dosiersistemo</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Kunhavigi</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaloj</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ecoj</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Kunhavigi (ne disponebla en ĉi tiu versio)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensioj</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>jes</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>ne</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Ero: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[ŜELO] la kampo «Programo» estas ŝela skripto (/bin/sh -c): ĝi estas interpretata, ne nur funkciigata.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[ŜELO] «%1» ricevas enkorpigitan kodon (-c, -e...) kaj interpretas ĝin kiel skripton.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Ŝela skripto:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Programo: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumentoj (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ argumento %1 havas %2 signojn (longa linio): montrata plene sube</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Laborujo: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(la montrata dosierujo)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+En terminalo: %1   Atendi finon: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Aperas por: %1 · menuoj: %2%3 · elekto: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>ĉiuj tipoj</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klasika</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, moderna</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>moderna</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Nur por: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Neniam por: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Ekvivalenta komandlinio: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hejmo</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt estas sendependa projekto, sen aligiteco al, nek subteno aŭ aprobo de, Microsoft. “Windows” kaj “Explorer” estas varmarkoj de Microsoft Corporation, menciitaj ĉi tie nur por diri kian aspekton ĉi tiu programo imitas.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Ĝi ne registras sin kiel la implicitan dosierujan traktilon, ne instalas servojn kaj ne ekfunkcias kun via seanco.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Versio</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (uzata)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Projekta paĝo</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Originala projekto</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Biblioteko</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Piktogramoj de Windows</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>La piktogramoj de Windows ne estas parto de ExplorerQt kaj ne troviĝas en iu pakaĵo. La etoso “Windows” en la Agordoj elŝutas ilin nur al via komputilo kaj nur post avizo, kiun vi akceptas (ĉirkaŭ 40 dosieroj .ico el deponejo de triaparta). En tiu etoso, ĉio kio ne estis elŝutita estas desegnita per la propraj piktogramoj de la projekto, faritaj mane sen kopii ion ajn el Windows; la implicita etoso uzas nur la piktogramojn Fluent.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>De kie venas ĉi tiu kodo</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt estas derivaĵo (fork) de PCManFM-Qt %1, la dosieradministrilo de la projekto LXQt, kaj uzas libfm-qt kiel bibliotekon. PCManFM-Qt estis kreita de Hong Jen Yee (PCMan) kaj estas prizorgata de la teamo de LXQt, kun kodo de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa kaj multaj aliaj homoj: la git-historio ĝis la bazo registras %2 apartajn aŭtorajn nomojn (vidu ankaŭ la dosieron AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Kiom multe ŝanĝiĝis (mezurite)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>En la aplika kodo (la dosieroj .cpp, .h kaj .ui de pcmanfm/; ilo tools/origin_stats.py, git blame -w -M -C, mezurite ĉe commit %1 kun commit %2 de PCManFM-Qt %3 kiel bazo): hodiaŭ tio estas %4 linioj en %5 dosieroj. %6 % el ili estas novaj kaj %7 % ankoraŭ venas de PCManFM-Qt. Vidite de la alia flanko, %8 % el la %9 linioj, kiujn PCManFM-Qt havis ĉe la bazo, ankoraŭ estas en la kodo.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>En tio, kio efektive estas kompilata (%1 dosieroj, %2 linioj), %3 % de la linioj estas novaj. Estas %4 novaj dosieroj, %5 dosieroj de PCManFM-Qt reskribitaj pli ol duone, %6 forigitaj kaj %7 netuŝitaj. Estas ankaŭ %8 testaj dosieroj (%9 linioj) kaj %10 CTest-eroj; PCManFM-Qt ne havis aŭtomatajn testojn.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Mallonge: ExplorerQt aldonis multe pli da kodo ol ĝi reskribis. La metodo kaj la precizaj nombroj estas en docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 aŭ pli nova, versio 2.4.0) estas uzata kiel biblioteko, konstruita kun %1 lokaj flikaĵoj (+%2 −%3 linioj):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: nedeviga progresa fenestro, por ke ExplorerQt povu montri sian propran kopian fenestron.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: kunlabora paŭzo dum kopiado de loka dosiero.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: datuma sekureco en dosieraj operacioj (kopiado per provizora dosiero, nenio forigita kio ne estas nia, eraroj montrataj).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: la flanka panelo ne plu frostiĝas ĉe ekfunkciigo kiam la Rubujo ne respondas.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: la datumaj dosieroj de la biblioteko troviĝas ekde la dosiero .so mem, do la pakaĵo povas esti movita.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Ankaŭ uzataj</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) estas la bazo de la interfaco. La implicita etoso uzas la Fluent System Icons (MIT, Copyright Microsoft) kaj la programo enkorpigas la tiparon Selawik (SIL OFL 1.1, Microsoft). Paĝoj: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Originala projekto:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Biblioteko:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt estas libera programaro: vi povas redistribui ĝin kaj modifi ĝin laŭ la kondiĉoj de la Ĝenerala Publika Licenco de GNU (GPL) publikigita de la Free Software Foundation, versio 2 aŭ, laŭ via elekto, ajna pli nova versio (GPL-2.0-or-later), kiel PCManFM-Qt. La teksto estas en la dosiero LICENSE kaj ĉe %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Ĉi tiu programo estas distribuata kun la espero ke ĝi estos utila, sed SEN IA GARANTIO; eĉ sen la implicita garantio de KOMERCEBLECO aŭ TAŬGECO POR APARTA CELO.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Komponantoj</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>baza kodo</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>biblioteko, kun lokaj flikaĵoj</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>biblioteko, dinamike ligita</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>piktogramoj de la implicita etoso</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>enkorpigita tiparo</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>venas kun la Qt de la pakaĵo</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>La plenaj tekstoj kaj la avizoj de triapartaj estas en THIRD_PARTY_NOTICES.md (en la pakaĵo, sub /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Varmarkoj</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe kaj Fluent estas varmarkoj aŭ nomoj de Microsoft Corporation kaj apartenas al ĝi. ExplorerQt estas sendependa kaj ne havas aligitecon al Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Pri ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Piktogramo de ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Versio %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Versio %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Denaska dosieradministrilo por Linukso kun la interfaco de la Dosieresplorilo de Windows 11, konstruita per Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Pri</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Origino kaj dankoj</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Licencoj</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Aplikaĵoj</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Neniu instalita aplikaĵo deklaras subtenon por ĉi tiu dosiertipo.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Montri pliajn aplikaĵojn</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Elekti aplikaĵon en ĉi tiu komputilo</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Ĉiam</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Agordi kiel implicitan</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Nur unufoje</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Elektu implicitan aplikaĵon por ĉi tiu dosiertipo</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Elektu implicitan aplikaĵon por %1-dosieroj</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Elektu aplikaĵon por malfermi ĉi tiujn dosierojn</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Elektu aplikaĵon por malfermi ĉi tiun dosieron</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Elektu aplikaĵon por malfermi ĉi tiun %1-dosieron</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Elekti aplikaĵon</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Ne eblis agordi la implicitan aplikaĵon.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Elektu implicitan aplikaĵon por %1-dosieroj</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Ĉi tiu dosiero estas de ĝenerala tipo (%1): elekti implicitan aplikaĵon ŝanĝus la aplikaĵon de ĉiu dosiero de tiu tipo. Uzu “Nur unufoje”.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Validas por ĉiuj dosieroj de la tipo %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Loka disko</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Demetebla disko</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>KD-diskingo</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Reta diskingo</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Malkonektita reta diskingo</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 libera el %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Dosiersistemo</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>La diskingo ne plu disponeblas.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Anstataŭigi aŭ preterlasi dosierojn</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>La celloko jam havas dosieron nomatan “%1”</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Anstataŭigi la dosieron en la celloko</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Preterlasi ĉi tiun dosieron</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Kompari informojn pri ambaŭ dosieroj</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Estas almenaŭ %1 dosiero kun la sama nomo</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Estas almenaŭ %1 dosieroj kun la samaj nomoj</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>La celloko havas %1 dosieron kun la sama nomo</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>La celloko havas %1 dosierojn kun la samaj nomoj</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Anstataŭigi la dosierojn en la celloko</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Preterlasi ĉi tiujn dosierojn</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Lasu min decidi por ĉiu dosiero</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipo: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Grando: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dato de modifo: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Reprovi</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Preterlasi</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Malpli da detaloj</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 fontaj dosierujoj</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 celaj dosierujoj</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 dosierkonflikto</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>%1 dosierkonfliktoj entute</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Kiujn dosierojn vi volas konservi?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Se vi elektas ambaŭ versiojn, nombro estos aldonita al la nomo de la kopiita dosiero.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Dosieroj el</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Dosieroj jam en</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Dosieroj el %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Dosieroj jam en %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Listo de dosierkonfliktoj</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Preterlasi %1 dosierojn kun la sama dato kaj grando</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Daŭrigi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Dato de kreo: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Malplena dosierujo</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Tipo de ero: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipo: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Dimensioj: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Grando: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dato de modifo: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Dosierujoj: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Dosieroj: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Fermi</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Dosierujaj opcioj</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Ĝenerala</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Vido</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Serĉo</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Apliki</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Restarigi implicitojn</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Malfermi la Dosieresplorilon je:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Malfermi la Dosieresplorilon je</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Hejma dosierujo</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>La paĝoj Hejmo kaj Ĉi tiu komputilo de Windows ne estas ekfunkciigaj opcioj en ĉi tiu aplikaĵo.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Foliumi dosierujojn</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Malfermi ĉiun dosierujon en la sama fenestro</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Malfermi ĉiun dosierujon en sia propra fenestro</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Kiam oni malfermas dosierujan eron en la listo. La adresbreto, la flankstango, Malfermi en nova langeto kaj la ero Malfermi de la kuntekstmenuo ne sekvas ĉi tiun opcion.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Alklaki erojn jene</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Unuopa alklako por malfermi eron</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>La prokrasto por elekti per ŝvebo estas agordita en la Agordoj.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Substreki piktogramajn titolojn kiam mi montras ilin</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Elekti per ŝvebo eblas agordi, sed substreki titolojn ne estas subtenata.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Duobla alklako por malfermi eron</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Privateco</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Montri ofte uzatajn dosierujojn</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Montri rekomendojn bazitajn sur konto</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Rekomendoj de OneDrive kaj de Microsoft-konto ne disponeblas.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Vakigi lastatempajn dosierojn kaj serĉojn</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Vakigi</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Vakigas la lastatempajn dosierojn kaj serĉojn de la aplikaĵo. La vakigo estas konfirmata kiam vi alklakas Apliki aŭ Bone; ĝi ne efikas sur la sisteman historion.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Montri nombron de eroj kaj liberan spacon en la statusbreto</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Montras, centre en la statusbreto, la nombron de eroj en la dosierujo kaj la liberan spacon de la diskingo, sur kiu ĝi troviĝas (ekzemple, “9 eroj, 52,5 GB liberaj”). Kiam malmarkita, la breto montras nur la nombron de eroj, maldekstre. Virtualaj dosierujoj, kiel Ĉi tiu komputilo, ne montras liberan spacon.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Uzi klasikajn kuntekstmenuojn
+(stilo de Windows 10)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Personecigi…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Personecigi kuntekstmenuon…
+Rearanĝi, aldoni erojn kaj subĉerojn per viaj propraj komandoj, eksporti kaj importi.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Personecigi kuntekstmenuon</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Malfermas la klasikan menuon rekte per dekstra alklako, anstataŭ la menuo de Windows 11. Validas por ĉiuj malfermitaj fenestroj.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Dosierujaj vidoj</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Apliki al dosierujoj</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Remeti dosierujojn</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Altnivelaj agordoj:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Dosieroj kaj dosierujoj</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Montri ĉifritajn aŭ densigitajn NTFS-dosierojn kolore</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>La opcio dependas de la integriĝo kun Windows NTFS.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Montri sciigojn de sinkroniga provizanto</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive kaj aliaj nubaj provizantoj de Windows ne estas integritaj.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Kaŝi protektitajn dosierojn de la operaciumo</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>La protekto de sistemaj dosieroj de Windows ne estas agordita ĉi tie.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Kaŝitaj dosieroj kaj dosierujoj</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Montri kaŝitajn dosierojn kaj dosierujojn</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Ne montri kaŝitajn dosierojn kaj dosierujojn</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Agordas la implicitan por dosierujoj sen propra vido.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Ĉiam montri piktogramojn, neniam bildetojn</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Restarigi antaŭajn dosierujajn fenestrojn ĉe ensaluto</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>La aplikaĵo ne regas la ensaluton; remalfermi siajn proprajn langetojn estas opcio en la Agordoj.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Montri bibliotekojn de Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Bibliotekoj de Windows ne disponeblas.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Kiel serĉi</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>La skatolo en la breto filtras laŭ nomo nur en la nuna dosierujo. Uzu Serĉi dosierojn (Ctrl+F) por aparta serĉo.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Uzi la serĉan indekson de Windows</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>La aplikaĵo uzas nek Windows Search nek la indeksilon de Windows.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Dum serĉado de dosieroj (sen indekso)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Serĉi ankaŭ subdosierujojn</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Inkluzivi kaŝitajn dosierojn kaj dosierujojn</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Serĉi ene de densigitaj dosieroj (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>La serĉo ne legas ene de densigitaj dosieroj.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Serĉi per Cortana kaj OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>La serĉo uzas nek Cortana, nek OneDrive, nek servojn de nuba konto.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Atendanta</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Ne eblis konservi la agordojn. La ŝanĝoj validas nur por ĉi tiu seanco; kontrolu la permesojn de la agorda dosierujo kaj reprovu Apliki.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Piktograma etoso:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Piktograma etoso</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Revenas al la etoso Fluent kaj forigas la elŝutitajn piktogramojn de Windows.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Agordoj</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Agordoj de la aplikaĵo</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Konduto, montrado, uzantinterfaco, bildetoj, volumo kaj aliaj altnivelaj agordoj de la aplikaĵo.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Malfermi Agordojn…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Malfermas la fenestron Agordoj super ĉi tiu. Ŝanĝoj faritaj ĉi tie restas atendantaj ĝis Apliki aŭ Bone.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Montri lastatempe uzitajn dosierojn</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Malfermi novajn langetojn en:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Malfermi novajn langetojn en</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hejmo</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Ĉi tiu dosierujo</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Kion malfermas la butono +, Ctrl+T kaj duobla alklako sur la langetstrio: la paĝon Hejmo aŭ la dosierujon de la nuna langeto. Alt+Home ĉiam malfermas Hejmon.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Uzi la nunan vidon por ĉiuj dosierujoj kaj forgesi la vidon kaj ordigon memoritajn por ĉiu. Ĝi ne forigas la konservitajn kolumnojn.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Restarigas la implicitan vidon kaj forgesas la vidon kaj ordigon memoritajn por ĉiu dosierujo.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Memori la vidajn agordojn de ĉiu dosierujo</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Ŝaltita: la vido (Piktogramoj, Listo, Detaloj…) kaj la ordigo elektitaj en ĉiu dosierujo revenas kiam ĝi estas remalfermita.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Nova dosierujo</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Nova tekstdokumento</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Dosierujo</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Jes</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Alinomi</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Se vi ŝanĝas dosiernoman finaĵon, la dosiero povus fariĝi neuzebla.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Ĉu vi certas ke vi volas ŝanĝi ĝin?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Alinomi dosierujon</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Alinomi dosieron</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Ĉu vi volas alinomi “%1” al “%2”?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Jam ekzistas dosierujo kun la sama nomo en ĉi tiu loko.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Jam ekzistas dosiero kun la sama nomo en ĉi tiu loko.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Konfirmi anstataŭigon de dosierujo</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Ĉi tiu celloko jam enhavas dosierujon nomatan '%1'.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Se iuj dosieroj havas la samajn nomojn, oni demandos ĉu vi volas anstataŭigi ilin.
+
+Ĉu vi tamen volas kunfandi ĉi tiun dosierujon</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Dato de kreo: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>kun ĉi tiu?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Reprovi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Dosierujo en uzo</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Dosiero en uzo</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>La ago ne povas esti finita ĉar la dosierujo aŭ dosiero en ĝi estas malfermita en alia programo.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Fermu la dosierujon aŭ dosieron kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>La ago ne povas esti finita ĉar la dosiero estas malfermita en alia programo.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>La ago ne povas esti finita ĉar la dosiero estas malfermita en %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Fermu la dosieron kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipo: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Grando: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dato de modifo: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Aliro al cela dosierujo rifuzita</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Aliro al dosierujo rifuzita</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Aliro al dosiero rifuzita</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Vi bezonas permeson por fari ĉi tiun agon</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>La dosiernomo estas tro longa.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>La ero ne troviĝis. Kontrolu la lokon de la ero kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Ne estas sufiĉe da diskospaco por fini ĉi tiun operacion.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>La operacio ne povis esti finita.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nova</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Dosiernomo ne povas enhavi iun el la sekvaj signoj:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Nova %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Ne ĉiuj eroj estis alinomitaj (%1 el %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Ne eblis alinomi: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>kaj %1 pliaj</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Ne provite: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Eroj jam alinomitaj konservas siajn novajn nomojn.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Grafikaĵo de transiga rapideco</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Paŭzita</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Rapideco: kalkulado…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Kopiado</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Movado</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Kreado de ligiloj al</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Rubujigo</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Forigado</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Restaŭrado</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Ŝanĝado de atributoj de</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Malkovrado de eroj</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% finite</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Pliaj detaloj</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Paŭzi</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Paŭzi la operacion</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Malpli da detaloj</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>rubujigi</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>forigi</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Preparado por %1 el %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 el %3 al %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 el %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Nomo: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Resta tempo:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Restantaj eroj: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Restantaj eroj: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% finite</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Nuligado - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Paŭzita - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Paŭzado - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Paŭzado…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Daŭrigi</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Daŭrigi la operacion</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Eraro</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>La operacio ne povis esti finita.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Dosiero en uzo</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>La ago ne povas esti finita ĉar la dosiero estas malfermita en alia programo.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Fermu la dosieron kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Permeso bezonata</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Vi bezonas permeson por fari ĉi tiun agon.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Rapideco: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Rapideco: %1 ero/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Rapideco: %1 eroj/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 eroj</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 sekundo</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 sekundoj</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 minuto</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 minutoj</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 horo</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 horoj</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 kaj %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Resta tempo: Kalkulado…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Resta tempo: Ĉirkaŭ %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Ŝargado…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Pliaj dosierujoj ne listigitaj (limo de %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Ne eblis malfermi la dosierujon</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>La dosierujo ne respondis (tempolimo)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hejmo</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ĉi tiu komputilo</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Labortablo</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentoj</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Bildoj</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muziko</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoj</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Reto</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Rubujo</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Lokoj</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Aparatoj kaj diskingoj</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Retaj lokoj</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Malfermi</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Malfermi en nova &amp;langeto</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Malfermi en nova &amp;fenestro</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Depingli de Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Alpingli al &amp;Rapida aliro</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Malkonekti</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Elĵeti</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Ecoj</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vido</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Ordigi laŭ</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Kreskanta</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Malkreskanta</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;Grupigi laŭ</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Nenio)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;Aktualigi</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Alglui</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Aldoni &amp;retan lokon</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Ĉi tiu dosierujo estas malplena.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Neniu ero kongruas kun via serĉo.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Ege grandaj piktogramoj</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Grandaj piktogramoj</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Mezgrandaj piktogramoj</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Malgrandaj piktogramoj</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Listo</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaloj</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Kaheloj</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Enhavo</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nomo</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Tuta grando</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Libera spaco</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Nomo</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Dato de modifo</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Dato de kreo</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Dato de forigo</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Grando</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Posedanto</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupo</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Kreskanta</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Malkreskanta</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Dosierujoj unue</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Kaŝitaj laste</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Distingi usklecon</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Detala panelo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Forigi dosierujon</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Forigi dosieron</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Ĉu vi certas ke vi volas movi ĉi tiun dosierujon al la Rubujo?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Ĉu vi certas ke vi volas movi ĉi tiun dosieron al la Rubujo?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Ĉu vi certas ke vi volas porĉiame forigi ĉi tiun dosierujon?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Ĉu vi certas ke vi volas porĉiame forigi ĉi tiun dosieron?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Dato de kreo: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dato de modifo: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipo: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Grando: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Originala loko:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Forigi plurajn erojn</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Ĉu vi certas ke vi volas movi ĉi tiujn %1 erojn al la Rubujo?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Ĉu vi certas ke vi volas porĉiame forigi ĉi tiujn %1 erojn?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Ĉu vi certas ke vi volas porĉiame forigi ĉiujn erojn en la Rubujo?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Jes</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Ne eblis kontroli ĉu ĉi tiu dosierujo povas esti movita al la Rubujo. Ĉu vi certas ke vi volas porĉiame forigi ĝin?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Ne eblis kontroli ĉu ĉi tiu dosiero povas esti movita al la Rubujo. Ĉu vi certas ke vi volas porĉiame forigi ĝin?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Ne eblis kontroli ĉu ĉi tiuj %1 eroj povas esti movitaj al la Rubujo. Ĉu vi certas ke vi volas porĉiame forigi ilin?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Malplenigi la Rubujon</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Ĉi tiu dosierujo estas tro granda por la Rubujo.
+
+Ĉu vi volas porĉiame forigi ĝin?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Ĉi tiu dosiero estas tro granda por la Rubujo.
+
+Ĉu vi volas porĉiame forigi ĝin?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>kaj %1 pliaj</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>La ero ŝanĝiĝis post via respondo kaj ne estis forigita:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>La eroj ŝanĝiĝis post via respondo kaj ne estis forigitaj:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Forigi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Labortablo</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentoj</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Bildoj</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muziko</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoj</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Konservita loke</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Ĉiuj dosiertipoj</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Bildoj</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoj</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filtri</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filtri laŭ dosiertipo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Hejmo</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Lastatempaj</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Plej ŝatataj</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Kunhavigitaj</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Ne eblas montri lastatempan agadon</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Viaj lastatempaj dosieroj aperos ĉi tie.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Viaj plej ŝatataj aperos ĉi tie.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Ankoraŭ neniu kunhavigita dosiero</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Neniu ero kongruas kun via serĉo.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>La Dosieresplorilo bezonas permeson por montri ĉi tie viajn lastatempe uzitajn dosierojn.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Dosieroj, kiujn vi malfermas, aperos ĉi tie por rapida aliro.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Elektu dosieron kaj elektu Aldoni al plej ŝatataj por aliri ĝin ĉi tie.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Kiam dosiero estas kunhavigita kun via konto, vi povos rapide aliri ĝin ĉi tie.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Malfermi privatecajn agordojn en Dosierujaj opcioj</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Alpinglita</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Vojo: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Malfermi la lokon de la dosiero</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Vidi pliajn agojn por ĉi tiu dosiero</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Vido</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Kaheloj</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Enhavo</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Ordigi &amp;laŭ</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Grupigi &amp;laŭ</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Aktualigi</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Alglui</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Malfermi</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Malfermi en nova &amp;langeto</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Malfermi en nova &amp;fenestro</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Depingli de Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Alpingli al &amp;Rapida aliro</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Forigi el Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopii kiel &amp;vojon</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopii</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Ecoj</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Forigi el &amp;plej ŝatataj</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Aldoni al plej ŝatataj</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Forigi el la listo</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Malfermi &amp;lokon de dosiero</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nomo</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Dato de aliro</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Agado</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Uzi piktogramojn de Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Elŝutado de la piktogramoj…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Kontrolado kaj apliko de la piktogramoj…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Elŝutado de la piktogramoj… (%1 el %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>La etoso Fluent ankoraŭ estas uzata.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>La piktogramoj de Windows nun estos elŝutitaj de la interreto. Legu ĉi tion antaŭ ol daŭrigi.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• La piktogramoj estas posedaĵo de Microsoft. Ili NE estas parto de ĉi tiu programaro kaj ne estas distribuataj de ĝi.
+• Ili estos elŝutitaj el triaparta deponejo (%1, versio %2), kiu deklaras neniun permesilon kaj ne estas aligita al ĉi tiu projekto nek al Microsoft.
+• Vi uzas ilin je via propra risko kaj nur por persona uzo. Kontrolu ke tio estas permesata de la kondiĉoj de Microsoft kaj de la leĝo de via lando.
+• Nenio pri vi estas sendata; nur la piktogramaj dosieroj estas elŝutataj.
+• Vi povas reiri al la etoso Fluent kaj forigi la elŝutitajn piktogramojn kiam ajn.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>La piktogramoj de Windows estas elŝutataj post via konfirmo.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Forigi elŝutitajn piktogramojn</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (implicita)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Elŝuti kaj uzi</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>La elŝutitaj piktogramoj malsukcesis en la kontrolo kaj estis forigitaj (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Soleca «%» ĉe la fino; uzu %% por laŭvorta %.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 ne povas esti uzata ĉi tie.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 ekspansiiĝas al pluraj argumentoj kaj devas esti argumento sola.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Nekonata anstataŭilo %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Anstataŭiloj (ĉiu fariĝas apartaj argumentoj, neniam ŝela teksto):
+  %f  vojo de la unua ero
+  %F  vojoj de ĉiuj eroj (sola en la argumento)
+  %n  nomo de la unua ero
+  %N  nomoj de ĉiuj eroj (sola en la argumento)
+      (nomo ĉe la komenco de la argumento estas transdonata kiel ./nomo, do ĝi neniam estas legata kiel opcio, komando aŭ opcia dosiero)
+  %d  montrata dosierujo
+  %p  dosierujo enhavanta la unuan eron
+  %u  URL de la unua ero
+  %U  URL de ĉiuj eroj (sola en la argumento)
+  %%  laŭvorta %
+En la fona menuo de dosierujo, “la ero” estas la dosierujo mem.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Malplena ŝablono.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Ŝablono tro longa (maksimumo %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Reguloj aŭ nevideblaj signoj ne estas permesataj.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Tro da steloj en la ŝablono (maksimumo %1): ĉiu «*» obligas la laboron de kongruigo de la nomo.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Tro da demandosignoj en la ŝablono (maksimumo %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Tro da klasoj «[...]» en la ŝablono (maksimumo %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Nevalida MIME-tipo (ekzemploj: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>La programo ne povas esti malplena.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>La programo enhavas nulan signon.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>La programo enhavas regan aŭ nevideblan signon (ekzemple, tekstdirektan), kiu povus kaŝi tion kion ĝi faras.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>La ŝela teksto estas tro longa.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>La programo estas tro longa.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>La programo devas esti absoluta vojo (/usr/bin/x) aŭ nur la nomo (x, serĉata en PATH): relativa vojo kiel «%1» dependus de la nuna dosierujo.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>La programo ne povas enhavi anstataŭilojn (vojo neniam fariĝas la plenumebla); uzu %% por laŭvorta %.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Tro da argumentoj (maksimumo %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Argumento %1 estas tro longa.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Argumento %1 enhavas nulan signon.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Argumento %1 enhavas regan aŭ nevideblan signon (ekzemple, tekstdirektan).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argumento %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Nevalida laborujo.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Laborujo: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>La laborujo devas esti absoluta vojo (aŭ komenciĝi per %d aŭ %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[en terminalo] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Nevalida identigilo (uzu literojn, ciferojn kaj . _ : -, ĝis %1 signoj).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Nur submenuoj havas idojn.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>La identigilo «%1» estas rezervita por norma ero.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>La identigilo «%1» estas rezervita por norma apartigilo.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>La etikedo ne povas esti malplena.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Etikedo tro longa (maksimumo %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Reguloj aŭ nevideblaj signoj (inkluzive tekstdirektajn) ne estas permesataj en la etikedo.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>La etikedo «%1» estas la sama kiel norma menuero; elektu alian por ne konfuzi homojn uzantajn la menuon.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Piktograma nomo tro longa.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Uzu la nomon de etosa piktogramo (literoj, ciferoj, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Nekonata tipo «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>La tipo «%1» ne ekzistas en ĉi tiu menuo.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Tro da ŝablonoj (maksimumo %1 por listo).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Ekster la permesata intervalo.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>La minimumo estas pli granda ol la maksimumo.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>La ero ne aperus en iu ajn menuo (klasika/moderna).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenuoj nestitaj tro profunde (maksimumo %1 niveloj).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Normaj eroj povas troviĝi nur en la radika nivelo de la menuo.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>La versio %1 ne estas la nuna (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Nekonata norma ero «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Norma ero «%1» ripetita.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Duobla identigilo «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Tro da eroj (maksimumo %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Ero «%1» malŝaltita (korektu ĝin en la redaktilo): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Dosiero tro granda (%1 bajtoj; maksimumo %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Nevalida JSON (pozicio %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>La dokumento devas esti JSON-objekto.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Sen versio: traktata kiel malneto (versio 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Devas esti nenegativa entjero.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Estonta versio (%1): ĉi tiu versio de la aplikaĵo komprenas ĝis %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Dokumento de versio %1 migrita al %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Atendita «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Deviga kampo.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Devas esti objekto.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Nekonata norma ero «%1» ignorita.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» estas norma ero kaj revenis al la radika nivelo.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» estis ripetita; la kopio estis ignorita.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Identigilo «%1» ripetita aŭ nevalida; renovigita.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>La norma ero «%1» mankis kaj estis reenmetita en sia implicita pozicio.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>%1 normaj eroj mankis kaj estis reenmetitaj en sia implicita pozicio: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Neniu ero estas elektita.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>La nomo de la ero ne estas valida UTF-8 kaj ne povas esti sekure transdonita al la komando.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>La ero ne estas loka dosiero (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>La ero ne estas loka dosiero (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>La ero ne havas URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>La nuna dosierujo estas nekonata (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>La nomo de la dosierujo ne estas valida UTF-8 kaj ne povas esti sekure transdonita al la komando.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>La nomo de unu el la eroj ne estas valida UTF-8 kaj ne povas esti sekure transdonita al la komando.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Unu el la eroj ne estas loka dosiero (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Unu el la eroj ne havas URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>La programo «%1» devas esti absoluta vojo por funkcii en la terminalo.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Neniu terminala imitilo estas agordita (Agordoj &gt; Altnivela).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal ricevas la komandon nur kiel unusola teksto (-e), kio ne estas sekura kun dosiernomoj. Elektu alian imitilon en Agordoj &gt; Altnivela (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» ne estis en la ordo kaj estis almetita al la fino.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>La filtriloj de kelkaj propraj eroj postulas tro da laboro por ĉi tiu elekto; ili estis kaŝitaj en ĉi tiu menuo.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Finite, elirkodo %1. Premu Enter por fermi]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Nekonata ŝlosilo.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Deviga kampo.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Devas esti ĉeno.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Devas esti true aŭ false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Devas esti entjero inter 0 kaj %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Devas esti listo de ĉenoj.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Listo tro longa (maksimumo %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Devas esti objekto.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Nekonata kunteksto «%1» (uzu classic aŭ modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Funkcias en la ŝelo: la teksto de la programo estas interpretata de /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Tro da eroj (maksimumo %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Nekonata tipo «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenuoj nestitaj tro profunde (maksimumo %1 niveloj).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Devas esti listo.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Personecigi kuntekstmenuon</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Avertoj pri la agorda dosiero</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Menuo por personecigi</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Dosieroj, dosierujoj kaj diskingoj</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Fono de dosierujo</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Movi &amp;supren</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Movas la eron unu pozicion supren (Alt+Supren)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Movi &amp;malsupren</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Movas la eron unu pozicion malsupren (Alt+Malsupren)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;Malpliigi krommarĝenon</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Elprenas la eron el la submenuo (Alt+Maldekstren)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Pliigi krommarĝenon</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Metas la eron en la antaŭan submenuon (Alt+Dekstren)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Aldoni &amp;eron</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Nova ero kun komando (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Aldoni sub&amp;menuon</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Nova submenuo</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Aldoni su&amp;beron</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Nova ero en la elektita submenuo</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Aldoni &amp;apartigilon</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Apartiga linio</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Duobligi</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Kopio de la propra ero (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Forigi</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Forigas la propran eron (Delete). Normaj eroj ne povas esti forigitaj.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Malfari</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Malfaras la lastan ŝanĝon (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Refari</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Refaras la malfaritan ŝanĝon (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Menueroj</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Listo de la eroj de la kuntekstmenuo. Eroj kun seruro estas normaj kaj nur rearanĝeblaj.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Ero</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Ecoj kaj antaŭrigardo</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Ecoj</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Antaŭrigardo por</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Dosiero</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Dosierujo</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Diskingo</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Nombro de elektitaj eroj</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Unu ero</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Pluraj eroj (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Menua stilo</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klasika</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Moderna</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Specimena nomo</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>La MIME-tipo venas de la finaĵo de la specimena nomo.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Menuo de:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Elekto:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>S&amp;tilo:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Specimena &amp;nomo:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Rezulta menuo</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>La antaŭrigardo uzas la saman motoron kiel la vera menuo kaj montras kio aperas por ĉi tiu speco de ero.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>&amp;Antaŭrigardi</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Mesaĝo</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Restarigi &amp;implicitan…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Revenas al la fabrika menuo (petas konfirmon)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Importi…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Legas JSON-dosieron. Montras kio estos importita kaj petas konfirmon antaŭ iu ajn ŝanĝo.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;ksporti…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Konservas la menuon al JSON-dosiero</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Apliki</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>dosierujo</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Loka disko</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>nuna dosierujo</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Etikedo</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Teksto de la ero. Uzu &amp; antaŭ la fulmoklava litero.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Piktogramo</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>nomo en la piktograma etoso (nedeviga)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Ŝaltita (aperas en la menuo)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Etikedo:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Piktogramo:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Komando</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Programo</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>ekz. /usr/bin/convert aŭ eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumentoj, unu po linio</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>unu argumento po linio, ekz.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Ĉiu linio estas unu argumento (sen citiloj, sen ŝelo). Uzu \n por linisalto kaj \\ por retroklino.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Anstataŭiloj: %f %F dosiero(j) · %n %N nomo(j) · %d dosierujo · %p dosierujo de la ero · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Laborujo</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>malplena = la montrata dosierujo; absoluta vojo, %d aŭ %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Funkciigi en &amp;terminalo</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Atendi finon kaj montri malsukcesojn</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Kiam malmarkita, la programo estas lanĉita kaj liberigita (ĝi ne blokas kaj neniu elira eraro aperas).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Funkciigi en la &amp;ŝelo (danĝera)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>La teksto de la kampo Programo fariĝas /bin/sh-skripto; la argumentoj alvenas kiel $1, $2… (uzu &quot;$@&quot;). Ne konstruu komandojn per %f en la skripto.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Averto: en ŝela reĝimo la teksto de la programo estas interpretata de /bin/sh. La dosieroj tamen alvenas kiel parametroj ($1, $@), neniam en la teksto.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;gramo:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;umentoj:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>&amp;Laborujo:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Kie ĝi aperas</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Nur por (nomoj kaj MIME-tipoj)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>ekz. *.png; *.jpg; image/*  (malplena = ĉiuj)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Ŝablonoj apartigitaj per ;. Nomoj (*.png, report*) aŭ MIME-tipoj (image/*, text/plain). Kun pluraj elektitaj eroj, ĉiuj devas kongrui.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Neniam por (nomoj kaj MIME-tipoj)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>ekz. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Se iu elektita ero kongruas kun unu el ĉi tiuj ŝablonoj, la ero ne aperas.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Minimuma nombro de elektitaj eroj</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>sen minimumo</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Maksimuma nombro de elektitaj eroj</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>sen maksimumo</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Klasika menuo</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Moderna menuo</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Tipoj:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Nur por:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>&amp;Neniam por:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>&amp;Minimumaj eroj:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Ma&amp;ksimumaj eroj:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Menua stilo:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Problemoj kun la ero</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Ĉu forĵeti la ŝanĝojn kiuj ankoraŭ ne estis aplikitaj?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Normaj eroj povas troviĝi nur en la radika nivelo de la menuo.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Ero ne povas esti movita en sin mem.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenuoj nestitaj tro profunde (maksimumo %1 niveloj).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Nova ero</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Nova subero</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (kopio)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Normaj eroj ne povas esti forigitaj; nur rearanĝitaj.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restarigi implicitan</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Ĉu forigi ĉiujn proprajn erojn kaj reiri al la fabrika ordo de la kuntekstmenuo? La ŝanĝo efikas nur post Apliki, kaj povas esti malfarita antaŭ tio.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Implicita menuo restarigita (ankoraŭ ne aplikita).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Ne eblas apliki: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Apliko nuligita: la menua dosiero estis ŝanĝita de alia fenestro aŭ programo ekde kiam ĉi tiu redaktilo legis ĝin.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Ne eblis konservi la agordon: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Aplikite. Efikas ekde la sekva kuntekstmenuo en ĉiuj fenestroj.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>La dosiero de la kuntekstmenuo estis ŝanĝita de alia fenestro aŭ programo post kiam ĉi tiu redaktilo malfermiĝis.
+
+Se vi aplikas nun, tiuj ŝanĝoj perdiĝos.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Reŝargi el la dosiero (forĵetas miajn ŝanĝojn)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Superskribi per tio kio estas ĉi tie</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Reŝargite el la dosiero: la ŝanĝoj faritaj ekster ĉi tiu redaktilo estis ŝargitaj kaj la viaj estis forĵetitaj.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Jes</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Ne eblis eksporti: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Eksportite al %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Eksporti menuon</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Kion eksporti?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Ĉion (norma + propra)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Nur proprajn erojn</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Eksporti kuntekstmenuon</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Kuntekstmenuo (*.json);;Ĉiuj dosieroj (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importi kuntekstmenuon</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Ne eblis legi %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: dosiero tro granda (maksimumo %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Importo rifuzita</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>La dosiero %1 ne estis importita: ĝi ne trapasis validigon. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Eraroj laŭ vojo</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Importo rifuzita: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Importite (%1 propraj eroj entute); ankoraŭ ne aplikite.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Norma menuero: ĝi povas esti rearanĝita, sed ne forigita nek ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  apartigilo  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Norma apartigilo: ĝi povas esti movita aŭ forigita.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Forigas la propran eron (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Elektu eron en la listo, aŭ uzu Aldoni eron.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» estas norma ero de la kuntekstmenuo. Ĝi povas esti movita (Movi supren, Movi malsupren, treni), sed ne forigita, alinomita aŭ ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Apartigilo: linio inter grupoj de eroj. Ĝi povas esti movita, duobligita aŭ forigita.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n problemo korektenda antaŭ apliko. Unua: %1</numerusform><numerusform>%n problemoj korektendaj antaŭ apliko. Unua: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>ekzemplo</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(aliaj sistemaj eroj)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Malfermi</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Malfermi en nova langeto</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Malfermi en nova fenestro</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Alpingli al Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Redakti en tekstredaktilo</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Malfermi en Terminalo</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Malfermi per</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Ĉerpi ĉion…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Ĉerpi ĉi tie</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Kopii kiel vojon</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Aliaj sistemaj eroj</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Sendi al</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nova</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Eltondi</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopii</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Alglui</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Elĵeti</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restaŭri</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Krei ŝparvojon</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Forigi</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Alinomi</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ecoj</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Vido</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Ordigi laŭ</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Grupigi laŭ</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Aktualigi</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Elekti ĉion</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Montri kaŝitajn dosierojn</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Aldoni retan lokon</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Fermi</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Implicita</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Apartigilo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>La programo «%1» ne troviĝis en PATH (relativaj eroj, kiel «.» aŭ malplenaj, estas ignorataj).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>La programo «%1» ne estas absoluta vojo; relativa vojo dependus de la laborujo.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» ne ekzistas aŭ ne estas plenumebla.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>La norma ero «%1» ne estis en la plano kaj estis remetita al la fino.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Kuntekstmenuo: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>La laborujo «%1» ne ekzistas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Ne eblis lanĉi: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>La komando finiĝis kun kodo %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>La komando estis interrompita.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importi kuntekstmenuon</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Dosiero: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>AVERTO: ĉi tiu dosiero alportas %n komandon. Ĝi restas en la menuo kaj funkcias kun viaj permesoj kiam vi ekigas ĝin. Nenio estas funkciigata nun, sed importu nur dosierojn de homoj kiujn vi fidas. Kontrolu la suban liston.</numerusform><numerusform>AVERTO: ĉi tiu dosiero alportas %n komandojn. Ili restas en la menuo kaj funkcias kun viaj permesoj kiam vi ekigas ilin. Nenio estas funkciigata nun, sed importu nur dosierojn de homoj kiujn vi fidas. Kontrolu la suban liston.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Komandoj kiuj estos importitaj</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Loko</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Ero</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Komando</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NE-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[LONGA LINIO] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Ĉiu komando plene (nenio estas mallongigita; reliefigitaj: ne-ASCII-signoj, linisaltoj kaj eskapoj, longaj linioj):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Komandoj plene</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Mi komprenas ke ĉi tiuj komandoj povas esti funkciigitaj kaj mi volas importi ilin</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Kiel importi</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Kunfandi</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Aldonas la proprajn erojn de la dosiero al la ekzistantaj. La ordo de la normaj eroj restas same.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Anstataŭigi</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Uzas la ordon kaj la erojn de la dosiero. La normaj eroj restas en la menuo: ili neniam malaperas.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Importi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 komandoj, %2 submenuoj, %3 propraj apartigiloj; pozicio de %4 normaj eroj.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 komandoj uzas la ŝelon.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>La dosiero estas simbola ligilo kaj ne estas uzata (nek ŝanĝata); metu ĉi tie regulan dosieron.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Ne eblis legi la dosieron: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>La vojo ne estas regula dosiero (dosierujo, dukto aŭ aparato) kaj ne estas uzata.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>La dosiero apartenas al alia uzanto (uid %1) kaj ne estas uzata, eĉ ne de la administranto.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>La dosiero povas esti ŝanĝita de aliaj uzantoj kaj ne eblis limigi ĝin (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>La dosierujo de la dosiero povas esti ŝanĝita de aliaj uzantoj kaj ne eblis limigi ĝin.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>La dosiero pri personecigo de la kuntekstmenuo ne povis esti uzata; la implicita menuo estas uzata. La dosiero estis konservita por ke vi povu rehavi ĝin: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Dosiero tro granda.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Malplena vojo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Ne eblis krei la agordan dosierujon.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>La agorda dosiero estas simbola ligilo; forigu ĝin aŭ anstataŭigu ĝin per regula dosiero por apliki.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>La vojo de la agorda dosiero ne estas regula dosiero; forigu ĝin por apliki.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Ne eblis legi la nunan dosieron por la sekurkopio: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Ne eblis krei la sekurkopion de la nuna dosiero: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigada panelo</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Alpinglitaj lokoj, Ĉi tiu komputilo kaj Reto</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Hejmo</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Rubujo</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Ĉi tiu komputilo</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Reto</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Labortablo</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentoj</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Bildoj</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muziko</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Videoj</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 eroj</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 ero elektita</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 eroj elektitaj</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 liberaj</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Faldi</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Malfaldi</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Malfermi en nova &amp;procezo</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Malfermi en nova &amp;langeto</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Malfermi en nova &amp;fenestro</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Alpingli la nunan dosierujon al Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Depingli de Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Alpingli al Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Alpingli al &amp;Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;Forigi el Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Malfermi en &amp;Terminalo</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Malfermi Power&amp;Shell-fenestron ĉi tie</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Skani per Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Ŝalti BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>&amp;Doni aliron al</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Restaŭri &amp;antaŭajn versiojn</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Inkluzivi en bibliotekon</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Alpingli al &amp;Starto</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Kopii kiel &amp;vojon</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;Sendi al</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;Eltondi</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopii</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Forigi</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>&amp;Alinomi</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Nova</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Ecoj</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Formati...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Elĵeti</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Malkonekti</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>&amp;Administri</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Mapi retan &amp;diskingon...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Malkonekti retan d&amp;iskingon...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Aldoni &amp;retan lokon</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Malplenigi &amp;Rubujon</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Restaŭri implicitajn bibliotekojn</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Ne montri en navigada panelo</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Montri &amp;bibliotekojn</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Malfaldi &amp;ĉiujn dosierujojn</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Malfaldi ĝis la nuna &amp;dosierujo</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Dosierujo</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Surmeti</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Dosieresplorilo</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows ne povas trovi '%1'. Kontrolu la literumon kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Vi nuntempe ne havas permeson aliri ĉi tiun dosierujon.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Alklaku Daŭrigi por porĉiame akiri aliron al ĉi tiu dosierujo.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Daŭrigi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Reta eraro</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows ne povas aliri %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Kontrolu la literumon de la nomo. Alie, eble estas problemo kun via reto. Por provi identigi kaj solvi retajn problemojn, alklaku Diagnozi.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Erarkodo: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>La reta nomo ne troviĝas.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>La reta vojo ne troviĝis.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnozi</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Dosierujo en uzo</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>La ago ne povas esti finita ĉar la dosierujo aŭ dosiero en ĝi estas malfermita en alia programo.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Fermu la dosierujon aŭ dosieron kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Reprovi</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problemo dum elĵetado de USB-amasa memoraparato</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Ĉi tiu aparato estas nuntempe uzata. Fermu ĉiujn programojn, fenestrojn aŭ aliajn langetojn kiuj povus uzi la aparaton, kaj poste reprovu.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Loko ne disponeblas</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 ne estas alirebla.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows ne povas aliri '%1'.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Vidi detalojn</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Kaŝi detalojn</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Ne eblis legi la informojn pri la ero.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Simbola ligilo ne havas proprajn permesojn: malfermu la ecojn de la cela dosiero.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Dosierujoj ne estas lanĉataj kiel programoj. Por dosierujo, la sistema plenumpermeso estas aliro al ĝi (Redakti…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Nur regulaj dosieroj povas esti lanĉataj kiel programo.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>La dosiersistemo de ĉi tiu ero estas nurlega.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Nur la posedanto aŭ administranto povas ŝanĝi permesojn.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>ĝi estas simbola ligilo; la permeso apartenas al la cela dosiero</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>ĝi ne estas regula dosiero</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>la dosiersistemo akceptis la ŝanĝon sed ne aplikis la plenumpermeson (kutima ĉe vfat, ntfs kaj iuj FUSE-dosiersistemoj, kiuj havas unu fiksan reĝimon por ĉiuj dosieroj)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>ne eblis ŝanĝi la permeson: /proc ne estas surmetita (ĝi necesas por ŝanĝi la dosieron sen sekvi simbolajn ligilojn)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>La dosiernomo ne povas esti malplena nek enhavi “/”.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Ero nomata “%1” jam ekzistas en ĉi tiu dosierujo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Ne eblis alinomi: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Jes</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ecoj</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopii</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Dosierujo</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Dosiero</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Dosiertipo:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Malfermiĝas per:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Grando sur disko:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Modifita:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Alirita:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Kreita:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Atributoj:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Enhavas:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Fermi</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 eroj</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Ecoj de %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Ĝenerala</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Sekureco</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaloj</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Apliki</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tipo:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Ŝanĝi…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Loko:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Grando:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Nurlega</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Kaŝita</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>En Linukso, kaŝi eron dependas de ĝia nomo (komencanta per punkto). Alinomu la eron por ŝanĝi tion.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Ĉiuj de tipo %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Pluraj tipoj</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Ĉiuj en %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Pluraj lokoj</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Kalkulado…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Atributoj povas esti ŝanĝitaj nur ĉe lokaj eroj.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1-dosiero</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1-dosieroj</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1-dosierujo</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1-dosierujoj</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(neniu aplikaĵo)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Plenumi</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Permesi plenumi la dosieron kiel programon</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Neniu el la elektitaj eroj permesas ŝanĝi la plenumon kiel programo.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Markite: la posedanto, la grupo kaj aliaj kiuj povas legi la dosieron ankaŭ povos plenumi ĝin. Malmarkite: neniu povos plenumi ĝin.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+La eroj havas malsamajn statojn: nenio ŝanĝiĝas ĝis vi markas aŭ malmarkas.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 el %2 eroj ne estos ŝanĝitaj (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Pluraj eroj elektitaj: la permesoj de posedanto, grupo kaj aliaj estas redaktataj unu eron post la alia. La suba opcio validas por ĉiuj regulaj dosieroj en la elekto.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Nomo de objekto:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Nomoj de grupoj aŭ uzantoj:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (posedanto)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (grupo)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Aliaj</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Redakti…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Por ŝanĝi permesojn, alklaku Redakti.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Permesoj por
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Permesi</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Rifuzi</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>La permesoj supre estas la aliraj bitoj de la dosiersistemo (posedanto, grupo kaj aliaj). “Rifuzi” signifas ke la bito ne estas agordita.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Legi</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Skribi</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Aliri dosierujon (plenumi)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Plenumi</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Posedanto</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupo</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Ŝanĝi permesojn</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Ĉu ŝanĝi la permesojn de “%1” de %2 al %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Eco</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Valoro</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Priskribo</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Titolo</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Temo</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Takso</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Etikedoj</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Komentoj</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Bildo</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensioj</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Larĝo</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Alto</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Horizontala distingivo</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Vertikala distingivo</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bitprofundo</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nomo</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Tipo de ero</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Vojo de dosierujo</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Dato de kreo</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Dato de modifo</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Dato de aliro</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Grando</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Atributoj</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Posedanto</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Permesoj por %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Aplikado de atributoj</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Kalkulado de eroj…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Se vi nuligas, tio kio jam estis ŝanĝita restas ŝanĝita: la ŝanĝoj ne estas malfaritaj.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 ero trovita</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 eroj trovitaj</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 el 1 ero</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 el %2 eroj</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Agordado kiel nurlega…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Forigado de la nurlega agordo…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Operacio nuligita</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Atributoj aplikitaj kun malsukcesoj</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Atributoj aplikitaj</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 ero ŝanĝita</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 eroj ŝanĝitaj</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 malsukceso</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 malsukcesoj</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 ero jam havis ĉi tiun atributon.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 eroj jam havis ĉi tiun atributon.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 simbola ligilo restis kiel ĝi estas (ligiloj neniam estas sekvataj).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 simbolaj ligiloj restis kiel ili estas (ligiloj neniam estas sekvataj).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 dosierujo ne estis enirita (alia surmetpunkto aŭ pli profunda ol %2 niveloj).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 dosierujoj ne estis eniritaj (alia surmetpunkto aŭ pli profundaj ol %2 niveloj).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>La operacio estis nuligita. La jam traktitaj eroj restas ŝanĝitaj; la ŝanĝoj ne estas malfaritaj.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Iuj eroj ne povis esti ŝanĝitaj. La aliaj restas ŝanĝitaj; la ŝanĝoj ne estas malfaritaj.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… kaj %1 plia kiu ne estas listigita.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… kaj %1 pliaj kiuj ne estas listigitaj.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Malsukcesoj:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Neenirtaj dosierujoj:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Nuligado…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>alia surmetpunkto (ne enirita)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>pli profunda ol %1 niveloj (ne enirita)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc ne estas surmetita (ĝi necesas por ŝanĝi la dosieron sen sekvi simbolajn ligilojn)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>la dosiersistemo akceptis la ŝanĝon sed ne aplikis ĝin (kutima ĉe vfat, ntfs kaj iuj FUSE-surmetoj)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>ne eblis malfermi la dosierujon: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>ne eblis legi la dosierujon: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>permesoj ne povas esti ŝanĝitaj (simbola ligilo)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Konfirmi ŝanĝojn de atributoj</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>agordi kiel nurlega</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>forigi nurlegan</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Vi elektis fari la jenajn ŝanĝojn de atributoj:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Ĉu vi volas apliki ĉi tiun ŝanĝon nur al ĉi tiu dosierujo, aŭ ankaŭ al ĉiuj subdosierujoj kaj dosieroj?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Apliki la ŝanĝojn nur al ĉi tiu dosierujo</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Apliki la ŝanĝojn al ĉi tiu dosierujo, subdosierujoj kaj dosieroj</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Kopii ĉi tien</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Movi ĉi tien</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Krei &amp;ŝparvojojn ĉi tie</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;Nuligi</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Fermi langeton</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Fermi aliajn langetojn</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Fermi langetojn dekstre</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Duobligi langeton</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Malfermi per</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detaloj</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Grandaj piktogramoj</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Nova langeto</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Minimumigi</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Maksimumigi</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Fermi</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restaŭri</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>datuma dosierujo</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>La elŝuto estis nuligita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Ne eblis atingi la interreton. Kontrolu vian konekton kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>La elŝuto daŭris tro longe kaj estis haltigita.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>La dosiero %1 ne plu ekzistas en la deponejo. La deponejo apartenas al triaparto kaj eble estis ŝanĝita aŭ forigita.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>La servilo respondis per eraro (%1) dum elŝutado de %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>La elŝuta adreso ne estas en la permesata listo kaj estis rifuzita.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>La servilo provis alidirekti la elŝuton al alia adreso. Pro sekureco, tio estis rifuzita.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>La dosiero %1 estas pli granda ol la permesata limo kaj estis rifuzita.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>La dosiero %1 ne estas valida piktogramo (.ico) kaj estis rifuzita.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>La dosiero %1 ne kongruas kun la kontrolo (sha256) fiksita en ĉi tiu programo kaj estis rifuzita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Ne eblis skribi la piktogramojn en via datuma dosierujo.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>La piktograma listo de ĉi tiu programo estas nevalida.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Movi al %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Kopii al %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Krei ligilon en %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Vi ne povas movi nek kopii la dosierujon “%1” en sin mem aŭ en unu el ĝiaj subdosierujoj.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Treni kaj faligi</translation>
     </message>
 </context>
 </TS>

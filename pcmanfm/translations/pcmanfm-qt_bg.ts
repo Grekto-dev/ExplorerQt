@@ -1946,6 +1946,154 @@ They might be useful if those folders are created again.</source>
         <source>Conteúdo</source>
         <translation>Съдържание</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>ZIP файлът не можа да се създаде</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Програмата zip не беше намерена.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Изберете локални елементи от една и съща папка.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Едно от избраните имена не може да бъде представено в локалния процес.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>На %1 вече има елемент.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Не можа да се създаде временен файл в %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Програмата zip приключи, без да създаде файла.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>%1 не можа да се запише, без да се замени съществуващ елемент.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Търсене в %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Преместване в Кошчето</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Напред</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Едно ниво нагоре</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Актуализиране</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>тази папка</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Филтриране на файловете в тази папка</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Локално филтриране по име в тази папка. За рекурсивно търсене използвайте „Намиране на файлове“ в разширеното меню.</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Изрязване</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Копиране</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Поставяне</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Споделяне</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Споделяне (не е налично в тази версия)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Подреждане</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Разширено меню</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Компресиране в ZIP файл</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Закачане към Бърз достъп</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Добавяне към любими</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Любимите файлове още не са налични.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Копиране на пътя</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Избиране на всичко</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Без избор</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Обръщане на избора</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Свойства</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Опции</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Показване или скриване на областта с подробности.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Адресна лента</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Вижте повече</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1998,6 +2146,34 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir novas abas em:</source>
         <translation>Отваряне на новите раздели в:</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Автоматичното монтиране и автоматичното стартиране на носители остават отговорност на системата, а не на това приложение.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Използване на „Да“ като бутон по подразбиране при потвържденията за изтриване</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Изключено (безопасната стойност по подразбиране): началният фокус и клавишът Enter са върху „Не“. Включено: те са върху „Да“, както в Windows. Esc, X и Alt+F4 винаги отговарят „Не“.</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Тема:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Използване на системната настройка</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Светла</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Тъмна</translation>
     </message>
 </context>
 <context>
@@ -2100,7 +2276,7 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Отваряне в нов &amp;раздел</translation>
+        <translation>Отваряне в нов раз&amp;дел</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
@@ -2111,7 +2287,7 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Отваряне в &amp;терминал</translation>
+        <translation>Отваряне в терми&amp;нал</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2827,6 +3003,252 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Início</source>
         <translation>Начало</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Корен на файловата система</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Изчистване на филтъра</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Изрязване</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Копиране</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Скрити родителски папки</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Превъртане до края на пътя</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Създаване на пряк път</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Не можа да се създаде пряк път към: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Работен плот (създаване на пряк път)</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Компресирана папка</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Пряк път</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Отваряне &amp;с</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Отваряне в нов раз&amp;дел</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Отваряне в терми&amp;нал</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>И&amp;звличане на всичко…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Извличане &amp;тук</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;Изрязване</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Изтриване</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Възстановяване</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Пре&amp;именуване</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Нов</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>&amp;Редактиране в текстов редактор</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Отваря се в текстовия редактор по подразбиране: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Копиране като &amp;път</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>И&amp;зпращане до</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Създаване на пряк &amp;път</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Показване на скрити файлове и пап&amp;ки</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>&amp;Избиране на всичко</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Пряк път</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>Файл %1</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Изберете един файл, за да получите повече информация и да споделите облачното му съдържание.</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 избрани елемента</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Местоположение на файла</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Използвано място</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Споделяне</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Свойства</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Споделяне (не е налично в тази версия)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Размери</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>да</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>не</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Запис: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[ОБВИВКА] полето «Програма» е скрипт за обвивката (/bin/sh -c): интерпретира се, не просто се изпълнява.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[ОБВИВКА] «%1» получава вграден код (-c, -e...) и го интерпретира като скрипт.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Скрипт за обвивката:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Програма: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Аргументи (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ аргумент %1 има %2 знака (дълъг ред): показан изцяло по-долу</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Работна папка: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(показваната папка)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+В терминал: %1   Изчакване да приключи: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Появява се за: %1 · менюта: %2%3 · избор: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>всички типове</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>класическо</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, модерно</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>модерно</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Само за: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Никога за: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Еквивалентен команден ред: </translation>
     </message>
 </context>
 <context>
@@ -5800,6 +6222,126 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Fechar</source>
         <translation>Затваряне</translation>
     </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n проблем за поправяне преди прилагане. Първият: %1</numerusform><numerusform>%n проблема за поправяне преди прилагане. Първият: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>пример</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(други системни елементи)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Отваряне</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Отваряне в нов раздел</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Отваряне в нов прозорец</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Закачане към Бърз достъп</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Редактиране в текстов редактор</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Отваряне в терминал</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Отваряне с</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Извличане на всичко…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Извличане тук</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Копиране като път</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Други системни елементи</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Изпращане до</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Изрязване</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Копиране</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Поставяне</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Изваждане</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Възстановяване</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Създаване на пряк път</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Свойства</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Подреждане по</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Групиране по</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Актуализиране</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Избиране на всичко</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Показване на скритите файлове</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Добавяне на мрежово местоположение</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>По подразбиране</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Разделител</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuImportDialog</name>
@@ -5818,6 +6360,76 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Cancelar</source>
         <translation>Отказ</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Файл: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>ВНИМАНИЕ: този файл съдържа %n команда. Тя остава в менюто и се изпълнява с вашите права, когато я задействате. Сега нищо не се изпълнява, но импортирайте само файлове от хора, на които имате доверие. Проверете списъка по-долу.</numerusform><numerusform>ВНИМАНИЕ: този файл съдържа %n команди. Те остават в менюто и се изпълняват с вашите права, когато ги задействате. Сега нищо не се изпълнява, но импортирайте само файлове от хора, на които имате доверие. Проверете списъка по-долу.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Команди, които ще бъдат импортирани</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Местоположение</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[НЕ-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[ДЪЛЪГ РЕД] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Всяка команда изцяло (нищо не е съкратено; подчертани: не-ASCII знаци, нови редове и екраниране, дълги редове):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Командите изцяло</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Разбирам, че тези команди може да бъдат изпълнени, и искам да ги импортирам</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Как да се импортира</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Сливане</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Добавя персонализираните записи от файла към съществуващите. Редът на стандартните елементи остава непроменен.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Замяна</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Използва реда и записите от файла. Стандартните елементи остават в менюто: те никога не изчезват.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Импортиране</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 команда(и), %2 подменю(та), %3 собствен(и) разделител(и); позиция на %4 стандартен(ни) елемент(и).</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 команда(и) използват обвивката.</translation>
     </message>
 </context>
 <context>
@@ -5862,6 +6474,26 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>%1 itens</source>
         <translation>%1 елемента</translation>
     </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Навигационна област</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Закачени местоположения, Този компютър и Мрежа</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 избран елемент</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 избрани елемента</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 свободни</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerNavMenu</name>
@@ -5901,6 +6533,134 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Adicionar u&amp;m local de rede</source>
         <translation>Добавяне на мрежово &amp;местоположение</translation>
     </message>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>С&amp;винаване</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Разгъване</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Отваряне в нов &amp;процес</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Закачане на текущата папка към Бърз достъп</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Откачване от Бърз достъп</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Закачане към Бърз достъп</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;Премахване от Бърз достъп</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Отваряне на прозорец на Power&amp;Shell тук</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Сканиране с Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Включване на BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>&amp;Предоставяне на достъп до</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Възстановяване на &amp;предишни версии</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Включване в библиотека</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Закачане към &amp;Старт</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Копиране като &amp;път</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>И&amp;зпращане до</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;Изрязване</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Изтриване</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Пре&amp;именуване</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Нов</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Форматиране...</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>У&amp;правление</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Свързване на мрежово &amp;устройство...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Изключване на мрежово у&amp;стройство...</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Изпразване на &amp;Кошчето</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Възстановяване на библиотеките по подразбиране</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Да не се показва в навигационната област</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Показване на &amp;библиотеки</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Разгъване на &amp;всички папки</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Разгъване до текущата &amp;папка</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Папка</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Монтиране</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
@@ -5927,6 +6687,78 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Tentar novamente</source>
         <translation>Нов опит</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>File Explorer</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows не може да намери „%1“. Проверете правописа и опитайте отново.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>В момента нямате разрешение за достъп до тази папка.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Щракнете върху Продължаване, за да получите постоянен достъп до тази папка.</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Мрежова грешка</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows няма достъп до %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Проверете правописа на името. Иначе може да има проблем с мрежата ви. За да опитате да идентифицирате и разрешите мрежови проблеми, щракнете върху Диагностика.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Код на грешката: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Мрежовото име не може да бъде намерено.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Мрежовият път не е намерен.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Диагностика</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Проблем при изваждането на USB устройство за масово съхранение</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Това устройство в момента се използва. Затворете всички програми, прозорци или други раздели, които може да използват устройството, и опитайте отново.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Местоположението не е налично</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 не е достъпно.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows няма достъп до „%1“.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Показване на подробности</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Скриване на подробности</translation>
     </message>
 </context>
 <context>
@@ -6003,6 +6835,356 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Proprietário</source>
         <translation>Собственик</translation>
     </message>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Информацията за елемента не можа да се прочете.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Символната връзка няма собствени разрешения: отворете свойствата на целевия файл.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Папките не се изпълняват като програми. За папка системното разрешение за изпълнение е достъпът до нея (Редактиране…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Само обикновени файлове могат да се изпълняват като програма.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Файловата система на този елемент е само за четене.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Само собственикът или администратор може да променя разрешенията.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>това е символна връзка; разрешението принадлежи на целевия файл</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>не е обикновен файл</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>файловата система прие промяната, но не приложи разрешението за изпълнение (често при vfat, ntfs и някои файлови системи FUSE, които имат един фиксиран режим за всички файлове)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>разрешението не можа да се промени: /proc не е монтирана (необходима е за промяна на файла без следване на символни връзки)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Името на файла не може да бъде празно или да съдържа „/“.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>В тази папка вече съществува елемент с име „%1“.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Не можа да се преименува: %1</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Свойства</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Копиране</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Тип на файла:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Отваря се с:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Размер на диска:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Променен:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Достъпен:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Създаден:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Атрибути:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Съдържа:</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Свойства на %1</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Защита</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Тип:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Промяна…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Местоположение:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Размер:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Само за четене</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Скрит</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>В Linux скриването на елемент зависи от името му (започва с точка). Преименувайте елемента, за да го промените.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Всички от тип %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Няколко типа</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Всички в %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Няколко местоположения</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Изчисляване…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Атрибутите могат да се променят само за локални елементи.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 файл</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 файла</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 папка</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 папки</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(няма приложение)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Изпълнение</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Разрешаване на изпълнението на файла като програма</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Никой от избраните елементи не позволява промяна на изпълнението като програма.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Отметнато: собственикът, групата и другите, които могат да четат файла, ще могат и да го изпълняват. Без отметка: никой няма да може да го изпълнява.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Елементите са в различни състояния: нищо не се променя, докато не отметнете или не премахнете отметката.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 от %2 елемента няма да бъдат променени (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Избрани са няколко елемента: разрешенията на собственика, групата и другите се редактират по един елемент. Опцията по-долу важи за всички обикновени файлове в избраното.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Име на обекта:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Имена на групи или потребители:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Собственик)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Група)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Други</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Редактиране…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>За да промените разрешенията, щракнете върху Редактиране.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Разрешения за
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Разрешаване</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Забраняване</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Разрешенията по-горе са битовете за достъп на файловата система (собственик, група и други). „Забраняване“ означава, че битът не е зададен.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Четене</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Запис</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Достъп до папката (изпълнение)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Изпълнение</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Промяна на разрешенията</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Да се променят ли разрешенията на „%1“ от %2 на %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Свойство</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Стойност</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Описание</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Заглавие</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Тема</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Оценка</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Етикети</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Коментари</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Изображение</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Размери</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Ширина</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Височина</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Хоризонтална разделителна способност</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Вертикална разделителна способност</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Дълбочина на цвета</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Тип на елемента</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Път на папката</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Атрибути</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Разрешения за %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>
@@ -6010,12 +7192,156 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Cancelar</source>
         <translation>Отказ</translation>
     </message>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Прилагане на атрибутите</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Преброяване на елементите…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Ако откажете, това, което вече е променено, остава променено: промените не се отменят.</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>Намерен е %1 елемент</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>Намерени са %1 елемента</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 от 1 елемент</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 от %2 елемента</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Задаване като само за четене…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Премахване на настройката „само за четене“…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Операцията е отказана</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Атрибутите са приложени с грешки</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Атрибутите са приложени</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>Променен е %1 елемент</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>Променени са %1 елемента</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 грешка</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 грешки</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 елемент вече имаше този атрибут.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 елемента вече имаха този атрибут.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 символна връзка беше оставена както е (връзките никога не се следват).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 символни връзки бяха оставени както са (връзките никога не се следват).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 папка не беше влизана (друга точка на монтиране или по-дълбока от %2 нива).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>%1 папки не бяха влизани (друга точка на монтиране или по-дълбоки от %2 нива).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Операцията беше отказана. Вече обработените елементи остават променени; промените не се отменят.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Някои елементи не можаха да бъдат променени. Останалите остават променени; промените не се отменят.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… и още %1, който не е в списъка.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… и още %1, които не са в списъка.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Грешки:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Папки, в които не е влизано:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Отказване…</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::Attributes</name>
     <message>
         <source>Cancelar</source>
         <translation>Отказ</translation>
+    </message>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Потвърждаване на промените в атрибутите</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>задаване като само за четене</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>премахване на „само за четене“</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Избрахте да направите следните промени в атрибутите:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Искате ли да приложите тази промяна само към тази папка, или и към всички подпапки и файлове?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Прилагане на промените само към тази папка</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Прилагане на промените към тази папка, подпапките и файловете</translation>
     </message>
 </context>
 <context>
@@ -6034,6 +7360,271 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Fechar</source>
         <translation>Затваряне</translation>
+    </message>
+    <message>
+        <source>Nova guia</source>
+        <translation>Нов раздел</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Минимизиране</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Максимизиране</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Възстановяване</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Програмата «%1» не е намерена в PATH (относителните записи, като «.» или празните, се пренебрегват).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Програмата «%1» не е абсолютен път; относителен път би зависел от работната папка.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» не съществува или не е изпълним.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Стандартният запис «%1» не беше в плана и беше върнат в края.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Контекстно меню: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Работната папка «%1» не съществува.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Не можа да се стартира: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Командата завърши с код %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Командата беше прекъсната.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Файлът е символна връзка и не се използва (нито се променя); поставете тук обикновен файл.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Файлът не можа да се прочете: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Пътят не е обикновен файл (папка, канал или устройство) и не се използва.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Файлът принадлежи на друг потребител (uid %1) и не се използва, дори от администратора.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Файлът може да бъде променян от други потребители и не можа да бъде ограничен (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Папката на файла може да бъде променяна от други потребители и не можа да бъде ограничена.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Файлът за персонализиране на контекстното меню не можа да се използва; използва се менюто по подразбиране. Файлът е запазен, за да можете да го възстановите: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Файлът е твърде голям.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Празен път.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Папката за конфигурация не можа да се създаде.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Конфигурационният файл е символна връзка; премахнете го или го заменете с обикновен файл, за да приложите.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Пътят на конфигурационния файл не е обикновен файл; премахнете го, за да приложите.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Текущият файл не можа да се прочете за резервното копие: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Резервното копие на текущия файл не можа да се създаде: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>друга точка на монтиране (не е влизано)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>по-дълбоко от %1 нива (не е влизано)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc не е монтирана (необходима е за промяна на файла без следване на символни връзки)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>файловата система прие промяната, но не я приложи (често при vfat, ntfs и някои монтирания FUSE)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>папката не можа да се отвори: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>папката не можа да се прочете: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>разрешенията не могат да се променят (символна връзка)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Копиране тук</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Преместване тук</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Създаване на &amp;преки пътища тук</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>О&amp;тказ</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Затваряне на раздела</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Затваряне на другите раздели</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Затваряне на разделите вдясно</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Дублиране на раздела</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Отваряне с</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>папка с данни</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Изтеглянето беше отказано.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Не може да се достигне интернет. Проверете връзката си и опитайте отново.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Изтеглянето отне твърде дълго и беше спряно.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Файлът %1 вече не съществува в хранилището. Хранилището принадлежи на трета страна и може да е променено или премахнато.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Сървърът отговори с грешка (%1) при изтеглянето на %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Адресът за изтегляне не е в списъка с разрешени и беше отказан.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Сървърът се опита да пренасочи изтеглянето към друг адрес. От съображения за сигурност това беше отказано.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Файлът %1 е по-голям от разрешеното ограничение и беше отказан.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Файлът %1 не е валидна икона (.ico) и беше отказан.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Файлът %1 не съответства на проверката (sha256), заложена в тази програма, и беше отказан.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Иконите не можаха да се запишат в папката ви с данни.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Списъкът с икони на тази програма е невалиден.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Преместване в %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Копиране в %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Създаване на връзка в %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Не можете да преместите или копирате папката „%1“ в самата нея или в някоя от нейните подпапки.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Плъзгане и пускане</translation>
     </message>
 </context>
 </TS>

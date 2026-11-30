@@ -157,19 +157,46 @@ class ApplyTool(unittest.TestCase):
         self.run_tool()
         doc = open(self.doc, encoding="utf-8").read()
         self.assertIn("status: partial", doc)
-        self.assertIn("languages applied: 1/2", doc)
-        self.assertRegex(doc, r"\| xx \| xx \| alta \| 2 \| LTR \| 4 \| 0 \|")
+        self.assertIn("languages processed: 1/2", doc)
+        self.assertRegex(doc, r"\| xx \| xx \| full \| alta \| 2 \| LTR \| 4 \| 4 \| 100% \|")
         self.assertNotIn("status: complete", doc)
         self.out("yy", dict(self.GOOD_XX, **{"2": ["a %n", "b %n", "c %n"]}))
         self.run_tool()
         doc = open(self.doc, encoding="utf-8").read()
         self.assertIn("status: complete", doc)
-        self.assertIn("languages applied: 2/2", doc)
-        self.assertRegex(doc, r"\| yy \| yy \| n/a \| 3 \|")
+        self.assertIn("languages processed: 2/2", doc)
+        self.assertRegex(doc, r"\| yy \| yy \| full \| n/a \| 3 \|")
         # a partial language takes the marker back
         self.out("yy", {"0": "x '%1'"})
         self.run_tool()
         self.assertIn("status: partial", open(self.doc, encoding="utf-8").read())
+
+    # ---- honesty: what the translator kept in English is not a translation ------------------------------------------------------------------------------
+    def test_kept_in_english_makes_a_language_partial_and_is_not_written(self):
+        data = dict(self.GOOD_XX, **{"0": "Open '%1'", "1": "Close &window"})       # 2 of 4 equal the English source (50%)
+        self.out("xx", data)
+        r = self.run_tool("--langs", "xx")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        line = [l for l in r.stdout.splitlines() if l.startswith("xx")][0]
+        self.assertRegex(line, r"partial\s+applied\s+2/4\s+missing\s+0\s+kept-in-English\s+2")
+        m = self.messages("xx")
+        self.assertEqual(m[("Ctx", "Abrir '%1'")][1], "unfinished")                 # stays untranslated: the English catalogue answers
+        self.assertEqual(m[("Other", "%n item(ns)")][2], ["%n Element", "%n Elemente"])   # the translated ones are applied
+        self.assertNotIn("Close &amp;window", self.read("xx"))
+
+    def test_a_language_that_is_a_copy_of_english_is_not_applied_and_is_documented(self):
+        copy = {"0": "Open '%1'", "1": "Close &window", "2": ["%n item", "%n items"], "3": "<b>Warning</b>\nline 2"}
+        self.out("xx", copy)
+        self.out("yy", dict(self.GOOD_XX, **{"2": ["a %n", "b %n", "c %n"]}))
+        before = self.read("xx")
+        r = self.run_tool()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(self.read("xx"), before)                                    # nothing written
+        doc = open(self.doc, encoding="utf-8").read()
+        self.assertRegex(doc, r"\| xx \| xx \| none \(no translation\) \|")
+        self.assertRegex(doc, r"\| xx \|[^\n]*\| 0 \| 4 \| 0% \|")
+        self.assertIn("status: complete", doc)                                       # every language was processed; the honest outcome is documented
+        self.assertIn("languages translated in full: 1, partially: 0, not translated: 1", doc)
 
 
 if __name__ == "__main__":

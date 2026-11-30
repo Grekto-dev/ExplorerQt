@@ -904,7 +904,7 @@ numatytoji failų tvarkytuvė.</translation>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>Rodyti &amp;paslėptus</translation>
+        <translation>Paslėpti &amp;elementai</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1044,57 +1044,57 @@ numatytoji failų tvarkytuvė.</translation>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation>&amp;Didėjimo tvarka</translation>
+        <translation>&amp;Didėjančia tvarka</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation>&amp;Mažėjimo tvarka</translation>
+        <translation>&amp;Mažėjančia tvarka</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>&amp;Pagal failo pavadinimą</translation>
+        <translation>&amp;Pavadinimas</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>Pagal &amp;modifikavimo laiką</translation>
+        <translation>Keitimo &amp;data</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>Pagal &amp;sukūrimo laiką</translation>
+        <translation>Sukūrimo d&amp;ata</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation>Pagal iš&amp;trynimo laiką</translation>
+        <translation>Naikinimo &amp;laikas</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>Pagal failo &amp;tipą</translation>
+        <translation>&amp;Tipas</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>Pagal &amp;savininką</translation>
+        <translation>&amp;Savininkas</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>Pagal &amp;grupę</translation>
+        <translation>&amp;Grupė</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation>P&amp;irmiausia aplankai</translation>
+        <translation>Aplankai &amp;pirmiau</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation>&amp;Paslėptus rodyti paskiausiai</translation>
+        <translation>Paslėpti &amp;paskutiniai</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1129,12 +1129,12 @@ numatytoji failų tvarkytuvė.</translation>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation>&amp;Skirti raidžių dydį</translation>
+        <translation>&amp;Skirti didžiąsias ir mažąsias raides</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>Pagal failo &amp;dydį</translation>
+        <translation>D&amp;ydis</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1209,12 +1209,12 @@ numatytoji failų tvarkytuvė.</translation>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>Rodyti &amp;miniatiūras</translation>
+        <translation>&amp;Miniatiūros</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Rodyti miniatiūras</translation>
+        <translation>Miniatiūros</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1431,7 +1431,7 @@ numatytoji failų tvarkytuvė.</translation>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Atverti &amp;terminalą</translation>
+        <translation>Atidaryti &amp;terminale</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1508,6 +1508,10 @@ numatytoji failų tvarkytuvė.</translation>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Pagrindinė įrankių juosta</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Rodyti</translation>
     </message>
 </context>
 <context>
@@ -1610,6 +1614,14 @@ numatytoji failų tvarkytuvė.</translation>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation>Terminalo emuliatorius nėra nustatytas.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Atsisiųstos „Windows“ piktogramos neišlaikė patikros ir buvo ištrintos. Naudojama „Fluent“ tema.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Naudoti „Windows“ piktogramas</translation>
     </message>
 </context>
 <context>
@@ -1890,6 +1902,202 @@ They might be useful if those folders are created again.</source>
         <translation>Ar norite pašalinti aplankų, kurių nėra, nustatymus?
 Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Nepavyko sukurti ZIP failo</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Programa zip nerasta.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Pasirinkite vietinius elementus iš to paties aplanko.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Vieno iš pasirinktų pavadinimų negalima pateikti vietiniame procese.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Elementas jau yra %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Nepavyko sukurti laikinojo failo %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Programa zip baigė darbą nesukūrusi failo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Nepavyko įrašyti %1 nepakeitus esamo elemento.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Ieškoti %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Perkelti į Šiukšlinę</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Naikinti</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Atgal</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Pirmyn</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Vienu lygiu aukštyn</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Atnaujinti</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>šis aplankas</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filtruoti failus šiame aplanke</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Vietinis filtras pagal pavadinimą šiame aplanke. Rekursinei paieškai naudokite Rasti failus išplėstiniame meniu.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Naujas</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Iškirpti</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopijuoti</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Įdėti</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pervardyti</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Bendrinti</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Bendrinti (šioje versijoje nepasiekiama)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Rikiuoti</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Rodinys</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Išplėstinis meniu</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Suglaudinti į ZIP failą</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Prisegti prie Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Pridėti prie mėgstamiausių</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Failų mėgstamiausi dar nepasiekiami.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Kopijuoti kelią</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Pasirinkti viską</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Nieko nepasirinkti</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Apversti pasirinkimą</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ypatybės</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Parinktys</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Išsami informacija</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Rodo arba slepia išsamios informacijos sritį.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Adreso juosta</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Labai didelės piktogramos</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Didelės piktogramos</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Vidutinės piktogramos</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Mažos piktogramos</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Sąrašas</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Plytelės</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Turinys</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Žr. daugiau</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1922,6 +2130,54 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>Atverti naudotojo apibrėžtą sąrašą</translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Automatinis prijungimas ir laikmenų automatinis paleidimas lieka sistemos, o ne šios programos atsakomybė.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Naudoti „Taip“ kaip numatytąjį mygtuką naikinimo patvirtinimuose</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Išjungta (saugi numatytoji reikšmė): pradinis fokusas ir klavišas Enter yra ties „Ne“. Įjungta: jie ties „Taip“, kaip „Windows“. Esc, X ir Alt+F4 visada atsako „Ne“.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Piktogramų tema:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Pagrindinis</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Šis aplankas</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Ką atidaro mygtukas +, Ctrl+T ir dukart spustelėjimas skirtukų juostoje: pagrindinį puslapį arba dabartinio skirtuko aplanką. Alt+Home visada atidaro pagrindinį puslapį.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Naujus skirtukus atidaryti:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Naudoti sistemos nustatymą</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Šviesi</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Tamsi</translation>
     </message>
 </context>
 <context>
@@ -2000,6 +2256,14 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
             <numerusform>Pažymėta %n elementų</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Šis kompiuteris</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Pagrindinis</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2020,18 +2284,18 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation>Atverti naujoje k&amp;ortelėje</translation>
+        <translation>Atidaryti naujame skirtu&amp;ke</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>Atverti naujame lan&amp;ge</translation>
+        <translation>Atidaryti naujame &amp;lange</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Atverti termina&amp;le</translation>
+        <translation>Atidaryti termina&amp;le</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2637,6 +2901,4740 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>Nepavyko atverti administratoriaus teisėmis.</translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Failų sistemos šaknis</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Šis kompiuteris</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Valyti</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Išvalyti filtrą</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Iškirpti</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopijuoti</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pervardyti</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Naikinti</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Paslėpti viršutiniai aplankai</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Slinkti į kelio pabaigą</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Sukurti nuorodą</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Nepavyko sukurti nuorodos į: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Darbalaukis (sukurti nuorodą)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentai</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Suglaudintas aplankas</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - nuoroda</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Atidaryti</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Atidaryti na&amp;udojant</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Atidaryti naujame skirtu&amp;ke</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Atidaryti naujame &amp;lange</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Atidaryti termina&amp;le</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Ištraukti &amp;viską…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Ištraukti &amp;čia</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>Iš&amp;kirpti</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Kopijuoti</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>Į&amp;dėti</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Naikinti</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Atkurti</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Per&amp;vardyti</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Ypatybės</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Naujas</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Atsegti nuo Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Prisegti prie &amp;Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>&amp;Redaguoti teksto redaktoriuje</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Atidaroma numatytajame teksto redaktoriuje: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopijuoti &amp;kaip kelią</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>S&amp;iųsti į</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Sukurti &amp;nuorodą</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Rikiuoti pagal</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Rodyti paslėptus failus ir &amp;aplankus</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Pasirinkti &amp;viską</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Rodinys</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>At&amp;naujinti</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Nuoroda</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Failas</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 failas</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Pasirinkite vieną failą, kad gautumėte daugiau informacijos ir bendrintumėte jo debesijos turinį.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elementų: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Pasirinkta elementų: %1</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Šiukšlinė</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Tinklas</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Failo vieta</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Keitimo data</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipas</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Failų aplankas</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Dydis</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Naudojama vieta</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Laisva vieta</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Bendras dydis</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Failų sistema</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Bendrinti</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Išsami informacija</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ypatybės</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Bendrinti (šioje versijoje nepasiekiama)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Matmenys</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>taip</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>ne</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Įrašas: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[APVALKALAS] laukas «Programa» yra apvalkalo scenarijus (/bin/sh -c): jis interpretuojamas, o ne tik vykdomas.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[APVALKALAS] «%1» gauna įterptą kodą (-c, -e...) ir interpretuoja jį kaip scenarijų.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Apvalkalo scenarijus:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Programa: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumentai (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ argumentas %1 turi %2 simbolių (ilga eilutė): visas rodomas žemiau</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Darbo aplankas: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(rodomas aplankas)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Terminale: %1   Laukti pabaigos: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Rodoma: %1 · meniu: %2%3 · pasirinkimas: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>visi tipai</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>klasikinis</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, modernus</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>modernus</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Tik: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Niekada: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Atitinkama komandų eilutė: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Pagrindinis</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>„ExplorerQt“ yra nepriklausomas projektas, nesusijęs su „Microsoft“, jos nerėmiamas ir jos nepatvirtintas. „Windows“ ir „Explorer“ yra „Microsoft Corporation“ prekių ženklai, čia paminėti tik tam, kad būtų aišku, kokią išvaizdą ši programa imituoja.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Ji neregistruoja savęs kaip numatytosios aplankų tvarkyklės, neįdiegia jokių tarnybų ir nepasileidžia kartu su jūsų seansu.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Versija</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (naudojama)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Projekto puslapis</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Pradinis projektas</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Biblioteka</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>„Windows“ piktogramos</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>„Windows“ piktogramos nėra „ExplorerQt“ dalis ir nėra jokiame pakete. Nuostatų tema „Windows“ jas atsisiunčia tik į jūsų kompiuterį ir tik po jūsų priimto pranešimo (apie 40 .ico failų iš trečiosios šalies saugyklos). Toje temoje viskas, kas neatsisiųsta, piešiama paties projekto piktogramomis, sukurtomis rankiniu būdu nieko nenukopijavus iš „Windows“; numatytoji tema naudoja tik „Fluent“ piktogramas.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Iš kur atsirado šis kodas</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>„ExplorerQt“ yra „PCManFM-Qt“ %1, LXQt projekto failų tvarkytuvės, darinys (fork) ir naudoja libfm-qt kaip biblioteką. „PCManFM-Qt“ sukūrė Hong Jen Yee (PCMan), jį prižiūri LXQt komanda, o kodą rašė tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa ir daugybė kitų žmonių: git istorija iki bazės fiksuoja %2 skirtingus autorių vardus (žr. ir failą AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Kiek pakeista (išmatuota)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Programos kode (pcmanfm/ failai .cpp, .h ir .ui; įrankis tools/origin_stats.py, git blame -w -M -C, išmatuota ties commit %1, kaip bazę naudojant „PCManFM-Qt“ %3 commit %2): šiandien tai %4 eilučių %5 failuose. %6 % jų yra naujos, o %7 % vis dar kilusios iš „PCManFM-Qt“. Žvelgiant iš kitos pusės, %8 % iš %9 eilučių, kurias „PCManFM-Qt“ turėjo bazėje, vis dar yra kode.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Tame, kas iš tikrųjų kompiliuojama (%1 failų, %2 eilučių), %3 % eilučių yra naujos. Yra %4 nauji failai, %5 „PCManFM-Qt“ failai, perrašyti daugiau nei per pusę, %6 pašalinti ir %7 nepaliesti. Taip pat yra %8 testų failai (%9 eilučių) ir %10 CTest įrašų; „PCManFM-Qt“ automatinių testų neturėjo.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Trumpai: „ExplorerQt“ pridėjo daug daugiau kodo, nei perrašė. Metodas ir tikslūs skaičiai pateikti docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 ar naujesnė, versija 2.4.0) naudojama kaip biblioteka, sukompiliuota su %1 vietinėmis pataisomis (+%2 −%3 eilučių):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: neprivalomas eigos langas, kad „ExplorerQt“ galėtų rodyti savo kopijavimo langą.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: bendradarbiaujantis pristabdymas kopijuojant vietinį failą.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: duomenų saugumas failų operacijose (kopijavimas per laikinąjį failą, neištrinama nieko, kas nėra mūsų, rodomos klaidos).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: šoninė sritis nebeužstringa paleidžiant, kai Šiukšlinė neatsako.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: bibliotekos duomenų failai randami pagal patį .so failą, todėl paketą galima perkelti.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Taip pat naudojama</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) yra sąsajos pagrindas. Numatytoji tema naudoja „Fluent System Icons“ (MIT, Copyright Microsoft), o programa įterpia šriftą „Selawik“ (SIL OFL 1.1, Microsoft). Puslapiai: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Pradinis projektas:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Biblioteka:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>„ExplorerQt“ yra laisvoji programinė įranga: galite ją platinti ir keisti pagal GNU bendrosios viešosios licencijos (GPL), kurią paskelbė Free Software Foundation, 2 versijos ar, jūsų pasirinkimu, bet kurios vėlesnės versijos (GPL-2.0-or-later) sąlygas, kaip ir „PCManFM-Qt“. Tekstas yra faile LICENSE ir adresu %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Ši programa platinama tikintis, kad ji bus naudinga, bet BE JOKIOS GARANTIJOS; net be numanomos PERKAMUMO ar TINKAMUMO TAM TIKRAM TIKSLUI garantijos.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Komponentai</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>bazinis kodas</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>biblioteka su vietinėmis pataisomis</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>biblioteka, susiejama dinamiškai</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>numatytosios temos piktogramos</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>įterptas šriftas</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>pateikiama su paketo Qt</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Pilni tekstai ir trečiųjų šalių pranešimai yra faile THIRD_PARTY_NOTICES.md (pakete, aplanke /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Prekių ženklai</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>„Windows“, „Explorer“, „Segoe“ ir „Fluent“ yra „Microsoft Corporation“ prekių ženklai ar pavadinimai ir jai priklauso. „ExplorerQt“ yra nepriklausoma ir nesusijusi su „Microsoft“.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Apie „ExplorerQt“</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>„ExplorerQt“ piktograma</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Versija %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Versija %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Gimtoji „Linux“ failų tvarkytuvė su „Windows 11“ failų naršyklės sąsaja, sukurta naudojant „Qt Widgets“.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Apie</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Kilmė ir padėkos</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Licencijos</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Programos</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Nė viena įdiegta programa nedeklaruoja šio failo tipo palaikymo.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Rodyti daugiau programų</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Pasirinkti programą šiame kompiuteryje</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Visada</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Nustatyti kaip numatytąją</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Tik vieną kartą</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Pasirinkite numatytąją šio failo tipo programą</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Pasirinkite numatytąją %1 failų programą</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Pasirinkite programą šiems failams atidaryti</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Pasirinkite programą šiam failui atidaryti</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Pasirinkite programą šiam %1 failui atidaryti</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Pasirinkite programą</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Nepavyko nustatyti numatytosios programos.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Pasirinkite numatytąją %1 failų programą</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Šis failas yra bendrojo tipo (%1): pasirinkus numatytąją programą pasikeistų visų šio tipo failų programa. Naudokite „Tik vieną kartą“.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Taikoma visiems %1 tipo failams</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Vietinis diskas</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Išimamasis diskas</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD įrenginys</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Tinklo diskas</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Atjungtas tinklo diskas</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>Laisva %1 iš %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Failų sistema</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Diskas nebepasiekiamas.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Pakeisti arba praleisti failus</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Paskirties vietoje jau yra failas „%1“</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Pakeisti failą paskirties vietoje</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Praleisti šį failą</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Palyginti abiejų failų informaciją</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Yra bent %1 failas tuo pačiu pavadinimu</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Failų tais pačiais pavadinimais yra bent: %1</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Paskirties vietoje yra %1 failas tuo pačiu pavadinimu</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Paskirties vietoje yra failų tais pačiais pavadinimais: %1</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Pakeisti failus paskirties vietoje</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Praleisti šiuos failus</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Leiskite man nuspręsti dėl kiekvieno failo</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipas: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Dydis: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Keitimo data: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Bandyti dar kartą</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Praleisti</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Mažiau informacijos</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>Šaltinio aplankų: %1</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>Paskirties aplankų: %1</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 failo konfliktas</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Iš viso failų konfliktų: %1</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Kuriuos failus norite palikti?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Jei pasirinksite abi versijas, prie nukopijuoto failo pavadinimo bus pridėtas skaičius.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Failai iš</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Failai, jau esantys</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Failai iš %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Failai, jau esantys %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Failų konfliktų sąrašas</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Praleisti failus su ta pačia data ir dydžiu (%1)</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Tęsti</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Sukūrimo data: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Tuščias aplankas</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Elemento tipas: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipas: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Matmenys: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Dydis: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Keitimo data: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Aplankų: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Failų: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Uždaryti</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Aplanko parinktys</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Bendra</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Rodinys</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Paieška</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Taikyti</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Atkurti numatytuosius</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Atidaryti failų naršyklę ties:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Atidaryti failų naršyklę ties</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Pagrindinis aplankas</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>„Windows“ pagrindinis puslapis ir Šis kompiuteris šioje programoje nėra paleisties parinktys.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Naršyti aplankus</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Atidaryti kiekvieną aplanką tame pačiame lange</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Atidaryti kiekvieną aplanką atskirame lange</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Kai sąraše atidaromas aplanko elementas. Adreso juosta, šoninė juosta, Atidaryti naujame skirtuke ir kontekstinio meniu elementas Atidaryti šios parinkties nepaiso.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Elementų spustelėjimas</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Elementui atidaryti spustelėti vieną kartą</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Pasirinkimo užvedus delsa nustatoma Nuostatose.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Pabraukti piktogramų pavadinimus, kai užvedu žymeklį</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Pasirinkimą užvedus galima konfigūruoti, tačiau pavadinimų pabraukimas nepalaikomas.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Elementui atidaryti spustelėti dukart</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Privatumas</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Rodyti dažnai naudojamus aplankus</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Rodyti rekomendacijas pagal paskyrą</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>„OneDrive“ ir „Microsoft“ paskyros rekomendacijos nepasiekiamos.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Išvalyti naujausius failus ir paieškas</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Valyti</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Išvalo programos naujausius failus ir paieškas. Išvalymas patvirtinamas spustelėjus Taikyti arba Gerai; tai neturi įtakos sistemos istorijai.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Rodyti elementų skaičių ir laisvą vietą būsenos juostoje</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Būsenos juostos viduryje rodo aplanko elementų skaičių ir laisvą disko, kuriame jis yra, vietą (pavyzdžiui, „9 elementai, laisva 52,5 GB“). Kai nepažymėta, juostoje kairėje rodomas tik elementų skaičius. Virtualiuose aplankuose, pvz., Šis kompiuteris, laisva vieta nerodoma.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Naudoti klasikinius kontekstinius meniu
+(„Windows 10“ stilius)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Tinkinti…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Tinkinti kontekstinį meniu…
+Pakeiskite tvarką, pridėkite įrašų ir poįrašių su savo komandomis, eksportuokite ir importuokite.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Tinkinti kontekstinį meniu</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Dešiniuoju pelės klavišu iškart atidaro klasikinį meniu vietoje „Windows 11“ meniu. Taikoma visiems atidarytiems langams.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Aplanko rodiniai</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Taikyti aplankams</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Atstatyti aplankus</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Išplėstiniai nustatymai:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Failai ir aplankai</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Užšifruotus ar suglaudintus NTFS failus rodyti spalvotai</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Parinktis priklauso nuo „Windows“ NTFS integracijos.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Rodyti sinchronizavimo teikėjo pranešimus</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>„OneDrive“ ir kiti „Windows“ debesijos teikėjai neintegruoti.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Slėpti apsaugotus operacinės sistemos failus</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>„Windows“ sistemos failų apsauga čia nekonfigūruojama.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Paslėpti failai ir aplankai</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Rodyti paslėptus failus ir aplankus</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Nerodyti paslėptų failų ir aplankų</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Nustato numatytąją reikšmę aplankams be pasirinktinio rodinio.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Visada rodyti piktogramas, niekada miniatiūrų</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Atkurti ankstesnius aplankų langus prisijungiant</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Programa nevaldo prisijungimo; savo skirtukų atidarymas iš naujo yra Nuostatų parinktis.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Rodyti „Windows“ bibliotekas</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>„Windows“ bibliotekos nepasiekiamos.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Kaip ieškoti</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Juostos laukelis filtruoja pagal pavadinimą tik dabartiniame aplanke. Atskirai paieškai naudokite Rasti failus (Ctrl+F).</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Naudoti „Windows Search“ indeksą</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Programa nenaudoja nei „Windows Search“, nei „Windows“ indeksavimo.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Ieškant failų (be indekso)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Ieškoti ir poaplankiuose</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Įtraukti paslėptus failus ir aplankus</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Ieškoti suglaudintų failų viduje (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Paieška neskaito suglaudintų failų turinio.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Ieškoti naudojant „Cortana“ ir „OneDrive“</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Paieška nenaudoja „Cortana“, „OneDrive“ ar debesijos paskyrų paslaugų.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Laukiama</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Nepavyko įrašyti nustatymų. Pakeitimai galioja tik šiam seansui; patikrinkite konfigūracijos aplanko leidimus ir bandykite Taikyti dar kartą.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Piktogramų tema:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Piktogramų tema</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Grįžta prie „Fluent“ temos ir ištrina atsisiųstas „Windows“ piktogramas.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Nuostatos</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Programos nuostatos</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Elgsena, ekranas, naudotojo sąsaja, miniatiūros, garsas ir kiti išplėstiniai programos nustatymai.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Atidaryti Nuostatas…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Atidaro Nuostatų langą virš šio. Čia atlikti pakeitimai lieka laukiantys, kol bus spustelėta Taikyti arba Gerai.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Rodyti neseniai naudotus failus</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Naujus skirtukus atidaryti:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Naujus skirtukus atidaryti</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Pagrindinis</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Šis aplankas</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Ką atidaro mygtukas +, Ctrl+T ir dukart spustelėjimas skirtukų juostoje: pagrindinį puslapį arba dabartinio skirtuko aplanką. Alt+Home visada atidaro pagrindinį puslapį.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Naudoti dabartinį rodinį visiems aplankams ir pamiršti kiekvieno aplanko įsimintą rodinį bei rikiavimą. Išsaugotų stulpelių netrina.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Atkuria numatytąjį rodinį ir pamiršta kiekvieno aplanko įsimintą rodinį bei rikiavimą.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Prisiminti kiekvieno aplanko rodinio nustatymus</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Įjungta: kiekviename aplanke pasirinktas rodinys (Piktogramos, Sąrašas, Išsami informacija…) ir rikiavimas grįžta, kai aplankas atidaromas iš naujo.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Naujas aplankas</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Naujas teksto dokumentas</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Failų aplankas</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Taip</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pervardyti</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Pakeitus failo pavadinimo plėtinį, failas gali tapti nebenaudojamas.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Ar tikrai norite tai pakeisti?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Pervardyti aplanką</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Pervardyti failą</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Ar norite pervardyti „%1“ į „%2“?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Šioje vietoje jau yra aplankas tokiu pačiu pavadinimu.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Šioje vietoje jau yra failas tokiu pačiu pavadinimu.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Patvirtinti aplanko pakeitimą</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Šioje paskirties vietoje jau yra aplankas „%1“.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Jei kuris nors failas turi tą patį pavadinimą, būsite paklausti, ar norite jį pakeisti.
+
+Ar vis tiek norite sujungti šį aplanką</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Sukūrimo data: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>su šiuo?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Bandyti dar kartą</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Aplankas naudojamas</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Failas naudojamas</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Veiksmo neįmanoma užbaigti, nes aplankas arba jame esantis failas atidarytas kitoje programoje.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Uždarykite aplanką ar failą ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Veiksmo neįmanoma užbaigti, nes failas atidarytas kitoje programoje.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Veiksmo neįmanoma užbaigti, nes failas atidarytas programoje %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Uždarykite failą ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipas: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Dydis: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Keitimo data: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Prieiga prie paskirties aplanko uždrausta</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Prieiga prie aplanko uždrausta</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Prieiga prie failo uždrausta</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Šiam veiksmui atlikti reikia leidimo</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Failo pavadinimas per ilgas.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Elementas nerastas. Patikrinkite elemento vietą ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Nepakanka vietos diske šiai operacijai užbaigti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Operacijos nepavyko užbaigti.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Naujas</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Failo pavadinime negali būti nė vieno iš šių simbolių:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Naujas %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Ne visi elementai pervardyti (%1 iš %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Nepavyko pervardyti: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>ir dar %1</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Nebandyta: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Jau pervardyti elementai išlaiko naujus pavadinimus.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Perdavimo spartos grafikas</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Pristabdyta</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Sparta: skaičiuojama…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Kopijuojama</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Perkeliama</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Kuriamos nuorodos į</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Perkeliama į Šiukšlinę</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Naikinama</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Atkuriama</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Keičiami atributai:</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Aptinkami elementai</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>Baigta 0 %</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Daugiau informacijos</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Pristabdyti</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Pristabdyti operaciją</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Mažiau informacijos</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>perkelti į Šiukšlinę</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>naikinti</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Ruošiamasi: %1 iš %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 iš %3 į %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 iš %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Pavadinimas: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Liko laiko:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Liko elementų: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Liko elementų: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>Baigta %1 %</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Atšaukiama - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Pristabdyta - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Pristabdoma - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Pristabdoma…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Tęsti</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Tęsti operaciją</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Klaida</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Operacijos nepavyko užbaigti.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Failas naudojamas</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Veiksmo neįmanoma užbaigti, nes failas atidarytas kitoje programoje.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Uždarykite failą ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Reikia leidimo</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Šiam veiksmui atlikti reikia leidimo.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Sparta: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Sparta: %1 elem./s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Sparta: %1 elem./s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elementų: %1</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 min.</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 min.</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 val.</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 val.</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 ir %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Liko laiko: skaičiuojama…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Liko laiko: apie %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Įkeliama…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Daugiau aplankų nerodoma (riba: %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Nepavyko atidaryti aplanko</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Aplankas neatsakė (baigėsi skirtasis laikas)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Pagrindinis</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Šis kompiuteris</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Darbalaukis</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentai</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Paveikslėliai</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muzika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vaizdo įrašai</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Tinklas</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Šiukšlinė</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Vietos</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Įrenginiai ir diskai</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Tinklo vietos</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Atidaryti</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Atidaryti naujame &amp;skirtuke</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Atidaryti naujame &amp;lange</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Atsegti nuo Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Prisegti prie &amp;Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Atjungti</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Išimti</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Ypatybės</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Rodinys</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Rikiuoti pagal</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Didėjančia tvarka</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Mažėjančia tvarka</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;Grupuoti pagal</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipas</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Nėra)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>At&amp;naujinti</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>Į&amp;dėti</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Pridėti tinklo &amp;vietą</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Šis aplankas tuščias.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Jokie elementai neatitinka paieškos.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Labai didelės piktogramos</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Didelės piktogramos</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Vidutinės piktogramos</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Mažos piktogramos</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Sąrašas</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Išsami informacija</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Plytelės</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Turinys</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Pavadinimas</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Bendras dydis</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Laisva vieta</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Pavadinimas</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Keitimo data</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Sukūrimo data</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Naikinimo data</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Dydis</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipas</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Savininkas</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupė</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Didėjančia tvarka</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Mažėjančia tvarka</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Aplankai pirmiau</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Paslėpti paskutiniai</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Skirti didžiąsias ir mažąsias raides</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Išsamios informacijos sritis</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Naikinti aplanką</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Naikinti failą</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Ar tikrai norite perkelti šį aplanką į Šiukšlinę?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Ar tikrai norite perkelti šį failą į Šiukšlinę?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Ar tikrai norite visam laikui ištrinti šį aplanką?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Ar tikrai norite visam laikui ištrinti šį failą?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Sukūrimo data: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Keitimo data: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipas: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Dydis: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Pradinė vieta:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Naikinti kelis elementus</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Ar tikrai norite perkelti pasirinktus elementus (%1) į Šiukšlinę?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Ar tikrai norite visam laikui ištrinti pasirinktus elementus (%1)?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Ar tikrai norite visam laikui ištrinti visus Šiukšlinės elementus?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Taip</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Nepavyko patikrinti, ar šį aplanką galima perkelti į Šiukšlinę. Ar tikrai norite jį ištrinti visam laikui?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Nepavyko patikrinti, ar šį failą galima perkelti į Šiukšlinę. Ar tikrai norite jį ištrinti visam laikui?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Nepavyko patikrinti, ar pasirinktus elementus (%1) galima perkelti į Šiukšlinę. Ar tikrai norite juos ištrinti visam laikui?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Ištuštinti Šiukšlinę</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Šis aplankas per didelis Šiukšlinei.
+
+Ar norite jį ištrinti visam laikui?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Šis failas per didelis Šiukšlinei.
+
+Ar norite jį ištrinti visam laikui?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>ir dar %1</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>Elementas pasikeitė jums atsakius ir nebuvo ištrintas:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Elementai pasikeitė jums atsakius ir nebuvo ištrinti:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Naikinti</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Darbalaukis</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentai</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Paveikslėliai</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muzika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vaizdo įrašai</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Saugoma vietoje</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Visi failų tipai</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Vaizdai</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vaizdo įrašai</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filtras</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filtruoti pagal failo tipą</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Pagrindinis</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Naujausi</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Mėgstamiausi</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Bendrinami</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Nepavyksta parodyti naujausios veiklos</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Čia bus rodomi jūsų naujausi failai.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Čia bus rodomi jūsų mėgstamiausi.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Bendrinamų failų dar nėra</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Jokie elementai neatitinka paieškos.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Failų naršyklei reikia leidimo čia rodyti neseniai naudotus failus.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Čia bus rodomi jūsų atidaryti failai, kad galėtumėte juos greitai pasiekti.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Pasirinkite failą ir pasirinkite Pridėti prie mėgstamiausių, kad pasiektumėte jį čia.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Kai failas bus bendrinamas su jūsų paskyra, galėsite greitai jį pasiekti čia.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Atidaryti privatumo nustatymus Aplanko parinktyse</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Prisegta</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Kelias: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Atidaryti failo vietą</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Žr. daugiau šio failo veiksmų</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Rodinys</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Plytelės</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Turinys</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Rikiuoti &amp;pagal</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Grupuoti &amp;pagal</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Atnaujinti</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>Į&amp;dėti</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Atidaryti</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Atidaryti naujame &amp;skirtuke</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Atidaryti naujame &amp;lange</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Atsegti nuo Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Prisegti prie &amp;Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Pašalinti iš Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Kopijuoti kaip &amp;kelią</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopijuoti</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Ypatybės</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Pašalinti iš &amp;mėgstamiausių</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Pridėti prie mėgstamiausių</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Pašalinti iš sąrašo</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Atidaryti failo &amp;vietą</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Sparčioji prieiga</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Pavadinimas</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Prieigos data</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Veikla</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Naudoti „Windows“ piktogramas</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Atsisiunčiamos piktogramos…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Tikrinamos ir taikomos piktogramos…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Atsisiunčiamos piktogramos… (%1 iš %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>„Fluent“ tema vis dar naudojama.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>„Windows“ piktogramos dabar bus atsisiųstos iš interneto. Perskaitykite tai prieš tęsdami.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Piktogramos yra „Microsoft“ nuosavybė. Jos NĖRA šios programinės įrangos dalis ir jos neplatina.
+• Jos bus atsisiųstos iš trečiosios šalies saugyklos (%1, versija %2), kuri nedeklaruoja jokios licencijos ir nėra susijusi su šiuo projektu ar „Microsoft“.
+• Naudojate jas savo rizika ir tik asmeniniam naudojimui. Patikrinkite, ar tai leidžia „Microsoft“ sąlygos ir jūsų šalies įstatymai.
+• Nieko apie jus nesiunčiama; atsisiunčiami tik piktogramų failai.
+• Bet kada galite grįžti prie „Fluent“ temos ir ištrinti atsisiųstas piktogramas.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>„Windows“ piktogramos atsisiunčiamos jums patvirtinus.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Pašalinti atsisiųstas piktogramas</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>„Fluent“ (numatytoji)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Atsisiųsti ir naudoti</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Atsisiųstos piktogramos neišlaikė patikros ir buvo ištrintos (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>Paklydęs «%» pabaigoje; tiesioginiam % naudokite %%.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 čia negalima naudoti.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 išsiskleidžia į kelis argumentus ir turi būti atskiras argumentas.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Nežinoma vietos rezervavimo žymė %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Vietos rezervavimo žymės (kiekviena tampa atskirais argumentais, niekada apvalkalo tekstu):
+  %f  pirmojo elemento kelias
+  %F  visų elementų keliai (vieni argumente)
+  %n  pirmojo elemento pavadinimas
+  %N  visų elementų pavadinimai (vieni argumente)
+      (argumento pradžioje esantis pavadinimas perduodamas kaip ./pavadinimas, todėl niekada neskaitomas kaip parinktis, komanda ar parinkčių failas)
+  %d  rodomas aplankas
+  %p  aplankas, kuriame yra pirmasis elementas
+  %u  pirmojo elemento URL
+  %U  visų elementų URL (vieni argumente)
+  %%  tiesioginis %
+Aplanko fono meniu „elementas“ yra pats aplankas.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Tuščias šablonas.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Šablonas per ilgas (daugiausia %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Valdymo ar nematomi simboliai neleidžiami.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Per daug žvaigždučių šablone (daugiausia %1): kiekviena «*» padaugina pavadinimo tikrinimo darbą.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Per daug klaustukų šablone (daugiausia %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Per daug «[...]» klasių šablone (daugiausia %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Netinkamas MIME tipas (pavyzdžiai: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Programa negali būti tuščia.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Programoje yra nulinis simbolis.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Programoje yra valdymo ar nematomas simbolis (pavyzdžiui, teksto krypties), galintis paslėpti, ką ji daro.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Apvalkalo tekstas per ilgas.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Programa per ilga.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Programa turi būti absoliutusis kelias (/usr/bin/x) arba tik pavadinimas (x, ieškomas PATH): santykinis kelias, pvz., «%1», priklausytų nuo dabartinio aplanko.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Programoje negali būti vietos rezervavimo žymių (kelias niekada netampa vykdomuoju failu); tiesioginiam % naudokite %%.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Per daug argumentų (daugiausia %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Argumentas %1 per ilgas.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Argumente %1 yra nulinis simbolis.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Argumente %1 yra valdymo ar nematomas simbolis (pavyzdžiui, teksto krypties).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argumentas %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Netinkamas darbo katalogas.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Darbo katalogas: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Darbo katalogas turi būti absoliutusis kelias (arba prasidėti %d ar %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[terminale] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Netinkamas identifikatorius (naudokite raides, skaitmenis ir . _ : -, iki %1 simbolių).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Tik submeniu turi antrinių elementų.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Identifikatorius «%1» rezervuotas standartiniam elementui.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Identifikatorius «%1» rezervuotas standartiniam skirtukui.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Etiketė negali būti tuščia.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Etiketė per ilga (daugiausia %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Etiketėje valdymo ar nematomi simboliai (įskaitant teksto krypties) neleidžiami.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Etiketė «%1» sutampa su standartiniu meniu elementu; pasirinkite kitą, kad nesuklaidintumėte meniu naudotojų.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Piktogramos pavadinimas per ilgas.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Naudokite temos piktogramos pavadinimą (raidės, skaitmenys, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Nežinomas tipas «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Tipo «%1» šiame meniu nėra.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Per daug šablonų (daugiausia %1 viename sąraše).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Už leistino diapazono ribų.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Minimumas didesnis už maksimumą.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Įrašas nebūtų rodomas jokiame meniu (klasikiniame/moderniame).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submeniu įdėti per giliai (daugiausia %1 lygių).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standartiniai elementai gali būti tik meniu šakniniame lygyje.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Versija %1 nėra dabartinė (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Nežinomas standartinis elementas «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Pasikartojantis standartinis elementas «%1».</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Pasikartojantis identifikatorius «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Per daug įrašų (daugiausia %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Įrašas «%1» išjungtas (pataisykite redaktoriuje): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Failas per didelis (%1 baitų; daugiausia %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>Netinkamas JSON (pozicija %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Dokumentas turi būti JSON objektas.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Nėra versijos: traktuojama kaip juodraštis (versija 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Turi būti neneigiamas sveikasis skaičius.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Būsima versija (%1): ši programos versija supranta iki %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Versijos %1 dokumentas perkeltas į %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Tikėtasi «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Privalomas laukas.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Turi būti objektas.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Nežinomas standartinis elementas «%1» ignoruotas.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» yra standartinis elementas ir buvo grąžintas į šakninį lygį.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» pasikartojo; kopija ignoruota.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Identifikatorius «%1» pasikartoja arba netinkamas; atnaujintas.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Standartinio elemento «%1» trūko ir jis vėl įterptas numatytoje vietoje.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>Trūko standartinių elementų (%1) ir jie vėl įterpti numatytoje vietoje: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Nepasirinktas joks elementas.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Elemento pavadinimas nėra tinkamas UTF-8 ir negali būti saugiai perduotas komandai.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Elementas nėra vietinis failas (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Elementas nėra vietinis failas (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Elementas neturi URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Dabartinis aplankas nežinomas (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Aplanko pavadinimas nėra tinkamas UTF-8 ir negali būti saugiai perduotas komandai.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Vieno iš elementų pavadinimas nėra tinkamas UTF-8 ir negali būti saugiai perduotas komandai.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Vienas iš elementų nėra vietinis failas (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Vienas iš elementų neturi URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Programa «%1» turi būti absoliutusis kelias, kad ją būtų galima vykdyti terminale.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Nesukonfigūruota jokia terminalo emuliatorius (Nuostatos &gt; Išplėstinės).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal komandą gauna tik kaip vieną tekstą (-e), o tai nesaugu su failų pavadinimais. Pasirinkite kitą emuliatorių Nuostatos &gt; Išplėstinės (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» nebuvo tvarkoje ir buvo pridėtas gale.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Kai kurių pasirinktinių įrašų filtrai šiam pasirinkimui reikalauja per daug darbo; jie paslėpti šiame meniu.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Baigta, išėjimo kodas %1. Paspauskite Enter, kad uždarytumėte]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Nežinomas raktas.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Privalomas laukas.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Turi būti eilutė.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Turi būti true arba false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Turi būti sveikasis skaičius nuo 0 iki %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Turi būti eilučių sąrašas.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Sąrašas per ilgas (daugiausia %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Turi būti objektas.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Nežinomas kontekstas «%1» (naudokite classic arba modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Vykdoma apvalkale: programos tekstą interpretuoja /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Per daug įrašų (daugiausia %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Nežinomas tipas «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submeniu įdėti per giliai (daugiausia %1 lygių).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Turi būti sąrašas.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Tinkinti kontekstinį meniu</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Įspėjimai apie konfigūracijos failą</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Tinkintinas meniu</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Failai, aplankai ir diskai</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Aplanko fonas</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Perkelti &amp;aukštyn</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Perkelia įrašą viena pozicija aukštyn (Alt+Aukštyn)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Perkelti &amp;žemyn</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Perkelia įrašą viena pozicija žemyn (Alt+Žemyn)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>Su&amp;mažinti įtrauką</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Išima įrašą iš submeniu (Alt+Kairėn)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>Padidinti &amp;įtrauką</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Įdeda įrašą į ankstesnį submeniu (Alt+Dešinėn)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Pridėti &amp;įrašą</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Naujas įrašas su komanda (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Pridėti &amp;submeniu</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Naujas submeniu</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Pridėti po&amp;įrašį</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Naujas įrašas pasirinktame submeniu</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Pridėti sk&amp;yriklį</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Skiriamoji linija</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Dubliuoti</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Pasirinktinio įrašo kopija (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>Pa&amp;šalinti</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Pašalina pasirinktinį įrašą (Delete). Standartinių elementų pašalinti negalima.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Atšaukti</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Atšaukia paskutinį pakeitimą (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>Pa&amp;kartoti</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Pakartoja atšauktą pakeitimą (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Meniu įrašai</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Kontekstinio meniu įrašų sąrašas. Elementai su spyna yra standartiniai ir gali būti tik perrikiuojami.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Įrašas</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipas</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Ypatybės ir peržiūra</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Ypatybės</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Peržiūra, skirta</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Failas</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Aplankas</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Diskas</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Pasirinktų elementų skaičius</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Vienas elementas</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Keli elementai (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Meniu stilius</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Klasikinis</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Modernus</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Pavyzdinis pavadinimas</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>MIME tipas nustatomas pagal pavyzdinio pavadinimo plėtinį.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Meniu:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Pasirinkimas:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>S&amp;tilius:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>Pavyzdinis &amp;pavadinimas:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Gaunamas meniu</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Peržiūra naudoja tą patį variklį kaip tikrasis meniu ir rodo, kas pasirodo šio tipo elementui.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Per&amp;žiūra</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Pranešimas</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Atkurti &amp;numatytąjį…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Grįžta prie gamyklinio meniu (prašo patvirtinimo)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Importuoti…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Nuskaito JSON failą. Parodo, kas bus importuota, ir prieš bet kokį pakeitimą prašo patvirtinimo.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;ksportuoti…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Įrašo meniu į JSON failą</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Taikyti</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>aplankas</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Vietinis diskas</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>dabartinis aplankas</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>pavyzdys.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Etiketė</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Įrašo tekstas. Prieš sparčiojo klavišo raidę naudokite &amp;.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Piktograma</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>pavadinimas piktogramų temoje (neprivaloma)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>Įj&amp;ungta (rodoma meniu)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Etiketė:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Piktograma:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Komanda</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>pvz., /usr/bin/convert arba eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumentai, po vieną eilutėje</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>po vieną argumentą eilutėje, pvz.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Kiekviena eilutė yra vienas argumentas (be kabučių, be apvalkalo). Eilutės pabaigai naudokite \n, o atvirkštiniam pasvirajam brūkšniui \\.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Vietos rezervavimo žymės: %f %F failas(-ai) · %n %N pavadinimas(-ai) · %d aplankas · %p elemento aplankas · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Darbo aplankas</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>tuščia = rodomas aplankas; absoliutusis kelias, %d arba %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Vykdyti &amp;terminale</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Laukti pabaigos ir rodyti nesėkmes</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Kai nepažymėta, programa paleidžiama ir paliekama veikti savarankiškai (neblokuoja ir nerodoma išėjimo klaida).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Vykdyti &amp;apvalkale (pavojinga)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Lauko Programa tekstas tampa /bin/sh scenarijumi; argumentai gaunami kaip $1, $2… (naudokite &quot;$@&quot;). Nekurkite komandų su %f scenarijaus viduje.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Įspėjimas: apvalkalo režimu programos tekstą interpretuoja /bin/sh. Failai vis tiek gaunami kaip parametrai ($1, $@), niekada teksto viduje.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Pro&amp;grama:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;umentai:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Darbo &amp;aplankas:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Kur rodoma</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Tik (pavadinimai ir MIME tipai)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>pvz., *.png; *.jpg; image/*  (tuščia = visi)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Šablonai atskirti ;. Pavadinimai (*.png, ataskaita*) arba MIME tipai (image/*, text/plain). Pasirinkus kelis elementus, turi atitikti visi.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Niekada (pavadinimai ir MIME tipai)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>pvz., *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Jei bet kuris pasirinktas elementas atitinka vieną iš šių šablonų, įrašas nerodomas.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Mažiausias pasirinktų elementų skaičius</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>be minimumo</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Didžiausias pasirinktų elementų skaičius</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>be maksimumo</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Klasikinis meniu</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Modernus meniu</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Tipai:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Tik:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>&amp;Niekada:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>Mažiausiai &amp;elementų:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Daugi&amp;ausiai elementų:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Meniu stilius:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Įrašo problemos</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Atmesti pakeitimus, kurie dar netaikyti?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Standartiniai elementai gali būti tik meniu šakniniame lygyje.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Įrašo negalima perkelti į jį patį.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submeniu įdėti per giliai (daugiausia %1 lygių).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Naujas įrašas</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Naujas poįrašis</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (kopija)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Standartinių elementų pašalinti negalima; galima tik perrikiuoti.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Atkurti numatytąjį</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Pašalinti visus pasirinktinius įrašus ir grįžti prie gamyklinės kontekstinio meniu tvarkos? Pakeitimas įsigalioja tik po Taikyti ir prieš tai gali būti atšauktas.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Numatytasis meniu atkurtas (dar netaikyta).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Negalima taikyti: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Taikymas atšauktas: meniu failą pakeitė kitas langas ar programa nuo tada, kai šis redaktorius jį perskaitė.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Nepavyko įrašyti konfigūracijos: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Pritaikyta. Įsigalioja nuo kito kontekstinio meniu visuose languose.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Kontekstinio meniu failą pakeitė kitas langas ar programa po to, kai šis redaktorius jį atidarė.
+
+Jei pritaikysite dabar, tie pakeitimai bus prarasti.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Įkelti iš failo iš naujo (atmeta mano pakeitimus)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Perrašyti tuo, kas yra čia</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Įkelta iš failo iš naujo: už šio redaktoriaus ribų atlikti pakeitimai įkelti, o jūsų atmesti.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Taip</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Nepavyko eksportuoti: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Eksportuota į %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Eksportuoti meniu</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Ką eksportuoti?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Viską (standartinius + pasirinktinius)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Tik pasirinktinius įrašus</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Eksportuoti kontekstinį meniu</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Kontekstinis meniu (*.json);;Visi failai (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importuoti kontekstinį meniu</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Nepavyko perskaityti %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: failas per didelis (daugiausia %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Importas atmestas</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Failas %1 neimportuotas: jis neišlaikė patikros. Niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Klaidos pagal kelią</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Importas atmestas: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Importuota (iš viso pasirinktinių įrašų: %1); dar netaikyta.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Standartinis meniu elementas: jį galima perrikiuoti, bet negalima pašalinti ar keisti.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  skyriklis  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Standartinis skyriklis: jį galima perkelti arba pašalinti.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Pašalina pasirinktinį įrašą (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Pasirinkite sąrašo įrašą arba naudokite Pridėti įrašą.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» yra standartinis kontekstinio meniu elementas. Jį galima perkelti (Perkelti aukštyn, Perkelti žemyn, vilkti), bet negalima pašalinti, pervardyti ar keisti.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Skyriklis: linija tarp įrašų grupių. Jį galima perkelti, dubliuoti arba pašalinti.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n problema, kurią reikia pataisyti prieš taikant. Pirma: %1</numerusform><numerusform>%n problemos, kurias reikia pataisyti prieš taikant. Pirma: %1</numerusform><numerusform>%n problemų, kurias reikia pataisyti prieš taikant. Pirma: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>pavyzdys</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(kiti sistemos elementai)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Atidaryti</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Atidaryti naujame skirtuke</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Atidaryti naujame lange</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Prisegti prie Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Redaguoti teksto redaktoriuje</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Atidaryti terminale</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Atidaryti naudojant</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Ištraukti viską…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Ištraukti čia</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Kopijuoti kaip kelią</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Kiti sistemos elementai</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Siųsti į</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Naujas</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Iškirpti</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopijuoti</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Įdėti</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Išimti</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Atkurti</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Sukurti nuorodą</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Naikinti</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pervardyti</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ypatybės</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Rodinys</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Rikiuoti pagal</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Grupuoti pagal</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Atnaujinti</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Pasirinkti viską</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Rodyti paslėptus failus</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Pridėti tinklo vietą</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Numatytasis</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Skyriklis</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Programa «%1» nerasta PATH (santykiniai įrašai, pvz., «.» ar tušti, ignoruojami).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Programa «%1» nėra absoliutusis kelias; santykinis kelias priklausytų nuo darbo aplanko.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» neegzistuoja arba nėra vykdomasis.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Standartinio įrašo «%1» plane nebuvo ir jis grąžintas į pabaigą.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Kontekstinis meniu: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Darbo aplanko «%1» nėra.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Nepavyko paleisti: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Komanda baigėsi kodu %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Komanda buvo nutraukta.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importuoti kontekstinį meniu</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Failas: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>ĮSPĖJIMAS: šiame faile yra %n komanda. Ji lieka meniu ir vykdoma su jūsų leidimais, kai ją aktyvinate. Dabar niekas nevykdoma, bet importuokite tik failus iš žmonių, kuriais pasitikite. Peržiūrėkite sąrašą žemiau.</numerusform><numerusform>ĮSPĖJIMAS: šiame faile yra %n komandos. Jos lieka meniu ir vykdomos su jūsų leidimais, kai jas aktyvinate. Dabar niekas nevykdoma, bet importuokite tik failus iš žmonių, kuriais pasitikite. Peržiūrėkite sąrašą žemiau.</numerusform><numerusform>ĮSPĖJIMAS: šiame faile yra %n komandų. Jos lieka meniu ir vykdomos su jūsų leidimais, kai jas aktyvinate. Dabar niekas nevykdoma, bet importuokite tik failus iš žmonių, kuriais pasitikite. Peržiūrėkite sąrašą žemiau.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Komandos, kurios bus importuotos</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Vieta</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Įrašas</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Komanda</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NE-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[ILGA EILUTĖ] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Kiekviena komanda visa (niekas nesutrumpinta; paryškinta: ne-ASCII simboliai, eilučių lūžiai ir išvengimo seka, ilgos eilutės):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Visos komandos</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Suprantu, kad šios komandos gali būti vykdomos, ir noriu jas importuoti</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Kaip importuoti</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Sujungti</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Prideda failo pasirinktinius įrašus prie esamų. Standartinių elementų tvarka lieka nepakitusi.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Pakeisti</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Naudoja failo tvarką ir įrašus. Standartiniai elementai lieka meniu: jie niekada nedingsta.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Importuoti</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>Komandų: %1, submeniu: %2, savų skyriklių: %3; standartinių elementų pozicija: %4.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>Komandų, naudojančių apvalkalą: %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Failas yra simbolinė nuoroda ir nenaudojamas (ir nekeičiamas); padėkite čia įprastą failą.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Nepavyko perskaityti failo: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Kelias nėra įprastas failas (aplankas, kanalas ar įrenginys) ir nenaudojamas.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Failas priklauso kitam naudotojui (uid %1) ir nenaudojamas, net ir administratoriaus.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Failą gali keisti kiti naudotojai ir jo nepavyko apriboti (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Failo aplanką gali keisti kiti naudotojai ir jo nepavyko apriboti.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Kontekstinio meniu tinkinimo failo nepavyko naudoti; naudojamas numatytasis meniu. Failas paliktas, kad galėtumėte jį atkurti: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Failas per didelis.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Tuščias kelias.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Nepavyko sukurti konfigūracijos aplanko.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Konfigūracijos failas yra simbolinė nuoroda; norėdami taikyti, pašalinkite ją arba pakeiskite įprastu failu.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Konfigūracijos failo kelias nėra įprastas failas; norėdami taikyti, pašalinkite jį.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Nepavyko perskaityti dabartinio failo atsarginei kopijai: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Nepavyko sukurti dabartinio failo atsarginės kopijos: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Naršymo sritis</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Prisegtos vietos, Šis kompiuteris ir Tinklas</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Pagrindinis</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Šiukšlinė</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Šis kompiuteris</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Tinklas</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Darbalaukis</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Dokumentai</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Paveikslėliai</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Muzika</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vaizdo įrašai</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elementų: %1</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>Pasirinktas 1 elementas</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Pasirinkta elementų: %1</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>Laisva: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>Su&amp;skleisti</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>Iš&amp;skleisti</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Atidaryti naujame &amp;procese</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Atidaryti naujame &amp;skirtuke</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Atidaryti naujame &amp;lange</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Prisegti dabartinį aplanką prie Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>Atsegti nuo &amp;Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Prisegti prie Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Prisegti prie &amp;Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>Paša&amp;linti iš Sparčiosios prieigos</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Atidaryti &amp;terminale</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Atidaryti Power&amp;Shell langą čia</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Nuskaityti naudojant „Microsoft Defender“...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Įjungti BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Suteikti &amp;prieigą</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Atkurti &amp;ankstesnes versijas</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Įtraukti į biblioteką</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Prisegti prie &amp;Pradžios</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Kopijuoti &amp;kaip kelią</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>S&amp;iųsti į</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>Iš&amp;kirpti</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Kopijuoti</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Naikinti</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Per&amp;vardyti</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Naujas</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Ypatybės</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>For&amp;matuoti...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Išimti</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Atjungti</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>Tvar&amp;kyti</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Susieti tinklo &amp;diską...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Atjungti tinklo d&amp;iską...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Pridėti tinklo &amp;vietą</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Ištuštinti &amp;Šiukšlinę</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Atkurti numatytąsias bibliotekas</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Nerodyti naršymo srityje</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Rodyti &amp;bibliotekas</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Išskleisti &amp;visus aplankus</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Išskleisti iki dabartinio &amp;aplanko</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Aplankas</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Prijungti</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Failų naršyklė</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>„Windows“ negali rasti „%1“. Patikrinkite rašybą ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Šiuo metu neturite leidimo pasiekti šį aplanką.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Spustelėkite Tęsti, kad nuolat gautumėte prieigą prie šio aplanko.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Tęsti</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Tinklo klaida</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>„Windows“ negali pasiekti %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Patikrinkite pavadinimo rašybą. Kitu atveju gali būti problema su tinklu. Norėdami pabandyti nustatyti ir išspręsti tinklo problemas, spustelėkite Diagnozuoti.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Klaidos kodas: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Nepavyksta rasti tinklo pavadinimo.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Tinklo kelias nerastas.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnozuoti</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Aplankas naudojamas</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Veiksmo neįmanoma užbaigti, nes aplankas arba jame esantis failas atidarytas kitoje programoje.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Uždarykite aplanką ar failą ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Bandyti dar kartą</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problema išimant USB masinės atminties įrenginį</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Šis įrenginys šiuo metu naudojamas. Uždarykite visas programas, langus ar kitus skirtukus, kurie gali jį naudoti, ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Vieta nepasiekiama</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 nepasiekiamas.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>„Windows“ negali pasiekti „%1“.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Žr. išsamią informaciją</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Slėpti išsamią informaciją</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Nepavyko perskaityti elemento informacijos.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Simbolinė nuoroda neturi savų leidimų: atidarykite tikslinio failo ypatybes.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Aplankai nevykdomi kaip programos. Aplankui sistemos vykdymo leidimas yra prieiga prie jo (Redaguoti…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Kaip programą galima vykdyti tik įprastus failus.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Šio elemento failų sistema yra tik skaitoma.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Leidimus gali keisti tik savininkas arba administratorius.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>tai simbolinė nuoroda; leidimas priklauso tiksliniam failui</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>tai nėra įprastas failas</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>failų sistema priėmė pakeitimą, bet nepritaikė vykdymo leidimo (įprasta vfat, ntfs ir kai kuriose FUSE failų sistemose, turinčiose vieną fiksuotą režimą visiems failams)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>nepavyko pakeisti leidimo: /proc neprijungtas (jo reikia failui keisti nesekant simbolinių nuorodų)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Failo pavadinimas negali būti tuščias ar turėti „/“.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Šiame aplanke jau yra elementas pavadinimu „%1“.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Nepavyko pervardyti: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Taip</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ypatybės</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopijuoti</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Failų aplankas</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Failas</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Failo tipas:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Atidaroma naudojant:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Dydis diske:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Pakeista:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Pasiektas:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Sukurta:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Atributai:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Turinys:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Elementų: %1</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 ypatybės</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Bendra</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Sauga</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Išsami informacija</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Taikyti</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tipas:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Keisti…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Vieta:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Dydis:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Tik skaityti</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Paslėptas</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>„Linux“ sistemoje elemento slėpimas priklauso nuo jo pavadinimo (prasidedančio tašku). Norėdami tai pakeisti, pervardykite elementą.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Visi %1 tipo</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Keli tipai</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Visi iš %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Kelios vietos</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Skaičiuojama…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Atributus galima keisti tik vietiniams elementams.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 failas</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 failai</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 aplankas</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 aplankai</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(nėra programos)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Vykdyti</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Leisti vykdyti failą kaip programą</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Nė vienas pasirinktas elementas neleidžia keisti vykdymo kaip programos.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Pažymėta: savininkas, grupė ir kiti, galintys skaityti failą, galės jį ir vykdyti. Nepažymėta: niekas negalės jo vykdyti.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Elementų būsenos skiriasi: niekas nesikeičia, kol nepažymėsite arba nenuimsite žymės.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+Nebus pakeista elementų: %1 iš %2 (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Pasirinkta keli elementai: savininko, grupės ir kitų leidimai redaguojami po vieną elementą. Žemiau esanti parinktis taikoma visiems įprastiems pasirinkimo failams.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Objekto pavadinimas:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Grupių ar naudotojų pavadinimai:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (savininkas)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (grupė)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Kiti</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Redaguoti…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Norėdami keisti leidimus, spustelėkite Redaguoti.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Leidimai, skirti:
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Leisti</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Drausti</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Aukščiau pateikti leidimai yra failų sistemos prieigos bitai (savininkas, grupė ir kiti). „Drausti“ reiškia, kad bitas nenustatytas.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Skaityti</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Rašyti</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Pasiekti aplanką (vykdyti)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Vykdyti</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Savininkas</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupė</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Keisti leidimus</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Pakeisti „%1“ leidimus iš %2 į %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Ypatybė</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Reikšmė</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Aprašas</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Pavadinimas</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Tema</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Įvertinimas</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Žymos</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Komentarai</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Vaizdas</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Matmenys</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Plotis</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Aukštis</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Horizontalioji skyra</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Vertikalioji skyra</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bitų gylis</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Pavadinimas</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Elemento tipas</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Aplanko kelias</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Sukūrimo data</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Keitimo data</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Prieigos data</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Dydis</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Atributai</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Savininkas</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>%1 leidimai</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Taikomi atributai</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Skaičiuojami elementai…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Jei atšauksite, tai, kas jau pakeista, lieka pakeista: pakeitimai neatšaukiami.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>Rasta elementų: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>Rasta elementų: %1</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 iš 1 elemento</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 iš %2 elementų</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Nustatoma kaip tik skaitoma…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Šalinamas tik skaitomo nustatymas…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Operacija atšaukta</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Atributai pritaikyti su nesėkmėmis</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Atributai pritaikyti</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>Pakeista elementų: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>Pakeista elementų: %1</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>Nesėkmių: %1</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>Nesėkmių: %1</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>Elementų, kurie jau turėjo šį atributą: %1.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>Elementų, kurie jau turėjo šį atributą: %1.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>Simbolinių nuorodų palikta nepakeistų: %1 (nuorodos niekada nesekamos).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>Simbolinių nuorodų palikta nepakeistų: %1 (nuorodos niekada nesekamos).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Neįeita į aplankų: %1 (kitas prijungimo taškas arba giliau nei %2 lygių).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Neįeita į aplankų: %1 (kitas prijungimo taškas arba giliau nei %2 lygių).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Operacija buvo atšaukta. Jau apdoroti elementai lieka pakeisti; pakeitimai neatšaukiami.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Kai kurių elementų nepavyko pakeisti. Kiti lieka pakeisti; pakeitimai neatšaukiami.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… ir dar %1, kurie neišvardyti.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… ir dar %1, kurie neišvardyti.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Nesėkmės:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Aplankai, į kuriuos neįeita:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Atšaukiama…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>kitas prijungimo taškas (neįeita)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>giliau nei %1 lygių (neįeita)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc neprijungtas (jo reikia failui keisti nesekant simbolinių nuorodų)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>failų sistema priėmė pakeitimą, bet jo nepritaikė (įprasta vfat, ntfs ir kai kuriuose FUSE prijungimuose)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>nepavyko atidaryti aplanko: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>nepavyko perskaityti aplanko: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>leidimų pakeisti negalima (simbolinė nuoroda)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Patvirtinti atributų pakeitimus</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>nustatyti kaip tik skaitomą</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>pašalinti tik skaitomą</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Pasirinkote atlikti šiuos atributų pakeitimus:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Ar norite taikyti šį pakeitimą tik šiam aplankui, ar ir visiems poaplankiams bei failams?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Taikyti pakeitimus tik šiam aplankui</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Taikyti pakeitimus šiam aplankui, poaplankiams ir failams</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Kopijuoti čia</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Perkelti čia</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Sukurti &amp;nuorodas čia</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>At&amp;šaukti</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Uždaryti skirtuką</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Uždaryti kitus skirtukus</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Uždaryti skirtukus dešinėje</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Dubliuoti skirtuką</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Atidaryti naudojant</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Išsami informacija</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Didelės piktogramos</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Naujas skirtukas</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Sumažinti</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Padidinti</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Atkurti</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>duomenų aplankas</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Atsisiuntimas buvo atšauktas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Nepavyko pasiekti interneto. Patikrinkite ryšį ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Atsisiuntimas truko per ilgai ir buvo sustabdytas.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Failo %1 saugykloje nebėra. Saugykla priklauso trečiajai šaliai ir galėjo būti pakeista ar pašalinta.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>Serveris atsakė klaida (%1) atsisiunčiant %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Atsisiuntimo adreso nėra leidžiamų sąraše, todėl jis atmestas.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Serveris bandė nukreipti atsisiuntimą kitu adresu. Dėl saugumo tai atmesta.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Failas %1 didesnis už leidžiamą ribą ir buvo atmestas.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Failas %1 nėra tinkama piktograma (.ico) ir buvo atmestas.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Failas %1 neatitinka šioje programoje įrašytos patikros (sha256) ir buvo atmestas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Nepavyko įrašyti piktogramų į jūsų duomenų aplanką.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Šios programos piktogramų sąrašas netinkamas.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Perkelti į %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Kopijuoti į %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Sukurti nuorodą aplanke %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Negalite perkelti ar kopijuoti aplanko „%1“ į jį patį ar į vieną iš jo poaplankių.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Vilkimas ir paleidimas</translation>
     </message>
 </context>
 </TS>

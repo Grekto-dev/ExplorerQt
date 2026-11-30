@@ -3170,7 +3170,7 @@ lxsudo dbus-run-session -- %s</translation>
     </message>
     <message>
         <source>Entrada: «</source>
-        <translation>Položka: „</translation>
+        <translation>Položka: «</translation>
     </message>
     <message>
         <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.

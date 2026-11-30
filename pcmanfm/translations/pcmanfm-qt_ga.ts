@@ -885,7 +885,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation type="unfinished"></translation>
+        <translation>Míreanna &amp;folaithe</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1025,57 +1025,57 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ardaitheach</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Íslitheach</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ainm</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation type="unfinished"></translation>
+        <translation>Dáta &amp;athraithe</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation type="unfinished"></translation>
+        <translation>Dáta &amp;cruthaithe</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation type="unfinished"></translation>
+        <translation>Am &amp;scriosta</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Cineál</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Úinéir</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Grúpa</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation type="unfinished"></translation>
+        <translation>Fillteáin &amp;ar dtús</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation type="unfinished"></translation>
+        <translation>Folaithe &amp;ar deireadh</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1110,12 +1110,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation type="unfinished"></translation>
+        <translation>Íogair do &amp;chás</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Méid</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1190,12 +1190,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Mionsamhlacha</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>Mionsamhlacha</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1412,7 +1412,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Oscail sa &amp;Teirminéal</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1489,6 +1489,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Taispeáin</translation>
     </message>
 </context>
 <context>
@@ -1591,6 +1595,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Theip ar fhíorú na ndeilbhíní Windows a íoslódáladh agus scriosadh iad. Tá téama Fluent in úsáid.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Úsáid deilbhíní Windows</translation>
     </message>
 </context>
 <context>
@@ -1870,6 +1882,202 @@ are left clicked, even when it is not the default file manager.</source>
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Níorbh fhéidir an comhad ZIP a chruthú</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Níor aimsíodh an clár zip.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Roghnaigh míreanna áitiúla ón bhfillteán céanna.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Ní féidir ceann de na hainmneacha roghnaithe a léiriú sa phróiseas áitiúil.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Tá mír ann cheana ag %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Níorbh fhéidir comhad sealadach a chruthú i %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>Chríochnaigh an clár zip gan an comhad a chruthú.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Níorbh fhéidir %1 a scríobh gan mír atá ann cheana a chur ina ionad.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Cuardaigh %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Bog go dtí an Araid Athchúrsála</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Scrios</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Siar</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Ar aghaidh</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Leibhéal amháin suas</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Athnuaigh</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>an fillteán seo</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Scag comhaid san fhillteán seo</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Scagaire áitiúil de réir ainm san fhillteán seo. Le haghaidh cuardach athchúrsach, úsáid Aimsigh comhaid sa roghchlár ardleibhéil.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nua</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Gearr</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Cóipeáil</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Greamaigh</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Athainmnigh</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Roinn</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Roinn (níl ar fáil sa leagan seo)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Sórtáil</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Amharc</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Roghchlár ardleibhéil</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Comhbhrúigh go comhad ZIP</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Ceangail le Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Cuir le ceanáin</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Níl ceanáin comhad ar fáil fós.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Cóipeáil an chonair</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Roghnaigh gach rud</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Ná roghnaigh aon rud</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Inbhéartaigh an roghnú</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Airíonna</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Roghanna</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Sonraí</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Taispeáin nó folaigh an phána sonraí.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Barra seoltaí</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Deilbhíní an-mhóra</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Deilbhíní móra</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Deilbhíní meánmhéide</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Deilbhíní beaga</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Liosta</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Leacáin</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Ábhar</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Féach ar thuilleadh</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1902,6 +2110,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>Fanann feistiú uathoibríoch agus uathrith meáin faoi fhreagracht an chórais, ní faoi fhreagracht an fheidhmchláir seo.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Úsáid “Tá” mar an cnaipe réamhshocraithe i ndeimhniúcháin scriosta</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>As (an réamhshocrú sábháilte): tá an fócas tosaigh agus an eochair Enter ar “Níl”. Air: tá siad ar “Tá”, mar a bhíonn i Windows. Freagraíonn Esc, an X agus Alt+F4 “Níl” i gcónaí.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Téama deilbhíní:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Baile</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>An fillteán seo</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>An t-ábhar a osclaíonn an cnaipe +, Ctrl+T agus cliceáil dhúbailte ar an stiall cluaisíní: leathanach Baile nó fillteán an chluaisín reatha. Osclaíonn Alt+Home Baile i gcónaí.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Oscail cluaisíní nua i:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Téama:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Úsáid socrú an chórais</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Éadrom</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Dorcha</translation>
     </message>
 </context>
 <context>
@@ -1980,6 +2236,14 @@ They might be useful if those folders are created again.</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>An ríomhaire seo</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Baile</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2000,18 +2264,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation type="unfinished"></translation>
+        <translation>Oscail i gcluaisín nu&amp;a</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation type="unfinished"></translation>
+        <translation>Oscail i bhfuinneog &amp;nua</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Oscail sa Teirminé&amp;al</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2605,6 +2869,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Fréamh an chórais comhad</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>An ríomhaire seo</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Glan</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Glan an scagaire</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Gearr</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Cóipeáil</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Athainmnigh</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Scrios</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Fillteáin tuismitheoirí folaithe</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Scrollaigh go deireadh na conaire</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Cruthaigh aicearra</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Níorbh fhéidir an t-aicearra a chruthú chuig: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Deasc (cruthaigh aicearra)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Cáipéisí</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Fillteán comhbhrúite</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Aicearra</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Oscail</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Oscail &amp;le</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Oscail i gcluaisín nu&amp;a</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Oscail i bhfuinneog &amp;nua</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Oscail sa Teirminé&amp;al</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>Eastósc &amp;Uile…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Eastósc a&amp;nseo</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>Ge&amp;arr</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Cóipeáil</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Greamaigh</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Scrios</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Athchuir</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Athain&amp;mnigh</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Airíonna</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Nua</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Dícheangail ó Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Ceangail le &amp;Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>Cuir &amp;in eagar in eagarthóir téacs</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Osclaítear san eagarthóir téacs réamhshocraithe: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Cóipeáil mar &amp;chonair</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>Se&amp;ol chuig</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Cruthaigh &amp;aicearra</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Sórtáil de réir</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Taispeáin comhaid agus fillt&amp;eáin fholaithe</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Roghnaigh &amp;gach rud</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Amharc</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>Ath&amp;nuaigh</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Aicearra</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Comhad</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>Comhad %1</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Roghnaigh comhad amháin chun tuilleadh faisnéise a fháil agus a ábhar scamall a roinnt.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Míreanna: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Míreanna roghnaithe: %1</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Araid Athchúrsála</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Líonra</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Suíomh an chomhaid</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Dáta athraithe</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Cineál</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Fillteán comhad</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Méid</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Spás in úsáid</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Spás saor</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Méid iomlán</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Córas comhad</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Roinn</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Sonraí</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Airíonna</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Roinn (níl ar fáil sa leagan seo)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Toisí</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>tá</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>níl</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Iontráil: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] Is script shell (/bin/sh -c) é an réimse «Clár»: léirmhínítear é, ní ritear amháin é.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] Faigheann «%1» cód leabaithe (-c, -e...) agus léirmhínníonn sé é mar script.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Script shell:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Clár: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argóintí (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ tá %2 charachtar in argóint %1 (líne fhada): taispeánta go hiomlán thíos</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Fillteán oibre: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(an fillteán taispeánta)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Le feiceáil do: %1 · roghchláir: %2%3 · roghnú: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>gach cineál</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>clasaiceach</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, nua-aimseartha</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>nua-aimseartha</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Le haghaidh seo amháin: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Riamh le haghaidh: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Líne ordaithe choibhéiseach: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Baile</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>Is tionscadal neamhspleách é ExplorerQt, gan aon cheangal le Microsoft, gan urraíocht ná formhuiniú uaithi. Is trádmharcanna de chuid Microsoft Corporation iad “Windows” agus “Explorer”, a luaitear anseo chun a rá cén cuma a ndéanann an clár seo aithris air.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Ní chláraíonn sé é féin mar láimhseálaí réamhshocraithe fillteán, ní shuiteálann sé seirbhísí agus ní thosaíonn sé le do sheisiún.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Leagan</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (in úsáid)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Leathanach an tionscadail</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>An bunthionscadal</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Leabharlann</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Deilbhíní Windows</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Ní cuid de ExplorerQt iad na deilbhíní Windows agus níl siad in aon phacáiste. Ní íoslódálann téama “Windows” sna Sainroghanna iad ach ar do ríomhaire féin agus ach amháin tar éis fógra a ghlacann tú leis (thart ar 40 comhad .ico ó stór tríú páirtí). Sa téama sin, tarraingítear aon rud nár íoslódáladh le deilbhíní an tionscadail féin, a rinneadh de láimh gan aon rud a chóipeáil ó Windows; ní úsáideann an téama réamhshocraithe ach na deilbhíní Fluent.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>Cá as a dtagann an cód seo</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>Díorthach (fork) de PCManFM-Qt %1 é ExplorerQt, bainisteoir comhad thionscadal LXQt, agus úsáideann sé libfm-qt mar leabharlann. Chruthaigh Hong Jen Yee (PCMan) PCManFM-Qt agus cothaíonn foireann LXQt é, le cód ó tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa agus go leor daoine eile: taifeadann stair git go dtí an bonn %2 ainm údair éagsúla (féach freisin an comhad AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Cé mhéad a athraíodh (tomhaiste)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>I gcód an fheidhmchláir (comhaid .cpp, .h agus .ui de pcmanfm/; uirlis tools/origin_stats.py, git blame -w -M -C, tomhaiste ag commit %1 le commit %2 de PCManFM-Qt %3 mar bhonn): inniu is ionann sin agus %4 líne i %5 comhad. Tá %6 % díobh nua agus tagann %7 % fós ó PCManFM-Qt. Ón taobh eile, tá %8 % de na %9 líne a bhí ag PCManFM-Qt ag an mbonn fós sa chód.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>San méid a thiomsaítear i ndáiríre (%1 comhad, %2 líne), tá %3 % de na línte nua. Tá %4 comhad nua ann, %5 comhad de PCManFM-Qt athscríofa níos mó ná leath, %6 bainte agus %7 gan teagmháil. Tá %8 comhad tástála (%9 líne) agus %10 iontráil CTest ann freisin; ní raibh tástálacha uathoibrithe ag PCManFM-Qt.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>Go achomair: chuir ExplorerQt i bhfad níos mó cód leis ná mar a athscríobh sé. Tá an modh agus na huimhreacha beachta in docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>Úsáidtear libfm-qt (LXQt, LGPL-2.1 nó níos déanaí, leagan 2.4.0) mar leabharlann, tógtha le %1 paiste áitiúil (+%2 −%3 líne):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: fuinneog dul chun cinn roghnach, ionas gur féidir le ExplorerQt a fhuinneog chóipeála féin a thaispeáint.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: sos comhoibritheach agus comhad áitiúil á chóipeáil.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: sábháilteacht sonraí in oibríochtaí comhad (cóipeáil trí chomhad sealadach, ní scriostar aon rud nach linne é, taispeántar earráidí).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: ní chroíthann an phána taobh ag tosú a thuilleadh nuair nach bhfreagraíonn an Araid Athchúrsála.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: aimsítear comhaid sonraí na leabharlainne ón gcomhad .so féin, ionas gur féidir an pacáiste a bhogadh.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Úsáidtear freisin</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Is é Qt 6 (LGPL-3.0) bunús an chomhéadain. Úsáideann an téama réamhshocraithe Fluent System Icons (MIT, Copyright Microsoft) agus leabaíonn an clár cló Selawik (SIL OFL 1.1, Microsoft). Leathanaigh: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>An bunthionscadal:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Leabharlann:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>Is saorsoftware é ExplorerQt: is féidir leat é a athdháileadh agus a mhodhnú faoi théarmaí Cheadúnas Poiblí Ginearálta GNU (GPL) mar a d’fhoilsigh an Free Software Foundation é, leagan 2 nó, de réir do rogha, aon leagan níos déanaí (GPL-2.0-or-later), cosúil le PCManFM-Qt. Tá an téacs sa chomhad LICENSE agus ag %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Dáiltear an clár seo ar súil go mbeidh sé úsáideach, ach GAN AON bharántas; fiú gan an barántas intuigthe MARGADHFHEISTEACHTA nó FEILEACHTA D’FHEIDHM ÁIRITHE.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Comhpháirteanna</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>bunchód</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>leabharlann, le paistí áitiúla</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>leabharlann, nasctha go dinimiciúil</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>deilbhíní an téama réamhshocraithe</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>cló leabaithe</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>tagann sé le Qt an phacáiste</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Tá na téacsanna iomlána agus fógraí tríú páirtí i THIRD_PARTY_NOTICES.md (sa phacáiste, faoi /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Trádmharcanna</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Is trádmharcanna nó ainmneacha de chuid Microsoft Corporation iad Windows, Explorer, Segoe agus Fluent agus is léi iad. Tá ExplorerQt neamhspleách agus níl aon cheangal aige le Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Maidir le ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Deilbhín ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Leagan %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Leagan %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Bainisteoir comhad dúchasach do Linux le comhéadan Taiscéalaí Comhad Windows 11, tógtha le Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Maidir leis</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Bunús agus aitheantas</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Ceadúnais</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Aipeanna</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Ní dhearbhaíonn aon app suiteáilte tacaíocht don chineál comhaid seo.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Taispeáin tuilleadh aipeanna</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Roghnaigh app ar an ríomhaire seo</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>I gcónaí</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Socraigh mar réamhshocrú</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Uair amháin</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Roghnaigh app réamhshocraithe don chineál comhaid seo</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Roghnaigh app réamhshocraithe do chomhaid %1</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Roghnaigh app chun na comhaid seo a oscailt</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Roghnaigh app chun an comhad seo a oscailt</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Roghnaigh app chun an comhad %1 seo a oscailt</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Roghnaigh app</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Níorbh fhéidir an app réamhshocraithe a shocrú.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Roghnaigh app réamhshocraithe do chomhaid %1</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Is comhad de chineál ginearálta é seo (%1): d’athrófaí app gach comhad den chineál sin dá roghnófaí app réamhshocraithe. Úsáid “Uair amháin”.</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Baineann sé le gach comhad de chineál %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Diosca Áitiúil</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Diosca Inbhainte</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>Tiomántán CD</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Tiomántán Líonra</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Tiomántán Líonra Dícheangailte</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 saor as %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Córas comhad</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Níl an tiomántán ar fáil a thuilleadh.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Cuir in ionad nó Scipeáil Comhaid</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Tá comhad darb ainm “%1” sa cheann scríbe cheana</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Cuir an comhad sa cheann scríbe ina ionad</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Scipeáil an comhad seo</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Déan comparáid idir faisnéis an dá chomhad</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Tá %1 comhad ar a laghad ann leis an ainm céanna</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Comhaid leis na hainmneacha céanna, ar a laghad: %1</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>Tá %1 comhad sa cheann scríbe leis an ainm céanna</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>Comhaid leis na hainmneacha céanna sa cheann scríbe: %1</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Cuir na comhaid sa cheann scríbe ina n-ionad</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Scipeáil na comhaid seo</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Lig dom cinneadh a dhéanamh do gach comhad</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Cineál: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Méid: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dáta athraithe: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Bain triail eile as</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Scipeáil</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Níos lú sonraí</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>Fillteáin fhoinseach: %1</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>Fillteáin cheann scríbe: %1</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 Choimhlint Chomhad</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>Coimhlintí comhad san iomlán: %1</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Cé na comhaid ar mhaith leat a choinneáil?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Má roghnaíonn tú an dá leagan, cuirfear uimhir le hainm an chomhaid chóipeáilte.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Comhaid ó</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Comhaid atá ann cheana i</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Comhaid ó %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Comhaid atá ann cheana i %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Liosta coimhlintí comhad</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Scipeáil comhaid leis an dáta agus an méid céanna: %1</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Lean ar aghaidh</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Dáta cruthaithe: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Fillteán folamh</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Cineál an mhíre: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Cineál: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Toisí: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Méid: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dáta athraithe: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Fillteáin: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Comhaid: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Dún</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Roghanna Fillteáin</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Ginearálta</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Amharc</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Cuardach</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Cuir i bhfeidhm</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Athchuir na réamhshocruithe</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Oscail an Taiscéalaí Comhad ag:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Oscail an Taiscéalaí Comhad ag</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Fillteán baile</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Ní roghanna tosaithe sa fheidhmchlár seo iad leathanaigh “Baile” agus “An ríomhaire seo” de Windows.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Brabhsáil fillteáin</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Oscail gach fillteán san fhuinneog chéanna</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Oscail gach fillteán ina fhuinneog féin</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Agus mír fillteáin á hoscailt sa liosta. Ní leanann an barra seoltaí, an barra taoibh, “Oscail i gcluaisín nua” ná an mhír “Oscail” den roghchlár comhthéacs an rogha seo.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Cliceáil míreanna mar seo a leanas</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Cliceáil aonair chun mír a oscailt</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>Socraítear moill an roghnaithe ar an gcúrsóir sna Sainroghanna.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Cuir líne faoi theidil na ndeilbhíní nuair a phointím orthu</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>Is féidir roghnú ar an gcúrsóir a chumrú, ach ní thacaítear le teidil a thaispeáint le líne fúthu.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Cliceáil faoi dhó chun mír a oscailt</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Príobháideacht</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Taispeáin fillteáin a úsáidtear go minic</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Taispeáin moltaí bunaithe ar chuntas</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Níl moltaí OneDrive agus cuntas Microsoft ar fáil.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Glan comhaid agus cuardaigh le déanaí</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Glan</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Glanann sé comhaid agus cuardaigh le déanaí an fheidhmchláir. Deimhnítear an glanadh nuair a chliceálann tú Cuir i bhfeidhm nó OK; ní théann sé i bhfeidhm ar stair an chórais.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Taispeáin líon na míreanna agus an spás saor sa bharra stádais</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Taispeánann sé, i lár an bharra stádais, líon na míreanna san fhillteán agus spás saor an tiomántáin ina bhfuil sé (mar shampla, “9 mír, 52.5 GB saor”). Nuair a dhíchumasaítear é, ní thaispeánann an barra ach líon na míreanna, ar chlé. Ní thaispeánann fillteáin fhíorúla, mar “An ríomhaire seo”, spás saor.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Úsáid roghchláir chomhthéacs chlasaiceacha
+(stíl Windows 10)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Saincheap…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Saincheap an roghchlár comhthéacs…
+Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpórtáil agus iompórtáil.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Saincheap an roghchlár comhthéacs</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Osclaíonn sé an roghchlár clasaiceach go díreach ar chlic dheas, in ionad roghchlár Windows 11. Baineann sé le gach fuinneog oscailte.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Amhairc fillteáin</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Cuir i bhfeidhm ar Fhillteáin</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Athshocraigh Fillteáin</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Socruithe ardleibhéil:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Comhaid agus Fillteáin</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Taispeáin comhaid NTFS criptithe nó comhbhrúite i ndath</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>Braitheann an rogha ar chomhtháthú Windows NTFS.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Taispeáin fógraí soláthraí sioncronaithe</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>Níl OneDrive agus soláthraithe scamall eile Windows comhtháite.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Folaigh comhaid chosanta an chórais oibriúcháin</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>Níl cosaint chomhaid chórais Windows cumraithe anseo.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Comhaid agus fillteáin fholaithe</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Taispeáin comhaid agus fillteáin fholaithe</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Ná taispeáin comhaid agus fillteáin fholaithe</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Socraíonn sé an réamhshocrú d’fhillteáin gan amharc saincheaptha.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Taispeáin deilbhíní i gcónaí, mionsamhlacha riamh</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Athchuir fuinneoga fillteán roimhe seo ag logáil isteach</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>Ní rialaíonn an feidhmchlár logáil isteach; is rogha sna Sainroghanna é a chluaisíní féin a athoscailt.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Taispeáin leabharlanna Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Níl leabharlanna Windows ar fáil.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Conas cuardach a dhéanamh</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>Ní scagann an bosca sa bharra ach de réir ainm sa fhillteán reatha. Úsáid Aimsigh Comhaid (Ctrl+F) le haghaidh cuardach ar leith.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Úsáid innéacs Windows Search</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>Ní úsáideann an feidhmchlár Windows Search ná innéacsóir Windows.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Agus comhaid á gcuardach (gan innéacs)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Cuardaigh fo-fhillteáin freisin</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Cuir comhaid agus fillteáin fholaithe san áireamh</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Cuardaigh taobh istigh de chomhaid chomhbhrúite (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>Ní léann an cuardach taobh istigh de chomhaid chomhbhrúite.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Cuardaigh le Cortana agus OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>Ní úsáideann an cuardach Cortana, OneDrive ná seirbhísí cuntais scamall.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Ar feitheamh</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Níorbh fhéidir na socruithe a shábháil. Ní bhaineann na hathruithe ach leis an seisiún seo; seiceáil ceadanna an fhillteáin chumraíochta agus bain triail as Cuir i bhfeidhm arís.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Téama deilbhíní:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Téama deilbhíní</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Fillteann sé ar théama Fluent agus scriosann sé na deilbhíní Windows a íoslódáladh.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Sainroghanna</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Sainroghanna an aip</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Iompar, taispeáint, comhéadan úsáideora, mionsamhlacha, airde fuaime agus socruithe ardleibhéil eile an aip.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Oscail na Sainroghanna…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Osclaíonn sé fuinneog na Sainroghanna os cionn an chinn seo. Fanann athruithe a dhéantar anseo ar feitheamh go dtí Cuir i bhfeidhm nó OK.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Taispeáin comhaid a úsáideadh le déanaí</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Oscail cluaisíní nua i:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Oscail cluaisíní nua i</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Baile</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>An fillteán seo</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>An t-ábhar a osclaíonn an cnaipe +, Ctrl+T agus cliceáil dhúbailte ar an stiall cluaisíní: leathanach Baile nó fillteán an chluaisín reatha. Osclaíonn Alt+Home Baile i gcónaí.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Úsáid an t-amharc reatha do gach fillteán agus déan dearmad ar an amharc agus ar an sórtáil a chuimhnítear do gach ceann. Ní scriosann sé na colúin shábháilte.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Athchuireann sé an t-amharc réamhshocraithe agus déanann sé dearmad ar an amharc agus ar an sórtáil a chuimhnítear do gach fillteán.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Cuimhnigh ar shocruithe amhairc gach fillteáin</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Air: filleann an t-amharc (Deilbhíní, Liosta, Sonraí…) agus an tsórtáil a roghnaíodh i ngach fillteán nuair a osclaítear arís é.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Fillteán nua</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Doiciméad Téacs Nua</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Fillteán comhad</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Tá</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Níl</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Athainmnigh</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Má athraíonn tú iarmhír ainm comhaid, d’fhéadfadh an comhad a bheith neamhúsáidte.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>An bhfuil tú cinnte gur mian leat é a athrú?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Athainmnigh Fillteán</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Athainmnigh Comhad</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Ar mhaith leat “%1” a athainmniú mar “%2”?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Tá fillteán leis an ainm céanna sa láthair seo cheana.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Tá comhad leis an ainm céanna sa láthair seo cheana.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Deimhnigh Athsholáthar Fillteáin</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Tá fillteán darb ainm “%1” sa cheann scríbe seo cheana.</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Má tá na hainmneacha céanna ar aon chomhaid, fiafrófar díot ar mhaith leat iad a chur in ionad a chéile.
+
+An mian leat an fillteán seo a chumasc fós</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Dáta cruthaithe: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>leis an gceann seo?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Bain triail eile as</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Tá an Fillteán in Úsáid</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Tá an Comhad in Úsáid</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Ní féidir an gníomh a chur i gcrích mar go bhfuil an fillteán nó comhad ann oscailte i gclár eile.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Dún an fillteán nó an comhad agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Ní féidir an gníomh a chur i gcrích mar go bhfuil an comhad oscailte i gclár eile.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Ní féidir an gníomh a chur i gcrích mar go bhfuil an comhad oscailte i %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Dún an comhad agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Cineál: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Méid: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dáta athraithe: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Diúltaíodh Rochtain ar an bhFillteán Ceann Scríbe</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Diúltaíodh Rochtain ar an bhFillteán</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Diúltaíodh Rochtain ar an gComhad</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Teastaíonn cead uait chun an gníomh seo a dhéanamh</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Tá ainm an chomhaid rófhada.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Níor aimsíodh an mhír. Seiceáil suíomh na míre agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Níl go leor spáis diosca ann chun an oibríocht seo a chur i gcrích.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Níorbh fhéidir an oibríocht a chur i gcrích.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nua</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>Ní féidir aon cheann de na carachtair seo a leanas a bheith in ainm comhaid:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>Nua %1</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Níor athainmníodh na míreanna go léir (%1 as %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Níorbh fhéidir athainmniú: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>agus %1 eile</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Ní dhearnadh iarracht: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Coinníonn míreanna a athainmníodh cheana a n-ainmneacha nua.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Graf luas aistrithe</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>Ar sos</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Luas: á ríomh…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Ag cóipeáil</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Ag bogadh</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Naisc á gcruthú chuig</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Ag athchúrsáil</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Ag scriosadh</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Ag athchur</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Tréithe á n-athrú ar</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Míreanna á bhfionnadh</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0% críochnaithe</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Tuilleadh sonraí</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Cuir ar sos</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Cuir an oibríocht ar sos</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Níos lú sonraí</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>athchúrsáil</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>scriosadh</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Ag ullmhú le haghaidh: %1 ó %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 ó %3 go %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 ó %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Ainm: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>An t-am atá fágtha:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Míreanna atá fágtha: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Míreanna atá fágtha: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1% críochnaithe</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Ag cealú - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>Ar sos - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Ag cur ar sos - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Ag cur ar sos…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Lean ar aghaidh</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Lean ar aghaidh leis an oibríocht</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Earráid</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Níorbh fhéidir an oibríocht a chur i gcrích.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Tá an Comhad in Úsáid</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Ní féidir an gníomh a chur i gcrích mar go bhfuil an comhad oscailte i gclár eile.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Dún an comhad agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Teastaíonn cead uait</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Teastaíonn cead uait chun an gníomh seo a dhéanamh.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Luas: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Luas: %1 mír/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Luas: %1 mír/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Míreanna: %1</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 soic</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 soic</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 nóim</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 nóim</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 uair</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 uair</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 agus %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>An t-am atá fágtha: á ríomh…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>An t-am atá fágtha: thart ar %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Á luchtú…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Níl tuilleadh fillteán liostaithe (teorainn %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Níorbh fhéidir an fillteán a oscailt</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>Níor fhreagair an fillteán (am istigh)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Baile</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>An ríomhaire seo</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Deasc</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Cáipéisí</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Pictiúir</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Ceol</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Físeáin</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Líonra</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Araid Athchúrsála</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Áiteanna</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Feistí agus tiomántáin</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Láithreacha líonra</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Oscail</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Oscail i gcluaisín &amp;nua</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Oscail i bhfuinneog &amp;nua</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Dícheangail ó Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Ceangail le &amp;Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Dícheangail</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Díchur</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Airíonna</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Amharc</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Sórtáil de réir</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Ardaitheach</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Íslitheach</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>&amp;Grúpáil de réir</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Cineál</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Faic)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>Ath&amp;nuaigh</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Greamaigh</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Cuir &amp;láthair líonra leis</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Tá an fillteán seo folamh.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Ní hionann aon mhír agus do chuardach.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Deilbhíní an-mhóra</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Deilbhíní móra</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Deilbhíní meánmhéide</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Deilbhíní beaga</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Liosta</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Sonraí</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Leacáin</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Ábhar</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Ainm</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Méid iomlán</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Spás saor</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Ainm</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Dáta athraithe</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Dáta cruthaithe</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Dáta scriosta</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Méid</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Cineál</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Úinéir</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grúpa</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Ardaitheach</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Íslitheach</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Fillteáin ar dtús</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Folaithe ar deireadh</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Íogair do chás</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Phána sonraí</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Scrios Fillteán</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Scrios Comhad</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>An bhfuil tú cinnte gur mian leat an fillteán seo a bhogadh go dtí an Araid Athchúrsála?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>An bhfuil tú cinnte gur mian leat an comhad seo a bhogadh go dtí an Araid Athchúrsála?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>An bhfuil tú cinnte gur mian leat an fillteán seo a scriosadh go buan?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>An bhfuil tú cinnte gur mian leat an comhad seo a scriosadh go buan?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Dáta cruthaithe: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Dáta athraithe: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Cineál: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Méid: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Suíomh bunaidh:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Scrios Il-mhíreanna</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>An bhfuil tú cinnte gur mian leat na míreanna seo (%1) a bhogadh go dtí an Araid Athchúrsála?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>An bhfuil tú cinnte gur mian leat na míreanna seo (%1) a scriosadh go buan?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>An bhfuil tú cinnte gur mian leat gach mír san Araid Athchúrsála a scriosadh go buan?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Tá</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Níl</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Níorbh fhéidir a dheimhniú gur féidir an fillteán seo a bhogadh go dtí an Araid Athchúrsála. An bhfuil tú cinnte gur mian leat é a scriosadh go buan?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Níorbh fhéidir a dheimhniú gur féidir an comhad seo a bhogadh go dtí an Araid Athchúrsála. An bhfuil tú cinnte gur mian leat é a scriosadh go buan?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Níorbh fhéidir a dheimhniú gur féidir na míreanna seo (%1) a bhogadh go dtí an Araid Athchúrsála. An bhfuil tú cinnte gur mian leat iad a scriosadh go buan?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Folmhaigh an Araid Athchúrsála</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Tá an fillteán seo rómhór don Araid Athchúrsála.
+
+Ar mhaith leat é a scriosadh go buan?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Tá an comhad seo rómhór don Araid Athchúrsála.
+
+Ar mhaith leat é a scriosadh go buan?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>agus %1 eile</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>D’athraigh an mhír tar éis duit freagra a thabhairt agus níor scriosadh í:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>D’athraigh na míreanna tar éis duit freagra a thabhairt agus níor scriosadh iad:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Scrios</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Deasc</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Cáipéisí</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Pictiúir</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Ceol</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Físeáin</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Stóráilte go háitiúil</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Gach Cineál Comhaid</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Íomhánna</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Físeáin</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Scagaire</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Scag de réir cineál comhaid</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Baile</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Le déanaí</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Ceanáin</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Roinnte</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Ní féidir gníomhaíocht le déanaí a thaispeáint</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Taispeánfar do chomhaid le déanaí anseo.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Taispeánfar do cheanáin anseo.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Níl aon chomhad roinnte ann fós</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Ní hionann aon mhír agus do chuardach.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Teastaíonn cead ón Taiscéalaí Comhad chun do chomhaid a úsáideadh le déanaí a thaispeáint anseo.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Taispeánfar anseo na comhaid a osclaíonn tú le haghaidh rochtain thapa.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Roghnaigh comhad agus roghnaigh Cuir le Ceanáin chun teacht air anseo.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Nuair a roinntear comhad le do chuntas, beidh tú in ann teacht air go tapa anseo.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Oscail na socruithe príobháideachta i Roghanna Fillteáin</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Greamaithe</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Conair: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Oscail suíomh an chomhaid</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Féach ar ghníomhartha eile don chomhad seo</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Amharc</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Leacáin</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Ábhar</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Sórtáil &amp;de réir</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Grúpáil &amp;de réir</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Athnuaigh</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Greamaigh</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Oscail</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Oscail i gcluaisín &amp;nua</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Oscail i bhfuinneog &amp;nua</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Dícheangail ó Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Ceangail le &amp;Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Bain de Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Cóipeáil mar &amp;chonair</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Cóipeáil</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>&amp;Airíonna</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Bain de &amp;Cheanáin</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Cuir le Ceanáin</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Bain den liosta</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Oscail &amp;suíomh an chomhaid</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Ainm</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Dáta rochtana</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Gníomhaíocht</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Úsáid deilbhíní Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Na deilbhíní á n-íoslódáil…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Na deilbhíní á bhfíorú agus á gcur i bhfeidhm…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Na deilbhíní á n-íoslódáil… (%1 as %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>Tá téama Fluent fós in úsáid.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Íoslódálfar na deilbhíní Windows ón idirlíon anois. Léigh é seo sula leanann tú ar aghaidh.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Is le Microsoft na deilbhíní. NÍL siad mar chuid den bhogearra seo agus ní dháileann sé iad.
+• Íoslódálfar iad ó stór tríú páirtí (%1, leagan %2) nach dearbhaíonn aon cheadúnas agus nach bhfuil ceangailte leis an tionscadal seo ná le Microsoft.
+• Úsáideann tú iad ar do phriacal féin agus d’úsáid phearsanta amháin. Seiceáil go bhfuil sé ceadaithe faoi théarmaí Microsoft agus faoi dhlí do thíre.
+• Ní sheoltar aon rud fút; ní dhéantar ach na comhaid deilbhíní a íoslódáil.
+• Is féidir leat filleadh ar théama Fluent agus na deilbhíní íoslódáilte a scriosadh am ar bith.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Íoslódáiltear na deilbhíní Windows tar éis duit deimhniú.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Bain na deilbhíní íoslódáilte</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (réamhshocrú)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Íoslódáil agus úsáid</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Theip ar fhíorú na ndeilbhíní íoslódáilte agus scriosadh iad (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>«%» corr ag an deireadh; úsáid %% le haghaidh % litriúil.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>Ní féidir %1 a úsáid anseo.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>Leathnaíonn %1 go roinnt argóintí agus caithfidh sé a bheith ina argóint ina n-aonar.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Sealbhóir áit anaithnid %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Sealbhóirí áite (éiríonn gach ceann acu ina argóintí ar leith, ní téacs shell riamh):
+  %f  conair an chéad mhíre
+  %F  conairí na míreanna go léir (ina n-aonar san argóint)
+  %n  ainm an chéad mhíre
+  %N  ainmneacha na míreanna go léir (ina n-aonar san argóint)
+      (cuirtear ainm ag tús na hargóine ar aghaidh mar ./ainm, mar sin ní léitear riamh é mar rogha, ordú nó comhad roghanna)
+  %d  an fillteán taispeánta
+  %p  an fillteán ina bhfuil an chéad mhír
+  %u  URL an chéad mhíre
+  %U  URLanna na míreanna go léir (ina n-aonar san argóint)
+  %%  % litriúil
+I roghchlár cúlra an fhillteáin, is é “an mhír” an fillteán féin.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Patrún folamh.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Patrún rófhada (uasmhéid %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Ní cheadaítear carachtair rialúcháin nó dofheicthe.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>An iomarca réiseanna sa phatrún (uasmhéid %1): méadaíonn gach «*» obair mheaitseála an ainm.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>An iomarca comharthaí ceiste sa phatrún (uasmhéid %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>An iomarca ranganna «[...]» sa phatrún (uasmhéid %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Cineál MIME neamhbhailí (samplaí: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>Ní féidir leis an gclár a bheith folamh.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>Tá carachtar null sa chlár.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>Tá carachtar rialúcháin nó dofheicthe sa chlár (mar shampla, ceann treo téacs), a d’fhéadfadh a bhfuil á dhéanamh aige a cheilt.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>Tá téacs an shell rófhada.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>Tá an clár rófhada.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>Caithfidh an clár a bheith ina chonair iomlán (/usr/bin/x) nó díreach an t-ainm (x, cuardaítear in PATH é): bheadh conair choibhneasta mar «%1» ag brath ar an bhfillteán reatha.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>Ní féidir sealbhóirí áite a bheith sa chlár (ní éiríonn conair ina inneachtaithe riamh); úsáid %% le haghaidh % litriúil.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>An iomarca argóintí (uasmhéid %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>Tá argóint %1 rófhada.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>Tá carachtar null in argóint %1.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>Tá carachtar rialúcháin nó dofheicthe in argóint %1 (mar shampla, ceann treo téacs).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argóint %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Eolaire oibre neamhbhailí.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Eolaire oibre: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>Caithfidh an t-eolaire oibre a bheith ina chonair iomlán (nó tosú le %d nó %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[sa teirminéal] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Aitheantóir neamhbhailí (úsáid litreacha, digití agus . _ : -, suas le %1 charachtar).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Níl leanaí ach ag fo-roghchláir.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>Tá an t-aitheantóir «%1» curtha in áirithe do mhír chaighdeánach.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>Tá an t-aitheantóir «%1» curtha in áirithe do scaradóir caighdeánach.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>Ní féidir leis an lipéad a bheith folamh.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Tá an lipéad rófhada (uasmhéid %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Ní cheadaítear carachtair rialúcháin nó dofheicthe (lena n-áirítear carachtair threo téacs) sa lipéad.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>Tá an lipéad «%1» mar an gcéanna le mír chaighdeánach roghchláir; roghnaigh ceann eile ionas nach gcuirfear mearbhall ar dhaoine a úsáideann an roghchlár.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Tá ainm an deilbhín rófhada.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Úsáid ainm deilbhín téama (litreacha, digití, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Cineál anaithnid «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>Níl an cineál «%1» sa roghchlár seo.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>An iomarca patrún (uasmhéid %1 in aghaidh an liosta).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Lasmuigh den raon incheadaithe.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>Tá an t-íosmhéid níos mó ná an t-uasmhéid.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>Ní bheadh an iontráil le feiceáil in aon roghchlár (clasaiceach/nua-aimseartha).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Fo-roghchláir neadaithe ródhomhain (uasmhéid %1 leibhéal).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Ní féidir míreanna caighdeánacha a bheith ach ag leibhéal fréimhe an roghchláir.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>Ní hé leagan %1 an leagan reatha (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Mír chaighdeánach anaithnid «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Mír chaighdeánach «%1» arís.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Aitheantóir dúblach «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>An iomarca iontrálacha (uasmhéid %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Iontráil «%1» díchumasaithe (ceartaigh san eagarthóir): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Comhad rómhór (%1 bheart; uasmhéid %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>JSON neamhbhailí (suíomh %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>Caithfidh an doiciméad a bheith ina réad JSON.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Gan leagan: caitear leis mar dhréacht (leagan 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Caithfidh sé a bheith ina slánuimhir neamhdhiúltach.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Leagan sa todhchaí (%1): tuigeann an leagan seo den fheidhmchlár suas le %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Aistríodh doiciméad leagan %1 go %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Bhíothas ag súil le «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Réimse riachtanach.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Caithfidh sé a bheith ina réad.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Neamhaird déanta ar mhír chaighdeánach anaithnid «%1».</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>Is mír chaighdeánach é «%1» agus cuireadh ar ais ag leibhéal na fréimhe é.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>Athdhéanadh «%1»; rinneadh neamhaird den chóip.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Aitheantóir «%1» athdhéanta nó neamhbhailí; athnuaite.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>Bhí mír chaighdeánach «%1» ar iarraidh agus cuireadh ar ais ina háit réamhshocraithe í.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>Bhí míreanna caighdeánacha ar iarraidh (%1) agus cuireadh ar ais ina n-áit réamhshocraithe iad: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Níl aon mhír roghnaithe.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Níl ainm na míre ina UTF-8 bailí agus ní féidir é a chur chuig an ordú go sábháilte.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>Ní comhad áitiúil í an mhír (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>Ní comhad áitiúil í an mhír (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>Níl URL ag an mír (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>Níl an fillteán reatha ar eolas (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Níl ainm an fhillteáin ina UTF-8 bailí agus ní féidir é a chur chuig an ordú go sábháilte.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>Níl ainm ceann de na míreanna ina UTF-8 bailí agus ní féidir é a chur chuig an ordú go sábháilte.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Ní comhad áitiúil é ceann de na míreanna (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Níl URL ag ceann de na míreanna (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>Caithfidh an clár «%1» a bheith ina chonair iomlán chun rith sa teirminéal.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Níl aon aithriseoir teirminéil cumraithe (Sainroghanna &gt; Ardleibhéil).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>Ní fhaigheann lxterminal an t-ordú ach mar théacs amháin (-e), rud nach bhfuil sábháilte le hainmneacha comhad. Roghnaigh aithriseoir eile in Sainroghanna &gt; Ardleibhéil (xterm, konsole, xfce4-terminal, gnome-terminal...).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>Ní raibh «%1» san ord agus cuireadh ag an deireadh é.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Éilíonn scagairí roinnt iontrálacha saincheaptha an iomarca oibre don roghnú seo; folaíodh iad sa roghchlár seo.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Críochnaithe, cód scoir %1. Brúigh Enter chun dúnadh]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Eochair anaithnid.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Réimse riachtanach.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Caithfidh sé a bheith ina theaghrán.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Caithfidh sé a bheith true nó false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Caithfidh sé a bheith ina shlánuimhir idir 0 agus %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Caithfidh sé a bheith ina liosta teaghrán.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Liosta rófhada (uasmhéid %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Caithfidh sé a bheith ina réad.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Comhthéacs anaithnid «%1» (úsáid classic nó modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Ritheann sé sa shell: léirmhínítear téacs an chláir le /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>An iomarca iontrálacha (uasmhéid %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Cineál anaithnid «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Fo-roghchláir neadaithe ródhomhain (uasmhéid %1 leibhéal).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Caithfidh sé a bheith ina liosta.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Saincheap an roghchlár comhthéacs</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Rabhaidh faoin gcomhad cumraíochta</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Roghchlár le saincheapadh</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Comhaid, fillteáin agus tiomántáin</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Cúlra an fhillteáin</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Bog &amp;suas</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Bogann sé an iontráil suas áit amháin (Alt+Suas)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Bog &amp;síos</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Bogann sé an iontráil síos áit amháin (Alt+Síos)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>Bain &amp;amach</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Baineann sé an iontráil as an bhfo-roghchlár (Alt+Clé)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Eangaigh</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Cuireann sé an iontráil taobh istigh den fho-roghchlár roimhe (Alt+Deas)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Cuir &amp;iontráil leis</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Iontráil nua le horduithe (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Cuir &amp;fo-roghchlár leis</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Fo-roghchlár nua</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Cuir fo-ion&amp;tráil leis</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Iontráil nua taobh istigh den fho-roghchlár roghnaithe</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Cuir &amp;scaradóir leis</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Líne scartha</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>&amp;Dúbail</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Cóip den iontráil shaincheaptha (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Bain</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Baineann sé an iontráil shaincheaptha (Delete). Ní féidir míreanna caighdeánacha a bhaint.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Cealaigh</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Cealaíonn sé an t-athrú deireanach (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Athdhéan</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Athdhéanann sé an t-athrú cealaithe (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Iontrálacha roghchláir</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Liosta d’iontrálacha an roghchláir comhthéacs. Is caighdeánach iad míreanna le glas agus ní féidir ach iad a athordú.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Iontráil</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Cineál</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Airíonna agus réamhamharc</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Airíonna</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Réamhamharc le haghaidh</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Comhad</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Fillteán</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Tiomántán</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Líon na míreanna roghnaithe</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Mír amháin</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Roinnt míreanna (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Stíl an roghchláir</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Clasaiceach</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Nua-aimseartha</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Ainm samplach</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>Tagann an cineál MIME ó iarmhír an ainm shamplaigh.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Roghchlár le haghaidh:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Roghnú:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>&amp;Stíl:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>&amp;Ainm samplach:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>An roghchlár a eascraíonn</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>Úsáideann an réamhamharc an t-inneall céanna leis an roghchlár fíor agus taispeánann sé cad a thaispeántar don chineál míre seo.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Réam&amp;hamharc</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Teachtaireacht</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Athchuir an &amp;réamhshocrú…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Filleann sé ar roghchlár na monarchan (iarrann sé deimhniú)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Iompórtáil…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Léann sé comhad JSON. Taispeánann sé cad a iompórtálfar agus iarrann sé deimhniú roimh aon athrú.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>&amp;Easpórtáil…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Sábhálann sé an roghchlár i gcomhad JSON</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Cuir i bhfeidhm</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>fillteán</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Diosca áitiúil</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>an fillteán reatha</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Lipéad</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Téacs na hiontrála. Úsáid &amp; os comhair litir an aicearra.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Deilbhín</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>ainm i dtéama na ndeilbhíní (roghnach)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>&amp;Cumasaithe (le feiceáil sa roghchlár)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Lipéad:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Deilbhín:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Ordú</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Clár</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>m.sh. /usr/bin/convert nó eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argóintí, ceann amháin in aghaidh na líne</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>argóint amháin in aghaidh na líne, m.sh.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Is argóint amháin gach líne (gan comharthaí athfhriotail, gan shell). Úsáid \n le haghaidh bristeadh líne agus \\ le haghaidh cúlslais.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Sealbhóirí áite: %f %F comhad(comhaid) · %n %N ainm(neacha) · %d fillteán · %p fillteán na míre · %u %U URL(anna) · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Fillteán oibre</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>folamh = an fillteán taispeánta; conair iomlán, %d nó %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Rith sa &amp;teirminéal</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Fan go gcríochnaíonn sé agus taispeáin teipeanna</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Nuair a dhíchumasaítear é, tosaítear an clár agus scaoiltear é (ní bhacann sé agus ní thaispeántar earráid scoir).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Rith sa &amp;shell (contúirteach)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>Éiríonn téacs an réimse Clár ina script /bin/sh; tagann na hargóintí mar $1, $2… (úsáid &quot;$@&quot;). Ná tóg orduithe le %f taobh istigh den script.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Rabhadh: i mód shell, léirmhínítear téacs an chláir le /bin/sh. Tagann na comhaid fós mar pharaiméadair ($1, $@), ní taobh istigh den téacs riamh.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>Clár&amp;:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Arg&amp;óintí:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Fillteán &amp;oibre:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Cá bhfuil sé le feiceáil</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Le haghaidh seo amháin (ainmneacha agus cineálacha MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>m.sh. *.png; *.jpg; image/*  (folamh = gach ceann)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Patrúin scartha le ;. Ainmneacha (*.png, report*) nó cineálacha MIME (image/*, text/plain). Le roinnt míreanna roghnaithe, caithfidh siad go léir meaitseáil.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Riamh le haghaidh (ainmneacha agus cineálacha MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>m.sh. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Má mheaitseálann aon mhír roghnaithe ceann de na patrúin seo, ní thaispeántar an iontráil.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Íoslíon na míreanna roghnaithe</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>gan íosmhéid</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Uasmhéid na míreanna roghnaithe</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>gan uasmhéid</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Roghchlár clasaiceach</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Roghchlár nua-aimseartha</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Cineálacha:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Le haghaidh seo amháin:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>&amp;Riamh le haghaidh:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>Íos &amp;míreanna:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Uas &amp;míreanna:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Stíl an roghchláir:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Fadhbanna leis an iontráil</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>An bhfuil na hathruithe nár cuireadh i bhfeidhm fós le caitheamh amach?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Ní féidir míreanna caighdeánacha a bheith ach ag leibhéal fréimhe an roghchláir.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Ní féidir iontráil a bhogadh taobh istigh di féin.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Fo-roghchláir neadaithe ródhomhain (uasmhéid %1 leibhéal).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Iontráil nua</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Fo-iontráil nua</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (cóip)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Ní féidir míreanna caighdeánacha a bhaint; ach iad a athordú.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Athchuir an réamhshocrú</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>An mian leat gach iontráil shaincheaptha a bhaint agus filleadh ar ord monarchan an roghchláir comhthéacs? Ní thagann an t-athrú i bhfeidhm ach tar éis Cuir i bhfeidhm, agus is féidir é a chealú roimhe sin.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Athchuireadh an roghchlár réamhshocraithe (níor cuireadh i bhfeidhm fós é).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Ní féidir cur i bhfeidhm: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Cealaíodh cur i bhfeidhm: d’athraigh fuinneog nó clár eile comhad an roghchláir ó léigh an t-eagarthóir seo é.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Níorbh fhéidir an chumraíocht a shábháil: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Curtha i bhfeidhm. Tagann sé i bhfeidhm ón gcéad roghchlár comhthéacs eile i ngach fuinneog.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>D’athraigh fuinneog nó clár eile comhad an roghchláir comhthéacs tar éis don eagarthóir seo é a oscailt.
+
+Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Athluchtaigh ón gcomhad (caitheann sé mo chuid athruithe amach)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Forscríobh leis an méid atá anseo</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Athluchtaíodh ón gcomhad: luchtaíodh na hathruithe a rinneadh lasmuigh den eagarthóir seo agus caitheadh amach do chuid féin.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Tá</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Níl</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Níorbh fhéidir easpórtáil: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Easpórtáilte chuig %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Easpórtáil an roghchlár</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Cad atá le heaspórtáil?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Gach rud (caighdeánach + saincheaptha)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Iontrálacha saincheaptha amháin</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Easpórtáil an roghchlár comhthéacs</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Roghchlár comhthéacs (*.json);;Gach comhad (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Iompórtáil an roghchlár comhthéacs</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Níorbh fhéidir %1 a léamh: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: comhad rómhór (uasmhéid %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Diúltaíodh don iompórtáil</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>Níor iompórtáladh an comhad %1: níor éirigh leis an bhfíorú. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Earráidí de réir conaire</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Diúltaíodh don iompórtáil: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Iompórtáilte (iontrálacha saincheaptha san iomlán: %1); níor cuireadh i bhfeidhm fós.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Mír chaighdeánach roghchláir: is féidir í a athordú, ach ní féidir í a bhaint ná a athrú.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  scaradóir  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Scaradóir caighdeánach: is féidir é a bhogadh nó a bhaint.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Baineann sé an iontráil shaincheaptha (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Roghnaigh iontráil sa liosta, nó úsáid Cuir iontráil leis.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>Is mír chaighdeánach de roghchlár comhthéacs é «%1». Is féidir é a bhogadh (Bog suas, Bog síos, tarraing), ach ní féidir é a bhaint, a athainmniú ná a athrú.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Scaradóir: líne idir grúpaí iontrálacha. Is féidir é a bhogadh, a dhúbailt nó a bhaint.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>Fadhbanna le ceartú sula gcuirtear i bhfeidhm: %n. An chéad cheann: %1</numerusform><numerusform>Fadhbanna le ceartú sula gcuirtear i bhfeidhm: %n. An chéad cheann: %1</numerusform><numerusform>Fadhbanna le ceartú sula gcuirtear i bhfeidhm: %n. An chéad cheann: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>sampla</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(míreanna eile an chórais)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Oscail</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Oscail i gcluaisín nua</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Oscail i bhfuinneog nua</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Ceangail le Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Cuir in eagar in eagarthóir téacs</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Oscail sa Teirminéal</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Oscail le</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Eastósc Uile…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Eastósc anseo</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Cóipeáil mar chonair</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Míreanna eile an chórais</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Seol chuig</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nua</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Gearr</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Cóipeáil</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Greamaigh</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Díchur</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Athchuir</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Cruthaigh aicearra</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Scrios</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Athainmnigh</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Airíonna</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Amharc</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Sórtáil de réir</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Grúpáil de réir</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Athnuaigh</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Roghnaigh gach rud</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Taispeáin comhaid fholaithe</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Cuir láthair líonra leis</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Dún</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Réamhshocrú</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Scaradóir</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Ní bhfuarthas an clár «%1» in PATH (déantar neamhaird d’iontrálacha coibhneasta, mar «.» nó folamh).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>Ní conair iomlán é an clár «%1»; bheadh conair choibhneasta ag brath ar an bhfillteán oibre.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>Níl «%1» ann nó ní inrite é.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>Ní raibh an iontráil chaighdeánach «%1» sa phlean agus cuireadh ar ais ag an deireadh í.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Roghchlár comhthéacs: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>Níl an fillteán oibre «%1» ann.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Níorbh fhéidir tosú: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>Chríochnaigh an t-ordú le cód %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>Cuireadh isteach ar an ordú.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Iompórtáil an roghchlár comhthéacs</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Comhad: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>RABHADH: tugann an comhad seo %n ordú leis. Fanann sé sa roghchlár agus ritheann sé le do chuid ceadanna nuair a spreagann tú é. Ní rithtear aon rud anois, ach ná hiompórtáil ach comhaid ó dhaoine ina bhfuil muinín agat. Seiceáil an liosta thíos.</numerusform><numerusform>RABHADH: tugann an comhad seo %n ordú leis. Fanann siad sa roghchlár agus ritheann siad le do chuid ceadanna nuair a spreagann tú iad. Ní rithtear aon rud anois, ach ná hiompórtáil ach comhaid ó dhaoine ina bhfuil muinín agat. Seiceáil an liosta thíos.</numerusform><numerusform>RABHADH: tugann an comhad seo %n ordú leis. Fanann siad sa roghchlár agus ritheann siad le do chuid ceadanna nuair a spreagann tú iad. Ní rithtear aon rud anois, ach ná hiompórtáil ach comhaid ó dhaoine ina bhfuil muinín agat. Seiceáil an liosta thíos.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Orduithe a iompórtálfar</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Suíomh</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Iontráil</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Ordú</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NEAMH-ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[LÍNE FHADA] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Gach ordú iomlán (níl aon rud giorraithe; aibhsithe: carachtair neamh-ASCII, bristeacha líne agus éalúcháin, línte fada):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Orduithe iomlána</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Tuigim gur féidir na horduithe seo a rith agus ba mhaith liom iad a iompórtáil</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Conas iompórtáil</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Cumasc</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Cuireann sé iontrálacha saincheaptha an chomhaid leis na cinn atá ann cheana. Fanann ord na míreanna caighdeánacha mar atá.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Cuir in ionad</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Úsáideann sé ord agus iontrálacha an chomhaid. Fanann na míreanna caighdeánacha sa roghchlár: ní imíonn siad choíche.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Iompórtáil</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>Orduithe: %1, fo-roghchláir: %2, scaradóirí féin: %3; suíomh na míreanna caighdeánacha: %4.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>Orduithe a úsáideann an shell: %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>Is nasc siombalach é an comhad agus ní úsáidtear (ná ní athraítear) é; cuir comhad rialta anseo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Níorbh fhéidir an comhad a léamh: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>Ní comhad rialta í an chonair (fillteán, píopa nó gléas) agus ní úsáidtear í.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>Is le húsáideoir eile an comhad (uid %1) agus ní úsáidtear é, fiú ag an riarthóir.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>Is féidir le húsáideoirí eile an comhad a athrú agus níorbh fhéidir é a shrianadh (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>Is féidir le húsáideoirí eile fillteán an chomhaid a athrú agus níorbh fhéidir é a shrianadh.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Níorbh fhéidir comhad saincheaptha an roghchláir comhthéacs a úsáid; tá an roghchlár réamhshocraithe in úsáid. Coinníodh an comhad ionas gur féidir leat é a aisghabháil: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Comhad rómhór.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Conair fholamh.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Níorbh fhéidir an fillteán cumraíochta a chruthú.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>Is nasc siombalach é an comhad cumraíochta; bain é nó cuir comhad rialta ina ionad chun é a chur i bhfeidhm.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>Ní comhad rialta é conair an chomhaid chumraíochta; bain é chun é a chur i bhfeidhm.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Níorbh fhéidir an comhad reatha a léamh don chúltaca: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Níorbh fhéidir cúltaca den chomhad reatha a chruthú: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Phána nascleanúna</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Láithreacha greamaithe, An ríomhaire seo agus Líonra</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Baile</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Araid Athchúrsála</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>An ríomhaire seo</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Líonra</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Deasc</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Cáipéisí</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Pictiúir</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Ceol</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Físeáin</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Míreanna: %1</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 mhír roghnaithe</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Míreanna roghnaithe: %1</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 saor</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Laghdaigh</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Leathnaigh</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Oscail i &amp;bpróiseas nua</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Oscail i gcluaisín &amp;nua</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Oscail i bhfuinneog &amp;nua</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Ceangail an fillteán reatha le Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Dícheangail ó Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Ceangail le Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Ceangail le &amp;Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;Bain de Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Oscail sa &amp;Teirminéal</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Oscail fuinneog Power&amp;Shell anseo</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Scan le Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Cuir BitLoc&amp;ker air</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Tabhair &amp;rochtain do</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Athchuir leaganacha &amp;roimhe seo</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Cuir sa leabharlann</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Ceangail le &amp;Tosaigh</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Cóipeáil mar &amp;chonair</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>Se&amp;ol chuig</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>Ge&amp;arr</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Cóipeáil</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Scrios</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Athain&amp;mnigh</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Nua</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Airíonna</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Formáidigh...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Díchur</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Dícheangail</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>Bain&amp;istigh</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Mapáil &amp;tiomántán líonra...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Dícheangail tiomántán líon&amp;ra...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Cuir &amp;láthair líonra leis</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Folmhaigh an &amp;Araid Athchúrsála</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Athchuir leabharlanna réamhshocraithe</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Ná taispeáin sa phána nascleanúna</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Taispeáin &amp;leabharlanna</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Leathnaigh &amp;gach fillteán</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Leathnaigh go dtí an &amp;fillteán reatha</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Fillteán</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Feistigh</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Taiscéalaí Comhad</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Ní féidir le Windows “%1” a aimsiú. Seiceáil an litriú agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Níl cead agat faoi láthair rochtain a fháil ar an bhfillteán seo.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Cliceáil Lean ar aghaidh chun rochtain bhuan a fháil ar an bhfillteán seo.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Lean ar aghaidh</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Earráid Líonra</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Ní féidir le Windows teacht ar %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Seiceáil litriú an ainm. Seachas sin, d’fhéadfadh fadhb a bheith le do líonra. Chun iarracht a dhéanamh fadhbanna líonra a aithint agus a réiteach, cliceáil Diagnóisigh.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Cód earráide: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Níorbh fhéidir ainm an líonra a aimsiú.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Níorbh fhéidir conair an líonra a aimsiú.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnóisigh</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Tá an Fillteán in Úsáid</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Ní féidir an gníomh a chur i gcrích mar go bhfuil an fillteán nó comhad ann oscailte i gclár eile.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Dún an fillteán nó an comhad agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Bain triail eile as</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Fadhb agus Gléas Stórála Mais USB á Dhíchur</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Tá an gléas seo in úsáid faoi láthair. Dún aon chláir, fuinneoga nó cluaisíní eile a d’fhéadfadh an gléas a úsáid, agus bain triail eile as ansin.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>Níl an láthair ar fáil</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>Níl %1 inrochtana.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Ní féidir le Windows teacht ar “%1”.</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Féach ar shonraí</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Folaigh sonraí</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Níorbh fhéidir faisnéis na míre a léamh.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Níl cearta féin ag nasc siombalach: oscail airíonna an sprioc-chomhaid.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Ní rithtear fillteáin mar chláir. I gcás fillteáin, is é cead rite an chórais rochtain air (Cuir in eagar…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Ní féidir ach comhaid rialta a rith mar chlár.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>Tá córas comhad na míre seo léite amháin.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Ní féidir ach leis an úinéir nó le riarthóir ceadanna a athrú.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>is nasc siombalach é; is leis an sprioc-chomhad an cead</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>ní comhad rialta é</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>ghlac an córas comhad leis an athrú ach níor chuir sé an cead rite i bhfeidhm (coitianta ar vfat, ntfs agus roinnt córas comhad FUSE, a bhfuil mód seasta amháin acu do gach comhad)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>níorbh fhéidir an cead a athrú: níl /proc feistithe (teastaíonn sé chun an comhad a athrú gan naisc siombalacha a leanúint)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>Ní féidir ainm comhaid a bheith folamh ná “/” a bheith ann.</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Tá mír darb ainm “%1” san fhillteán seo cheana.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Níorbh fhéidir athainmniú: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Tá</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Níl</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Airíonna</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Cóipeáil</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Fillteán comhad</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Comhad</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Cineál comhaid:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Osclaítear le:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Méid ar dhiosca:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Athraithe:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Rochtainte:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Cruthaithe:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Tréithe:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Ina bhfuil:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Dún</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Míreanna: %1</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Airíonna %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Ginearálta</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Slándáil</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Sonraí</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Cuir i bhfeidhm</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Cineál:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Athraigh…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Suíomh:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Méid:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Léite amháin</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Folaithe</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>Ar Linux, braitheann folú míre ar a hainm (ag tosú le ponc). Athainmnigh an mhír chun é a athrú.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Gach ceann de chineál %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Il-chineálacha</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Gach ceann i %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Il-láithreacha</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Á ríomh…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Ní féidir tréithe a athrú ach ar mhíreanna áitiúla.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 chomhad</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>Comhaid: %1</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 fhillteán</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>Fillteáin: %1</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(gan feidhmchlár)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Rith</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Lig do rith an chomhaid mar chlár</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Ní cheadaíonn aon cheann de na míreanna roghnaithe rith mar chlár a athrú.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Marcáilte: beidh an t-úinéir, an grúpa agus daoine eile atá in ann an comhad a léamh in ann é a rith freisin. Gan marcáil: ní bheidh aon duine in ann é a rith.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Tá staideanna éagsúla ag na míreanna: ní athraíonn aon rud go dtí go marcálann tú nó go gcuireann tú an marc as.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+Ní athrófar míreanna: %1 as %2 (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Il-mhíreanna roghnaithe: cuirtear ceadanna an úinéara, an ghrúpa agus daoine eile in eagar mír ar mhír. Baineann an rogha thíos le gach comhad rialta sa roghnú.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Ainm an réada:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Ainmneacha grúpaí nó úsáideoirí:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Úinéir)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Grúpa)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Daoine eile</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Cuir in eagar…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Chun ceadanna a athrú, cliceáil Cuir in eagar.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Ceadanna do
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Lig</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Séan</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Is iad na ceadanna thuas na giotáin rochtana de chuid an chórais comhad (úinéir, grúpa agus daoine eile). Ciallaíonn “Séan” nach bhfuil an giotán socraithe.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Léamh</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Scríobh</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Rochtain ar fhillteán (rith)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Rith</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Úinéir</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grúpa</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Athraigh ceadanna</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Athraigh ceadanna “%1” ó %2 go %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Airí</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Luach</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Cur síos</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Teideal</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Ábhar</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Rátáil</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Clibeanna</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Nótaí tráchta</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Íomhá</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Toisí</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Leithead</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Airde</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Taifeach cothrománach</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Taifeach born</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Doimhneacht giotán</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Ainm</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Cineál na míre</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Conair an fhillteáin</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Dáta cruthaithe</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Dáta athraithe</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Dáta rochtana</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Méid</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Tréithe</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Úinéir</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Ceadanna do %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Tréithe á gcur i bhfeidhm</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Míreanna á gcomhaireamh…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Má chealaíonn tú, fanann an méid a athraíodh cheana athraithe: ní chealaítear na hathruithe.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>Míreanna aimsithe: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>Míreanna aimsithe: %1</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 as 1 mhír</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 as %2 mhír</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Á shocrú mar léite amháin…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Socrú léite amháin á ghlanadh…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Cealaíodh an oibríocht</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Cuireadh tréithe i bhfeidhm le teipeanna</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Cuireadh tréithe i bhfeidhm</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>Míreanna athraithe: %1</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>Míreanna athraithe: %1</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>Teipeanna: %1</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>Teipeanna: %1</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>Míreanna a raibh an tréith seo acu cheana: %1.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>Míreanna a raibh an tréith seo acu cheana: %1.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>Naisc shiombalacha fágtha mar atá: %1 (ní leantar naisc choíche).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>Naisc shiombalacha fágtha mar atá: %1 (ní leantar naisc choíche).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Fillteáin nár iontráladh iontu: %1 (pointe feistithe eile nó níos doimhne ná %2 leibhéal).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Fillteáin nár iontráladh iontu: %1 (pointe feistithe eile nó níos doimhne ná %2 leibhéal).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Cealaíodh an oibríocht. Fanann na míreanna a próiseáladh cheana athraithe; ní chealaítear na hathruithe.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Níorbh fhéidir roinnt míreanna a athrú. Fanann na cinn eile athraithe; ní chealaítear na hathruithe.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… agus %1 eile nach bhfuil liostaithe.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… agus %1 eile nach bhfuil liostaithe.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Teipeanna:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Fillteáin nár iontráladh iontu:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Á chealú…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>pointe feistithe eile (níor iontráladh)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>níos doimhne ná %1 leibhéal (níor iontráladh)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>níl /proc feistithe (teastaíonn sé chun an comhad a athrú gan naisc siombalacha a leanúint)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>ghlac an córas comhad leis an athrú ach níor chuir sé i bhfeidhm é (coitianta ar vfat, ntfs agus roinnt feistithe FUSE)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>níorbh fhéidir an fillteán a oscailt: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>níorbh fhéidir an fillteán a léamh: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>ní féidir ceadanna a athrú (nasc siombalach)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Deimhnigh Athruithe Tréithe</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>socraigh mar léite amháin</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>glan léite amháin</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Roghnaigh tú na hathruithe tréithe seo a leanas a dhéanamh:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Ar mhaith leat an t-athrú seo a chur i bhfeidhm ar an bhfillteán seo amháin, nó ar gach fo-fhillteán agus comhad freisin?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Cuir athruithe i bhfeidhm ar an bhfillteán seo amháin</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Cuir athruithe i bhfeidhm ar an bhfillteán seo, fo-fhillteáin agus comhaid</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Cóipeáil anseo</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Bog anseo</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Cruthaigh &amp;aicearraí anseo</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>C&amp;ealaigh</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Dún an cluaisín</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Dún cluaisíní eile</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Dún cluaisíní ar dheis</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Dúbail an cluaisín</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Oscail le</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Sonraí</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Deilbhíní móra</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Cluaisín nua</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Íoslaghdaigh</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Uasmhéadaigh</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Dún</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Athchuir</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>fillteán sonraí</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Cealaíodh an t-íoslódáil.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Níorbh fhéidir teacht ar an idirlíon. Seiceáil do cheangal agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>Thóg an t-íoslódáil an iomarca ama agus stopadh í.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>Níl an comhad %1 sa stór a thuilleadh. Is le tríú páirtí an stór agus b’fhéidir gur athraíodh nó gur baineadh é.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>D’fhreagair an freastalaí le hearráid (%1) agus %2 á íoslódáil.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>Níl seoladh an íoslódála ar an liosta ceadaithe agus diúltaíodh dó.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>Rinne an freastalaí iarracht an t-íoslódáil a atreorú chuig seoladh eile. Ar mhaithe le sábháilteacht, diúltaíodh dó seo.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>Tá an comhad %1 níos mó ná an teorainn cheadaithe agus diúltaíodh dó.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>Ní deilbhín bailí (.ico) é an comhad %1 agus diúltaíodh dó.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>Ní mheaitseálann an comhad %1 an fíorú (sha256) atá greamaithe sa chlár seo agus diúltaíodh dó.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Níorbh fhéidir na deilbhíní a scríobh i d’fhillteán sonraí.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>Tá liosta deilbhíní an chláir seo neamhbhailí.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Bog go %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Cóipeáil go %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Cruthaigh nasc i %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Ní féidir leat an fillteán “%1” a bhogadh ná a chóipeáil isteach ann féin ná isteach in aon cheann dá fho-fhillteáin.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Tarraing agus scaoil</translation>
     </message>
 </context>
 </TS>

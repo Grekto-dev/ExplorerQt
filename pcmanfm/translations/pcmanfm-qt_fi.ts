@@ -5597,7 +5597,7 @@ Kansion taustavalikossa ”kohde” on itse kansio.</translation>
     </message>
     <message>
         <source>Move a entrada uma posição para cima (Alt+Cima)</source>
-        <translation>Siirtää kohdetta yhden paikan ylöspäin (Alt+Ylös)</translation>
+        <translation>Siirtää kohdetta yhden paikan ylöspäin (Alt+Up)</translation>
     </message>
     <message>
         <source>&amp;Descer</source>
@@ -5605,7 +5605,7 @@ Kansion taustavalikossa ”kohde” on itse kansio.</translation>
     </message>
     <message>
         <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
-        <translation>Siirtää kohdetta yhden paikan alaspäin (Alt+Alas)</translation>
+        <translation>Siirtää kohdetta yhden paikan alaspäin (Alt+Down)</translation>
     </message>
     <message>
         <source>&amp;Recuar</source>
@@ -5613,7 +5613,7 @@ Kansion taustavalikossa ”kohde” on itse kansio.</translation>
     </message>
     <message>
         <source>Tira a entrada do submenu (Alt+Esquerda)</source>
-        <translation>Siirtää kohteen pois alivalikosta (Alt+Vasen)</translation>
+        <translation>Siirtää kohteen pois alivalikosta (Alt+Left)</translation>
     </message>
     <message>
         <source>&amp;Avançar</source>
@@ -5621,7 +5621,7 @@ Kansion taustavalikossa ”kohde” on itse kansio.</translation>
     </message>
     <message>
         <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
-        <translation>Siirtää kohteen edellisen alivalikon sisään (Alt+Oikea)</translation>
+        <translation>Siirtää kohteen edellisen alivalikon sisään (Alt+Right)</translation>
     </message>
     <message>
         <source>Adicionar &amp;entrada</source>

@@ -38,7 +38,7 @@ struct Choice {
     QString code;   // "en", "de", "pt_BR"...
     QString name;   // native name, "Deutsch", "Português (Brasil)", "日本語"
 };
-// The codes that have a pcmanfm-qt_<code>.qm in dirs, plus "en", sorted by code.
+// The codes that have a pcmanfm-qt_<code>.qm WITH translations in dirs (an empty catalogue is skipped), plus "en", sorted by code.
 QStringList installedCodes(const QStringList& dirs);
 // Native name of a code (QLocale, with the territory in parentheses for codes that have one; a table for those Qt lacks).
 QString nativeName(const QString& code);

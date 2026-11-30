@@ -5605,7 +5605,7 @@ No menu do fundo da pasta, «o item» é a própria pasta.</source>
     </message>
     <message>
         <source>Move a entrada uma posição para cima (Alt+Cima)</source>
-        <translation>Перемещает пункт на одну позицию вверх (Alt+Вверх)</translation>
+        <translation>Перемещает пункт на одну позицию вверх (Alt+Up)</translation>
     </message>
     <message>
         <source>&amp;Descer</source>
@@ -5613,7 +5613,7 @@ No menu do fundo da pasta, «o item» é a própria pasta.</source>
     </message>
     <message>
         <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
-        <translation>Перемещает пункт на одну позицию вниз (Alt+Вниз)</translation>
+        <translation>Перемещает пункт на одну позицию вниз (Alt+Down)</translation>
     </message>
     <message>
         <source>&amp;Recuar</source>
@@ -5621,7 +5621,7 @@ No menu do fundo da pasta, «o item» é a própria pasta.</source>
     </message>
     <message>
         <source>Tira a entrada do submenu (Alt+Esquerda)</source>
-        <translation>Выносит пункт из подменю (Alt+Влево)</translation>
+        <translation>Выносит пункт из подменю (Alt+Left)</translation>
     </message>
     <message>
         <source>&amp;Avançar</source>
@@ -5629,7 +5629,7 @@ No menu do fundo da pasta, «o item» é a própria pasta.</source>
     </message>
     <message>
         <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
-        <translation>Помещает пункт внутрь предыдущего подменю (Alt+Вправо)</translation>
+        <translation>Помещает пункт внутрь предыдущего подменю (Alt+Right)</translation>
     </message>
     <message>
         <source>Adicionar &amp;entrada</source>

@@ -905,7 +905,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation>&amp;Laga fayiro enkise</translation>
+        <translation>&amp;Ebikwekeddwa</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1045,27 +1045,27 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation>Tandikira awas&amp;ooka</translation>
+        <translation>&amp;Okulinnya</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation>Tandikira awas&amp;emba</translation>
+        <translation>&amp;Okukka</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation>Sengekera ku &amp;mannya ga fayiro</translation>
+        <translation>&amp;Erinnya</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation>Sengekera ku mak&amp;yusa</translation>
+        <translation>Olunaku &amp;lwakyusibwako</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation>Sengekera ku fayiro lwe &amp;zaakolebwawo</translation>
+        <translation>Olunaku lw'okukola</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
@@ -1075,17 +1075,17 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation>Sengekera ku k&amp;ika kya fayiro</translation>
+        <translation>E&amp;kika</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation>Sengekera ku mannya ga &amp;bannyini fayiro</translation>
+        <translation>&amp;Nnannyini</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation>Sengekera ku mannya ga g&amp;uluupu</translation>
+        <translation>&amp;Ekibinja</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
@@ -1135,7 +1135,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation>Sengekera ku bu&amp;nene bwa fayiro</translation>
+        <translation>O&amp;bunene</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1210,12 +1210,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation>Laga obulo&amp;zako bwa fayiro</translation>
+        <translation>&amp;Ebifaananyi ebitono</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation>Laga obulozaako</translation>
+        <translation>Ebifaananyi ebitono</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1432,7 +1432,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation>Tterekero lino libikkulire mu ki&amp;wandikiro</translation>
+        <translation>Ggulawo mu &amp;Terminal</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1509,6 +1509,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation>Ebiyamba ebya bulijjo</translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Laga</translation>
     </message>
 </context>
 <context>
@@ -1893,6 +1897,114 @@ They might be useful if those folders are created again.</source>
         <translation>Oyagala okuteggulula ebibadde ku materekero agatakyaliwo?
 Biyinza kuyamba ssinga amaterekero ago gaba gakomezedwawo.</translation>
     </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Noonya %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Teeka mu Kibbo ky'ebisasiro</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ggyawo</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Ddayo</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Genda mu maaso</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Zzaamu obuggya</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>ffoolodo eno</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Ekipya</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Sala</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Koppa</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Teekawo</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Kyusa erinnya</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Gabana</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Sengeka</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Endabika</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Yongera ku byagalibwa</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Koppa ekkubo</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Londa byonna</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Telonda kintu</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ebikwata ku</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ebikwata mu bujjuvu</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Obubonero obunene ennyo</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Obubonero obunene</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Obubonero obwa wakati</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Obubonero obutono</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Olukalala</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Ebirimu</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1925,6 +2037,22 @@ Biyinza kuyamba ssinga amaterekero ago gaba gakomezedwawo.</translation>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation>Bikkula olukalala olwakolebwa mukozesa</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Awaka</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Ffoolodo eno</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Eyaka</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Ekizikiza</translation>
     </message>
 </context>
 <context>
@@ -2000,6 +2128,14 @@ Biyinza kuyamba ssinga amaterekero ago gaba gakomezedwawo.</translation>
             <numerusform>Ebintu %n birondedwa</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Kompyuta eno</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Awaka</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2024,7 +2160,7 @@ Biyinza kuyamba ssinga amaterekero ago gaba gakomezedwawo.</translation>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation>Bikkulira mu &amp;ddirisa ppya</translation>
+        <translation>Ggulawo mu &amp;ddirisa epya</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
@@ -2662,6 +2798,1555 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation>Tekisobose okubikkuza buyinza bwa muteesiteesi.</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Kompyuta eno</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Longoosa</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Sala</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Koppa</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Kyusa erinnya</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ggyawo</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Kola ekkubo ettono</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Ebiwandiiko</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ggulawo</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Ggulawo &amp;na</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Ggulawo mu &amp;ddirisa epya</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;Sala</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Koppa</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>&amp;Teekawo</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Ggyawo</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Zzaawo</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Kyusa e&amp;rinnya</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>E&amp;bikwata ku</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>E&amp;mpya</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Ko&amp;ppa nga ekkubo</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>&amp;Weereza ku</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Kola &amp;ekkubo ettono</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>S&amp;engeka ku</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Londa &amp;byonna</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Endabika</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>Zzaamu &amp;obuggya</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Ekkubo ettono</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fayiro</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Ebintu %1</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Ebintu %1 birondeddwa</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Ekibbo ky'ebisasiro</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Omukutu</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Olunaku lwe kyakyusibwako</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Ekika</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Ffoolodo ya fayiro</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Obunene</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Ekifo ekisigadde</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Obunene bwonna</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Enkola ya fayiro</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Gabana</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ebikwata mu bujjuvu</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ebikwata ku</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>yee</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>nedda</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Awaka</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>Sobre</source>
+        <translation>Ebikwata ku</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Laga pulogulaamu endala</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Londa pulogulaamu ku kompyuta yo</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Buli kiseera</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Teekawo nga eya bulijjo</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Omulundi gumu gwokka</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Londa pulogulaamu eya bulijjo ey'ekika kya fayiro kino</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Londa pulogulaamu eya bulijjo eya fayiro za %1</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Londa pulogulaamu okuggulawo fayiro zino</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Londa pulogulaamu okuggulawo fayiro eno</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Londa pulogulaamu okuggulawo fayiro eno eya %1</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Londa pulogulaamu</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Tekisobose kuteekawo pulogulaamu eya bulijjo.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Londa pulogulaamu eya bulijjo eya fayiro za %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Diski y'omu kompyuta</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Diski eggyibwamu</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 ebisigadde ku %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Enkola ya fayiro</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Kyusa oba Buuka Fayiro</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>Fayiro eyitibwa &quot;%1&quot; eri dda mu kifo ekirina okugenda</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Kyusa fayiro eri mu kifo ekirina okugenda</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Buuka fayiro eno</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Buuka fayiro zino</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Ekika: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Obunene: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Olunaku lwe kyakyusibwako: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Gezaako nate</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Buuka</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>Continuar</source>
+        <translation>Genda mu maaso</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Olunaku lwe kyakolebwako: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Ffoolodo temuli kintu</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Ekika ky'ekintu: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Ekika: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Obunene: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Olunaku lwe kyakyusibwako: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Ffoolodo: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Fayiro: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Ggalawo</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Ensengeka za Ffoolodo</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Ebya bulijjo</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Endabika</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Noonya</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Kozesa</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Zzaawo ebyasooka</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Ffoolodo y'awaka</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Longoosa</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Kyusakyusa…</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Ensengeka</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Ggulawo Ensengeka…</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Awaka</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Ffoolodo eno</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Ffoolodo empya</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Ekiwandiiko ky'ebigambo ekipya</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Ffoolodo ya fayiro</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Yee</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nedda</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Kyusa erinnya</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Bw'okyusa ekimaliriziro ky'erinnya lya fayiro, fayiro eyinza obutakozesebwa.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Oli mukakafu nti oyagala okukikyusa?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Kyusa erinnya lya Ffoolodo</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Kyusa erinnya lya Fayiro</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Oyagala okukyusa erinnya lya &quot;%1&quot; okuliyitibwa &quot;%2&quot;?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Waliwo ffoolodo erina erinnya lye limu mu kifo kino.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Waliwo fayiro erina erinnya lye limu mu kifo kino.</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Olunaku lwe kyakolebwako: %1</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Gezaako nate</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Ffoolodo ekozesebwa</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Fayiro ekozesebwa</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Ggalawo ffoolodo oba fayiro, ogezeeko nate.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Ggalawo fayiro ogezeeko nate.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Ekika: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Obunene: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Olunaku lwe kyakyusibwako: %1</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>Erinnya lya fayiro ddene nnyo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Omulimu tegusobose kuggwa.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Ekipya</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>%1 ekipya</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Okukoppa</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Okuggyawo</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Ebisingawo</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Wummulako</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Genda mu maaso</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Ensobi</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Omulimu tegusobose kuggwa.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Fayiro ekozesebwa</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Ggalawo fayiro ogezeeko nate.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>%1 itens</source>
+        <translation>Ebintu %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Início</source>
+        <translation>Awaka</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Kompyuta eno</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desikitoppu</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Ebiwandiiko</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Ebifaananyi</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Ennyimba</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vidiyo</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Omukutu</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Ekibbo ky'ebisasiro</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Ebifo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Ebyuma n'amadiski</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Ebifo by'omukutu</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ggulawo</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ggulawo mu &amp;ttabu empya</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ggulawo mu &amp;ddirisa epya</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>E&amp;bikwata ku</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Endabika</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>S&amp;engeka ku</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Ekika</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>Zzaamu &amp;obuggya</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>&amp;Teekawo</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Ffoolodo eno temuli kintu.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Tewali bikwatagana na kunoonya kwo.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Obubonero obunene ennyo</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Obubonero obunene</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Obubonero obwa wakati</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Obubonero obutono</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Olukalala</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ebikwata mu bujjuvu</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Ebirimu</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Erinnya</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Obunene bwonna</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Ekifo ekisigadde</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Erinnya</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Olunaku lwe kyakyusibwako</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Olunaku lwe kyakolebwako</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Olunaku lwe kyaggyibwawo</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Obunene</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Ekika</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Nnannyini</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Ekibinja</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Ffoolodo okusooka</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Ebikwekeddwa ku nkomerero</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Ggyawo Ffoolodo</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Ggyawo Fayiro</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Oli mukakafu nti oyagala okuteeka ffoolodo eno mu Kibbo ky'ebisasiro?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Oli mukakafu nti oyagala okuteeka fayiro eno mu Kibbo ky'ebisasiro?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Oli mukakafu nti oyagala okuggyawo ffoolodo eno ddala?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Oli mukakafu nti oyagala okuggyawo fayiro eno ddala?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Olunaku lwe kyakolebwako: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Olunaku lwe kyakyusibwako: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Ekika: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Obunene: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Ekifo ekyasooka:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Ggyawo Ebintu Bingi</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Oli mukakafu nti oyagala okuteeka ebintu bino %1 mu Kibbo ky'ebisasiro?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Oli mukakafu nti oyagala okuggyawo ebintu bino %1 ddala?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Oli mukakafu nti oyagala okuggyawo ddala ebintu byonna ebiri mu Kibbo ky'ebisasiro?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Yee</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Nedda</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Ggyawo ebiri mu Kibbo ky'ebisasiro</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ggyawo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desikitoppu</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Ebiwandiiko</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Ebifaananyi</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Ennyimba</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vidiyo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Ebika bya fayiro byonna</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Ebifaananyi</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vidiyo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Awaka</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Ebyakakolebwa</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Ebyagalibwa</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Ebigabanyiziddwa</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Tewali bikwatagana na kunoonya kwo.</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Ekkubo: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Ggulawo ekifo kya fayiro</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Endabika</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Ebirimu</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Sengeka &amp;ku</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>Zzaamu &amp;obuggya</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>&amp;Teekawo</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Ggulawo</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ggulawo mu &amp;ttabu empya</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ggulawo mu &amp;ddirisa epya</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Koppa nga &amp;ekkubo</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Koppa</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>E&amp;bikwata ku</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Ggyawo ku lukalala</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Okuyingira amangu</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Erinnya</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Tipo</source>
+        <translation>Ekika</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fayiro</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Ffoolodo</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Diski</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Ey'edda</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Ey'omulembe</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>ffoolodo</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Diski y'omu kompyuta</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>ffoolodo eriwo kati</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Yee</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Nedda</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Ggulawo</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Ggulawo mu ttabu empya</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Ggulawo mu ddirisa epya</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Ggulawo mu Terminal</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Ggulawo na</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Weereza ku</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Ekipya</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Sala</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Koppa</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Teekawo</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Ggyamu</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Zzaawo</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Kola ekkubo ettono</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ggyawo</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Kyusa erinnya</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ebikwata ku</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Endabika</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Sengeka ku</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Zzaamu obuggya</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Londa byonna</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Laga fayiro ezikwekeddwa</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Ggalawo</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Eya bulijjo</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Eyawula</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Início</source>
+        <translation>Awaka</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Ekibbo ky'ebisasiro</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Kompyuta eno</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Omukutu</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desikitoppu</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Ebiwandiiko</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Ebifaananyi</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Ennyimba</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vidiyo</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Ebintu %1</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>Ekintu 1 kirondeddwa</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>Ebintu %1 birondeddwa</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 ebisigadde</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Ggulawo mu &amp;ttabu empya</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Ggulawo mu &amp;ddirisa epya</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ggulawo mu &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>&amp;Weereza ku</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;Sala</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Koppa</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Ggyawo</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Kyusa e&amp;rinnya</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>E&amp;mpya</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>E&amp;bikwata ku</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Ggyawo ebiri mu &amp;Kibbo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Continuar</source>
+        <translation>Genda mu maaso</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Ensobi y'omukutu</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Koodi y'ensobi: %1</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Ffoolodo ekozesebwa</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Ggalawo ffoolodo oba fayiro, ogezeeko nate.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Gezaako nate</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Laba ebikwata mu bujjuvu</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Kweka ebikwata mu bujjuvu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Sim</source>
+        <translation>Yee</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Nedda</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Ebikwata ku</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Koppa</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Ffoolodo ya fayiro</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Fayiro</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Ekika kya fayiro:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Eggulwa na:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Obunene ku diski:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Kyakyusibwa:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Kyayingirwa:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Kyakolebwa:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Ggalawo</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>Ebintu %1</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Ebikwata ku %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Ebya bulijjo</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Obukuumi</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ebikwata mu bujjuvu</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Kozesa</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Ekika:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Kyusa…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Ekifo:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Obunene:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Okusoma kwokka</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Ekikwekeddwa</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Kibalibwa…</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(tewali pulogulaamu)</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Nnannyini)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Ekibinja)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Abalala</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Kyusakyusa…</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Kkiriza</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Gaana</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Soma</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Wandiika</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Nnannyini</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Ekibinja</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Kyusa olukusa</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Omuwendo</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Ennyonyola</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Omutwe</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Ensonga</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Ebirowoozo</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Ekifaananyi</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Obugazi</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Obuwanvu</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Erinnya</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Olunaku lwe kyakolebwako</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Olunaku lwe kyakyusibwako</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Obunene</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Nnannyini</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Omulimu gusaziddwamu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Koppa wano</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;Sazaamu</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Ggalawo ttabu</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Ggalawo ttabu endala</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Ggulawo na</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Ebikwata mu bujjuvu</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Obubonero obunene</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Ttabu empya</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Ggalawo</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Zzaawo</translation>
     </message>
 </context>
 </TS>

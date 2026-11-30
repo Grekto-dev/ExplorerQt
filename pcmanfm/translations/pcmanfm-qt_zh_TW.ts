@@ -3161,7 +3161,7 @@ A value of -1 means that there is no limit for the file size (the default).</sou
     </message>
     <message>
         <source>Entrada: «</source>
-        <translation>項目：「</translation>
+        <translation>項目：«</translation>
     </message>
     <message>
         <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.

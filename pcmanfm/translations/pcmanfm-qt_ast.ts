@@ -875,7 +875,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="371"/>
         <source>&amp;Itens ocultos</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Elementos anubríos</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="374"/>
@@ -1015,57 +1015,57 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="538"/>
         <source>&amp;Crescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ascendente</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="550"/>
         <source>&amp;Decrescente</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Descendente</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="562"/>
         <source>&amp;Nome</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nome</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="570"/>
         <source>Data de &amp;modificação</source>
-        <translation type="unfinished"></translation>
+        <translation>Data de &amp;modificación</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="578"/>
         <source>Data de c&amp;riação</source>
-        <translation type="unfinished"></translation>
+        <translation>Data de &amp;creación</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="586"/>
         <source>Hora da e&amp;xclusão</source>
-        <translation type="unfinished"></translation>
+        <translation>Hora de de&amp;saniciu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="594"/>
         <source>&amp;Tipo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tipu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="602"/>
         <source>&amp;Proprietário</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Propietariu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="610"/>
         <source>&amp;Grupo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Grupu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="618"/>
         <source>Pastas pr&amp;imeiro</source>
-        <translation type="unfinished"></translation>
+        <translation>Carpetes &amp;primero</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="626"/>
         <source>&amp;Ocultos por último</source>
-        <translation type="unfinished"></translation>
+        <translation>Anubríos al &amp;final</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="939"/>
@@ -1100,12 +1100,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation type="unfinished"></translation>
+        <translation>Distinguir &amp;mayúscules de minúscules</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
         <source>Tam&amp;anho</source>
-        <translation type="unfinished"></translation>
+        <translation>Ta&amp;mañu</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="757"/>
@@ -1180,12 +1180,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="987"/>
         <source>Mi&amp;niaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Miniatures</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="990"/>
         <source>Miniaturas</source>
-        <translation type="unfinished"></translation>
+        <translation>Miniatures</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="998"/>
@@ -1402,7 +1402,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="774"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir na &amp;terminal</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="777"/>
@@ -1479,6 +1479,10 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../main-win.ui" line="257"/>
         <source>Main Toolbar</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mostrar</source>
+        <translation>Amosar</translation>
     </message>
 </context>
 <context>
@@ -1581,6 +1585,14 @@ are left clicked, even when it is not the default file manager.</source>
         <location filename="../application.cpp" line="666"/>
         <source>Terminal emulator is not set.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows baixados não passaram na verificação e foram apagados. O tema Fluent está em uso.</source>
+        <translation>Los iconos de Windows descargaos nun superaron la verificación y desaniciáronse. Ta n'usu'l tema Fluent.</translation>
+    </message>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Usar los iconos de Windows</translation>
     </message>
 </context>
 <context>
@@ -1858,6 +1870,202 @@ are left clicked, even when it is not the default file manager.</source>
 They might be useful if those folders are created again.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Não foi possível criar o arquivo ZIP</source>
+        <translation>Nun se pudo crear el ficheru ZIP</translation>
+    </message>
+    <message>
+        <source>O programa zip não foi encontrado.</source>
+        <translation>Nun s'alcontró'l programa zip.</translation>
+    </message>
+    <message>
+        <source>Selecione itens locais da mesma pasta.</source>
+        <translation>Esbilla elementos llocales de la mesma carpeta.</translation>
+    </message>
+    <message>
+        <source>Um dos nomes selecionados não pode ser representado no processo local.</source>
+        <translation>Unu de los nomes esbillaos nun pue representase nel procesu llocal.</translation>
+    </message>
+    <message>
+        <source>Já existe um item em %1.</source>
+        <translation>Yá esiste un elementu en %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar um arquivo temporário em %1.</source>
+        <translation>Nun se pudo crear un ficheru temporal en %1.</translation>
+    </message>
+    <message>
+        <source>O programa zip terminou sem criar o arquivo.</source>
+        <translation>El programa zip terminó ensin crear el ficheru.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1 sem substituir um item existente.</source>
+        <translation>Nun se pudo escribir %1 ensin trocar un elementu esistente.</translation>
+    </message>
+    <message>
+        <source>Pesquisar em %1</source>
+        <translation>Guetar en %1</translation>
+    </message>
+    <message>
+        <source>Mover para a Lixeira</source>
+        <translation>Mover a la papelera de reciclaxe</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Desaniciar</translation>
+    </message>
+    <message>
+        <source>Voltar</source>
+        <translation>Atrás</translation>
+    </message>
+    <message>
+        <source>Avançar</source>
+        <translation>Alantre</translation>
+    </message>
+    <message>
+        <source>Uma pasta acima</source>
+        <translation>Un nivel p'arriba</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Anovar</translation>
+    </message>
+    <message>
+        <source>esta pasta</source>
+        <translation>esta carpeta</translation>
+    </message>
+    <message>
+        <source>Filtrar arquivos nesta pasta</source>
+        <translation>Filtrar los ficheros d'esta carpeta</translation>
+    </message>
+    <message>
+        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
+        <translation>Filtru llocal por nome nesta carpeta. Pa una gueta recursiva, usa Guetar ficheros nel menú avanzáu.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nuevu</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Cortar</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Apegar</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Renomar</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Compartir</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Compartir (non disponible nesta versión)</translation>
+    </message>
+    <message>
+        <source>Classificar</source>
+        <translation>Ordenar</translation>
+    </message>
+    <message>
+        <source>Visualizar</source>
+        <translation>Ver</translation>
+    </message>
+    <message>
+        <source>Menu avançado</source>
+        <translation>Menú avanzáu</translation>
+    </message>
+    <message>
+        <source>Compactar para arquivo ZIP</source>
+        <translation>Comprimir nun ficheru ZIP</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Fixar a Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Adicionar a favoritos</source>
+        <translation>Amestar a favoritos</translation>
+    </message>
+    <message>
+        <source>Favoritos de arquivos ainda não estão disponíveis.</source>
+        <translation>Los ficheros favoritos entá nun tán disponibles.</translation>
+    </message>
+    <message>
+        <source>Copiar caminho</source>
+        <translation>Copiar la ruta</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Esbillar too</translation>
+    </message>
+    <message>
+        <source>Limpar seleção</source>
+        <translation>Nun esbillar nada</translation>
+    </message>
+    <message>
+        <source>Inverter seleção</source>
+        <translation>Invertir la seleición</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Propiedaes</translation>
+    </message>
+    <message>
+        <source>Opções</source>
+        <translation>Opciones</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalles</translation>
+    </message>
+    <message>
+        <source>Mostrar ou ocultar o painel de detalhes.</source>
+        <translation>Amuesa o anubre'l panel de detalles.</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Barra de direiciones</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Iconos mui grandes</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Iconos grandes</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Iconos medianos</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Iconos pequeños</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Llista</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Mosaicos</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Conteníu</translation>
+    </message>
+    <message>
+        <source>Ver mais</source>
+        <translation>Ver más</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1890,6 +2098,54 @@ They might be useful if those folders are created again.</source>
         <location filename="../preferencesdialog.cpp" line="338"/>
         <source>Open user-defined list</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
+        <translation>El montaxe automáticu y l'autoexecución de medios siguen siendo responsabilidá del sistema, non d'esta aplicación.</translation>
+    </message>
+    <message>
+        <source>Usar &quot;Sim&quot; como botão padrão nas confirmações de exclusão</source>
+        <translation>Usar «Sí» como botón predeterminau nes confirmaciones de desaniciu</translation>
+    </message>
+    <message>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Desactivao (valor seguru predeterminau): el focu inicial y la tecla Intro tán en «Non». Activao: tán en «Sí», como en Windows. Esc, la X y Alt+F4 siempres respuenden «Non».</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Tema d'iconos:</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Aniciu</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Esta carpeta</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Lo que abren el botón +, Ctrl+T y el doble clic na barra de llingüetes: la páxina Aniciu o la carpeta de la llingüeta actual. Alt+Home siempres abre Aniciu.</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Abrir les llingüetes nueves en:</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Usar configuração do sistema</source>
+        <translation>Usar la configuración del sistema</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Claro</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Escuro</translation>
     </message>
 </context>
 <context>
@@ -1962,6 +2218,14 @@ They might be useful if those folders are created again.</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Esti equipu</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Aniciu</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1980,18 +2244,18 @@ They might be useful if those folders are created again.</source>
     <message>
         <location filename="../view.cpp" line="133"/>
         <source>Abrir em nova &amp;guia</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir nuna llingüe&amp;ta nueva</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="137"/>
         <source>Abrir em nova &amp;janela</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir nuna &amp;ventana nueva</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="145"/>
         <location filename="../view.cpp" line="174"/>
         <source>Abrir no &amp;Terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir na termina&amp;l</translation>
     </message>
     <message>
         <location filename="../view.cpp" line="160"/>
@@ -2585,6 +2849,4740 @@ lxsudo dbus-run-session -- %s</source>
         <location filename="../tabpage.cpp" line="1152"/>
         <source>Cannot open as Admin.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raiz do sistema de arquivos</source>
+        <translation>Raigañu del sistema de ficheros</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Esti equipu</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Borrar</translation>
+    </message>
+    <message>
+        <source>Limpar filtro</source>
+        <translation>Borrar el filtru</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Cortar</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Renomar</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Desaniciar</translation>
+    </message>
+    <message>
+        <source>Pastas ancestrais ocultas</source>
+        <translation>Carpetes superiores anubríes</translation>
+    </message>
+    <message>
+        <source>Rolar para o fim do caminho</source>
+        <translation>Desplazar hasta'l final de la ruta</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Crear un atayu</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho para: %1</source>
+        <translation>Nun se pudo crear l'atayu a: %1</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho (criar atalho)</source>
+        <translation>Escritoriu (crear un atayu)</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documentos</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Carpeta comprimida</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Atayu</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Abrir</translation>
+    </message>
+    <message>
+        <source>Abrir co&amp;m</source>
+        <translation>Abrir &amp;con</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Abrir nuna llingüe&amp;ta nueva</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;janela</source>
+        <translation>Abrir nuna &amp;ventana nueva</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Abrir na termina&amp;l</translation>
+    </message>
+    <message>
+        <source>Extrair T&amp;udo…</source>
+        <translation>E&amp;xtrayer too…</translation>
+    </message>
+    <message>
+        <source>Extrair a&amp;qui</source>
+        <translation>Extrayer a&amp;quí</translation>
+    </message>
+    <message>
+        <source>R&amp;ecortar</source>
+        <translation>&amp;Cortar</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar</source>
+        <translation>&amp;Copiar</translation>
+    </message>
+    <message>
+        <source>Co&amp;lar</source>
+        <translation>A&amp;pegar</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Desaniciar</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar</source>
+        <translation>&amp;Restaurar</translation>
+    </message>
+    <message>
+        <source>Re&amp;nomear</source>
+        <translation>Re&amp;nomar</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>P&amp;ropiedaes</translation>
+    </message>
+    <message>
+        <source>N&amp;ovo</source>
+        <translation>&amp;Nuevu</translation>
+    </message>
+    <message>
+        <source>De&amp;safixar do Acesso rápido</source>
+        <translation>&amp;Lliberar d'Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar no Acesso rápido</source>
+        <translation>Fixar a &amp;Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Editar no e&amp;ditor de texto</source>
+        <translation>&amp;Editar nel editor de testu</translation>
+    </message>
+    <message>
+        <source>Abre no editor de texto padrão: %1</source>
+        <translation>Ábrese nel editor de testu predeterminau: %1</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Copiar como &amp;ruta</translation>
+    </message>
+    <message>
+        <source>En&amp;viar para</source>
+        <translation>U&amp;nviar a</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Crear un &amp;atayu</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Ordenar per</translation>
+    </message>
+    <message>
+        <source>Mostrar arq&amp;uivos ocultos</source>
+        <translation>Amosar los ficheros y carpetes anub&amp;ríos</translation>
+    </message>
+    <message>
+        <source>&amp;Selecionar tudo</source>
+        <translation>Esbillar &amp;too</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Ver</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Anovar</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Atayu</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Ficheru</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>Ficheru %1</translation>
+    </message>
+    <message>
+        <source>Selecione um único arquivo para obter mais informações e compartilhar seu conteúdo de nuvem.</source>
+        <translation>Esbilla un solu ficheru pa recibir más información y compartir el so conteníu na nube.</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementos</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 elementos esbillaos</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Papelera de reciclaxe</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Allugamientu del ficheru</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Data de modificación</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipu</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Carpeta de ficheros</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Tamañu</translation>
+    </message>
+    <message>
+        <source>Espaço usado</source>
+        <translation>Espaciu usáu</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Espaciu llibre</translation>
+    </message>
+    <message>
+        <source>Tamanho total</source>
+        <translation>Tamañu total</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Sistema de ficheros</translation>
+    </message>
+    <message>
+        <source>Compartilhar</source>
+        <translation>Compartir</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalles</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Propiedaes</translation>
+    </message>
+    <message>
+        <source>Compartilhar (indisponível nesta versão)</source>
+        <translation>Compartir (non disponible nesta versión)</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensiones</translation>
+    </message>
+    <message>
+        <source>sim</source>
+        <translation>sí</translation>
+    </message>
+    <message>
+        <source>não</source>
+        <translation>non</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Entrada: «</translation>
+    </message>
+    <message>
+        <source>[SHELL] o campo «Programa» é um script do shell (/bin/sh -c): ele é interpretado, não só executado.
+</source>
+        <translation>[SHELL] el campu «Programa» ye un script de shell (/bin/sh -c): interprétase, nun s'executa ensin más.
+</translation>
+    </message>
+    <message>
+        <source>[SHELL] «%1» recebe código embutido (-c, -e...) e o interpreta como um script.
+</source>
+        <translation>[SHELL] «%1» recibe códigu incrustáu (-c, -e...) y interprétalu como un script.
+</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Script de shell:
+</translation>
+    </message>
+    <message>
+        <source>Programa: </source>
+        <translation>Programa: </translation>
+    </message>
+    <message>
+        <source>Argumentos (%1):
+</source>
+        <translation>Argumentos (%1):
+</translation>
+    </message>
+    <message>
+        <source>   ⚠ argumento %1 tem %2 caracteres (linha longa): aparece inteiro abaixo</source>
+        <translation>   ⚠ l'argumentu %1 tien %2 caráuteres (llinia llarga): amuésase enteru abaxo</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Carpeta de trabayu: </translation>
+    </message>
+    <message>
+        <source>(a pasta exibida)</source>
+        <translation>(la carpeta amosada)</translation>
+    </message>
+    <message>
+        <source>
+Em terminal: %1   Esperar o fim: %2
+</source>
+        <translation>
+Na terminal: %1   Esperar al final: %2
+</translation>
+    </message>
+    <message>
+        <source>Aparece para: %1 · menus: %2%3 · seleção: %4
+</source>
+        <translation>Apaez pa: %1 · menús: %2%3 · seleición: %4
+</translation>
+    </message>
+    <message>
+        <source>todos os tipos</source>
+        <translation>tolos tipos</translation>
+    </message>
+    <message>
+        <source>clássico</source>
+        <translation>clásicu</translation>
+    </message>
+    <message>
+        <source>, moderno</source>
+        <translation>, modernu</translation>
+    </message>
+    <message>
+        <source>moderno</source>
+        <translation>modernu</translation>
+    </message>
+    <message>
+        <source>Só para: </source>
+        <translation>Namái pa: </translation>
+    </message>
+    <message>
+        <source>Nunca para: </source>
+        <translation>Enxamás pa: </translation>
+    </message>
+    <message>
+        <source>Linha de comando equivalente: </source>
+        <translation>Llinia de comandos equivalente: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Aniciu</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAboutDialog</name>
+    <message>
+        <source>O ExplorerQt é um projeto independente: não tem afiliação, patrocínio nem aprovação da Microsoft. «Windows» e «Explorer» são marcas da Microsoft Corporation, citadas aqui só para dizer qual aparência o programa imita.</source>
+        <translation>ExplorerQt ye un proyeutu independiente, ensin afiliación, patrocinio nin aprobación de Microsoft. «Windows» y «Explorer» son marques rexistraes de Microsoft Corporation, nomaes equí namái pa dicir qué aspeutu imita esti programa.</translation>
+    </message>
+    <message>
+        <source>Ele não se registra como gerenciador padrão de pastas, não instala serviços e não inicia junto com a sessão.</source>
+        <translation>Nun se rexistra como xestor de carpetes predeterminau, nun instala servicios y nun s'aniciar cola sesión.</translation>
+    </message>
+    <message>
+        <source>Versão</source>
+        <translation>Versión</translation>
+    </message>
+    <message>
+        <source>Qt (em uso)</source>
+        <translation>Qt (n'usu)</translation>
+    </message>
+    <message>
+        <source>Página do projeto</source>
+        <translation>Páxina del proyeutu</translation>
+    </message>
+    <message>
+        <source>Projeto original</source>
+        <translation>Proyeutu orixinal</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Biblioteca</translation>
+    </message>
+    <message>
+        <source>Ícones do Windows</source>
+        <translation>Iconos de Windows</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows não fazem parte do ExplorerQt e não vão em nenhum pacote. O tema «Windows» das Preferências só os baixa, no seu computador e depois de um aviso que você aceita (cerca de 40 arquivos .ico de um repositório de terceiros). Nesse tema, o que não foi baixado é desenhado com ícones do próprio projeto, feitos à mão sem copiar nada do Windows; o tema padrão usa só os ícones Fluent.</source>
+        <translation>Los iconos de Windows nun son parte d'ExplorerQt y nun tán en dengún paquete. El tema «Windows» de les Preferencies namái los descarga nel to ordenador y namái dempués d'un avisu qu'aceptes (unos 40 ficheros .ico d'un repositoriu de terceros). Nesi tema, lo que nun se descargó dibuxar colos iconos propios del proyeutu, fechos a mano ensin copiar nada de Windows; el tema predeterminau namái usa los iconos Fluent.</translation>
+    </message>
+    <message>
+        <source>De onde vem este código</source>
+        <translation>De ónde vien esti códigu</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é um derivado (fork) do PCManFM-Qt %1, o gerenciador de arquivos do projeto LXQt, e usa a libfm-qt como biblioteca. O PCManFM-Qt foi criado por Hong Jen Yee (PCMan) e é mantido pela equipe do LXQt, com código de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa e de muitas outras pessoas: o histórico do git até a base registra %2 nomes de autor distintos (veja também o arquivo AUTHORS).</source>
+        <translation>ExplorerQt ye un derivado (fork) de PCManFM-Qt %1, el xestor de ficheros del proyeutu LXQt, y usa libfm-qt como biblioteca. PCManFM-Qt creólu Hong Jen Yee (PCMan) y caltiénlu l'equipu de LXQt, con códigu de tsujan, Alf Gaida, Luís Pereira, Jerome Leclanche, Palo Kisa y munches persones más: l'historial de git hasta la base rexistra %2 nomes d'autor distintos (mira tamién el ficheru AUTHORS).</translation>
+    </message>
+    <message>
+        <source>Quanto mudou (medido)</source>
+        <translation>Cuántu camudó (midíu)</translation>
+    </message>
+    <message>
+        <source>No código do aplicativo (arquivos .cpp, .h e .ui de pcmanfm/; ferramenta tools/origin_stats.py, git blame -w -M -C, medido no commit %1 tendo como base o commit %2 do PCManFM-Qt %3): hoje são %4 linhas em %5 arquivos. %6 % delas são novas e %7 % ainda vêm do PCManFM-Qt. Do outro lado, %8 % das %9 linhas que o PCManFM-Qt tinha na base continuam no código.</source>
+        <translation>Nel códigu de l'aplicación (los ficheros .cpp, .h y .ui de pcmanfm/; ferramienta tools/origin_stats.py, git blame -w -M -C, midíu nel commit %1 col commit %2 de PCManFM-Qt %3 como base): güei son %4 llinies en %5 ficheros. El %6 % son nueves y el %7 % entá vien de PCManFM-Qt. Vistu dende l'otru llau, el %8 % de les %9 llinies que tenía PCManFM-Qt na base entá tán nel códigu.</translation>
+    </message>
+    <message>
+        <source>Só no que é compilado (%1 arquivos, %2 linhas), %3 % das linhas são novas. Há %4 arquivos novos, %5 arquivos do PCManFM-Qt reescritos em mais da metade, %6 removidos e %7 intactos. Além disso, %8 arquivos de teste (%9 linhas) e %10 entradas de CTest; o PCManFM-Qt não tinha testes automatizados.</source>
+        <translation>Nel que se compila realmente (%1 ficheros, %2 llinies), el %3 % de les llinies son nueves. Hai %4 ficheros nuevos, %5 ficheros de PCManFM-Qt reescritos en más de la metá, %6 desaniciaos y %7 ensin tocar. Tamién hai %8 ficheros de pruebes (%9 llinies) y %10 entraes de CTest; PCManFM-Qt nun teníe pruebes automátiques.</translation>
+    </message>
+    <message>
+        <source>Em resumo: o ExplorerQt acrescentou muito mais código do que reescreveu. O método e os números exatos estão em docs/ORIGIN.md.</source>
+        <translation>En resume: ExplorerQt amestó muncho más códigu del que reescribió. El métodu y les cifres exactes tán en docs/ORIGIN.md.</translation>
+    </message>
+    <message>
+        <source>A libfm-qt (LXQt, LGPL-2.1 ou posterior, versão 2.4.0) é usada como biblioteca, compilada com %1 patches locais (+%2 −%3 linhas):</source>
+        <translation>libfm-qt (LXQt, LGPL-2.1 o posterior, versión 2.4.0) úsase como biblioteca, compilada con %1 parches locales (+%2 −%3 llinies):</translation>
+    </message>
+    <message>
+        <source>0001: janela de progresso opcional, para o ExplorerQt mostrar a própria janela de cópia.</source>
+        <translation>0001: una ventana de progresu opcional, pa que ExplorerQt pueda amosar la so propia ventana de copia.</translation>
+    </message>
+    <message>
+        <source>0002: pausa cooperativa na cópia de um arquivo local.</source>
+        <translation>0002: posa cooperativa al copiar un ficheru llocal.</translation>
+    </message>
+    <message>
+        <source>0003: segurança dos dados nas operações com arquivos (cópia por arquivo temporário, nada apagado que não seja nosso, erros mostrados).</source>
+        <translation>0003: seguridá de los datos nes operaciones con ficheros (copia per un ficheru temporal, nun se desanicia nada que nun seya nuesu, amuésense los fallos).</translation>
+    </message>
+    <message>
+        <source>0004: o painel lateral não trava na abertura quando a Lixeira não responde.</source>
+        <translation>0004: el panel llateral yá nun se cuelga al aniciar cuando la Papelera nun respuende.</translation>
+    </message>
+    <message>
+        <source>0005: os dados da biblioteca são achados a partir do próprio arquivo .so, para o pacote poder ser movido de lugar.</source>
+        <translation>0005: los ficheros de datos de la biblioteca atópense dende'l mesmu ficheru .so, polo que'l paquete pue movese.</translation>
+    </message>
+    <message>
+        <source>Também usados</source>
+        <translation>Tamién s'usa</translation>
+    </message>
+    <message>
+        <source>Qt 6 (LGPL-3.0) é a base da interface. O tema padrão usa os Fluent System Icons (MIT, Copyright Microsoft) e o programa embute a fonte Selawik (SIL OFL 1.1, Microsoft). Páginas: %1, %2, %3.</source>
+        <translation>Qt 6 (LGPL-3.0) ye la base de la interfaz. El tema predeterminau usa los Fluent System Icons (MIT, Copyright Microsoft) y el programa incorpora la tipografía Selawik (SIL OFL 1.1, Microsoft). Páxines: %1, %2, %3.</translation>
+    </message>
+    <message>
+        <source>Projeto original:</source>
+        <translation>Proyeutu orixinal:</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Biblioteca:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt é software livre: você pode redistribuí-lo e modificá-lo sob os termos da Licença Pública Geral GNU (GPL) publicada pela Free Software Foundation, na versão 2 ou, a seu critério, qualquer versão posterior (GPL-2.0-or-later), como o PCManFM-Qt. O texto está no arquivo LICENSE e em %1.</source>
+        <translation>ExplorerQt ye software llibre: pues redistribuyilu y modificalu según los términos de la Llicencia Pública Xeneral de GNU (GPL) espublizada pola Free Software Foundation, versión 2 o, a la to escoyeta, cualquier versión posterior (GPL-2.0-or-later), igual que PCManFM-Qt. El testu ta nel ficheru LICENSE y en %1.</translation>
+    </message>
+    <message>
+        <source>Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UM PROPÓSITO PARTICULAR.</source>
+        <translation>Esti programa distribúyese cola esperanza de que seya útil, pero ENSIN NENGUNA GARANTÍA; nin siquier la garantía implícita de COMERCIABILIDÁ o ADECUACIÓN A UN PROPÓSITU PARTICULAR.</translation>
+    </message>
+    <message>
+        <source>Componentes</source>
+        <translation>Componentes</translation>
+    </message>
+    <message>
+        <source>código-base</source>
+        <translation>códigu base</translation>
+    </message>
+    <message>
+        <source>biblioteca, com patches locais</source>
+        <translation>biblioteca, con parches locales</translation>
+    </message>
+    <message>
+        <source>biblioteca, ligada dinamicamente</source>
+        <translation>biblioteca, enllazada dinámicamente</translation>
+    </message>
+    <message>
+        <source>ícones do tema padrão</source>
+        <translation>iconos del tema predeterminau</translation>
+    </message>
+    <message>
+        <source>fonte embutida</source>
+        <translation>tipografía incorporada</translation>
+    </message>
+    <message>
+        <source>vem junto com o Qt do pacote</source>
+        <translation>vien col Qt del paquete</translation>
+    </message>
+    <message>
+        <source>Os textos completos e os avisos de terceiros estão em THIRD_PARTY_NOTICES.md (no pacote, em /usr/share/doc/explorerqt/).</source>
+        <translation>Los testos completos y los avisos de terceros tán en THIRD_PARTY_NOTICES.md (nel paquete, en /usr/share/doc/explorerqt/).</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Marques rexistraes</translation>
+    </message>
+    <message>
+        <source>Windows, Explorer, Segoe e Fluent são marcas ou nomes da Microsoft Corporation e pertencem a ela. O ExplorerQt é independente e não tem afiliação com a Microsoft.</source>
+        <translation>Windows, Explorer, Segoe y Fluent son marques rexistraes o nomes de Microsoft Corporation y pertenecen a ella. ExplorerQt ye independiente y nun tien afiliación con Microsoft.</translation>
+    </message>
+    <message>
+        <source>Sobre o ExplorerQt</source>
+        <translation>Tocante a ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Ícone do ExplorerQt</source>
+        <translation>Icono d'ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Versão %1</source>
+        <translation>Versión %1</translation>
+    </message>
+    <message>
+        <source>Versão %1 (commit %2)</source>
+        <translation>Versión %1 (commit %2)</translation>
+    </message>
+    <message>
+        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
+        <translation>Un xestor de ficheros nativu pa Linux cola interfaz del Esplorador de ficheros de Windows 11, fechu con Qt Widgets.</translation>
+    </message>
+    <message>
+        <source>Sobre</source>
+        <translation>Tocante a</translation>
+    </message>
+    <message>
+        <source>Origem e créditos</source>
+        <translation>Orixe y créditos</translation>
+    </message>
+    <message>
+        <source>Licenças</source>
+        <translation>Llicencies</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerAppChooser</name>
+    <message>
+        <source>Aplicativos</source>
+        <translation>Aplicaciones</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo instalado declara suporte a este tipo de arquivo.</source>
+        <translation>Denguna aplicación instalada declara compatibilidá con esti tipu de ficheru.</translation>
+    </message>
+    <message>
+        <source>Mostrar mais aplicativos</source>
+        <translation>Amosar más aplicaciones</translation>
+    </message>
+    <message>
+        <source>Escolha um aplicativo no seu PC</source>
+        <translation>Escoyer una aplicación nesti equipu</translation>
+    </message>
+    <message>
+        <source>Sempre</source>
+        <translation>Siempres</translation>
+    </message>
+    <message>
+        <source>Definir padrão</source>
+        <translation>Afitar como predeterminada</translation>
+    </message>
+    <message>
+        <source>Só uma vez</source>
+        <translation>Namái una vegada</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para este tipo de arquivo</source>
+        <translation>Esbilla una aplicación predeterminada pa esti tipu de ficheru</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos %1</source>
+        <translation>Esbilla una aplicación predeterminada pa los ficheros %1</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir estes arquivos</source>
+        <translation>Esbilla una aplicación pa abrir estos ficheros</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este arquivo</source>
+        <translation>Esbilla una aplicación pa abrir esti ficheru</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo para abrir este %1 arquivo</source>
+        <translation>Esbilla una aplicación pa abrir esti ficheru %1</translation>
+    </message>
+    <message>
+        <source>Escolher um aplicativo</source>
+        <translation>Escoyer una aplicación</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o aplicativo padrão.</source>
+        <translation>Nun se pudo afitar l'aplicación predeterminada.</translation>
+    </message>
+    <message>
+        <source>Selecione um aplicativo padrão para arquivos do tipo %1</source>
+        <translation>Esbilla una aplicación predeterminada pa los ficheros %1</translation>
+    </message>
+    <message>
+        <source>Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use &quot;Só uma vez&quot;.</source>
+        <translation>Esti ficheru ye d'un tipu xenéricu (%1): escoyer una aplicación predeterminada camudaría l'aplicación de tolos ficheros d'esi tipu. Usa «Namái una vegada».</translation>
+    </message>
+    <message>
+        <source>Vale para todos os arquivos do tipo %1</source>
+        <translation>Aplícase a tolos ficheros del tipu %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerComputer</name>
+    <message>
+        <source>Disco Local</source>
+        <translation>Discu llocal</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Discu estraíble</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>Unidá de CD</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Unidá de rede</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede Desconectada</source>
+        <translation>Unidá de rede desconectada</translation>
+    </message>
+    <message>
+        <source>%1 livre(s) de %2</source>
+        <translation>%1 llibres de %2</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>Sistema de ficheros</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>La unidá yá nun ta disponible.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictDialog</name>
+    <message>
+        <source>Substituir ou Ignorar Arquivos</source>
+        <translation>Trocar o saltar ficheros</translation>
+    </message>
+    <message>
+        <source>O destino já tem um arquivo chamado &quot;%1&quot;</source>
+        <translation>El destín yá tien un ficheru nomáu «%1»</translation>
+    </message>
+    <message>
+        <source>Substituir o arquivo no destino</source>
+        <translation>Trocar el ficheru nel destín</translation>
+    </message>
+    <message>
+        <source>Ignorar este arquivo</source>
+        <translation>Saltar esti ficheru</translation>
+    </message>
+    <message>
+        <source>Comparar informações para ambos os arquivos</source>
+        <translation>Comparar la información de dambos ficheros</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivo com o mesmo nome</source>
+        <translation>Hai polo menos %1 ficheru col mesmu nome</translation>
+    </message>
+    <message>
+        <source>Há pelo menos %1 arquivos com os mesmos nomes</source>
+        <translation>Hai polo menos %1 ficheros colos mesmos nomes</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivo com o mesmo nome</source>
+        <translation>El destín tien %1 ficheru col mesmu nome</translation>
+    </message>
+    <message>
+        <source>O destino tem %1 arquivos com os mesmos nomes</source>
+        <translation>El destín tien %1 ficheros colos mesmos nomes</translation>
+    </message>
+    <message>
+        <source>Substituir os arquivos no destino</source>
+        <translation>Trocar los ficheros nel destín</translation>
+    </message>
+    <message>
+        <source>Ignorar estes arquivos</source>
+        <translation>Saltar estos ficheros</translation>
+    </message>
+    <message>
+        <source>Deixe-me decidir para cada arquivo</source>
+        <translation>Dexa que decida pa cada ficheru</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipu: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Tamañu: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Data de modificación: %1</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Retentar</translation>
+    </message>
+    <message>
+        <source>Ignorar</source>
+        <translation>Saltar</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Menos detalles</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerConflictListDialog</name>
+    <message>
+        <source>%1 pastas de origem</source>
+        <translation>%1 carpetes d'orixe</translation>
+    </message>
+    <message>
+        <source>%1 pastas de destino</source>
+        <translation>%1 carpetes de destín</translation>
+    </message>
+    <message>
+        <source>Conflito de Arquivo 1</source>
+        <translation>1 conflictu de ficheros</translation>
+    </message>
+    <message>
+        <source>%1 Conflitos de arquivo no Total</source>
+        <translation>%1 conflictos de ficheros en total</translation>
+    </message>
+    <message>
+        <source>Quais arquivos você deseja manter?</source>
+        <translation>Qué ficheros quies caltener?</translation>
+    </message>
+    <message>
+        <source>Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.</source>
+        <translation>Si esbilles dambes versiones, amestaráse un númberu al nome del ficheru copiáu.</translation>
+    </message>
+    <message>
+        <source>Arquivos de</source>
+        <translation>Ficheros de</translation>
+    </message>
+    <message>
+        <source>Arquivos já em</source>
+        <translation>Ficheros que yá tán en</translation>
+    </message>
+    <message>
+        <source>Arquivos de %1</source>
+        <translation>Ficheros de %1</translation>
+    </message>
+    <message>
+        <source>Arquivos já em %1</source>
+        <translation>Ficheros que yá tán en %1</translation>
+    </message>
+    <message>
+        <source>Lista de conflitos de arquivo</source>
+        <translation>Llista de conflictos de ficheros</translation>
+    </message>
+    <message>
+        <source>Ignorar %1 arquivos com mesma data e tamanho</source>
+        <translation>Saltar %1 ficheros cola mesma data y tamañu</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Siguir</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerContent</name>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Data de creación: %1</translation>
+    </message>
+    <message>
+        <source>Pasta vazia</source>
+        <translation>Carpeta balera</translation>
+    </message>
+    <message>
+        <source>Tipo de item: %1</source>
+        <translation>Tipu d'elementu: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipu: %1</translation>
+    </message>
+    <message>
+        <source>Dimensões: %1 x %2</source>
+        <translation>Dimensiones: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Tamañu: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Data de modificación: %1</translation>
+    </message>
+    <message>
+        <source>Pastas: %1</source>
+        <translation>Carpetes: %1</translation>
+    </message>
+    <message>
+        <source>Arquivos: %1</source>
+        <translation>Ficheros: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerDialogSkin</name>
+    <message>
+        <source>Fechar</source>
+        <translation>Zarrar</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerFolderOptions</name>
+    <message>
+        <source>Opções de Pasta</source>
+        <translation>Opciones de la carpeta</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Xeneral</translation>
+    </message>
+    <message>
+        <source>Modo de Exibição</source>
+        <translation>Ver</translation>
+    </message>
+    <message>
+        <source>Pesquisar</source>
+        <translation>Gueta</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Restaurar Padrões</source>
+        <translation>Restaurar los valores predeterminaos</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para:</source>
+        <translation>Abrir l'Esplorador de ficheros en:</translation>
+    </message>
+    <message>
+        <source>Abrir Explorador de Arquivos para</source>
+        <translation>Abrir l'Esplorador de ficheros en</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Carpeta personal</translation>
+    </message>
+    <message>
+        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
+        <translation>Les páxines Aniciu y Esti equipu de Windows nun son opciones d'aniciu nesta aplicación.</translation>
+    </message>
+    <message>
+        <source>Navegar nas pastas</source>
+        <translation>Navegar poles carpetes</translation>
+    </message>
+    <message>
+        <source>Abrir pastas na mesma janela</source>
+        <translation>Abrir cada carpeta na mesma ventana</translation>
+    </message>
+    <message>
+        <source>Abrir pastas em nova janela</source>
+        <translation>Abrir cada carpeta na so propia ventana</translation>
+    </message>
+    <message>
+        <source>Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção.</source>
+        <translation>Al abrir un elementu de carpeta na llista. La barra de direiciones, el panel llateral, Abrir nuna llingüeta nueva y l'elementu Abrir del menú contestual nun siguen esta opción.</translation>
+    </message>
+    <message>
+        <source>Clicar nos itens como a seguir</source>
+        <translation>Facer clic nos elementos asina</translation>
+    </message>
+    <message>
+        <source>Clicar uma vez para abrir um item</source>
+        <translation>Un solu clic pa abrir un elementu</translation>
+    </message>
+    <message>
+        <source>O atraso para selecionar ao apontar é definido em Preferências.</source>
+        <translation>La demora de la seleición al pasar per riba afítase nes Preferencies.</translation>
+    </message>
+    <message>
+        <source>Sublinhar títulos de ícones ao apontar</source>
+        <translation>Soblinar los títulos de los iconos al apuntar a ellos</translation>
+    </message>
+    <message>
+        <source>A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado.</source>
+        <translation>La seleición al pasar per riba pue configurase, pero'l soblinráu de los títulos nun ye compatible.</translation>
+    </message>
+    <message>
+        <source>Clicar duas vezes para abrir um item</source>
+        <translation>Doble clic pa abrir un elementu</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Privacidá</translation>
+    </message>
+    <message>
+        <source>Mostrar pastas usadas frequentemente</source>
+        <translation>Amosar les carpetes d'usu frecuente</translation>
+    </message>
+    <message>
+        <source>Mostrar recomendações da conta</source>
+        <translation>Amosar les recomendaciones basaes na cuenta</translation>
+    </message>
+    <message>
+        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
+        <translation>Les recomendaciones d'OneDrive y de la cuenta de Microsoft nun tán disponibles.</translation>
+    </message>
+    <message>
+        <source>Limpar arquivos e buscas recentes</source>
+        <translation>Borrar los ficheros y les guetes recientes</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Borrar</translation>
+    </message>
+    <message>
+        <source>Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema.</source>
+        <translation>Borra los ficheros y les guetes recientes de l'aplicación. El borráu confírmase al facer clic n'Aplicar o Aceptar; nun afecta al historial del sistema.</translation>
+    </message>
+    <message>
+        <source>Mostrar número de itens e espaço livre na barra de status</source>
+        <translation>Amosar el númberu d'elementos y l'espaciu llibre na barra d'estáu</translation>
+    </message>
+    <message>
+        <source>Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre.</source>
+        <translation>Amuesa, centraos na barra d'estáu, el númberu d'elementos de la carpeta y l'espaciu llibre de la unidá nel que ta (por exemplu, «9 elementos, 52,5 GB llibres»). Si ta desmarcao, la barra namái amuesa'l númberu d'elementos, a l'esquierda. Les carpetes virtuales, como Esti equipu, nun amuesen l'espaciu llibre.</translation>
+    </message>
+    <message>
+        <source>Usar menus de contexto clássicos
+(estilo Windows 10)</source>
+        <translation>Usar los menús contestuales clásicos
+(estilu Windows 10)</translation>
+    </message>
+    <message>
+        <source>Personalizar…</source>
+        <translation>Personalizar…</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto…
+Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar.</source>
+        <translation>Personalizar el menú contestual…
+Reordena, amiesta entraes y subentraes colos tos propios comandos, esporta y importa.</translation>
+    </message>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Personalizar el menú contestual</translation>
+    </message>
+    <message>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
+        <translation>Abre direutamente'l menú clásicu al facer clic drechu, en cuantes del menú de Windows 11. Aplícase a toles ventanes abiertes.</translation>
+    </message>
+    <message>
+        <source>Modos de exibição de pasta</source>
+        <translation>Vistes de carpeta</translation>
+    </message>
+    <message>
+        <source>Aplicar às Pastas</source>
+        <translation>Aplicar a les carpetes</translation>
+    </message>
+    <message>
+        <source>Redefinir Pastas</source>
+        <translation>Reaniciar les carpetes</translation>
+    </message>
+    <message>
+        <source>Configurações avançadas:</source>
+        <translation>Configuración avanzada:</translation>
+    </message>
+    <message>
+        <source>Arquivos e Pastas</source>
+        <translation>Ficheros y carpetes</translation>
+    </message>
+    <message>
+        <source>Exibir atributos de criptografia e compactação NTFS</source>
+        <translation>Amosar en color los ficheros NTFS cifraos o comprimíos</translation>
+    </message>
+    <message>
+        <source>A opção depende da integração com NTFS do Windows.</source>
+        <translation>La opción depende de la integración NTFS de Windows.</translation>
+    </message>
+    <message>
+        <source>Mostrar notificações do provedor de sincronização</source>
+        <translation>Amosar les notificaciones del furniador de sincronización</translation>
+    </message>
+    <message>
+        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
+        <translation>OneDrive y otros furniadores de nube de Windows nun tán integraos.</translation>
+    </message>
+    <message>
+        <source>Ocultar arquivos protegidos do sistema operacional</source>
+        <translation>Anubrir los ficheros protexíos del sistema operativu</translation>
+    </message>
+    <message>
+        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
+        <translation>La protección de los ficheros de sistema de Windows nun se configura equí.</translation>
+    </message>
+    <message>
+        <source>Pastas e arquivos ocultos</source>
+        <translation>Ficheros y carpetes anubríos</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos e pastas ocultos</source>
+        <translation>Amosar los ficheros y carpetes anubríos</translation>
+    </message>
+    <message>
+        <source>Não mostrar arquivos e pastas ocultos</source>
+        <translation>Nun amosar los ficheros nin carpetes anubríos</translation>
+    </message>
+    <message>
+        <source>Define o padrão das pastas sem exibição personalizada.</source>
+        <translation>Afita'l valor predeterminau pa les carpetes ensin vista personalizada.</translation>
+    </message>
+    <message>
+        <source>Sempre mostrar ícones, nunca miniaturas</source>
+        <translation>Amosar siempres los iconos, enxamás les miniatures</translation>
+    </message>
+    <message>
+        <source>Restaurar janelas de pastas anteriores no logon</source>
+        <translation>Restaurar les ventanes de carpeta anteriores al aniciar sesión</translation>
+    </message>
+    <message>
+        <source>O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.</source>
+        <translation>L'aplicación nun controla l'aniciu de sesión; reabrir les sos propies llingüetes ye una opción nes Preferencies.</translation>
+    </message>
+    <message>
+        <source>Mostrar bibliotecas do Windows</source>
+        <translation>Amosar les biblioteques de Windows</translation>
+    </message>
+    <message>
+        <source>As bibliotecas do Windows não estão disponíveis.</source>
+        <translation>Les biblioteques de Windows nun tán disponibles.</translation>
+    </message>
+    <message>
+        <source>Como pesquisar</source>
+        <translation>Cómo guetar</translation>
+    </message>
+    <message>
+        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
+        <translation>La caxa de la barra filtra por nome namái na carpeta actual. Usa Guetar ficheros (Ctrl+F) pa una gueta independiente.</translation>
+    </message>
+    <message>
+        <source>Usar o índice do Windows Search</source>
+        <translation>Usar l'índiz de Windows Search</translation>
+    </message>
+    <message>
+        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
+        <translation>L'aplicación nun usa nin Windows Search nin l'indexador de Windows.</translation>
+    </message>
+    <message>
+        <source>Ao localizar arquivos (sem índice)</source>
+        <translation>Al guetar ficheros (ensin índiz)</translation>
+    </message>
+    <message>
+        <source>Pesquisar também nas subpastas</source>
+        <translation>Guetar tamién nes subcarpetes</translation>
+    </message>
+    <message>
+        <source>Incluir arquivos e pastas ocultos</source>
+        <translation>Incluyir los ficheros y carpetes anubríos</translation>
+    </message>
+    <message>
+        <source>Pesquisar dentro de arquivos compactados (ZIP, CAB…)</source>
+        <translation>Guetar dientro de los ficheros comprimíos (ZIP, CAB…)</translation>
+    </message>
+    <message>
+        <source>A busca não lê o interior de arquivos compactados.</source>
+        <translation>La gueta nun lleza dientro de los ficheros comprimíos.</translation>
+    </message>
+    <message>
+        <source>Pesquisar com Cortana e OneDrive</source>
+        <translation>Guetar con Cortana y OneDrive</translation>
+    </message>
+    <message>
+        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
+        <translation>La gueta nun usa Cortana, OneDrive nin servicios de cuenta na nube.</translation>
+    </message>
+    <message>
+        <source>Pendente</source>
+        <translation>Pendiente</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente.</source>
+        <translation>Nun se pudo guardar la configuración. Los cambios namái s'apliquen a esta sesión; comprueba los permisos de la carpeta de configuración y volvi intentar Aplicar.</translation>
+    </message>
+    <message>
+        <source>Tema de ícones:</source>
+        <translation>Tema d'iconos:</translation>
+    </message>
+    <message>
+        <source>Tema de ícones</source>
+        <translation>Tema d'iconos</translation>
+    </message>
+    <message>
+        <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
+        <translation>Vuelve al tema Fluent y desanicia los iconos de Windows descargaos.</translation>
+    </message>
+    <message>
+        <source>Preferências</source>
+        <translation>Preferencies</translation>
+    </message>
+    <message>
+        <source>Preferências do aplicativo</source>
+        <translation>Preferencies de l'aplicación</translation>
+    </message>
+    <message>
+        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
+        <translation>Comportamientu, visualización, interfaz d'usuariu, miniatures, volume y el restu de la configuración avanzada de l'aplicación.</translation>
+    </message>
+    <message>
+        <source>Abrir Preferências…</source>
+        <translation>Abrir les Preferencies…</translation>
+    </message>
+    <message>
+        <source>Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK.</source>
+        <translation>Abre la ventana de Preferencies sobre esta. Los cambios fechos equí queden pendientes hasta Aplicar o Aceptar.</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos usados recentemente</source>
+        <translation>Amosar los ficheros usaos recientemente</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em:</source>
+        <translation>Abrir les llingüetes nueves en:</translation>
+    </message>
+    <message>
+        <source>Abrir novas abas em</source>
+        <translation>Abrir les llingüetes nueves en</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Aniciu</translation>
+    </message>
+    <message>
+        <source>Esta pasta</source>
+        <translation>Esta carpeta</translation>
+    </message>
+    <message>
+        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
+        <translation>Lo que abren el botón +, Ctrl+T y el doble clic na barra de llingüetes: la páxina Aniciu o la carpeta de la llingüeta actual. Alt+Home siempres abre Aniciu.</translation>
+    </message>
+    <message>
+        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
+        <translation>Usar la vista actual pa toles carpetes y escaecer la vista y l'orde recordaes pa cada una. Nun borra les columnes guardaes.</translation>
+    </message>
+    <message>
+        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
+        <translation>Restaura la vista predeterminada y escaez la vista y l'orde recordaes pa cada carpeta.</translation>
+    </message>
+    <message>
+        <source>Lembrar as configurações de exibição de cada pasta</source>
+        <translation>Recordar la configuración de vista de cada carpeta</translation>
+    </message>
+    <message>
+        <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
+        <translation>Activao: la vista (Iconos, Llista, Detalles…) y l'orde escoyíos en cada carpeta tornen al abrila otra vegada.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerRenamePrompts</name>
+    <message>
+        <source>Nova pasta</source>
+        <translation>Carpeta nueva</translation>
+    </message>
+    <message>
+        <source>Novo(a) Documento de Texto</source>
+        <translation>Documentu de testu nuevu</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Carpeta de ficheros</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Sí</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Non</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Renomar</translation>
+    </message>
+    <message>
+        <source>Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável.</source>
+        <translation>Si cambies la estensión del nome d'un ficheru, el ficheru podríe quedar inservible.</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja alterá-la?</source>
+        <translation>Seguro que quies camudalo?</translation>
+    </message>
+    <message>
+        <source>Renomear Pasta</source>
+        <translation>Renomar la carpeta</translation>
+    </message>
+    <message>
+        <source>Renomear Arquivo</source>
+        <translation>Renomar el ficheru</translation>
+    </message>
+    <message>
+        <source>Deseja renomear &quot;%1&quot; como &quot;%2&quot;?</source>
+        <translation>Quies renomar «%1» como «%2»?</translation>
+    </message>
+    <message>
+        <source>Já há uma pasta com o mesmo nome neste local.</source>
+        <translation>Yá hai una carpeta col mesmu nome nesti allugamientu.</translation>
+    </message>
+    <message>
+        <source>Já há um arquivo com o mesmo nome neste local.</source>
+        <translation>Yá hai un ficheru col mesmu nome nesti allugamientu.</translation>
+    </message>
+    <message>
+        <source>Confirmar substituição de pasta</source>
+        <translation>Confirmar el troquéu de carpeta</translation>
+    </message>
+    <message>
+        <source>Este destino já contém uma pasta chamada &apos;%1&apos;.</source>
+        <translation>Esti destín yá contién una carpeta nomada «%1».</translation>
+    </message>
+    <message>
+        <source>Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.
+
+Ainda deseja mesclar esta pasta</source>
+        <translation>Si dalgún ficheru tien el mesmu nome, entrugaráse-y si quies trocalu.
+
+Entá quies combinar esta carpeta</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Data de creación: %1</translation>
+    </message>
+    <message>
+        <source>por este?</source>
+        <translation>con esta?</translation>
+    </message>
+    <message>
+        <source>&amp;Tentar novamente</source>
+        <translation>&amp;Retentar</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Carpeta n'usu</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Ficheru n'usu</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Nun se pue completar l'aición porque la carpeta o un ficheru d'ella ta abierto n'otru programa.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Zarra la carpeta o'l ficheru y volvi intentalo.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Nun se pue completar l'aición porque'l ficheru ta abiertu n'otru programa.</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em %1.</source>
+        <translation>Nun se pue completar l'aición porque'l ficheru ta abiertu en %1.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Zarra'l ficheru y volvi intentalo.</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipu: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Tamañu: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Data de modificación: %1</translation>
+    </message>
+    <message>
+        <source>Acesso Negado à Pasta de Destino</source>
+        <translation>Accesu denegáu a la carpeta de destín</translation>
+    </message>
+    <message>
+        <source>Acesso à Pasta Negado</source>
+        <translation>Accesu denegáu a la carpeta</translation>
+    </message>
+    <message>
+        <source>Acesso ao Arquivo Negado</source>
+        <translation>Accesu denegáu al ficheru</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação</source>
+        <translation>Necesites permisu pa facer esta aición</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo é muito longo.</source>
+        <translation>El nome del ficheru ye demasiao llargu.</translation>
+    </message>
+    <message>
+        <source>O item não foi encontrado. Verifique o local do item e tente novamente.</source>
+        <translation>Nun s'alcontró l'elementu. Comprueba'l allugamientu del elementu y volvi intentalo.</translation>
+    </message>
+    <message>
+        <source>Não há espaço suficiente no disco para concluir esta operação.</source>
+        <translation>Nun hai espaciu bastante nel discu pa completar esta operación.</translation>
+    </message>
+    <message>
+        <source>Não foi possível concluir a operação.</source>
+        <translation>Nun se pudo completar la operación.</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nuevu</translation>
+    </message>
+    <message>
+        <source>Os nomes de arquivo não podem conter nenhum dos seguintes caracteres:</source>
+        <translation>El nome d'un ficheru nun pue contener nengún d'estos caráuteres:</translation>
+    </message>
+    <message>
+        <source>Novo(a) %1</source>
+        <translation>%1 nuevu</translation>
+    </message>
+    <message>
+        <source>Nem todos os itens foram renomeados (%1 de %2).</source>
+        <translation>Nun se-y camudó'l nome a tolos elementos (%1 de %2).</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Nun se pudo renomar: %1</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>y %1 más</translation>
+    </message>
+    <message>
+        <source>Não foram tentados: %1</source>
+        <translation>Nun s'intentó: %1</translation>
+    </message>
+    <message>
+        <source>Os itens já renomeados continuam com o novo nome.</source>
+        <translation>Los elementos renomaos yá caltienen los nomes nuevos.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerSpeedGraph</name>
+    <message>
+        <source>Gráfico de velocidade da transferência</source>
+        <translation>Gráficu de la velocidá de tresferencia</translation>
+    </message>
+    <message>
+        <source>Pausado</source>
+        <translation>En posa</translation>
+    </message>
+    <message>
+        <source>Velocidade: calculando…</source>
+        <translation>Velocidá: calculando…</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferDialog</name>
+    <message>
+        <source>Copiando</source>
+        <translation>Copiando</translation>
+    </message>
+    <message>
+        <source>Movendo</source>
+        <translation>Moviendo</translation>
+    </message>
+    <message>
+        <source>Criando links para</source>
+        <translation>Creando enllaces a</translation>
+    </message>
+    <message>
+        <source>Reciclando</source>
+        <translation>Unviando a la papelera</translation>
+    </message>
+    <message>
+        <source>Excluindo</source>
+        <translation>Desaniciando</translation>
+    </message>
+    <message>
+        <source>Restaurando</source>
+        <translation>Restaurando</translation>
+    </message>
+    <message>
+        <source>Alterando atributos de</source>
+        <translation>Camudando los atributos de</translation>
+    </message>
+    <message>
+        <source>Descobrindo itens</source>
+        <translation>Descubriendo elementos</translation>
+    </message>
+    <message>
+        <source>0% concluído</source>
+        <translation>0 % completao</translation>
+    </message>
+    <message>
+        <source>Mais detalhes</source>
+        <translation>Más detalles</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Posar</translation>
+    </message>
+    <message>
+        <source>Pausar a operação</source>
+        <translation>Posar la operación</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>Menos detalhes</source>
+        <translation>Menos detalles</translation>
+    </message>
+    <message>
+        <source>reciclar</source>
+        <translation>unviar a la papelera</translation>
+    </message>
+    <message>
+        <source>excluir</source>
+        <translation>desaniciar</translation>
+    </message>
+    <message>
+        <source>Preparando-se para %1 de %2</source>
+        <translation>Preparando pa %1 dende %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3 para %4</source>
+        <translation>%1 %2 de %3 a %4</translation>
+    </message>
+    <message>
+        <source>%1 %2 de %3</source>
+        <translation>%1 %2 de %3</translation>
+    </message>
+    <message>
+        <source>Nome: %1</source>
+        <translation>Nome: %1</translation>
+    </message>
+    <message>
+        <source>Tempo restante:</source>
+        <translation>Tiempu que falta:</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1 (%2)</source>
+        <translation>Elementos que faltan: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Itens restantes: %1</source>
+        <translation>Elementos que faltan: %1</translation>
+    </message>
+    <message>
+        <source>%1% concluído</source>
+        <translation>%1 % completao</translation>
+    </message>
+    <message>
+        <source>Cancelando - %1</source>
+        <translation>Encaboxando - %1</translation>
+    </message>
+    <message>
+        <source>Pausado - %1</source>
+        <translation>En posa - %1</translation>
+    </message>
+    <message>
+        <source>Pausando - %1</source>
+        <translation>Posando - %1</translation>
+    </message>
+    <message>
+        <source>Pausando…</source>
+        <translation>Posando…</translation>
+    </message>
+    <message>
+        <source>Retomar</source>
+        <translation>Siguir</translation>
+    </message>
+    <message>
+        <source>Retomar a operação</source>
+        <translation>Siguir la operación</translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <source>A operação não pôde ser concluída.</source>
+        <translation>Nun se pudo completar la operación.</translation>
+    </message>
+    <message>
+        <source>Arquivo em Uso</source>
+        <translation>Ficheru n'usu</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo está aberto em outro programa.</source>
+        <translation>Nun se pue completar l'aición porque'l ficheru ta abiertu n'otru programa.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo e tente novamente.</source>
+        <translation>Zarra'l ficheru y volvi intentalo.</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão</source>
+        <translation>Necesites permisu</translation>
+    </message>
+    <message>
+        <source>Você precisa de permissão para executar esta ação.</source>
+        <translation>Necesites permisu pa facer esta aición.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerTransferFormat</name>
+    <message>
+        <source>Velocidade: %1</source>
+        <translation>Velocidá: %1</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 item/s</source>
+        <translation>Velocidá: %1 elementu/s</translation>
+    </message>
+    <message>
+        <source>Velocidade: %1 itens/s</source>
+        <translation>Velocidá: %1 elementos/s</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementos</translation>
+    </message>
+    <message>
+        <source>%1 segundo</source>
+        <translation>%1 segundu</translation>
+    </message>
+    <message>
+        <source>%1 segundos</source>
+        <translation>%1 segundos</translation>
+    </message>
+    <message>
+        <source>%1 minuto</source>
+        <translation>%1 minutu</translation>
+    </message>
+    <message>
+        <source>%1 minutos</source>
+        <translation>%1 minutos</translation>
+    </message>
+    <message>
+        <source>%1 hora</source>
+        <translation>%1 hora</translation>
+    </message>
+    <message>
+        <source>%1 horas</source>
+        <translation>%1 hores</translation>
+    </message>
+    <message>
+        <source>%1 e %2</source>
+        <translation>%1 y %2</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Calculando…</source>
+        <translation>Tiempu que falta: calculando…</translation>
+    </message>
+    <message>
+        <source>Tempo restante: Cerca de %1</source>
+        <translation>Tiempu que falta: aproximadamente %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::BreadcrumbBehavior</name>
+    <message>
+        <source>Carregando…</source>
+        <translation>Cargando…</translation>
+    </message>
+    <message>
+        <source>Mais pastas não listadas (limite de %1)</source>
+        <translation>Hai más carpetes que nun se llisten (llende de %1)</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta</source>
+        <translation>Nun se pudo abrir la carpeta</translation>
+    </message>
+    <message>
+        <source>A pasta não respondeu (tempo esgotado)</source>
+        <translation>La carpeta nun respondió (escosó'l tiempu d'espera)</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Aniciu</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Esti equipu</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Escritoriu</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documentos</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Imáxenes</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Música</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vídeos</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Papelera de reciclaxe</translation>
+    </message>
+    <message>
+        <source>Locais</source>
+        <translation>Sitios</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerComputerPage</name>
+    <message>
+        <source>Dispositivos e unidades</source>
+        <translation>Preseos y unidaes</translation>
+    </message>
+    <message>
+        <source>Locais de rede</source>
+        <translation>Allugamientos de rede</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Abrir</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Abrir nuna &amp;llingüeta nueva</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Abrir nuna &amp;ventana nueva</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Lliberar d'Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Fixar a &amp;Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Desconectar</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Espulsar</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>P&amp;ropiedaes</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Ver</translation>
+    </message>
+    <message>
+        <source>&amp;Classificar por</source>
+        <translation>&amp;Ordenar per</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Ascendente</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Descendente</translation>
+    </message>
+    <message>
+        <source>&amp;Agrupar por</source>
+        <translation>A&amp;grupar per</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipu</translation>
+    </message>
+    <message>
+        <source>(Nenhum)</source>
+        <translation>(Nengunu)</translation>
+    </message>
+    <message>
+        <source>Atuali&amp;zar</source>
+        <translation>&amp;Anovar</translation>
+    </message>
+    <message>
+        <source>C&amp;olar</source>
+        <translation>A&amp;pegar</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Amestar un &amp;allugamientu de rede</translation>
+    </message>
+    <message>
+        <source>Esta pasta está vazia.</source>
+        <translation>Esta carpeta ta balera.</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Nengún elementu concasa cola to gueta.</translation>
+    </message>
+    <message>
+        <source>Ícones extra grandes</source>
+        <translation>Iconos mui grandes</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Iconos grandes</translation>
+    </message>
+    <message>
+        <source>Ícones médios</source>
+        <translation>Iconos medianos</translation>
+    </message>
+    <message>
+        <source>Ícones pequenos</source>
+        <translation>Iconos pequeños</translation>
+    </message>
+    <message>
+        <source>Lista</source>
+        <translation>Llista</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalles</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Mosaicos</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Conteníu</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Tamanho Total</source>
+        <translation>Tamañu total</translation>
+    </message>
+    <message>
+        <source>Espaço livre</source>
+        <translation>Espaciu llibre</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerContextMenu</name>
+    <message>
+        <source>Nome</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Data de modificación</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Data de creación</translation>
+    </message>
+    <message>
+        <source>Data de exclusão</source>
+        <translation>Data de desaniciu</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Tamañu</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipu</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Propietariu</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupu</translation>
+    </message>
+    <message>
+        <source>Crescente</source>
+        <translation>Ascendente</translation>
+    </message>
+    <message>
+        <source>Decrescente</source>
+        <translation>Descendente</translation>
+    </message>
+    <message>
+        <source>Pastas primeiro</source>
+        <translation>Carpetes primero</translation>
+    </message>
+    <message>
+        <source>Ocultos por último</source>
+        <translation>Anubríos al final</translation>
+    </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Distinguir mayúscules de minúscules</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDetailsPane</name>
+    <message>
+        <source>Painel de detalhes</source>
+        <translation>Panel de detalles</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFilePrompts</name>
+    <message>
+        <source>Excluir Pasta</source>
+        <translation>Desaniciar la carpeta</translation>
+    </message>
+    <message>
+        <source>Excluir Arquivo</source>
+        <translation>Desaniciar el ficheru</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover esta pasta para a Lixeira?</source>
+        <translation>Seguro que quies mover esta carpeta a la papelera de reciclaxe?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover este arquivo para a Lixeira?</source>
+        <translation>Seguro que quies mover esti ficheru a la papelera de reciclaxe?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir a pasta permanentemente?</source>
+        <translation>Seguro que quies desaniciar permanentemente esta carpeta?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir este arquivo permanentemente?</source>
+        <translation>Seguro que quies desaniciar permanentemente esti ficheru?</translation>
+    </message>
+    <message>
+        <source>Data da criação: %1</source>
+        <translation>Data de creación: %1</translation>
+    </message>
+    <message>
+        <source>Data de modificação: %1</source>
+        <translation>Data de modificación: %1</translation>
+    </message>
+    <message>
+        <source>Tipo: %1</source>
+        <translation>Tipu: %1</translation>
+    </message>
+    <message>
+        <source>Tamanho: %1</source>
+        <translation>Tamañu: %1</translation>
+    </message>
+    <message>
+        <source>Local original:</source>
+        <translation>Allugamientu orixinal:</translation>
+    </message>
+    <message>
+        <source>Excluir Vários Arquivos</source>
+        <translation>Desaniciar varios elementos</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja mover estes %1 itens para a Lixeira?</source>
+        <translation>Seguro que quies mover estos %1 elementos a la papelera de reciclaxe?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente estes %1 itens?</source>
+        <translation>Seguro que quies desaniciar permanentemente estos %1 elementos?</translation>
+    </message>
+    <message>
+        <source>Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?</source>
+        <translation>Seguro que quies desaniciar permanentemente tolos elementos de la papelera de reciclaxe?</translation>
+    </message>
+    <message>
+        <source>&amp;Sim</source>
+        <translation>&amp;Sí</translation>
+    </message>
+    <message>
+        <source>&amp;Não</source>
+        <translation>&amp;Non</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se esta pasta pode ir para a Lixeira. Tem certeza de que deseja excluí-la permanentemente?</source>
+        <translation>Nun se pudo verificar que esta carpeta pueda movese a la papelera de reciclaxe. Seguro que quies desaniciala permanentemente?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se este arquivo pode ir para a Lixeira. Tem certeza de que deseja excluí-lo permanentemente?</source>
+        <translation>Nun se pudo verificar que esti ficheru pueda movese a la papelera de reciclaxe. Seguro que quies desanicialu permanentemente?</translation>
+    </message>
+    <message>
+        <source>Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?</source>
+        <translation>Nun se pudo verificar que estos %1 elementos puedan movese a la papelera de reciclaxe. Seguro que quies desaniciales permanentemente?</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Vaciar la papelera de reciclaxe</translation>
+    </message>
+    <message>
+        <source>Esta pasta é muito grande para a Lixeira.
+
+Deseja excluí-la permanentemente?</source>
+        <translation>Esta carpeta ye demasiao grande pa la papelera de reciclaxe.
+
+Quies desaniciala permanentemente?</translation>
+    </message>
+    <message>
+        <source>Este arquivo é muito grande para a Lixeira.
+
+Deseja excluí-lo permanentemente?</source>
+        <translation>Esti ficheru ye demasiao grande pa la papelera de reciclaxe.
+
+Quies desanicialu permanentemente?</translation>
+    </message>
+    <message>
+        <source>e mais %1</source>
+        <translation>y %1 más</translation>
+    </message>
+    <message>
+        <source>O item mudou depois da sua resposta e não foi excluído:</source>
+        <translation>L'elementu camudó dempués de la to rempuesta y nun se desanició:</translation>
+    </message>
+    <message>
+        <source>Os itens mudaram depois da sua resposta e não foram excluídos:</source>
+        <translation>Los elementos camudaron dempués de la to rempuesta y nun se desaniciaron:</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Desaniciar</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHome</name>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Escritoriu</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documentos</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Imáxenes</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Música</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vídeos</translation>
+    </message>
+    <message>
+        <source>Armazenado localmente</source>
+        <translation>Almacenao llocalmente</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomeFilter</name>
+    <message>
+        <source>Todos os Tipos de Arquivo</source>
+        <translation>Tolos tipos de ficheru</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Imáxenes</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vídeos</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filtru</translation>
+    </message>
+    <message>
+        <source>Filtrar por tipo de arquivo</source>
+        <translation>Filtrar por tipu de ficheru</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerHomePage</name>
+    <message>
+        <source>Início</source>
+        <translation>Aniciu</translation>
+    </message>
+    <message>
+        <source>Recentes</source>
+        <translation>Recientes</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Favoritos</translation>
+    </message>
+    <message>
+        <source>Compartilhado</source>
+        <translation>Compartíos</translation>
+    </message>
+    <message>
+        <source>Não é possível mostrar a atividade recente</source>
+        <translation>Nun se pue amosar l'actividá recién</translation>
+    </message>
+    <message>
+        <source>Seus arquivos recentes aparecerão aqui.</source>
+        <translation>Los tos ficheros recientes van apaecer equí.</translation>
+    </message>
+    <message>
+        <source>Seus favoritos aparecerão aqui.</source>
+        <translation>Los tos favoritos van apaecer equí.</translation>
+    </message>
+    <message>
+        <source>Ainda não há arquivos compartilhados</source>
+        <translation>Entá nun hai ficheros compartíos</translation>
+    </message>
+    <message>
+        <source>Nenhum item corresponde à sua pesquisa.</source>
+        <translation>Nengún elementu concasa cola to gueta.</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>L'Esplorador de ficheros necesita permisu pa amosar equí los ficheros usaos recientemente.</translation>
+    </message>
+    <message>
+        <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
+        <translation>Los ficheros que abras van apaecer equí pa accedir a ellos rápido.</translation>
+    </message>
+    <message>
+        <source>Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.</source>
+        <translation>Esbilla un ficheru y escueye Amestar a favoritos pa accedir a él dende equí.</translation>
+    </message>
+    <message>
+        <source>Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.</source>
+        <translation>Cuando se comparta un ficheru cola to cuenta, vas poder accedir a él rápido dende equí.</translation>
+    </message>
+    <message>
+        <source>Abrir configurações de privacidade em Opções de Pasta</source>
+        <translation>Abrir la configuración de privacidá nes Opciones de la carpeta</translation>
+    </message>
+    <message>
+        <source>Fixo</source>
+        <translation>Fixaos</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Ruta: %1</translation>
+    </message>
+    <message>
+        <source>Abrir o local do arquivo</source>
+        <translation>Abrir l'allugamientu del ficheru</translation>
+    </message>
+    <message>
+        <source>Confira mais ações para esse arquivo</source>
+        <translation>Ver más aiciones pa esti ficheru</translation>
+    </message>
+    <message>
+        <source>E&amp;xibir</source>
+        <translation>&amp;Ver</translation>
+    </message>
+    <message>
+        <source>Blocos</source>
+        <translation>Mosaicos</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Conteníu</translation>
+    </message>
+    <message>
+        <source>Classificar &amp;por</source>
+        <translation>Ordenar &amp;per</translation>
+    </message>
+    <message>
+        <source>Agrupar po&amp;r</source>
+        <translation>Agrupar p&amp;er</translation>
+    </message>
+    <message>
+        <source>&amp;Atualizar</source>
+        <translation>&amp;Anovar</translation>
+    </message>
+    <message>
+        <source>&amp;Colar</source>
+        <translation>A&amp;pegar</translation>
+    </message>
+    <message>
+        <source>&amp;Abrir</source>
+        <translation>&amp;Abrir</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Abrir nuna &amp;llingüeta nueva</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Abrir nuna &amp;ventana nueva</translation>
+    </message>
+    <message>
+        <source>&amp;Desafixar do Acesso rápido</source>
+        <translation>&amp;Lliberar d'Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Fixar a &amp;Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>&amp;Remover do Acesso rápido</source>
+        <translation>&amp;Quitar d'Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Copiar como &amp;caminho</source>
+        <translation>Copiar como &amp;ruta</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Copiar</translation>
+    </message>
+    <message>
+        <source>Pro&amp;priedades</source>
+        <translation>P&amp;ropiedaes</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Quitar de &amp;favoritos</translation>
+    </message>
+    <message>
+        <source>&amp;Adicionar aos Favoritos</source>
+        <translation>&amp;Amestar a favoritos</translation>
+    </message>
+    <message>
+        <source>&amp;Remover da lista</source>
+        <translation>&amp;Quitar de la llista</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Abrir l'&amp;allugamientu del ficheru</translation>
+    </message>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Data de acesso</source>
+        <translation>Data d'accesu</translation>
+    </message>
+    <message>
+        <source>Atividade</source>
+        <translation>Actividá</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerIconTheme</name>
+    <message>
+        <source>Usar ícones do Windows</source>
+        <translation>Usar los iconos de Windows</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones…</source>
+        <translation>Descargando los iconos…</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>Verificando e aplicando os ícones…</source>
+        <translation>Verificando y aplicando los iconos…</translation>
+    </message>
+    <message>
+        <source>Baixando os ícones… (%1 de %2)</source>
+        <translation>Descargando los iconos… (%1 de %2)</translation>
+    </message>
+    <message>
+        <source>O tema Fluent continua em uso.</source>
+        <translation>El tema Fluent sigue n'usu.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows serão baixados agora da internet. Leia antes de continuar.</source>
+        <translation>Los iconos de Windows van descargase agora d'Internet. Llee esto enantes de siguir.</translation>
+    </message>
+    <message>
+        <source>• Os ícones são propriedade da Microsoft. Eles NÃO fazem parte deste software e não são distribuídos por ele.
+• Serão baixados de um repositório de terceiros (%1, versão %2), que não declara licença e não tem relação com este projeto nem com a Microsoft.
+• O uso é por sua conta e risco e apenas para uso pessoal. Verifique se é permitido pelos termos da Microsoft e pela lei do seu país.
+• Nada sobre você é enviado; só os arquivos de ícones são baixados.
+• Você pode voltar ao tema Fluent e apagar os ícones baixados quando quiser.</source>
+        <translation>• Los iconos son propiedá de Microsoft. NUN son parte d'esti software y nun los distribúi.
+• Van descargase d'un repositoriu de terceros (%1, versión %2) que nun declara nenguna llicencia y nun tien rellación con esti proyeutu nin con Microsoft.
+• Úsesles so responsabilidá y namái pa usu personal. Comprueba que los términos de Microsoft y la llei del to país lo permiten.
+• Nun s'unvia nada sobre ti; namái se descarguen los ficheros de los iconos.
+• Pues volver al tema Fluent y desaniciar los iconos descargaos cuando quieras.</translation>
+    </message>
+    <message>
+        <source>Os ícones do Windows são baixados após sua confirmação.</source>
+        <translation>Los iconos de Windows descárguense dempués de que lo confirmes.</translation>
+    </message>
+    <message>
+        <source>Remover ícones baixados</source>
+        <translation>Quitar los iconos descargaos</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (predeterminao)</translation>
+    </message>
+    <message>
+        <source>&amp;Baixar e usar</source>
+        <translation>&amp;Descargar y usar</translation>
+    </message>
+    <message>
+        <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
+        <translation>Los iconos descargaos nun superaron la verificación y desaniciáronse (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig</name>
+    <message>
+        <source>«%» solto no fim; use %% para um % literal.</source>
+        <translation>«%» sueltu al final; usa %% pa un % lliteral.</translation>
+    </message>
+    <message>
+        <source>%1 não pode ser usado aqui.</source>
+        <translation>%1 nun pue usase equí.</translation>
+    </message>
+    <message>
+        <source>%1 expande para vários argumentos e precisa ser um argumento sozinho.</source>
+        <translation>%1 espándese a dellos argumentos y tien de ser un argumentu per sigo.</translation>
+    </message>
+    <message>
+        <source>Marcador desconhecido %1.</source>
+        <translation>Marcador de posición desconocíu: %1.</translation>
+    </message>
+    <message>
+        <source>Marcadores (cada um vira argumentos separados, nunca texto de shell):
+  %f  caminho do primeiro item
+  %F  caminhos de todos os itens (sozinho no argumento)
+  %n  nome do primeiro item
+  %N  nomes de todos os itens (sozinho no argumento)
+      (um nome no começo do argumento é entregue como ./nome, para nunca ser lido como opção, comando ou arquivo de opções)
+  %d  pasta exibida
+  %p  pasta que contém o primeiro item
+  %u  URL do primeiro item
+  %U  URLs de todos os itens (sozinho no argumento)
+  %%  um % literal
+No menu do fundo da pasta, «o item» é a própria pasta.</source>
+        <translation>Marcadores de posición (cada unu vuélvese n'argumentos separtaos, enxamás en testu de shell):
+  %f  ruta del primer elementu
+  %F  rutes de tolos elementos (solu nel argumentu)
+  %n  nome del primer elementu
+  %N  nomes de tolos elementos (solu nel argumentu)
+      (un nome al entamu del argumentu pásase como ./nome, de forma que enxamás se lleza como opción, comandu o ficheru d'opciones)
+  %d  carpeta amosada
+  %p  carpeta que contién el primer elementu
+  %u  URL del primer elementu
+  %U  URL de tolos elementos (solu nel argumentu)
+  %%  un % lliteral
+Nel menú del fondu de la carpeta, «l'elementu» ye la propia carpeta.</translation>
+    </message>
+    <message>
+        <source>Padrão vazio.</source>
+        <translation>Patrón baleru.</translation>
+    </message>
+    <message>
+        <source>Padrão longo demais (máximo %1).</source>
+        <translation>Patrón demasiao llargu (máximu %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis não são permitidos.</source>
+        <translation>Nun se permiten caráuteres de control o invisibles.</translation>
+    </message>
+    <message>
+        <source>Asteriscos demais no padrão (máximo %1): cada «*» multiplica o trabalho de comparar o nome.</source>
+        <translation>Demasiaos asteriscos nel patrón (máximu %1): cada «*» multiplica'l trabayu de coincidencia del nome.</translation>
+    </message>
+    <message>
+        <source>Pontos de interrogação demais no padrão (máximo %1).</source>
+        <translation>Demasiaes interrogaciones nel patrón (máximu %1).</translation>
+    </message>
+    <message>
+        <source>Classes «[...]» demais no padrão (máximo %1).</source>
+        <translation>Demasiaes clases «[...]» nel patrón (máximu %1).</translation>
+    </message>
+    <message>
+        <source>Tipo MIME inválido (exemplos: image/*, text/plain).</source>
+        <translation>Tipu MIME non válidu (exemplos: image/*, text/plain).</translation>
+    </message>
+    <message>
+        <source>O programa não pode ficar vazio.</source>
+        <translation>El programa nun pue tar baleru.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere nulo.</source>
+        <translation>El programa contién un caráuter nulu.</translation>
+    </message>
+    <message>
+        <source>O programa contém um caractere de controle ou invisível (por exemplo, de direção de texto), que poderia esconder o que ele faz.</source>
+        <translation>El programa contién un caráuter de control o invisible (por exemplu, unu de direición del testu), que podría anubrir lo que fai.</translation>
+    </message>
+    <message>
+        <source>O texto do shell é longo demais.</source>
+        <translation>El testu del shell ye demasiao llargu.</translation>
+    </message>
+    <message>
+        <source>O programa é longo demais.</source>
+        <translation>El programa ye demasiao llargu.</translation>
+    </message>
+    <message>
+        <source>O programa deve ser um caminho absoluto (/usr/bin/x) ou só o nome (x, procurado no PATH): um caminho relativo como «%1» dependeria da pasta atual.</source>
+        <translation>El programa tien de ser una ruta absoluta (/usr/bin/x) o namái'l nome (x, guetáu en PATH): una ruta relativa como «%1» dependería de la carpeta actual.</translation>
+    </message>
+    <message>
+        <source>O programa não pode conter marcadores (um caminho nunca vira o executável); use %% para um % literal.</source>
+        <translation>El programa nun pue contener marcadores de posición (una ruta enxamás se vuelve l'executable); usa %% pa un % lliteral.</translation>
+    </message>
+    <message>
+        <source>Argumentos demais (máximo %1).</source>
+        <translation>Demasiaos argumentos (máximu %1).</translation>
+    </message>
+    <message>
+        <source>Argumento %1 longo demais.</source>
+        <translation>L'argumentu %1 ye demasiao llargu.</translation>
+    </message>
+    <message>
+        <source>Argumento %1 contém um caractere nulo.</source>
+        <translation>L'argumentu %1 contién un caráuter nulu.</translation>
+    </message>
+    <message>
+        <source>O argumento %1 contém um caractere de controle ou invisível (por exemplo, de direção de texto).</source>
+        <translation>L'argumentu %1 contién un caráuter de control o invisible (por exemplu, unu de direición del testu).</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argumentu %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho inválido.</source>
+        <translation>Direutoriu de trabayu non válidu.</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Direutoriu de trabayu: %1</translation>
+    </message>
+    <message>
+        <source>O diretório de trabalho deve ser um caminho absoluto (ou começar com %d ou %p).</source>
+        <translation>El direutoriu de trabayu tien de ser una ruta absoluta (o entamar per %d o %p).</translation>
+    </message>
+    <message>
+        <source>[em terminal] </source>
+        <translation>[na terminal] </translation>
+    </message>
+    <message>
+        <source>Identificador inválido (use letras, dígitos e . _ : -, até %1 caracteres).</source>
+        <translation>Identificador non válidu (usa lletres, díxitos y . _ : -, hasta %1 caráuteres).</translation>
+    </message>
+    <message>
+        <source>Só submenus têm filhos.</source>
+        <translation>Namái los submenús tienen fíos.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um item padrão.</source>
+        <translation>L'identificador «%1» ta acutáu pa un elementu estándar.</translation>
+    </message>
+    <message>
+        <source>O identificador «%1» é reservado a um separador padrão.</source>
+        <translation>L'identificador «%1» ta acutáu pa un separtador estándar.</translation>
+    </message>
+    <message>
+        <source>O rótulo não pode ficar vazio.</source>
+        <translation>L'etiqueta nun pue tar baleria.</translation>
+    </message>
+    <message>
+        <source>Rótulo longo demais (máximo %1).</source>
+        <translation>Etiqueta demasiao llarga (máximu %1).</translation>
+    </message>
+    <message>
+        <source>Caracteres de controle ou invisíveis (inclusive os de direção de texto) não são permitidos no rótulo.</source>
+        <translation>Nun se permiten caráuteres de control o invisibles (incluyíos los de direición del testu) na etiqueta.</translation>
+    </message>
+    <message>
+        <source>O rótulo «%1» é igual ao de um item padrão do menu; escolha outro para não confundir quem usa o menu.</source>
+        <translation>L'etiqueta «%1» ye igual que un elementu estándar del menú; escueye otra pa nun confundir a quien use'l menú.</translation>
+    </message>
+    <message>
+        <source>Nome de ícone longo demais.</source>
+        <translation>Nome d'icono demasiao llargu.</translation>
+    </message>
+    <message>
+        <source>Use o nome de um ícone do tema (letras, dígitos, . _ -).</source>
+        <translation>Usa'l nome d'un icono del tema (lletres, díxitos, . _ -).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (file, folder, drive, background).</source>
+        <translation>Tipu desconocíu «%1» (file, folder, drive, background).</translation>
+    </message>
+    <message>
+        <source>O tipo «%1» não existe neste menu.</source>
+        <translation>El tipu «%1» nun esiste nesti menú.</translation>
+    </message>
+    <message>
+        <source>Padrões demais (máximo %1 por lista).</source>
+        <translation>Demasiaos patrones (máximu %1 por llista).</translation>
+    </message>
+    <message>
+        <source>Fora do intervalo permitido.</source>
+        <translation>Fuera del intervalu permitíu.</translation>
+    </message>
+    <message>
+        <source>O mínimo é maior que o máximo.</source>
+        <translation>El mínimu ye mayor que'l máximu.</translation>
+    </message>
+    <message>
+        <source>A entrada não apareceria em nenhum menu (classic/modern).</source>
+        <translation>L'entrada nun apaecería en nengún menú (clásicu/modernu).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenús aniciaos demasiao fondo (máximu %1 niveles).</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Los elementos estándar namái puen tar nel nivel raigañu del menú.</translation>
+    </message>
+    <message>
+        <source>Versão %1 não é a atual (%2).</source>
+        <translation>La versión %1 nun ye l'actual (%2).</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1».</source>
+        <translation>Elementu estándar desconocíu «%1».</translation>
+    </message>
+    <message>
+        <source>Item padrão «%1» repetido.</source>
+        <translation>Elementu estándar «%1» repetíu.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» duplicado.</source>
+        <translation>Identificador duplicáu «%1».</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Demasiaes entraes (máximu %1).</translation>
+    </message>
+    <message>
+        <source>Entrada «%1» desativada (corrija-a no editor): %2</source>
+        <translation>Entrada «%1» desactivada (corríxila nel editor): %2</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais (%1 bytes; máximo %2).</source>
+        <translation>Ficheru demasiao grande (%1 bytes; máximu %2).</translation>
+    </message>
+    <message>
+        <source>JSON inválido (posição %1): %2</source>
+        <translation>JSON non válidu (posición %1): %2</translation>
+    </message>
+    <message>
+        <source>O documento deve ser um objeto JSON.</source>
+        <translation>El documentu tien de ser un oxetu JSON.</translation>
+    </message>
+    <message>
+        <source>Sem versão: tratado como rascunho (versão 0).</source>
+        <translation>Ensin versión: trátase como un borrador (versión 0).</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro não negativo.</source>
+        <translation>Tien de ser un enteru non negativu.</translation>
+    </message>
+    <message>
+        <source>Versão futura (%1): esta versão do aplicativo entende até a %2.</source>
+        <translation>Versión futura (%1): esta versión de l'aplicación entiende hasta la %2.</translation>
+    </message>
+    <message>
+        <source>Documento da versão %1 migrado para a %2.</source>
+        <translation>Documentu de la versión %1 migráu a la %2.</translation>
+    </message>
+    <message>
+        <source>Esperado «explorerqt.context-menu».</source>
+        <translation>Esperábase «explorerqt.context-menu».</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Campu obligatoriu.</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Tien de ser un oxetu.</translation>
+    </message>
+    <message>
+        <source>Item padrão desconhecido «%1» ignorado.</source>
+        <translation>Ignoróse l'elementu estándar desconocíu «%1».</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão e voltou ao nível raiz.</source>
+        <translation>«%1» ye un elementu estándar y volvió al nivel raigañu.</translation>
+    </message>
+    <message>
+        <source>«%1» estava repetido; a cópia foi ignorada.</source>
+        <translation>«%1» taba repetíu; ignoróse la copia.</translation>
+    </message>
+    <message>
+        <source>Identificador «%1» repetido ou inválido; renovado.</source>
+        <translation>Identificador «%1» repetíu o non válidu; renovóse.</translation>
+    </message>
+    <message>
+        <source>O item padrão «%1» faltava e foi reinserido na posição padrão.</source>
+        <translation>L'elementu estándar «%1» faltaba y volvió insertase na posición predeterminada.</translation>
+    </message>
+    <message>
+        <source>%1 itens padrão faltavam e foram reinseridos na posição padrão: %2.</source>
+        <translation>Faltaben %1 elementos estándar y volvieron insertase na posición predeterminada: %2.</translation>
+    </message>
+    <message>
+        <source>Não há item selecionado.</source>
+        <translation>Nun hai nengún elementu esbilláu.</translation>
+    </message>
+    <message>
+        <source>O nome do item não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>El nome del elementu nun ye UTF-8 válidu y nun pue pasase de forma segura al comandu.</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%f).</source>
+        <translation>L'elementu nun ye un ficheru llocal (%f).</translation>
+    </message>
+    <message>
+        <source>O item não é um arquivo local (%p).</source>
+        <translation>L'elementu nun ye un ficheru llocal (%p).</translation>
+    </message>
+    <message>
+        <source>O item não tem URL (%u).</source>
+        <translation>L'elementu nun tien URL (%u).</translation>
+    </message>
+    <message>
+        <source>A pasta atual é desconhecida (%d).</source>
+        <translation>La carpeta actual ye desconocida (%d).</translation>
+    </message>
+    <message>
+        <source>O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>El nome de la carpeta nun ye UTF-8 válidu y nun pue pasase de forma segura al comandu.</translation>
+    </message>
+    <message>
+        <source>O nome de um dos itens não é UTF-8 válido e não pode ser passado ao comando com segurança.</source>
+        <translation>El nome d'unu de los elementos nun ye UTF-8 válidu y nun pue pasase de forma segura al comandu.</translation>
+    </message>
+    <message>
+        <source>Um dos itens não é um arquivo local (%F).</source>
+        <translation>Unu de los elementos nun ye un ficheru llocal (%F).</translation>
+    </message>
+    <message>
+        <source>Um dos itens não tem URL (%U).</source>
+        <translation>Unu de los elementos nun tien URL (%U).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» precisa ser um caminho absoluto para rodar no terminal.</source>
+        <translation>El programa «%1» tien de ser una ruta absoluta pa executase na terminal.</translation>
+    </message>
+    <message>
+        <source>Nenhum emulador de terminal está configurado (Preferências &gt; Avançado).</source>
+        <translation>Nun hai nengún emulador de terminal configuráu (Preferencies &gt; Avanzao).</translation>
+    </message>
+    <message>
+        <source>O lxterminal só recebe o comando como um único texto (-e), o que não é seguro com nomes de arquivo. Escolha outro emulador em Preferências &gt; Avançado (xterm, konsole, xfce4-terminal, gnome-terminal...).</source>
+        <translation>lxterminal namái recibe'l comandu como un solu testu (-e), lo que nun ye seguro con nomes de ficheru. Escueye otru emulador en Preferencies &gt; Avanzao (xterm, konsole, xfce4-terminal, gnome-terminal…).</translation>
+    </message>
+    <message>
+        <source>«%1» não estava na ordem e foi anexado ao fim.</source>
+        <translation>«%1» nun taba nel orde y amestóse al final.</translation>
+    </message>
+    <message>
+        <source>Os filtros de algumas entradas personalizadas pedem trabalho demais para esta seleção; elas foram ocultadas neste menu.</source>
+        <translation>Los filtros d'delles entraes personalizaes necesiten demasiáu trabayu pa esta seleición; anubrióse nesti menú.</translation>
+    </message>
+    <message>
+        <source>[Concluído, código %1. Pressione Enter para fechar]</source>
+        <translation>[Fináu, códigu de salida %1. Calca Intro pa zarrar]</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuConfig::Parser</name>
+    <message>
+        <source>Chave desconhecida.</source>
+        <translation>Clave desconocida.</translation>
+    </message>
+    <message>
+        <source>Campo obrigatório.</source>
+        <translation>Campu obligatoriu.</translation>
+    </message>
+    <message>
+        <source>Deve ser um texto.</source>
+        <translation>Tien de ser una cadena.</translation>
+    </message>
+    <message>
+        <source>Deve ser verdadeiro ou falso.</source>
+        <translation>Tien de ser true o false.</translation>
+    </message>
+    <message>
+        <source>Deve ser um inteiro entre 0 e %1.</source>
+        <translation>Tien de ser un enteru ente 0 y %1.</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista de textos.</source>
+        <translation>Tien de ser una llista de cadenes.</translation>
+    </message>
+    <message>
+        <source>Lista longa demais (máximo %1).</source>
+        <translation>Llista demasiao llarga (máximu %1).</translation>
+    </message>
+    <message>
+        <source>Deve ser um objeto.</source>
+        <translation>Tien de ser un oxetu.</translation>
+    </message>
+    <message>
+        <source>Contexto desconhecido «%1» (use classic ou modern).</source>
+        <translation>Contestu desconocíu «%1» (usa classic o modern).</translation>
+    </message>
+    <message>
+        <source>Executa no shell: o texto do programa é interpretado pelo /bin/sh.</source>
+        <translation>Execútase nel shell: el testu del programa interprétalu /bin/sh.</translation>
+    </message>
+    <message>
+        <source>Entradas demais (máximo %1).</source>
+        <translation>Demasiaes entraes (máximu %1).</translation>
+    </message>
+    <message>
+        <source>Tipo desconhecido «%1» (builtin, custom, submenu, separator).</source>
+        <translation>Tipu desconocíu «%1» (builtin, custom, submenu, separator).</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenús aniciaos demasiao fondo (máximu %1 niveles).</translation>
+    </message>
+    <message>
+        <source>Deve ser uma lista.</source>
+        <translation>Tien de ser una llista.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEditor</name>
+    <message>
+        <source>Personalizar menu de contexto</source>
+        <translation>Personalizar el menú contestual</translation>
+    </message>
+    <message>
+        <source>Avisos sobre o arquivo de configuração</source>
+        <translation>Avisos sobro'l ficheru de configuración</translation>
+    </message>
+    <message>
+        <source>Menu a personalizar</source>
+        <translation>Menú a personalizar</translation>
+    </message>
+    <message>
+        <source>Arquivos, pastas e unidades</source>
+        <translation>Ficheros, carpetes y unidaes</translation>
+    </message>
+    <message>
+        <source>Fundo da pasta</source>
+        <translation>Fondu de la carpeta</translation>
+    </message>
+    <message>
+        <source>&amp;Subir</source>
+        <translation>Mover &amp;arriba</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para cima (Alt+Cima)</source>
+        <translation>Mueve l'entrada una posición p'arriba (Alt+Up)</translation>
+    </message>
+    <message>
+        <source>&amp;Descer</source>
+        <translation>Mover a&amp;baxo</translation>
+    </message>
+    <message>
+        <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
+        <translation>Mueve l'entrada una posición p'abaxo (Alt+Down)</translation>
+    </message>
+    <message>
+        <source>&amp;Recuar</source>
+        <translation>&amp;Sacar del submenú</translation>
+    </message>
+    <message>
+        <source>Tira a entrada do submenu (Alt+Esquerda)</source>
+        <translation>Saca l'entrada del submenú (Alt+Left)</translation>
+    </message>
+    <message>
+        <source>&amp;Avançar</source>
+        <translation>&amp;Sangrar</translation>
+    </message>
+    <message>
+        <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
+        <translation>Pon l'entrada dientro del submenú anterior (Alt+Right)</translation>
+    </message>
+    <message>
+        <source>Adicionar &amp;entrada</source>
+        <translation>Amestar una &amp;entrada</translation>
+    </message>
+    <message>
+        <source>Nova entrada com comando (Ctrl+N)</source>
+        <translation>Entrada nueva con un comandu (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Adicionar sub&amp;menu</source>
+        <translation>Amestar un sub&amp;menú</translation>
+    </message>
+    <message>
+        <source>Novo submenu</source>
+        <translation>Submenú nuevu</translation>
+    </message>
+    <message>
+        <source>Adicionar su&amp;bentrada</source>
+        <translation>Amestar una su&amp;bentrada</translation>
+    </message>
+    <message>
+        <source>Nova entrada dentro do submenu selecionado</source>
+        <translation>Entrada nueva dientro del submenú esbilláu</translation>
+    </message>
+    <message>
+        <source>Adicionar sepa&amp;rador</source>
+        <translation>Amestar un sepa&amp;rtador</translation>
+    </message>
+    <message>
+        <source>Linha separadora</source>
+        <translation>Llinia separtadora</translation>
+    </message>
+    <message>
+        <source>D&amp;uplicar</source>
+        <translation>D&amp;uplicar</translation>
+    </message>
+    <message>
+        <source>Cópia da entrada personalizada (Ctrl+D)</source>
+        <translation>Copia de la entrada personalizada (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Re&amp;mover</source>
+        <translation>&amp;Quitar</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete). Itens padrão não podem ser removidos.</source>
+        <translation>Quita la entrada personalizada (Delete). Los elementos estándar nun puen quitase.</translation>
+    </message>
+    <message>
+        <source>Desfa&amp;zer</source>
+        <translation>&amp;Desfacer</translation>
+    </message>
+    <message>
+        <source>Desfaz a última alteração (Ctrl+Z)</source>
+        <translation>Desfai'l caberu cambéu (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Re&amp;fazer</source>
+        <translation>&amp;Refacer</translation>
+    </message>
+    <message>
+        <source>Refaz a alteração desfeita (Ctrl+Y)</source>
+        <translation>Refai'l cambéu desfechu (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <source>Entradas do menu</source>
+        <translation>Entraes del menú</translation>
+    </message>
+    <message>
+        <source>Lista das entradas do menu de contexto. Itens com cadeado são padrão e só podem ser reordenados.</source>
+        <translation>Llista de les entraes del menú contestual. Los elementos con un candáu son estándar y namái puen reordenase.</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Entrada</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipu</translation>
+    </message>
+    <message>
+        <source>Propriedades e pré-visualização</source>
+        <translation>Propiedaes y vista previa</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Propiedaes</translation>
+    </message>
+    <message>
+        <source>Pré-visualizar para</source>
+        <translation>Vista previa pa</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Ficheru</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Carpeta</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Unidá</translation>
+    </message>
+    <message>
+        <source>Quantidade de itens selecionados</source>
+        <translation>Númberu d'elementos esbillaos</translation>
+    </message>
+    <message>
+        <source>Um item</source>
+        <translation>Un elementu</translation>
+    </message>
+    <message>
+        <source>Vários itens (3)</source>
+        <translation>Dellos elementos (3)</translation>
+    </message>
+    <message>
+        <source>Estilo do menu</source>
+        <translation>Estilu del menú</translation>
+    </message>
+    <message>
+        <source>Clássico</source>
+        <translation>Clásicu</translation>
+    </message>
+    <message>
+        <source>Moderno</source>
+        <translation>Modernu</translation>
+    </message>
+    <message>
+        <source>Nome de exemplo</source>
+        <translation>Nome d'exemplu</translation>
+    </message>
+    <message>
+        <source>O tipo MIME vem da extensão do nome de exemplo.</source>
+        <translation>El tipu MIME vien de la estensión del nome d'exemplu.</translation>
+    </message>
+    <message>
+        <source>&amp;Menu de:</source>
+        <translation>&amp;Menú de:</translation>
+    </message>
+    <message>
+        <source>&amp;Seleção:</source>
+        <translation>&amp;Seleición:</translation>
+    </message>
+    <message>
+        <source>&amp;Estilo:</source>
+        <translation>E&amp;stilu:</translation>
+    </message>
+    <message>
+        <source>&amp;Nome de exemplo:</source>
+        <translation>&amp;Nome d'exemplu:</translation>
+    </message>
+    <message>
+        <source>Menu resultante</source>
+        <translation>Menú resultante</translation>
+    </message>
+    <message>
+        <source>A pré-visualização usa o mesmo motor do menu real e mostra o que aparece para este tipo de item.</source>
+        <translation>La vista previa usa'l mesmu motor que'l menú real y amuesa lo que apaez pa esti tipu d'elementu.</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Vista &amp;previa</translation>
+    </message>
+    <message>
+        <source>Mensagem</source>
+        <translation>Mensaxe</translation>
+    </message>
+    <message>
+        <source>Restaurar pa&amp;drão…</source>
+        <translation>Restaurar el &amp;predeterminao…</translation>
+    </message>
+    <message>
+        <source>Volta ao menu de fábrica (pede confirmação)</source>
+        <translation>Vuelve al menú d'orixe (pide confirmación)</translation>
+    </message>
+    <message>
+        <source>&amp;Importar…</source>
+        <translation>&amp;Importar…</translation>
+    </message>
+    <message>
+        <source>Lê um arquivo JSON. Mostra o que será importado e pede confirmação antes de qualquer mudança.</source>
+        <translation>Llee un ficheru JSON. Amuesa lo que s'importará y pide confirmación enantes de cualquier cambéu.</translation>
+    </message>
+    <message>
+        <source>E&amp;xportar…</source>
+        <translation>E&amp;sportar…</translation>
+    </message>
+    <message>
+        <source>Grava o menu em um arquivo JSON</source>
+        <translation>Guarda'l menú nun ficheru JSON</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>&amp;Aplicar</source>
+        <translation>&amp;Aplicar</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>carpeta</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Discu llocal</translation>
+    </message>
+    <message>
+        <source>pasta atual</source>
+        <translation>carpeta actual</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Etiqueta</translation>
+    </message>
+    <message>
+        <source>Texto da entrada. Use &amp; antes da letra de atalho.</source>
+        <translation>Testu de l'entrada. Usa &amp; enantes de la lletra del atayu.</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Icono</translation>
+    </message>
+    <message>
+        <source>nome no tema de ícones (opcional)</source>
+        <translation>nome nel tema d'iconos (opcional)</translation>
+    </message>
+    <message>
+        <source>&amp;Ativada (aparece no menu)</source>
+        <translation>A&amp;ctivada (apaez nel menú)</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Etiqueta:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Icono:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Comandu</translation>
+    </message>
+    <message>
+        <source>Programa</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>ex.: /usr/bin/convert ou eog</source>
+        <translation>p. ex. /usr/bin/convert o eog</translation>
+    </message>
+    <message>
+        <source>Argumentos, um por linha</source>
+        <translation>Argumentos, ún por llinia</translation>
+    </message>
+    <message>
+        <source>um argumento por linha, ex.:
+%f</source>
+        <translation>un argumentu por llinia, p. ex.:
+%f</translation>
+    </message>
+    <message>
+        <source>
+
+Cada linha é um argumento (sem aspas, sem shell). Use \n para uma quebra de linha e \\ para uma barra.</source>
+        <translation>
+
+Cada llinia ye un argumentu (ensin comines, ensin shell). Usa \n pa un saltu de llinia y \\ pa una barra invertida.</translation>
+    </message>
+    <message>
+        <source>Marcadores: %f %F arquivo(s) · %n %N nome(s) · %d pasta · %p pasta do item · %u %U URL(s) · %% = %</source>
+        <translation>Marcadores de posición: %f %F ficheru(os) · %n %N nome(s) · %d carpeta · %p carpeta del elementu · %u %U URL · %% = %</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Carpeta de trabayu</translation>
+    </message>
+    <message>
+        <source>vazio = a pasta exibida; caminho absoluto, %d ou %p</source>
+        <translation>baleru = la carpeta amosada; ruta absoluta, %d o %p</translation>
+    </message>
+    <message>
+        <source>Executar em &amp;terminal</source>
+        <translation>Executar na &amp;terminal</translation>
+    </message>
+    <message>
+        <source>&amp;Esperar o término e mostrar falhas</source>
+        <translation>&amp;Esperar a que remate y amosar los fallos</translation>
+    </message>
+    <message>
+        <source>Desmarcado, o programa é iniciado e solto (não bloqueia nem aparece erro de saída).</source>
+        <translation>Si ta desmarcao, el programa aníciase y lliberase (nun bloquia y nun apaez nengún error de salida).</translation>
+    </message>
+    <message>
+        <source>Executar no &amp;shell (perigoso)</source>
+        <translation>Executar nel &amp;shell (peligrosu)</translation>
+    </message>
+    <message>
+        <source>O texto do campo Programa vira um script do /bin/sh; os argumentos chegam como $1, $2… (use &quot;$@&quot;). Não monte comandos com %f dentro do script.</source>
+        <translation>El testu del campu Programa vuélvese un script /bin/sh; los argumentos lleguen como $1, $2… (usa &quot;$@&quot;). Nun construyas comandos con %f dientro del script.</translation>
+    </message>
+    <message>
+        <source>Atenção: no modo shell o texto do programa é interpretado pelo /bin/sh. Os arquivos continuam chegando como parâmetros ($1, $@), nunca dentro do texto.</source>
+        <translation>Avisu: nel mou shell, el testu del programa interprétalu /bin/sh. Los ficheros siguen llegando como parámetros ($1, $@), enxamás dientro del testu.</translation>
+    </message>
+    <message>
+        <source>Pro&amp;grama:</source>
+        <translation>&amp;Programa:</translation>
+    </message>
+    <message>
+        <source>Arg&amp;umentos:</source>
+        <translation>Ar&amp;gumentos:</translation>
+    </message>
+    <message>
+        <source>Pasta de tra&amp;balho:</source>
+        <translation>Carpeta de &amp;trabayu:</translation>
+    </message>
+    <message>
+        <source>Onde aparece</source>
+        <translation>Ú apaez</translation>
+    </message>
+    <message>
+        <source>Somente para (nomes e tipos MIME)</source>
+        <translation>Namái pa (nomes y tipos MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.png; *.jpg; image/*  (vazio = todos)</source>
+        <translation>p. ex. *.png; *.jpg; image/*  (baleru = tolos)</translation>
+    </message>
+    <message>
+        <source>Padrões separados por ;. Nomes (*.png, relatorio*) ou tipos MIME (image/*, text/plain). Com vários itens selecionados, todos precisam combinar.</source>
+        <translation>Patrones separtaos por ;. Nomes (*.png, report*) o tipos MIME (image/*, text/plain). Con dellos elementos esbillaos, toos tienen de concasar.</translation>
+    </message>
+    <message>
+        <source>Nunca para (nomes e tipos MIME)</source>
+        <translation>Enxamás pa (nomes y tipos MIME)</translation>
+    </message>
+    <message>
+        <source>ex.: *.tmp; application/zip</source>
+        <translation>p. ex. *.tmp; application/zip</translation>
+    </message>
+    <message>
+        <source>Se qualquer item selecionado combinar com um destes padrões, a entrada não aparece.</source>
+        <translation>Si dalgún elementu esbilláu concasa con unu d'estos patrones, l'entrada nun apaez.</translation>
+    </message>
+    <message>
+        <source>Mínimo de itens selecionados</source>
+        <translation>Númberu mínimu d'elementos esbillaos</translation>
+    </message>
+    <message>
+        <source>sem mínimo</source>
+        <translation>ensin mínimu</translation>
+    </message>
+    <message>
+        <source>Máximo de itens selecionados</source>
+        <translation>Númberu máximu d'elementos esbillaos</translation>
+    </message>
+    <message>
+        <source>sem máximo</source>
+        <translation>ensin máximu</translation>
+    </message>
+    <message>
+        <source>Menu clássico</source>
+        <translation>Menú clásicu</translation>
+    </message>
+    <message>
+        <source>Menu moderno</source>
+        <translation>Menú modernu</translation>
+    </message>
+    <message>
+        <source>&amp;Tipos:</source>
+        <translation>&amp;Tipos:</translation>
+    </message>
+    <message>
+        <source>&amp;Somente para:</source>
+        <translation>&amp;Namái pa:</translation>
+    </message>
+    <message>
+        <source>&amp;Nunca para:</source>
+        <translation>&amp;Enxamás pa:</translation>
+    </message>
+    <message>
+        <source>&amp;Mínimo de itens:</source>
+        <translation>&amp;Mínimu d'elementos:</translation>
+    </message>
+    <message>
+        <source>Má&amp;ximo de itens:</source>
+        <translation>Má&amp;ximu d'elementos:</translation>
+    </message>
+    <message>
+        <source>Estilo do menu:</source>
+        <translation>Estilu del menú:</translation>
+    </message>
+    <message>
+        <source>Problemas da entrada</source>
+        <translation>Problemes cola entrada</translation>
+    </message>
+    <message>
+        <source>Descartar as alterações que ainda não foram aplicadas?</source>
+        <translation>Descartar los cambeos que entá nun s'aplicaron?</translation>
+    </message>
+    <message>
+        <source>Itens padrão só podem ficar no nível raiz do menu.</source>
+        <translation>Los elementos estándar namái puen tar nel nivel raigañu del menú.</translation>
+    </message>
+    <message>
+        <source>Uma entrada não pode ser movida para dentro de si mesma.</source>
+        <translation>Una entrada nun pue movese dientro de sigo mesma.</translation>
+    </message>
+    <message>
+        <source>Submenus aninhados demais (máximo %1 níveis).</source>
+        <translation>Submenús aniciaos demasiao fondo (máximu %1 niveles).</translation>
+    </message>
+    <message>
+        <source>Nova entrada</source>
+        <translation>Entrada nueva</translation>
+    </message>
+    <message>
+        <source>Nova subentrada</source>
+        <translation>Subentrada nueva</translation>
+    </message>
+    <message>
+        <source>%1 (cópia)</source>
+        <translation>%1 (copia)</translation>
+    </message>
+    <message>
+        <source>Itens padrão não podem ser removidos; só reordenados.</source>
+        <translation>Los elementos estándar nun puen quitase; namái reordenase.</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restaurar el predeterminao</translation>
+    </message>
+    <message>
+        <source>Remover todas as entradas personalizadas e voltar à ordem de fábrica do menu de contexto? A alteração só vale depois de Aplicar, e pode ser desfeita antes disso.</source>
+        <translation>Quitar toles entraes personalizaes y volver al orde d'orixe del menú contestual? El cambéu namái tien efeutu dempués d'Aplicar, y pue desfacese enantes.</translation>
+    </message>
+    <message>
+        <source>Menu padrão restaurado (ainda não aplicado).</source>
+        <translation>Restauróse'l menú predeterminao (entá ensin aplicar).</translation>
+    </message>
+    <message>
+        <source>Não é possível aplicar: %1</source>
+        <translation>Nun se pue aplicar: %1</translation>
+    </message>
+    <message>
+        <source>Aplicar cancelado: o arquivo do menu foi alterado por outra janela ou programa desde que este editor o leu.</source>
+        <translation>Encaboxóse l'aplicación: otra ventana o programa camudó'l ficheru del menú dende que'l editor lu lleó.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a configuração: %1</source>
+        <translation>Nun se pudo guardar la configuración: %1</translation>
+    </message>
+    <message>
+        <source>Aplicado. Vale já para o próximo menu de contexto de todas as janelas.</source>
+        <translation>Aplicao. Tien efeutu dende'l siguiente menú contestual en toles ventanes.</translation>
+    </message>
+    <message>
+        <source>O arquivo do menu de contexto foi alterado por outra janela ou programa depois que este editor o abriu.
+
+Se você aplicar agora, essas alterações serão perdidas.</source>
+        <translation>Otra ventana o programa camudó'l ficheru del menú contestual dempués de que'l editor lu abriera.
+
+Si apliques agora, esos cambeos perderánse.</translation>
+    </message>
+    <message>
+        <source>&amp;Recarregar do arquivo (descarta as minhas alterações)</source>
+        <translation>&amp;Recargar del ficheru (descarta los mios cambeos)</translation>
+    </message>
+    <message>
+        <source>&amp;Sobrescrever com o que está aqui</source>
+        <translation>&amp;Sobrescribir con lo que hai equí</translation>
+    </message>
+    <message>
+        <source>Recarregado do arquivo: as alterações feitas fora deste editor foram carregadas e as suas foram descartadas.</source>
+        <translation>Recargóse del ficheru: cargáronse los cambeos fechos fuera d'esti editor y descartáronse los tos.</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Sí</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Non</translation>
+    </message>
+    <message>
+        <source>Não foi possível exportar: %1</source>
+        <translation>Nun se pudo esportar: %1</translation>
+    </message>
+    <message>
+        <source>Exportado para %1</source>
+        <translation>Esportao a %1</translation>
+    </message>
+    <message>
+        <source>Exportar menu</source>
+        <translation>Esportar el menú</translation>
+    </message>
+    <message>
+        <source>O que exportar?</source>
+        <translation>Qué quies esportar?</translation>
+    </message>
+    <message>
+        <source>Tudo (padrão + personalizadas)</source>
+        <translation>Too (estándar + personalizao)</translation>
+    </message>
+    <message>
+        <source>Só entradas personalizadas</source>
+        <translation>Namái les entraes personalizaes</translation>
+    </message>
+    <message>
+        <source>Exportar menu de contexto</source>
+        <translation>Esportar el menú contestual</translation>
+    </message>
+    <message>
+        <source>Menu de contexto (*.json);;Todos os arquivos (*)</source>
+        <translation>Menú contestual (*.json);;Tolos ficheros (*)</translation>
+    </message>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importar el menú contestual</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler %1: %2</source>
+        <translation>Nun se pudo lleer %1: %2</translation>
+    </message>
+    <message>
+        <source>%1: arquivo grande demais (máximo %2 KiB).</source>
+        <translation>%1: ficheru demasiao grande (máximu %2 KiB).</translation>
+    </message>
+    <message>
+        <source>Importação recusada</source>
+        <translation>Importación refugada</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não foi importado: ele não passou na validação. Nada foi alterado.</source>
+        <translation>El ficheru %1 nun s'importó: nun superó la validación. Nun se camudó nada.</translation>
+    </message>
+    <message>
+        <source>Erros por caminho</source>
+        <translation>Fallos per ruta</translation>
+    </message>
+    <message>
+        <source>Importação recusada: %1</source>
+        <translation>Importación refugada: %1</translation>
+    </message>
+    <message>
+        <source>Importado (%1 entradas personalizadas no total); ainda não aplicado.</source>
+        <translation>Importao (%1 entraes personalizaes en total); entá ensin aplicar.</translation>
+    </message>
+    <message>
+        <source>Item padrão do menu: pode ser reordenado, não pode ser removido nem alterado.</source>
+        <translation>Elementu estándar del menú: pue reordenase, pero non quitase nin camudase.</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  separtador  ──────</translation>
+    </message>
+    <message>
+        <source>Separador padrão: pode ser movido ou removido.</source>
+        <translation>Separtador estándar: pue movese o quitase.</translation>
+    </message>
+    <message>
+        <source>Remove a entrada personalizada (Delete).</source>
+        <translation>Quita la entrada personalizada (Delete).</translation>
+    </message>
+    <message>
+        <source>Selecione uma entrada na lista, ou use Adicionar entrada.</source>
+        <translation>Esbilla una entrada de la llista o usa Amestar una entrada.</translation>
+    </message>
+    <message>
+        <source>«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.</source>
+        <translation>«%1» ye un elementu estándar del menú contestual. Pue movese (Mover arriba, Mover abaxo, arrastrar), pero nun pue quitase, renomase nin camudase.</translation>
+    </message>
+    <message>
+        <source>Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido.</source>
+        <translation>Separtador: una llinia ente grupos d'entraes. Pue movese, duplicase o quitase.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n problema(s) a corrigir antes de aplicar. Primeiro: %1</source>
+        <translation><numerusform>%n problema por iguar enantes d'aplicar. Primer: %1</numerusform></translation>
+    </message>
+    <message>
+        <source>exemplo</source>
+        <translation>exemplu</translation>
+    </message>
+    <message>
+        <source>(outros itens do sistema)</source>
+        <translation>(otros elementos del sistema)</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Abrir em nova guia</source>
+        <translation>Abrir nuna llingüeta nueva</translation>
+    </message>
+    <message>
+        <source>Abrir em nova janela</source>
+        <translation>Abrir nuna ventana nueva</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Fixar a Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Editar no editor de texto</source>
+        <translation>Editar nel editor de testu</translation>
+    </message>
+    <message>
+        <source>Abrir no Terminal</source>
+        <translation>Abrir na terminal</translation>
+    </message>
+    <message>
+        <source>Abrir com</source>
+        <translation>Abrir con</translation>
+    </message>
+    <message>
+        <source>Extrair Tudo…</source>
+        <translation>Extrayer too…</translation>
+    </message>
+    <message>
+        <source>Extrair aqui</source>
+        <translation>Extrayer equí</translation>
+    </message>
+    <message>
+        <source>Copiar como caminho</source>
+        <translation>Copiar como ruta</translation>
+    </message>
+    <message>
+        <source>Outros itens do sistema</source>
+        <translation>Otros elementos del sistema</translation>
+    </message>
+    <message>
+        <source>Enviar para</source>
+        <translation>Unviar a</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nuevu</translation>
+    </message>
+    <message>
+        <source>Recortar</source>
+        <translation>Cortar</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Colar</source>
+        <translation>Apegar</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Espulsar</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restaurar</translation>
+    </message>
+    <message>
+        <source>Criar atalho</source>
+        <translation>Crear un atayu</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Desaniciar</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Renomar</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Propiedaes</translation>
+    </message>
+    <message>
+        <source>Exibir</source>
+        <translation>Ver</translation>
+    </message>
+    <message>
+        <source>Classificar por</source>
+        <translation>Ordenar per</translation>
+    </message>
+    <message>
+        <source>Agrupar por</source>
+        <translation>Agrupar per</translation>
+    </message>
+    <message>
+        <source>Atualizar</source>
+        <translation>Anovar</translation>
+    </message>
+    <message>
+        <source>Selecionar tudo</source>
+        <translation>Esbillar too</translation>
+    </message>
+    <message>
+        <source>Mostrar arquivos ocultos</source>
+        <translation>Amosar los ficheros anubríos</translation>
+    </message>
+    <message>
+        <source>Adicionar um local de rede</source>
+        <translation>Amestar un allugamientu de rede</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zarrar</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Predeterminao</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Separtador</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuEngine</name>
+    <message>
+        <source>Programa «%1» não encontrado no PATH (entradas relativas, como «.» ou vazia, são ignoradas).</source>
+        <translation>Nun s'alcontró'l programa «%1» en PATH (les entraes relatives, como «.» o baleres, inórense).</translation>
+    </message>
+    <message>
+        <source>O programa «%1» não é um caminho absoluto; um caminho relativo dependeria da pasta de trabalho.</source>
+        <translation>El programa «%1» nun ye una ruta absoluta; una ruta relativa dependería de la carpeta de trabayu.</translation>
+    </message>
+    <message>
+        <source>«%1» não existe ou não é executável.</source>
+        <translation>«%1» nun esiste o nun ye executable.</translation>
+    </message>
+    <message>
+        <source>A entrada padrão «%1» não estava no plano e foi recolocada no fim.</source>
+        <translation>L'entrada estándar «%1» nun taba nel plan y volvió ponese al final.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Menú contestual: %1</translation>
+    </message>
+    <message>
+        <source>A pasta de trabalho «%1» não existe.</source>
+        <translation>La carpeta de trabayu «%1» nun esiste.</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar: %1</source>
+        <translation>Nun se pudo aniciar: %1</translation>
+    </message>
+    <message>
+        <source>O comando terminou com código %1.</source>
+        <translation>El comandu terminó col códigu %1.</translation>
+    </message>
+    <message>
+        <source>O comando foi interrompido.</source>
+        <translation>El comandu interrumpióse.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuImportDialog</name>
+    <message>
+        <source>Importar menu de contexto</source>
+        <translation>Importar el menú contestual</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>Ficheru: %1
+%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>ATENÇÃO: este arquivo traz %n comando(s). Eles ficam no menu e rodam com as suas permissões quando você os acionar. Nada é executado agora, mas só importe arquivos de quem você confia. Confira a lista abaixo.</source>
+        <translation><numerusform>ATENCIÓN: esti ficheru trae %n comandu. Queda nel menú y s'executa colos tos permisos cuando lu actives. Agora nun s'executa nada, pero importa namái ficheros de xente de confianza. Revisa la llista d'abaxo.</numerusform></translation>
+    </message>
+    <message>
+        <source>Comandos que serão importados</source>
+        <translation>Comandos que se van importar</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Allugamientu</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Entrada</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Comandu</translation>
+    </message>
+    <message>
+        <source>[NÃO ASCII] </source>
+        <translation>[NON ASCII] </translation>
+    </message>
+    <message>
+        <source>[LINHA LONGA] </source>
+        <translation>[LLINIA LLARGA] </translation>
+    </message>
+    <message>
+        <source>Cada comando por inteiro (nada é abreviado; destaques: caracteres fora do ASCII, quebras de linha e escapes, linhas longas):</source>
+        <translation>Cada comandu completu (nun s'abrevia nada; resaltaos: caráuteres non ASCII, saltos de llinia y secuencies d'escape, llinies llargues):</translation>
+    </message>
+    <message>
+        <source>Comandos por inteiro</source>
+        <translation>Comandos completos</translation>
+    </message>
+    <message>
+        <source>Entendo que estes comandos poderão ser executados e quero importá-los</source>
+        <translation>Entiendo que estos comandos puen executase y quiero importalos</translation>
+    </message>
+    <message>
+        <source>Como importar</source>
+        <translation>Cómo importar</translation>
+    </message>
+    <message>
+        <source>&amp;Mesclar</source>
+        <translation>&amp;Combinar</translation>
+    </message>
+    <message>
+        <source>Acrescenta as entradas personalizadas do arquivo às que já existem. A ordem dos itens padrão fica como está.</source>
+        <translation>Amiesta les entraes personalizaes del ficheru a les esistentes. L'orde de los elementos estándar caltiénse.</translation>
+    </message>
+    <message>
+        <source>&amp;Substituir</source>
+        <translation>&amp;Trocar</translation>
+    </message>
+    <message>
+        <source>Usa a ordem e as entradas do arquivo. Os itens padrão continuam no menu: nunca somem.</source>
+        <translation>Usa l'orde y les entraes del ficheru. Los elementos estándar queden nel menú: enxamás desapaecen.</translation>
+    </message>
+    <message>
+        <source>&amp;Importar</source>
+        <translation>&amp;Importar</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>%1 comando(s), %2 submenu(s), %3 separador(es) próprio(s); posição de %4 item(ns) padrão.</source>
+        <translation>%1 comandos, %2 submenús, %3 separtadores propios; posición de %4 elementos estándar.</translation>
+    </message>
+    <message>
+        <source>%1 comando(s) usam o shell.</source>
+        <translation>%1 comandos usen el shell.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerMenuStore</name>
+    <message>
+        <source>O arquivo é um link simbólico e não é usado (nem alterado); coloque aqui um arquivo comum.</source>
+        <translation>El ficheru ye un enllaz simbólicu y nun s'usa (nin se camuda); pon equí un ficheru normal.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo: %1</source>
+        <translation>Nun se pudo lleer el ficheru: %1</translation>
+    </message>
+    <message>
+        <source>O caminho não é um arquivo comum (pasta, pipe ou dispositivo) e não é usado.</source>
+        <translation>La ruta nun ye un ficheru normal (carpeta, tubería o preséu) y nun s'usa.</translation>
+    </message>
+    <message>
+        <source>O arquivo pertence a outro usuário (uid %1) e não é usado, nem pelo administrador.</source>
+        <translation>El ficheru pertenez a otru usuariu (uid %1) y nun s'usa, nin siquier pol alministrador.</translation>
+    </message>
+    <message>
+        <source>O arquivo pode ser alterado por outros usuários e não foi possível restringi-lo (%1).</source>
+        <translation>El ficheru pue ser camudáu por otros usuarios y nun se pudo restrinxir (%1).</translation>
+    </message>
+    <message>
+        <source>A pasta do arquivo pode ser alterada por outros usuários e não foi possível restringi-la.</source>
+        <translation>La carpeta del ficheru pue ser camudada por otros usuarios y nun se pudo restrinxir.</translation>
+    </message>
+    <message>
+        <source>O arquivo de personalização do menu de contexto não pôde ser usado; o menu padrão está em uso. O arquivo foi mantido para você recuperar: %1</source>
+        <translation>Nun se pudo usar el ficheru de personalización del menú contestual; ta n'usu'l menú predeterminau. El ficheru caltúvose pa que lu puedas recuperar: %1</translation>
+    </message>
+    <message>
+        <source>Arquivo grande demais.</source>
+        <translation>Ficheru demasiao grande.</translation>
+    </message>
+    <message>
+        <source>Caminho vazio.</source>
+        <translation>Ruta baleria.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta de configuração.</source>
+        <translation>Nun se pudo crear la carpeta de configuración.</translation>
+    </message>
+    <message>
+        <source>O arquivo de configuração é um link simbólico; remova-o ou troque-o por um arquivo comum para aplicar.</source>
+        <translation>El ficheru de configuración ye un enllaz simbólicu; quítalu o cámbialu por un ficheru normal pa aplicar.</translation>
+    </message>
+    <message>
+        <source>O caminho do arquivo de configuração não é um arquivo comum; remova-o para aplicar.</source>
+        <translation>La ruta del ficheru de configuración nun ye un ficheru normal; quítala pa aplicar.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo atual para a cópia de segurança (backup): %1</source>
+        <translation>Nun se pudo lleer el ficheru actual pa la copia de seguridá: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a cópia de segurança (backup) do arquivo atual: %1</source>
+        <translation>Nun se pudo crear la copia de seguridá del ficheru actual: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNav</name>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Panel de navegación</translation>
+    </message>
+    <message>
+        <source>Locais fixados, Este Computador e Rede</source>
+        <translation>Allugamientos fixaos, Esti equipu y Rede</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Aniciu</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Papelera de reciclaxe</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>Esti equipu</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Escritoriu</translation>
+    </message>
+    <message>
+        <source>Documentos</source>
+        <translation>Documentos</translation>
+    </message>
+    <message>
+        <source>Imagens</source>
+        <translation>Imáxenes</translation>
+    </message>
+    <message>
+        <source>Músicas</source>
+        <translation>Música</translation>
+    </message>
+    <message>
+        <source>Vídeos</source>
+        <translation>Vídeos</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementos</translation>
+    </message>
+    <message>
+        <source>1 item selecionado</source>
+        <translation>1 elementu esbilláu</translation>
+    </message>
+    <message>
+        <source>%1 itens selecionados</source>
+        <translation>%1 elementos esbillaos</translation>
+    </message>
+    <message>
+        <source>%1 livres</source>
+        <translation>%1 llibres</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNavMenu</name>
+    <message>
+        <source>Recol&amp;her</source>
+        <translation>&amp;Contraer</translation>
+    </message>
+    <message>
+        <source>Expan&amp;dir</source>
+        <translation>&amp;Espandir</translation>
+    </message>
+    <message>
+        <source>Abrir em novo &amp;processo</source>
+        <translation>Abrir nun &amp;procesu nuevu</translation>
+    </message>
+    <message>
+        <source>Abrir em nova &amp;guia</source>
+        <translation>Abrir nuna &amp;llingüeta nueva</translation>
+    </message>
+    <message>
+        <source>Abrir em nova jan&amp;ela</source>
+        <translation>Abrir nuna &amp;ventana nueva</translation>
+    </message>
+    <message>
+        <source>Fixar pasta atual em Acesso rápido</source>
+        <translation>Fixar la carpeta actual a Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Desafixar do &amp;Acesso rápido</source>
+        <translation>&amp;Lliberar d'Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Fixar no Acesso rápido</source>
+        <translation>Fixar a Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Fixar no &amp;Acesso rápido</source>
+        <translation>Fixar a &amp;Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Remo&amp;ver do Acesso rápido</source>
+        <translation>&amp;Quitar d'Accesu rápidu</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Abrir na &amp;terminal</translation>
+    </message>
+    <message>
+        <source>Abrir janela do Power&amp;Shell aqui</source>
+        <translation>Abrir una ventana de Power&amp;Shell equí</translation>
+    </message>
+    <message>
+        <source>Verificar com o Microsoft Defender...</source>
+        <translation>Analizar con Microsoft Defender...</translation>
+    </message>
+    <message>
+        <source>Ligar BitLoc&amp;ker</source>
+        <translation>Activar BitLoc&amp;ker</translation>
+    </message>
+    <message>
+        <source>&amp;Conceder acesso a</source>
+        <translation>Dar a&amp;ccesu a</translation>
+    </message>
+    <message>
+        <source>Resta&amp;urar versões anteriores</source>
+        <translation>Restaurar les versiones an&amp;teriores</translation>
+    </message>
+    <message>
+        <source>&amp;Incluir na biblioteca</source>
+        <translation>&amp;Incluyir na biblioteca</translation>
+    </message>
+    <message>
+        <source>&amp;Fixar em Iniciar</source>
+        <translation>Fixar a &amp;Aniciu</translation>
+    </message>
+    <message>
+        <source>Cop&amp;iar como caminho</source>
+        <translation>Copiar como &amp;ruta</translation>
+    </message>
+    <message>
+        <source>E&amp;nviar para</source>
+        <translation>U&amp;nviar a</translation>
+    </message>
+    <message>
+        <source>Rec&amp;ortar</source>
+        <translation>&amp;Cortar</translation>
+    </message>
+    <message>
+        <source>&amp;Copiar</source>
+        <translation>&amp;Copiar</translation>
+    </message>
+    <message>
+        <source>E&amp;xcluir</source>
+        <translation>&amp;Desaniciar</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Re&amp;nomar</translation>
+    </message>
+    <message>
+        <source>No&amp;vo</source>
+        <translation>&amp;Nuevu</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>P&amp;ropiedaes</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar...</source>
+        <translation>&amp;Formatiar...</translation>
+    </message>
+    <message>
+        <source>&amp;Ejetar</source>
+        <translation>&amp;Espulsar</translation>
+    </message>
+    <message>
+        <source>&amp;Desconectar-se</source>
+        <translation>&amp;Desconectar</translation>
+    </message>
+    <message>
+        <source>&amp;Gerenciar</source>
+        <translation>Ad&amp;ministrar</translation>
+    </message>
+    <message>
+        <source>Mapear u&amp;nidade de rede...</source>
+        <translation>Conectar una unidá de &amp;rede...</translation>
+    </message>
+    <message>
+        <source>Des&amp;conectar unidade de rede...</source>
+        <translation>Desconectar una unidá de r&amp;ede...</translation>
+    </message>
+    <message>
+        <source>Adicionar u&amp;m local de rede</source>
+        <translation>Amestar un &amp;allugamientu de rede</translation>
+    </message>
+    <message>
+        <source>E&amp;svaziar Lixeira</source>
+        <translation>Vaciar la &amp;papelera de reciclaxe</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar bibliotecas padrão</source>
+        <translation>&amp;Restaurar les biblioteques predeterminaes</translation>
+    </message>
+    <message>
+        <source>Não mostrar no painel de navegação</source>
+        <translation>Nun amosar nel panel de navegación</translation>
+    </message>
+    <message>
+        <source>Mostrar &amp;bibliotecas</source>
+        <translation>Amosar les &amp;biblioteques</translation>
+    </message>
+    <message>
+        <source>Expandir tod&amp;as as pastas</source>
+        <translation>Espandir &amp;toles carpetes</translation>
+    </message>
+    <message>
+        <source>Expandir para pasta at&amp;ual</source>
+        <translation>Espandir hasta la carpeta &amp;actual</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Carpeta</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Montar</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerNetErrors</name>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>Esplorador de ficheros</translation>
+    </message>
+    <message>
+        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Windows nun pue alcontrar «%1». Comprueba la ortografía y volvi intentalo.</translation>
+    </message>
+    <message>
+        <source>No momento, você não tem permissão para acessar esta pasta.</source>
+        <translation>Anguaño nun tienes permisu pa acceder a esta carpeta.</translation>
+    </message>
+    <message>
+        <source>Clique em Continuar para obter acesso permanente a esta pasta.</source>
+        <translation>Fai clic en Siguir pa consiguir accesu permanente a esta carpeta.</translation>
+    </message>
+    <message>
+        <source>Continuar</source>
+        <translation>Siguir</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>Erro de rede</source>
+        <translation>Error de rede</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar %1</source>
+        <translation>Windows nun pue acceder a %1</translation>
+    </message>
+    <message>
+        <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
+        <translation>Comprueba la ortografía del nome. Si non, pue haber un problema cola to rede. Pa intentar identificar y resolver problemes de rede, fai clic en Diagnosticar.</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Códigu d'error: %1</translation>
+    </message>
+    <message>
+        <source>O nome da rede não foi encontrado.</source>
+        <translation>Nun se pue alcontrar el nome de rede.</translation>
+    </message>
+    <message>
+        <source>O caminho da rede não foi encontrado.</source>
+        <translation>Nun s'alcontró la ruta de rede.</translation>
+    </message>
+    <message>
+        <source>Diagnosticar</source>
+        <translation>Diagnosticar</translation>
+    </message>
+    <message>
+        <source>Pasta em Uso</source>
+        <translation>Carpeta n'usu</translation>
+    </message>
+    <message>
+        <source>A ação não pode ser concluída porque o arquivo ou a pasta está aberto em outro programa.</source>
+        <translation>Nun se pue completar l'aición porque la carpeta o un ficheru d'ella ta abierto n'otru programa.</translation>
+    </message>
+    <message>
+        <source>Feche o arquivo ou a pasta e tente novamente.</source>
+        <translation>Zarra la carpeta o'l ficheru y volvi intentalo.</translation>
+    </message>
+    <message>
+        <source>Tentar novamente</source>
+        <translation>Retentar</translation>
+    </message>
+    <message>
+        <source>Problema ao Ejetar Dispositivo de Armazenamento em Massa USB</source>
+        <translation>Problema al espulsar el preséu d'almacenamientu masivu USB</translation>
+    </message>
+    <message>
+        <source>Este dispositivo está em uso no momento. Feche todos os programas ou janelas que possam estar usando o dispositivo e tente novamente.</source>
+        <translation>Esti preséu ta n'usu anguaño. Zarra cualesquier programa, ventana u otra llingüeta que pueda tar usándolu y volvi intentalo.</translation>
+    </message>
+    <message>
+        <source>Local não disponível</source>
+        <translation>L'allugamientu nun ta disponible</translation>
+    </message>
+    <message>
+        <source>%1 não está acessível.</source>
+        <translation>%1 nun ye accesible.</translation>
+    </message>
+    <message>
+        <source>O Windows não pode acessar &apos;%1&apos;.</source>
+        <translation>Windows nun pue acceder a «%1».</translation>
+    </message>
+    <message>
+        <source>Ver detalhes</source>
+        <translation>Ver detalles</translation>
+    </message>
+    <message>
+        <source>Ocultar detalhes</source>
+        <translation>Anubrir detalles</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProperties</name>
+    <message>
+        <source>Não foi possível ler as informações do item.</source>
+        <translation>Nun se pudo lleer la información del elementu.</translation>
+    </message>
+    <message>
+        <source>Um link simbólico não tem permissões próprias: abra as propriedades do arquivo de destino.</source>
+        <translation>Un enllaz simbólicu nun tien permisos propios: abre les propiedaes del ficheru de destín.</translation>
+    </message>
+    <message>
+        <source>Pastas não são executadas como programa. Para uma pasta, a execução do sistema é o acesso a ela (Editar…).</source>
+        <translation>Les carpetes nun s'executen como programes. Pa una carpeta, el permisu d'execución del sistema ye l'accesu a ella (Editar…).</translation>
+    </message>
+    <message>
+        <source>Somente arquivos comuns podem ser executados como programa.</source>
+        <translation>Namái los ficheros normales puen executase como programa.</translation>
+    </message>
+    <message>
+        <source>O sistema de arquivos deste item é somente leitura.</source>
+        <translation>El sistema de ficheros d'esti elementu ye de namái llectura.</translation>
+    </message>
+    <message>
+        <source>Somente o dono ou o administrador pode alterar permissões.</source>
+        <translation>Namái'l propietariu o un alministrador pue camudar los permisos.</translation>
+    </message>
+    <message>
+        <source>é um link simbólico; a permissão pertence ao arquivo de destino</source>
+        <translation>ye un enllaz simbólicu; el permisu pertenez al ficheru de destín</translation>
+    </message>
+    <message>
+        <source>não é um arquivo comum</source>
+        <translation>nun ye un ficheru normal</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não aplicou a permissão de execução (comum em vfat, ntfs e alguns sistemas FUSE, que têm um modo fixo para todos os arquivos)</source>
+        <translation>el sistema de ficheros aceptó'l cambéu pero nun aplicó'l permisu d'execución (habitual en vfat, ntfs y dalgunos sistemes de ficheros FUSE, que tienen un mou fixu pa tolos ficheros)</translation>
+    </message>
+    <message>
+        <source>não foi possível alterar a permissão: o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>nun se pudo camudar el permisu: /proc nun ta montáu (necesítase pa camudar el ficheru ensin siguir enllaces simbólicos)</translation>
+    </message>
+    <message>
+        <source>O nome do arquivo não pode ser vazio nem conter “/”.</source>
+        <translation>El nome del ficheru nun pue tar baleru nin contener «/».</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado “%1” nesta pasta.</source>
+        <translation>Yá esiste un elementu nomáu «%1» nesta carpeta.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear: %1</source>
+        <translation>Nun se pudo renomar: %1</translation>
+    </message>
+    <message>
+        <source>Sim</source>
+        <translation>Sí</translation>
+    </message>
+    <message>
+        <source>Não</source>
+        <translation>Non</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>Propriedades</source>
+        <translation>Propiedaes</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>Carpeta de ficheros</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>Ficheru</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo:</source>
+        <translation>Tipu de ficheru:</translation>
+    </message>
+    <message>
+        <source>Abre com:</source>
+        <translation>Ábrese con:</translation>
+    </message>
+    <message>
+        <source>Tamanho em disco:</source>
+        <translation>Tamañu nel discu:</translation>
+    </message>
+    <message>
+        <source>Modificado em:</source>
+        <translation>Modificáu:</translation>
+    </message>
+    <message>
+        <source>Acessado em:</source>
+        <translation>Accedíu:</translation>
+    </message>
+    <message>
+        <source>Criado em:</source>
+        <translation>Creáu:</translation>
+    </message>
+    <message>
+        <source>Atributos:</source>
+        <translation>Atributos:</translation>
+    </message>
+    <message>
+        <source>Contém:</source>
+        <translation>Contién:</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zarrar</translation>
+    </message>
+    <message>
+        <source>%1 itens</source>
+        <translation>%1 elementos</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Propiedaes de %1</translation>
+    </message>
+    <message>
+        <source>Geral</source>
+        <translation>Xeneral</translation>
+    </message>
+    <message>
+        <source>Segurança</source>
+        <translation>Seguridá</translation>
+    </message>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalles</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tipu:</translation>
+    </message>
+    <message>
+        <source>Alterar…</source>
+        <translation>Camudar…</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Allugamientu:</translation>
+    </message>
+    <message>
+        <source>Tamanho:</source>
+        <translation>Tamañu:</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Namái llectura</translation>
+    </message>
+    <message>
+        <source>Oculto</source>
+        <translation>Anubríu</translation>
+    </message>
+    <message>
+        <source>No Linux, ocultar um item é uma questão do nome (iniciar com ponto). Renomeie o item para alterar.</source>
+        <translation>En Linux, anubrir un elementu depende del so nome (que entama con un puntu). Renoma l'elementu pa camudalo.</translation>
+    </message>
+    <message>
+        <source>Todos de tipo %1</source>
+        <translation>Tolos del tipu %1</translation>
+    </message>
+    <message>
+        <source>Vários tipos</source>
+        <translation>Dellos tipos</translation>
+    </message>
+    <message>
+        <source>Todos em %1</source>
+        <translation>Toos en %1</translation>
+    </message>
+    <message>
+        <source>Vários locais</source>
+        <translation>Dellos allugamientos</translation>
+    </message>
+    <message>
+        <source>Calculando…</source>
+        <translation>Calculando…</translation>
+    </message>
+    <message>
+        <source>Atributos só podem ser alterados em itens locais.</source>
+        <translation>Los atributos namái puen camudase en elementos llocales.</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 ficheru</translation>
+    </message>
+    <message>
+        <source>%1 Arquivos</source>
+        <translation>%1 ficheros</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 carpeta</translation>
+    </message>
+    <message>
+        <source>%1 Pastas</source>
+        <translation>%1 carpetes</translation>
+    </message>
+    <message>
+        <source>(nenhum aplicativo)</source>
+        <translation>(denguna aplicación)</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Executar</translation>
+    </message>
+    <message>
+        <source>Permitir execução do arquivo como um programa</source>
+        <translation>Permitir executar el ficheru como programa</translation>
+    </message>
+    <message>
+        <source>Nenhum dos itens selecionados permite alterar a execução como programa.</source>
+        <translation>Nengún de los elementos esbillaos permite camudar l'execución como programa.</translation>
+    </message>
+    <message>
+        <source>Marcado: o dono, o grupo e os outros que podem ler o arquivo também poderão executá-lo. Desmarcado: ninguém poderá executá-lo.</source>
+        <translation>Marcao: el propietariu, el grupu y los demás que puen lleer el ficheru tamién van poder executalu. Desmarcao: naide va poder executalu.</translation>
+    </message>
+    <message>
+        <source>
+Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</source>
+        <translation>
+Los elementos tienen estaos distintos: nun camuda nada hasta que marques o desmarques.</translation>
+    </message>
+    <message>
+        <source>
+%1 de %2 itens não serão alterados (%3)</source>
+        <translation>
+%1 de %2 elementos nun se camudarán (%3)</translation>
+    </message>
+    <message>
+        <source>Vários itens selecionados: as permissões de dono, grupo e outros são editadas em um item por vez. A opção abaixo vale para todos os arquivos comuns da seleção.</source>
+        <translation>Dellos elementos esbillaos: los permisos del propietariu, el grupu y los demás editense elementu por elementu. La opción d'abaxo aplícase a tolos ficheros normales de la seleición.</translation>
+    </message>
+    <message>
+        <source>Nome do objeto:</source>
+        <translation>Nome del oxetu:</translation>
+    </message>
+    <message>
+        <source>Nomes de grupo ou de usuário:</source>
+        <translation>Nomes de grupos o usuarios:</translation>
+    </message>
+    <message>
+        <source>%1 (Dono)</source>
+        <translation>%1 (Propietariu)</translation>
+    </message>
+    <message>
+        <source>%1 (Grupo)</source>
+        <translation>%1 (Grupu)</translation>
+    </message>
+    <message>
+        <source>Outros</source>
+        <translation>Otros</translation>
+    </message>
+    <message>
+        <source>Editar…</source>
+        <translation>Editar…</translation>
+    </message>
+    <message>
+        <source>Para alterar permissões, clique em Editar.</source>
+        <translation>Pa camudar los permisos, fai clic en Editar.</translation>
+    </message>
+    <message>
+        <source>Permissões para
+%1</source>
+        <translation>Permisos pa
+%1</translation>
+    </message>
+    <message>
+        <source>Permitir</source>
+        <translation>Permitir</translation>
+    </message>
+    <message>
+        <source>Negar</source>
+        <translation>Negar</translation>
+    </message>
+    <message>
+        <source>As permissões acima são os bits de acesso do sistema de arquivos (dono, grupo e outros). “Negar” indica bit ausente.</source>
+        <translation>Los permisos d'arriba son los bits d'accesu del sistema de ficheros (propietariu, grupu y otros). «Negar» significa que'l bit nun ta afitáu.</translation>
+    </message>
+    <message>
+        <source>Leitura</source>
+        <translation>Llectura</translation>
+    </message>
+    <message>
+        <source>Gravação</source>
+        <translation>Escritura</translation>
+    </message>
+    <message>
+        <source>Acessar a pasta (execução)</source>
+        <translation>Accesu a la carpeta (execución)</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Execución</translation>
+    </message>
+    <message>
+        <source>Dono</source>
+        <translation>Propietariu</translation>
+    </message>
+    <message>
+        <source>Grupo</source>
+        <translation>Grupu</translation>
+    </message>
+    <message>
+        <source>Alterar permissões</source>
+        <translation>Camudar los permisos</translation>
+    </message>
+    <message>
+        <source>Alterar as permissões de “%1” de %2 para %3?</source>
+        <translation>Quies camudar los permisos de «%1» de %2 a %3?</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Propiedá</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <source>Descrição</source>
+        <translation>Descripción</translation>
+    </message>
+    <message>
+        <source>Título</source>
+        <translation>Títulu</translation>
+    </message>
+    <message>
+        <source>Assunto</source>
+        <translation>Asuntu</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Valoración</translation>
+    </message>
+    <message>
+        <source>Marcas</source>
+        <translation>Etiquetes</translation>
+    </message>
+    <message>
+        <source>Comentários</source>
+        <translation>Comentarios</translation>
+    </message>
+    <message>
+        <source>Imagem</source>
+        <translation>Imaxe</translation>
+    </message>
+    <message>
+        <source>Dimensões</source>
+        <translation>Dimensiones</translation>
+    </message>
+    <message>
+        <source>Largura</source>
+        <translation>Anchu</translation>
+    </message>
+    <message>
+        <source>Altura</source>
+        <translation>Altor</translation>
+    </message>
+    <message>
+        <source>Resolução horizontal</source>
+        <translation>Resolución horizontal</translation>
+    </message>
+    <message>
+        <source>Resolução vertical</source>
+        <translation>Resolución vertical</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Fondura de bits</translation>
+    </message>
+    <message>
+        <source>Nome</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Tipo de item</source>
+        <translation>Tipu d'elementu</translation>
+    </message>
+    <message>
+        <source>Caminho da pasta</source>
+        <translation>Ruta de la carpeta</translation>
+    </message>
+    <message>
+        <source>Data de criação</source>
+        <translation>Data de creación</translation>
+    </message>
+    <message>
+        <source>Data de modificação</source>
+        <translation>Data de modificación</translation>
+    </message>
+    <message>
+        <source>Último acesso</source>
+        <translation>Data d'accesu</translation>
+    </message>
+    <message>
+        <source>Tamanho</source>
+        <translation>Tamañu</translation>
+    </message>
+    <message>
+        <source>Atributos</source>
+        <translation>Atributos</translation>
+    </message>
+    <message>
+        <source>Proprietário</source>
+        <translation>Propietariu</translation>
+    </message>
+    <message>
+        <source>Permissões para %1</source>
+        <translation>Permisos pa %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrDialog</name>
+    <message>
+        <source>Aplicando atributos</source>
+        <translation>Aplicando los atributos</translation>
+    </message>
+    <message>
+        <source>Contando os itens…</source>
+        <translation>Contando elementos…</translation>
+    </message>
+    <message>
+        <source>Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.</source>
+        <translation>Si encaboxes, lo que yá se camudó sigue camudáu: los cambeos nun se desfaen.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>%1 item encontrado</source>
+        <translation>%1 elementu alcontráu</translation>
+    </message>
+    <message>
+        <source>%1 itens encontrados</source>
+        <translation>%1 elementos alcontraos</translation>
+    </message>
+    <message>
+        <source>1 de 1 item</source>
+        <translation>1 de 1 elementu</translation>
+    </message>
+    <message>
+        <source>%1 de %2 itens</source>
+        <translation>%1 de %2 elementos</translation>
+    </message>
+    <message>
+        <source>Definindo como somente leitura…</source>
+        <translation>Afitando como de namái llectura…</translation>
+    </message>
+    <message>
+        <source>Removendo a definição somente leitura…</source>
+        <translation>Quitando la configuración de namái llectura…</translation>
+    </message>
+    <message>
+        <source>Operação cancelada</source>
+        <translation>Operación encaboxada</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados com falhas</source>
+        <translation>Atributos aplicaos con fallos</translation>
+    </message>
+    <message>
+        <source>Atributos aplicados</source>
+        <translation>Atributos aplicaos</translation>
+    </message>
+    <message>
+        <source>%1 item alterado</source>
+        <translation>%1 elementu camudáu</translation>
+    </message>
+    <message>
+        <source>%1 itens alterados</source>
+        <translation>%1 elementos camudaos</translation>
+    </message>
+    <message>
+        <source>%1 falha</source>
+        <translation>%1 fallu</translation>
+    </message>
+    <message>
+        <source>%1 falhas</source>
+        <translation>%1 fallos</translation>
+    </message>
+    <message>
+        <source>%1 item já estava com esse atributo.</source>
+        <translation>%1 elementu yá teníe esti atributu.</translation>
+    </message>
+    <message>
+        <source>%1 itens já estavam com esse atributo.</source>
+        <translation>%1 elementos yá teníen esti atributu.</translation>
+    </message>
+    <message>
+        <source>%1 link simbólico foi deixado como está (links nunca são seguidos).</source>
+        <translation>%1 enllaz simbólicu dexóse como ta (los enllaces enxamás se siguen).</translation>
+    </message>
+    <message>
+        <source>%1 links simbólicos foram deixados como estão (links nunca são seguidos).</source>
+        <translation>%1 enllaces simbólicos dexáronse como tán (los enllaces enxamás se siguen).</translation>
+    </message>
+    <message>
+        <source>%1 pasta não foi percorrida (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Nun s'entró en %1 carpeta (otru puntu de montaxe o más de %2 niveles de fondura).</translation>
+    </message>
+    <message>
+        <source>%1 pastas não foram percorridas (outro ponto de montagem ou profundidade acima de %2 níveis).</source>
+        <translation>Nun s'entró en %1 carpetes (otru puntu de montaxe o más de %2 niveles de fondura).</translation>
+    </message>
+    <message>
+        <source>A operação foi cancelada. Os itens já processados continuam alterados; as alterações não são desfeitas.</source>
+        <translation>La operación encaboxóse. Los elementos yá procesaos siguen camudaos; los cambeos nun se desfaen.</translation>
+    </message>
+    <message>
+        <source>Alguns itens não puderam ser alterados. Os demais continuam alterados; as alterações não são desfeitas.</source>
+        <translation>Nun se pudieron camudar dellos elementos. Los demás siguen camudaos; los cambeos nun se desfaen.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não está listado.</source>
+        <translation>… y %1 más que nun se llista.</translation>
+    </message>
+    <message>
+        <source>… e mais %1 que não estão listados.</source>
+        <translation>… y %1 más que nun se llisten.</translation>
+    </message>
+    <message>
+        <source>Falhas:</source>
+        <translation>Fallos:</translation>
+    </message>
+    <message>
+        <source>Pastas não percorridas:</source>
+        <translation>Carpetes nes que nun s'entró:</translation>
+    </message>
+    <message>
+        <source>Cancelando…</source>
+        <translation>Encaboxando…</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::AttrJob</name>
+    <message>
+        <source>outro ponto de montagem (não é percorrido)</source>
+        <translation>otru puntu de montaxe (nun s'entró)</translation>
+    </message>
+    <message>
+        <source>mais de %1 níveis de profundidade (não é percorrido)</source>
+        <translation>a más de %1 niveles de fondura (nun s'entró)</translation>
+    </message>
+    <message>
+        <source>o /proc não está montado (ele é necessário para alterar o arquivo sem seguir links simbólicos)</source>
+        <translation>/proc nun ta montáu (necesítase pa camudar el ficheru ensin siguir enllaces simbólicos)</translation>
+    </message>
+    <message>
+        <source>o sistema de arquivos aceitou a mudança mas não a aplicou (comum em vfat, ntfs e alguns sistemas FUSE)</source>
+        <translation>el sistema de ficheros aceptó'l cambéu pero nun lu aplicó (habitual en vfat, ntfs y dalgunes montaxes FUSE)</translation>
+    </message>
+    <message>
+        <source>não foi possível abrir a pasta: %1</source>
+        <translation>nun se pudo abrir la carpeta: %1</translation>
+    </message>
+    <message>
+        <source>não foi possível ler a pasta: %1</source>
+        <translation>nun se pudo lleer la carpeta: %1</translation>
+    </message>
+    <message>
+        <source>não é possível alterar permissões (link simbólico)</source>
+        <translation>los permisos nun puen camudase (enllaz simbólicu)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerProps::Attributes</name>
+    <message>
+        <source>Confirmar Alterações de Atributo</source>
+        <translation>Confirmar los cambeos d'atributos</translation>
+    </message>
+    <message>
+        <source>definir como somente leitura</source>
+        <translation>afitar como de namái llectura</translation>
+    </message>
+    <message>
+        <source>remover definição somente leitura</source>
+        <translation>quitar el de namái llectura</translation>
+    </message>
+    <message>
+        <source>Você optou por fazer as seguintes alterações de atributo:</source>
+        <translation>Escoyisti facer estos cambeos d'atributos:</translation>
+    </message>
+    <message>
+        <source>Deseja aplicar esta alteração apenas à pasta ou também a todas as subpastas e arquivos?</source>
+        <translation>Quies aplicar esti cambéu namái a esta carpeta, o tamién a toles subcarpetes y ficheros?</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações apenas a esta pasta</source>
+        <translation>Aplicar los cambeos namái a esta carpeta</translation>
+    </message>
+    <message>
+        <source>Aplicar as alterações a esta pasta, subpastas e arquivos</source>
+        <translation>Aplicar los cambeos a esta carpeta, les subcarpetes y los ficheros</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerTransient</name>
+    <message>
+        <source>&amp;Copiar aqui</source>
+        <translation>&amp;Copiar equí</translation>
+    </message>
+    <message>
+        <source>&amp;Mover para cá</source>
+        <translation>&amp;Mover equí</translation>
+    </message>
+    <message>
+        <source>Criar &amp;atalhos aqui</source>
+        <translation>Crear &amp;atayos equí</translation>
+    </message>
+    <message>
+        <source>Ca&amp;ncelar</source>
+        <translation>&amp;Encaboxar</translation>
+    </message>
+    <message>
+        <source>Fechar guia</source>
+        <translation>Zarrar la llingüeta</translation>
+    </message>
+    <message>
+        <source>Fechar outras guias</source>
+        <translation>Zarrar les otres llingüetes</translation>
+    </message>
+    <message>
+        <source>Fechar guias à direita</source>
+        <translation>Zarrar les llingüetes de la drecha</translation>
+    </message>
+    <message>
+        <source>Duplicar guia</source>
+        <translation>Duplicar la llingüeta</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::Launcher</name>
+    <message>
+        <source>Abrir com</source>
+        <translation>Abrir con</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::StatusBar</name>
+    <message>
+        <source>Detalhes</source>
+        <translation>Detalles</translation>
+    </message>
+    <message>
+        <source>Ícones grandes</source>
+        <translation>Iconos grandes</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::TitleBar</name>
+    <message>
+        <source>Nova guia</source>
+        <translation>Llingüeta nueva</translation>
+    </message>
+    <message>
+        <source>Minimizar</source>
+        <translation>Minimizar</translation>
+    </message>
+    <message>
+        <source>Maximizar</source>
+        <translation>Maximizar</translation>
+    </message>
+    <message>
+        <source>Fechar</source>
+        <translation>Zarrar</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restaurar</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::WindowsIconDownloader</name>
+    <message>
+        <source>pasta de dados</source>
+        <translation>carpeta de datos</translation>
+    </message>
+    <message>
+        <source>O download foi cancelado.</source>
+        <translation>Encaboxóse la descarga.</translation>
+    </message>
+    <message>
+        <source>Não foi possível acessar a internet. Verifique a conexão e tente de novo.</source>
+        <translation>Nun se pudo accedir a Internet. Comprueba la conexón y volvi intentalo.</translation>
+    </message>
+    <message>
+        <source>O download demorou demais e foi interrompido.</source>
+        <translation>La descarga tardó demasiao y paróse.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não existe mais no repositório. O repositório é de terceiros e pode ter sido alterado ou removido.</source>
+        <translation>El ficheru %1 yá nun esiste nel repositoriu. El repositoriu pertenez a un tercero y pudo ser camudáu o quitáu.</translation>
+    </message>
+    <message>
+        <source>O servidor respondeu com um erro (%1) ao baixar %2.</source>
+        <translation>El sirvidor respondió con un error (%1) al descargar %2.</translation>
+    </message>
+    <message>
+        <source>O endereço do download não está na lista permitida e foi recusado.</source>
+        <translation>La direición de descarga nun ta na llista de permitíes y refugóse.</translation>
+    </message>
+    <message>
+        <source>O servidor tentou redirecionar o download para outro endereço. Por segurança, isso foi recusado.</source>
+        <translation>El sirvidor intentó redirixir la descarga a otra direición. Por seguridá, refugóse.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é maior do que o limite permitido e foi recusado.</source>
+        <translation>El ficheru %1 sobrepasa la llende permitida y refugóse.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não é um ícone (.ico) válido e foi recusado.</source>
+        <translation>El ficheru %1 nun ye un icono válidu (.ico) y refugóse.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 não confere com a verificação (sha256) fixada neste programa e foi recusado.</source>
+        <translation>El ficheru %1 nun concasa cola verificación (sha256) fixada nesti programa y refugóse.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar os ícones na sua pasta de dados.</source>
+        <translation>Nun se pudieron escribir los iconos na to carpeta de datos.</translation>
+    </message>
+    <message>
+        <source>A lista de ícones deste programa é inválida.</source>
+        <translation>La llista d'iconos d'esti programa nun ye válida.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerDnd</name>
+    <message>
+        <source>Mover para %1</source>
+        <translation>Mover a %1</translation>
+    </message>
+    <message>
+        <source>Copiar para %1</source>
+        <translation>Copiar a %1</translation>
+    </message>
+    <message>
+        <source>Criar link em %1</source>
+        <translation>Crear un enllaz en %1</translation>
+    </message>
+    <message>
+        <source>Não é possível mover ou copiar a pasta &quot;%1&quot; para dentro dela mesma ou de uma de suas subpastas.</source>
+        <translation>Nun pues mover nin copiar la carpeta &quot;%1&quot; dientro de sigo mesma nin dientro d'una de les sos subcarpetes.</translation>
+    </message>
+    <message>
+        <source>Operação de arrastar e soltar</source>
+        <translation>Arrastrar y soltar</translation>
     </message>
 </context>
 </TS>

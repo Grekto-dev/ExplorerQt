@@ -5602,7 +5602,7 @@ V nabídce pozadí složky je „položkou“ samotná složka.</translation>
     </message>
     <message>
         <source>Move a entrada uma posição para cima (Alt+Cima)</source>
-        <translation>Posune položku o jednu pozici nahoru (Alt+Nahoru)</translation>
+        <translation>Posune položku o jednu pozici nahoru (Alt+Up)</translation>
     </message>
     <message>
         <source>&amp;Descer</source>
@@ -5610,7 +5610,7 @@ V nabídce pozadí složky je „položkou“ samotná složka.</translation>
     </message>
     <message>
         <source>Move a entrada uma posição para baixo (Alt+Baixo)</source>
-        <translation>Posune položku o jednu pozici dolů (Alt+Dolů)</translation>
+        <translation>Posune položku o jednu pozici dolů (Alt+Down)</translation>
     </message>
     <message>
         <source>&amp;Recuar</source>
@@ -5618,7 +5618,7 @@ V nabídce pozadí složky je „položkou“ samotná složka.</translation>
     </message>
     <message>
         <source>Tira a entrada do submenu (Alt+Esquerda)</source>
-        <translation>Vyjme položku z podnabídky (Alt+Doleva)</translation>
+        <translation>Vyjme položku z podnabídky (Alt+Left)</translation>
     </message>
     <message>
         <source>&amp;Avançar</source>
@@ -5626,7 +5626,7 @@ V nabídce pozadí složky je „položkou“ samotná složka.</translation>
     </message>
     <message>
         <source>Põe a entrada dentro do submenu anterior (Alt+Direita)</source>
-        <translation>Vloží položku do předchozí podnabídky (Alt+Doprava)</translation>
+        <translation>Vloží položku do předchozí podnabídky (Alt+Right)</translation>
     </message>
     <message>
         <source>Adicionar &amp;entrada</source>
