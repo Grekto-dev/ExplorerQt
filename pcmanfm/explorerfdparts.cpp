@@ -504,6 +504,10 @@ public:
     void buildCommandBar();
     void buildNavPane();
     int navWidthNow() const;
+    std::function<void()> relayout;               // the layout of the parts (the resize hook runs it)
+    QPointer<QAbstractItemModel> navModelHooked;
+    bool relayoutQueued = false;
+    void hookNavModel();                          // the pane's rows arrive after the first layout (and change with the places): widen again then
     void refreshOrganize();
     void tryPendingEdit();
     QString emptyMessage() const;
@@ -877,16 +881,30 @@ void ExplorerFdParts::Private::buildNavPane() {
     });
 }
 
-// The pane is 154 px at the measured size; a row whose text needs more (bigger font) widens it: 6 px of text margin + 16 px of frame / scroll bar
-// + the icon and its gap, as the text-fit audit counts them. Never narrower than the measured width.
+// The pane is 154 px at the measured size; a row whose text needs more (bigger font, a longer language: "Área de Trabalho" pinned, "Este Computador")
+// widens it. The room a row needs is counted by the nav delegate itself (PCManFM::explorerNavRowWidth: label left, indent, right pad and the pin of a
+// pinned row), plus the frame and the scroll bar of the tree. Never narrower than the measured width.
 int ExplorerFdParts::Private::navWidthNow() const {
     QTreeView* tree = side ? PCManFM::explorerNavTree(side) : nullptr;
     if(!tree || !tree->model()) return kNavPaneWidth;
-    const QFontMetrics fm(tree->font());
-    int widest = 0;
-    QAbstractItemModel* m = tree->model();
-    for(int r = 0; r < m->rowCount() && r < 200; ++r) widest = qMax(widest, fm.horizontalAdvance(m->index(r, 0).data(Qt::DisplayRole).toString()));
-    return qMax(kNavPaneWidth, widest + 6 + 16 + 16 + 4 + 14);
+    return qMax(kNavPaneWidth, PCManFM::explorerNavWidthFor(tree));
+}
+void ExplorerFdParts::Private::hookNavModel() {
+    QTreeView* tree = side ? PCManFM::explorerNavTree(side) : nullptr;
+    QAbstractItemModel* m = tree ? tree->model() : nullptr;
+    if(!m || m == navModelHooked) return;
+    navModelHooked = m;
+    const auto again = [this] {
+        if(relayoutQueued) return;
+        relayoutQueued = true;
+        QTimer::singleShot(0, q, [this] { relayoutQueued = false; if(relayout) relayout(); });
+    };
+    QObject::connect(m, &QAbstractItemModel::rowsInserted, q, again);
+    QObject::connect(m, &QAbstractItemModel::rowsRemoved, q, again);
+    QObject::connect(m, &QAbstractItemModel::modelReset, q, again);
+    QObject::connect(m, &QAbstractItemModel::dataChanged, q, again);
+    QObject::connect(m, &QAbstractItemModel::layoutChanged, q, again);
+    again();
 }
 // What the parts need to show everything without overlap: the address row (buttons + a 100 px crumb box + the search box), and the pane + 240 px of list.
 QSize ExplorerFdParts::minimumSizeHint() const {
@@ -921,7 +939,8 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
     d->buildCommandBar();
     d->buildNavPane();
 
-    new ResizeHook(this, [this] {
+    d->relayout = [this] {
+        d->hookNavModel();
         const int w = width(), h = height();
         d->row->setGeometry(0, 0, w, kAddressRowHeight);
         d->command->setGeometry(0, kAddressRowHeight, w, kCommandBarHeight);
@@ -933,7 +952,8 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
         if(d->navVisible) { d->nav->setFixedWidth(navW); d->nav->setGeometry(mirrored(this, 2, navW), top, navW, qMax(0, h - top)); }
         const int left = d->navVisible ? navW + 6 : 2;   // 160 at the measured 154 px pane
         d->view->setGeometry(mirrored(this, left, qMax(0, w - left)), top, qMax(0, w - left), qMax(0, h - top));
-    });
+    };
+    new ResizeHook(this, [this] { d->relayout(); });
 
     connect(d->view, &ExplorerFdView::itemActivated, this, [this](const QString& path, bool isDir) {
         Q_EMIT activated(path, isDir);
@@ -954,7 +974,7 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
             break;
         }
     });
-    const auto kick = [this] { d->updateEmpty(); d->tryPendingEdit(); };
+    const auto kick = [this] { d->updateEmpty(); d->tryPendingEdit(); d->hookNavModel(); };
     connect(d->proxy, &QAbstractItemModel::rowsInserted, this, kick);
     connect(d->proxy, &QAbstractItemModel::rowsRemoved, this, kick);
     connect(d->proxy, &QAbstractItemModel::modelReset, this, kick);

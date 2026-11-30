@@ -5,6 +5,7 @@
 #include "explorerfdparts.h"
 
 #include "explorerfdcore.h"
+#include "explorerstyle_nav.h"
 
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/pathbar.h>
@@ -25,6 +26,7 @@
 #include <QMenu>
 #include <QMimeData>
 #include <QPalette>
+#include <QStandardItemModel>
 #include <QTemporaryDir>
 #include <QToolButton>
 #include <QToolTip>
@@ -171,7 +173,9 @@ private Q_SLOTS:
         QCOMPARE(parts.pathBar()->size(), QSize(341, 34));                  // 341x34 at 704 px of client
         QCOMPARE(parts.searchBox()->size(), QSize(202, 34));                // the 204x36 control draws a 202x34 box, 1 px inside (see the pixel slot)
         QCOMPARE(parts.commandBar()->height(), 31);
-        QCOMPARE(parts.navPane()->width(), 154);
+        QTRY_VERIFY(parts.navTree() != nullptr);
+        // 154 is the measured width AND the minimum: a label that needs more (pt-BR "Área de Trabalho" pinned, a long bookmark) widens the pane
+        QTRY_COMPARE(parts.navPane()->width(), qMax(154, PCManFM::explorerNavWidthFor(parts.navTree())));
         QCOMPARE(parts.backButton()->width() + parts.forwardButton()->width() + parts.recentButton()->width(), 96);   // 96x32 group
         QCOMPARE(parts.upButton()->size(), QSize(36, 36));
         QCOMPARE(parts.organizeButton()->size(), QSize(95, 26));
@@ -179,9 +183,9 @@ private Q_SLOTS:
         QCOMPARE(parts.viewModeButton()->height(), 26);
         // the list starts under the command bar, 160 px from the left (frame x 161), and fills the rest
         const QPoint at = parts.view()->mapTo(&parts, QPoint(0, 0));
-        QCOMPARE(at.x(), 160);
+        QCOMPARE(at.x(), parts.navPane()->width() + 6);   // 160 at the measured 154 px pane
         QCOMPARE(at.y(), 55 + 31);
-        QCOMPARE(parts.view()->width(), 544);
+        QCOMPARE(parts.view()->width(), 704 - (parts.navPane()->width() + 6));   // 544 at the measured 154 px pane
         // the search box tells where it looks (the folder's name, as the Windows hint)
         QCOMPARE(parts.searchBox()->placeholderText(), u"Pesquisar em sub"_s);
     }
@@ -573,7 +577,9 @@ private Q_SLOTS:
         showAndActivate(parts);
         QTRY_VERIFY(parts.navTree() != nullptr);
         QTreeView* nav = parts.navTree();
-        QCOMPARE(parts.navPane()->width(), 154);
+        QTRY_VERIFY(parts.navTree() != nullptr);
+        // 154 is the measured width AND the minimum: a label that needs more (pt-BR "Área de Trabalho" pinned, a long bookmark) widens the pane
+        QTRY_COMPARE(parts.navPane()->width(), qMax(154, PCManFM::explorerNavWidthFor(parts.navTree())));
         QVERIFY(!nav->acceptDrops());
         QVERIFY(!nav->dragEnabled());
         QCOMPARE(nav->contextMenuPolicy(), Qt::PreventContextMenu);
@@ -593,6 +599,46 @@ private Q_SLOTS:
         QContextMenuEvent ev(QContextMenuEvent::Mouse, QPoint(20, 20), nav->viewport()->mapToGlobal(QPoint(20, 20)));
         QApplication::sendEvent(nav->viewport(), &ev);
         QVERIFY(QApplication::activePopupWidget() == nullptr);
+    }
+    // No label of the pane is cut: the delegate's tooltip appears only for an ELIDED label (the nav tree's own rule), so a help event over every
+    // row must show nothing. The pane widens for the longest label (pinned rows keep room for their pin, children for their indent), also with the
+    // Portuguese labels of the pt-BR source ("Área de Trabalho", "Este Computador") and with a long user bookmark name.
+    void noLabelOfTheNavigationPaneIsElided() {
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        QTRY_VERIFY(parts.navTree() != nullptr);
+        QTreeView* nav = parts.navTree();
+        auto* model = qobject_cast<QStandardItemModel*>(nav->model());
+        QVERIFY(model);
+        const auto cut = [&](const QString& why) {
+            QStringList cutRows;
+            std::function<void(const QModelIndex&)> walk = [&](const QModelIndex& p) {
+                for(int r = 0; r < model->rowCount(p); ++r) {
+                    const QModelIndex i = model->index(r, 0, p);
+                    nav->scrollTo(i);
+                    const QRect rc = nav->visualRect(i);
+                    if(rc.isValid() && !rc.isEmpty()) {
+                        QToolTip::hideText();
+                        QHelpEvent he(QEvent::ToolTip, rc.center(), nav->viewport()->mapToGlobal(rc.center()));
+                        QApplication::sendEvent(nav->viewport(), &he);
+                        if(QToolTip::isVisible() && QToolTip::text() == i.data(Qt::DisplayRole).toString()) cutRows << i.data(Qt::DisplayRole).toString();
+                        QToolTip::hideText();
+                    }
+                    walk(i);
+                }
+            };
+            walk(QModelIndex());
+            QVERIFY2(cutRows.isEmpty(), qPrintable(why + u": "_s + cutRows.join(u'|')));
+        };
+        nav->expandAll();
+        cut(u"the places of the pt-BR source"_s);
+        // a long label on a pinned row and on a child row
+        for(int r = 0; r < model->rowCount(); ++r)
+            if(model->item(r)->data(Qt::UserRole + 101).toBool()) { model->item(r)->setText(u"Uma pasta fixada de nome bastante longo"_s); break; }
+        parts.resize(704, 400);
+        QTest::qWait(50);
+        nav->expandAll();
+        cut(u"a long pinned label"_s);
     }
     void navigationPaneItemNavigatesTheList() {
         ExplorerFdParts parts;

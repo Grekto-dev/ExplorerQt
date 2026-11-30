@@ -1231,6 +1231,24 @@ void explorerNavRunCommand(QTreeView* tree, int cmd, const QModelIndex& node) {
     if(tree && tree->objectName() == QLatin1String("explorerNavTree")) static_cast<NavTree*>(tree)->runCommand(ExplorerNavMenu::Cmd(cmd), node);
 }
 
+int explorerNavWidthFor(QTreeView* tree) {
+    if(!tree || !tree->model()) return 0;
+    const QFontMetrics fm(tree->font());
+    int need = 0;
+    std::function<void(const QModelIndex&)> walk = [&](const QModelIndex& parent) {
+        QAbstractItemModel* m = tree->model();
+        for(int r = 0; r < m->rowCount(parent) && r < 200; ++r) {
+            const QModelIndex i = m->index(r, 0, parent);
+            const int off = parent.isValid() ? kExplorerNavChildIndent : 0;
+            const int row = kTextLeft + off + fm.horizontalAdvance(i.data(Qt::DisplayRole).toString()) + kLabelRightPad + (i.data(kPinnedKey).toBool() ? kPinWidth : 0) + 1;
+            need = qMax(need, row);
+            if(parent.isValid() || m->rowCount(i) > 0) walk(i);
+        }
+    };
+    walk(QModelIndex());
+    return need + 2 * tree->frameWidth() + (tree->verticalScrollBar() && tree->verticalScrollBar()->isVisible() ? tree->verticalScrollBar()->width() : 0);
+}
+
 QTreeView* explorerNavTree(Fm::SidePane* pane) {
     auto* t = navTreeOf(pane);
     return t && !t->isHidden() ? t : nullptr;
