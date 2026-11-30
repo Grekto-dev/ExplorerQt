@@ -85,6 +85,13 @@ add_test(NAME cli-boundary COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E en
     ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_cli.py)
 set_tests_properties(cli-boundary PROPERTIES TIMEOUT 60 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 
+# FD-5: the CLI dialog is a REAL window: opened in a private Xephyr (nested in the host display), driven by XTEST keys, exits 0 with the path / 1 on Esc.
+# Skips itself (77) without a host display (the nested Xephyr needs one) or without Xephyr / metacity / python-xlib.
+add_test(NAME fd-cli-xephyr COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E env
+    "EXPLORER_BINARY=$<TARGET_FILE:explorerqt>"
+    ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_fd_xephyr.py)
+set_tests_properties(fd-cli-xephyr PROPERTIES TIMEOUT 180 SKIP_RETURN_CODE 77 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
 add_executable(tst_about tst_about.cpp)
 target_include_directories(tst_about PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_compile_definitions(tst_about PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm"

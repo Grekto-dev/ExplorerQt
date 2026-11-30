@@ -15,7 +15,11 @@
 #include "explorermessagebox.h"
 #include "explorersafetext.h"
 
+#include <libfm-qt6/libfmqt.h>
+
 #include <QApplication>
+
+#include <memory>
 #include <QDir>
 #include <QFile>
 #include <QJsonArray>
@@ -563,6 +567,12 @@ int runFileDialogCli(int& argc, char** argv) {
         app.installTranslator(&translator);
     }
     installFdEnvironment();
+    // The parts of the dialog (Fm::FolderView / PathBar / places) need libfm-qt initialised in THIS process (the main window gets it from
+    // PCManFM::Application): its icon theme, MIME data, translator and the GIO glue. Created only when a real window will be shown.
+    std::unique_ptr<Fm::LibFmQt> libFmQt;
+    if(!runnerHook()) {
+        libFmQt = std::make_unique<Fm::LibFmQt>();
+    }
     Outcome o;
     if(runnerHook()) {
         o = runnerHook()(p.request);

@@ -226,20 +226,22 @@ class FileDialogCliInXephyr(unittest.TestCase):
         self.assertEqual(rc, 1, err)
         self.assertEqual(out, '')
 
-    def test_the_selection_of_the_list_is_returned_with_tab_and_arrows(self):
+    def test_the_selection_of_the_list_is_returned_with_shift_tab_and_type_ahead(self):
         proc = self.start('open', '--dir', self.dir)
         self.open_window(proc)
-        for _ in range(9):               # Nome, Tipo, Abrir, Cancelar, Subir, endereco, pesquisa, comandos, painel -> the list (see tst_filedialog tab order)
-            self.session.key('Tab')
-        time.sleep(0.3)
-        self.session.key('Down')         # the first rows are folders: move to a file by name
-        self.session.type('b')           # type-ahead: b.txt
+        self.session.key('Tab', shift=True)   # the focus starts in Nome; Shift+Tab goes back round to the LIST (measured order, tst_filedialog)
         time.sleep(0.4)
-        self.session.key('Return')
+        self.session.type('b')                # type-ahead: the first item that starts with "b" (b.txt)
+        time.sleep(0.5)
+        self.session.key('Return')            # Enter on a file in the list opens (returns) it
         rc, out, err = self.finish(proc)
         self.assertEqual(rc, 0, err)
         self.assertEqual(out, os.path.join(self.dir, 'b.txt') + '\n')
 
 
 if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    program = unittest.main(verbosity=2, exit=False)
+    res = program.result
+    if res.wasSuccessful() and res.testsRun and len(res.skipped) == res.testsRun:
+        sys.exit(SKIP)   # ctest SKIP_RETURN_CODE: no host display / no Xephyr
+    sys.exit(0 if res.wasSuccessful() else 1)
