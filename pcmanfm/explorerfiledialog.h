@@ -5,8 +5,13 @@
 // A plain QDialog dressed by ExplorerDialogSkin (property `explorerFileDialog`), never native. The call sites swap `QFileDialog::` for
 // `ExplorerFileDialog::` without touching the arguments.
 //
-// L0 SCAFFOLD: the API below is FROZEN (batch FD-2a fills explorerfiledialog.cpp). exec() returns Rejected, so every static returns the
-// "cancelled" value (QString() / empty list / QUrl()) until FD-2a lands.
+// FD-2a (this batch) fills explorerfiledialog.cpp: the window shell. The API below is the frozen one; the additions (marked "FD-2a") are only
+// new members, nothing of the frozen API changed.
+//
+// Window (measured on Windows 11, .state/p8/w31-ref): visible frame 706x473 (minimum 611x299, only the close button, 31 px title strip, shadow);
+// first position = the corner of the OWNER's visible frame + (8, 31) moved to fit the screen (no owner: centred on the screen of the pointer, an
+// unmeasured choice); size and position are remembered ONLY under an explicit key (setRememberKey, like SetClientGuid); the owner is blocked
+// but neither dimmed nor closed; Esc / the X / Alt+F4 reject; a 400 ms input shield swallows Enter / Space / shortcuts / presses right after the show.
 //
 // Test / CLI hook: setScriptForTesting(script) makes the statics run `script(dialog)` INSTEAD of exec(); the script drives the real dialog
 // (selectFile, accept(), reject(), ...). The statics read the result afterwards exactly as they would after exec().
@@ -19,6 +24,10 @@
 
 #include <functional>
 #include <memory>
+
+class ExplorerFdFooter;
+class ExplorerFdParts;
+namespace ExplorerFd { class Fs; }
 
 class ExplorerFileDialog : public QDialog {
     Q_OBJECT
@@ -89,7 +98,33 @@ public:
     // hook of the tests and of the CLI: while set, the statics call `script(dialog)` instead of exec(). An empty function clears it.
     static void setScriptForTesting(std::function<void(ExplorerFileDialog&)> script);
 
-    int exec() override;                             // L0: returns Rejected
+    int exec() override;
+
+    // ---- FD-2a additions ------------------------------------------------------------------------------------------------------------
+    static constexpr int kVisibleWidth = 706, kVisibleHeight = 473;          // measured visible frame of the common dialog (Windows 11)
+    static constexpr int kMinimumVisibleWidth = 611, kMinimumVisibleHeight = 299;
+    static constexpr int kDefaultInputShieldMs = 400;
+    static constexpr int kBandMinHeight = 81;                                // the footer band under the list (measured 82 px with the border)
+    // Size / position memory: ONLY under an explicit key (letters, digits and "-_.{}:", at most 80 characters; anything else = no memory),
+    // saved in ExplorerFd::environment().storageDir (empty = nothing is remembered). No key = the dialog opens at the default every time.
+    void setRememberKey(const QString& key);
+    QString rememberKey() const;
+    QSize visibleSize() const;                       // the Windows-style visible frame (without the shadow margin)
+    QRect visibleFrameGlobal() const;                // the same, in screen coordinates
+    ExplorerFdParts* parts() const;                  // the composed children (address bar + pane + list + command bar) and the footer
+    ExplorerFdFooter* footer() const;
+    void setFsForTesting(const ExplorerFd::Fs* fs);  // forwarded to the footer (the stat / list seam of the tests)
+    static void setInputShieldMsForTesting(int ms);
+    static int inputShieldMs();
+    bool inputShielded() const;                      // inside the first inputShieldMs() after a show
+    void accept() override;                          // what Enter / the accept button do: the footer resolves, asks, then the dialog finishes
+    void setVisible(bool visible) override;
+
+protected:
+    bool event(QEvent* event) override;
+    void showEvent(QShowEvent* event) override;
+    void hideEvent(QHideEvent* event) override;
+    void done(int result) override;
 
 Q_SIGNALS:
     void fileSelected(const QString& file);
@@ -100,5 +135,6 @@ Q_SIGNALS:
 
 private:
     class Private;
+    class Shield;
     std::unique_ptr<Private> d;
 };
