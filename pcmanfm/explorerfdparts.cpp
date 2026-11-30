@@ -35,6 +35,7 @@
 #include <QComboBox>
 #include <QContextMenuEvent>
 #include <QCoreApplication>
+#include <QDateTime>
 #include <QDir>
 #include <QDragEnterEvent>
 #include <QFileInfo>
@@ -358,7 +359,11 @@ void ExplorerFdView::dress() {
         // A bigger font makes the date / size texts wider than the measured columns: those two grow with the text (the name and the type are
         // elided in the middle with the full text as tooltip, as before).
         const QFontMetrics fm(tree->font());
-        const int dateW = qMax(kColDate, fm.horizontalAdvance(QStringLiteral("88/88/8888 88:88")) + 20);
+        // the widest the locale's own date text gets (a 12-hour locale adds "PM"): measured on two sample moments, the way the model formats them
+        int dateText = 0;
+        for(const QDateTime& when : {QDateTime(QDate(2028, 8, 28), QTime(8, 48)), QDateTime(QDate(2028, 12, 28), QTime(12, 48)), QDateTime(QDate(2028, 8, 28), QTime(20, 48))})
+            dateText = qMax(dateText, fm.horizontalAdvance(PCManFM::explorerDateText(qint64(when.toSecsSinceEpoch()))));
+        const int dateW = qMax(kColDate, dateText + 20);
         const int sizeW = qMax(kColSize, fm.horizontalAdvance(QStringLiteral("888,8 KB")) + 20);
         setCustomColumnWidths({kColName, dateW, kColType, sizeW, 0, 0, 0, 0});
     }

@@ -151,6 +151,7 @@ class TstFdLook : public QObject {
         QStringList problems;
         if(!showAndWait(d)) return {tag + u" not exposed"_s};
         QTest::qWait(60);
+        if(const QString shots = qEnvironmentVariable("FDLOOK_SHOTS"); !shots.isEmpty()) d->grab().save(shots + u"/"_s + QString(tag).replace(QLatin1Char(' '), QLatin1Char('_')).replace(QLatin1Char('%'), u"pc"_s) + u".png"_s);   // captures for the docs / the eye
         TextFit::Audit a(tag);
         a.run(d);
         for(const auto& i : a.issues()) problems << i.str();
@@ -208,6 +209,24 @@ private Q_SLOTS:
                     problems << problemsOf(d.get(), tag);
                 }
                 if(tr) QCoreApplication::removeTranslator(tr.get());
+            }
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
+
+    // a 12-hour locale writes "11/30/2026 1:21 PM": the date column grows with the text the model really produces, not with a fixed sample
+    void aTwelveHourLocaleGrowsTheDateColumn() {
+        const QLocale before = QLocale();
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        struct Restore { QLocale l; ~Restore() { QLocale::setDefault(l); } } restore{before};
+        QStringList problems;
+        QWidget owner;
+        owner.show();
+        for(bool dark : {true, false}) {
+            QApplication::setPalette(appPalette(dark));
+            for(const Mode& m : modes()) {
+                std::unique_ptr<ExplorerFileDialog> d(m.make(&owner));
+                problems << problemsOf(d.get(), u"%1 %2 en_US"_s.arg(m.name, dark ? u"dark"_s : u"light"_s));
             }
         }
         QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
