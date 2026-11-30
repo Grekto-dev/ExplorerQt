@@ -171,6 +171,69 @@ class ApplyTool(unittest.TestCase):
         self.run_tool()
         self.assertIn("status: partial", open(self.doc, encoding="utf-8").read())
 
+    # ---- batches (todo2.json + out2/ ...): a later wave adds its messages without dropping what the first one applied -----------------------------------------
+    TODO2 = [{"id": 4, "context": "Dialog", "source": "Salvar como", "en": "Save As", "numerus": False, "comment": None},
+             {"id": 5, "context": "Dialog", "source": "%1 já existe.", "en": "%1 already exists.", "numerus": False, "comment": None}]
+
+    def second_batch(self, data=None):
+        json.dump(self.TODO2, open(os.path.join(self.todo, "todo2.json"), "w"))
+        os.makedirs(os.path.join(self.todo, "out2"), exist_ok=True)
+        if data is not None:
+            json.dump(data, open(os.path.join(self.todo, "out2", "xx.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+    def test_a_second_batch_is_added_and_the_first_is_kept(self):
+        self.out("xx", self.GOOD_XX)
+        self.assertEqual(self.run_tool().returncode, 0)
+        first = self.read("xx")
+        self.second_batch({"4": "Speichern unter", "5": "%1 ist bereits vorhanden."})
+        r = self.run_tool("--langs", "xx")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertRegex([l for l in r.stdout.splitlines() if l.startswith("xx")][0], r"applied\s+6/6\s+missing\s+0")
+        m = self.messages("xx")
+        self.assertEqual(m[("Dialog", "Salvar como")], (None, None, "Speichern unter"))
+        self.assertEqual(m[("Dialog", "%1 já existe.")][2], "%1 ist bereits vorhanden.")
+        self.assertEqual(m[("Ctx", "Fechar &janela")][2], "Fenster &schließen")        # batch 1 untouched
+        self.assertTrue(set(first.splitlines()) <= set(self.read("xx").splitlines()))   # nothing the first batch wrote was lost
+        after = self.read("xx")
+        self.assertIn("+0 new, 0 replaced", self.run_tool("--langs", "xx").stdout)      # idempotent
+        self.assertEqual(self.read("xx"), after)
+
+    def test_a_language_that_has_not_delivered_the_new_batch_is_partial_and_keeps_its_ts(self):
+        self.out("xx", self.GOOD_XX)
+        self.out("yy", dict(self.GOOD_XX, **{"2": ["a %n", "b %n", "c %n"]}))
+        self.assertEqual(self.run_tool().returncode, 0)
+        before = self.read("xx")
+        self.second_batch({"4": "Speichern unter", "5": "%1 ist bereits vorhanden."})   # xx delivers batch 2, yy does not
+        r = self.run_tool()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        yy = [l for l in r.stdout.splitlines() if l.startswith("yy")][0]
+        self.assertRegex(yy, r"applied\s+4/6\s+missing\s+2")
+        doc = open(self.doc, encoding="utf-8").read()
+        self.assertIn("status: partial", doc)                       # honest: the new messages are not translated in yy yet
+        self.assertIn("languages still missing messages: 1 (2 messages", doc)
+        self.assertIn("translation batches: 2 (4, 2 messages)", doc)
+        self.assertRegex(doc, r"\| yy \|[^\n]*\| 4 \| 6 \| 67% \|")
+        self.assertNotIn("Speichern unter", self.read("yy"))        # nothing invented for yy: its .ts lacks the messages, the English catalogue answers
+        self.assertNotEqual(before, self.read("xx"))
+
+    def test_a_refused_second_batch_does_not_undo_or_block_the_first(self):
+        self.out("xx", self.GOOD_XX)
+        self.second_batch({"4": "Speichern unter", "5": "ist bereits vorhanden."})        # lost %1: the batch-2 file is refused
+        before_ids = set(self.messages("xx"))
+        r = self.run_tool("--langs", "xx")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("refused", r.stdout)
+        self.assertIn("todo2: 5:", r.stdout)                                               # the error names the batch
+        m = self.messages("xx")
+        self.assertEqual(m[("Ctx", "Fechar &janela")][2], "Fenster &schließen")           # batch 1 applied
+        self.assertNotIn(("Dialog", "Salvar como"), set(m) - before_ids)                   # nothing of the refused file
+
+    def test_ids_must_continue_across_batches(self):
+        json.dump([dict(self.TODO2[0], id=3)], open(os.path.join(self.todo, "todo2.json"), "w"))
+        r = self.run_tool("--check")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ids of a batch must continue", r.stdout + r.stderr)
+
     # ---- honesty: what the translator kept in English is not a translation ------------------------------------------------------------------------------
     def test_kept_in_english_makes_a_language_partial_and_is_not_written(self):
         data = dict(self.GOOD_XX, **{"0": "Open '%1'", "1": "Close &window"})       # 2 of 4 equal the English source (50%)

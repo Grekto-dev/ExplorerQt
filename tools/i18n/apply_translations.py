@@ -4,15 +4,19 @@
 
 Inputs (a "todo directory", default <repo>/.state/i18n-todo, also found through the git common dir of a worktree, or --todo-dir / $I18N_TODO_DIR):
   todo.json           [{id, context, source, en, numerus, comment}]  the Portuguese-source messages that need a translation
+  todo2.json, todo3.json ...  further BATCHES (a later wave: only the NEW messages, ids that continue the previous batch). Every batch N has its own
+                      out directory (todo.json -> out/, todoN.json -> outN/); the tool reads all of them, so adding a batch never drops what the earlier
+                      ones already applied. A language that has not delivered a batch yet only shows "missing" for that batch's messages (they stay
+                      untranslated in its .ts: the English catalogue answers) and the doc says "status: partial" until every batch is in.
   nplurals.json       {lang: number of plural forms}
   langs.json          the languages that must be delivered (53)
   out/<lang>.json     {"<id>": "text" | ["form", ...]}  written by the translators (may be partial or absent)
-  out/<lang>.meta.json  {"confidence": "...", "notes": "..."}  (optional)
+  out/<lang>.meta.json  {"confidence": "...", "notes": "..."}  (optional; the first batch that has one wins)
 
 For each language the tool
-  * validates the JSON (every id exists, strings are non-empty, same %1/%n placeholders, same HTML tags, same number of newlines, exact number of
-    plural forms, no control characters). A file with ANY invalid entry is REFUSED as a whole: nothing of it is written (--skip-invalid applies the valid
-    entries instead);
+  * validates the JSON of each batch (every id exists in THAT batch, strings are non-empty, same %1/%n placeholders, same HTML tags, same number of
+    newlines, exact number of plural forms, no control characters). A file with ANY invalid entry is REFUSED as a whole: nothing of it is written
+    (--skip-invalid applies the valid entries instead); the other batches of the language are still applied;
   * matches each entry by (context, source[, comment]) in the .ts. Messages the .ts lacks are added (lupdate style, no <location>); a message the .ts has
     gets its <translation> replaced by the final text (no type="unfinished"; numerus messages get exactly nplurals forms);
   * is idempotent (the second run changes nothing) and safe with partial languages: missing ids are only reported.
@@ -86,11 +90,32 @@ def find_todo_dir(explicit=None):
     return None
 
 
-def load_inputs(todo_dir):
+def find_batches(todo_dir, out_dir=None):
+    """-> [{"name", "todo": [...], "out_dir"}]: todo.json (out/), then todo2.json (out2/), todo3.json (out3/)... in numeric order.
+    --out-dir replaces the directory of the FIRST batch only."""
+    found = []
+    for name in os.listdir(todo_dir):
+        m = re.fullmatch(r"todo(\d*)\.json", name)
+        if m:
+            found.append((int(m.group(1) or 1), name, m.group(1)))
+    found.sort()
+    batches, seen = [], {}
+    for n, name, suffix in found:
+        todo = json.load(open(os.path.join(todo_dir, name), encoding="utf-8"))
+        for x in todo:
+            if x["id"] in seen:
+                raise SystemExit("id %s is in %s and in %s: the ids of a batch must continue the previous one" % (x["id"], seen[x["id"]], name))
+            seen[x["id"]] = name
+        od = out_dir if (out_dir and not batches) else os.path.join(todo_dir, "out" + suffix)
+        batches.append({"name": name[:-5], "todo": todo, "out_dir": od})
+    return batches
+
+
+def load_inputs(todo_dir, out_dir=None):
     def j(name, default=None):
         p = os.path.join(todo_dir, name)
         return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
-    return j("todo.json"), j("nplurals.json", {}), j("langs.json", [])
+    return find_batches(todo_dir, out_dir), j("nplurals.json", {}), j("langs.json", [])
 
 
 def nplurals_of(npl, lang):
@@ -219,31 +244,48 @@ def is_kept_in_english(item, value):
     return value == src
 
 
-def process_language(lang, todo, npl, out_dir, ts_dir, write, skip_invalid):
-    rep = {"lang": lang, "status": "absent", "applied": 0, "missing": len(todo), "errors": [], "added": 0, "replaced": 0, "confidence": None, "notes": "", "kind": "-", "kept_english": 0}
-    jpath = os.path.join(out_dir, lang + ".json")
-    mpath = os.path.join(out_dir, lang + ".meta.json")
-    if os.path.exists(mpath):
+def process_language(lang, batches, npl, ts_dir, write, skip_invalid):
+    total = sum(len(b["todo"]) for b in batches)
+    rep = {"lang": lang, "status": "absent", "applied": 0, "missing": total, "errors": [], "added": 0, "replaced": 0, "confidence": None, "notes": "", "kind": "-",
+           "kept_english": 0, "per_batch": []}
+    many = len(batches) > 1
+    pairs, refused, present, n_valid = [], False, False, 0
+    for b in batches:
+        mpath = os.path.join(b["out_dir"], lang + ".meta.json")
+        if os.path.exists(mpath) and rep["confidence"] is None and not rep["notes"]:
+            try:
+                meta = json.load(open(mpath, encoding="utf-8"))
+                rep["confidence"] = str(meta.get("confidence", "")) or None
+                rep["notes"] = str(meta.get("notes", ""))
+            except (OSError, ValueError):
+                rep["errors"].append("%s: meta.json unreadable" % b["name"])
+        jpath = os.path.join(b["out_dir"], lang + ".json")
+        if not os.path.exists(jpath):
+            rep["per_batch"].append(0)
+            continue
+        present = True
+        prefix = ("%s: " % b["name"]) if many else ""
         try:
-            meta = json.load(open(mpath, encoding="utf-8"))
-            rep["confidence"] = str(meta.get("confidence", "")) or None
-            rep["notes"] = str(meta.get("notes", ""))
-        except (OSError, ValueError):
-            rep["errors"].append("meta.json unreadable")
-    if not os.path.exists(jpath):
+            data = json.load(open(jpath, encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            rep["errors"].append(prefix + "JSON unreadable: %s" % e)
+            refused = True
+            rep["per_batch"].append(0)
+            continue
+        valid, errors = validate(lang, data, b["todo"], npl)
+        rep["errors"].extend(prefix + e for e in errors)
+        if errors and not skip_invalid:
+            refused = True
+            rep["per_batch"].append(0)
+            continue
+        by_id = {str(x["id"]): x for x in b["todo"]}
+        pairs.extend((by_id[k], v) for k, v in valid.items())
+        n_valid += len(valid)
+        rep["per_batch"].append(len(valid))
+    if not present:
         return rep
-    try:
-        data = json.load(open(jpath, encoding="utf-8"))
-    except (OSError, ValueError) as e:
-        rep.update(status="refused", errors=["JSON unreadable: %s" % e])
-        return rep
-    valid, errors = validate(lang, data, todo, npl)
-    rep["errors"] = errors
-    if errors and not skip_invalid:
+    if refused:
         rep["status"] = "refused"
-        return rep
-    by_id = {str(x["id"]): x for x in todo}
-    pairs = [(by_id[k], v) for k, v in valid.items()]
     kept = [(x, v) for x, v in pairs if is_kept_in_english(x, v)]
     ratio = len(kept) / len(pairs) if pairs else 0.0
     rep["kept_english"] = len(kept)
@@ -259,16 +301,20 @@ def process_language(lang, todo, npl, out_dir, ts_dir, write, skip_invalid):
         return rep
     text = open(ts, encoding="utf-8").read()
     new, added, replaced = apply_to_text(text, pairs)
-    rep.update(status="applied" if pairs else "untranslated", applied=len(pairs), missing=len(todo) - len(valid), added=added, replaced=replaced)
+    rep.update(applied=len(pairs), missing=total - n_valid, added=added, replaced=replaced)
+    if not refused:
+        rep["status"] = "applied" if pairs else "untranslated"
     if write and new != text:
         with open(ts, "w", encoding="utf-8", newline="") as f:
             f.write(new)
     return rep
 
 
-def render_doc(reports, langs, todo_n, npl):
-    ok = [r for r in reports if r["status"] in ("applied", "untranslated") and r["missing"] == 0 and not r["errors"] and r["kind"] != "-"]
-    complete = len(langs) > 0 and len(ok) == len(langs)
+def render_doc(reports, langs, todo_n, npl, batches=None):
+    # "processed" = a delivery was read and applied without refusal; "complete" also needs every message of every batch delivered by every language.
+    ok = [r for r in reports if r["status"] in ("applied", "untranslated") and not r["errors"] and r["kind"] != "-"]
+    behind = [r for r in reports if r["missing"] > 0 and r["kind"] != "none"]   # a language nobody translated (kind none) has nothing to deliver
+    complete = len(langs) > 0 and len(ok) == len(langs) and not behind
     count = lambda kind: sum(1 for r in ok if r["kind"] == kind)
     lines = [
         "<!-- Generated by tools/i18n/apply_translations.py. Do not edit by hand: re-run the tool. -->",
@@ -278,6 +324,12 @@ def render_doc(reports, langs, todo_n, npl):
         "languages processed: %d/%d" % (len(ok), len(langs)),
         "languages translated in full: %d, partially: %d, not translated: %d" % (count("full"), count("partial"), count("none")),
         "messages per language: %d" % todo_n,
+    ]
+    if batches and len(batches) > 1:
+        lines.append("translation batches: %d (%s messages)" % (len(batches), ", ".join(str(len(b["todo"])) for b in batches)))
+    if behind:
+        lines.append("languages still missing messages: %d (%d messages without a translation yet; they show English)" % (len(behind), sum(r["missing"] for r in behind)))
+    lines += [
         "",
         "English is the default language; the user changes it in Preferences > Language (see docs/fidelity/i18n-l7.md).",
         "English, English (UK) and Portuguese (Brazil) are maintained by hand. All other translations were **generated by an AI model and have not been",
@@ -319,14 +371,17 @@ def main(argv=None):
     if not todo_dir:
         print("todo directory not found (--todo-dir or $I18N_TODO_DIR)", file=sys.stderr)
         return 2
-    out_dir = a.out_dir or os.path.join(todo_dir, "out")
-    todo, npl, all_langs = load_inputs(todo_dir)
+    batches, npl, all_langs = load_inputs(todo_dir, a.out_dir)
+    if not batches:
+        print("no todo.json in %s" % todo_dir, file=sys.stderr)
+        return 2
+    todo_n = sum(len(b["todo"]) for b in batches)
     langs = a.langs if a.langs else all_langs
-    reports = [process_language(l, todo, npl, out_dir, a.ts_dir, not a.check, a.skip_invalid) for l in langs]
+    reports = [process_language(l, batches, npl, a.ts_dir, not a.check, a.skip_invalid) for l in langs]
     refused = 0
     for r in reports:
         print("%-6s %-12s %-7s applied %4d/%d  missing %4d  kept-in-English %4d  (+%d new, %d replaced)  confidence %s" % (
-            r["lang"], r["status"], r["kind"], r["applied"], len(todo), r["missing"], r["kept_english"], r["added"], r["replaced"], r["confidence"] or "-"))
+            r["lang"], r["status"], r["kind"], r["applied"], todo_n, r["missing"], r["kept_english"], r["added"], r["replaced"], r["confidence"] or "-"))
         for e in r["errors"][:8]:
             print("        ! " + e)
         if len(r["errors"]) > 8:
@@ -334,7 +389,7 @@ def main(argv=None):
         refused += r["status"] == "refused"
     if not a.check and not a.langs:
         os.makedirs(os.path.dirname(a.doc), exist_ok=True)
-        doc = render_doc(reports, all_langs, len(todo), npl)
+        doc = render_doc(reports, all_langs, todo_n, npl, batches)
         if not os.path.exists(a.doc) or open(a.doc, encoding="utf-8").read() != doc:
             open(a.doc, "w", encoding="utf-8").write(doc)
         print("%s: %s" % (a.doc, doc.split("status: ")[1].split("\n")[0]))
