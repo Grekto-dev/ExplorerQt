@@ -64,8 +64,8 @@ sem segredos além do `GITHUB_TOKEN`, ações fixadas por SHA (checkout v7.0.1, 
 1. confere que a tag é `v<EXPLORERQT_VERSION>` (`CMakeLists.txt`); 2. dependências via `apt` (ação composta `.github/actions/setup-build`, que o `ci.yml` também usa);
 3. `scripts/ci/setup-deps.sh`: Qt 6.8.3 por `aqtinstall==3.3.0` (requisitos com **hash**, cache do `.deps/Qt`), lxqt-build-tools/menu-data e libfm-qt nos commits exatos (conferidos), `.deps/env.sh` de CI;
 4. **assets com verificação de hash:** `fetch_fluent_icons.py --check`/`fetch_selawik.py --check` e depois **baixa de novo** dos commits fixados (hash por arquivo) e exige `git diff --exit-code` (o que está no repositório = o que o upstream serve);
-5. `scripts/build.sh Release --targets "explorerqt <testes>"` (libfm-qt fixada + patches e o app); 6. **smoke** offscreen (`--version` e 15 s de execução numa sessão D-Bus própria);
-7. **CTest** do subconjunto (`CTEST_SUBSET`: 29 testes de GUI offscreen + 9 de contrato + `private-libfm-*`); 8. prefixo + `.deb`; 9. `verify-deb.sh --xserver Xvfb`, **instala o `.deb` de verdade** (`apt-get install ./…deb`), `explorerqt --version`;
+5. `scripts/build.sh Release` (libfm-qt fixada + patches e o app + todos os testes que existem sem ganchos; `--targets` seria parcial e quebra `i18n-catalogues`, que instala a árvore); 6. **smoke** offscreen (`--version` e 15 s de execução numa sessão D-Bus própria);
+7. **CTest** do subconjunto (`CTEST_SUBSET`: 28 testes de GUI offscreen + 10 de contrato + `private-libfm-*`; `explorer-properties` só existe com ganchos); 8. prefixo + `.deb`; 9. `verify-deb.sh --xserver Xvfb`, **instala o `.deb` de verdade** (`apt-get install ./…deb`), `explorerqt --version`;
 10. tarball do código (`git archive`), `SHA256SUMS`, artefato do workflow, e `gh release create`/`upload --clobber` (notas de `docs/RELEASE_NOTES_<versão>.md` se existir, senão geradas; versões com `-` são *pre-release*).
 
 `ci.yml`: a cada push/PR, build **Debug** só do app e de 8 alvos de teste rápidos, mais os testes de contrato (sem `user-packaging-contract`, que precisa do prefixo completo).

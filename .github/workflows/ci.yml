@@ -39,7 +39,7 @@ jobs:
           EXPLORERQT_JOBS: '4'
         run: |
           scripts/build.sh Debug --no-heavy-tests \
-            --targets "explorerqt tst_libfmdata tst_legacymigration tst_about tst_i18n tst_cosmdates tst_themepref tst_menuconfig"
+            --targets "explorerqt tst_libfmdata tst_legacymigration tst_about tst_cosmdates tst_themepref tst_menuconfig"
 
       - name: Quick tests (offscreen)
         run: |
@@ -52,4 +52,4 @@ jobs:
           cd .state/build
           env HOME="$home" XDG_CONFIG_HOME="$home/c" XDG_CACHE_HOME="$home/k" XDG_DATA_HOME="$home/d" TMPDIR="$home" \
             dbus-run-session -- ctest --output-on-failure --timeout 300 --no-tests=error -R \
-            '^(libfm-data-dir|legacy-migration|explorer-about|i18n-catalogues|cosm-dates|explorer-theme-pref|menu-config-model|packaging-contract|isolation-contract|naming-contract|no-other-fm-names|license-headers|selawik-manifest|fluent-icons-contract|windows-icons-contract|overlay-path-safety|private-libfm-.*)$'
+            '^(libfm-data-dir|legacy-migration|explorer-about|cosm-dates|explorer-theme-pref|menu-config-model|packaging-contract|isolation-contract|naming-contract|no-other-fm-names|license-headers|selawik-manifest|fluent-icons-contract|windows-icons-contract|overlay-path-safety|private-libfm-.*)$'
