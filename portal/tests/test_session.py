@@ -635,6 +635,15 @@ class IdleTests(Base):
         self.assertEqual(self.ok_call().response, 0)          # activated again
         self.assertNotEqual(sb.name_pid(BUS_NAME), pid1)
 
+    def test_backend_leaves_when_the_session_bus_goes_away(self):
+        sb = self.new(backend=None)
+        self.assertEqual(self.ok_call().response, 0)       # activated by the bus
+        pid = sb.name_pid(BUS_NAME)
+        self.assertTrue(pid)
+        sb.bus.terminate()
+        sb.bus.wait(5)
+        self.assertTrue(wait_dead(pid, 4), 'an orphaned backend would stay forever after the session ends')
+
     def test_a_pending_dialog_keeps_the_backend_alive(self):
         sb = self.new(backend=None, dialog='slow:2.5', service_env={'EXPLORERQT_PORTAL_IDLE_MS': '700'})
         c = self.ok_call()

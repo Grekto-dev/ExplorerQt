@@ -119,6 +119,9 @@ public:
     // the environment the dialog gets (display variables resolved: own environment, systemctl --user, the gtk backend's); `ok` false = none found
     QProcessEnvironment dialogEnvironment(bool* hasDisplay);
 
+public Q_SLOTS:
+    void onBusGone();   // the session bus went away: nothing left to serve (and nobody would reap us)
+
 private:
     friend class PortalRequest;
     void requestDone(PortalRequest* r);

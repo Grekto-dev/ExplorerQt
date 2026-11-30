@@ -1,4 +1,6 @@
 #!/usr/bin/python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 """Backend FAKE de org.freedesktop.impl.portal.FileChooser (SPIKE w31, sem UI).
 
 Uso (sempre numa sessão D-Bus PRIVADA, ver run-spike.sh):

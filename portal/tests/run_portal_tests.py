@@ -34,6 +34,10 @@ def main():
                 subprocess.run(['chmod', '-R', 'u+rwX', root])
                 shutil.rmtree(root, ignore_errors=True)
     root = os.environ['PORTAL_TEST_ROOT']
+    # the test process itself (Gio.File, the Gio client) must never see the real session: its own connections are explicit
+    os.environ['DBUS_SESSION_BUS_ADDRESS'] = 'unix:path=' + os.path.join(root, 'no-session-bus')
+    os.environ['DBUS_SYSTEM_BUS_ADDRESS'] = 'unix:path=' + os.path.join(root, 'no-system-bus')
+    os.environ['GIO_USE_VFS'] = 'local'
     xdp = os.path.join(root, 'xdp')
     os.makedirs(os.path.join(xdp, 'portals'))
     r = subprocess.run(['mount', '--bind', xdp, '/usr/share/xdg-desktop-portal'], capture_output=True, text=True)

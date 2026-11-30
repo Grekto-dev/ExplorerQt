@@ -443,9 +443,18 @@ bool PortalService::start()
         logEvent("error", QStringLiteral("bus name taken"));
         return false;
     }
+    // the bus connection closed (session ended, bus restarted): leave, a new bus activates a new backend
+    bus.connect(QString(), QStringLiteral("/org/freedesktop/DBus/Local"), QStringLiteral("org.freedesktop.DBus.Local"), QStringLiteral("Disconnected"),
+                this, SLOT(onBusGone()));
     m_registered = true;
     scheduleIdle();
     return true;
+}
+
+void PortalService::onBusGone()
+{
+    logEvent("bus-gone");
+    QCoreApplication::quit();
 }
 
 void PortalService::scheduleIdle()

@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
 # portal-optin.sh — PROTÓTIPO (spike w31) do instalador opt-in do backend de portal FileChooser do ExplorerQt.
 # Só escreve sob $XDG_DATA_HOME / $XDG_CONFIG_HOME (nunca /usr, nunca root). Não toca no systemd a menos que
 # PORTAL_OPTIN_SYSTEMCTL=1. Use num ambiente privado para testar (ver session.sh).

@@ -44,6 +44,15 @@ def add_docs(prefix: Path):
             (dest / name).write_text(f'text of {name}\n')
 
 
+def add_portal(prefix: Path):
+    """What make-portable-prefix.sh puts in a prefix for the FileChooser portal backend: the binary and the two data templates."""
+    (prefix / 'libexec').mkdir(exist_ok=True)
+    shutil.copy2('/usr/bin/ls', prefix / 'libexec/explorerqt-portal')
+    (prefix / 'share/explorerqt/portal').mkdir(parents=True, exist_ok=True)
+    for name in ('explorerqt.portal', 'org.freedesktop.impl.portal.desktop.explorerqt.service.in'):
+        shutil.copy2(ROOT / 'packaging/portal' / name, prefix / 'share/explorerqt/portal' / name)
+
+
 def fake_prefix(base: Path) -> Path:
     prefix = base / 'opt dir ção' / 'explorerqt'
     (prefix / 'bin').mkdir(parents=True)
@@ -1082,13 +1091,15 @@ class DebPackage(unittest.TestCase):
                'libpng16-16t64', 'zlib1g', 'libgtk-3-0t64', 'gvfs', 'libopengl0', 'libgssapi-krb5-2',
                'libjpeg-turbo8'}
 
-    def build(self, tmp, with_docs=True, extra=None, icu_text=None, fluent_text=None, *, version=None):
+    def build(self, tmp, with_docs=True, extra=None, icu_text=None, fluent_text=None, *, version=None, with_portal=True):
         prefix = fake_prefix(Path(tmp))
         (prefix / 'lib').mkdir()
         (prefix / 'lib/libmenu-cache.so.3').write_text('bundled copy hardcodes /usr/lib/menu-cache')
         (prefix / 'lib/libQt6Core.so.6').write_text('qt')
         (prefix / 'libexec').mkdir()
         shutil.copy2('/usr/bin/ls', prefix / 'libexec/explorerqt')
+        if with_portal:
+            add_portal(prefix)
         for rel in (extra or []):
             shutil.copy2(rel, prefix / 'lib' / Path(rel).name)
         if with_docs:
@@ -1111,6 +1122,48 @@ class DebPackage(unittest.TestCase):
 
     def control(self, deb):
         return subprocess.run(['dpkg-deb', '-f', str(deb)], text=True, capture_output=True).stdout
+
+    def test_portal_backend_files_are_inert_data_in_usr_share_and_the_binary_in_opt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res, out = self.build(tmp)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            deb = self.deb(out)
+            listing = subprocess.run(['dpkg-deb', '-c', str(deb)], text=True, capture_output=True).stdout
+            self.assertIn('./opt/explorerqt/libexec/explorerqt-portal', listing)
+            self.assertIn('./usr/share/xdg-desktop-portal/portals/explorerqt.portal', listing)
+            self.assertIn('./usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service', listing)
+            ex = Path(tmp) / 'ex'
+            subprocess.run(['dpkg-deb', '-x', str(deb), str(ex)], check=True)
+            service = (ex / 'usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service').read_text()
+            self.assertIn('Exec=/opt/explorerqt/libexec/explorerqt-portal --backend\n', service)
+            self.assertNotIn('@', service)
+            self.assertEqual((ex / 'usr/share/xdg-desktop-portal/portals/explorerqt.portal').read_text(),
+                             (ROOT / 'packaging/portal/explorerqt.portal').read_text())
+            # inert: nothing that makes the portal choose it, no maintainer script, nothing in /etc, the template/script are not duplicated
+            names = [str(p.relative_to(ex)) for p in ex.rglob('*') if p.is_file() or p.is_symlink()]
+            self.assertEqual([n for n in names if n.endswith('portals.conf') or n.startswith('etc/')], [])
+            self.assertFalse((ex / 'opt/explorerqt/share/explorerqt/portal').exists())
+            ctl = Path(tmp) / 'ctl'
+            subprocess.run(['dpkg-deb', '-e', str(deb), str(ctl)], check=True)
+            self.assertEqual(sorted(p.name for p in ctl.iterdir() if p.name in ('preinst', 'postinst', 'prerm', 'postrm')), [])
+            self.assertIn('usr/share/xdg-desktop-portal/portals/explorerqt.portal', (ctl / 'md5sums').read_text())
+
+    def test_a_prefix_without_the_portal_backend_is_refused_with_a_clear_message(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res, out = self.build(tmp, with_portal=False)
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn('explorerqt-portal', res.stderr)
+            self.assertEqual(list(out.glob('*.deb')) if out.exists() else [], [])
+
+    def test_a_prefix_with_the_binary_but_without_the_data_templates_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res, out = self.build(tmp, with_portal=False)
+            prefix = Path(tmp) / 'opt dir ção' / 'explorerqt'
+            shutil.copy2('/usr/bin/ls', prefix / 'libexec/explorerqt-portal')
+            res = subprocess.run(['bash', str(ROOT / 'scripts/make-deb.sh'), '--prefix', str(prefix), '--out', str(out)],
+                                 env=dict(CLEAN_ENV, HOME=tmp, TMPDIR=tmp), text=True, capture_output=True)
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn('share/explorerqt/portal', res.stderr)
 
     def test_package_identity_and_explicit_preview_version(self):
         fork = fork_version()

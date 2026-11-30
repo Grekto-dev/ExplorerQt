@@ -21,12 +21,10 @@ endif()
 set_target_properties(explorerqt-portal PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 # next to the app: <prefix>/libexec/explorerqt-portal in the package (scripts/portable_prefix.py puts it there); plain `install` uses libexec/
 install(TARGETS explorerqt-portal RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
-install(FILES "${PROJECT_SOURCE_DIR}/packaging/portal/explorerqt.portal"
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/explorerqt/portal")
 
 if(BUILD_TESTING)
     # The same sources WITHOUT the hooks: the tests prove it ignores every EXPLORERQT_PORTAL_* switch (a distributed binary is this one).
-    add_executable(explorerqt-portal-nohooks EXCLUDE_FROM_ALL ${_portal_sources})
+    add_executable(explorerqt-portal-nohooks ${_portal_sources})
     target_link_libraries(explorerqt-portal-nohooks PRIVATE Qt6::Core Qt6::DBus)
     target_compile_definitions(explorerqt-portal-nohooks PRIVATE EXPLORERQT_VERSION="${EXPLORERQT_VERSION}")
     target_include_directories(explorerqt-portal-nohooks PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

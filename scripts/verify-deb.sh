@@ -31,7 +31,8 @@ printf '== dpkg-deb -c (top level)\n'; dpkg-deb -c "$deb" | awk '{print $6}' | c
 for f in usr/bin/explorerqt usr/share/applications/explorerqt.desktop usr/share/icons/hicolor/scalable/apps/explorerqt.svg \
          usr/share/man/man1/explorerqt.1.gz usr/share/doc/explorerqt/copyright usr/share/doc/explorerqt/LICENSE.Fluent-MIT \
          usr/share/doc/explorerqt/LICENSE.Selawik-OFL usr/share/doc/explorerqt/LICENSE.Qt-LGPL-3.0 usr/share/doc/explorerqt/THIRD_PARTY_NOTICES.md \
-         opt/explorerqt/bin/explorerqt opt/explorerqt/libexec/explorerqt; do
+         opt/explorerqt/bin/explorerqt opt/explorerqt/libexec/explorerqt opt/explorerqt/libexec/explorerqt-portal \
+         usr/share/xdg-desktop-portal/portals/explorerqt.portal usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service; do
     [[ -e "$ex/$f" || -L "$ex/$f" ]] && ok "has $f" || bad "lacks $f"
 done
 compgen -G "$ex/opt/explorerqt/lib/libfm-qt6.so.*" >/dev/null && ok "private libfm-qt6 in /opt/explorerqt/lib (RPATH, not in the ldconfig path)" || bad "no private libfm-qt6"
@@ -41,12 +42,26 @@ if find "$ex" -iname '*.ico' -o -iname 'segoe*' -o -iname '*.fon' -o -iname 'seg
 if find "$ex" -type f \( -iname '*.ttf' -o -iname '*.otf' \) | grep -viq 'selawik\|selaw'; then bad "unexpected font file"; else ok "only the Selawik fonts (SIL OFL) are in the package, as a Qt resource inside the binary"; fi
 if grep -rIl -i 'HaydenReeve' "$ex" 2>/dev/null | grep -v 'THIRD_PARTY_NOTICES\|/doc/\|/icon-themes' | grep -q .; then bad "Hayden icon package referenced outside the notices"; else ok "no Hayden icon files shipped (only the manifest of hashes in the binary)"; fi
 [[ -z "$(dpkg-deb -e "$deb" "$work/ctl" && ls "$work/ctl" | grep -E '^(preinst|postinst|prerm|postrm)$' || true)" ]] && ok "no maintainer scripts" || bad "maintainer scripts present"
+# FileChooser portal backend: two INERT data files, nothing that would switch it on by itself
+portal_f="$ex/usr/share/xdg-desktop-portal/portals/explorerqt.portal"; service_f="$ex/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"
+if [[ -f "$portal_f" && -f "$service_f" ]]; then
+    grep -qx 'DBusName=org.freedesktop.impl.portal.desktop.explorerqt' "$portal_f" && grep -qx 'Interfaces=org.freedesktop.impl.portal.FileChooser;' "$portal_f" \
+        && ok "explorerqt.portal declares only the FileChooser interface" || bad "explorerqt.portal content"
+    grep -qx 'UseIn=x-explorerqt-optin' "$portal_f" && ok "explorerqt.portal: UseIn is no real desktop (never chosen by the old UseIn mechanism)" || bad "explorerqt.portal UseIn"
+    grep -qx 'Exec=/opt/explorerqt/libexec/explorerqt-portal --backend' "$service_f" && ok ".service Exec is the absolute /opt/explorerqt/libexec/explorerqt-portal --backend" || bad ".service Exec"
+    ! grep -q 'SystemdService' "$service_f" && ok ".service has no SystemdService (no unit is installed)" || bad ".service names a systemd unit"
+fi
+if find "$ex" \( -name '*portals.conf' -o -path "$ex/etc/*" -o -path "$ex/lib/systemd/*" -o -path "$ex/usr/lib/systemd/*" \) | grep -q .; then
+    bad "the package ships a portals.conf, something under /etc or a systemd unit: the portal opt-in must stay on the user's side"
+else ok "no portals.conf, no /etc, no systemd unit in the package (the opt-in is the user's own ~/.config/xdg-desktop-portal/portals.conf)"; fi
+stray="$(cd "$ex" && find . \( -type f -o -type l \) | grep -vE '^\./(opt/explorerqt/|usr/share/doc/explorerqt/)|^\./(usr/bin/explorerqt|usr/share/(applications/explorerqt\.desktop|icons/hicolor/scalable/apps/explorerqt\.svg|man/man1/explorerqt\.1\.gz|xdg-desktop-portal/portals/explorerqt\.portal|dbus-1/services/org\.freedesktop\.impl\.portal\.desktop\.explorerqt\.service))$' || true)"
+[[ -z "$stray" ]] && ok "every file of the package is in an expected place" || { printf '   %s\n' $stray; bad "unexpected files in the package (see above)"; }
 # host / worktree paths in text files and ELFs
 if grep -rIlE '/home/[a-z]|\.state/worktrees|/\.deps/' "$ex" 2>/dev/null | grep -v '/doc/' | head -3 | grep -q .; then
     bad "host path in a text file: $(grep -rIlE '/home/[a-z]|\.state/worktrees|/\.deps/' "$ex" | grep -v '/doc/' | head -3 | tr '\n' ' ')"; else ok "no host path in text files"; fi
 export VERIFY_DEB_REPO="$repo"
 pyres=0
-for elf in "$ex/opt/explorerqt/libexec/explorerqt" "$ex"/opt/explorerqt/lib/libfm-qt6.so.*.*; do
+for elf in "$ex/opt/explorerqt/libexec/explorerqt" "$ex/opt/explorerqt/libexec/explorerqt-portal" "$ex"/opt/explorerqt/lib/libfm-qt6.so.*.*; do
     /usr/bin/python3 - "$elf" "$ex/opt/explorerqt" <<'PY' || pyres=1
 import os, runpy, sys
 chk = runpy.run_path(os.environ['VERIFY_DEB_REPO'] + '/scripts/fidelity/check-private-libfm-runtime.py')
@@ -57,7 +72,7 @@ if found:
     print('embedded host paths in', os.path.basename(sys.argv[1]), found[:3]); sys.exit(1)
 PY
 done
-((pyres)) && bad "host paths embedded in an ELF (see above)" || ok "no host/worktree path embedded in libexec/explorerqt and libfm-qt6 (check-private-libfm-runtime)"
+((pyres)) && bad "host paths embedded in an ELF (see above)" || ok "no host/worktree path embedded in libexec/explorerqt, libexec/explorerqt-portal and libfm-qt6 (check-private-libfm-runtime)"
 # RPATH relative only
 rp_bad=0
 while IFS= read -r -d '' f; do
@@ -65,12 +80,12 @@ while IFS= read -r -d '' f; do
         r="$(readelf -d "$f" 2>/dev/null | sed -n 's/.*\(RPATH\|RUNPATH\).*\[\(.*\)\]/\2/p')"
         [[ -z "$r" || "$r" == \$ORIGIN* ]] || { printf '   %s: %s\n' "${f#$ex/}" "$r"; rp_bad=1; }
     fi
-done < <(find "$ex/opt/explorerqt" -type f \( -name '*.so*' -o -path '*/libexec/explorerqt' \) -print0)
+done < <(find "$ex/opt/explorerqt" -type f \( -name '*.so*' -o -path '*/libexec/explorerqt' -o -path '*/libexec/explorerqt-portal' \) -print0)
 ((rp_bad)) && bad "absolute RPATH/RUNPATH" || ok "all RPATH/RUNPATH entries are \$ORIGIN-relative"
 # loader view: nothing unresolved apart from system libs that Depends must provide; libfm-qt6/Qt come from the package
 # VERIFY_DEB_EXTRA_LIBS: directory of libraries from Depends packages missing on THIS host (apt-get download + dpkg -x); local use only
 extra_ld="${VERIFY_DEB_EXTRA_LIBS:-}"; export VERIFY_DEB_EXTRA_LIBS
-ldd_out="$(env -i PATH=/usr/bin:/bin ${extra_ld:+LD_LIBRARY_PATH="$extra_ld"} ldd "$ex/opt/explorerqt/libexec/explorerqt" 2>&1 || true)"
+ldd_out="$(env -i PATH=/usr/bin:/bin ${extra_ld:+LD_LIBRARY_PATH="$extra_ld"} ldd "$ex/opt/explorerqt/libexec/explorerqt" "$ex/opt/explorerqt/libexec/explorerqt-portal" 2>&1 || true)"
 if grep -q 'not found' <<<"$ldd_out"; then
     printf '%s\n' "$ldd_out" | grep 'not found' | sed 's/^/   /'
     bad "unresolved libraries on THIS host (they must be provided by Depends: on the target)"
@@ -78,7 +93,7 @@ else ok "ldd: every library resolves (libfm-qt6 and Qt inside the package, the r
 # every system library the ELFs need is owned by a package named in Depends (or one it depends on)
 dep_line="$(field Depends)"
 missing_pkgs="$(
-    find "$ex/opt/explorerqt" -type f \( -name '*.so*' -o -path '*/libexec/explorerqt' \) -print0 | xargs -0 -n1 \
+    find "$ex/opt/explorerqt" -type f \( -name '*.so*' -o -path '*/libexec/explorerqt' -o -path '*/libexec/explorerqt-portal' \) -print0 | xargs -0 -n1 \
         sh -c 'case "$1" in */platformthemes/libqgtk3.so) exit 0;; esac; head -c4 "$1" | grep -q ELF && env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="${VERIFY_DEB_EXTRA_LIBS:-}" ldd "$1" 2>/dev/null' _ \
       | awk '/=> \/(usr\/)?lib/ {print $3}' | sort -u | xargs -r readlink -f | sort -u | grep -v "^$ex" \
       | xargs -r dpkg -S 2>/dev/null | cut -d: -f1 | sort -u
@@ -111,6 +126,9 @@ else printf 'note  lintian not installed\n'; fi
 run_env=(env -i PATH=/usr/bin:/bin ${extra_ld:+LD_LIBRARY_PATH="$extra_ld"} HOME="$work/h" XDG_CONFIG_HOME="$work/h/c" XDG_CACHE_HOME="$work/h/k" XDG_DATA_HOME="$work/h/d" XDG_RUNTIME_DIR="$work/h" LANG=C.UTF-8)
 mkdir -p "$work/h"; chmod 700 "$work/h"
 out="$("${run_env[@]}" QT_QPA_PLATFORM=offscreen "$ex/opt/explorerqt/bin/explorerqt" --version 2>&1)" && [[ "$out" == *"$fork_version"* ]] && ok "extracted binary --version (offscreen): $out" || bad "extracted binary --version failed: $out"
+out="$("${run_env[@]}" "$ex/opt/explorerqt/libexec/explorerqt-portal" --version 2>&1)" && [[ "$out" == *"$fork_version"* ]] && ok "extracted libexec/explorerqt-portal --version: $out" || bad "explorerqt-portal --version failed: $out"
+out="$("${run_env[@]}" XDG_STATE_HOME="$work/h/s" "$ex/opt/explorerqt/libexec/explorerqt-portal" --status --json 2>&1)" && [[ "$out" == *'"mode":"disabled"'* ]] && ok "extracted explorerqt-portal --status: disabled (a fresh user has nothing switched on)" || bad "explorerqt-portal --status: $out"
+[[ ! -e "$work/h/c/xdg-desktop-portal" && ! -e "$work/h/s" ]] && ok "--status wrote nothing" || bad "--status wrote something under the private HOME"
 mkdir -p "$work/h/files"; : > "$work/h/files/a.txt"
 if command -v dbus-run-session >/dev/null; then
     set +e
