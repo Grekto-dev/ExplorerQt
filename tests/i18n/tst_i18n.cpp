@@ -413,12 +413,24 @@ private Q_SLOTS:
         QVERIFY2(box->text().startsWith(QStringLiteral("A exibição de Aplicativos não está disponível")), qPrintable(box->text()));
         delete box;
     }
-    void launcherMessagesStayEnglishInEnAndDe() {
-        for(const char* loc : {"en", "de"}) {
-            Installed t(QStringLiteral("pcmanfm-qt"), QString::fromLatin1(loc), appQm());
+    void launcherMessagesStayEnglishInEnAndAreTranslatedInDe() {
+        {
+            Installed t(QStringLiteral("pcmanfm-qt"), QStringLiteral("en"), appQm());
             QVERIFY(t.ok());
             for(const auto& m : kLauncher) QCOMPARE(T("PCManFM::Launcher", m.source), QString::fromUtf8(m.source));
         }
+        // de: since the 52 translations of the core strings were applied (w30), the launcher messages are German; each keeps its %1 placeholders
+        Installed de(QStringLiteral("pcmanfm-qt"), QStringLiteral("de"), appQm());
+        QVERIFY(de.ok());
+        int translated = 0;
+        for(const auto& m : kLauncher) {
+            const QString src = QString::fromUtf8(m.source);
+            const QString got = T("PCManFM::Launcher", m.source);
+            QVERIFY2(!got.isEmpty(), m.source);
+            QCOMPARE(got.count(QStringLiteral("%1")), src.count(QStringLiteral("%1")));
+            translated += got != src;
+        }
+        QVERIFY2(translated >= 1, "no launcher message is translated in de");
     }
 
     // (b) 'Output': libfm-qt's own pt/pt_BR catalogues say "Destino"; the app overrides it with "Saída".
