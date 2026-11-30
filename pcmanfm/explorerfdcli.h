@@ -22,6 +22,8 @@
 #include <QString>
 #include <QStringList>
 
+#include <functional>
+
 namespace ExplorerFdCli {
 
 enum ExitCode { Accepted = 0, Cancelled = 1, UsageError = 2 };
@@ -42,6 +44,7 @@ struct Parsed {
     bool ok = false;
     Request request;
     QString error;      // one line, for stderr, when !ok
+    bool help = false;  // FD-5 addition: --help was given (ok is true, `error` holds usageText(), nothing else is valid)
 };
 
 // Argv WITHOUT argv[0]; the first element is "--file-dialog" (or "--file-dialog=<mode>"). Limits on length / count are part of the contract.
@@ -52,6 +55,26 @@ bool wantsFileDialog(int argc, char** argv);
 
 // Bytes written to stdout for a finished dialog (cancelled: empty for Lines / Print0, {"accepted":false,...} for Json).
 QByteArray formatResult(const Request& request, bool accepted, const QStringList& files, const QString& selectedFilter);
+
+// FD-5 additions (compatible with the frozen API) ----------------------------------------------------------------------------------------
+// Limits of the contract (parseArguments refuses more): 64 arguments, title 1024, label 128, suffix 32, selected filter 1024 characters, dir / name 4096
+// and filter 16384 bytes, an option twice, an unknown option, a value-less option at the end, a bare `--` or any positional word after the mode.
+// Both `--opt value` and `--opt=value` are accepted; the value of `--opt value` is ALWAYS the next argument, even when it starts with `-`.
+// Extra: `--multiple` (= open-multiple, only with open); `--help` prints usageText() and exits 0.
+// The dialog does not write anything (no profile, no history, no recent files, no D-Bus).
+struct Outcome {
+    bool accepted = false;
+    QStringList files;
+    QString selectedFilter;
+};
+// The dialog as a function (tests replace the real one; never set in production).
+using DialogRunner = std::function<Outcome(const Request&)>;
+void setDialogRunnerForTesting(DialogRunner runner);
+QString usageText();
+// Same as runFileDialogCli(args), but the bytes of stdout / stderr go to the pointers (when not null) instead of the process streams.
+int runFileDialogCli(const QStringList& args, QByteArray* stdoutBytes, QByteArray* stderrBytes);
+// Lines mode cannot carry a path with a newline: the CLI then writes nothing to stdout and exits with UsageError (use --print0 or --json).
+bool linesModeCanCarry(const QStringList& files);
 
 // Runs inside an existing QApplication; returns the exit code and writes stdout / stderr itself.
 int runFileDialogCli(const QStringList& args);
