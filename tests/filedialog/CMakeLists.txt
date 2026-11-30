@@ -35,4 +35,16 @@ foreach(_fd_dpr 1.5 2)
 endforeach()
 fd_add_test(tst_fdfooter fd-footer)
 fd_add_test(tst_fdlook filedialog-look)
+# FD-4: the same binary across DPR x font scale (QT_SCALE_FACTOR / TEXTFIT_FONT_SCALE, as dialogskin-*): every slot per DPR, and the text-fit + overlap +
+# longer-translation + RTL sweep per DPR x font 100 / 120 / 150 %. TIMEOUT 600 (item 37(h): a loaded machine takes minutes over many qWait).
+foreach(_fd_dpr IN ITEMS 1 1.5 2)
+    add_test(NAME filedialog-dpr-${_fd_dpr} COMMAND tst_fdlook)
+    set_tests_properties(filedialog-dpr-${_fd_dpr} PROPERTIES TIMEOUT 600
+        ENVIRONMENT "${_fd_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_fd_dpr}.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_fd_dpr}")
+    foreach(_fd_font IN ITEMS 1 1.2 1.5)
+        add_test(NAME filedialog-textfit-dpr${_fd_dpr}-font${_fd_font} COMMAND tst_fdlook textFitMatrix)
+        set_tests_properties(filedialog-textfit-dpr${_fd_dpr}-font${_fd_font} PROPERTIES TIMEOUT 600
+            ENVIRONMENT "${_fd_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_fd_dpr}.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_fd_dpr};TEXTFIT_FONT_SCALE=${_fd_font}")
+    endforeach()
+endforeach()
 fd_add_test(tst_fdcallers fd-callers)   # FD-3: every real caller opens ExplorerFileDialog (menu editor, shortcut dialog, "Abrir com" picker) + EXPLORER_FILE_DIALOG=qt

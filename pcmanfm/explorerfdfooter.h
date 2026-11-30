@@ -63,6 +63,8 @@ public:
     static int heightFor(ExplorerFd::FileMode mode, ExplorerFd::AcceptMode accept);
     QString typedFilter() const;                            // the last typed wildcard ("*.log"), empty when none
     QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;                 // the width under which the footer would overlap or cut something (grows with the font)
+    int heightNow() const;                                  // heightFor() at the measured size; taller when the font needs it
 
     // Autocomplete popup (tests and the owner's focus rules).
     bool suggestionsOpen() const;

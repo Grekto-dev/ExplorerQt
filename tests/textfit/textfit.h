@@ -262,6 +262,12 @@ private:
             limit(c, c->currentText(), QStringLiteral("texto de %1px, campo de %2px, janela de %3px = largura da tela").arg(adv, 0, 'f', 1).arg(field.width()).arg(c->window()->width()));
             return;
         }
+        // Declared elision (a field that paints ElideMiddle): the tooltip and the "textFitFullText" property carry the exact text, and what is left of the
+        // field still shows something of it (more than the ellipsis alone).
+        if(adv > field.width() + 0.5 && c->property("textFitFullText").toString() == c->currentText() && c->toolTip() == c->currentText()) {
+            if(field.width() < 3 * metricsFor(c).horizontalAdvance(QChar(0x2026))) fail(c, c->currentText(), QStringLiteral("elisão declarada, mas o campo de %1px não mostra nada do texto").arg(field.width()));
+            return;
+        }
         if(adv > field.width() + 0.5) fail(c, c->currentText(), QStringLiteral("texto de %1px, campo de texto da caixa tem %2px (caixa %3px, sizeHint %4px, política %5)").arg(adv, 0, 'f', 1).arg(field.width()).arg(c->width()).arg(c->sizeHint().width()).arg(int(c->sizeAdjustPolicy())));
     }
 

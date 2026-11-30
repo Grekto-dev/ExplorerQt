@@ -259,6 +259,7 @@ public:
         pushed.dirsOnly = d; pushed.multi = m; pushed.readOnly = ro; pushed.confirm = c; pushed.haveBool = true;
         if(filterChangedByMode) parts->setNameFilter(effectiveFilter());
         applyTitle();
+        updateMinimum();   // the footer changed height / width with the mode
     }
     void pushDirectory() {
         footer->setDirectory(directory);
@@ -339,6 +340,19 @@ public:
         return false;
     }
 
+    // The measured minimum (611x299) is for the measured font. What the children need beyond it (a bigger font, a longer translation: a wider
+    // footer, a pane that widens, a taller footer) makes the minimum grow, so nothing ever overlaps or is cut.
+    QSize minimumVisible() const {
+        const QSize partsMin = parts->minimumSizeHint(), footerMin = footer->minimumSizeHint();
+        const int w = std::max({int(kMinimumVisibleWidth), std::max(partsMin.width(), footerMin.width()) + 2});
+        const int h = std::max(int(kMinimumVisibleHeight), ExplorerDialogChrome::kTitleHeight + partsMin.height() + footer->heightNow() + 1);
+        return QSize(w, h);
+    }
+    void updateMinimum() {
+        if(!placed) return;
+        q->setMinimumSize(outerFor(minimumVisible()));
+    }
+
     void firstShow() {
         q->ensurePolished();   // ExplorerDialogSkin dresses (frame, margins, resizable) at the polish: sizes below are computed after it
         QWidget* owner = q->parentWidget() ? q->parentWidget()->window() : QApplication::activeWindow();
@@ -358,10 +372,10 @@ public:
                 haveRemembered = true;
             }
         }
-        const QSize minVis(kMinimumVisibleWidth, kMinimumVisibleHeight);
+        const QSize minVis = minimumVisible();
         vis = QSize(std::min(vis.width(), std::max(minVis.width(), avail.width())), std::min(vis.height(), std::max(minVis.height(), avail.height()))).expandedTo(minVis);   // never under the minimum, never bigger than the screen
         q->setMinimumSize(outerFor(minVis));
-        q->resize(outerFor(vis));
+        q->resize(outerFor(vis).expandedTo(outerFor(minVis)));
 
         if(!q->testAttribute(Qt::WA_Moved)) {   // a position the caller set stays
             QPoint tl;

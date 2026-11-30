@@ -498,7 +498,6 @@ private Q_SLOTS:
             window.show();
             QVERIFY(QTest::qWaitForWindowExposed(&window));
             for(const Case& c : cases()) {
-                if(c.name.startsWith(QLatin1String("explorerfd"))) continue;   // the common dialog has FIXED measured widths (buttons 88, columns...): its text-fit matrix (font 120 / 150 %) belongs to FD-4 (filedialog-look), see docs/fidelity/file-dialog-compare.md
                 QWidget* d = c.make(&window);
                 const QString tag = QStringLiteral("%1 %2").arg(c.name, dark ? QStringLiteral("dark") : QStringLiteral("light"));
                 if(!d || !showAndWait(d)) { problems << tag + QStringLiteral(" not exposed"); continue; }

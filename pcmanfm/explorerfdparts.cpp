@@ -7,6 +7,7 @@
 #include "explorerchrome.h"
 #include "exploreranimation.h"
 #include "explorercontent.h"
+#include "explorertextfit.h"
 #include "explorerfileprompts.h"
 #include "explorericons.h"
 #include "explorerproperties.h"
@@ -200,10 +201,22 @@ public:
 };
 
 // Calls a function when a widget is resized (the parts place their children by hand: the measured positions are not a layout's).
+// A right-to-left layout mirrors every manual placement: x of a child of a parent `total` px wide.
+inline int mirrored(const QWidget* parent, int x, int width) { return parent->isRightToLeft() ? parent->width() - x - width : x; }
+
 class ResizeHook final : public QObject {
 public:
     ResizeHook(QWidget* w, std::function<void()> fn): QObject(w), fn_(std::move(fn)) { w->installEventFilter(this); }
-    bool eventFilter(QObject*, QEvent* e) override { if(e->type() == QEvent::Resize) fn_(); return false; }
+    bool eventFilter(QObject* w, QEvent* e) override {
+        switch(e->type()) {
+        case QEvent::Resize: fn_(); break;
+        case QEvent::FontChange: case QEvent::LayoutDirectionChange: case QEvent::LanguageChange:   // the room the text needs / the side it starts on changed: one turn later (children have their new font by then)
+            QTimer::singleShot(0, this, [this, w] { if(qobject_cast<QWidget*>(w)) fn_(); });
+            break;
+        default: break;
+        }
+        return false;
+    }
 private:
     std::function<void()> fn_;
 };
@@ -227,6 +240,24 @@ public:
 // ============================================================================================================================================
 // ExplorerFdView
 // ============================================================================================================================================
+
+// The rows' model: Name and Type are the columns whose text may be elided in the middle (declared: the view paints ElideMiddle). When one IS cut,
+// its tooltip is the exact text (the audit's rule); a text that fits keeps the Explorer infotip.
+class FdProxy final : public PCManFM::ExplorerFolderProxy {
+public:
+    using PCManFM::ExplorerFolderProxy::ExplorerFolderProxy;
+    std::function<bool(const QModelIndex&, const QString&)> isCut;
+    QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override {
+        if(index.isValid() && (index.column() == Fm::FolderModel::ColumnFileName || index.column() == Fm::FolderModel::ColumnFileType)) {
+            if(role == PCManFM::kTextFitElidableRole) return true;
+            if(role == Qt::ToolTipRole && isCut) {
+                const QString text = PCManFM::ExplorerFolderProxy::data(index, Qt::DisplayRole).toString();
+                if(!text.isEmpty() && isCut(index, text)) return text;
+            }
+        }
+        return PCManFM::ExplorerFolderProxy::data(index, role);
+    }
+};
 
 class ExplorerFdView::Private {
 public:
@@ -300,6 +331,7 @@ void ExplorerFdView::dress() {
     child->setEditTriggers(QAbstractItemView::NoEditTriggers);   // only F2 / "Nova pasta" / the menu start an edit
     PCManFM::explorerApplyContentTheme(child, dk);
     child->setProperty("fdDark", dk);
+    child->setTextElideMode(Qt::ElideMiddle);   // declared elision (the cut cell's tooltip is its exact text, see FdProxy)
     if(QWidget* owner = child->parentWidget()) if(owner->layout()) owner->layout()->setContentsMargins(0, 0, 0, 0);   // the dialog's list has no 15 px indent
     if(auto* tree = qobject_cast<QTreeView*>(child)) {
         tree->setIndentation(0);
@@ -319,7 +351,12 @@ void ExplorerFdView::dress() {
         tree->header()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
         if(tree->model()) PCManFM::explorerKeepDetailsOrder(tree);   // the order of the Windows columns survives every model reset (a new folder)
         // MEDIDO: Nome 272 / Data de modificação 144 / Tipo 120 / Tamanho 80 (per visual column; 0 = hidden columns)
-        setCustomColumnWidths({kColName, kColDate, kColType, kColSize, 0, 0, 0, 0});
+        // A bigger font makes the date / size texts wider than the measured columns: those two grow with the text (the name and the type are
+        // elided in the middle with the full text as tooltip, as before).
+        const QFontMetrics fm(tree->font());
+        const int dateW = qMax(kColDate, fm.horizontalAdvance(QStringLiteral("88/88/8888 88:88")) + 20);
+        const int sizeW = qMax(kColSize, fm.horizontalAdvance(QStringLiteral("888,8 KB")) + 20);
+        setCustomColumnWidths({kColName, dateW, kColType, sizeW, 0, 0, 0, 0});
     }
 }
 
@@ -453,6 +490,7 @@ public:
     void buildAddressRow();
     void buildCommandBar();
     void buildNavPane();
+    int navWidthNow() const;
     void refreshOrganize();
     void tryPendingEdit();
     QString emptyMessage() const;
@@ -574,14 +612,14 @@ void ExplorerFdParts::Private::buildAddressRow() {
 
     new ResizeHook(row, [this] {
         const int w = row->width();
-        back->setGeometry(4, 11, 32, 32);
-        forward->setGeometry(36, 11, 32, 32);
-        recent->setGeometry(68, 11, 32, 32);
-        up->setGeometry(100, 11, 36, 36);
+        back->setGeometry(mirrored(row, 4, 32), 11, 32, 32);
+        forward->setGeometry(mirrored(row, 36, 32), 11, 32, 32);
+        recent->setGeometry(mirrored(row, 68, 32), 11, 32, 32);
+        up->setGeometry(mirrored(row, 100, 36), 11, 36, 36);
         const int barW = qMax(100, w - 4 - 96 - 36 - 1 - 11 - kSearchWidth - 11);
-        bar->setGeometry(137, 10, barW, kAddressBarHeight);
+        bar->setGeometry(mirrored(row, 137, barW), 10, barW, kAddressBarHeight);
         // MEDIDO: the control is 204x36 (UIA) but the box it draws is 202x34, 1 px inside it (border x 491..692, y 41..74 of the frame)
-        search->setGeometry(w - 11 - kSearchWidth + 1, 9 + 1, kSearchWidth - 2, kSearchHeight - 2);
+        search->setGeometry(mirrored(row, w - 11 - kSearchWidth + 1, kSearchWidth - 2), 9 + 1, kSearchWidth - 2, kSearchHeight - 2);
     });
 }
 
@@ -683,9 +721,11 @@ void ExplorerFdParts::Private::buildCommandBar() {
     viewButton->setPopupMode(QToolButton::InstantPopup);
 
     new ResizeHook(command, [this] {
-        organize->setGeometry(3, 2, 95, 26);
-        newFolder->setGeometry(98, 2, 89, 26);
-        viewButton->setGeometry(command->width() - 128, 2, 55, 26);   // Windows keeps the preview-pane and help buttons to its right (not built)
+        // measured widths are the minimum; a caption that needs more (bigger font, a longer translation) widens its button and pushes the next one
+        const int organizeW = qMax(95, organize->sizeHint().width()), newFolderW = qMax(89, newFolder->sizeHint().width());
+        organize->setGeometry(mirrored(command, 3, organizeW), 2, organizeW, 26);
+        newFolder->setGeometry(mirrored(command, 3 + organizeW, newFolderW), 2, newFolderW, 26);
+        viewButton->setGeometry(mirrored(command, command->width() - 128, 55), 2, 55, 26);   // Windows keeps the preview-pane and help buttons to its right (not built)
     });
     refreshOrganize();
 }
@@ -711,7 +751,7 @@ void ExplorerFdParts::Private::refreshOrganize() {
 void ExplorerFdParts::Private::buildNavPane() {
     nav = new QWidget(q);
     nav->setObjectName(QStringLiteral("explorerFdNavPane"));
-    nav->setFixedWidth(kNavPaneWidth);
+    nav->setFixedWidth(kNavPaneWidth);   // navWidthNow() widens it when the rows need more
     auto* lay = new QVBoxLayout(nav);
     lay->setContentsMargins(0, 0, 0, 0);
     side = new Fm::SidePane(nav);
@@ -758,18 +798,43 @@ void ExplorerFdParts::Private::buildNavPane() {
     });
 }
 
+// The pane is 154 px at the measured size; a row whose text needs more (bigger font) widens it: 6 px of text margin + 16 px of frame / scroll bar
+// + the icon and its gap, as the text-fit audit counts them. Never narrower than the measured width.
+int ExplorerFdParts::Private::navWidthNow() const {
+    QTreeView* tree = side ? PCManFM::explorerNavTree(side) : nullptr;
+    if(!tree || !tree->model()) return kNavPaneWidth;
+    const QFontMetrics fm(tree->font());
+    int widest = 0;
+    QAbstractItemModel* m = tree->model();
+    for(int r = 0; r < m->rowCount() && r < 200; ++r) widest = qMax(widest, fm.horizontalAdvance(m->index(r, 0).data(Qt::DisplayRole).toString()));
+    return qMax(kNavPaneWidth, widest + 6 + 16 + 16 + 4 + 14);
+}
+// What the parts need to show everything without overlap: the address row (buttons + a 100 px crumb box + the search box), and the pane + 240 px of list.
+QSize ExplorerFdParts::minimumSizeHint() const {
+    const int row = 4 + 96 + 36 + 1 + 100 + 11 + kSearchWidth + 11;
+    const int navAndList = (d->navVisible ? d->navWidthNow() + 6 : 2) + 240;
+    return QSize(qMax(row, navAndList), kAddressRowHeight + kCommandBarHeight + 25);   // 25 px of list: the measured Save minimum (299 = 31 + 111 + 156 + 1)
+}
+
 // ---- ExplorerFdParts ------------------------------------------------------------------------------------------------------------------------
 
 ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Private) {
     d->q = this;
     setObjectName(QStringLiteral("explorerFdParts"));
     d->darkNow = paletteDark();
-    d->proxy = new PCManFM::ExplorerFolderProxy(this);
+    auto* fdProxy = new FdProxy(this);
+    d->proxy = fdProxy;
     d->proxy->setShowHidden(false);
     d->proxy->setShowThumbnails(false);   // no thumbnails: nothing is read from a file to draw its icon
     d->proxy->setFolderFirst(true);
     d->proxy->addFilter(&d->filter);
     d->view = new ExplorerFdView(this);
+    fdProxy->isCut = [this](const QModelIndex& idx, const QString& text) {   // is this cell's text wider than its column (details view)?
+        auto* tree = qobject_cast<QTreeView*>(d->view->childView());
+        if(!tree) return false;
+        const int room = tree->columnWidth(idx.column()) - 2 * 8 - (idx.column() == 0 ? 24 : 0);
+        return QFontMetrics(tree->font()).horizontalAdvance(text) > room;
+    };
     d->view->useModel(d->proxy);
     d->proxy->sort(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder);
     d->buildAddressRow();
@@ -782,9 +847,10 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
         d->command->setGeometry(0, kAddressRowHeight, w, kCommandBarHeight);
         const int top = kAddressRowHeight + kCommandBarHeight;
         d->nav->setVisible(d->navVisible);
-        if(d->navVisible) d->nav->setGeometry(2, top, kNavPaneWidth, qMax(0, h - top));
-        const int left = d->navVisible ? 160 : 2;
-        d->view->setGeometry(left, top, qMax(0, w - left), qMax(0, h - top));
+        const int navW = d->navWidthNow();
+        if(d->navVisible) { d->nav->setFixedWidth(navW); d->nav->setGeometry(mirrored(this, 2, navW), top, navW, qMax(0, h - top)); }
+        const int left = d->navVisible ? navW + 6 : 2;   // 160 at the measured 154 px pane
+        d->view->setGeometry(mirrored(this, left, qMax(0, w - left)), top, qMax(0, w - left), qMax(0, h - top));
     });
 
     connect(d->view, &ExplorerFdView::itemActivated, this, [this](const QString& path, bool isDir) {

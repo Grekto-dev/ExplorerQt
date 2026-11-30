@@ -83,6 +83,7 @@ public:
     static constexpr int kNavPaneWidth = 154;
 
     explicit ExplorerFdParts(QWidget* parent = nullptr);
+    QSize minimumSizeHint() const override;   // grows with the font: pane + list, and the address row
     ~ExplorerFdParts() override;
 
     void setDirectory(const QString& path);

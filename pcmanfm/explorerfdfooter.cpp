@@ -18,6 +18,7 @@
 #include <QEvent>
 #include <QFocusEvent>
 #include <QFontMetrics>
+#include <QFontMetricsF>
 #include <QHash>
 #include <QKeyEvent>
 #include <QLabel>
@@ -37,6 +38,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cmath>
 #include <functional>
 #include <memory>
 #include <vector>
@@ -207,7 +209,10 @@ public:
     void fixLineEdit() {
         if(!lineEdit()) return;
         const int right = arrow ? 20 : 4;
-        lineEdit()->setGeometry(QRect(4, 4, std::max(10, width() - 4 - right), std::max(10, height() - 8)));
+        // the edit is 8 px shorter than the field (measured); a bigger font keeps the whole line (never a clipped glyph row)
+        const int lineH = std::min(height() - 2, std::max(height() - 8, int(fontMetrics().height())));
+        const int x = isRightToLeft() ? right : 4;
+        lineEdit()->setGeometry(QRect(x, (height() - lineH) / 2, std::max(10, width() - 4 - right), std::max(10, lineH)));
     }
 protected:
     void resizeEvent(QResizeEvent* e) override { QComboBox::resizeEvent(e); fixLineEdit(); }
@@ -230,11 +235,13 @@ protected:
         } else {
             drawFrame(p, rect(), underMouse() && isEnabled() ? pal->comboHover : pal->comboFill, pal->comboBorder, pal->comboBorderBottom);
         }
-        if(arrow) drawChevron(p, QPointF(width() - 11.5, height() / 2.0 + 0.5), isEnabled() ? pal->glyph : pal->textDim);
+        const bool rtl = isRightToLeft();
+        if(arrow) drawChevron(p, QPointF(rtl ? 11.5 : width() - 11.5, height() / 2.0 + 0.5), isEnabled() ? pal->glyph : pal->textDim);
         if(!edit) {
             p.setPen(isEnabled() ? pal->text : pal->textDim);
-            const QRect tr(7, 0, std::max(0, width() - 7 - 22), height());
-            p.drawText(tr, Qt::AlignVCenter | Qt::AlignLeft, fontMetrics().elidedText(currentText(), Qt::ElideRight, tr.width()));
+            // declared elision: the middle goes, the combo's tooltip carries the whole text (ExplorerFdFooter keeps it in step)
+            const QRect tr(rtl ? 22 : 7, 0, std::max(0, width() - 7 - 22), height());
+            p.drawText(tr, Qt::AlignVCenter | (rtl ? Qt::AlignRight : Qt::AlignLeft), fontMetrics().elidedText(currentText(), Qt::ElideMiddle, tr.width()));
             if(hasFocus() && focusReason != Qt::MouseFocusReason) drawFocusDots(p, rect().adjusted(3, 3, -3, -3), pal->text);
         }
     }
@@ -250,6 +257,9 @@ public:
     }
     const Pal* pal = nullptr;
     bool primary = false;   // the accept button keeps its accent border while Cancel has the focus (measured)
+    // what the caption needs: 1 px of frame + 6 px of air on each side (paintEvent); the footer gives the button at least this width
+    QSize sizeHint() const override { return QSize(int(std::ceil(fontMetrics().horizontalAdvance(stripMnemonic(text())))) + 14, 26); }
+    QSize minimumSizeHint() const override { return sizeHint(); }
 protected:
     bool event(QEvent* e) override {
         const bool r = QPushButton::event(e);
@@ -603,7 +613,7 @@ public:
         name->arrow = !dir;
         name->fixLineEdit();
         applyTexts();
-        q->setFixedHeight(ExplorerFdFooter::heightFor(fileMode, acceptMode));
+        q->setFixedHeight(heightNow());
         relayout();
         q->update();
     }
@@ -633,40 +643,95 @@ public:
         cancel->setToolTip(stripMnemonic(cancelText));
     }
 
+    // ---- geometry: the measured numbers are the MINIMUM; whatever the font needs beyond them makes the footer grow (never clip) ------------------
+    struct Fit {
+        int nameH = kNameH, typeH = kTypeH, folderH = kFolderFieldH, btnH = kButtonH;
+        int acceptW = kButtonW, cancelW = kButtonW, folderW = kFolderButtonW;
+        int nameLabelW = 0, typeLabelW = 0;
+        int nameLeft = kNameLeft, folderLeft = kFolderFieldLeft, saveLeft = kSaveFieldLeft;
+        int typeMinW = kTypeW, typeWantedW = kTypeW;
+        int btnY = 0, height = 0;
+    };
+    static int labelWidth(const QLabel* l) { return std::max(36, int(std::ceil(QFontMetricsF(l->font()).horizontalAdvance(stripMnemonic(l->text())))) + 2); }
+    Fit fit() const {
+        Fit f;
+        const int fh = int(std::ceil(QFontMetricsF(name->font()).height()));
+        f.nameH = std::max(kNameH, fh + 4);
+        f.typeH = std::max(kTypeH, fh + 4);
+        f.folderH = std::max(kFolderFieldH, fh + 4);
+        f.btnH = std::max(kButtonH, fh + 6);
+        f.acceptW = std::max(kButtonW, accept->sizeHint().width());
+        f.cancelW = std::max(kButtonW, cancel->sizeHint().width());
+        f.folderW = std::max(kFolderButtonW, accept->sizeHint().width());
+        f.nameLabelW = labelWidth(nameLabel);
+        f.typeLabelW = labelWidth(typeLabel);
+        f.nameLeft = std::max(kNameLeft, f.nameLabelW + 9);
+        f.folderLeft = std::max(kFolderFieldLeft, f.nameLabelW + 10);
+        f.saveLeft = std::max(kSaveFieldLeft, std::max(f.nameLabelW, f.typeLabelW) + 8);
+        f.typeMinW = std::max(kTypeW, f.acceptW + kButtonGap + f.cancelW);
+        // the combo's own text: 7 px before, the arrow strip (22 px) after (the paint's text rect)
+        f.typeWantedW = std::max(f.typeMinW, int(std::ceil(type->fontMetrics().horizontalAdvance(type->currentText()))) + 7 + 22);
+        if(save() && !folder()) { f.btnY = 10 + f.nameH + 1 + f.typeH + 55; }
+        else if(folder()) { f.btnY = 10 + f.folderH + 5; }
+        else { f.btnY = 9 + std::max(f.nameH, f.typeH) + 5; }
+        f.height = f.btnY + f.btnH + 17;
+        return f;
+    }
+    int heightNow() const { return fit().height; }
+    // the width under which something would have to overlap or be cut: the dialog never goes below it
+    int minimumWidthNow() const {
+        const Fit f = fit();
+        if(save() && !folder()) return std::max(f.saveLeft + 60 + 5, f.acceptW + kButtonGap + f.cancelW + kRight + 10);
+        if(folder()) return std::max(f.folderLeft + 60 + kRight, f.folderW + kButtonGap + f.cancelW + kRight + 10);
+        return f.nameLeft + 60 + kButtonGap + f.typeMinW + kRight;
+    }
+
+    // every manual placement goes through here: a right-to-left layout mirrors the footer
+    void put(QWidget* w, int x, int y, int width, int height) {
+        const int total = q->width();
+        w->setGeometry(q->isRightToLeft() ? total - x - width : x, y, width, height);
+    }
     void placeLabel(QLabel* label, int rightEdge, int fieldTop, int fieldHeight) {
-        const QFontMetrics fm(label->font());
-        const int w = std::max(36, fm.horizontalAdvance(stripMnemonic(label->text())) + 2);
-        const int h = fm.height();
-        label->setGeometry(rightEdge - w, fieldTop + (fieldHeight - h) / 2, w, h);
+        const QFontMetricsF fm(label->font());
+        const int w = labelWidth(label);
+        const int h = int(std::ceil(fm.height()));
+        put(label, rightEdge - w, fieldTop + (fieldHeight - h) / 2, w, h);
         label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     }
 
     void relayout() {
         if(!name) return;
+        const Fit f = fit();
+        if(q->minimumHeight() != f.height || q->maximumHeight() != f.height) q->setFixedHeight(f.height);
         const int w = q->width();
         const int right = w - kRight;
         if(save() && !folder()) {
-            const int fieldW = std::max(60, w - kSaveFieldLeft - 5);
-            name->setGeometry(kSaveFieldLeft, 10, fieldW, kNameH);
-            type->setGeometry(kSaveFieldLeft, 35, fieldW, kTypeH);
-            placeLabel(nameLabel, kSaveFieldLeft - 4, 10, kNameH);
-            placeLabel(typeLabel, kSaveFieldLeft - 4, 35, kTypeH);
-            accept->setGeometry(right - kButtonW - kButtonGap - kButtonW, 113, kButtonW, kButtonH);
-            cancel->setGeometry(right - kButtonW, 113, kButtonW, kButtonH);
+            const int fieldW = std::max(60, w - f.saveLeft - 5);
+            put(name, f.saveLeft, 10, fieldW, f.nameH);
+            put(type, f.saveLeft, 10 + f.nameH + 1, fieldW, f.typeH);
+            placeLabel(nameLabel, f.saveLeft - 4, 10, f.nameH);
+            placeLabel(typeLabel, f.saveLeft - 4, 10 + f.nameH + 1, f.typeH);
+            put(accept, right - f.cancelW - kButtonGap - f.acceptW, f.btnY, f.acceptW, f.btnH);
+            put(cancel, right - f.cancelW, f.btnY, f.cancelW, f.btnH);
         } else if(folder()) {
-            name->setGeometry(kFolderFieldLeft, 10, std::max(60, right - kFolderFieldLeft), kFolderFieldH);
-            placeLabel(nameLabel, kFolderFieldLeft - 5, 10, kFolderFieldH);
-            accept->setGeometry(right - kButtonW - kButtonGap - kFolderButtonW, 38, kFolderButtonW, kButtonH);
-            cancel->setGeometry(right - kButtonW, 38, kButtonW, kButtonH);
+            put(name, f.folderLeft, 10, std::max(60, right - f.folderLeft), f.folderH);
+            placeLabel(nameLabel, f.folderLeft - 5, 10, f.folderH);
+            put(accept, right - f.cancelW - kButtonGap - f.folderW, f.btnY, f.folderW, f.btnH);
+            put(cancel, right - f.cancelW, f.btnY, f.cancelW, f.btnH);
         } else {
-            const int typeX = right - kTypeW;
-            type->setGeometry(typeX, 9, kTypeW, kTypeH);
-            name->setGeometry(kNameLeft, 9, std::max(60, typeX - kButtonGap - kNameLeft), kNameH);
-            placeLabel(nameLabel, kNameLeft - 5, 9, kNameH);
-            accept->setGeometry(typeX, 38, kButtonW, kButtonH);
-            cancel->setGeometry(right - kButtonW, 38, kButtonW, kButtonH);
+            // the Type combo grows with its text up to 45 % of the footer (the rest is elided in the middle, the tooltip has it all)
+            const int typeW = std::max(f.typeMinW, std::min(f.typeWantedW, w * 45 / 100));
+            const int typeX = right - typeW;
+            put(type, typeX, 9, typeW, f.typeH);
+            put(name, f.nameLeft, 9, std::max(60, typeX - kButtonGap - f.nameLeft), f.nameH);
+            placeLabel(nameLabel, f.nameLeft - 5, 9, f.nameH);
+            put(accept, typeX, f.btnY, f.acceptW, f.btnH);
+            put(cancel, right - f.cancelW, f.btnY, f.cancelW, f.btnH);
         }
         name->fixLineEdit();
+        type->setToolTip(type->currentText());
+        type->setProperty("textFitFullText", type->currentText());   // declared elision (ElideMiddle in the paint): tooltip = the exact text
+        q->update();
     }
 
     // ---- suggestions -------------------------------------------------------------------------------------------------------------------------
@@ -1019,7 +1084,9 @@ ExplorerFdFooter::~ExplorerFdFooter() {
 int ExplorerFdFooter::heightFor(ExplorerFd::FileMode mode, ExplorerFd::AcceptMode accept) {
     return (accept == AcceptMode::AcceptSave && mode != FileMode::Directory) ? kSaveHeight : kOpenHeight;
 }
-QSize ExplorerFdFooter::sizeHint() const { return QSize(704, heightFor(d->fileMode, d->acceptMode)); }
+QSize ExplorerFdFooter::sizeHint() const { return QSize(std::max(704, d->minimumWidthNow()), d->heightNow()); }
+QSize ExplorerFdFooter::minimumSizeHint() const { return QSize(d->minimumWidthNow(), d->heightNow()); }
+int ExplorerFdFooter::heightNow() const { return d->heightNow(); }
 
 void ExplorerFdFooter::setFileMode(ExplorerFd::FileMode mode) { d->fileMode = mode; d->applyMode(); }
 void ExplorerFdFooter::setAcceptMode(ExplorerFd::AcceptMode mode) { d->acceptMode = mode; d->applyMode(); }
@@ -1116,8 +1183,9 @@ void ExplorerFdFooter::setCompletionTimeoutMsForTesting(int ms) { g_completionTi
 void ExplorerFdFooter::paintEvent(QPaintEvent*) {
     QPainter p(this);
     if(d->save() && !d->folder()) {
-        p.fillRect(QRect(0, 0, width(), kSaveUpperHeight), d->pal.upper);
-        p.fillRect(QRect(0, kSaveUpperHeight, width(), height() - kSaveUpperHeight), d->pal.strip);
+        const int upper = d->fit().btnY - (113 - kSaveUpperHeight);   // 100 px at the measured size, it follows the rows when a bigger font made them taller
+        p.fillRect(QRect(0, 0, width(), upper), d->pal.upper);
+        p.fillRect(QRect(0, upper, width(), height() - upper), d->pal.strip);
     } else {
         p.fillRect(rect(), d->pal.strip);
     }
@@ -1137,6 +1205,7 @@ void ExplorerFdFooter::changeEvent(QEvent* e) {
         break;
     case QEvent::FontChange:
         d->relayout();
+        updateGeometry();
         break;
     default: break;
     }

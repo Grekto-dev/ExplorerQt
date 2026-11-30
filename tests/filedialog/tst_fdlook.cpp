@@ -1,16 +1,295 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// FD-4 (fidelity / robustness: pixels, focus, Tab order, text fit, DPR x font x theme): L0 scaffold. FD-4 adds the DPR / font CTest matrix
-// (like dialogskin-*) in tests/filedialog/CMakeLists.txt once FD-2a/b/c have a first version.
+// FD-4 (fidelity / robustness of the common file dialog across fonts, DPR, themes, translations and RTL). The same binary runs the CTest matrix
+// filedialog-dpr-<dpr> (every slot) and filedialog-textfit-dpr<dpr>-font<scale> (textFitMatrix; QT_SCALE_FACTOR = the DPR, TEXTFIT_FONT_SCALE =
+// the font scale of QApplication::font()), exactly like dialogskin-*.
+//   textFitMatrix            every text of Open / Save / Select folder passes the text-fit audit (tests/textfit/textfit.h), light + dark, in the source
+//                            language and in three LONGER languages (simulated: German and Finnish captions +40 %, pt-BR +40 %), with no overlap;
+//                            an elided text is DECLARED (ElideMiddle + tooltip = the exact text).
+//   rightToLeftDoesNotBreak  layout direction RTL: the footer and the parts are mirrored, nothing overlaps, everything still fits.
+//   measuredSizeAtTheMeasuredFont / theMinimumGrowsWithTheFont   the measured 706x473 / 611x299 stay at 100 %, and only grow (never shrink) with the font.
+#include "application.h"
+#include "explorerdialogchrome.h"
+#include "explorerdialogskin.h"
+#include "explorerfdfooter.h"
+#include "explorerfdparts.h"
 #include "explorerfiledialog.h"
+#include "settings.h"
+#include "textfit.h"
 
+#include <libfm-qt6/core/folderconfig.h>
+
+#include <QAbstractButton>
+#include <QApplication>
+#include <QComboBox>
+#include <QDir>
+#include <QFile>
+#include <QLabel>
+#include <QLineEdit>
+#include <QPalette>
+#include <QPushButton>
+#include <QScreen>
+#include <QTemporaryDir>
+#include <QToolButton>
+#include <QTranslator>
 #include <QtTest>
+
+#include <cmath>
+#include <functional>
+
+using namespace Qt::StringLiterals;
+
+namespace {
+
+QPalette appPalette(bool dark) {
+    QPalette p;
+    const QColor window = dark ? QColor(0x20, 0x20, 0x20) : QColor(0xf3, 0xf3, 0xf3), text = dark ? QColor(0xf5, 0xf5, 0xf5) : QColor(Qt::black);
+    const QColor base = dark ? QColor(0x2b, 0x2b, 0x2b) : QColor(Qt::white), button = dark ? QColor(0x33, 0x33, 0x33) : QColor(0xfd, 0xfd, 0xfd);
+    p.setColor(QPalette::Window, window); p.setColor(QPalette::WindowText, text); p.setColor(QPalette::Base, base); p.setColor(QPalette::AlternateBase, base);
+    p.setColor(QPalette::Text, text); p.setColor(QPalette::Button, button); p.setColor(QPalette::ButtonText, text); p.setColor(QPalette::BrightText, Qt::white);
+    p.setColor(QPalette::ToolTipBase, base); p.setColor(QPalette::ToolTipText, text);
+    return p;
+}
+
+bool showAndWait(QWidget* w) {
+    w->show();
+    const bool ok = QTest::qWaitForWindowExposed(w);
+    QCoreApplication::processEvents();
+    return ok;
+}
+
+// A language that is LONGER than the source: the captions of the dialog (context "ExplorerFileDialog") in German / Finnish (a table of the visible ones) with
+// 40 % more letters on top, or the pt-BR source with 40 % more letters. Nothing here is a shipped translation: it only stretches the text to test the layout.
+class Stretch final : public QTranslator {
+public:
+    enum class Lang { Portuguese, German, Finnish };
+    explicit Stretch(Lang lang): QTranslator(), lang_(lang) {}
+    bool isEmpty() const override { return false; }
+    QString translate(const char* context, const char* source, const char* disambiguation = nullptr, int n = -1) const override {
+        Q_UNUSED(disambiguation); Q_UNUSED(n);
+        if(!context || QByteArrayView(context) != "ExplorerFileDialog" || !source) return QString();
+        const QString src = QString::fromUtf8(source);
+        QString text = table().value(src).value(int(lang_), src);
+        return stretch(text);
+    }
+    static QString stretch(const QString& text) {   // +40 % letters, before a trailing colon / parenthesis so that a mnemonic and the punctuation stay
+        const int extra = int(std::ceil(text.size() * 0.4));
+        int at = text.size();
+        while(at > 0 && (text.at(at - 1) == QLatin1Char(':') || text.at(at - 1) == QLatin1Char(')') || text.at(at - 1) == QLatin1Char('*'))) --at;
+        return text.left(at) + QString(extra, QLatin1Char('n')) + text.mid(at);
+    }
+private:
+    struct Row { QString de, fi; QString value(int lang, const QString& src) const { return lang == 1 ? de : lang == 2 ? fi : src; } };
+    static const QHash<QString, Row>& table() {
+        static const QHash<QString, Row> t{
+            {u"&Nome:"_s, {u"&Dateiname:"_s, u"&Tiedostonimi:"_s}},
+            {u"&Tipo:"_s, {u"Datei&typ:"_s, u"Tiedosto&tyyppi:"_s}},
+            {u"&Pasta:"_s, {u"&Ordner:"_s, u"&Kansio:"_s}},
+            {u"&Abrir"_s, {u"Ö&ffnen"_s, u"&Avaa"_s}},
+            {u"&Salvar"_s, {u"&Speichern"_s, u"&Tallenna"_s}},
+            {u"Cancelar"_s, {u"Abbrechen"_s, u"Peruuta"_s}},
+            {u"Selecionar pasta"_s, {u"Ordner auswählen"_s, u"Valitse kansio"_s}},
+            {u"Organizar"_s, {u"Organisieren"_s, u"Järjestä"_s}},
+            {u"Nova pasta"_s, {u"Neuer Ordner"_s, u"Uusi kansio"_s}},
+            {u"Todos os arquivos (*)"_s, {u"Alle Dateien (*)"_s, u"Kaikki tiedostot (*)"_s}},
+            {u"Esta pasta está vazia."_s, {u"Dieser Ordner ist leer."_s, u"Tämä kansio on tyhjä."_s}},
+        };
+        return t;
+    }
+    Lang lang_;
+};
+
+// Direct visible children of `parent` must lie inside it and not cover each other.
+void overlapProblems(const QWidget* parent, const QString& tag, QStringList* out) {
+    QList<const QWidget*> kids;
+    for(const QObject* o : parent->children())
+        if(const auto* w = qobject_cast<const QWidget*>(o); w && !w->isWindow() && !w->isHidden() && w->width() > 0 && w->height() > 0) kids << w;
+    for(int i = 0; i < kids.size(); ++i) {
+        const QWidget* a = kids.at(i);
+        if(!parent->rect().contains(a->geometry()))
+            *out << u"%1: %2#%3 %4,%5 %6x%7 leaves its parent (%8x%9)"_s.arg(tag, QString::fromLatin1(a->metaObject()->className()), a->objectName()).arg(a->x()).arg(a->y()).arg(a->width()).arg(a->height()).arg(parent->width()).arg(parent->height());
+        for(int j = i + 1; j < kids.size(); ++j) {
+            const QWidget* b = kids.at(j);
+            if(a->geometry().intersects(b->geometry()))
+                *out << u"%1: %2#%3 (%4,%5 %6x%7) overlaps %8#%9 (%10,%11 %12x%13)"_s.arg(tag, QString::fromLatin1(a->metaObject()->className()), a->objectName())
+                            .arg(a->x()).arg(a->y()).arg(a->width()).arg(a->height())
+                            .arg(QString::fromLatin1(b->metaObject()->className()), b->objectName()).arg(b->x()).arg(b->y()).arg(b->width()).arg(b->height());
+        }
+    }
+}
+
+}  // namespace
 
 class TstFdLook : public QObject {
     Q_OBJECT
+    QTemporaryDir work_;
+
+    struct Mode { QString name; std::function<ExplorerFileDialog*(QWidget*)> make; };
+    QList<Mode> modes() const {
+        const QString dir = work_.path();
+        return {
+            {u"open"_s, [dir](QWidget* o) { auto* d = new ExplorerFileDialog(o, u"Abrir"_s, dir, u"Texto (*.txt);;Todos os arquivos (*)"_s); d->setFileMode(QFileDialog::ExistingFile); return d; }},
+            {u"save"_s, [dir](QWidget* o) { auto* d = new ExplorerFileDialog(o, u"Salvar como"_s, dir, u"Texto (*.txt)"_s); d->setAcceptMode(QFileDialog::AcceptSave); d->selectFile(u"novo.txt"_s); return d; }},
+            {u"folder"_s, [dir](QWidget* o) { auto* d = new ExplorerFileDialog(o, u"Selecionar pasta"_s, dir); d->setFileMode(QFileDialog::Directory); return d; }},
+        };
+    }
+
+    static double fontScale() {
+        bool ok = false;
+        const double s = qEnvironmentVariable("TEXTFIT_FONT_SCALE", u"1"_s).toDouble(&ok);
+        return ok ? s : 1.0;
+    }
+
+    // every text-fit and overlap problem of one dialog, as strings
+    QStringList problemsOf(ExplorerFileDialog* d, const QString& tag) {
+        QStringList problems;
+        if(!showAndWait(d)) return {tag + u" not exposed"_s};
+        QTest::qWait(60);
+        TextFit::Audit a(tag);
+        a.run(d);
+        for(const auto& i : a.issues()) problems << i.str();
+        overlapProblems(d->footer(), tag + u" footer"_s, &problems);
+        overlapProblems(d->parts(), tag + u" parts"_s, &problems);
+        for(const char* name : {"explorerFdAddressRow", "explorerFdCommandBar"})
+            if(auto* w = d->parts()->findChild<QWidget*>(QString::fromLatin1(name))) overlapProblems(w, tag + u" "_s + QString::fromLatin1(name), &problems);
+        if(!QRect(QPoint(0, 0), d->size()).contains(d->footer()->mapTo(d, QPoint(0, 0))))
+            problems << tag + u" footer outside the dialog"_s;
+        // the dialog is as wide as its children need: the footer and the parts fit in their own minimum
+        if(d->footer()->width() < d->footer()->minimumSizeHint().width()) problems << u"%1: footer %2 px < its minimum %3"_s.arg(tag).arg(d->footer()->width()).arg(d->footer()->minimumSizeHint().width());
+        if(d->parts()->width() < d->parts()->minimumSizeHint().width()) problems << u"%1: parts %2 px < their minimum %3"_s.arg(tag).arg(d->parts()->width()).arg(d->parts()->minimumSizeHint().width());
+        // the footer shows its full height: a font that needs a taller footer grows it, the dialog gives it the room
+        if(d->footer()->height() != d->footer()->heightNow()) problems << u"%1: footer %2 px, needs %3"_s.arg(tag).arg(d->footer()->height()).arg(d->footer()->heightNow());
+        // the type combo's elision is declared: whatever it shows less of, its tooltip has the whole text
+        if(QComboBox* type = d->footer()->typeCombo(); type && type->isVisibleTo(d) && type->toolTip() != type->currentText())
+            problems << u"%1: type combo tooltip \"%2\" != \"%3\""_s.arg(tag, type->toolTip(), type->currentText());
+        return problems;
+    }
+
 private Q_SLOTS:
-    void scaffoldLinks() { QVERIFY(true); }
+    void initTestCase() {
+        QVERIFY(work_.isValid());
+        QDir().mkpath(work_.path() + u"/Livros"_s);
+        QDir().mkpath(work_.path() + u"/Documentos com um nome bem comprido para a coluna"_s);
+        for(const char* n : {"a.txt", "b.log", "relatorio-anual-com-um-nome-muito-comprido-que-nao-cabe.txt", "dados.csv"}) {
+            QFile f(work_.path() + u"/"_s + QString::fromLatin1(n));
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write("x");
+        }
+    }
+    void init() {
+        ExplorerDialogSkin::setEnabled(true);
+        qputenv("EXPLORER_DIALOG_SHADOW", "0");
+        ExplorerFileDialog::setInputShieldMsForTesting(0);
+        QApplication::setLayoutDirection(Qt::LeftToRight);
+    }
+    void cleanup() { QApplication::setLayoutDirection(Qt::LeftToRight); }
+
+    // ---- the CTest matrix: DPR x font scale (see tests/filedialog/CMakeLists.txt) -----------------------------------------------------------------------
+    void textFitMatrix() {
+        QStringList problems;
+        QWidget owner;
+        owner.show();
+        struct Lang { const char* name; Stretch::Lang lang; bool stretch; };
+        const Lang langs[] = {{"pt-BR", Stretch::Lang::Portuguese, false}, {"pt-BR+40%", Stretch::Lang::Portuguese, true}, {"de+40%", Stretch::Lang::German, true}, {"fi+40%", Stretch::Lang::Finnish, true}};
+        for(bool dark : {true, false}) {
+            QApplication::setPalette(appPalette(dark));
+            for(const Lang& l : langs) {
+                std::unique_ptr<Stretch> tr;
+                if(l.stretch) { tr = std::make_unique<Stretch>(l.lang); QVERIFY(QCoreApplication::installTranslator(tr.get())); }
+                for(const Mode& m : modes()) {
+                    const QString tag = u"%1 %2 %3"_s.arg(m.name, dark ? u"dark"_s : u"light"_s, QString::fromLatin1(l.name));
+                    std::unique_ptr<ExplorerFileDialog> d(m.make(&owner));
+                    problems << problemsOf(d.get(), tag);
+                }
+                if(tr) QCoreApplication::removeTranslator(tr.get());
+            }
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
+
+    // ---- RTL: mirrored (or at least never overlapping) --------------------------------------------------------------------------------------------------
+    void rightToLeftDoesNotBreakTheDialog() {
+        QStringList problems;
+        QApplication::setLayoutDirection(Qt::RightToLeft);
+        QWidget owner;
+        owner.show();
+        for(bool dark : {true, false}) {
+            QApplication::setPalette(appPalette(dark));
+            for(const bool longer : {false, true}) {
+                std::unique_ptr<Stretch> tr;
+                if(longer) { tr = std::make_unique<Stretch>(Stretch::Lang::German); QVERIFY(QCoreApplication::installTranslator(tr.get())); }
+                for(const Mode& m : modes()) {
+                    const QString tag = u"rtl %1 %2%3"_s.arg(m.name, dark ? u"dark"_s : u"light"_s, longer ? u" de+40%"_s : QString());
+                    std::unique_ptr<ExplorerFileDialog> d(m.make(&owner));
+                    problems << problemsOf(d.get(), tag);
+                    auto* f = d->footer();
+                    // mirrored: Cancel is the LEFTMOST button (it is the rightmost in LTR), the name field is to the left of its label
+                    if(f->cancelButton()->geometry().right() >= f->acceptButton()->geometry().left()) problems << tag + u": the buttons are not mirrored"_s;
+                    if(QLabel* label = f->findChild<QLabel*>(); label && label->isVisibleTo(d.get()) && f->nameCombo()->geometry().right() > label->geometry().left() + 1)
+                        problems << u"%1: the name field (%2) is not left of its label (%3)"_s.arg(tag).arg(f->nameCombo()->geometry().right()).arg(label->geometry().left());
+                    // the navigation pane is on the right, the list on its left
+                    auto* nav = d->parts()->findChild<QWidget*>(u"explorerFdNavPane"_s);
+                    if(nav && nav->isVisibleTo(d.get()) && nav->geometry().left() < d->parts()->width() / 2) problems << tag + u": the navigation pane is not on the right"_s;
+                }
+                if(tr) QCoreApplication::removeTranslator(tr.get());
+            }
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
+
+    // ---- the measured geometry stays at the measured font; it only grows with a bigger one --------------------------------------------------------------
+    void measuredSizeAtTheMeasuredFont() {
+        if(fontScale() != 1.0) QSKIP("measured at 100 % of the font");
+        QWidget owner;
+        owner.show();
+        for(const Mode& m : modes()) {
+            std::unique_ptr<ExplorerFileDialog> d(m.make(&owner));
+            QVERIFY(showAndWait(d.get()));
+            QCOMPARE(d->visibleSize(), QSize(706, 473));
+            QCOMPARE(d->minimumSize(), QSize(d->visibleSize().width() - 706 + d->minimumSize().width(), d->minimumSize().height()));   // outer = visible + the frame
+            const QSize minVis = d->minimumSize() - (d->size() - d->visibleSize());
+            QCOMPARE(minVis, QSize(611, 299));
+            QCOMPARE(d->footer()->height(), ExplorerFdFooter::heightFor(d->fileMode() == QFileDialog::Directory ? ExplorerFd::FileMode::Directory : ExplorerFd::FileMode::AnyFile,
+                                                                        d->acceptMode() == QFileDialog::AcceptSave ? ExplorerFd::AcceptMode::AcceptSave : ExplorerFd::AcceptMode::AcceptOpen));
+        }
+    }
+    void theMinimumGrowsWithTheFont() {
+        QWidget owner;
+        owner.show();
+        for(const Mode& m : modes()) {
+            std::unique_ptr<ExplorerFileDialog> d(m.make(&owner));
+            QVERIFY(showAndWait(d.get()));
+            const QSize minVis = d->minimumSize() - (d->size() - d->visibleSize());
+            QVERIFY2(minVis.width() >= 611 && minVis.height() >= 299, qPrintable(u"%1: %2x%3"_s.arg(m.name).arg(minVis.width()).arg(minVis.height())));
+            QVERIFY2(d->visibleSize().width() >= minVis.width() && d->visibleSize().height() >= minVis.height(), qPrintable(m.name));
+            QVERIFY2(d->visibleSize().width() >= 706 && d->visibleSize().height() >= 473, qPrintable(m.name));
+        }
+    }
 };
 
-QTEST_MAIN(TstFdLook)
+int main(int argc, char** argv) {
+    QTemporaryDir home;
+    if(!home.isValid()) return 2;
+    qputenv("HOME", home.path().toUtf8());
+    qputenv("XDG_CONFIG_HOME", (home.path() + u"/.config"_s).toUtf8());
+    qputenv("XDG_CACHE_HOME", (home.path() + u"/.cache"_s).toUtf8());
+    qputenv("XDG_DATA_HOME", (home.path() + u"/.local/share"_s).toUtf8());
+    qputenv("GIO_USE_VOLUME_MONITOR", "unix");
+    qputenv("LC_ALL", "C.UTF-8");
+    qunsetenv("LANGUAGE");
+    PCManFM::Application app(argc, argv);
+    app.init();
+    app.settings().load(u"fdlook-test"_s);
+    Fm::FolderConfig::init((home.path() + u"/folders.conf"_s).toUtf8().constData());
+    app.setQuitOnLastWindowClosed(false);
+    bool okScale = false;
+    const double scale = qEnvironmentVariable("TEXTFIT_FONT_SCALE", u"1"_s).toDouble(&okScale);
+    if(okScale && scale != 1.0) {
+        QFont f = QApplication::font();
+        if(f.pixelSize() > 0) f.setPixelSize(qRound(f.pixelSize() * scale)); else f.setPointSizeF(f.pointSizeF() * scale);
+        QApplication::setFont(f);
+    }
+    TstFdLook t;
+    return QTest::qExec(&t, argc, argv);
+}
 #include "tst_fdlook.moc"
