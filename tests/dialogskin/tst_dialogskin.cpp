@@ -31,6 +31,7 @@
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFileDialog>
+#include "explorerfiledialog.h"
 #include <QFontDialog>
 #include <QGroupBox>
 #include <QHeaderView>
@@ -235,6 +236,16 @@ class DialogSkinTest : public QObject {
                 d->setOption(QFileDialog::DontUseNativeDialog);
                 return d;
             }},
+            {QStringLiteral("explorerfd"), [](QWidget* o) -> QDialog* {   // the app's own common dialog (FD-3): a plain QDialog dressed by its property
+                auto* d = new ExplorerFileDialog(o, QStringLiteral("Abrir"), QDir::rootPath());
+                d->setFileMode(QFileDialog::ExistingFile);
+                return d;
+            }},
+            {QStringLiteral("explorerfd-save"), [](QWidget* o) -> QDialog* {
+                auto* d = new ExplorerFileDialog(o, QStringLiteral("Salvar como"), QDir::rootPath());
+                d->setAcceptMode(QFileDialog::AcceptSave);
+                return d;
+            }},
             {QStringLiteral("progress"), [](QWidget* o) -> QDialog* {
                 auto* d = new QProgressDialog(QStringLiteral("Renomeando arquivos..."), QStringLiteral("Abortar"), 0, 10, o);
                 d->setMinimumDuration(0);
@@ -301,6 +312,7 @@ class DialogSkinTest : public QObject {
 
 private Q_SLOTS:
     void initTestCase() {
+        ExplorerFileDialog::setInputShieldMsForTesting(0);   // the common dialog swallows a press / Enter in the first 400 ms: the sweeps click right after the show
         QVERIFY(home_.isValid());
         shotDir_ = qEnvironmentVariable("DIALOGSKIN_SHOTS");
         if(!shotDir_.isEmpty()) QDir().mkpath(shotDir_);
@@ -591,6 +603,33 @@ private Q_SLOTS:
                 QVERIFY2(near(list.bg, QColor(0x19, 0x19, 0x19), 4), qPrintable(list.bg.name()));
             }
         }
+    }
+
+    void theAppsCommonDialogIsDressedWithoutTheToolkitClass() {
+        for(bool darkApp : {false, true}) {
+            QApplication::setPalette(appPalette(darkApp));
+            ExplorerFileDialog f(nullptr, QStringLiteral("Abrir"), QDir::rootPath());
+            QVERIFY(!qobject_cast<QFileDialog*>(&f));   // not the toolkit's dialog: dressed by its property
+            QVERIFY(f.property("explorerFileDialog").toBool());
+            QVERIFY(showAndWait(&f));
+            QVERIFY(ExplorerDialogSkin::isDressed(&f));
+            QVERIFY(ExplorerDialogSkin::resizableOf(&f));
+            ExplorerDialogChrome* c = ExplorerDialogSkin::chromeOf(&f);
+            QVERIFY(c);
+            QCOMPARE(c->visibleSize(), QSize(706, 473));          // M-E: set by the dialog itself
+            QCOMPARE(c->theme().dark, darkApp);
+            QVERIFY(c->closeButton()->isVisible());              // only the X (measured), no minimise / maximise
+            QCOMPARE(f.minimumSize(), QSize(611 + 2 * c->margin(), 299 + 2 * c->margin()));
+            QCOMPARE(ExplorerDialogSkin::darkOf(&f), darkApp);
+            if(darkApp) QCOMPARE(c->theme().footer, QColor(0x38, 0x38, 0x38));   // the measured dark band
+            f.hide();
+        }
+        // and the toolkit's one still works when the way back is asked for (EXPLORER_FILE_DIALOG=qt)
+        QFileDialog q(nullptr, QStringLiteral("Abrir"), QDir::rootPath());
+        q.setOption(QFileDialog::DontUseNativeDialog);
+        QVERIFY(showAndWait(&q));
+        QVERIFY(ExplorerDialogSkin::isDressed(&q));
+        QCOMPARE(ExplorerDialogSkin::chromeOf(&q)->visibleSize(), QSize(706, 473));
     }
 
     void theShadowMarginMovesTheContentAndTheEdges() {

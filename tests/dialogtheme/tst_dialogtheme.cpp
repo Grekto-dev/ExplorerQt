@@ -36,6 +36,7 @@
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFileDialog>
+#include "explorerfiledialog.h"
 #include <QFontDialog>
 #include <QInputDialog>
 #include <QLabel>
@@ -130,6 +131,13 @@ class DialogThemeTest : public QObject {
             {QStringLiteral("color"), [](MainWindow* w) -> QWidget* { auto* d = new QColorDialog(QColor(0x20, 0x80, 0xc0), w); d->setOption(QColorDialog::DontUseNativeDialog); return d; }},
             {QStringLiteral("font"), [](MainWindow* w) -> QWidget* { auto* d = new QFontDialog(w); d->setOption(QFontDialog::DontUseNativeDialog); return d; }},
             {QStringLiteral("filedialog"), [](MainWindow* w) -> QWidget* { auto* d = new QFileDialog(w, QStringLiteral("Abrir"), QDir::rootPath()); d->setOption(QFileDialog::DontUseNativeDialog); return d; }},
+            // the app's common dialog (FD-3): Abrir / Salvar como / Selecionar pasta, in the sweep like every other dialog
+            {QStringLiteral("explorerfd-open"), [this](MainWindow* w) -> QWidget* {
+                auto* d = new ExplorerFileDialog(w, QStringLiteral("Abrir"), work_.path(), QStringLiteral("Texto (*.txt);;Todos (*)")); d->setFileMode(QFileDialog::ExistingFile); return d; }},
+            {QStringLiteral("explorerfd-save"), [this](MainWindow* w) -> QWidget* {
+                auto* d = new ExplorerFileDialog(w, QStringLiteral("Salvar como"), work_.path(), QStringLiteral("Texto (*.txt)")); d->setAcceptMode(QFileDialog::AcceptSave); d->selectFile(QStringLiteral("novo.txt")); return d; }},
+            {QStringLiteral("explorerfd-folder"), [this](MainWindow* w) -> QWidget* {
+                auto* d = new ExplorerFileDialog(w, QStringLiteral("Selecionar pasta"), work_.path()); d->setFileMode(QFileDialog::Directory); return d; }},
             {QStringLiteral("progress"), [](MainWindow* w) -> QWidget* {
                 auto* d = new QProgressDialog(QStringLiteral("Renomeando arquivos..."), QStringLiteral("Abortar"), 0, 10, w); d->setMinimumDuration(0); d->setValue(3); return d; }},
             {QStringLiteral("properties"), [this](MainWindow*) -> QWidget* {
@@ -225,6 +233,7 @@ class DialogThemeTest : public QObject {
         auto rectOf = [&](QWidget* w, QMargins m = {}) { return QRect(w->mapTo(d, QPoint(0, 0)), w->size()).marginsRemoved(m); };
         for(QWidget* w : d->findChildren<QWidget*>()) {
             if(!w->isVisibleTo(d) || !w->isEnabled() || w->objectName() == QLatin1String("explorerDialogUnderlay")) continue;
+            if(w->visibleRegion().isEmpty()) continue;   // scrolled out / clipped away by its scroll area (the long-path crumbs behind the address bar's "..."): nothing is painted
             if(auto* l = qobject_cast<QLabel*>(w)) {
                 if(l->text().trimmed().isEmpty() || !l->pixmap().isNull() || l->text().contains(QLatin1Char('<'))) continue;
                 ink(rectOf(l), 4.5, QStringLiteral("label \"%1\"").arg(l->text().left(30)));

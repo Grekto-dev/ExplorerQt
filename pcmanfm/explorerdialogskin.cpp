@@ -303,6 +303,12 @@ bool platformMayShowNatively(const QDialog* d) {
     return false;
 }
 
+// Two kinds of "common file dialog" are dressed. The app's own ExplorerFileDialog (property `explorerFileDialog`, a plain QDialog: it sizes itself to the
+// measured 706 x 473, lays out its own children and paints its own band) and the toolkit's QFileDialog (EXPLORER_FILE_DIALOG=qt: the way back), whose
+// children are Qt's and need the sheet rules, the measured size at the first show and the column fix. Nothing about the first depends on the second.
+bool isAppFileDialog(const QDialog* d) { return d->property("explorerFileDialog").toBool(); }
+bool isToolkitFileDialog(const QDialog* d) { return qobject_cast<const QFileDialog*>(d) != nullptr; }
+
 bool eligibleWindow(const QDialog* d) {
     return d->isWindow() && d->windowType() == Qt::Dialog;
 }
@@ -326,13 +332,16 @@ void Skin::applyLook() {
     dark_ = mode == QLatin1String("dark") ? true : (light_ ? false : ExplorerDialogTheme::paletteIsDark());
     ExplorerDialogTheme theme = ExplorerDialogTheme::of(dark_);
     QString extra;
-    if(qobject_cast<QFileDialog*>(d)) {
+    if(isToolkitFileDialog(d)) {
         // Abrir / Salvar como (M-E): 86 x 24 buttons; dark: list #191919, column header #333333, fields + button strip #383838 (light: as the others).
         extra = QStringLiteral("QFileDialog QDialogButtonBox QPushButton { min-width:60px; max-width:60px; padding-top:3px; padding-bottom:3px; }");
         if(dark_) {
             extra += QStringLiteral("QFileDialog QAbstractItemView { background:#191919; } QFileDialog QHeaderView { background:#333333; } QFileDialog QHeaderView::section { background:#333333; }");
             theme.footer = QColor(0x38, 0x38, 0x38);
         }
+    }
+    else if(isAppFileDialog(d) && dark_) {
+        theme.footer = QColor(0x38, 0x38, 0x38);   // the same measured dark band; the dialog paints its own children (list, fields, buttons): no sheet rule of the toolkit's
     }
     chrome_->setTheme(theme);
     d->setPalette(ExplorerDialogSkin::paletteFor(dark_));
@@ -369,7 +378,7 @@ void Skin::dress() {
         chrome_->setVisibleSize(d->width() - 2 * m, d->height() - 2 * m);
         d->setMouseTracking(true);
     }
-    if(auto* fd = qobject_cast<QFileDialog*>(d))   // Qt's detail list elides its date column ("26 Nov ...1:00:49"): keep every column readable
+    if(auto* fd = isToolkitFileDialog(d) ? static_cast<QFileDialog*>(d) : nullptr)   // Qt's detail list elides its date column ("26 Nov ...1:00:49"): keep every column readable
         if(QTreeView* tv = fd->findChild<QTreeView*>(QStringLiteral("treeView")))
             if(QAbstractItemModel* m = tv->model())
             {
@@ -533,14 +542,14 @@ bool Skin::eventFilter(QObject* watched, QEvent* event) {
     case QEvent::Show:
         // M-E: the common dialog's frame (Abrir / Salvar como) is 706 x 473. QFileDialog sizes itself to its own sizeHint AFTER it is polished (in
         // its constructor), so the measured size goes in at the first show.
-        if(resizable_ && !sizedOnce_ && qobject_cast<QFileDialog*>(d)) {
+        if(resizable_ && !sizedOnce_ && isToolkitFileDialog(d)) {   // (the app's own dialog sets its size, minimum and position in ExplorerFileDialog::setVisible)
             sizedOnce_ = true;
             d->resize(QSize(706, 473) + QSize(2 * chrome_->margin(), 2 * chrome_->margin()));
         }
         if(underlay_) { underlay_->setGeometry(d->rect()); underlay_->lower(); }
         chrome_->onShow();
         if(progress_) relayoutProgress();
-        if(qobject_cast<QFileDialog*>(d)) scheduleFileColumns();
+        if(isToolkitFileDialog(d)) scheduleFileColumns();
         break;
     case QEvent::WindowTitleChange:
         if(!d->windowTitle().isEmpty()) chrome_->setTitle(d->windowTitle());
