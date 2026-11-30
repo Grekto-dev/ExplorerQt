@@ -62,8 +62,10 @@ bool hasEveryHaydenRole(const QImage& shot, bool save = false) {
     for(int i = 0; i < wanted; ++i) if(countNear(shot, colourOfRole(kHaydenInTheDialog.at(i))) < 30) return false;
     return true;
 }
+// "Not drawn": a real Hayden icon paints hundreds of pixels of its colour (256 / 1024 measured); a few pixels of a Fluent glyph or of antialiased text can
+// land within the tolerance of a synthetic colour by chance (16 px of "pictures" in one shard run), so absence means fewer than the 30 of presence.
 bool hasNoSyntheticColour(const QImage& shot) {
-    for(const QString& role : kHaydenInTheDialog) if(countNear(shot, colourOfRole(role)) != 0) return false;
+    for(const QString& role : kHaydenInTheDialog) if(countNear(shot, colourOfRole(role)) >= 30) return false;
     return true;
 }
 
