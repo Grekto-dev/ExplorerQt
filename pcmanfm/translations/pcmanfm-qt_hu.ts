@@ -2220,6 +2220,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Egyéb alkalmazások</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Nyelv</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Nyelv:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>A rendszer követése</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Az új nyelv helyes alkalmazásához újra kell indítania a programot.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Újraindítás később</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8215,6 +8235,11 @@ Szeretné lecserélni?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Minden fájl (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Mentés &amp;típusa:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8449,6 +8474,198 @@ Szeretné lecserélni?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Fájl:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Rendszerfájlok telepítése</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Elkéri a rendszergazdai jelszót a rendszerablakban, és kiírja a két rendszerfájlt</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Rendszerfájlok eltávolítása</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Elkéri a rendszergazdai jelszót a rendszerablakban, és törli az ExplorerQt két rendszerfájlját</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>A kérés megszakítása</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Nem vár tovább a rendszergazdai jelszóra</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Hiányoznak a portált az ExplorerQt-hoz kötő rendszerfájlok. A /usr/share mappában vannak, és csak a rendszergazda írhat oda.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>A rendszerfájlok megvannak, de a program, amelyre mutatnak, nem található. Az újratelepítés a helyes helyre írja át a fájlt.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Kattintson a „Rendszerfájlok telepítése” gombra: az ExplorerQt megmutatja, mit fog írni, megerősítést kér, és megnyitja a rendszer jelszóablakát (polkit). Az ExplorerQt soha nem tárolja a jelszavát.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Ezen a számítógépen nincs pkexec (polkit), ezért az ExplorerQt nem tudja megnyitni a jelszóablakot.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>A mappa, ahová az ExplorerQt telepítve van, nem elfogadott karaktereket tartalmaz (szóközt, idézőjelet vagy ..). Helyezze át a telepítést egyszerűbb elérési útra, és nyissa meg újra a Beállításokat.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>A telepítőfájlok nem találhatók a program mellett (fejlesztői build?). A .deb csomag már telepíti ezeket a fájlokat; ha egy példányban nincsenek meg, használja a forráskód scripts/portal-system-files.sh szkriptjét (install --prefix &lt;telepítési mappa&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>A telepítés portálprogramja (libexec/explorerqt-portal) nem található: a fájlok mostani telepítése után a semmire mutatnának.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Egy másik fájl, amely nem az ExplorerQt-hoz tartozik (vagy egy hivatkozás), már a fájlok egyikének a helyén van. Az ExplorerQt nem írja felül.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Megnyithat egy terminált is, és futtathatja az alábbi parancsot: megmutatja, mit fog tenni, megerősítést kér, és csak ezután kéri el a sudótól a jelszavát. Utána térjen vissza ide; az állapot a Beállítások újbóli megnyitásakor frissül.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Az ExplorerQt rendszerfájljai telepítve vannak. Ha már nem szeretné használni a lehetőséget, eltávolíthatja őket: az ExplorerQt a rendszerablakban kéri el a jelszót. Ha a lehetőség be van kapcsolva, először kapcsolja ki, különben a többi alkalmazásnak nem lesz fájlpárbeszédablaka.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>A rendszerfájlok már telepítve vannak. Nincs teendő.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Sikertelen: a telepítés most nem végezhető el (lásd a fenti szöveget). Nem változott semmi.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>A kiírandó fájlok:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Telepítés</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Megszakítva: nem változott semmi.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>A rendszerfájlok telepítése… adja meg a jelszót a rendszerablakban.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Sikertelen: a telepítést nem sikerült előkészíteni (%1). Nem változott semmi.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Sikertelen: a rendszerfájlok innen nem távolíthatók el (nem az ExplorerQt-hoz tartoznak, vagy a .deb csomagból származnak). Nem változott semmi.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>A lehetőség be van kapcsolva. Ha most eltávolítja a rendszerfájlokat, a többi alkalmazásnak nem lesz Megnyitás és Mentés párbeszédablaka: a portál az ExplorerQt-ot keresi, nem találja, és nem használ másikat. Először kapcsolja ki a lehetőséget, aztán kattintson újra az Eltávolítás gombra.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Először kapcsolja ki</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Az eltávolítandó fájlok:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Eltávolítás</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>A rendszerfájlok eltávolítása… adja meg a jelszót a rendszerablakban.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Sikertelen: az eltávolítást nem sikerült elindítani (%1). Nem változott semmi.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Kész: a rendszerfájlok telepítve lettek. Semmi sem lett bekapcsolva: az ExplorerQt párbeszédablakának más alkalmazásokban való használatához kattintson a Bekapcsolás gombra.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Sikertelen: a parancs hiba nélkül befejeződött, de a fájlok nem a várt módon jelennek meg. Ellenőrizze a fenti állapotot.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Kész: a rendszerfájlok el lettek távolítva.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Sikertelen: a parancs hiba nélkül befejeződött, de a fájlok még mindig megvannak. Ellenőrizze a fenti állapotot.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Megszakítva: a jelszót nem adták meg, vagy a rendszer nem engedélyezte. Nem változott semmi.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Sikertelen: a rendszer nem nyitotta meg a jelszóablakot (nincs polkit hitelesítési ügynök a munkamenetben, vagy nem válaszolt). Nem változott semmi. Használja az alábbi parancsot egy terminálban.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Sikertelen: a pkexec nem indítható el. Nem változott semmi. Használja az alábbi parancsot egy terminálban.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Megszakítva: a kérés le lett állítva. A fenti állapot mutatja, mi van most.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Megszakítva: senki sem válaszolt a jelszóablakra időben. A fenti állapot mutatja, mi van most.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Sikertelen (kód: %1). A fenti állapot mutatja, mi van most.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>A rendszergazdai lépés csak olyan program fájljainak telepítését fogadja el, amely egyszerű elérési úton van, ideiglenes mappákon (/tmp, /var/tmp, /run) kívül, és legfeljebb 200 karakter hosszú. Helyezze át az ExplorerQt telepítését, például a saját mappájába, és nyissa meg újra a Beállításokat.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>A két fájl a számítógép minden felhasználójára érvényes, és erre a telepítésre mutat, itt: %1. A portálprogram: %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>Az ExplorerQt elkéri a rendszergazdai jelszót a rendszerablakban, és kiírja ezt a két fájlt a /usr/share mappába. Egyszerű szövegfájlok, és maguktól semmit sem kapcsolnak be. Ha az ExplorerQt párbeszédablakát más alkalmazásokban is használni szeretné, még rá kell kattintania a Bekapcsolás gombra. A jelszóablak az /usr/bin/sh parancsot fogja mutatni a &quot;# ExplorerQt: instalar arquivos do portal&quot; szöveggel (ez a sor mindig portugál nyelvű). A rendszer megmutatja a parancsot, de nem bizonyítja, ki kérte: a jelszót csak azután adja meg, hogy itt, az ExplorerQt-ban rákattintott a Telepítés gombra.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>Az ExplorerQt elkéri a rendszergazdai jelszót a rendszerablakban, és törli az ExplorerQt rendszerfájljait a /usr/share mappából. A jelszóablak az /usr/bin/sh parancsot fogja mutatni a &quot;# ExplorerQt: remover arquivos do portal&quot; szöveggel (ez a sor mindig portugál nyelvű). A rendszer megmutatja a parancsot, de nem bizonyítja, ki kérte: a jelszót csak azután adja meg, hogy itt, az ExplorerQt-ban rákattintott az Eltávolítás gombra. Maga a lehetőség (az Ön portals.conf fájlja) nem változik.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Sikertelen: biztonsági okból a rendszergazda nem írt ki semmit: a két célfájl egyike már létezik, és nem az ExplorerQt-hoz tartozik (vagy a .deb csomaghoz tartozik).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Sikertelen: biztonsági okból a rendszergazda nem törölt semmit: a két fájl egyike nem az ExplorerQt-hoz tartozik, hivatkozás, vagy a .deb csomaghoz tartozik.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>A kérés még futhat: már túljutott a jelszóablakon, és innen nem állítható le. Magától befejeződik; nyissa meg újra az oldalt a fájlok állapotának megtekintéséhez.</translation>
     </message>
 </context>
 <context>

@@ -2230,6 +2230,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>अन्य ऐप्स</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>भाषा</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>भाषा:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>सिस्टम के अनुसार</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>नई भाषा सही ढंग से लागू करने के लिए प्रोग्राम को पुनः आरंभ करना होगा.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>बाद में पुनः आरंभ करें</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8234,6 +8254,11 @@ Deseja substituí-lo?</source>
         <source>Todos os arquivos (*)</source>
         <translation>सभी फ़ाइलें (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>प्रकार के रूप में सहेजें (&amp;T):</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8468,6 +8493,198 @@ Deseja substituí-lo?</source>
     <message>
         <source>Arquivo:</source>
         <translation>फ़ाइल:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>सिस्टम फ़ाइलें इंस्टॉल करें</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>सिस्टम विंडो में व्यवस्थापक का पासवर्ड माँगता है और दोनों सिस्टम फ़ाइलें लिखता है</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>सिस्टम फ़ाइलें हटाएँ</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>सिस्टम विंडो में व्यवस्थापक का पासवर्ड माँगता है और ExplorerQt की दोनों सिस्टम फ़ाइलें मिटा देता है</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>अनुरोध रद्द करें</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>व्यवस्थापक के पासवर्ड की प्रतीक्षा रोक देता है</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>पोर्टल को ExplorerQt से जोड़ने वाली सिस्टम फ़ाइलें गायब हैं. वे /usr/share में रहती हैं और केवल व्यवस्थापक ही उन्हें लिख सकता है.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>सिस्टम फ़ाइलें मौजूद हैं, लेकिन जिस पोर्टल प्रोग्राम की ओर वे इशारा करती हैं वह नहीं मिला. दोबारा इंस्टॉल करने पर फ़ाइल सही स्थान के साथ फिर से लिखी जाएगी.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>&quot;सिस्टम फ़ाइलें इंस्टॉल करें&quot; पर क्लिक करें: ExplorerQt दिखाएगा कि वह क्या लिखेगा, आपसे पुष्टि माँगेगा और सिस्टम की पासवर्ड विंडो (polkit) खोलेगा. ExplorerQt आपका पासवर्ड कभी सहेजकर नहीं रखता.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>इस कंप्यूटर में pkexec (polkit) नहीं है, इसलिए ExplorerQt पासवर्ड विंडो नहीं खोल सकता.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>जिस फ़ोल्डर में ExplorerQt इंस्टॉल है, उसके पथ में ऐसे वर्ण हैं जिन्हें स्वीकार नहीं किया जाता (रिक्त स्थान, उद्धरण चिह्न या ..). इंस्टॉलेशन को किसी सरल पथ पर ले जाएँ और वरीयताएँ फिर से खोलें.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>इस प्रोग्राम के बगल में इंस्टॉलेशन फ़ाइलें नहीं मिलीं (शायद यह डेवलपमेंट बिल्ड है?). .deb पैकेज ये फ़ाइलें पहले ही इंस्टॉल कर देता है; इनके बिना किसी प्रति में, सोर्स कोड से scripts/portal-system-files.sh का उपयोग करें (install --prefix &lt;इंस्टॉलेशन फ़ोल्डर&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>इस इंस्टॉलेशन का पोर्टल प्रोग्राम (libexec/explorerqt-portal) नहीं मिला: अभी फ़ाइलें इंस्टॉल करने पर वे किसी भी चीज़ की ओर इशारा नहीं करेंगी.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>इन फ़ाइलों में से किसी एक की जगह पहले से कोई दूसरी फ़ाइल (या लिंक) मौजूद है, जो ExplorerQt की नहीं है. ExplorerQt उसे अधिलेखित नहीं करेगा.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>आप टर्मिनल खोलकर नीचे दिया गया कमांड भी चला सकते हैं: वह दिखाता है कि वह क्या करने वाला है, आपकी पुष्टि माँगता है, और उसके बाद ही sudo से पासवर्ड माँगता है. फिर यहाँ लौट आएँ; वरीयताएँ दोबारा खोलने पर स्थिति अपडेट हो जाती है.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ExplorerQt की सिस्टम फ़ाइलें इंस्टॉल हैं. यदि आप इस विकल्प का उपयोग नहीं करना चाहते, तो उन्हें हटा सकते हैं: ExplorerQt सिस्टम विंडो में पासवर्ड माँगता है. यदि विकल्प चालू है, तो पहले उसे बंद करें, नहीं तो अन्य ऐप्स के पास फ़ाइल डायलॉग नहीं रहेगा.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>सिस्टम फ़ाइलें पहले से इंस्टॉल हैं. कुछ करने की ज़रूरत नहीं है.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>विफल: अभी इंस्टॉलेशन नहीं हो सकता (ऊपर का पाठ देखें). कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>जो फ़ाइलें लिखी जाएँगी:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>इंस्टॉल करें</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>रद्द किया गया: कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>सिस्टम फ़ाइलें इंस्टॉल हो रही हैं... सिस्टम विंडो में पासवर्ड दर्ज करें.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>विफल: इंस्टॉलेशन तैयार नहीं किया जा सका (%1). कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>विफल: सिस्टम फ़ाइलें यहाँ से नहीं हटाई जा सकतीं (वे ExplorerQt की नहीं हैं, या .deb पैकेज से आई हैं). कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>विकल्प चालू है. यदि सिस्टम फ़ाइलें अभी हटा दी गईं, तो अन्य ऐप्स के पास खोलें और सहेजें डायलॉग नहीं रहेगा: पोर्टल ExplorerQt को खोजता है, नहीं मिलने पर किसी और का उपयोग नहीं करता. पहले विकल्प बंद करें, फिर दोबारा &quot;हटाएँ&quot; पर क्लिक करें.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>पहले बंद करें</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>जो फ़ाइलें हटाई जाएँगी:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>हटाएँ</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>सिस्टम फ़ाइलें हटाई जा रही हैं... सिस्टम विंडो में पासवर्ड दर्ज करें.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>विफल: हटाना शुरू नहीं किया जा सका (%1). कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>पूरा हुआ: सिस्टम फ़ाइलें इंस्टॉल हो गईं. कुछ भी चालू नहीं किया गया: अन्य ऐप्स में ExplorerQt का डायलॉग उपयोग करने के लिए, &quot;चालू करें&quot; पर क्लिक करें.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>विफल: कमांड बिना किसी त्रुटि के समाप्त हुआ, लेकिन फ़ाइलें अपेक्षा के अनुसार नहीं दिख रहीं. ऊपर की स्थिति देखें.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>पूरा हुआ: सिस्टम फ़ाइलें हटा दी गईं.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>विफल: कमांड बिना किसी त्रुटि के समाप्त हुआ, लेकिन फ़ाइलें अब भी दिख रही हैं. ऊपर की स्थिति देखें.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>रद्द किया गया: पासवर्ड दर्ज नहीं किया गया, या सिस्टम ने अनुमति नहीं दी. कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>विफल: सिस्टम ने पासवर्ड विंडो नहीं खोली (सत्र में polkit का कोई प्रमाणीकरण एजेंट नहीं है, या उसने जवाब नहीं दिया). कुछ भी नहीं बदला गया. नीचे दिया गया कमांड टर्मिनल में चलाएँ.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>विफल: pkexec शुरू नहीं किया जा सका. कुछ भी नहीं बदला गया. नीचे दिया गया कमांड टर्मिनल में चलाएँ.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>रद्द किया गया: अनुरोध रोक दिया गया. ऊपर की स्थिति दिखाती है कि अभी क्या मौजूद है.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>रद्द किया गया: समय पर किसी ने पासवर्ड विंडो का जवाब नहीं दिया. ऊपर की स्थिति दिखाती है कि अभी क्या मौजूद है.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>विफल (कोड %1). ऊपर की स्थिति दिखाती है कि अभी क्या मौजूद है.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>व्यवस्थापक वाला चरण फ़ाइलें केवल ऐसे प्रोग्राम के लिए इंस्टॉल करता है जो किसी सरल पथ पर हो, अस्थायी फ़ोल्डरों (/tmp, /var/tmp, /run) के बाहर हो और जिसका पथ 200 वर्णों से लंबा न हो. ExplorerQt के इंस्टॉलेशन को, उदाहरण के लिए, अपने होम फ़ोल्डर में ले जाएँ और वरीयताएँ फिर से खोलें.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>दोनों फ़ाइलें इस कंप्यूटर के सभी उपयोगकर्ताओं पर लागू होती हैं और इस इंस्टॉलेशन की ओर इशारा करती हैं, जो %1 में है. पोर्टल प्रोग्राम %1/libexec/explorerqt-portal है.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt सिस्टम विंडो में व्यवस्थापक का पासवर्ड माँगेगा और ये दोनों फ़ाइलें /usr/share में लिखेगा. ये सादे टेक्स्ट फ़ाइलें हैं और अपने आप कुछ भी चालू नहीं करतीं. अन्य ऐप्स में ExplorerQt का डायलॉग उपयोग करने के लिए आपको अब भी &quot;चालू करें&quot; पर क्लिक करना होगा. पासवर्ड विंडो में कमांड /usr/bin/sh और पाठ &quot;# ExplorerQt: instalar arquivos do portal&quot; दिखेगा (वह पंक्ति हमेशा पुर्तगाली में होती है). सिस्टम कमांड दिखाता है, लेकिन यह साबित नहीं करता कि उसे किसने माँगा: पासवर्ड तभी दर्ज करें जब आप यहाँ, ExplorerQt में, &quot;इंस्टॉल करें&quot; पर क्लिक कर चुके हों.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt सिस्टम विंडो में व्यवस्थापक का पासवर्ड माँगेगा और /usr/share में ExplorerQt की सिस्टम फ़ाइलें मिटा देगा. पासवर्ड विंडो में कमांड /usr/bin/sh और पाठ &quot;# ExplorerQt: remover arquivos do portal&quot; दिखेगा (वह पंक्ति हमेशा पुर्तगाली में होती है). सिस्टम कमांड दिखाता है, लेकिन यह साबित नहीं करता कि उसे किसने माँगा: पासवर्ड तभी दर्ज करें जब आप यहाँ, ExplorerQt में, &quot;हटाएँ&quot; पर क्लिक कर चुके हों. विकल्प अपने आप में (आपका portals.conf) नहीं बदलता.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>विफल: सुरक्षा के लिए व्यवस्थापक ने कुछ भी नहीं लिखा: दोनों गंतव्य फ़ाइलों में से एक पहले से मौजूद है और ExplorerQt की नहीं है (या .deb पैकेज की है).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>विफल: सुरक्षा के लिए व्यवस्थापक ने कुछ भी नहीं मिटाया: दोनों फ़ाइलों में से एक ExplorerQt की नहीं है, एक लिंक है, या .deb पैकेज की है.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>हो सकता है कि अनुरोध अब भी चल रहा हो: वह पासवर्ड विंडो से आगे निकल चुका है और यहाँ से उसे रोका नहीं जा सकता. वह अपने आप पूरा हो जाएगा; फ़ाइलों की स्थिति देखने के लिए पेज दोबारा खोलें.</translation>
     </message>
 </context>
 <context>

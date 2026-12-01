@@ -2231,6 +2231,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>تطبيقات أخرى</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>اللغة</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>اللغة:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>اتباع النظام</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>لتطبيق اللغة الجديدة بشكل صحيح، يجب إعادة تشغيل البرنامج.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>إعادة التشغيل لاحقًا</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8254,6 +8274,11 @@ Deseja substituí-lo?</source>
         <source>Todos os arquivos (*)</source>
         <translation>كل الملفات (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>حفظ ك&amp;نوع:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8488,6 +8513,198 @@ Deseja substituí-lo?</source>
     <message>
         <source>Arquivo:</source>
         <translation>الملف:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>تثبيت ملفات النظام</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>يطلب كلمة مرور المسؤول في نافذة النظام ويكتب ملفَّي النظام</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>إزالة ملفات النظام</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>يطلب كلمة مرور المسؤول في نافذة النظام ويحذف ملفَّي نظام ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>إلغاء الطلب</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>يتوقف عن انتظار كلمة مرور المسؤول</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>ملفات النظام التي تربط البوابة بـ ExplorerQt غير موجودة. توجد في /usr/share ولا يستطيع الكتابة فيها إلا المسؤول.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>ملفات النظام موجودة، لكن برنامج البوابة الذي تشير إليه لم يُعثر عليه. إعادة التثبيت تعيد كتابة الملف بالموقع الصحيح.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>انقر &quot;تثبيت ملفات النظام&quot;: يعرض ExplorerQt ما سيكتبه، ويطلب تأكيدك، ثم يفتح نافذة كلمة مرور النظام (polkit). لا يحفظ ExplorerQt كلمة مرورك أبدًا.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>لا يوجد pkexec (polkit) على هذا الكمبيوتر، لذلك لا يستطيع ExplorerQt فتح نافذة كلمة المرور.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>المجلد الذي ثُبّت فيه ExplorerQt يحتوي على أحرف غير مقبولة (مسافات أو علامات اقتباس أو ..). انقل التثبيت إلى مسار أبسط ثم افتح التفضيلات مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>لم يُعثر على ملفات التثبيت بجانب هذا البرنامج (نسخة تطوير؟). تثبّت الحزمة .deb هذه الملفات بالفعل؛ أما النسخة التي تخلو منها فاستخدم scripts/portal-system-files.sh من الشفرة المصدرية (install --prefix &lt;مجلد التثبيت&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>لم يُعثر على برنامج البوابة الخاص بهذا التثبيت (libexec/explorerqt-portal): تثبيت الملفات الآن سيجعلها تشير إلى لا شيء.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>يوجد بالفعل في مكان أحد هذه الملفات ملف آخر لا يخص ExplorerQt (أو رابط). لن يستبدله ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>يمكنك أيضًا فتح الطرفية وتشغيل الأمر أدناه: فهو يعرض ما سيفعله، ويطلب تأكيدك، ولا يطلب كلمة المرور من sudo إلا بعد ذلك. ثم عد إلى هنا؛ تتحدّث الحالة عند إعادة فتح التفضيلات.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ملفات نظام ExplorerQt مثبّتة. إذا لم تعد تريد استخدام الخيار فيمكنك إزالتها: يطلب ExplorerQt كلمة المرور في نافذة النظام. إذا كان الخيار قيد التشغيل فأوقف تشغيله أولًا، وإلا بقيت التطبيقات الأخرى بلا مربع حواري للملفات.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>إلغاء الأمر</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>ملفات النظام مثبّتة بالفعل. لا يوجد ما يلزم فعله.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>فشل: لا يمكن إجراء التثبيت الآن (انظر النص أعلاه). لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>الملفات التي ستُكتب:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>تثبيت</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>أُلغي: لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>جارٍ تثبيت ملفات النظام... أدخل كلمة المرور في نافذة النظام.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>فشل: تعذّر تجهيز التثبيت (%1). لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>فشل: لا يمكن إزالة ملفات النظام من هنا (فهي لا تخص ExplorerQt أو تأتي من الحزمة .deb). لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>الخيار قيد التشغيل. إذا أُزيلت ملفات النظام الآن، بقيت التطبيقات الأخرى بلا مربع حواري للفتح والحفظ: تبحث البوابة عن ExplorerQt فلا تجده ولا تستخدم غيره. أوقف تشغيل الخيار أولًا، ثم انقر إزالة مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>إيقاف التشغيل أولًا</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>الملفات التي ستُزال:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>جارٍ إزالة ملفات النظام... أدخل كلمة المرور في نافذة النظام.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>فشل: تعذّر بدء الإزالة (%1). لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>اكتمل: تم تثبيت ملفات النظام. لم يتم تشغيل أي شيء: لاستخدام مربع ExplorerQt الحواري في التطبيقات الأخرى، انقر تشغيل.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>فشل: انتهى الأمر دون خطأ، لكن الملفات لا تظهر كما هو متوقع. تحقق من الحالة أعلاه.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>اكتمل: تمت إزالة ملفات النظام.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>فشل: انتهى الأمر دون خطأ، لكن الملفات ما زالت تظهر. تحقق من الحالة أعلاه.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>أُلغي: لم تُدخَل كلمة المرور أو لم يسمح النظام. لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>فشل: لم يفتح النظام نافذة كلمة المرور (لا يوجد وكيل مصادقة polkit في الجلسة أو لم يستجب). لم يتغير شيء. استخدم الأمر أدناه في الطرفية.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>فشل: تعذّر تشغيل pkexec. لم يتغير شيء. استخدم الأمر أدناه في الطرفية.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>أُلغي: تم إيقاف الطلب. تعرض الحالة أعلاه ما هو موجود الآن.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>أُلغي: لم يستجب أحد لنافذة كلمة المرور في الوقت المناسب. تعرض الحالة أعلاه ما هو موجود الآن.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>فشل (الرمز %1). تعرض الحالة أعلاه ما هو موجود الآن.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>لا يقبل المسؤول تثبيت الملفات إلا لبرنامج موجود في مسار بسيط، وخارج المجلدات المؤقتة (/tmp و/var/tmp و/run)، ولا يزيد طوله على 200 حرف. انقل تثبيت ExplorerQt، مثلًا إلى مجلدك الشخصي، ثم افتح التفضيلات مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>يسري الملفان على كل مستخدمي هذا الكمبيوتر ويشيران إلى هذا التثبيت في %1. برنامج البوابة هو %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>سيطلب ExplorerQt كلمة مرور المسؤول في نافذة النظام ويكتب هذين الملفين في /usr/share. هما ملفان نصيان عاديان ولا يشغّلان أي شيء من تلقاء نفسيهما. ولاستخدام مربع ExplorerQt الحواري في التطبيقات الأخرى ما زال عليك النقر على تشغيل. ستعرض نافذة كلمة المرور الأمر /usr/bin/sh مع النص &quot;# ExplorerQt: instalar arquivos do portal&quot; (هذا السطر دائمًا بالبرتغالية). يعرض النظام الأمر لكنه لا يثبت من طلبه: أدخل كلمة المرور فقط بعد أن تنقر تثبيت هنا، في ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>سيطلب ExplorerQt كلمة مرور المسؤول في نافذة النظام ويحذف ملفات نظام ExplorerQt الموجودة في /usr/share. ستعرض نافذة كلمة المرور الأمر /usr/bin/sh مع النص &quot;# ExplorerQt: remover arquivos do portal&quot; (هذا السطر دائمًا بالبرتغالية). يعرض النظام الأمر لكنه لا يثبت من طلبه: أدخل كلمة المرور فقط بعد أن تنقر إزالة هنا، في ExplorerQt. أما الخيار نفسه (ملف portals.conf الخاص بك) فلا يتغير.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>فشل: حفاظًا على الأمان لم يكتب المسؤول أي شيء: أحد ملفَّي الوجهة موجود بالفعل ولا يخص ExplorerQt (أو يخص الحزمة .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>فشل: حفاظًا على الأمان لم يحذف المسؤول أي شيء: أحد الملفين لا يخص ExplorerQt أو هو رابط أو يخص الحزمة .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>قد يكون الطلب ما زال قيد التنفيذ: فقد تجاوز نافذة كلمة المرور ولم يعد ممكنًا إيقافه من هنا. سينتهي من تلقاء نفسه؛ أعد فتح الصفحة لترى حالة الملفات.</translation>
     </message>
 </context>
 <context>

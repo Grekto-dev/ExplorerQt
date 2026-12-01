@@ -2212,6 +2212,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Önnur forrit</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Tungumál</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Tungumál:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Fylgja kerfinu</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Til að nýja tungumálið virki rétt þarf að endurræsa forritið.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Endurræsa síðar</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8210,6 +8230,11 @@ Viltu skipta því út?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Allar skrár (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Vista sem &amp;gerð:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8444,6 +8469,198 @@ Viltu skipta því út?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Skrá:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Setja upp kerfisskrár</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Biður um stjórnandalykilorðið í kerfisglugganum og skrifar skrárnar tvær í kerfið</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Fjarlægja kerfisskrár</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Biður um stjórnandalykilorðið í kerfisglugganum og eyðir kerfisskránum tveimur frá ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Hætta við beiðnina</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Hættir að bíða eftir stjórnandalykilorðinu</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Kerfisskrárnar sem tengja gáttina við ExplorerQt vantar. Þær eru í /usr/share og aðeins stjórnandi getur skrifað í þær.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Kerfisskrárnar eru til, en gáttarforritið sem þær vísa á fannst ekki. Ef þú setur upp aftur er skráin skrifuð upp á nýtt með réttri staðsetningu.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Smelltu á „Setja upp kerfisskrár“: ExplorerQt sýnir hvað verður skrifað, biður þig um að staðfesta og opnar lykilorðsglugga kerfisins (polkit). ExplorerQt geymir aldrei lykilorðið þitt.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Þessi tölva er ekki með pkexec (polkit), svo ExplorerQt getur ekki opnað lykilorðsgluggann.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Í möppunni þar sem ExplorerQt er uppsett eru stafir sem ekki eru leyfðir (bil, gæsalappir eða ..). Færðu uppsetninguna á einfaldari slóð og opnaðu Stillingar aftur.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Uppsetningarskrárnar fundust ekki við hliðina á þessu forriti (þróunarútgáfa?). .deb-pakkinn setur þessar skrár nú þegar upp; í afriti án þeirra skaltu nota scripts/portal-system-files.sh úr frumkóðanum (install --prefix &lt;uppsetningarmappa&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Gáttarforrit þessarar uppsetningar (libexec/explorerqt-portal) fannst ekki: ef skrárnar væru settar upp núna myndu þær vísa á ekkert.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Önnur skrá sem tilheyrir ekki ExplorerQt (eða tengill) er nú þegar þar sem ein af þessum skrám á að vera. ExplorerQt skrifar ekki yfir hana.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Þú getur líka opnað skeljarglugga og keyrt skipunina hér að neðan: hún sýnir hvað hún ætlar að gera, biður um staðfestingu þína og biður ekki sudo um lykilorðið fyrr en þá. Komdu svo aftur hingað; staðan uppfærist þegar þú opnar Stillingar aftur.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Kerfisskrár ExplorerQt eru uppsettar. Ef þú vilt ekki nota valkostinn lengur geturðu fjarlægt þær: ExplorerQt biður um lykilorðið í kerfisglugganum. Ef kveikt er á valkostinum skaltu slökkva á honum fyrst, annars verða önnur forrit án skráarglugga.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Hætta við</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Kerfisskrárnar eru þegar uppsettar. Ekkert að gera.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Mistókst: ekki er hægt að setja upp núna (sjá textann hér að ofan). Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Skrár sem verða skrifaðar:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Setja upp</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Hætt við: engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Set upp kerfisskrárnar... sláðu inn lykilorðið í kerfisglugganum.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Mistókst: ekki tókst að undirbúa uppsetninguna (%1). Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Mistókst: ekki er hægt að fjarlægja kerfisskrárnar héðan (þær tilheyra ekki ExplorerQt eða koma úr .deb-pakkanum). Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Kveikt er á valkostinum. Ef kerfisskrárnar eru fjarlægðar núna verða önnur forrit án opna- og vistunargluggans: gáttin leitar að ExplorerQt, finnur það ekki og notar ekkert annað. Slökktu fyrst á valkostinum og smelltu svo aftur á Fjarlægja.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Slökkva fyrst</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Skrár sem verða fjarlægðar:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Fjarlægja</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Fjarlægi kerfisskrárnar... sláðu inn lykilorðið í kerfisglugganum.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Mistókst: ekki tókst að hefja fjarlægingu (%1). Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Lokið: kerfisskrárnar voru settar upp. Ekkert var kveikt á: til að nota glugga ExplorerQt í öðrum forritum skaltu smella á Kveikja.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Mistókst: skipuninni lauk án villu, en skrárnar líta ekki út eins og búist var við. Athugaðu stöðuna hér að ofan.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Lokið: kerfisskrárnar voru fjarlægðar.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Mistókst: skipuninni lauk án villu, en skrárnar eru enn til staðar. Athugaðu stöðuna hér að ofan.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Hætt við: lykilorðið var ekki slegið inn eða kerfið veitti ekki heimild. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Mistókst: kerfið opnaði ekki lykilorðsgluggann (enginn auðkenningarfulltrúi polkit er í lotunni eða hann svaraði ekki). Engu var breytt. Notaðu skipunina hér að neðan í skeljarglugga.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Mistókst: ekki tókst að ræsa pkexec. Engu var breytt. Notaðu skipunina hér að neðan í skeljarglugga.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Hætt við: beiðnin var stöðvuð. Staðan hér að ofan sýnir hvað er til núna.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Hætt við: enginn svaraði lykilorðsglugganum í tæka tíð. Staðan hér að ofan sýnir hvað er til núna.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Mistókst (kóði %1). Staðan hér að ofan sýnir hvað er til núna.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Stjórnandaskrefið tekur aðeins við uppsetningu skránna fyrir forrit sem er á einfaldri slóð, utan tímabundinna mappa (/tmp, /var/tmp, /run) og ekki lengri en 200 stafir. Færðu uppsetningu ExplorerQt, til dæmis í heimamöppuna þína, og opnaðu Stillingar aftur.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Báðar skrárnar gilda fyrir alla notendur þessarar tölvu og vísa á þessa uppsetningu, í %1. Gáttarforritið er %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt biður um stjórnandalykilorðið í kerfisglugganum og skrifar þessar tvær skrár í /usr/share. Þetta eru venjulegar textaskrár sem kveikja ekki á neinu sjálfar. Til að nota glugga ExplorerQt í öðrum forritum þarftu enn að smella á Kveikja. Lykilorðsglugginn sýnir skipunina /usr/bin/sh með textanum &quot;# ExplorerQt: instalar arquivos do portal&quot; (sú lína er alltaf á portúgölsku). Kerfið sýnir skipunina en sannar ekki hver bað um hana: sláðu lykilorðið inn aðeins eftir að þú hefur smellt á Setja upp hér, í ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt biður um stjórnandalykilorðið í kerfisglugganum og eyðir kerfisskrám ExplorerQt sem eru í /usr/share. Lykilorðsglugginn sýnir skipunina /usr/bin/sh með textanum &quot;# ExplorerQt: remover arquivos do portal&quot; (sú lína er alltaf á portúgölsku). Kerfið sýnir skipunina en sannar ekki hver bað um hana: sláðu lykilorðið inn aðeins eftir að þú hefur smellt á Fjarlægja hér, í ExplorerQt. Valkosturinn sjálfur (portals.conf notandans) breytist ekki.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Mistókst: af öryggisástæðum skrifaði stjórnandinn ekkert: ein af skránum tveimur er nú þegar til og tilheyrir ekki ExplorerQt (eða tilheyrir .deb-pakkanum).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Mistókst: af öryggisástæðum eyddi stjórnandinn engu: ein af skránum tveimur tilheyrir ekki ExplorerQt, er tengill eða tilheyrir .deb-pakkanum.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Beiðnin gæti enn verið í gangi: hún er komin framhjá lykilorðsglugganum og ekki er lengur hægt að stöðva hana héðan. Henni lýkur sjálfri; opnaðu síðuna aftur til að sjá stöðu skránna.</translation>
     </message>
 </context>
 <context>

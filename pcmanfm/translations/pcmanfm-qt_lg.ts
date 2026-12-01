@@ -2054,6 +2054,14 @@ Biyinza kuyamba ssinga amaterekero ago gaba gakomezedwawo.</translation>
         <source>Escuro</source>
         <translation>Ekizikiza</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Olulimi</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Olulimi:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

@@ -2222,6 +2222,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Citas lietotnes</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Valoda</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Valoda:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Sekot sistēmai</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Lai pareizi lietotu jauno valodu, programma ir jāpārstartē.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Pārstartēt vēlāk</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8225,6 +8245,11 @@ Vai vēlaties to aizstāt?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Visi faili (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Saglabāt kā &amp;tipu:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8459,6 +8484,198 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Fails:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Instalēt sistēmas failus</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Sistēmas logā pieprasa administratora paroli un ieraksta abus sistēmas failus</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Noņemt sistēmas failus</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Sistēmas logā pieprasa administratora paroli un izdzēš abus ExplorerQt sistēmas failus</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Atcelt pieprasījumu</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Pārtrauc gaidīt administratora paroli</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Trūkst sistēmas failu, kas savieno portālu ar ExplorerQt. Tie atrodas mapē /usr/share, un tos var ierakstīt tikai administrators.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Sistēmas faili pastāv, bet portāla programma, uz kuru tie norāda, netika atrasta. Instalējot vēlreiz, fails tiek pārrakstīts ar pareizo atrašanās vietu.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Noklikšķiniet uz “Instalēt sistēmas failus”: ExplorerQt parāda, ko ierakstīs, lūdz jūsu apstiprinājumu un atver sistēmas paroles logu (polkit). ExplorerQt nekad neglabā jūsu paroli.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Šajā datorā nav pkexec (polkit), tāpēc ExplorerQt nevar atvērt paroles logu.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Mape, kurā instalēts ExplorerQt, satur rakstzīmes, kas netiek pieņemtas (atstarpes, pēdiņas vai ..). Pārvietojiet instalāciju uz vienkāršāku ceļu un vēlreiz atveriet Preferences.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Instalācijas faili netika atrasti blakus šai programmai (izstrādes būvējums?). Pakotne .deb šos failus jau instalē; ja kopijā to nav, izmantojiet scripts/portal-system-files.sh no pirmkoda (install --prefix &lt;instalācijas mape&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Šīs instalācijas portāla programma (libexec/explorerqt-portal) netika atrasta: ja faili tiktu instalēti tagad, tie norādītu uz neko.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Viena no šiem failiem vietā jau atrodas cits fails, kas nepieder ExplorerQt (vai saite). ExplorerQt to nepārrakstīs.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Varat arī atvērt termināli un palaist tālāk redzamo komandu: tā parāda, ko darīs, lūdz jūsu apstiprinājumu un tikai tad pieprasa paroli no sudo. Pēc tam atgriezieties šeit; stāvoklis tiek atjaunināts, kad atkal atverat Preferences.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ExplorerQt sistēmas faili ir instalēti. Ja vairs nevēlaties izmantot šo opciju, varat tos noņemt: ExplorerQt pieprasa paroli sistēmas logā. Ja opcija ir ieslēgta, vispirms to izslēdziet, citādi pārējām lietotnēm nebūs failu dialoglodziņa.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Sistēmas faili jau ir instalēti. Nekas nav jādara.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Neizdevās: instalāciju pašlaik nevar veikt (skatiet tekstu augstāk). Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Faili, kas tiks ierakstīti:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Instalēt</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Atcelts: nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Notiek sistēmas failu instalēšana... ievadiet paroli sistēmas logā.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Neizdevās: instalāciju neizdevās sagatavot (%1). Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Neizdevās: sistēmas failus no šejienes nevar noņemt (tie nepieder ExplorerQt vai nāk no pakotnes .deb). Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Opcija ir ieslēgta. Ja sistēmas faili tagad tiks noņemti, pārējām lietotnēm nebūs atvēršanas un saglabāšanas dialoglodziņa: portāls meklē ExplorerQt, neatrod to un neizmanto citu. Vispirms izslēdziet opciju, tad vēlreiz noklikšķiniet uz Noņemt.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Vispirms izslēgt</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Faili, kas tiks noņemti:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Noņemt</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Notiek sistēmas failu noņemšana... ievadiet paroli sistēmas logā.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Neizdevās: noņemšanu neizdevās sākt (%1). Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Gatavs: sistēmas faili ir instalēti. Nekas netika ieslēgts: lai izmantotu ExplorerQt dialoglodziņu citās lietotnēs, noklikšķiniet uz Ieslēgt.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Neizdevās: komanda beidzās bez kļūdas, bet faili neparādās, kā gaidīts. Pārbaudiet stāvokli augstāk.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Gatavs: sistēmas faili ir noņemti.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Neizdevās: komanda beidzās bez kļūdas, bet faili joprojām parādās. Pārbaudiet stāvokli augstāk.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Atcelts: parole netika ievadīta vai sistēma nedeva atļauju. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Neizdevās: sistēma neatvēra paroles logu (sesijā nav polkit autentifikācijas aģenta, vai arī tas neatbildēja). Nekas netika mainīts. Izmantojiet tālāk redzamo komandu terminālī.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Neizdevās: pkexec neizdevās palaist. Nekas netika mainīts. Izmantojiet tālāk redzamo komandu terminālī.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Atcelts: pieprasījums tika apturēts. Stāvoklis augstāk rāda, kas pastāv tagad.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Atcelts: neviens laikus neatbildēja uz paroles logu. Stāvoklis augstāk rāda, kas pastāv tagad.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Neizdevās (kods %1). Stāvoklis augstāk rāda, kas pastāv tagad.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Administrators piekrīt instalēt failus tikai programmai, kas atrodas vienkāršā ceļā, ārpus pagaidu mapēm (/tmp, /var/tmp, /run) un ir ne garāks par 200 rakstzīmēm. Pārvietojiet ExplorerQt instalāciju, piemēram, uz savu personīgo mapi, un vēlreiz atveriet Preferences.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Abi faili attiecas uz visiem šī datora lietotājiem un norāda uz šo instalāciju mapē %1. Portāla programma ir %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt sistēmas logā pieprasīs administratora paroli un ierakstīs šos divus failus mapē /usr/share. Tie ir vienkārši teksta faili, un paši nekā neieslēdz. Lai izmantotu ExplorerQt dialoglodziņu citās lietotnēs, jums joprojām jānoklikšķina uz Ieslēgt. Paroles logā būs redzama komanda /usr/bin/sh ar tekstu &quot;# ExplorerQt: instalar arquivos do portal&quot; (šī rindiņa vienmēr ir portugāļu valodā). Sistēma parāda komandu, bet neapliecina, kas to pieprasīja: ievadiet paroli tikai pēc tam, kad esat noklikšķinājis uz Instalēt šeit, ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt sistēmas logā pieprasīs administratora paroli un izdzēsīs ExplorerQt sistēmas failus mapē /usr/share. Paroles logā būs redzama komanda /usr/bin/sh ar tekstu &quot;# ExplorerQt: remover arquivos do portal&quot; (šī rindiņa vienmēr ir portugāļu valodā). Sistēma parāda komandu, bet neapliecina, kas to pieprasīja: ievadiet paroli tikai pēc tam, kad esat noklikšķinājis uz Noņemt šeit, ExplorerQt. Pati opcija (jūsu portals.conf) nemainās.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Neizdevās: drošības dēļ administrators neko neierakstīja: viens no abiem mērķa failiem jau pastāv un nepieder ExplorerQt (vai pieder pakotnei .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Neizdevās: drošības dēļ administrators neko neizdzēsa: viens no abiem failiem nepieder ExplorerQt, ir saite vai pieder pakotnei .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Pieprasījums, iespējams, vēl tiek izpildīts: tas jau ir pagājis garām paroles logam, un no šejienes to vairs nevar apturēt. Tas beigsies pats; atkārtoti atveriet lapu, lai redzētu failu stāvokli.</translation>
     </message>
 </context>
 <context>

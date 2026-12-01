@@ -2202,6 +2202,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Autras aplicacions</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Lenga</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Lenga :</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Seguir lo sistèma</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Per aplicar corrèctament la nova lenga, cal reaviar lo programa.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Reaviar mai tard</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8200,6 +8220,11 @@ Volètz lo remplaçar ?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Totes los fichièrs (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Enregistrar coma &amp;tipe :</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8434,6 +8459,198 @@ Volètz lo remplaçar ?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Fichièr :</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Installar los fichièrs del sistèma</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Demanda lo senhal de l’administrator dins la fenèstra del sistèma e escriu los dos fichièrs del sistèma</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Suprimir los fichièrs del sistèma</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Demanda lo senhal de l’administrator dins la fenèstra del sistèma e suprimís los dos fichièrs del sistèma d’ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Anullar la demanda</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Arrèsta d’esperar lo senhal de l’administrator</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Mancan los fichièrs del sistèma que ligan lo portal a ExplorerQt. Son dins /usr/share e sol l’administrator i pòt escriure.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Los fichièrs del sistèma existisson, mas lo programa del portal cap al qual apuntan es pas estat trobat. Installar tornar crea lo fichièr amb l’emplaçament corrècte.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Clicatz sus « Installar los fichièrs del sistèma » : ExplorerQt mòstra çò que va escriure, demanda vòstra confirmacion e dobrís la fenèstra de senhal del sistèma (polkit). ExplorerQt garda jamai vòstre senhal.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Aqueste ordenador a pas pkexec (polkit), doncas ExplorerQt pòt pas dobrir la fenèstra de senhal.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Lo dossièr ont ExplorerQt es installat conten de caractèrs pas acceptats (espacis, verguetas o ..). Desplaçatz l’installacion cap a un camin mai simple e tornatz dobrir las Preferéncias.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Los fichièrs d’installacion son pas estats trobats a costat d’aqueste programa (una version de desvolopament ?). Lo paquet .deb installa ja aqueles fichièrs ; dins una còpia que los a pas, utilizatz scripts/portal-system-files.sh del còde font (install --prefix &lt;dossièr d’installacion&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Lo programa del portal d’aquesta installacion (libexec/explorerqt-portal) es pas estat trobat : installar los fichièrs ara los faría apuntar cap a res.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Un autre fichièr que pertòca pas a ExplorerQt (o un ligam) es ja a la plaça d’un d’aqueles fichièrs. ExplorerQt l’espotirà pas.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Podètz tanben dobrir un terminal e executar la comanda çaijós : mostra çò que va far, demanda vòstra confirmacion e pas qu’alara demanda a sudo vòstre senhal. Puèi tornatz aquí ; l’estat s’actualiza quand tornatz dobrir las Preferéncias.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Los fichièrs del sistèma d’ExplorerQt son installats. Se volètz pas mai utilizar l’opcion, los podètz suprimir : ExplorerQt demanda lo senhal dins la fenèstra del sistèma. Se l’opcion es activada, desactivatz-la d’en primièr, siquenon las autras aplicacions auràn pas mai de bóstia de dialòg de fichièrs.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anullar</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Los fichièrs del sistèma son ja installats. I a pas res de far.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Fracàs : l’installacion se pòt pas far ara (vejatz lo tèxte çaisús). Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Fichièrs que seràn escriches :</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Installar</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Anullat : res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Installacion dels fichièrs del sistèma… picatz lo senhal dins la fenèstra del sistèma.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Fracàs : l’installacion a pas pogut èsser preparada (%1). Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Fracàs : los fichièrs del sistèma se pòdon pas suprimir d’aquí (pertòcan pas a ExplorerQt, o venon del paquet .deb). Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>L’opcion es activada. Se los fichièrs del sistèma son suprimits ara, las autras aplicacions auràn pas mai de bóstia de dialòg Dobrir e Enregistrar : lo portal cerca ExplorerQt, lo tròba pas e n’utiliza pas cap d’autre. Desactivatz d’en primièr l’opcion, puèi clicatz tornar sus Suprimir.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Desactivar d’en primièr</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Fichièrs que seràn suprimits :</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Suprimir</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Supression dels fichièrs del sistèma… picatz lo senhal dins la fenèstra del sistèma.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Fracàs : la supression a pas pogut èsser aviada (%1). Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Acabat : los fichièrs del sistèma son estats installats. Res es pas estat activat : per utilizar la bóstia de dialòg d’ExplorerQt dins las autras aplicacions, clicatz sus Activar.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Fracàs : la comanda s’es acabada sens error, mas los fichièrs apareisson pas coma previst. Verificatz l’estat çaisús.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Acabat : los fichièrs del sistèma son estats suprimits.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Fracàs : la comanda s’es acabada sens error, mas los fichièrs apareisson encara. Verificatz l’estat çaisús.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Anullat : lo senhal es pas estat picat, o lo sistèma l’a pas autorizat. Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Fracàs : lo sistèma a pas dobèrt la fenèstra de senhal (i a pas d’agent d’autentificacion polkit dins la session, o a pas respondut). Res es pas estat modificat. Utilizatz la comanda çaijós dins un terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Fracàs : pkexec a pas pogut èsser lançat. Res es pas estat modificat. Utilizatz la comanda çaijós dins un terminal.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Anullat : la demanda es estada interrompuda. L’estat çaisús mòstra çò qu’existís ara.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Anullat : degun a pas respondut a la fenèstra de senhal a temps. L’estat çaisús mòstra çò qu’existís ara.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Fracàs (còde %1). L’estat çaisús mòstra çò qu’existís ara.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>L’etapa administrator accepta pas d’installar los fichièrs que per un programa situat dins un camin simple, fòra dels dossièrs temporaris (/tmp, /var/tmp, /run), e de 200 caractèrs au mai. Desplaçatz l’installacion d’ExplorerQt, per exemple dins vòstre dossièr personal, e tornatz dobrir las Preferéncias.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Los dos fichièrs valon per totes los utilizaires d’aqueste ordenador e apuntan cap a aquesta installacion, dins %1. Lo programa del portal es %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt demandarà lo senhal de l’administrator dins la fenèstra del sistèma e escriurà aqueles dos fichièrs dins /usr/share. Son de fichièrs tèxte simples e activan pas res tot sols. Per utilizar la bóstia de dialòg d’ExplorerQt dins las autras aplicacions, vos cal encara clicar sus Activar. La fenèstra de senhal mostrarà la comanda /usr/bin/sh amb lo tèxte &quot;# ExplorerQt: instalar arquivos do portal&quot; (aquela linha es totjorn en portugués). Lo sistèma mòstra la comanda, mas pròva pas qual l’a demandada : picatz lo senhal pas qu’aprèp aver clicat sus Installar aicí, dins ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt demandarà lo senhal de l’administrator dins la fenèstra del sistèma e suprimirà los fichièrs del sistèma d’ExplorerQt que son dins /usr/share. La fenèstra de senhal mostrarà la comanda /usr/bin/sh amb lo tèxte &quot;# ExplorerQt: remover arquivos do portal&quot; (aquela linha es totjorn en portugués). Lo sistèma mòstra la comanda, mas pròva pas qual l’a demandada : picatz lo senhal pas qu’aprèp aver clicat sus Suprimir aicí, dins ExplorerQt. L’opcion en se (vòstre portals.conf) cambia pas.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Fracàs : per seguretat, l’administrator a pas res escrich : un dels dos fichièrs de destinacion existís ja e pertòca pas a ExplorerQt (o pertòca al paquet .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Fracàs : per seguretat, l’administrator a pas res suprimit : un dels dos fichièrs pertòca pas a ExplorerQt, es un ligam, o pertòca al paquet .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>La demanda es benlèu encara en cors : a ja passat la fenèstra de senhal e pòt pas mai èsser interrompuda d’aquí. S’acabarà tota sola ; tornatz dobrir la pagina per veire l’estat dels fichièrs.</translation>
     </message>
 </context>
 <context>

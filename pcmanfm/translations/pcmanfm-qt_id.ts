@@ -2229,6 +2229,26 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <source>Outros aplicativos</source>
         <translation>Aplikasi lain</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Bahasa</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Bahasa:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Ikuti sistem</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Agar bahasa baru diterapkan dengan benar, program perlu dimulai ulang.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Mulai ulang nanti</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8234,6 +8254,11 @@ Apakah Anda ingin menggantinya?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Semua file (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Simpan sebagai &amp;tipe:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8468,6 +8493,198 @@ Apakah Anda ingin menggantinya?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>File:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Instal file sistem</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Meminta kata sandi administrator di jendela sistem dan menulis dua file sistem</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Hapus file sistem</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Meminta kata sandi administrator di jendela sistem dan menghapus dua file sistem ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Batalkan permintaan</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Berhenti menunggu kata sandi administrator</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>File sistem yang menghubungkan portal ke ExplorerQt tidak ada. File itu berada di /usr/share dan hanya administrator yang dapat menulisnya.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>File sistem ada, tetapi program portal yang ditunjuknya tidak ditemukan. Menginstal ulang akan menulis ulang file dengan lokasi yang benar.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Klik &quot;Instal file sistem&quot;: ExplorerQt menampilkan apa yang akan ditulis, meminta konfirmasi Anda, lalu membuka jendela kata sandi sistem (polkit). ExplorerQt tidak pernah menyimpan kata sandi Anda.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Komputer ini tidak memiliki pkexec (polkit), sehingga ExplorerQt tidak dapat membuka jendela kata sandi.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Folder tempat ExplorerQt diinstal memiliki karakter yang tidak diterima (spasi, tanda kutip, atau ..). Pindahkan instalasi ke lokasi yang lebih sederhana, lalu buka Preferensi lagi.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>File instalasi tidak ditemukan di samping program ini (build pengembangan?). Paket .deb sudah menginstal file-file ini; pada salinan tanpa file tersebut, gunakan scripts/portal-system-files.sh dari kode sumber (install --prefix &lt;folder instalasi&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Program portal instalasi ini (libexec/explorerqt-portal) tidak ditemukan: menginstal file sekarang akan membuatnya menunjuk ke tempat yang kosong.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Di tempat salah satu file ini sudah ada file lain yang bukan milik ExplorerQt (atau sebuah tautan). ExplorerQt tidak menimpanya.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Anda juga dapat membuka terminal dan menjalankan perintah di bawah: perintah itu menampilkan apa yang akan dilakukan, meminta konfirmasi Anda, dan baru kemudian meminta kata sandi ke sudo. Setelah itu kembali ke sini; status diperbarui saat Anda membuka Preferensi lagi.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>File sistem ExplorerQt sudah terinstal. Jika tidak ingin memakai opsi ini lagi, Anda dapat menghapusnya: ExplorerQt meminta kata sandi di jendela sistem. Jika opsi sedang aktif, nonaktifkan dulu, kalau tidak aplikasi lain akan kehilangan dialog file.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>File sistem sudah terinstal. Tidak ada yang perlu dilakukan.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Gagal: instalasi tidak dapat dilakukan sekarang (lihat teks di atas). Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>File yang akan ditulis:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Instal</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Dibatalkan: tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Menginstal file sistem... masukkan kata sandi di jendela sistem.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Gagal: instalasi tidak dapat disiapkan (%1). Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Gagal: file sistem tidak dapat dihapus dari sini (bukan milik ExplorerQt atau berasal dari paket .deb). Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Opsi ini sedang aktif. Jika file sistem dihapus sekarang, aplikasi lain akan kehilangan dialog Buka dan Simpan: portal mencari ExplorerQt, tidak menemukannya, dan tidak memakai yang lain. Nonaktifkan opsi lebih dulu, lalu klik Hapus lagi.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Nonaktifkan dulu</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>File yang akan dihapus:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Menghapus file sistem... masukkan kata sandi di jendela sistem.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Gagal: penghapusan tidak dapat dimulai (%1). Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Selesai: file sistem sudah diinstal. Tidak ada yang diaktifkan: untuk memakai dialog ExplorerQt di aplikasi lain, klik Aktifkan.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Gagal: perintah selesai tanpa kesalahan, tetapi file tidak terlihat seperti yang diharapkan. Periksa status di atas.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Selesai: file sistem sudah dihapus.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Gagal: perintah selesai tanpa kesalahan, tetapi file masih terlihat. Periksa status di atas.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Dibatalkan: kata sandi tidak dimasukkan, atau sistem tidak mengizinkan. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Gagal: sistem tidak membuka jendela kata sandi (tidak ada agen autentikasi polkit di sesi ini, atau agen tidak merespons). Tidak ada yang diubah. Gunakan perintah di bawah di terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Gagal: pkexec tidak dapat dijalankan. Tidak ada yang diubah. Gunakan perintah di bawah di terminal.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Dibatalkan: permintaan dihentikan. Status di atas menunjukkan apa yang ada sekarang.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Dibatalkan: tidak ada yang menjawab jendela kata sandi tepat waktu. Status di atas menunjukkan apa yang ada sekarang.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Gagal (kode %1). Status di atas menunjukkan apa yang ada sekarang.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Langkah administrator hanya mau menginstal file untuk program yang berada di lokasi sederhana, di luar folder sementara (/tmp, /var/tmp, /run), dan tidak lebih dari 200 karakter. Pindahkan instalasi ExplorerQt, misalnya ke folder home Anda, lalu buka Preferensi lagi.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Kedua file berlaku untuk semua pengguna komputer ini dan menunjuk ke instalasi ini, di %1. Program portal adalah %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt akan meminta kata sandi administrator di jendela sistem dan menulis dua file ini ke /usr/share. Keduanya file teks biasa dan tidak mengaktifkan apa pun dengan sendirinya. Untuk memakai dialog ExplorerQt di aplikasi lain, Anda masih perlu mengklik Aktifkan. Jendela kata sandi akan menampilkan perintah /usr/bin/sh dengan teks &quot;# ExplorerQt: instalar arquivos do portal&quot; (baris itu selalu dalam bahasa Portugis). Sistem menampilkan perintahnya, tetapi tidak membuktikan siapa yang memintanya: masukkan kata sandi hanya setelah Anda mengklik Instal di sini, di ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt akan meminta kata sandi administrator di jendela sistem dan menghapus file sistem ExplorerQt di /usr/share. Jendela kata sandi akan menampilkan perintah /usr/bin/sh dengan teks &quot;# ExplorerQt: remover arquivos do portal&quot; (baris itu selalu dalam bahasa Portugis). Sistem menampilkan perintahnya, tetapi tidak membuktikan siapa yang memintanya: masukkan kata sandi hanya setelah Anda mengklik Hapus di sini, di ExplorerQt. Opsinya sendiri (portals.conf Anda) tidak berubah.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Gagal: demi keamanan administrator tidak menulis apa pun: salah satu dari dua file tujuan sudah ada dan bukan milik ExplorerQt (atau milik paket .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Gagal: demi keamanan administrator tidak menghapus apa pun: salah satu dari dua file bukan milik ExplorerQt, merupakan tautan, atau milik paket .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Permintaan mungkin masih berjalan: sudah melewati jendela kata sandi dan tidak dapat dihentikan lagi dari sini. Permintaan akan selesai sendiri; buka kembali halaman ini untuk melihat status file.</translation>
     </message>
 </context>
 <context>

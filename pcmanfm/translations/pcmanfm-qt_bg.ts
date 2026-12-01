@@ -2227,6 +2227,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Други приложения</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Език</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Език:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Следване на системата</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>За да се приложи правилно новият език, трябва да рестартирате програмата.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Рестартиране по-късно</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8235,6 +8255,11 @@ Deseja substituí-lo?</source>
         <source>Todos os arquivos (*)</source>
         <translation>Всички файлове (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Запиши като &amp;тип:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8469,6 +8494,198 @@ Deseja substituí-lo?</source>
     <message>
         <source>Arquivo:</source>
         <translation>Файл:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Инсталиране на системни файлове</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Пита за паролата на администратора в системния прозорец и записва двата системни файла</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Премахване на системни файлове</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Пита за паролата на администратора в системния прозорец и изтрива двата системни файла на ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Отказ от заявката</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Спира чакането на паролата на администратора</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Липсват системните файлове, които свързват портала с ExplorerQt. Те се намират в /usr/share и само администраторът може да ги записва.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Системните файлове съществуват, но програмата на портала, към която сочат, не беше намерена. Повторната инсталация записва файла отново с правилното местоположение.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Щракнете върху „Инсталиране на системни файлове“: ExplorerQt показва какво ще запише, иска потвърждението ви и отваря системния прозорец за парола (polkit). ExplorerQt никога не съхранява паролата ви.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Този компютър няма pkexec (polkit), затова ExplorerQt не може да отвори прозореца за парола.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Папката, в която е инсталиран ExplorerQt, съдържа символи, които не се приемат (интервали, кавички или ..). Преместете инсталацията на по-прост път и отворете отново настройките.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Инсталационните файлове не бяха намерени до тази програма (разработческа версия?). Пакетът .deb вече инсталира тези файлове; за копие без тях използвайте scripts/portal-system-files.sh от изходния код (install --prefix &lt;папка за инсталиране&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Програмата на портала за тази инсталация (libexec/explorerqt-portal) не беше намерена: ако файловете се инсталират сега, те ще сочат към нищо.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>На мястото на един от тези файлове вече има друг файл, който не е на ExplorerQt (или връзка). ExplorerQt няма да го презапише.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Можете също да отворите терминал и да изпълните командата по-долу: тя показва какво ще направи, иска потвърждението ви и едва тогава пита sudo за паролата. След това се върнете тук; състоянието се обновява, когато отворите настройките отново.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Системните файлове на ExplorerQt са инсталирани. Ако вече не искате да използвате опцията, можете да ги премахнете: ExplorerQt пита за паролата в системния прозорец. Ако опцията е включена, първо я изключете, иначе другите приложения ще останат без диалогов прозорец за файлове.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Отказ</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Системните файлове вече са инсталирани. Няма какво да се прави.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Неуспех: инсталацията не може да се извърши в момента (вижте текста по-горе). Нищо не е променено.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Файлове, които ще бъдат записани:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Инсталиране</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Отказано: нищо не е променено.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Инсталиране на системните файлове... въведете паролата в системния прозорец.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Неуспех: инсталацията не можа да бъде подготвена (%1). Нищо не е променено.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Неуспех: системните файлове не могат да бъдат премахнати оттук (не са на ExplorerQt или идват от пакета .deb). Нищо не е променено.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Опцията е включена. Ако системните файлове бъдат премахнати сега, другите приложения ще останат без диалогов прозорец за отваряне и запис: порталът търси ExplorerQt, не го намира и не използва друг. Първо изключете опцията, после щракнете отново върху „Премахване“.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Първо изключване</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Файлове, които ще бъдат премахнати:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Премахване</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Премахване на системните файлове... въведете паролата в системния прозорец.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Неуспех: премахването не можа да започне (%1). Нищо не е променено.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Готово: системните файлове са инсталирани. Нищо не е включено: за да използвате диалоговия прозорец на ExplorerQt в други приложения, щракнете върху „Включване“.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Неуспех: командата завърши без грешка, но файловете не изглеждат както се очаква. Проверете състоянието по-горе.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Готово: системните файлове са премахнати.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Неуспех: командата завърши без грешка, но файловете все още се виждат. Проверете състоянието по-горе.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Отказано: паролата не е въведена или системата не е дала разрешение. Нищо не е променено.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Неуспех: системата не отвори прозореца за парола (в сесията няма агент за удостоверяване на polkit или той не отговори). Нищо не е променено. Използвайте командата по-долу в терминал.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Неуспех: pkexec не можа да бъде стартиран. Нищо не е променено. Използвайте командата по-долу в терминал.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Отказано: заявката е прекратена. Състоянието по-горе показва какво съществува сега.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Отказано: никой не отговори навреме на прозореца за парола. Състоянието по-горе показва какво съществува сега.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Неуспех (код %1). Състоянието по-горе показва какво съществува сега.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Стъпката на администратора приема инсталиране на файловете само за програма, която е на прост път, извън временните папки (/tmp, /var/tmp, /run) и с дължина най-много 200 символа. Преместете инсталацията на ExplorerQt, например в личната си папка, и отворете отново настройките.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>И двата файла важат за всички потребители на този компютър и сочат към тази инсталация, в %1. Програмата на портала е %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt ще поиска паролата на администратора в системния прозорец и ще запише тези два файла в /usr/share. Те са обикновени текстови файлове и сами по себе си не включват нищо. За да използвате диалоговия прозорец на ExplorerQt в други приложения, все още трябва да щракнете върху „Включване“. Прозорецът за парола ще покаже командата /usr/bin/sh с текста &quot;# ExplorerQt: instalar arquivos do portal&quot; (този ред винаги е на португалски). Системата показва командата, но не доказва кой я е поискал: въведете паролата едва след като щракнете върху „Инсталиране“ тук, в ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt ще поиска паролата на администратора в системния прозорец и ще изтрие системните файлове на ExplorerQt в /usr/share. Прозорецът за парола ще покаже командата /usr/bin/sh с текста &quot;# ExplorerQt: remover arquivos do portal&quot; (този ред винаги е на португалски). Системата показва командата, но не доказва кой я е поискал: въведете паролата едва след като щракнете върху „Премахване“ тук, в ExplorerQt. Самата опция (вашият portals.conf) не се променя.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Неуспех: от съображения за сигурност администраторът не записа нищо: един от двата целеви файла вече съществува и не е на ExplorerQt (или е от пакета .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Неуспех: от съображения за сигурност администраторът не изтри нищо: един от двата файла не е на ExplorerQt, е връзка или принадлежи на пакета .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Заявката може все още да се изпълнява: тя вече е минала прозореца за парола и оттук не може да бъде спряна. Ще завърши сама; отворете страницата отново, за да видите състоянието на файловете.</translation>
     </message>
 </context>
 <context>

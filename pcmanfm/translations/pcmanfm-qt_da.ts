@@ -2229,6 +2229,26 @@ De kan være nyttige hvis mapperne bliver oprettet igen.</translation>
         <source>Outros aplicativos</source>
         <translation>Andre apps</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Sprog</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Sprog:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Følg systemet</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>For at anvende det nye sprog korrekt skal programmet genstartes.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Genstart senere</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8241,6 +8261,11 @@ Vil du erstatte den?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Alle filer (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Gem som &amp;type:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8475,6 +8500,198 @@ Vil du erstatte den?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Fil:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Installér systemfiler</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Beder om administratoradgangskoden i systemvinduet og skriver de to systemfiler</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Fjern systemfiler</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Beder om administratoradgangskoden i systemvinduet og sletter de to systemfiler fra ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Annullér anmodningen</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Holder op med at vente på administratoradgangskoden</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Systemfilerne, der forbinder portalen med ExplorerQt, mangler. De ligger i /usr/share, og kun administratoren kan skrive til dem.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Systemfilerne findes, men portalprogrammet, som de peger på, blev ikke fundet. Hvis du installerer igen, bliver filen skrevet om med den rigtige placering.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Klik på &quot;Installér systemfiler&quot;: ExplorerQt viser, hvad der bliver skrevet, beder dig om at bekræfte og åbner systemets adgangskodevindue (polkit). ExplorerQt gemmer aldrig din adgangskode.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Denne computer har ikke pkexec (polkit), så ExplorerQt kan ikke åbne adgangskodevinduet.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Mappen, hvor ExplorerQt er installeret, indeholder tegn, der ikke accepteres (mellemrum, anførselstegn eller ..). Flyt installationen til en enklere sti, og åbn Indstillinger igen.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Installationsfilerne blev ikke fundet ved siden af dette program (en udviklerversion?). .deb-pakken installerer allerede disse filer; hvis du har en kopi uden dem, så brug scripts/portal-system-files.sh fra kildekoden (install --prefix &lt;installationsmappe&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Portalprogrammet i denne installation (libexec/explorerqt-portal) blev ikke fundet: hvis filerne blev installeret nu, ville de pege på ingenting.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>En anden fil, som ikke tilhører ExplorerQt (eller et link), ligger allerede på stedet for en af disse filer. ExplorerQt overskriver den ikke.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Du kan også åbne en terminal og køre kommandoen herunder: den viser, hvad den vil gøre, beder dig om at bekræfte og beder først derefter sudo om adgangskoden. Kom derefter tilbage hertil; status opdateres, når du åbner Indstillinger igen.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ExplorerQts systemfiler er installeret. Hvis du ikke vil bruge indstillingen længere, kan du fjerne dem: ExplorerQt beder om adgangskoden i systemvinduet. Hvis indstillingen er slået til, skal du slå den fra først, ellers står de andre apps uden en fildialogboks.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Annuller</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Systemfilerne er allerede installeret. Der er ikke mere at gøre.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Mislykkedes: installationen kan ikke udføres lige nu (se teksten ovenfor). Intet blev ændret.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Filer, der bliver skrevet:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Installér</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Annulleret: intet blev ændret.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Installerer systemfilerne... skriv adgangskoden i systemvinduet.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Mislykkedes: installationen kunne ikke forberedes (%1). Intet blev ændret.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Mislykkedes: systemfilerne kan ikke fjernes herfra (de tilhører ikke ExplorerQt, eller de kommer fra .deb-pakken). Intet blev ændret.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Indstillingen er slået til. Hvis systemfilerne fjernes nu, står de andre apps uden en Åbn- og Gem-dialogboks: portalen leder efter ExplorerQt, finder det ikke og bruger ikke en anden. Slå først indstillingen fra, og klik derefter på Fjern igen.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Slå fra først</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Filer, der bliver fjernet:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Fjerner systemfilerne... skriv adgangskoden i systemvinduet.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Mislykkedes: fjernelsen kunne ikke startes (%1). Intet blev ændret.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Færdig: systemfilerne er installeret. Intet blev slået til: for at bruge ExplorerQts dialogboks i andre apps skal du klikke på Slå til.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Mislykkedes: kommandoen blev afsluttet uden fejl, men filerne ser ikke ud som forventet. Tjek status ovenfor.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Færdig: systemfilerne er fjernet.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Mislykkedes: kommandoen blev afsluttet uden fejl, men filerne findes stadig. Tjek status ovenfor.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Annulleret: adgangskoden blev ikke indtastet, eller systemet gav ikke tilladelse. Intet blev ændret.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Mislykkedes: systemet åbnede ikke adgangskodevinduet (der er ingen polkit-godkendelsesagent i sessionen, eller den svarede ikke). Intet blev ændret. Brug kommandoen herunder i en terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Mislykkedes: pkexec kunne ikke startes. Intet blev ændret. Brug kommandoen herunder i en terminal.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Annulleret: anmodningen blev stoppet. Status ovenfor viser, hvad der findes nu.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Annulleret: ingen svarede på adgangskodevinduet i tide. Status ovenfor viser, hvad der findes nu.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Mislykkedes (kode %1). Status ovenfor viser, hvad der findes nu.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Administratoren accepterer kun at installere filerne for et program, der ligger på en enkel sti, uden for midlertidige mapper (/tmp, /var/tmp, /run) og højst 200 tegn lang. Flyt ExplorerQt-installationen, for eksempel til din egen mappe, og åbn Indstillinger igen.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>De to filer gælder for alle brugere af denne computer og peger på denne installation, i %1. Portalprogrammet er %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt beder om administratoradgangskoden i systemvinduet og skriver disse to filer i /usr/share. Det er almindelige tekstfiler, og de slår ikke noget til af sig selv. For at bruge ExplorerQts dialogboks i andre apps skal du stadig klikke på Slå til. Adgangskodevinduet viser kommandoen /usr/bin/sh med teksten &quot;# ExplorerQt: instalar arquivos do portal&quot; (den linje er altid på portugisisk). Systemet viser kommandoen, men beviser ikke, hvem der bad om den: skriv først adgangskoden, når du har klikket på Installér her i ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt beder om administratoradgangskoden i systemvinduet og sletter ExplorerQts systemfiler i /usr/share. Adgangskodevinduet viser kommandoen /usr/bin/sh med teksten &quot;# ExplorerQt: remover arquivos do portal&quot; (den linje er altid på portugisisk). Systemet viser kommandoen, men beviser ikke, hvem der bad om den: skriv først adgangskoden, når du har klikket på Fjern her i ExplorerQt. Selve indstillingen (din portals.conf) ændres ikke.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Mislykkedes: af sikkerhedshensyn skrev administratoren ikke noget: en af de to målfiler findes allerede og tilhører ikke ExplorerQt (eller tilhører .deb-pakken).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Mislykkedes: af sikkerhedshensyn slettede administratoren ikke noget: en af de to filer tilhører ikke ExplorerQt, er et link eller tilhører .deb-pakken.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Anmodningen kører muligvis stadig: den er allerede forbi adgangskodevinduet og kan ikke længere stoppes herfra. Den afsluttes af sig selv; åbn siden igen for at se filernes status.</translation>
     </message>
 </context>
 <context>

@@ -2231,6 +2231,26 @@ Ak ich odstránite, nebudú sa dať použiť pri znovuvytvorení priečinkov.</t
         <source>Outros aplicativos</source>
         <translation>Ostatné aplikácie</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Jazyk</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Jazyk:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Podľa systému</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Aby sa nový jazyk použil správne, je potrebné program reštartovať.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Reštartovať neskôr</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8243,6 +8263,11 @@ Chcete ho nahradiť?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Všetky súbory (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Uložiť ako &amp;typ:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8477,6 +8502,198 @@ Chcete ho nahradiť?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Súbor:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Nainštalovať systémové súbory</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Vyžiada si heslo správcu v systémovom okne a zapíše dva systémové súbory</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Odstrániť systémové súbory</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Vyžiada si heslo správcu v systémovom okne a odstráni dva systémové súbory ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Zrušiť požiadavku</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Prestane čakať na heslo správcu</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Chýbajú systémové súbory, ktoré prepájajú portál s ExplorerQt. Nachádzajú sa v /usr/share a zapisovať do nich môže iba správca.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Systémové súbory existujú, ale program portálu, na ktorý odkazujú, sa nenašiel. Opätovná inštalácia prepíše súbor so správnym umiestnením.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Kliknite na „Nainštalovať systémové súbory“: ExplorerQt zobrazí, čo zapíše, požiada o vaše potvrdenie a otvorí systémové okno na zadanie hesla (polkit). ExplorerQt vaše heslo nikdy neukladá.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Tento počítač nemá pkexec (polkit), preto ExplorerQt nemôže otvoriť okno na zadanie hesla.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Priečinok, v ktorom je ExplorerQt nainštalovaný, obsahuje znaky, ktoré nie sú povolené (medzery, úvodzovky alebo ..). Presuňte inštaláciu na jednoduchšiu cestu a znova otvorte Nastavenia.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Inštalačné súbory sa nenašli vedľa tohto programu (vývojová zostava?). Balík .deb tieto súbory už inštaluje; v kópii bez nich použite scripts/portal-system-files.sh zo zdrojového kódu (install --prefix &lt;inštalačný priečinok&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Program portálu tejto inštalácie (libexec/explorerqt-portal) sa nenašiel: ak by sa súbory nainštalovali teraz, odkazovali by na nič.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Na mieste jedného z týchto súborov je už iný súbor, ktorý nepatrí ExplorerQt (alebo odkaz). ExplorerQt ho neprepíše.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Môžete tiež otvoriť terminál a spustiť príkaz nižšie: zobrazí, čo urobí, vyžiada si vaše potvrdenie a až potom požiada sudo o vaše heslo. Potom sa sem vráťte; stav sa obnoví po opätovnom otvorení Nastavení.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Systémové súbory ExplorerQt sú nainštalované. Ak už možnosť nechcete používať, môžete ich odstrániť: ExplorerQt si vyžiada heslo v systémovom okne. Ak je možnosť zapnutá, najprv ju vypnite, inak ostanú ostatné aplikácie bez dialógového okna súborov.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Zrušiť</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Systémové súbory sú už nainštalované. Nie je čo robiť.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Zlyhalo: inštaláciu teraz nie je možné vykonať (pozrite text vyššie). Nič sa nezmenilo.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Súbory, ktoré sa zapíšu:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Nainštalovať</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Zrušené: nič sa nezmenilo.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Inštalujú sa systémové súbory... zadajte heslo v systémovom okne.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Zlyhalo: inštaláciu sa nepodarilo pripraviť (%1). Nič sa nezmenilo.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Zlyhalo: systémové súbory sa odtiaľto nedajú odstrániť (nepatria ExplorerQt alebo pochádzajú z balíka .deb). Nič sa nezmenilo.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Možnosť je zapnutá. Ak sa systémové súbory teraz odstránia, ostatné aplikácie ostanú bez dialógového okna Otvoriť a Uložiť: portál hľadá ExplorerQt, nenájde ho a nepoužije iné. Najprv možnosť vypnite a potom znova kliknite na Odstrániť.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Najprv vypnúť</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Súbory, ktoré sa odstránia:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Odstrániť</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Odstraňujú sa systémové súbory... zadajte heslo v systémovom okne.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Zlyhalo: odstránenie sa nepodarilo spustiť (%1). Nič sa nezmenilo.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Hotovo: systémové súbory boli nainštalované. Nič sa nezapnulo: ak chcete používať dialógové okno ExplorerQt v iných aplikáciách, kliknite na Zapnúť.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Zlyhalo: príkaz skončil bez chyby, ale súbory nevyzerajú podľa očakávania. Skontrolujte stav vyššie.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Hotovo: systémové súbory boli odstránené.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Zlyhalo: príkaz skončil bez chyby, ale súbory sa stále zobrazujú. Skontrolujte stav vyššie.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Zrušené: heslo nebolo zadané alebo to systém nepovolil. Nič sa nezmenilo.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Zlyhalo: systém neotvoril okno na zadanie hesla (v relácii nie je overovací agent polkit alebo neodpovedal). Nič sa nezmenilo. Použite príkaz nižšie v termináli.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Zlyhalo: pkexec sa nepodarilo spustiť. Nič sa nezmenilo. Použite príkaz nižšie v termináli.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Zrušené: požiadavka bola zastavená. Stav vyššie ukazuje, čo existuje teraz.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Zrušené: nikto včas neodpovedal na okno s heslom. Stav vyššie ukazuje, čo existuje teraz.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Zlyhalo (kód %1). Stav vyššie ukazuje, čo existuje teraz.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Krok správcu akceptuje inštaláciu súborov iba pre program, ktorý sa nachádza na jednoduchej ceste, mimo dočasných priečinkov (/tmp, /var/tmp, /run) a má najviac 200 znakov. Presuňte inštaláciu ExplorerQt, napríklad do svojho domovského priečinka, a znova otvorte Nastavenia.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Oba súbory platia pre všetkých používateľov tohto počítača a odkazujú na túto inštaláciu v %1. Program portálu je %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt si vyžiada heslo správcu v systémovom okne a zapíše tieto dva súbory do /usr/share. Sú to obyčajné textové súbory a samy nič nezapínajú. Ak chcete používať dialógové okno ExplorerQt v iných aplikáciách, stále musíte kliknúť na Zapnúť. Okno s heslom zobrazí príkaz /usr/bin/sh s textom &quot;# ExplorerQt: instalar arquivos do portal&quot; (tento riadok je vždy v portugalčine). Systém príkaz zobrazí, ale nepreukazuje, kto oň požiadal: heslo zadajte až po kliknutí na Nainštalovať tu, v ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt si vyžiada heslo správcu v systémovom okne a odstráni systémové súbory ExplorerQt v /usr/share. Okno s heslom zobrazí príkaz /usr/bin/sh s textom &quot;# ExplorerQt: remover arquivos do portal&quot; (tento riadok je vždy v portugalčine). Systém príkaz zobrazí, ale nepreukazuje, kto oň požiadal: heslo zadajte až po kliknutí na Odstrániť tu, v ExplorerQt. Samotná možnosť (váš portals.conf) sa nemení.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Zlyhalo: z bezpečnostných dôvodov správca nič nezapísal: jeden z dvoch cieľových súborov už existuje a nepatrí ExplorerQt (alebo patrí balíku .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Zlyhalo: z bezpečnostných dôvodov správca nič neodstránil: jeden z dvoch súborov nepatrí ExplorerQt, je odkaz alebo patrí balíku .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Požiadavka možno ešte beží: už prešla oknom s heslom a odtiaľto ju nie je možné zastaviť. Skončí sama; otvorte stránku znova a pozrite si stav súborov.</translation>
     </message>
 </context>
 <context>

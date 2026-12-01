@@ -2230,6 +2230,26 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <source>Outros aplicativos</source>
         <translation>Alte aplicații</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Limbă</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Limbă:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Urmează sistemul</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Pentru a aplica corect noua limbă, este necesar să reporniți programul.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Repornește mai târziu</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8233,6 +8253,11 @@ Doriți să-l înlocuiți?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Toate fișierele (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Salvare ca &amp;tip:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8467,6 +8492,198 @@ Doriți să-l înlocuiți?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Fișier:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Instalează fișierele de sistem</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Cere parola de administrator în fereastra sistemului și scrie cele două fișiere de sistem</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Elimină fișierele de sistem</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Cere parola de administrator în fereastra sistemului și șterge cele două fișiere de sistem ale ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Anulează cererea</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Nu mai așteaptă parola de administrator</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Lipsesc fișierele de sistem care leagă portalul de ExplorerQt. Se află în /usr/share și numai administratorul le poate scrie.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Fișierele de sistem există, dar programul portalului spre care trimit nu a fost găsit. Instalarea din nou rescrie fișierul cu locația corectă.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Faceți clic pe „Instalează fișierele de sistem”: ExplorerQt arată ce va scrie, vă cere confirmarea și deschide fereastra de parolă a sistemului (polkit). ExplorerQt nu vă păstrează niciodată parola.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Acest calculator nu are pkexec (polkit), deci ExplorerQt nu poate deschide fereastra de parolă.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Dosarul în care este instalat ExplorerQt conține caractere neacceptate (spații, ghilimele sau ..). Mutați instalarea pe o cale mai simplă și deschideți din nou Preferințele.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Fișierele de instalare nu au fost găsite lângă acest program (o versiune de dezvoltare?). Pachetul .deb instalează deja aceste fișiere; pentru o copie fără ele, folosiți scripts/portal-system-files.sh din codul sursă (install --prefix &lt;dosarul de instalare&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Programul portalului din această instalare (libexec/explorerqt-portal) nu a fost găsit: dacă fișierele s-ar instala acum, ar indica spre nimic.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>În locul unuia dintre aceste fișiere se află deja alt fișier care nu aparține ExplorerQt (sau o legătură). ExplorerQt nu îl suprascrie.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Puteți deschide și un terminal și rula comanda de mai jos: arată ce va face, vă cere confirmarea și abia apoi cere parola de la sudo. Apoi reveniți aici; starea se actualizează când redeschideți Preferințele.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Fișierele de sistem ExplorerQt sunt instalate. Dacă nu mai doriți să folosiți opțiunea, le puteți elimina: ExplorerQt cere parola în fereastra sistemului. Dacă opțiunea este activată, dezactivați-o mai întâi, altfel celelalte aplicații rămân fără caseta de dialog pentru fișiere.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Fișierele de sistem sunt deja instalate. Nu e nimic de făcut.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Eșuat: instalarea nu se poate face acum (vedeți textul de mai sus). Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Fișiere care vor fi scrise:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Instalează</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Anulat: nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Se instalează fișierele de sistem... introduceți parola în fereastra sistemului.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Eșuat: instalarea nu a putut fi pregătită (%1). Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Eșuat: fișierele de sistem nu pot fi eliminate de aici (nu aparțin ExplorerQt sau provin din pachetul .deb). Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Opțiunea este activată. Dacă fișierele de sistem sunt eliminate acum, celelalte aplicații rămân fără caseta de dialog Deschidere și Salvare: portalul caută ExplorerQt, nu îl găsește și nu folosește altceva. Dezactivați mai întâi opțiunea, apoi faceți din nou clic pe Elimină.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Dezactivează mai întâi</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Fișiere care vor fi eliminate:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Elimină</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Se elimină fișierele de sistem... introduceți parola în fereastra sistemului.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Eșuat: eliminarea nu a putut fi pornită (%1). Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Terminat: fișierele de sistem au fost instalate. Nu s-a activat nimic: pentru a folosi caseta de dialog ExplorerQt în alte aplicații, faceți clic pe Activează.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Eșuat: comanda s-a încheiat fără eroare, dar fișierele nu apar așa cum era de așteptat. Verificați starea de mai sus.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Terminat: fișierele de sistem au fost eliminate.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Eșuat: comanda s-a încheiat fără eroare, dar fișierele încă apar. Verificați starea de mai sus.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Anulat: parola nu a fost introdusă sau sistemul nu a autorizat operațiunea. Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Eșuat: sistemul nu a deschis fereastra de parolă (în sesiune nu există un agent de autentificare polkit sau acesta nu a răspuns). Nu s-a modificat nimic. Folosiți comanda de mai jos într-un terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Eșuat: pkexec nu a putut fi pornit. Nu s-a modificat nimic. Folosiți comanda de mai jos într-un terminal.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Anulat: cererea a fost oprită. Starea de mai sus arată ce există acum.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Anulat: nimeni nu a răspuns la timp ferestrei de parolă. Starea de mai sus arată ce există acum.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Eșuat (cod %1). Starea de mai sus arată ce există acum.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Administratorul acceptă să instaleze fișierele doar pentru un program aflat pe o cale simplă, în afara dosarelor temporare (/tmp, /var/tmp, /run) și de cel mult 200 de caractere. Mutați instalarea ExplorerQt, de exemplu în dosarul personal, și deschideți din nou Preferințele.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Ambele fișiere sunt valabile pentru toți utilizatorii acestui calculator și indică spre această instalare, din %1. Programul portalului este %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt va cere parola de administrator în fereastra sistemului și va scrie aceste două fișiere în /usr/share. Sunt fișiere text simple și nu activează nimic de la sine. Pentru a folosi caseta de dialog ExplorerQt în alte aplicații, trebuie totuși să faceți clic pe Activează. Fereastra de parolă va afișa comanda /usr/bin/sh cu textul „# ExplorerQt: instalar arquivos do portal” (acea linie este întotdeauna în portugheză). Sistemul arată comanda, dar nu dovedește cine a cerut-o: introduceți parola abia după ce ați făcut clic pe Instalează aici, în ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt va cere parola de administrator în fereastra sistemului și va șterge fișierele de sistem ExplorerQt din /usr/share. Fereastra de parolă va afișa comanda /usr/bin/sh cu textul „# ExplorerQt: remover arquivos do portal” (acea linie este întotdeauna în portugheză). Sistemul arată comanda, dar nu dovedește cine a cerut-o: introduceți parola abia după ce ați făcut clic pe Elimină aici, în ExplorerQt. Opțiunea în sine (portals.conf al dumneavoastră) nu se modifică.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Eșuat: din motive de siguranță administratorul nu a scris nimic: unul dintre cele două fișiere de destinație există deja și nu aparține ExplorerQt (sau aparține pachetului .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Eșuat: din motive de siguranță administratorul nu a șters nimic: unul dintre cele două fișiere nu aparține ExplorerQt, este o legătură sau aparține pachetului .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Cererea poate încă rula: a trecut deja de fereastra de parolă și nu mai poate fi oprită de aici. Se va termina singură; redeschideți pagina pentru a vedea starea fișierelor.</translation>
     </message>
 </context>
 <context>

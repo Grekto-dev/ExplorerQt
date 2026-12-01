@@ -2226,6 +2226,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>기타 앱</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>언어</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>언어:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>시스템 설정 따르기</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>새 언어를 올바르게 적용하려면 프로그램을 다시 시작해야 합니다.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>나중에 다시 시작</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8231,6 +8251,11 @@ Deseja substituí-lo?</source>
         <source>Todos os arquivos (*)</source>
         <translation>모든 파일(*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>저장 형식(&amp;T):</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8465,6 +8490,198 @@ Deseja substituí-lo?</source>
     <message>
         <source>Arquivo:</source>
         <translation>파일:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>시스템 파일 설치</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>시스템 창에서 관리자 암호를 요청하고 두 개의 시스템 파일을 씁니다</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>시스템 파일 제거</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>시스템 창에서 관리자 암호를 요청하고 ExplorerQt의 시스템 파일 두 개를 삭제합니다</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>요청 취소</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>관리자 암호 기다리기를 중단합니다</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>포털을 ExplorerQt에 연결하는 시스템 파일이 없습니다. 이 파일은 /usr/share에 있으며 관리자만 쓸 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>시스템 파일은 있지만 이 파일이 가리키는 포털 프로그램을 찾을 수 없습니다. 다시 설치하면 올바른 위치로 파일을 다시 씁니다.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>&quot;시스템 파일 설치&quot;를 클릭하세요. ExplorerQt가 쓸 내용을 보여 주고, 확인을 요청한 다음 시스템 암호 창(polkit)을 엽니다. ExplorerQt는 암호를 절대 저장하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>이 컴퓨터에는 pkexec(polkit)가 없어서 ExplorerQt가 암호 창을 열 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt가 설치된 폴더에 허용되지 않는 문자(공백, 따옴표 또는 ..)가 있습니다. 설치 위치를 더 단순한 경로로 옮긴 다음 기본 설정을 다시 여세요.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>이 프로그램 옆에서 설치 파일을 찾을 수 없습니다(개발용 빌드인가요?). .deb 패키지는 이 파일들을 이미 설치합니다. 파일이 없는 사본에서는 소스 코드의 scripts/portal-system-files.sh를 사용하세요(install --prefix &lt;설치 폴더&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>이 설치의 포털 프로그램(libexec/explorerqt-portal)을 찾을 수 없습니다. 지금 파일을 설치하면 아무것도 없는 곳을 가리키게 됩니다.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>이 파일 중 하나가 있어야 할 자리에 ExplorerQt의 것이 아닌 다른 파일(또는 링크)이 이미 있습니다. ExplorerQt는 이를 덮어쓰지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>터미널을 열어 아래 명령을 실행할 수도 있습니다. 이 명령은 할 일을 보여 주고, 확인을 요청한 다음에야 sudo에 암호를 요청합니다. 그런 다음 여기로 돌아오세요. 기본 설정을 다시 열면 상태가 업데이트됩니다.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ExplorerQt의 시스템 파일이 설치되어 있습니다. 이 옵션을 더 이상 사용하지 않으려면 제거할 수 있습니다. ExplorerQt가 시스템 창에서 암호를 요청합니다. 옵션이 켜져 있으면 먼저 끄세요. 그렇지 않으면 다른 앱에 파일 대화 상자가 없어집니다.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>시스템 파일이 이미 설치되어 있습니다. 할 일이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>실패: 지금은 설치할 수 없습니다(위의 내용 참조). 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>쓰게 될 파일:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>설치</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>취소됨: 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>시스템 파일을 설치하는 중... 시스템 창에 암호를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>실패: 설치를 준비할 수 없습니다(%1). 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>실패: 여기서는 시스템 파일을 제거할 수 없습니다(ExplorerQt의 파일이 아니거나 .deb 패키지에서 온 파일입니다). 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>옵션이 켜져 있습니다. 지금 시스템 파일을 제거하면 다른 앱에서 열기 및 저장 대화 상자가 없어집니다. 포털이 ExplorerQt를 찾다가 못 찾으면 다른 것을 사용하지 않습니다. 먼저 옵션을 끈 다음 제거를 다시 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>먼저 끄기</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>제거될 파일:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>시스템 파일을 제거하는 중... 시스템 창에 암호를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>실패: 제거를 시작할 수 없습니다(%1). 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>완료: 시스템 파일이 설치되었습니다. 켜진 것은 없습니다. 다른 앱에서 ExplorerQt 대화 상자를 사용하려면 켜기를 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>실패: 명령이 오류 없이 끝났지만 파일이 예상한 대로 나타나지 않습니다. 위의 상태를 확인하세요.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>완료: 시스템 파일이 제거되었습니다.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>실패: 명령이 오류 없이 끝났지만 파일이 아직 남아 있습니다. 위의 상태를 확인하세요.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>취소됨: 암호를 입력하지 않았거나 시스템이 허용하지 않았습니다. 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>실패: 시스템이 암호 창을 열지 않았습니다(세션에 polkit 인증 에이전트가 없거나 응답하지 않았습니다). 변경된 것이 없습니다. 터미널에서 아래 명령을 사용하세요.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>실패: pkexec를 시작할 수 없습니다. 변경된 것이 없습니다. 터미널에서 아래 명령을 사용하세요.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>취소됨: 요청이 중단되었습니다. 위의 상태에 지금 있는 파일이 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>취소됨: 시간 안에 암호 창에 응답한 사람이 없습니다. 위의 상태에 지금 있는 파일이 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>실패(코드 %1). 위의 상태에 지금 있는 파일이 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>관리자 단계는 단순한 경로에 있고, 임시 폴더(/tmp, /var/tmp, /run) 밖에 있으며, 경로가 200자 이하인 프로그램의 파일만 설치합니다. ExplorerQt 설치 위치를 예를 들어 홈 폴더로 옮긴 다음 기본 설정을 다시 여세요.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>두 파일은 이 컴퓨터의 모든 사용자에게 적용되며 %1에 있는 이 설치를 가리킵니다. 포털 프로그램은 %1/libexec/explorerqt-portal입니다.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt가 시스템 창에서 관리자 암호를 요청하고 이 두 파일을 /usr/share에 씁니다. 두 파일은 일반 텍스트 파일이며 그 자체로는 아무것도 켜지 않습니다. 다른 앱에서 ExplorerQt 대화 상자를 사용하려면 켜기를 클릭해야 합니다. 암호 창에는 명령 /usr/bin/sh와 &quot;# ExplorerQt: instalar arquivos do portal&quot; 텍스트가 표시됩니다(이 줄은 항상 포르투갈어입니다). 시스템은 명령을 보여 주지만 누가 요청했는지는 증명하지 않습니다. 여기 ExplorerQt에서 설치를 클릭한 다음에만 암호를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt가 시스템 창에서 관리자 암호를 요청하고 /usr/share에 있는 ExplorerQt 시스템 파일을 삭제합니다. 암호 창에는 명령 /usr/bin/sh와 &quot;# ExplorerQt: remover arquivos do portal&quot; 텍스트가 표시됩니다(이 줄은 항상 포르투갈어입니다). 시스템은 명령을 보여 주지만 누가 요청했는지는 증명하지 않습니다. 여기 ExplorerQt에서 제거를 클릭한 다음에만 암호를 입력하세요. 옵션 자체(사용자의 portals.conf)는 바뀌지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>실패: 안전을 위해 관리자가 아무것도 쓰지 않았습니다. 두 대상 파일 중 하나가 이미 있으며 ExplorerQt의 파일이 아닙니다(또는 .deb 패키지의 파일입니다).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>실패: 안전을 위해 관리자가 아무것도 삭제하지 않았습니다. 두 파일 중 하나가 ExplorerQt의 파일이 아니거나, 링크이거나, .deb 패키지에 속합니다.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>요청이 아직 진행 중일 수 있습니다. 이미 암호 창을 지났으므로 여기서는 더 이상 중단할 수 없습니다. 요청은 저절로 끝납니다. 페이지를 다시 열어 파일 상태를 확인하세요.</translation>
     </message>
 </context>
 <context>

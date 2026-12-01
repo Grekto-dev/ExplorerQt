@@ -2231,6 +2231,26 @@ Ils peuvent être utiles si ces dossiers sont à nouveau créés.</translation>
         <source>Outros aplicativos</source>
         <translation>Autres applications</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Langue</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Langue :</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Suivre le système</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Pour appliquer correctement la nouvelle langue, vous devez redémarrer le programme.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Redémarrer plus tard</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8235,6 +8255,11 @@ Voulez-vous le remplacer ?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Tous les fichiers (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Enregistrer sous &amp;type :</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8469,6 +8494,198 @@ Voulez-vous le remplacer ?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Fichier :</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Installer les fichiers système</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Demande le mot de passe administrateur dans la fenêtre du système et écrit les deux fichiers système</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Supprimer les fichiers système</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Demande le mot de passe administrateur dans la fenêtre du système et supprime les deux fichiers système d’ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Annuler la demande</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Arrête d’attendre le mot de passe administrateur</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Les fichiers système qui relient le portail à ExplorerQt sont manquants. Ils se trouvent dans /usr/share et seul l’administrateur peut y écrire.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Les fichiers système existent, mais le programme du portail vers lequel ils pointent est introuvable. Installer de nouveau recrée le fichier avec le bon emplacement.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Cliquez sur « Installer les fichiers système » : ExplorerQt montre ce qu’il va écrire, demande votre confirmation et ouvre la fenêtre de mot de passe du système (polkit). ExplorerQt ne conserve jamais votre mot de passe.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Cet ordinateur n’a pas pkexec (polkit) ; ExplorerQt ne peut donc pas ouvrir la fenêtre de mot de passe.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Le dossier où ExplorerQt est installé contient des caractères non acceptés (espaces, guillemets ou ..). Déplacez l’installation vers un chemin plus simple et rouvrez les Préférences.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Les fichiers d’installation sont introuvables à côté de ce programme (une version de développement ?). Le paquet .deb installe déjà ces fichiers ; pour une copie qui ne les a pas, utilisez scripts/portal-system-files.sh depuis le code source (install --prefix &lt;dossier d’installation&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Le programme du portail de cette installation (libexec/explorerqt-portal) est introuvable : installer les fichiers maintenant les ferait pointer vers rien.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Un autre fichier qui n’appartient pas à ExplorerQt (ou un lien) occupe déjà la place de l’un de ces fichiers. ExplorerQt ne l’écrasera pas.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Vous pouvez aussi ouvrir un terminal et exécuter la commande ci-dessous : elle affiche ce qu’elle va faire, demande votre confirmation, puis seulement alors demande votre mot de passe à sudo. Revenez ensuite ici ; l’état est actualisé à la réouverture des Préférences.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Les fichiers système d’ExplorerQt sont installés. Si vous ne voulez plus utiliser l’option, vous pouvez les supprimer : ExplorerQt demande le mot de passe dans la fenêtre du système. Si l’option est activée, désactivez-la d’abord, sinon les autres applications se retrouveront sans boîte de dialogue de fichiers.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Les fichiers système sont déjà installés. Rien à faire.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Échec : l’installation ne peut pas être faite pour le moment (voir le texte ci-dessus). Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Fichiers qui seront écrits :</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Installer</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Annulé : rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Installation des fichiers système… saisissez le mot de passe dans la fenêtre du système.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Échec : l’installation n’a pas pu être préparée (%1). Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Échec : les fichiers système ne peuvent pas être supprimés d’ici (ils n’appartiennent pas à ExplorerQt, ou ils viennent du paquet .deb). Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>L’option est activée. Si les fichiers système sont supprimés maintenant, les autres applications se retrouveront sans boîte de dialogue Ouvrir et Enregistrer : le portail cherche ExplorerQt, ne le trouve pas et n’en utilise pas d’autre. Désactivez d’abord l’option, puis cliquez de nouveau sur Supprimer.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Désactiver d’abord</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Fichiers qui seront supprimés :</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Suppression des fichiers système… saisissez le mot de passe dans la fenêtre du système.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Échec : la suppression n’a pas pu être lancée (%1). Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Terminé : les fichiers système ont été installés. Rien n’a été activé : pour utiliser la boîte de dialogue d’ExplorerQt dans d’autres applications, cliquez sur Activer.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Échec : la commande s’est terminée sans erreur, mais les fichiers n’apparaissent pas comme prévu. Vérifiez l’état ci-dessus.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Terminé : les fichiers système ont été supprimés.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Échec : la commande s’est terminée sans erreur, mais les fichiers apparaissent encore. Vérifiez l’état ci-dessus.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Annulé : le mot de passe n’a pas été saisi, ou le système ne l’a pas autorisé. Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Échec : le système n’a pas ouvert la fenêtre de mot de passe (il n’y a pas d’agent d’authentification polkit dans la session, ou il n’a pas répondu). Rien n’a été modifié. Utilisez la commande ci-dessous dans un terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Échec : pkexec n’a pas pu être lancé. Rien n’a été modifié. Utilisez la commande ci-dessous dans un terminal.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Annulé : la demande a été interrompue. L’état ci-dessus montre ce qui existe maintenant.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Annulé : personne n’a répondu à la fenêtre de mot de passe à temps. L’état ci-dessus montre ce qui existe maintenant.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Échec (code %1). L’état ci-dessus montre ce qui existe maintenant.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>L’étape administrateur n’accepte d’installer les fichiers que pour un programme situé dans un chemin simple, hors des dossiers temporaires (/tmp, /var/tmp, /run), et d’au plus 200 caractères. Déplacez l’installation d’ExplorerQt, par exemple dans votre dossier personnel, et rouvrez les Préférences.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Les deux fichiers s’appliquent à tous les utilisateurs de cet ordinateur et pointent vers cette installation, dans %1. Le programme du portail est %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt va demander le mot de passe administrateur dans la fenêtre du système et écrire ces deux fichiers dans /usr/share. Ce sont de simples fichiers texte qui n’activent rien par eux-mêmes. Pour utiliser la boîte de dialogue d’ExplorerQt dans d’autres applications, vous devez encore cliquer sur Activer. La fenêtre de mot de passe affichera la commande /usr/bin/sh avec le texte &quot;# ExplorerQt: instalar arquivos do portal&quot; (cette ligne est toujours en portugais). Le système affiche la commande, mais ne prouve pas qui l’a demandée : saisissez le mot de passe seulement après avoir cliqué sur Installer ici, dans ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt va demander le mot de passe administrateur dans la fenêtre du système et supprimer les fichiers système d’ExplorerQt situés dans /usr/share. La fenêtre de mot de passe affichera la commande /usr/bin/sh avec le texte &quot;# ExplorerQt: remover arquivos do portal&quot; (cette ligne est toujours en portugais). Le système affiche la commande, mais ne prouve pas qui l’a demandée : saisissez le mot de passe seulement après avoir cliqué sur Supprimer ici, dans ExplorerQt. L’option elle-même (votre portals.conf) ne change pas.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Échec : par sécurité, l’administrateur n’a rien écrit : l’un des deux fichiers de destination existe déjà et n’appartient pas à ExplorerQt (ou appartient au paquet .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Échec : par sécurité, l’administrateur n’a rien supprimé : l’un des deux fichiers n’appartient pas à ExplorerQt, est un lien, ou appartient au paquet .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>La demande est peut-être encore en cours : elle a déjà dépassé la fenêtre de mot de passe et ne peut plus être interrompue d’ici. Elle se terminera d’elle-même ; rouvrez la page pour voir l’état des fichiers.</translation>
     </message>
 </context>
 <context>

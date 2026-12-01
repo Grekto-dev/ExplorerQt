@@ -2209,6 +2209,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Beste aplikazio batzuk</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Hizkuntza</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Hizkuntza:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Jarraitu sistemari</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Hizkuntza berria behar bezala aplikatzeko, programa berrabiarazi behar da.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Berrabiarazi geroago</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8209,6 +8229,11 @@ Ordezkatu nahi duzu?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Fitxategi guztiak (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Gorde honela, fitxategi-m&amp;ota:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8443,6 +8468,198 @@ Ordezkatu nahi duzu?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Fitxategia:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Instalatu sistemako fitxategiak</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Administratzailearen pasahitza eskatzen du sistemaren leihoan eta bi sistema-fitxategiak idazten ditu</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Kendu sistemako fitxategiak</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Administratzailearen pasahitza eskatzen du sistemaren leihoan eta ExplorerQt-en bi sistema-fitxategiak ezabatzen ditu</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Utzi eskaera</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Administratzailearen pasahitzaren zain egoteari uzten dio</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Ataria ExplorerQt-ekin lotzen duten sistemako fitxategiak falta dira. /usr/share karpetan daude, eta administratzaileak bakarrik idatz ditzake.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Sistemako fitxategiak badaude, baina ez da aurkitu seinalatzen duten atariaren programa. Berriro instalatuz gero, fitxategia kokaleku egokiarekin berridatziko da.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Egin klik «Instalatu sistemako fitxategiak» aukeran: ExplorerQt-ek idatziko duena erakutsiko du, baieztapena eskatuko dizu eta sistemaren pasahitz-leihoa irekiko du (polkit). ExplorerQt-ek ez du inoiz zure pasahitza gordetzen.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Ordenagailu honek ez du pkexec (polkit), beraz ExplorerQt-ek ezin du pasahitz-leihoa ireki.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt instalatuta dagoen karpetak onartzen ez diren karaktereak ditu (zuriuneak, komatxoak edo ..). Eraman instalazioa bide-izen sinpleago batera eta ireki Hobespenak berriro.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Ez dira programa honen ondoan instalazio-fitxategiak aurkitu (garapen-bertsio bat?). .deb paketeak fitxategi hauek dagoeneko instalatzen ditu; haiek gabeko kopia batean, erabili iturburu-kodeko scripts/portal-system-files.sh (install --prefix &lt;instalazio-karpeta&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Instalazio honen atariaren programa (libexec/explorerqt-portal) ez da aurkitu: fitxategiak orain instalatuz gero, ezerezera seinalatuko lukete.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Fitxategi hauetako baten lekuan ExplorerQt-ena ez den beste fitxategi bat (edo esteka bat) dago jada. ExplorerQt-ek ez du gainidatziko.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Terminal bat ere ireki dezakezu eta beheko komandoa exekutatu: zer egingo duen erakusten du, zure baieztapena eskatzen du eta, orduan bakarrik, sudo-ri pasahitza eskatzen dio. Gero itzuli hona; egoera Hobespenak berriro irekitzean eguneratzen da.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ExplorerQt-en sistema-fitxategiak instalatuta daude. Aukera hori erabili nahi ez baduzu, kendu ditzakezu: ExplorerQt-ek sistemaren leihoan eskatzen du pasahitza. Aukera aktibatuta badago, desaktibatu lehenik; bestela, beste aplikazioek ez dute fitxategi-elkarrizketa-koadrorik izango.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Sistemako fitxategiak instalatuta daude jada. Ez dago ezer egiteko.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Huts egin du: instalazioa ezin da orain egin (ikus goiko testua). Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Idatziko diren fitxategiak:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Instalatu</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Utzi da: ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Sistemako fitxategiak instalatzen... idatzi pasahitza sistemaren leihoan.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Huts egin du: ezin izan da instalazioa prestatu (%1). Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Huts egin du: sistemako fitxategiak ezin dira hemendik kendu (ez dira ExplorerQt-enak edo .deb paketetik datoz). Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Aukera aktibatuta dago. Sistemako fitxategiak orain kentzen badira, beste aplikazioek ez dute Ireki eta Gorde elkarrizketa-koadrorik izango: atariak ExplorerQt bilatzen du, ez du aurkitzen eta ez du beste bat erabiltzen. Desaktibatu aukera lehenik eta, gero, egin klik Kendu aukeran berriro.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Desaktibatu lehenik</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Kenduko diren fitxategiak:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Kendu</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Sistemako fitxategiak kentzen... idatzi pasahitza sistemaren leihoan.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Huts egin du: ezin izan da kentzea hasi (%1). Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Eginda: sistemako fitxategiak instalatu dira. Ez da ezer aktibatu: ExplorerQt-en elkarrizketa-koadroa beste aplikazioetan erabiltzeko, egin klik Aktibatu aukeran.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Huts egin du: komandoa errorerik gabe amaitu da, baina fitxategiak ez daude espero bezala. Egiaztatu goiko egoera.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Eginda: sistemako fitxategiak kendu dira.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Huts egin du: komandoa errorerik gabe amaitu da, baina fitxategiak oraindik hor daude. Egiaztatu goiko egoera.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Utzi da: ez da pasahitzik sartu edo sistemak ez du baimendu. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Huts egin du: sistemak ez du pasahitz-leihoa ireki (saioan ez dago polkit autentifikazio-agenterik, edo ez du erantzun). Ez da ezer aldatu. Erabili beheko komandoa terminal batean.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Huts egin du: ezin izan da pkexec abiarazi. Ez da ezer aldatu. Erabili beheko komandoa terminal batean.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Utzi da: eskaera gelditu da. Goiko egoerak orain dagoena erakusten du.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Utzi da: inork ez dio garaiz erantzun pasahitz-leihoari. Goiko egoerak orain dagoena erakusten du.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Huts egin du (kodea %1). Goiko egoerak orain dagoena erakusten du.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Administratzailearen urratsak fitxategiak instalatzea onartzen du soilik bide-izen sinple batean dagoen programa batentzat, aldi baterako karpeten (/tmp, /var/tmp, /run) kanpoan eta 200 karaktere baino gehiagorik gabe. Eraman ExplorerQt-en instalazioa, adibidez zure karpeta pertsonalera, eta ireki Hobespenak berriro.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Bi fitxategiek ordenagailu honetako erabiltzaile guztientzat balio dute eta instalazio honetara seinalatzen dute, %1 karpetan. Atariaren programa %1/libexec/explorerqt-portal da.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt-ek administratzailearen pasahitza eskatuko du sistemaren leihoan eta bi fitxategi hauek /usr/share karpetan idatziko ditu. Testu-fitxategi arruntak dira eta ez dute ezer aktibatzen beren kabuz. ExplorerQt-en elkarrizketa-koadroa beste aplikazioetan erabiltzeko, oraindik Aktibatu aukeran klik egin behar duzu. Pasahitz-leihoak /usr/bin/sh komandoa erakutsiko du, &quot;# ExplorerQt: instalar arquivos do portal&quot; testuarekin (lerro hori beti portugesez dago). Sistemak komandoa erakusten du, baina ez du frogatzen nork eskatu duen: idatzi pasahitza hemen, ExplorerQt-en, Instalatu aukeran klik egin ondoren soilik.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt-ek administratzailearen pasahitza eskatuko du sistemaren leihoan eta /usr/share karpetako ExplorerQt-en sistema-fitxategiak ezabatuko ditu. Pasahitz-leihoak /usr/bin/sh komandoa erakutsiko du, &quot;# ExplorerQt: remover arquivos do portal&quot; testuarekin (lerro hori beti portugesez dago). Sistemak komandoa erakusten du, baina ez du frogatzen nork eskatu duen: idatzi pasahitza hemen, ExplorerQt-en, Kendu aukeran klik egin ondoren soilik. Aukerak berak (zure portals.conf) ez du aldaketarik izaten.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Huts egin du: segurtasunagatik administratzaileak ez du ezer idatzi: helburuko bi fitxategietako bat badago jada eta ez da ExplorerQt-ena (edo .deb paketekoa da).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Huts egin du: segurtasunagatik administratzaileak ez du ezer ezabatu: bi fitxategietako bat ez da ExplorerQt-ena, esteka bat da edo .deb paketekoa da.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Baliteke eskaera oraindik martxan egotea: pasahitz-leihoa igaro du jada eta hemendik ezin da gehiago gelditu. Berez amaituko da; ireki orrialdea berriro fitxategien egoera ikusteko.</translation>
     </message>
 </context>
 <context>

@@ -92,6 +92,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
         <source>Third-party notices</source>
         <translation>Mga abiso ng third-party</translation>
     </message>
+    <message>
+        <source>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</source>
+        <translation>&lt;a href=&quot;https://github.com/lxqt/libfm-qt&quot;&gt;libfm-qt (LXQt)&lt;/a&gt; — LGPL-2.1-or-later&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/fluentui-system-icons&quot;&gt;Fluent UI System Icons&lt;/a&gt; — MIT&lt;br/&gt;&lt;a href=&quot;https://github.com/microsoft/Selawik&quot;&gt;Selawik&lt;/a&gt; — SIL OFL 1.1</translation>
+    </message>
 </context>
 <context>
     <name>AutoRunDialog</name>
@@ -847,7 +851,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="297"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Up</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="306"/>
@@ -952,7 +956,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="436"/>
         <source>Ctrl+Shift+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="444"/>
@@ -962,7 +966,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="447"/>
         <source>Ctrl+Shift+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="455"/>
@@ -972,7 +976,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="458"/>
         <source>Ctrl+Shift+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="466"/>
@@ -982,7 +986,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="469"/>
         <source>Ctrl+Shift+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="478"/>
@@ -1032,7 +1036,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="525"/>
         <source>Ctrl+D</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+D</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="530"/>
@@ -1097,7 +1101,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="939"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="1027"/>
@@ -1122,12 +1126,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="679"/>
         <source>Ctrl+Shift+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="740"/>
         <source>Di&amp;ferenciar maiúsculas e minúsculas</source>
-        <translation type="unfinished"></translation>
+        <translation>Case-&amp;sensitive</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="748"/>
@@ -1384,7 +1388,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="691"/>
         <source>Del</source>
-        <translation type="unfinished"></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="696"/>
@@ -1404,7 +1408,7 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="715"/>
         <source>Ctrl+W</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+W</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="724"/>
@@ -1444,12 +1448,12 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <location filename="../main-win.ui" line="799"/>
         <source>Ctrl+Shift+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="811"/>
         <source>Ctrl+Alt+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Alt+N</translation>
     </message>
     <message>
         <location filename="../main-win.ui" line="816"/>
@@ -1510,6 +1514,10 @@ are left clicked, even when it is not the default file manager.</source>
     <message>
         <source>Mostrar</source>
         <translation>Ipakita</translation>
+    </message>
+    <message>
+        <source>Ctrl+,</source>
+        <translation>Ctrl+,</translation>
     </message>
 </context>
 <context>
@@ -2098,6 +2106,10 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Hindi available: hindi nahanap ang libmenu-cache helper na &quot;menu-cached&quot;</translation>
     </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Address bar</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -2203,6 +2215,30 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Iba pang app</translation>
     </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Wika</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Wika:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Sundin ang system</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Para mailapat nang tama ang bagong wika, kailangang i-restart ang program.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>I-restart mamaya</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2276,6 +2312,14 @@ They might be useful if those folders are created again.</source>
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>This PC</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
     </message>
 </context>
 <context>
@@ -3207,6 +3251,68 @@ Sa terminal: %1   Hintaying matapos: %2
         <source>Linha de comando equivalente: </source>
         <translation>Katumbas na command line: </translation>
     </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>This PC</translation>
+    </message>
+    <message>
+        <source>%1 - Atalho</source>
+        <translation>%1 - Shortcut</translation>
+    </message>
+    <message>
+        <source>Atalho</source>
+        <translation>Shortcut</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>Arquivo %1</source>
+        <translation>%1 file</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Network</translation>
+    </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>File folder</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>File system</translation>
+    </message>
+    <message>
+        <source>Entrada: «</source>
+        <translation>Entry: «</translation>
+    </message>
+    <message>
+        <source>Script do shell:
+</source>
+        <translation>Shell script:
+</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho: </source>
+        <translation>Working folder: </translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 item</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3382,6 +3488,30 @@ Sa terminal: %1   Hintaying matapos: %2
         <source>Licenças</source>
         <translation>Mga lisensya</translation>
     </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Library</translation>
+    </message>
+    <message>
+        <source>Biblioteca:</source>
+        <translation>Library:</translation>
+    </message>
+    <message>
+        <source>Commit</source>
+        <translation>Commit</translation>
+    </message>
+    <message>
+        <source>ExplorerQt</source>
+        <translation>ExplorerQt</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>libfm-qt</source>
+        <translation>libfm-qt</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAppChooser</name>
@@ -3468,6 +3598,26 @@ Sa terminal: %1   Hintaying matapos: %2
         <source>A unidade não está mais disponível.</source>
         <translation>Hindi na available ang drive.</translation>
     </message>
+    <message>
+        <source>Disco Local</source>
+        <translation>Local Disk</translation>
+    </message>
+    <message>
+        <source>Disco Removível</source>
+        <translation>Removable Disk</translation>
+    </message>
+    <message>
+        <source>Unidade de CD</source>
+        <translation>CD Drive</translation>
+    </message>
+    <message>
+        <source>Unidade de Rede</source>
+        <translation>Network Drive</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos</source>
+        <translation>File system</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerConflictDialog</name>
@@ -3546,6 +3696,10 @@ Sa terminal: %1   Hintaying matapos: %2
     <message>
         <source>Menos detalhes</source>
         <translation>Mas kaunting detalye</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -3676,6 +3830,18 @@ Sa terminal: %1   Hintaying matapos: %2
     <message>
         <source>Type</source>
         <translation>Uri</translation>
+    </message>
+    <message>
+        <source>%1 File</source>
+        <translation>%1 File</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>File folder</source>
+        <translation>File folder</translation>
     </message>
 </context>
 <context>
@@ -4023,6 +4189,22 @@ Muling ayusin, magdagdag ng mga entry at subentry gamit ang sarili mong mga comm
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Naka-on: ang view (Mga Icon, Listahan, Mga Detalye…) at pag-uuri na pinili sa bawat folder ay babalik kapag muli itong binuksan.</translation>
     </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Home folder</translation>
+    </message>
+    <message>
+        <source>Privacidade</source>
+        <translation>Privacy</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
@@ -4214,6 +4396,18 @@ Gusto mo pa rin bang pagsamahin ang folder na ito</translation>
         <source>%1 bytes</source>
         <translation>%1 byte</translation>
     </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>File folder</translation>
+    </message>
+    <message>
+        <source>1 byte</source>
+        <translation>1 byte</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -4376,6 +4570,18 @@ Gusto mo pa rin bang pagsamahin ang folder na ito</translation>
         <source>Você precisa de permissão para executar esta ação.</source>
         <translation>Kailangan mo ng pahintulot para isagawa ang aksyong ito.</translation>
     </message>
+    <message>
+        <source>Erro</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3</source>
+        <translation>%1 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerTransferFormat</name>
@@ -4431,6 +4637,10 @@ Gusto mo pa rin bang pagsamahin ang folder na ito</translation>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Natitirang oras: Humigit-kumulang %1</translation>
     </message>
+    <message>
+        <source>%1 item</source>
+        <translation>%1 item</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -4473,6 +4683,26 @@ Gusto mo pa rin bang pagsamahin ang folder na ito</translation>
     <message>
         <source>Downloads</source>
         <translation>Mga Download</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>This PC</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Network</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Recycle Bin</translation>
     </message>
 </context>
 <context>
@@ -4660,6 +4890,10 @@ Gusto mo pa rin bang pagsamahin ang folder na ito</translation>
         <source>Ocultos por último</source>
         <translation>Mga nakatago sa huli</translation>
     </message>
+    <message>
+        <source>Diferenciar maiúsculas e minúsculas</source>
+        <translation>Case-sensitive</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerDetailsPane</name>
@@ -4786,6 +5020,10 @@ Gusto mo ba itong permanenteng tanggalin?</translation>
         <source>Excluir</source>
         <translation>Tanggalin</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHome</name>
@@ -4813,6 +5051,10 @@ Gusto mo ba itong permanenteng tanggalin?</translation>
         <source>Downloads</source>
         <translation>Mga Download</translation>
     </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerHomeFilter</name>
@@ -4831,6 +5073,26 @@ Gusto mo ba itong permanenteng tanggalin?</translation>
     <message>
         <source>Filtrar por tipo de arquivo</source>
         <translation>I-filter ayon sa uri ng file</translation>
+    </message>
+    <message>
+        <source>Filtro</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>PowerPoint</source>
+        <translation>PowerPoint</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
     </message>
 </context>
 <context>
@@ -4995,6 +5257,14 @@ Gusto mo ba itong permanenteng tanggalin?</translation>
         <source>Atividade</source>
         <translation>Aktibidad</translation>
     </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Caminho: %1</source>
+        <translation>Path: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerIconTheme</name>
@@ -5053,6 +5323,14 @@ Gusto mo ba itong permanenteng tanggalin?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Nabigo sa beripikasyon ang mga na-download na icon at binura ang mga ito (%1).</translation>
+    </message>
+    <message>
+        <source>Fluent (padrão)</source>
+        <translation>Fluent (default)</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Windows</translation>
     </message>
 </context>
 <context>
@@ -5406,6 +5684,14 @@ Sa menu ng background ng folder, ang “item” ay ang mismong folder.</translat
     <message>
         <source>[Concluído, código %1. Pressione Enter para fechar]</source>
         <translation>[Tapos na, exit code %1. Pindutin ang Enter para isara]</translation>
+    </message>
+    <message>
+        <source>Argumento %1: %2</source>
+        <translation>Argument %1: %2</translation>
+    </message>
+    <message>
+        <source>Diretório de trabalho: %1</source>
+        <translation>Working directory: %1</translation>
     </message>
 </context>
 <context>
@@ -6175,6 +6461,82 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
         <source>Fechar</source>
         <translation>Isara</translation>
     </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Entry</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <source>Unidade</source>
+        <translation>Drive</translation>
+    </message>
+    <message>
+        <source>Pré-&amp;visualização</source>
+        <translation>Pre&amp;view</translation>
+    </message>
+    <message>
+        <source>pasta</source>
+        <translation>folder</translation>
+    </message>
+    <message>
+        <source>Disco local</source>
+        <translation>Local disk</translation>
+    </message>
+    <message>
+        <source>exemplo.txt</source>
+        <translation>example.txt</translation>
+    </message>
+    <message>
+        <source>Rótulo</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Ícone</source>
+        <translation>Icon</translation>
+    </message>
+    <message>
+        <source>&amp;Rótulo:</source>
+        <translation>&amp;Label:</translation>
+    </message>
+    <message>
+        <source>Í&amp;cone:</source>
+        <translation>&amp;Icon:</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Command</translation>
+    </message>
+    <message>
+        <source>Pasta de trabalho</source>
+        <translation>Working folder</translation>
+    </message>
+    <message>
+        <source>──────  separador  ──────</source>
+        <translation>──────  separator  ──────</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Default</translation>
+    </message>
+    <message>
+        <source>Separador</source>
+        <translation>Separator</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Submenu</source>
+        <translation>Submenu</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
@@ -6209,6 +6571,10 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
     <message>
         <source>O comando foi interrompido.</source>
         <translation>Naantala ang command.</translation>
+    </message>
+    <message>
+        <source>Menu de contexto: %1</source>
+        <translation>Context menu: %1</translation>
     </message>
 </context>
 <context>
@@ -6284,6 +6650,24 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
     <message>
         <source>%1 comando(s) usam o shell.</source>
         <translation>%1 command ang gumagamit ng shell.</translation>
+    </message>
+    <message>
+        <source>Arquivo: %1
+%2</source>
+        <translation>File: %1
+%2</translation>
+    </message>
+    <message>
+        <source>Entrada</source>
+        <translation>Entry</translation>
+    </message>
+    <message>
+        <source>Comando</source>
+        <translation>Command</translation>
+    </message>
+    <message>
+        <source>[SHELL] </source>
+        <translation>[SHELL] </translation>
     </message>
 </context>
 <context>
@@ -6386,6 +6770,34 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
     <message>
         <source>%1 bytes</source>
         <translation>%1 byte</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigation pane</translation>
+    </message>
+    <message>
+        <source>Início</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Lixeira</source>
+        <translation>Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Este Computador</source>
+        <translation>This PC</translation>
+    </message>
+    <message>
+        <source>Rede</source>
+        <translation>Network</translation>
+    </message>
+    <message>
+        <source>Área de Trabalho</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <source>1 item</source>
+        <translation>1 item</translation>
     </message>
 </context>
 <context>
@@ -6550,6 +6962,10 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
         <source>&amp;Montar</source>
         <translation>I-&amp;mount</translation>
     </message>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Folder</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
@@ -6640,6 +7056,18 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
     <message>
         <source>Ocultar detalhes</source>
         <translation>Itago ang mga detalye</translation>
+    </message>
+    <message>
+        <source>Explorador de Arquivos</source>
+        <translation>File Explorer</translation>
+    </message>
+    <message>
+        <source>Código de erro: %1</source>
+        <translation>Error code: %1</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7022,6 +7450,50 @@ May magkakaibang estado ang mga item: walang magbabago hanggang mag-check o mag-
         <source>Permissões para %1</source>
         <translation>Mga pahintulot para sa %1</translation>
     </message>
+    <message>
+        <source>Pasta de arquivos</source>
+        <translation>File folder</translation>
+    </message>
+    <message>
+        <source>Arquivo</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>Somente leitura</source>
+        <translation>Read-only</translation>
+    </message>
+    <message>
+        <source>%1 Arquivo</source>
+        <translation>%1 File</translation>
+    </message>
+    <message>
+        <source>%1 Pasta</source>
+        <translation>%1 Folder</translation>
+    </message>
+    <message>
+        <source>Executar</source>
+        <translation>Execute</translation>
+    </message>
+    <message>
+        <source>Execução</source>
+        <translation>Execute</translation>
+    </message>
+    <message>
+        <source>Propriedade</source>
+        <translation>Property</translation>
+    </message>
+    <message>
+        <source>Valor</source>
+        <translation>Value</translation>
+    </message>
+    <message>
+        <source>Classificação</source>
+        <translation>Rating</translation>
+    </message>
+    <message>
+        <source>Profundidade de bits</source>
+        <translation>Bit depth</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>
@@ -7145,6 +7617,14 @@ May magkakaibang estado ang mga item: walang magbabago hanggang mag-check o mag-
         <source>Cancelando…</source>
         <translation>Kinakansela…</translation>
     </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrJob</name>
@@ -7210,6 +7690,10 @@ May magkakaibang estado ang mga item: walang magbabago hanggang mag-check o mag-
     <message>
         <source>Cancelar</source>
         <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -7365,6 +7849,10 @@ May magkakaibang estado ang mga item: walang magbabago hanggang mag-check o mag-
     <message>
         <source>A lista de ícones deste programa é inválida.</source>
         <translation>Di-wasto ang listahan ng icon ng programang ito.</translation>
+    </message>
+    <message>
+        <source>pasta de dados</source>
+        <translation>data folder</translation>
     </message>
 </context>
 <context>
@@ -7716,6 +8204,31 @@ Gusto mo bang palitan ito?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Lahat ng file (*)</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>&amp;Pasta:</source>
+        <translation>&amp;Folder:</translation>
+    </message>
+    <message>
+        <source>Barra de endereços</source>
+        <translation>Address bar</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigation pane</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>I-save bilang &amp;uri:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -7947,6 +8460,202 @@ Gusto mo bang palitan ito?</translation>
         <source>Arquivos que faltam:</source>
         <translation>Mga file na kulang:</translation>
     </message>
+    <message>
+        <source>Arquivo:</source>
+        <translation>File:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>I-install ang mga file ng system</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Hihingin ang password ng administrator sa window ng system at isusulat ang dalawang file ng system</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Alisin ang mga file ng system</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Hihingin ang password ng administrator sa window ng system at buburahin ang dalawang file ng system ng ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Kanselahin ang kahilingan</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Titigil sa paghihintay sa password ng administrator</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Wala ang mga file ng system na nagkokonekta sa portal sa ExplorerQt. Nasa /usr/share ang mga ito, at administrator lang ang makakapagsulat sa mga ito.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Nandiyan ang mga file ng system, pero hindi nahanap ang program ng portal na tinutukoy ng mga ito. Isusulat muli ng pag-install ulit ang file gamit ang tamang lokasyon.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>I-click ang &quot;I-install ang mga file ng system&quot;: ipapakita ng ExplorerQt kung ano ang isusulat nito, hihingi ng kumpirmasyon mo at bubuksan ang window ng password ng system (polkit). Hindi kailanman itinatago ng ExplorerQt ang password mo.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Walang pkexec (polkit) ang computer na ito, kaya hindi mabuksan ng ExplorerQt ang window ng password.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>May mga character ang folder kung saan naka-install ang ExplorerQt na hindi tinatanggap (mga espasyo, mga quote o ..). Ilipat ang pag-install sa mas simpleng path at buksan muli ang Mga Kagustuhan.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Hindi nahanap ang mga file ng pag-install sa tabi ng program na ito (development build?). Ini-install na ng package na .deb ang mga file na ito; sa kopyang wala ang mga ito, gamitin ang scripts/portal-system-files.sh mula sa source code (install --prefix &lt;folder ng pag-install&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Hindi nahanap ang program ng portal ng pag-install na ito (libexec/explorerqt-portal): kapag ini-install ang mga file ngayon, wala silang ituturo.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>May ibang file na hindi sa ExplorerQt (o isang link) na nasa lugar na ng isa sa mga file na ito. Hindi ito papalitan ng ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Maaari ka ring magbukas ng terminal at patakbuhin ang command sa ibaba: ipinapakita nito ang gagawin nito, humihingi ng kumpirmasyon mo, at saka pa lang hihingin ang password sa sudo. Pagkatapos ay bumalik dito; magre-refresh ang katayuan kapag binuksan mong muli ang Mga Kagustuhan.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Naka-install na ang mga file ng system ng ExplorerQt. Kung ayaw mo nang gamitin ang opsyon, maaari mong alisin ang mga ito: hihingi ang ExplorerQt ng password sa window ng system. Kung naka-on ang opsyon, i-off muna ito, kung hindi ay mawawalan ng file dialog ang ibang app.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Naka-install na ang mga file ng system. Walang gagawin.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Nabigo: hindi magagawa ang pag-install ngayon (tingnan ang teksto sa itaas). Walang binago.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Mga file na isusulat:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>I-install</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Kinansela: walang binago.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Ini-install ang mga file ng system... ilagay ang password sa window ng system.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Nabigo: hindi naihanda ang pag-install (%1). Walang binago.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Nabigo: hindi maaalis mula rito ang mga file ng system (hindi sa ExplorerQt ang mga ito, o galing sa package na .deb). Walang binago.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Naka-on ang opsyon. Kapag inalis ngayon ang mga file ng system, mawawalan ng dialog na Buksan at I-save ang ibang app: hahanapin ng portal ang ExplorerQt, hindi ito makikita at hindi gagamit ng iba. I-off muna ang opsyon, saka i-click muli ang Alisin.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>I-off muna</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Mga file na aalisin:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Alisin</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Inaalis ang mga file ng system... ilagay ang password sa window ng system.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Nabigo: hindi masimulan ang pag-aalis (%1). Walang binago.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Tapos na: na-install ang mga file ng system. Walang in-on: para magamit ang dialog ng ExplorerQt sa ibang app, i-click ang I-on.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Nabigo: natapos ang command nang walang error, pero hindi lumilitaw ang mga file ayon sa inaasahan. Tingnan ang katayuan sa itaas.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Tapos na: naalis ang mga file ng system.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Nabigo: natapos ang command nang walang error, pero lumilitaw pa rin ang mga file. Tingnan ang katayuan sa itaas.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Kinansela: hindi nailagay ang password, o hindi ito pinahintulutan ng system. Walang binago.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Nabigo: hindi nagbukas ang system ng window ng password (walang polkit authentication agent sa session, o hindi ito tumugon). Walang binago. Gamitin ang command sa ibaba sa isang terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Nabigo: hindi masimulan ang pkexec. Walang binago. Gamitin ang command sa ibaba sa isang terminal.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Kinansela: itinigil ang kahilingan. Ipinapakita ng katayuan sa itaas kung ano ang mayroon ngayon.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Kinansela: walang sumagot sa window ng password sa tamang oras. Ipinapakita ng katayuan sa itaas kung ano ang mayroon ngayon.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Nabigo (code %1). Ipinapakita ng katayuan sa itaas kung ano ang mayroon ngayon.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Tumatanggap lang ang hakbang ng administrator ng pag-install ng mga file para sa program na nasa simpleng path, wala sa mga pansamantalang folder (/tmp, /var/tmp, /run), at hindi hihigit sa 200 character. Ilipat ang pag-install ng ExplorerQt, halimbawa sa home folder mo, at buksan muli ang Mga Kagustuhan.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Para sa lahat ng user ng computer na ito ang dalawang file at tumutukoy ang mga ito sa pag-install na ito, sa %1. Ang program ng portal ay %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>Hihingin ng ExplorerQt ang password ng administrator sa window ng system at isusulat ang dalawang file na ito sa /usr/share. Mga payak na text file ang mga ito at wala silang ino-on nang mag-isa. Para magamit ang dialog ng ExplorerQt sa ibang app, kailangan mo pa ring i-click ang I-on. Ipapakita ng window ng password ang command na /usr/bin/sh na may tekstong &quot;# ExplorerQt: instalar arquivos do portal&quot; (laging nasa Portuguese ang linyang iyon). Ipinapakita ng system ang command, pero hindi nito pinatutunayan kung sino ang humiling nito: ilagay lang ang password pagkatapos mong i-click ang I-install dito, sa ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>Hihingin ng ExplorerQt ang password ng administrator sa window ng system at buburahin ang mga file ng system ng ExplorerQt na nasa /usr/share. Ipapakita ng window ng password ang command na /usr/bin/sh na may tekstong &quot;# ExplorerQt: remover arquivos do portal&quot; (laging nasa Portuguese ang linyang iyon). Ipinapakita ng system ang command, pero hindi nito pinatutunayan kung sino ang humiling nito: ilagay lang ang password pagkatapos mong i-click ang Alisin dito, sa ExplorerQt. Hindi magbabago ang opsyon mismo (ang portals.conf mo).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Nabigo: para sa kaligtasan, walang isinulat ang administrator: nandiyan na ang isa sa dalawang file ng patutunguhan at hindi ito sa ExplorerQt (o sa package na .deb ito).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Nabigo: para sa kaligtasan, walang binura ang administrator: ang isa sa dalawang file ay hindi sa ExplorerQt, isang link, o sa package na .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Maaaring tumatakbo pa ang kahilingan: lumampas na ito sa window ng password at hindi na maititigil mula rito. Matatapos ito nang mag-isa; buksan muli ang page para makita ang katayuan ng mga file.</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8033,6 +8742,20 @@ Gusto mo bang palitan ito?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Hindi tugma ang backup na kopya sa talaan; hindi ginalaw ang portals.conf.</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FileMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Output</translation>
+    </message>
+</context>
+<context>
+    <name>Fm::FolderMenu</name>
+    <message>
+        <source>Output</source>
+        <translation>Output</translation>
     </message>
 </context>
 </TS>

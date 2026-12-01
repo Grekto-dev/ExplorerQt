@@ -2229,6 +2229,26 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <source>Outros aplicativos</source>
         <translation>Diğer uygulamalar</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Dil</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Dil:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Sistemi izle</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Yeni dili doğru uygulamak için programı yeniden başlatmanız gerekir.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Daha sonra yeniden başlat</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8234,6 +8254,11 @@ Bunu değiştirmek istiyor musunuz?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Tüm dosyalar (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Kayıt &amp;türü:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8468,6 +8493,198 @@ Bunu değiştirmek istiyor musunuz?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Dosya:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Sistem dosyalarını yükle</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Sistem penceresinde yönetici parolasını ister ve iki sistem dosyasını yazar</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Sistem dosyalarını kaldır</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Sistem penceresinde yönetici parolasını ister ve ExplorerQt'nin iki sistem dosyasını siler</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>İsteği iptal et</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Yönetici parolasını beklemeyi durdurur</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Portalı ExplorerQt'ye bağlayan sistem dosyaları eksik. Bunlar /usr/share içinde bulunur ve yalnızca yönetici bunlara yazabilir.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Sistem dosyaları var, ancak işaret ettikleri portal programı bulunamadı. Yeniden yüklemek, dosyayı doğru konumla yeniden yazar.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>&quot;Sistem dosyalarını yükle&quot; düğmesine tıklayın: ExplorerQt neyi yazacağını gösterir, onayınızı ister ve sistemin parola penceresini (polkit) açar. ExplorerQt parolanızı asla saklamaz.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Bu bilgisayarda pkexec (polkit) yok, bu yüzden ExplorerQt parola penceresini açamıyor.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt'nin yüklü olduğu klasör kabul edilmeyen karakterler içeriyor (boşluk, tırnak işareti veya ..). Kurulumu daha basit bir yola taşıyın ve Tercihler'i yeniden açın.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Kurulum dosyaları bu programın yanında bulunamadı (geliştirme sürümü olabilir mi?). .deb paketi bu dosyaları zaten yükler; bunlar olmayan bir kopya için kaynak koddaki scripts/portal-system-files.sh dosyasını kullanın (install --prefix &lt;kurulum klasörü&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Bu kurulumun portal programı (libexec/explorerqt-portal) bulunamadı: dosyalar şimdi yüklenirse hiçbir şeye işaret etmezlerdi.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Bu dosyalardan birinin yerinde ExplorerQt'ye ait olmayan başka bir dosya (veya bir bağlantı) var. ExplorerQt bunun üzerine yazmaz.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Ayrıca bir terminal açıp aşağıdaki komutu çalıştırabilirsiniz: komut ne yapacağını gösterir, onayınızı ister ve ancak ondan sonra sudo'dan parolayı ister. Sonra buraya dönün; durum, Tercihler'i yeniden açtığınızda güncellenir.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ExplorerQt sistem dosyaları yüklü. Seçeneği artık kullanmak istemiyorsanız bunları kaldırabilirsiniz: ExplorerQt parolayı sistem penceresinde ister. Seçenek açıksa önce kapatın, yoksa diğer uygulamalar dosya iletişim kutusu olmadan kalır.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Sistem dosyaları zaten yüklü. Yapılacak bir şey yok.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Başarısız: yükleme şu anda yapılamıyor (yukarıdaki metne bakın). Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Yazılacak dosyalar:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Yükle</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>İptal edildi: hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Sistem dosyaları yükleniyor... parolayı sistem penceresine girin.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Başarısız: yükleme hazırlanamadı (%1). Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Başarısız: sistem dosyaları buradan kaldırılamaz (ExplorerQt'ye ait değiller veya .deb paketinden geliyorlar). Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Seçenek açık. Sistem dosyaları şimdi kaldırılırsa diğer uygulamalar Aç ve Kaydet iletişim kutusu olmadan kalır: portal ExplorerQt'yi arar, bulamaz ve başka bir şey kullanmaz. Önce seçeneği kapatın, sonra Kaldır'a yeniden tıklayın.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Önce kapat</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Kaldırılacak dosyalar:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Sistem dosyaları kaldırılıyor... parolayı sistem penceresine girin.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Başarısız: kaldırma başlatılamadı (%1). Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Tamamlandı: sistem dosyaları yüklendi. Hiçbir şey açılmadı: ExplorerQt iletişim kutusunu diğer uygulamalarda kullanmak için Aç'a tıklayın.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Başarısız: komut hatasız bitti, ancak dosyalar beklendiği gibi görünmüyor. Yukarıdaki durumu kontrol edin.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Tamamlandı: sistem dosyaları kaldırıldı.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Başarısız: komut hatasız bitti, ancak dosyalar hâlâ görünüyor. Yukarıdaki durumu kontrol edin.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>İptal edildi: parola girilmedi veya sistem izin vermedi. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Başarısız: sistem parola penceresini açmadı (oturumda polkit kimlik doğrulama aracısı yok veya yanıt vermedi). Hiçbir şey değiştirilmedi. Aşağıdaki komutu bir terminalde kullanın.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Başarısız: pkexec başlatılamadı. Hiçbir şey değiştirilmedi. Aşağıdaki komutu bir terminalde kullanın.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>İptal edildi: istek durduruldu. Yukarıdaki durum, şu anda nelerin var olduğunu gösterir.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>İptal edildi: kimse parola penceresini zamanında yanıtlamadı. Yukarıdaki durum, şu anda nelerin var olduğunu gösterir.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Başarısız (kod %1). Yukarıdaki durum, şu anda nelerin var olduğunu gösterir.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Yönetici, dosyaların yalnızca basit bir yolda, geçici klasörlerin (/tmp, /var/tmp, /run) dışında bulunan ve en fazla 200 karakter uzunluğundaki bir program için yüklenmesini kabul eder. ExplorerQt kurulumunu örneğin kişisel klasörünüze taşıyın ve Tercihler'i yeniden açın.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>İki dosya da bu bilgisayarın tüm kullanıcıları için geçerlidir ve %1 konumundaki bu kuruluma işaret eder. Portal programı %1/libexec/explorerqt-portal dosyasıdır.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt, sistem penceresinde yönetici parolasını isteyecek ve bu iki dosyayı /usr/share içine yazacak. Bunlar düz metin dosyalarıdır ve kendi başlarına hiçbir şeyi açmazlar. ExplorerQt iletişim kutusunu diğer uygulamalarda kullanmak için yine de Aç'a tıklamanız gerekir. Parola penceresi, &quot;# ExplorerQt: instalar arquivos do portal&quot; metniyle /usr/bin/sh komutunu gösterecek (bu satır her zaman Portekizcedir). Sistem komutu gösterir ancak onu kimin istediğini kanıtlamaz: parolayı yalnızca buradaki ExplorerQt'de Yükle'ye tıkladıktan sonra girin.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt, sistem penceresinde yönetici parolasını isteyecek ve /usr/share içindeki ExplorerQt sistem dosyalarını silecek. Parola penceresi, &quot;# ExplorerQt: remover arquivos do portal&quot; metniyle /usr/bin/sh komutunu gösterecek (bu satır her zaman Portekizcedir). Sistem komutu gösterir ancak onu kimin istediğini kanıtlamaz: parolayı yalnızca buradaki ExplorerQt'de Kaldır'a tıkladıktan sonra girin. Seçeneğin kendisi (portals.conf dosyanız) değişmez.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Başarısız: güvenlik için yönetici hiçbir şey yazmadı: iki hedef dosyadan biri zaten var ve ExplorerQt'ye ait değil (veya .deb paketine ait).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Başarısız: güvenlik için yönetici hiçbir şey silmedi: iki dosyadan biri ExplorerQt'ye ait değil, bir bağlantı veya .deb paketine ait.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>İstek hâlâ çalışıyor olabilir: parola penceresini zaten geçti ve buradan artık durdurulamaz. Kendiliğinden bitecek; dosyaların durumunu görmek için sayfayı yeniden açın.</translation>
     </message>
 </context>
 <context>

@@ -2229,6 +2229,26 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <source>Outros aplicativos</source>
         <translation>Muut sovellukset</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Kieli</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Kieli:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Seuraa järjestelmää</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Uusi kieli otetaan oikein käyttöön vasta, kun ohjelma käynnistetään uudelleen.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Käynnistä uudelleen myöhemmin</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8238,6 +8258,11 @@ Haluatko korvata sen?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Kaikki tiedostot (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Tallenna &amp;tyyppinä:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8472,6 +8497,198 @@ Haluatko korvata sen?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Tiedosto:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Asenna järjestelmätiedostot</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Pyytää järjestelmän ikkunassa ylläpitäjän salasanaa ja kirjoittaa kaksi järjestelmätiedostoa</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Poista järjestelmätiedostot</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Pyytää järjestelmän ikkunassa ylläpitäjän salasanaa ja poistaa ExplorerQt:n kaksi järjestelmätiedostoa</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Peruuta pyyntö</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Lopettaa ylläpitäjän salasanan odottamisen</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Portaalin ja ExplorerQt:n yhdistävät järjestelmätiedostot puuttuvat. Ne sijaitsevat kansiossa /usr/share, ja vain ylläpitäjä voi kirjoittaa niitä.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Järjestelmätiedostot ovat olemassa, mutta niiden osoittamaa portaaliohjelmaa ei löytynyt. Uusi asennus kirjoittaa tiedoston uudelleen oikeaan paikkaan.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Valitse &quot;Asenna järjestelmätiedostot&quot;: ExplorerQt näyttää, mitä se aikoo kirjoittaa, pyytää vahvistustasi ja avaa järjestelmän salasanaikkunan (polkit). ExplorerQt ei koskaan tallenna salasanaasi.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Tässä tietokoneessa ei ole pkexec-ohjelmaa (polkit), joten ExplorerQt ei voi avata salasanaikkunaa.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Kansion, johon ExplorerQt on asennettu, polkuun sisältyy merkkejä, joita ei hyväksytä (välilyöntejä, lainausmerkkejä tai ..). Siirrä asennus yksinkertaisempaan polkuun ja avaa asetukset uudelleen.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Asennustiedostoja ei löytynyt tämän ohjelman vierestä (kehitysversio?). .deb-paketti asentaa nämä tiedostot jo valmiiksi; jos kopiossa niitä ei ole, käytä lähdekoodin tiedostoa scripts/portal-system-files.sh (install --prefix &lt;asennuskansio&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Tämän asennuksen portaaliohjelmaa (libexec/explorerqt-portal) ei löytynyt: jos tiedostot asennettaisiin nyt, ne osoittaisivat tyhjään.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Jonkin näistä tiedostoista tilalla on jo toinen tiedosto, joka ei ole ExplorerQt:n (tai linkki). ExplorerQt ei korvaa sitä.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Voit myös avata päätteen ja suorittaa alla olevan komennon: se näyttää, mitä se tekee, pyytää vahvistustasi ja vasta sitten sudo kysyy salasanaa. Palaa sen jälkeen tähän; tila päivittyy, kun avaat asetukset uudelleen.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ExplorerQt:n järjestelmätiedostot on asennettu. Jos et enää halua käyttää asetusta, voit poistaa ne: ExplorerQt pyytää salasanaa järjestelmän ikkunassa. Jos asetus on käytössä, poista se ensin käytöstä, muuten muilta sovelluksilta puuttuu tiedostovalintaikkuna.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Peruuta</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Järjestelmätiedostot on jo asennettu. Ei mitään tehtävää.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Epäonnistui: asennusta ei voi tehdä juuri nyt (katso yllä oleva teksti). Mitään ei muutettu.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Kirjoitettavat tiedostot:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Asenna</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Peruutettu: mitään ei muutettu.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Asennetaan järjestelmätiedostoja... kirjoita salasana järjestelmän ikkunaan.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Epäonnistui: asennusta ei voitu valmistella (%1). Mitään ei muutettu.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Epäonnistui: järjestelmätiedostoja ei voi poistaa täältä (ne eivät ole ExplorerQt:n tai ne tulevat .deb-paketista). Mitään ei muutettu.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Asetus on käytössä. Jos järjestelmätiedostot poistetaan nyt, muilta sovelluksilta puuttuu Avaa- ja Tallenna-valintaikkuna: portaali etsii ExplorerQt:tä, ei löydä sitä eikä käytä muuta. Poista asetus ensin käytöstä ja valitse sitten Poista uudelleen.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Poista ensin käytöstä</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Poistettavat tiedostot:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Poista</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Poistetaan järjestelmätiedostoja... kirjoita salasana järjestelmän ikkunaan.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Epäonnistui: poistoa ei voitu aloittaa (%1). Mitään ei muutettu.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Valmis: järjestelmätiedostot on asennettu. Mitään ei otettu käyttöön: jos haluat käyttää ExplorerQt:n valintaikkunaa muissa sovelluksissa, valitse Ota käyttöön.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Epäonnistui: komento päättyi ilman virhettä, mutta tiedostot eivät näy odotetusti. Tarkista yllä oleva tila.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Valmis: järjestelmätiedostot on poistettu.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Epäonnistui: komento päättyi ilman virhettä, mutta tiedostot näkyvät yhä. Tarkista yllä oleva tila.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Peruutettu: salasanaa ei annettu tai järjestelmä ei myöntänyt lupaa. Mitään ei muutettu.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Epäonnistui: järjestelmä ei avannut salasanaikkunaa (istunnossa ei ole polkit-todennusagenttia tai se ei vastannut). Mitään ei muutettu. Käytä alla olevaa komentoa päätteessä.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Epäonnistui: pkexec-ohjelmaa ei voitu käynnistää. Mitään ei muutettu. Käytä alla olevaa komentoa päätteessä.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Peruutettu: pyyntö keskeytettiin. Yllä oleva tila näyttää, mitä nyt on olemassa.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Peruutettu: kukaan ei vastannut salasanaikkunaan ajoissa. Yllä oleva tila näyttää, mitä nyt on olemassa.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Epäonnistui (koodi %1). Yllä oleva tila näyttää, mitä nyt on olemassa.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Ylläpitäjävaihe hyväksyy tiedostojen asentamisen vain ohjelmalle, joka on yksinkertaisessa polussa, väliaikaisten kansioiden (/tmp, /var/tmp, /run) ulkopuolella ja jonka polku on enintään 200 merkkiä pitkä. Siirrä ExplorerQt:n asennus esimerkiksi kotikansioosi ja avaa asetukset uudelleen.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Molemmat tiedostot koskevat kaikkia tämän tietokoneen käyttäjiä ja osoittavat tähän asennukseen, kansioon %1. Portaaliohjelma on %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt pyytää järjestelmän ikkunassa ylläpitäjän salasanaa ja kirjoittaa nämä kaksi tiedostoa kansioon /usr/share. Ne ovat tavallisia tekstitiedostoja, eivätkä ne ota mitään käyttöön itsestään. Jos haluat käyttää ExplorerQt:n valintaikkunaa muissa sovelluksissa, sinun täytyy vielä valita Ota käyttöön. Salasanaikkuna näyttää komennon /usr/bin/sh ja tekstin &quot;# ExplorerQt: instalar arquivos do portal&quot; (tämä rivi on aina portugaliksi). Järjestelmä näyttää komennon, mutta ei todista, kuka sitä pyysi: kirjoita salasana vasta, kun olet valinnut tässä ExplorerQt:ssä Asenna.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt pyytää järjestelmän ikkunassa ylläpitäjän salasanaa ja poistaa ExplorerQt:n järjestelmätiedostot kansiosta /usr/share. Salasanaikkuna näyttää komennon /usr/bin/sh ja tekstin &quot;# ExplorerQt: remover arquivos do portal&quot; (tämä rivi on aina portugaliksi). Järjestelmä näyttää komennon, mutta ei todista, kuka sitä pyysi: kirjoita salasana vasta, kun olet valinnut tässä ExplorerQt:ssä Poista. Itse asetus (oma portals.conf) ei muutu.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Epäonnistui: turvallisuussyistä ylläpitäjä ei kirjoittanut mitään: toinen kahdesta kohdetiedostosta on jo olemassa eikä se ole ExplorerQt:n (tai se kuuluu .deb-pakettiin).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Epäonnistui: turvallisuussyistä ylläpitäjä ei poistanut mitään: toinen kahdesta tiedostosta ei ole ExplorerQt:n, on linkki tai kuuluu .deb-pakettiin.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Pyyntö voi olla vielä käynnissä: se on jo salasanaikkunan jälkeen eikä sitä voi enää keskeyttää täältä. Se päättyy itsestään; avaa sivu uudelleen nähdäksesi tiedostojen tilan.</translation>
     </message>
 </context>
 <context>

@@ -2202,6 +2202,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Aliaj aplikaĵoj</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Lingvo</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Lingvo:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Sekvi la sistemon</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Por apliki la novan lingvon ĝuste, vi devas restartigi la programon.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Restartigi poste</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8200,6 +8220,11 @@ Deseja substituí-lo?</source>
         <source>Todos os arquivos (*)</source>
         <translation>Ĉiuj dosieroj (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Konservi kiel dosier&amp;tipo:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8434,6 +8459,198 @@ Deseja substituí-lo?</source>
     <message>
         <source>Arquivo:</source>
         <translation>Dosiero:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Instali sistemajn dosierojn</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Petas la pasvorton de administranto en la sistema fenestro kaj skribas la du sistemajn dosierojn</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Forigi sistemajn dosierojn</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Petas la pasvorton de administranto en la sistema fenestro kaj forigas la du sistemajn dosierojn de ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Nuligi la peton</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Ĉesas atendi la pasvorton de administranto</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Mankas la sistemaj dosieroj, kiuj ligas la portalon al ExplorerQt. Ili troviĝas en /usr/share kaj nur la administranto povas skribi al ili.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>La sistemaj dosieroj ekzistas, sed la portala programo, al kiu ili montras, ne troviĝis. Se vi instalas denove, la dosiero estos refarita kun la ĝusta loko.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Alklaku «Instali sistemajn dosierojn»: ExplorerQt montras, kion ĝi skribos, petas vian konfirmon kaj malfermas la pasvortan fenestron de la sistemo (polkit). ExplorerQt neniam konservas vian pasvorton.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Ĉi tiu komputilo ne havas pkexec (polkit), do ExplorerQt ne povas malfermi la pasvortan fenestron.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>La dosierujo, kie ExplorerQt estas instalita, enhavas signojn, kiuj ne estas akceptataj (spacojn, citilojn aŭ ..). Movu la instalon al pli simpla vojo kaj remalfermu la Preferojn.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>La instalaj dosieroj ne troviĝis apud ĉi tiu programo (ĉu disvolva konstruaĵo?). La pakaĵo .deb jam instalas tiujn dosierojn; en kopio sen ili, uzu scripts/portal-system-files.sh el la fontkodo (install --prefix &lt;instala dosierujo&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>La portala programo de ĉi tiu instalo (libexec/explorerqt-portal) ne troviĝis: instali la dosierojn nun igus ilin montri al nenio.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Alia dosiero, kiu ne apartenas al ExplorerQt (aŭ ligilo), jam estas anstataŭ unu el ĉi tiuj dosieroj. ExplorerQt ne surskribos ĝin.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Vi ankaŭ povas malfermi terminalon kaj ruli la suban komandon: ĝi montras, kion ĝi faros, petas vian konfirmon kaj nur poste petas de sudo la pasvorton. Poste revenu ĉi tien; la stato aktualiĝas kiam vi remalfermas la Preferojn.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>La sistemaj dosieroj de ExplorerQt estas instalitaj. Se vi ne plu volas uzi la opcion, vi povas forigi ilin: ExplorerQt petas la pasvorton en la sistema fenestro. Se la opcio estas ŝaltita, unue malŝaltu ĝin, alie aliaj aplikaĵoj restos sen dosiera dialogo.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>La sistemaj dosieroj jam estas instalitaj. Nenio farenda.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Malsukcesis: la instalado ne eblas nun (vidu la supran tekston). Nenio ŝanĝiĝis.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Dosieroj, kiuj estos skribitaj:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Instali</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Nuligite: nenio ŝanĝiĝis.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Instalante la sistemajn dosierojn... enigu la pasvorton en la sistema fenestro.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Malsukcesis: la instalado ne povis esti preparita (%1). Nenio ŝanĝiĝis.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Malsukcesis: la sistemaj dosieroj ne povas esti forigitaj de ĉi tie (ili ne apartenas al ExplorerQt, aŭ ili venas de la pakaĵo .deb). Nenio ŝanĝiĝis.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>La opcio estas ŝaltita. Se la sistemaj dosieroj estas forigitaj nun, aliaj aplikaĵoj restos sen dialogo Malfermi kaj Konservi: la portalo serĉas ExplorerQt, ne trovas ĝin kaj ne uzas alian. Unue malŝaltu la opcion, poste alklaku Forigi denove.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Unue malŝalti</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Dosieroj, kiuj estos forigitaj:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Forigi</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Forigante la sistemajn dosierojn... enigu la pasvorton en la sistema fenestro.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Malsukcesis: la forigo ne povis esti komencita (%1). Nenio ŝanĝiĝis.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Farite: la sistemaj dosieroj estis instalitaj. Nenio estis ŝaltita: por uzi la dialogon de ExplorerQt en aliaj aplikaĵoj, alklaku Ŝalti.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Malsukcesis: la komando finiĝis sen eraro, sed la dosieroj ne aperas kiel atendite. Kontrolu la supran staton.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Farite: la sistemaj dosieroj estis forigitaj.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Malsukcesis: la komando finiĝis sen eraro, sed la dosieroj ankoraŭ aperas. Kontrolu la supran staton.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Nuligite: la pasvorto ne estis enigita, aŭ la sistemo ne permesis. Nenio ŝanĝiĝis.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Malsukcesis: la sistemo ne malfermis la pasvortan fenestron (en la seanco ne estas aŭtentiga agento de polkit, aŭ ĝi ne respondis). Nenio ŝanĝiĝis. Uzu la suban komandon en terminalo.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Malsukcesis: pkexec ne povis esti startigita. Nenio ŝanĝiĝis. Uzu la suban komandon en terminalo.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Nuligite: la peto estis haltigita. La supra stato montras, kio ekzistas nun.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Nuligite: neniu respondis al la pasvorta fenestro ĝustatempe. La supra stato montras, kio ekzistas nun.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Malsukcesis (kodo %1). La supra stato montras, kio ekzistas nun.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>La administranta paŝo akceptas instali la dosierojn nur por programo, kiu troviĝas en simpla vojo, ekster provizoraj dosierujoj (/tmp, /var/tmp, /run), kaj ne pli longa ol 200 signoj. Movu la instalon de ExplorerQt, ekzemple al via hejma dosierujo, kaj remalfermu la Preferojn.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Ambaŭ dosieroj validas por ĉiuj uzantoj de ĉi tiu komputilo kaj montras al ĉi tiu instalo, en %1. La portala programo estas %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt petos la pasvorton de administranto en la sistema fenestro kaj skribos ĉi tiujn du dosierojn en /usr/share. Ili estas simplaj tekstaj dosieroj kaj mem nenion ŝaltas. Por uzi la dialogon de ExplorerQt en aliaj aplikaĵoj, vi ankoraŭ devas alklaki Ŝalti. La pasvorta fenestro montros la komandon /usr/bin/sh kun la teksto &quot;# ExplorerQt: instalar arquivos do portal&quot; (tiu linio ĉiam estas en la portugala). La sistemo montras la komandon, sed ne pruvas, kiu petis ĝin: enigu la pasvorton nur post kiam vi alklakis Instali ĉi tie, en ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt petos la pasvorton de administranto en la sistema fenestro kaj forigos la sistemajn dosierojn de ExplorerQt en /usr/share. La pasvorta fenestro montros la komandon /usr/bin/sh kun la teksto &quot;# ExplorerQt: remover arquivos do portal&quot; (tiu linio ĉiam estas en la portugala). La sistemo montras la komandon, sed ne pruvas, kiu petis ĝin: enigu la pasvorton nur post kiam vi alklakis Forigi ĉi tie, en ExplorerQt. La opcio mem (via portals.conf) ne ŝanĝiĝas.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Malsukcesis: pro sekureco la administranto skribis nenion: unu el la du celaj dosieroj jam ekzistas kaj ne apartenas al ExplorerQt (aŭ apartenas al la pakaĵo .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Malsukcesis: pro sekureco la administranto forigis nenion: unu el la du dosieroj ne apartenas al ExplorerQt, estas ligilo, aŭ apartenas al la pakaĵo .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>La peto eble ankoraŭ funkcias: ĝi jam preterpasis la pasvortan fenestron kaj ne plu povas esti haltigita de ĉi tie. Ĝi finiĝos mem; remalfermu la paĝon por vidi la staton de la dosieroj.</translation>
     </message>
 </context>
 <context>

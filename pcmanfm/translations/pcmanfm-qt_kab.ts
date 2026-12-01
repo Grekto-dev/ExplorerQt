@@ -2054,6 +2054,18 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
         <source>Outros aplicativos</source>
         <translation>Isnasen-nniḍen</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Tutlayt</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Tutlayt:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Ḍfer anagraw</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -5674,6 +5686,10 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Afaylu:</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
     </message>
 </context>
 </TS>

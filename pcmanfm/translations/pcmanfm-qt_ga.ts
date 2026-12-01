@@ -2211,6 +2211,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Aipeanna eile</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Teanga</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Teanga:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Lean an córas</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Chun an teanga nua a chur i bhfeidhm i gceart, ní mór an clár a atosú.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Atosaigh ar ball</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8213,6 +8233,11 @@ An bhfuil fonn ort é a athsholáthar?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Gach comhad (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Sábháil mar &amp;chineál:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8447,6 +8472,198 @@ An bhfuil fonn ort é a athsholáthar?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Comhad:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Suiteáil comhaid chórais</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Iarrann sé focal faire an riarthóra i bhfuinneog an chórais agus scríobhann sé an dá chomhad chórais</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Bain comhaid chórais</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Iarrann sé focal faire an riarthóra i bhfuinneog an chórais agus scriosann sé dhá chomhad chórais ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Cealaigh an iarratas</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Stopann sé ag fanacht le focal faire an riarthóra</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Tá na comhaid chórais a nascann an tairseach le ExplorerQt ar iarraidh. Tá siad i /usr/share agus ní féidir ach leis an riarthóir iad a scríobh.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Tá na comhaid chórais ann, ach níor aimsíodh clár na tairsí a dtugann siad le fios. Athscríobhfaidh athshuiteáil an comhad leis an suíomh ceart.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Cliceáil &quot;Suiteáil comhaid chórais&quot;: taispeánfaidh ExplorerQt an méid a scríobhfaidh sé, iarrfaidh sé ort deimhniú agus osclóidh sé fuinneog focal faire an chórais (polkit). Ní stórálann ExplorerQt do fhocal faire choíche.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Níl pkexec (polkit) ar an ríomhaire seo, mar sin ní féidir le ExplorerQt an fhuinneog focal faire a oscailt.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Tá carachtair sa fhillteán ina bhfuil ExplorerQt suiteáilte nach nglactar leo (spásanna, comharthaí athfhriotail nó ..). Bog an tsuiteáil go cosán níos simplí agus oscail na Sainroghanna arís.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Níor aimsíodh na comhaid suiteála in aice leis an gclár seo (tógáil forbartha?). Suiteálann an pacáiste .deb na comhaid seo cheana; i gcóip gan iad, úsáid scripts/portal-system-files.sh ón gcód foinse (install --prefix &lt;fillteán suiteála&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Níor aimsíodh clár tairsí na suiteála seo (libexec/explorerqt-portal): dá suiteálfaí na comhaid anois, dhéanfaidís díriú ar rud ar bith.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Tá comhad eile ann cheana in ionad ceann de na comhaid seo nach le ExplorerQt é (nó nasc). Ní scríobhann ExplorerQt thar a bhráid.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Is féidir leat teirminéal a oscailt freisin agus an t-ordú thíos a rith: taispeánann sé cad a dhéanfaidh sé, iarrann sé ort deimhniú agus ansin amháin iarrann sé focal faire ar sudo. Ansin tar ar ais anseo; nuashonraítear an stádas nuair a osclaíonn tú na Sainroghanna arís.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Tá comhaid chórais ExplorerQt suiteáilte. Mura bhfuil tú ag iarraidh an rogha a úsáid a thuilleadh, féadfaidh tú iad a bhaint: iarrann ExplorerQt an focal faire i bhfuinneog an chórais. Má tá an rogha curtha ar siúl, cuir as í ar dtús, nó beidh aipeanna eile gan dialóg comhad.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Tá na comhaid chórais suiteáilte cheana. Níl aon rud le déanamh.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Theip: ní féidir an tsuiteáil a dhéanamh anois (féach an téacs thuas). Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Comhaid a scríobhfar:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Suiteáil</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Cealaithe: níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Comhaid chórais á suiteáil... iontráil an focal faire i bhfuinneog an chórais.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Theip: níorbh fhéidir an tsuiteáil a ullmhú (%1). Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Theip: ní féidir na comhaid chórais a bhaint as seo (ní le ExplorerQt iad, nó is ón bpacáiste .deb iad). Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Tá an rogha curtha ar siúl. Má bhaintear na comhaid chórais anois, beidh aipeanna eile gan dialóg Oscail agus Sábháil: cuireann an tairseach ExplorerQt á lorg, ní aimsíonn sí é agus ní úsáideann sí ceann eile. Cuir as an rogha ar dtús, ansin cliceáil Bain arís.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Cuir as ar dtús</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Comhaid a bhainfear:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Bain</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Comhaid chórais á mbaint... iontráil an focal faire i bhfuinneog an chórais.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Theip: níorbh fhéidir tús a chur leis an mbaint (%1). Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Déanta: suiteáladh na comhaid chórais. Níor cuireadh aon rud ar siúl: chun dialóg ExplorerQt a úsáid in aipeanna eile, cliceáil Cuir ar siúl.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Theip: chríochnaigh an t-ordú gan earráid, ach ní chuma na comhaid mar a bhíothas ag súil leis. Seiceáil an stádas thuas.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Déanta: baineadh na comhaid chórais.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Theip: chríochnaigh an t-ordú gan earráid, ach tá na comhaid le feiceáil fós. Seiceáil an stádas thuas.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Cealaithe: níor iontráladh an focal faire, nó níor údaraigh an córas é. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Theip: níor oscail an córas an fhuinneog focal faire (níl gníomhaire fíordheimhnithe polkit sa seisiún, nó níor fhreagair sé). Níor athraíodh aon rud. Úsáid an t-ordú thíos i dteirminéal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Theip: níorbh fhéidir pkexec a thosú. Níor athraíodh aon rud. Úsáid an t-ordú thíos i dteirminéal.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Cealaithe: stopadh an t-iarratas. Taispeánann an stádas thuas cad atá ann anois.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Cealaithe: níor fhreagair aon duine an fhuinneog focal faire in am. Taispeánann an stádas thuas cad atá ann anois.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Theip (cód %1). Taispeánann an stádas thuas cad atá ann anois.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Ní ghlacann céim an riarthóra le comhaid a shuiteáil ach do chlár atá i gcosán simplí, lasmuigh de na fillteáin shealadacha (/tmp, /var/tmp, /run), agus nach bhfuil níos faide ná 200 carachtar. Bog suiteáil ExplorerQt, mar shampla go dtí d'fhillteán baile, agus oscail na Sainroghanna arís.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Baineann an dá chomhad le gach úsáideoir an ríomhaire seo agus díríonn siad ar an tsuiteáil seo, i %1. Is é %1/libexec/explorerqt-portal clár na tairsí.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>Iarrfaidh ExplorerQt focal faire an riarthóra i bhfuinneog an chórais agus scríobhfaidh sé an dá chomhad seo go /usr/share. Is comhaid théacs shimplí iad agus ní chuireann siad aon rud ar siúl leo féin. Chun dialóg ExplorerQt a úsáid in aipeanna eile, caithfidh tú Cuir ar siúl a chliceáil fós. Taispeánfaidh an fhuinneog focal faire an t-ordú /usr/bin/sh leis an téacs &quot;# ExplorerQt: instalar arquivos do portal&quot; (tá an líne sin i bPortaingéilis i gcónaí). Taispeánann an córas an t-ordú, ach ní chruthaíonn sé cé a d'iarr é: ná hiontráil an focal faire ach tar éis duit Suiteáil a chliceáil anseo, in ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>Iarrfaidh ExplorerQt focal faire an riarthóra i bhfuinneog an chórais agus scriosfaidh sé comhaid chórais ExplorerQt atá i /usr/share. Taispeánfaidh an fhuinneog focal faire an t-ordú /usr/bin/sh leis an téacs &quot;# ExplorerQt: remover arquivos do portal&quot; (tá an líne sin i bPortaingéilis i gcónaí). Taispeánann an córas an t-ordú, ach ní chruthaíonn sé cé a d'iarr é: ná hiontráil an focal faire ach tar éis duit Bain a chliceáil anseo, in ExplorerQt. Ní athraíonn an rogha féin (do portals.conf).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Theip: ar mhaithe le sábháilteacht níor scríobh an riarthóir aon rud: tá ceann den dá chomhad sprice ann cheana agus ní le ExplorerQt é (nó is leis an bpacáiste .deb é).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Theip: ar mhaithe le sábháilteacht níor scrios an riarthóir aon rud: ní le ExplorerQt ceann den dá chomhad, is nasc é, nó baineann sé leis an bpacáiste .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>B'fhéidir go bhfuil an t-iarratas ag rith fós: tá sé thar an bhfuinneog focal faire cheana agus ní féidir é a stopadh as seo a thuilleadh. Críochnóidh sé leis féin; oscail an leathanach arís chun stádas na gcomhad a fheiceáil.</translation>
     </message>
 </context>
 <context>

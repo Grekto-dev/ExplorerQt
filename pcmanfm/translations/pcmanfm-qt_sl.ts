@@ -2212,6 +2212,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Druge aplikacije</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Jezik</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Jezik:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Sledi sistemu</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Za pravilno uporabo novega jezika je treba program znova zagnati.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Znova zaženi pozneje</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8218,6 +8238,11 @@ Ali ga želite zamenjati?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Vse datoteke (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Shrani kot &amp;vrsto:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8452,6 +8477,198 @@ Ali ga želite zamenjati?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Datoteka:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Namesti sistemske datoteke</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>V sistemskem oknu zahteva skrbniško geslo in zapiše dve sistemski datoteki</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Odstrani sistemske datoteke</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>V sistemskem oknu zahteva skrbniško geslo in izbriše dve sistemski datoteki programa ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Prekliči zahtevo</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Preneha čakati na skrbniško geslo</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Manjkajo sistemske datoteke, ki povezujejo portal z ExplorerQt. Nahajajo se v /usr/share in jih lahko zapiše samo skrbnik.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Sistemske datoteke obstajajo, vendar programa portala, na katerega kažejo, ni bilo mogoče najti. Ponovna namestitev znova zapiše datoteko s pravilno lokacijo.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Kliknite »Namesti sistemske datoteke«: ExplorerQt prikaže, kaj bo zapisal, vas prosi za potrditev in odpre sistemsko okno za geslo (polkit). ExplorerQt nikoli ne shrani vašega gesla.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Ta računalnik nima programa pkexec (polkit), zato ExplorerQt ne more odpreti okna za geslo.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Mapa, v katero je nameščen ExplorerQt, vsebuje znake, ki niso dovoljeni (presledke, narekovaje ali ..). Premaknite namestitev na preprostejšo pot in znova odprite Nastavitve.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Poleg tega programa ni bilo mogoče najti namestitvenih datotek (razvojna različica?). Paket .deb te datoteke že namesti; v kopiji brez njih uporabite scripts/portal-system-files.sh iz izvorne kode (install --prefix &lt;namestitvena mapa&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Programa portala te namestitve (libexec/explorerqt-portal) ni bilo mogoče najti: če bi datoteke namestili zdaj, bi kazale v prazno.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Namesto ene od teh datotek že obstaja druga datoteka, ki ni od programa ExplorerQt (ali povezava). ExplorerQt je ne prepiše.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Odprete lahko tudi terminal in zaženete spodnji ukaz: pokaže, kaj bo naredil, vas prosi za potrditev in šele nato od sudo zahteva geslo. Nato se vrnite sem; stanje se osveži, ko znova odprete Nastavitve.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Sistemske datoteke programa ExplorerQt so nameščene. Če možnosti ne želite več uporabljati, jih lahko odstranite: ExplorerQt zahteva geslo v sistemskem oknu. Če je možnost vklopljena, jo najprej izklopite, sicer druge aplikacije ostanejo brez pogovornega okna za datoteke.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Sistemske datoteke so že nameščene. Ni treba storiti ničesar.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Ni uspelo: namestitve zdaj ni mogoče izvesti (glejte besedilo zgoraj). Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Datoteke, ki bodo zapisane:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Namesti</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Preklicano: nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Nameščanje sistemskih datotek ... vnesite geslo v sistemskem oknu.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Ni uspelo: namestitve ni bilo mogoče pripraviti (%1). Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Ni uspelo: sistemskih datotek od tu ni mogoče odstraniti (niso od programa ExplorerQt ali izvirajo iz paketa .deb). Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Možnost je vklopljena. Če zdaj odstranite sistemske datoteke, bodo druge aplikacije ostale brez pogovornega okna za odpiranje in shranjevanje: portal išče ExplorerQt, ga ne najde in ne uporabi drugega. Najprej izklopite možnost, nato znova kliknite Odstrani.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Najprej izklopi</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Datoteke, ki bodo odstranjene:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Odstranjevanje sistemskih datotek ... vnesite geslo v sistemskem oknu.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Ni uspelo: odstranjevanja ni bilo mogoče začeti (%1). Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Končano: sistemske datoteke so nameščene. Nič ni bilo vklopljeno: če želite pogovorno okno ExplorerQt uporabljati v drugih aplikacijah, kliknite Vklopi.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Ni uspelo: ukaz se je končal brez napake, vendar datoteke niso videti, kot je bilo pričakovano. Preverite stanje zgoraj.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Končano: sistemske datoteke so odstranjene.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Ni uspelo: ukaz se je končal brez napake, vendar so datoteke še vedno vidne. Preverite stanje zgoraj.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Preklicano: geslo ni bilo vneseno ali pa sistem ni dovolil. Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Ni uspelo: sistem ni odprl okna za geslo (v seji ni overitvenega posrednika polkit ali se ni odzval). Nič ni bilo spremenjeno. Uporabite spodnji ukaz v terminalu.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Ni uspelo: programa pkexec ni bilo mogoče zagnati. Nič ni bilo spremenjeno. Uporabite spodnji ukaz v terminalu.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Preklicano: zahteva je bila ustavljena. Stanje zgoraj kaže, kaj zdaj obstaja.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Preklicano: nihče se ni pravočasno odzval na okno za geslo. Stanje zgoraj kaže, kaj zdaj obstaja.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Ni uspelo (koda %1). Stanje zgoraj kaže, kaj zdaj obstaja.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Skrbniški korak sprejme namestitev datotek samo za program, ki je na preprosti poti, zunaj začasnih map (/tmp, /var/tmp, /run) in dolgi največ 200 znakov. Premaknite namestitev programa ExplorerQt, na primer v svojo domačo mapo, in znova odprite Nastavitve.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Obe datoteki veljata za vse uporabnike tega računalnika in kažeta na to namestitev v %1. Program portala je %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt bo v sistemskem oknu zahteval skrbniško geslo in zapisal ti dve datoteki v /usr/share. To sta navadni besedilni datoteki, ki sami po sebi ničesar ne vklopita. Če želite pogovorno okno ExplorerQt uporabljati v drugih aplikacijah, morate še vedno klikniti Vklopi. Okno za geslo bo prikazalo ukaz /usr/bin/sh z besedilom &quot;# ExplorerQt: instalar arquivos do portal&quot; (ta vrstica je vedno v portugalščini). Sistem prikaže ukaz, vendar ne dokazuje, kdo ga je zahteval: geslo vnesite šele, ko tukaj, v programu ExplorerQt, kliknete Namesti.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt bo v sistemskem oknu zahteval skrbniško geslo in izbrisal sistemske datoteke programa ExplorerQt v /usr/share. Okno za geslo bo prikazalo ukaz /usr/bin/sh z besedilom &quot;# ExplorerQt: remover arquivos do portal&quot; (ta vrstica je vedno v portugalščini). Sistem prikaže ukaz, vendar ne dokazuje, kdo ga je zahteval: geslo vnesite šele, ko tukaj, v programu ExplorerQt, kliknete Odstrani. Sama možnost (vaš portals.conf) se ne spremeni.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Ni uspelo: skrbnik iz varnostnih razlogov ni zapisal ničesar: ena od obeh ciljnih datotek že obstaja in ni od programa ExplorerQt (ali je iz paketa .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Ni uspelo: skrbnik iz varnostnih razlogov ni izbrisal ničesar: ena od obeh datotek ni od programa ExplorerQt, je povezava ali pa pripada paketu .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Zahteva se morda še izvaja: je že mimo okna za geslo in je od tu ni več mogoče ustaviti. Končala se bo sama; znova odprite stran, da vidite stanje datotek.</translation>
     </message>
 </context>
 <context>

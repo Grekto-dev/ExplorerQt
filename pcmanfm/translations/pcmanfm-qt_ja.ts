@@ -2228,6 +2228,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>その他のアプリ</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>言語</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>言語:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>システムに従う</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>新しい言語を正しく適用するには、プログラムを再起動する必要があります。</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>後で再起動</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8233,6 +8253,11 @@ Deseja substituí-lo?</source>
         <source>Todos os arquivos (*)</source>
         <translation>すべてのファイル (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>ファイルの種類(&amp;T):</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8467,6 +8492,198 @@ Deseja substituí-lo?</source>
     <message>
         <source>Arquivo:</source>
         <translation>ファイル:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>システム ファイルをインストール</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>システム ウィンドウで管理者のパスワードを求め、2 つのシステム ファイルを書き込みます</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>システム ファイルを削除</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>システム ウィンドウで管理者のパスワードを求め、ExplorerQt の 2 つのシステム ファイルを削除します</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>要求をキャンセル</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>管理者のパスワードの待機を中止します</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>ポータルと ExplorerQt を接続するシステム ファイルがありません。これらは /usr/share にあり、書き込めるのは管理者だけです。</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>システム ファイルは存在しますが、それらが指すポータル プログラムが見つかりませんでした。もう一度インストールすると、正しい場所を指すファイルが書き直されます。</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>「システム ファイルをインストール」をクリックしてください。ExplorerQt は書き込む内容を表示し、確認を求めたうえで、システムのパスワード ウィンドウ (polkit) を開きます。ExplorerQt があなたのパスワードを保存することはありません。</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>このコンピューターには pkexec (polkit) がないため、ExplorerQt はパスワード ウィンドウを開けません。</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt のインストール先のフォルダーに、使用できない文字 (スペース、引用符、..) が含まれています。インストール先をもっと単純なパスに移動してから、設定を開き直してください。</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>このプログラムと同じ場所にインストール用のファイルが見つかりませんでした (開発用ビルドですか?)。.deb パッケージには、これらのファイルが既に含まれています。ファイルのないコピーでは、ソース コードの scripts/portal-system-files.sh を使ってください (install --prefix &lt;インストール先フォルダー&gt;)。</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>このインストールのポータル プログラム (libexec/explorerqt-portal) が見つかりませんでした。今ファイルをインストールすると、何もない場所を指してしまいます。</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>これらのファイルの場所に、ExplorerQt のものではない別のファイル (またはリンク) が既にあります。ExplorerQt はそれを上書きしません。</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>ターミナルを開いて下のコマンドを実行することもできます。実行内容が表示され、確認を求められ、その後で初めて sudo によってパスワードが求められます。実行後にここへ戻ってください。設定を開き直すと状態が更新されます。</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ExplorerQt のシステム ファイルはインストール済みです。このオプションを使わなくなった場合は、削除できます。ExplorerQt はシステム ウィンドウでパスワードを求めます。オプションがオンの場合は、先にオフにしてください。そうしないと、他のアプリでファイル ダイアログが使えなくなります。</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>システム ファイルは既にインストールされています。何もする必要はありません。</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>失敗しました: 今はインストールできません (上の文章をご覧ください)。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>書き込まれるファイル:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>インストール</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>キャンセルしました: 何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>システム ファイルをインストールしています... システム ウィンドウでパスワードを入力してください。</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>失敗しました: インストールの準備ができませんでした (%1)。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>失敗しました: ここからはシステム ファイルを削除できません (ExplorerQt のものではないか、.deb パッケージに含まれています)。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>オプションがオンになっています。今システム ファイルを削除すると、他のアプリで [開く] ダイアログと [保存] ダイアログが使えなくなります。ポータルは ExplorerQt を探しますが、見つからなくても別のものは使いません。先にオプションをオフにしてから、もう一度 [削除] をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>先にオフにする</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>削除されるファイル:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>システム ファイルを削除しています... システム ウィンドウでパスワードを入力してください。</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>失敗しました: 削除を開始できませんでした (%1)。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>完了しました: システム ファイルをインストールしました。何もオンになっていません。他のアプリで ExplorerQt のダイアログを使うには、[オンにする] をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>失敗しました: コマンドはエラーなく終了しましたが、ファイルが想定どおりになっていません。上の状態を確認してください。</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>完了しました: システム ファイルを削除しました。</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>失敗しました: コマンドはエラーなく終了しましたが、ファイルがまだ残っています。上の状態を確認してください。</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>キャンセルしました: パスワードが入力されなかったか、システムが許可しませんでした。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>失敗しました: システムがパスワード ウィンドウを開きませんでした (セッションに polkit の認証エージェントがないか、応答がありませんでした)。何も変更されていません。下のコマンドをターミナルで使ってください。</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>失敗しました: pkexec を起動できませんでした。何も変更されていません。下のコマンドをターミナルで使ってください。</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>キャンセルしました: 要求は中止されました。現在の状態は上に表示されています。</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>キャンセルしました: パスワード ウィンドウに時間内に誰も応答しませんでした。現在の状態は上に表示されています。</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>失敗しました (コード %1)。現在の状態は上に表示されています。</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>管理者による手順では、一時フォルダー (/tmp、/var/tmp、/run) の外にある、200 文字以内の単純なパスにあるプログラム用のファイルしかインストールできません。ExplorerQt のインストール先を、たとえばホーム フォルダーに移動してから、設定を開き直してください。</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>2 つのファイルは、このコンピューターのすべてのユーザーに適用され、%1 にあるこのインストールを指します。ポータル プログラムは %1/libexec/explorerqt-portal です。</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt はシステム ウィンドウで管理者のパスワードを求め、この 2 つのファイルを /usr/share に書き込みます。これらは単純なテキスト ファイルで、それだけでは何もオンになりません。他のアプリで ExplorerQt のダイアログを使うには、さらに [オンにする] をクリックする必要があります。パスワード ウィンドウには、コマンド /usr/bin/sh と、テキスト「# ExplorerQt: instalar arquivos do portal」が表示されます (この行は常にポルトガル語です)。システムはコマンドを表示しますが、誰が要求したのかは証明しません。ここ ExplorerQt で [インストール] をクリックした後にだけ、パスワードを入力してください。</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt はシステム ウィンドウで管理者のパスワードを求め、/usr/share にある ExplorerQt のシステム ファイルを削除します。パスワード ウィンドウには、コマンド /usr/bin/sh と、テキスト「# ExplorerQt: remover arquivos do portal」が表示されます (この行は常にポルトガル語です)。システムはコマンドを表示しますが、誰が要求したのかは証明しません。ここ ExplorerQt で [削除] をクリックした後にだけ、パスワードを入力してください。オプション自体 (ユーザーの portals.conf) は変わりません。</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>失敗しました: 安全のため、管理者は何も書き込みませんでした。2 つの書き込み先ファイルのうち 1 つが既に存在し、ExplorerQt のものではありません (または .deb パッケージのものです)。</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>失敗しました: 安全のため、管理者は何も削除しませんでした。2 つのファイルのうち 1 つが、ExplorerQt のものではないか、リンクか、.deb パッケージのものです。</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>要求はまだ実行中の可能性があります。既にパスワード ウィンドウを過ぎており、ここからは中止できません。要求は自動的に終了します。ファイルの状態を確認するには、このページを開き直してください。</translation>
     </message>
 </context>
 <context>

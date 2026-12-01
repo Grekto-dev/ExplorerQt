@@ -2199,6 +2199,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>باشقا ئەپلەر</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>تىل</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>تىل:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>سېستېمىغا ئەگىشىش</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>يېڭى تىلنى توغرا قوللىنىش ئۈچۈن پروگراممىنى قايتا قوزغىتىش كېرەك.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>كېيىن قايتا قوزغات</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8193,6 +8213,11 @@ Deseja substituí-lo?</source>
         <source>Todos os arquivos (*)</source>
         <translation>بارلىق ھۆججەتلەر (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>ھۆججەت تىپى(&amp;T):</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8427,6 +8452,198 @@ Deseja substituí-lo?</source>
     <message>
         <source>Arquivo:</source>
         <translation>ھۆججەت:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>سېستېما ھۆججەتلىرىنى قاچىلاش</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>سېستېما كۆزنىكىدە باشقۇرغۇچىنىڭ پارولىنى سورايدۇ ۋە ئىككى سېستېما ھۆججىتىنى يازىدۇ</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>سېستېما ھۆججەتلىرىنى ئېلىۋېتىش</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>سېستېما كۆزنىكىدە باشقۇرغۇچىنىڭ پارولىنى سورايدۇ ۋە ExplorerQt نىڭ ئىككى سېستېما ھۆججىتىنى ئۆچۈرىدۇ</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>تەلەپنى بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>باشقۇرغۇچىنىڭ پارولىنى كۈتۈشنى توختىتىدۇ</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>پورتالنى ExplorerQt بىلەن ئۇلايدىغان سېستېما ھۆججەتلىرى كەم. ئۇلار /usr/share ئىچىدە بولۇپ، پەقەت باشقۇرغۇچىلا ئۇلارنى يازالايدۇ.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>سېستېما ھۆججەتلىرى بار، لېكىن ئۇلار كۆرسىتىدىغان پورتال پروگراممىسى تېپىلمىدى. قايتا قاچىلىسىڭىز، ھۆججەت توغرا ئورۇن بىلەن قايتا يېزىلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>«سېستېما ھۆججەتلىرىنى قاچىلاش» نى چېكىڭ: ExplorerQt نېمە يازىدىغانلىقىنى كۆرسىتىدۇ، جەزملەشنى سورايدۇ ۋە سېستېمىنىڭ پارول كۆزنىكىنى (polkit) ئاچىدۇ. ExplorerQt ھەرگىز پارولىڭىزنى ساقلىمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>بۇ كومپيۇتېردا pkexec (polkit) يوق، شۇڭا ExplorerQt پارول كۆزنىكىنى ئاچالمايدۇ.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt قاچىلانغان ھۆججەت قىسقۇچنىڭ يولىدا قوبۇل قىلىنمايدىغان ھەرپ-بەلگىلەر بار (بوشلۇق، تىرناق ياكى ..). قاچىلاشنى ئاددىيراق يولغا يۆتكەپ، مايىللىقنى قايتا ئېچىڭ.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>بۇ پروگراممىنىڭ يېنىدا قاچىلاش ھۆججەتلىرى تېپىلمىدى (ئىجادىيەت نەشرىمىدۇ؟). .deb بوغچىسى بۇ ھۆججەتلەرنى ئاللىبۇرۇن قاچىلايدۇ؛ ئۇلار يوق نۇسخىدا، مەنبە كودىدىكى scripts/portal-system-files.sh نى ئىشلىتىڭ (install --prefix &lt;قاچىلاش ھۆججەت قىسقۇچى&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>بۇ قاچىلاشنىڭ پورتال پروگراممىسى (libexec/explorerqt-portal) تېپىلمىدى: ھۆججەتلەرنى ھازىر قاچىلىسا، ئۇلار ھېچنېمىگە ئىشارەت قىلمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>بۇ ھۆججەتلەرنىڭ بىرىنىڭ ئورنىدا ExplorerQt غا مەنسۇپ بولمىغان باشقا ھۆججەت (ياكى ئۇلانما) ئاللىقاچان بار. ExplorerQt ئۇنى بېسىپ يازمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>يەنە تېرمىنال ئېچىپ تۆۋەندىكى بۇيرۇقنى ئىجرا قىلسىڭىزمۇ بولىدۇ: ئۇ نېمە قىلىدىغانلىقىنى كۆرسىتىدۇ، جەزملەشنى سورايدۇ، ئاندىن sudo دىن پارولنى سورايدۇ. ئاندىن بۇ يەرگە قايتىپ كېلىڭ؛ مايىللىقنى قايتا ئاچقاندا ھالەت يېڭىلىنىدۇ.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ExplorerQt نىڭ سېستېما ھۆججەتلىرى قاچىلانغان. بۇ تاللانمىنى ئىشلەتمىسىڭىز، ئۇلارنى ئېلىۋەتسىڭىز بولىدۇ: ExplorerQt پارولنى سېستېما كۆزنىكىدە سورايدۇ. تاللانما ئوچۇق بولسا، ئاۋۋال ئۇنى ئۆچۈرۈڭ، بولمىسا باشقا ئەپلەردە ھۆججەت سۆزلەشكۈسى قالمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>سېستېما ھۆججەتلىرى ئاللىبۇرۇن قاچىلانغان. قىلىدىغان ئىش يوق.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>مەغلۇب بولدى: قاچىلاشنى ھازىر قىلغىلى بولمايدۇ (يۇقىرىدىكى تېكىستكە قاراڭ). ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>يېزىلىدىغان ھۆججەتلەر:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>قاچىلاش</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>بىكار قىلىندى: ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>سېستېما ھۆججەتلىرى قاچىلىنىۋاتىدۇ... سېستېما كۆزنىكىدە پارولنى كىرگۈزۈڭ.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>مەغلۇب بولدى: قاچىلاشنى تەييارلىغىلى بولمىدى (%1). ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>مەغلۇب بولدى: سېستېما ھۆججەتلىرىنى بۇ يەردىن ئېلىۋەتكىلى بولمايدۇ (ئۇلار ExplorerQt غا مەنسۇپ ئەمەس، ياكى .deb بوغچىسىدىن كەلگەن). ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>تاللانما ئوچۇق. سېستېما ھۆججەتلىرى ھازىر ئېلىۋېتىلسە، باشقا ئەپلەردە ئېچىش ۋە ساقلاش سۆزلەشكۈسى قالمايدۇ: پورتال ExplorerQt نى ئىزدەيدۇ، تاپالمىسا باشقىسىنى ئىشلەتمەيدۇ. ئاۋۋال تاللانمىنى ئۆچۈرۈڭ، ئاندىن «ئېلىۋېتىش» نى قايتا چېكىڭ.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>ئاۋۋال ئۆچۈرۈش</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>ئېلىۋېتىلىدىغان ھۆججەتلەر:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>ئېلىۋېتىش</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>سېستېما ھۆججەتلىرى ئېلىۋېتىلىۋاتىدۇ... سېستېما كۆزنىكىدە پارولنى كىرگۈزۈڭ.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>مەغلۇب بولدى: ئېلىۋېتىشنى باشلىغىلى بولمىدى (%1). ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>تامام: سېستېما ھۆججەتلىرى قاچىلاندى. ھېچنېمە ئېچىلمىدى: باشقا ئەپلەردە ExplorerQt سۆزلەشكۈسىنى ئىشلىتىش ئۈچۈن «ئېچىش» نى چېكىڭ.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>مەغلۇب بولدى: بۇيرۇق خاتالىقسىز ئاخىرلاشتى، لېكىن ھۆججەتلەر كۈتكەندەك كۆرۈنمىدى. يۇقىرىدىكى ھالەتنى تەكشۈرۈڭ.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>تامام: سېستېما ھۆججەتلىرى ئېلىۋېتىلدى.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>مەغلۇب بولدى: بۇيرۇق خاتالىقسىز ئاخىرلاشتى، لېكىن ھۆججەتلەر يەنىلا كۆرۈنۈۋاتىدۇ. يۇقىرىدىكى ھالەتنى تەكشۈرۈڭ.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>بىكار قىلىندى: پارول كىرگۈزۈلمىدى، ياكى سېستېما رۇخسەت قىلمىدى. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>مەغلۇب بولدى: سېستېما پارول كۆزنىكىنى ئاچمىدى (ئولتۇرۇشتا polkit دىن دەلىللەش ۋاكالەتچىسى يوق، ياكى ئۇ جاۋاب بەرمىدى). ھېچنېمە ئۆزگەرتىلمىدى. تۆۋەندىكى بۇيرۇقنى تېرمىنالدا ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>مەغلۇب بولدى: pkexec نى قوزغاتقىلى بولمىدى. ھېچنېمە ئۆزگەرتىلمىدى. تۆۋەندىكى بۇيرۇقنى تېرمىنالدا ئىشلىتىڭ.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>بىكار قىلىندى: تەلەپ توختىتىلدى. يۇقىرىدىكى ھالەت ھازىر بارلىرىنى كۆرسىتىدۇ.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>بىكار قىلىندى: ھېچكىم پارول كۆزنىكىگە ۋاقتىدا جاۋاب بەرمىدى. يۇقىرىدىكى ھالەت ھازىر بارلىرىنى كۆرسىتىدۇ.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>مەغلۇب بولدى (كود %1). يۇقىرىدىكى ھالەت ھازىر بارلىرىنى كۆرسىتىدۇ.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>باشقۇرغۇچى باسقۇچى ھۆججەتلەرنى پەقەت ئاددىي يولدا، ۋاقىتلىق ھۆججەت قىسقۇچلارنىڭ (/tmp، /var/tmp، /run) سىرتىدا تۇرىدىغان ۋە ئۇزۇنلۇقى 200 ھەرپتىن ئېشىپ كەتمەيدىغان پروگرامما ئۈچۈنلا قاچىلاشنى قوبۇل قىلىدۇ. ExplorerQt قاچىلىمىسىنى، مەسىلەن ئۆز ئۆي ھۆججەت قىسقۇچىڭىزغا يۆتكەپ، مايىللىقنى قايتا ئېچىڭ.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>ئىككى ھۆججەت بۇ كومپيۇتېردىكى بارلىق ئىشلەتكۈچىلەرگە ئىناۋەتلىك بولۇپ، بۇ قاچىلاشقا، يەنى %1 غا ئىشارەت قىلىدۇ. پورتال پروگراممىسى %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt سېستېما كۆزنىكىدە باشقۇرغۇچىنىڭ پارولىنى سورايدۇ ۋە بۇ ئىككى ھۆججەتنى /usr/share غا يازىدۇ. ئۇلار ئاددىي تېكىست ھۆججىتى بولۇپ، ئۆزلۈكىدىن ھېچنېمىنى ئاچمايدۇ. باشقا ئەپلەردە ExplorerQt سۆزلەشكۈسىنى ئىشلىتىش ئۈچۈن يەنىلا «ئېچىش» نى چېكىشىڭىز كېرەك. پارول كۆزنىكىدە /usr/bin/sh بۇيرۇقى ۋە &quot;# ExplorerQt: instalar arquivos do portal&quot; تېكىستى كۆرۈنىدۇ (بۇ قۇر ھەمىشە پورتۇگالچە بولىدۇ). سېستېما بۇيرۇقنى كۆرسىتىدۇ، لېكىن ئۇنى كىمنىڭ تەلەپ قىلغانلىقىنى ئىسپاتلىمايدۇ: پارولنى پەقەت بۇ يەردە، ExplorerQt تا «قاچىلاش» نى چەككەندىن كېيىنلا كىرگۈزۈڭ.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt سېستېما كۆزنىكىدە باشقۇرغۇچىنىڭ پارولىنى سورايدۇ ۋە /usr/share دىكى ExplorerQt نىڭ سېستېما ھۆججەتلىرىنى ئۆچۈرىدۇ. پارول كۆزنىكىدە /usr/bin/sh بۇيرۇقى ۋە &quot;# ExplorerQt: remover arquivos do portal&quot; تېكىستى كۆرۈنىدۇ (بۇ قۇر ھەمىشە پورتۇگالچە بولىدۇ). سېستېما بۇيرۇقنى كۆرسىتىدۇ، لېكىن ئۇنى كىمنىڭ تەلەپ قىلغانلىقىنى ئىسپاتلىمايدۇ: پارولنى پەقەت بۇ يەردە، ExplorerQt تا «ئېلىۋېتىش» نى چەككەندىن كېيىنلا كىرگۈزۈڭ. تاللانمىنىڭ ئۆزى (portals.conf ھۆججىتىڭىز) ئۆزگەرمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>مەغلۇب بولدى: بىخەتەرلىك ئۈچۈن باشقۇرغۇچى ھېچنېمە يازمىدى: ئىككى نىشان ھۆججەتنىڭ بىرى ئاللىبۇرۇن بار ۋە ExplorerQt غا مەنسۇپ ئەمەس (ياكى .deb بوغچىسىغا مەنسۇپ).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>مەغلۇب بولدى: بىخەتەرلىك ئۈچۈن باشقۇرغۇچى ھېچنېمىنى ئۆچۈرمىدى: ئىككى ھۆججەتنىڭ بىرى ExplorerQt غا مەنسۇپ ئەمەس، ئۇلانما، ياكى .deb بوغچىسىغا مەنسۇپ.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>تەلەپ يەنىلا ئىجرا بولۇۋاتقان بولۇشى مۇمكىن: ئۇ ئاللىقاچان پارول كۆزنىكىدىن ئۆتۈپ بولغان، بۇ يەردىن ئەمدى توختاتقىلى بولمايدۇ. ئۇ ئۆزلۈكىدىن ئاخىرلىشىدۇ؛ ھۆججەتلەرنىڭ ھالىتىنى كۆرۈش ئۈچۈن بەتنى قايتا ئېچىڭ.</translation>
     </message>
 </context>
 <context>

@@ -2229,6 +2229,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>其他應用程式</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>語言</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>語言：</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>跟隨系統</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>若要正確套用新語言，必須重新啟動程式。</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>稍後重新啟動</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8234,6 +8254,11 @@ Deseja substituí-lo?</source>
         <source>Todos os arquivos (*)</source>
         <translation>所有檔案 (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>存檔類型(&amp;T):</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8468,6 +8493,198 @@ Deseja substituí-lo?</source>
     <message>
         <source>Arquivo:</source>
         <translation>檔案：</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>安裝系統檔案</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>在系統視窗中要求輸入管理員密碼，並寫入兩個系統檔案</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>移除系統檔案</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>在系統視窗中要求輸入管理員密碼，並刪除 ExplorerQt 的兩個系統檔案</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>取消要求</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>不再等候管理員密碼</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>缺少將入口網站連接到 ExplorerQt 的系統檔案。這些檔案位於 /usr/share，只有管理員才能寫入。</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>系統檔案存在，但找不到它們所指向的入口網站程式。重新安裝會以正確的位置改寫該檔案。</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>按一下「安裝系統檔案」：ExplorerQt 會顯示將要寫入的內容、請您確認，並開啟系統的密碼視窗 (polkit)。ExplorerQt 絕不會儲存您的密碼。</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>這部電腦沒有 pkexec (polkit)，因此 ExplorerQt 無法開啟密碼視窗。</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>ExplorerQt 的安裝資料夾含有不被接受的字元 (空格、引號或 ..)。請將安裝移到較簡單的路徑，然後再次開啟偏好設定。</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>在此程式旁找不到安裝檔案 (這是開發版本嗎？)。.deb 套件已會安裝這些檔案；若是沒有這些檔案的副本，請使用原始碼中的 scripts/portal-system-files.sh (install --prefix &lt;安裝資料夾&gt;)。</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>找不到此安裝的入口網站程式 (libexec/explorerqt-portal)：現在安裝這些檔案，會讓它們指向不存在的程式。</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>其中一個檔案的位置上已有另一個不屬於 ExplorerQt 的檔案 (或連結)。ExplorerQt 不會覆寫它。</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>您也可以開啟終端機並執行下方命令：它會顯示將要執行的動作、要求您確認，然後才向 sudo 要求密碼。接著請回到這裡；重新開啟偏好設定時，狀態會更新。</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>ExplorerQt 的系統檔案已安裝。如果不想再使用此選項，可以將它們移除：ExplorerQt 會在系統視窗中要求輸入密碼。如果此選項已開啟，請先將它關閉，否則其他應用程式會沒有檔案對話方塊可用。</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>系統檔案已安裝，無需執行任何動作。</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>失敗：目前無法進行安裝 (請見上方文字)。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>將寫入的檔案：</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>安裝</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>已取消：未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>正在安裝系統檔案...請在系統視窗中輸入密碼。</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>失敗：無法準備安裝 (%1)。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>失敗：無法從這裡移除系統檔案 (它們不屬於 ExplorerQt，或來自 .deb 套件)。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>此選項已開啟。如果現在移除系統檔案，其他應用程式將沒有「開啟」和「儲存」對話方塊可用：入口網站會尋找 ExplorerQt，找不到時也不會改用其他的。請先關閉此選項，再按一下「移除」。</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>先關閉</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>將移除的檔案：</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>正在移除系統檔案...請在系統視窗中輸入密碼。</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>失敗：無法開始移除 (%1)。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>完成：系統檔案已安裝。尚未開啟任何功能：若要在其他應用程式中使用 ExplorerQt 對話方塊，請按一下「開啟」。</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>失敗：命令已結束且沒有錯誤，但檔案的狀況與預期不符。請檢查上方的狀態。</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>完成：系統檔案已移除。</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>失敗：命令已結束且沒有錯誤，但檔案仍然存在。請檢查上方的狀態。</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>已取消：未輸入密碼，或系統未授權。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>失敗：系統沒有開啟密碼視窗 (工作階段中沒有 polkit 驗證代理程式，或它沒有回應)。未變更任何內容。請在終端機中使用下方的命令。</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>失敗：無法啟動 pkexec。未變更任何內容。請在終端機中使用下方的命令。</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>已取消：要求已被中止。上方的狀態顯示目前存在的內容。</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>已取消：沒有人及時回應密碼視窗。上方的狀態顯示目前存在的內容。</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>失敗 (代碼 %1)。上方的狀態顯示目前存在的內容。</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>管理員步驟只接受為位於簡單路徑、不在暫存資料夾 (/tmp、/var/tmp、/run) 內且長度不超過 200 個字元的程式安裝檔案。請移動 ExplorerQt 的安裝位置，例如移到您的個人資料夾，然後再次開啟偏好設定。</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>這兩個檔案適用於這部電腦的所有使用者，並指向位於 %1 的此安裝。入口網站程式是 %1/libexec/explorerqt-portal。</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt 會在系統視窗中要求輸入管理員密碼，並將這兩個檔案寫入 /usr/share。它們是單純的文字檔，本身不會開啟任何功能。若要在其他應用程式中使用 ExplorerQt 對話方塊，您仍需按一下「開啟」。密碼視窗會顯示命令 /usr/bin/sh 和文字 &quot;# ExplorerQt: instalar arquivos do portal&quot; (該行一律為葡萄牙文)。系統會顯示命令，但無法證明是誰要求的：請在這裡的 ExplorerQt 中按一下「安裝」之後，才輸入密碼。</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt 會在系統視窗中要求輸入管理員密碼，並刪除位於 /usr/share 的 ExplorerQt 系統檔案。密碼視窗會顯示命令 /usr/bin/sh 和文字 &quot;# ExplorerQt: remover arquivos do portal&quot; (該行一律為葡萄牙文)。系統會顯示命令，但無法證明是誰要求的：請在這裡的 ExplorerQt 中按一下「移除」之後，才輸入密碼。選項本身 (使用者的 portals.conf) 不會變更。</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>失敗：基於安全考量，管理員沒有寫入任何內容：兩個目的檔案其中之一已存在，且不屬於 ExplorerQt (或屬於 .deb 套件)。</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>失敗：基於安全考量，管理員沒有刪除任何內容：兩個檔案其中之一不屬於 ExplorerQt、是連結，或屬於 .deb 套件。</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>要求可能仍在進行中：它已通過密碼視窗，無法再從這裡中止。它會自行完成；請重新開啟此頁面以查看檔案的狀態。</translation>
     </message>
 </context>
 <context>

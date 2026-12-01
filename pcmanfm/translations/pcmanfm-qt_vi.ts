@@ -2228,6 +2228,26 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <source>Outros aplicativos</source>
         <translation>Ứng dụng khác</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Ngôn ngữ</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Ngôn ngữ:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Theo hệ thống</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Để áp dụng ngôn ngữ mới đúng cách, bạn cần khởi động lại chương trình.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Khởi động lại sau</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8233,6 +8253,11 @@ Bạn có muốn thay thế nó không?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Tất cả tệp (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Lưu dưới &amp;dạng:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8467,6 +8492,198 @@ Bạn có muốn thay thế nó không?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Tệp:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Cài đặt tệp hệ thống</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Yêu cầu mật khẩu quản trị viên trong cửa sổ của hệ thống và ghi hai tệp hệ thống</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Xóa tệp hệ thống</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Yêu cầu mật khẩu quản trị viên trong cửa sổ của hệ thống và xóa hai tệp hệ thống của ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Hủy yêu cầu</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Ngừng chờ mật khẩu quản trị viên</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Thiếu các tệp hệ thống nối cổng với ExplorerQt. Chúng nằm trong /usr/share và chỉ quản trị viên mới ghi được.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Các tệp hệ thống có tồn tại, nhưng không tìm thấy chương trình cổng mà chúng trỏ tới. Cài đặt lại sẽ ghi lại tệp với vị trí đúng.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Hãy bấm “Cài đặt tệp hệ thống”: ExplorerQt sẽ cho bạn biết nó sẽ ghi gì, yêu cầu bạn xác nhận và mở cửa sổ mật khẩu của hệ thống (polkit). ExplorerQt không bao giờ lưu mật khẩu của bạn.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Máy tính này không có pkexec (polkit), nên ExplorerQt không mở được cửa sổ mật khẩu.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Thư mục cài đặt ExplorerQt có ký tự không được chấp nhận (dấu cách, dấu nháy hoặc ..). Hãy chuyển bản cài đặt sang một đường dẫn đơn giản hơn rồi mở lại Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Không tìm thấy các tệp cài đặt bên cạnh chương trình này (bản dựng phát triển?). Gói .deb đã cài các tệp này; với bản sao không có chúng, hãy dùng scripts/portal-system-files.sh từ mã nguồn (install --prefix &lt;nơi cài đặt&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Không tìm thấy chương trình cổng của bản cài đặt này (libexec/explorerqt-portal): nếu cài các tệp lúc này, chúng sẽ trỏ tới một nơi không có gì.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Một tệp khác không thuộc ExplorerQt (hoặc một liên kết) đã nằm ở chỗ của một trong các tệp này. ExplorerQt sẽ không ghi đè lên nó.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Bạn cũng có thể mở terminal và chạy lệnh bên dưới: lệnh sẽ cho biết nó sắp làm gì, yêu cầu bạn xác nhận, và chỉ sau đó mới yêu cầu sudo nhập mật khẩu của bạn. Rồi quay lại đây; trạng thái sẽ được làm mới khi bạn mở lại Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Các tệp hệ thống của ExplorerQt đã được cài đặt. Nếu bạn không muốn dùng tùy chọn này nữa, bạn có thể xóa chúng: ExplorerQt sẽ yêu cầu mật khẩu trong cửa sổ của hệ thống. Nếu tùy chọn đang bật, hãy tắt nó trước, nếu không các ứng dụng khác sẽ không còn hộp thoại tệp.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Các tệp hệ thống đã được cài đặt. Không cần làm gì.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Không thành công: hiện chưa thể cài đặt (xem văn bản ở trên). Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Các tệp sẽ được ghi:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Cài đặt</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Đã hủy: không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Đang cài đặt các tệp hệ thống... hãy nhập mật khẩu trong cửa sổ của hệ thống.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Không thành công: không thể chuẩn bị việc cài đặt (%1). Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Không thành công: không thể xóa các tệp hệ thống từ đây (chúng không thuộc ExplorerQt, hoặc đến từ gói .deb). Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Tùy chọn đang bật. Nếu xóa các tệp hệ thống lúc này, các ứng dụng khác sẽ không còn hộp thoại Mở và Lưu: cổng tìm ExplorerQt, không thấy và không dùng hộp thoại khác. Hãy tắt tùy chọn trước, rồi bấm Xóa lại.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Tắt trước</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Các tệp sẽ bị xóa:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Xóa</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Đang xóa các tệp hệ thống... hãy nhập mật khẩu trong cửa sổ của hệ thống.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Không thành công: không thể bắt đầu việc xóa (%1). Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Xong: các tệp hệ thống đã được cài đặt. Chưa bật gì cả: để dùng hộp thoại của ExplorerQt trong các ứng dụng khác, hãy bấm Bật.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Không thành công: lệnh đã kết thúc không có lỗi, nhưng các tệp không xuất hiện như mong đợi. Hãy kiểm tra trạng thái ở trên.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Xong: các tệp hệ thống đã bị xóa.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Không thành công: lệnh đã kết thúc không có lỗi, nhưng các tệp vẫn còn. Hãy kiểm tra trạng thái ở trên.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Đã hủy: mật khẩu chưa được nhập, hoặc hệ thống không cho phép. Không có gì bị thay đổi.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Không thành công: hệ thống không mở cửa sổ mật khẩu (phiên làm việc không có tác nhân xác thực polkit, hoặc nó không phản hồi). Không có gì bị thay đổi. Hãy dùng lệnh bên dưới trong terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Không thành công: không thể khởi chạy pkexec. Không có gì bị thay đổi. Hãy dùng lệnh bên dưới trong terminal.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Đã hủy: yêu cầu đã bị dừng. Trạng thái ở trên cho biết hiện có những gì.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Đã hủy: không ai trả lời cửa sổ mật khẩu kịp lúc. Trạng thái ở trên cho biết hiện có những gì.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Không thành công (mã %1). Trạng thái ở trên cho biết hiện có những gì.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Bước quản trị viên chỉ chấp nhận cài các tệp cho một chương trình nằm ở đường dẫn đơn giản, ngoài các thư mục tạm (/tmp, /var/tmp, /run) và dài không quá 200 ký tự. Hãy chuyển bản cài đặt ExplorerQt, ví dụ vào thư mục cá nhân của bạn, rồi mở lại Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Cả hai tệp áp dụng cho mọi người dùng của máy tính này và trỏ tới bản cài đặt này, trong %1. Chương trình cổng là %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt sẽ yêu cầu mật khẩu quản trị viên trong cửa sổ của hệ thống và ghi hai tệp này vào /usr/share. Chúng là các tệp văn bản thường và tự chúng không bật gì cả. Để dùng hộp thoại của ExplorerQt trong các ứng dụng khác, bạn vẫn cần bấm Bật. Cửa sổ mật khẩu sẽ hiện lệnh /usr/bin/sh cùng văn bản &quot;# ExplorerQt: instalar arquivos do portal&quot; (dòng này luôn bằng tiếng Bồ Đào Nha). Hệ thống hiện lệnh, nhưng không chứng minh ai đã yêu cầu: chỉ nhập mật khẩu sau khi bạn đã bấm Cài đặt ở đây, trong ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt sẽ yêu cầu mật khẩu quản trị viên trong cửa sổ của hệ thống và xóa các tệp hệ thống của ExplorerQt trong /usr/share. Cửa sổ mật khẩu sẽ hiện lệnh /usr/bin/sh cùng văn bản &quot;# ExplorerQt: remover arquivos do portal&quot; (dòng này luôn bằng tiếng Bồ Đào Nha). Hệ thống hiện lệnh, nhưng không chứng minh ai đã yêu cầu: chỉ nhập mật khẩu sau khi bạn đã bấm Xóa ở đây, trong ExplorerQt. Bản thân tùy chọn (portals.conf của bạn) không thay đổi.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Không thành công: vì an toàn, quản trị viên đã không ghi gì: một trong hai tệp đích đã tồn tại và không thuộc ExplorerQt (hoặc thuộc gói .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Không thành công: vì an toàn, quản trị viên đã không xóa gì: một trong hai tệp không thuộc ExplorerQt, là một liên kết, hoặc thuộc gói .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Yêu cầu có thể vẫn đang chạy: nó đã qua cửa sổ mật khẩu và không thể dừng từ đây nữa. Nó sẽ tự kết thúc; hãy mở lại trang để xem trạng thái của các tệp.</translation>
     </message>
 </context>
 <context>

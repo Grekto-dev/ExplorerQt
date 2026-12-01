@@ -2231,6 +2231,26 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <source>Outros aplicativos</source>
         <translation>Altres aplicacions</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Idioma</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Idioma:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Segueix el sistema</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Per aplicar correctament l’idioma nou, cal reiniciar el programa.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Reinicia més tard</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8242,6 +8262,11 @@ Voleu substituir-lo?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Tots els fitxers (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Desa com a &amp;tipus:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8476,6 +8501,198 @@ Voleu substituir-lo?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Fitxer:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Instal·la els fitxers del sistema</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Demana la contrasenya d’administrador a la finestra del sistema i escriu els dos fitxers del sistema</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Elimina els fitxers del sistema</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Demana la contrasenya d’administrador a la finestra del sistema i suprimeix els dos fitxers del sistema de l’ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Cancel·la la sol·licitud</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Deixa d’esperar la contrasenya d’administrador</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Falten els fitxers del sistema que connecten el portal amb l’ExplorerQt. Són a /usr/share i només l’administrador hi pot escriure.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Els fitxers del sistema existeixen, però no s’ha trobat el programa del portal al qual apunten. Si els torneu a instal·lar, el fitxer es refà amb la ubicació correcta.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Feu clic a «Instal·la els fitxers del sistema»: l’ExplorerQt us mostra què escriurà, us demana confirmació i obre la finestra de contrasenya del sistema (polkit). L’ExplorerQt mai no desa la vostra contrasenya.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Aquest ordinador no té el pkexec (polkit), de manera que l’ExplorerQt no pot obrir la finestra de contrasenya.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>La carpeta on és instal·lat l’ExplorerQt té caràcters que no s’accepten (espais, cometes o ..). Moveu la instal·lació a un camí més senzill i torneu a obrir les Preferències.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>No s’han trobat els fitxers d’instal·lació al costat d’aquest programa (una compilació de desenvolupament?). El paquet .deb ja instal·la aquests fitxers; en una còpia que no els tingui, utilitzeu scripts/portal-system-files.sh del codi font (install --prefix &lt;carpeta d’instal·lació&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>No s’ha trobat el programa del portal d’aquesta instal·lació (libexec/explorerqt-portal): si ara s’instal·lessin els fitxers, apuntarien a res.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Ja hi ha un altre fitxer (o un enllaç) que no és de l’ExplorerQt en lloc d’un d’aquests fitxers. L’ExplorerQt no el sobreescriurà.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>També podeu obrir un terminal i executar l’ordre següent: us mostra què farà, us demana confirmació i només aleshores demana la contrasenya al sudo. Després torneu aquí; l’estat s’actualitza en reobrir les Preferències.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Els fitxers del sistema de l’ExplorerQt són instal·lats. Si ja no voleu utilitzar l’opció, els podeu eliminar: l’ExplorerQt demana la contrasenya a la finestra del sistema. Si l’opció és activada, desactiveu-la primer; si no, les altres aplicacions es quedaran sense diàleg de fitxers.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Els fitxers del sistema ja són instal·lats. No hi ha res a fer.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Ha fallat: ara no es pot fer la instal·lació (vegeu el text de dalt). No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Fitxers que s’escriuran:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Instal·la</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Cancel·lat: no s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>S’estan instal·lant els fitxers del sistema... introduïu la contrasenya a la finestra del sistema.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Ha fallat: no s’ha pogut preparar la instal·lació (%1). No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Ha fallat: els fitxers del sistema no es poden eliminar des d’aquí (no són de l’ExplorerQt o provenen del paquet .deb). No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>L’opció és activada. Si ara s’eliminen els fitxers del sistema, les altres aplicacions es quedaran sense diàleg d’Obre i Desa: el portal busca l’ExplorerQt, no el troba i no n’utilitza cap altre. Desactiveu primer l’opció i després torneu a fer clic a Elimina.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Desactiva primer</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Fitxers que s’eliminaran:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Elimina</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>S’estan eliminant els fitxers del sistema... introduïu la contrasenya a la finestra del sistema.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Ha fallat: no s’ha pogut iniciar l’eliminació (%1). No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Fet: els fitxers del sistema s’han instal·lat. No s’ha activat res: per utilitzar el diàleg de l’ExplorerQt en altres aplicacions, feu clic a Activa.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Ha fallat: l’ordre ha acabat sense error, però els fitxers no apareixen com s’esperava. Comproveu l’estat de dalt.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Fet: els fitxers del sistema s’han eliminat.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Ha fallat: l’ordre ha acabat sense error, però els fitxers encara apareixen. Comproveu l’estat de dalt.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Cancel·lat: no s’ha introduït la contrasenya o el sistema no ho ha autoritzat. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Ha fallat: el sistema no ha obert la finestra de contrasenya (no hi ha cap agent d’autenticació del polkit a la sessió, o no ha respost). No s’ha canviat res. Utilitzeu l’ordre següent en un terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Ha fallat: no s’ha pogut iniciar el pkexec. No s’ha canviat res. Utilitzeu l’ordre següent en un terminal.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Cancel·lat: la sol·licitud s’ha aturat. L’estat de dalt mostra què hi ha ara.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Cancel·lat: ningú no ha respost a la finestra de contrasenya a temps. L’estat de dalt mostra què hi ha ara.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Ha fallat (codi %1). L’estat de dalt mostra què hi ha ara.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>El pas d’administrador només accepta instal·lar els fitxers per a un programa que és en un camí senzill, fora de carpetes temporals (/tmp, /var/tmp, /run) i de 200 caràcters com a màxim. Moveu la instal·lació de l’ExplorerQt, per exemple a la vostra carpeta personal, i torneu a obrir les Preferències.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Els dos fitxers valen per a tots els usuaris d’aquest ordinador i apunten a aquesta instal·lació, a %1. El programa del portal és %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>L’ExplorerQt demanarà la contrasenya d’administrador a la finestra del sistema i escriurà aquests dos fitxers a /usr/share. Són fitxers de text simple i no activen res per si sols. Per utilitzar el diàleg de l’ExplorerQt en altres aplicacions, encara heu de fer clic a Activa. La finestra de contrasenya mostrarà l’ordre /usr/bin/sh amb el text &quot;# ExplorerQt: instalar arquivos do portal&quot; (aquesta línia sempre és en portuguès). El sistema mostra l’ordre, però no prova qui l’ha demanada: introduïu la contrasenya només després de fer clic a Instal·la aquí, a l’ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>L’ExplorerQt demanarà la contrasenya d’administrador a la finestra del sistema i suprimirà els fitxers del sistema de l’ExplorerQt que hi ha a /usr/share. La finestra de contrasenya mostrarà l’ordre /usr/bin/sh amb el text &quot;# ExplorerQt: remover arquivos do portal&quot; (aquesta línia sempre és en portuguès). El sistema mostra l’ordre, però no prova qui l’ha demanada: introduïu la contrasenya només després de fer clic a Elimina aquí, a l’ExplorerQt. L’opció en si (el vostre portals.conf) no canvia.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Ha fallat: per seguretat, l’administrador no ha escrit res: un dels dos fitxers de destinació ja existeix i no és de l’ExplorerQt (o és del paquet .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Ha fallat: per seguretat, l’administrador no ha suprimit res: un dels dos fitxers no és de l’ExplorerQt, és un enllaç o pertany al paquet .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Potser la sol·licitud encara s’està executant: ja ha passat la finestra de contrasenya i des d’aquí ja no es pot aturar. Acabarà sola; torneu a obrir la pàgina per veure l’estat dels fitxers.</translation>
     </message>
 </context>
 <context>

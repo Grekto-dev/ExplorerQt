@@ -2203,6 +2203,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Rhaglenni eraill</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Iaith</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Iaith:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Dilyn y system</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>I gymhwyso'r iaith newydd yn gywir, mae angen ailgychwyn y rhaglen.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Ailgychwyn yn nes ymlaen</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -8213,6 +8233,11 @@ Hoffech chi ei ddisodli?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Pob ffeil (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Cadw fel &amp;math:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -8447,6 +8472,198 @@ Hoffech chi ei ddisodli?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>Ffeil:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Gosod ffeiliau'r system</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Yn gofyn am gyfrinair y gweinyddwr yn ffenestr y system ac yn ysgrifennu'r ddwy ffeil system</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Dileu ffeiliau'r system</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Yn gofyn am gyfrinair y gweinyddwr yn ffenestr y system ac yn dileu dwy ffeil system ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Diddymu'r cais</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Yn rhoi'r gorau i aros am gyfrinair y gweinyddwr</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Mae'r ffeiliau system sy'n cysylltu'r porth ag ExplorerQt ar goll. Maen nhw yn /usr/share, a dim ond y gweinyddwr all eu hysgrifennu.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Mae'r ffeiliau system yn bodoli, ond ni chanfuwyd y rhaglen borth y maen nhw'n cyfeirio ati. Mae gosod eto'n ailysgrifennu'r ffeil gyda'r lleoliad cywir.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Cliciwch &quot;Gosod ffeiliau'r system&quot;: mae ExplorerQt yn dangos beth fydd yn ei ysgrifennu, yn gofyn i chi gadarnhau ac yn agor ffenestr cyfrinair y system (polkit). Nid yw ExplorerQt byth yn cadw eich cyfrinair.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Nid oes pkexec (polkit) ar y cyfrifiadur hwn, felly ni all ExplorerQt agor y ffenestr cyfrinair.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Mae gan y ffolder lle gosodwyd ExplorerQt nodau na chânt eu derbyn (bylchau, dyfynodau neu ..). Symudwch y gosodiad i lwybr symlach ac agorwch y Dewisiadau eto.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>Ni chanfuwyd y ffeiliau gosod wrth ymyl y rhaglen hon (adeiladwaith datblygu?). Mae'r pecyn .deb eisoes yn gosod y ffeiliau hyn; mewn copi hebddyn nhw, defnyddiwch scripts/portal-system-files.sh o'r cod ffynhonnell (install --prefix &lt;ffolder gosod&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Ni chanfuwyd rhaglen borth y gosodiad hwn (libexec/explorerqt-portal): byddai gosod y ffeiliau nawr yn gwneud iddyn nhw gyfeirio at ddim byd.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Mae ffeil arall nad yw'n perthyn i ExplorerQt (neu ddolen) eisoes yn lle un o'r ffeiliau hyn. Ni fydd ExplorerQt yn ei throsysgrifo.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>Gallwch hefyd agor terfynell a rhedeg y gorchymyn isod: mae'n dangos beth y mae am ei wneud, yn gofyn am eich cadarnhad, a dim ond wedyn yn gofyn i sudo am y cyfrinair. Yna dewch yn ôl yma; mae'r statws yn diweddaru pan fyddwch yn ailagor y Dewisiadau.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>Mae ffeiliau system ExplorerQt wedi'u gosod. Os nad ydych eisiau defnyddio'r opsiwn mwyach, gallwch eu dileu: mae ExplorerQt yn gofyn am y cyfrinair yn ffenestr y system. Os yw'r opsiwn wedi'i droi ymlaen, trowch ef i ffwrdd yn gyntaf, neu bydd apiau eraill heb flwch deialog ffeiliau.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Mae ffeiliau'r system eisoes wedi'u gosod. Dim i'w wneud.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Methwyd: ni ellir gwneud y gosodiad ar hyn o bryd (gweler y testun uchod). Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Ffeiliau a fydd yn cael eu hysgrifennu:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Gosod</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Diddymwyd: ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Yn gosod ffeiliau'r system... rhowch y cyfrinair yn ffenestr y system.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Methwyd: ni ellid paratoi'r gosodiad (%1). Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Methwyd: ni ellir dileu ffeiliau'r system o'r fan hon (nid ydyn nhw'n perthyn i ExplorerQt, neu maen nhw'n dod o'r pecyn .deb). Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>Mae'r opsiwn wedi'i droi ymlaen. Os caiff ffeiliau'r system eu dileu nawr, bydd apiau eraill heb flwch deialog Agor a Chadw: mae'r porth yn chwilio am ExplorerQt, nid yw'n dod o hyd iddo ac nid yw'n defnyddio un arall. Trowch yr opsiwn i ffwrdd yn gyntaf, yna cliciwch Dileu eto.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Troi i ffwrdd yn gyntaf</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Ffeiliau a fydd yn cael eu dileu:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Dileu</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Yn dileu ffeiliau'r system... rhowch y cyfrinair yn ffenestr y system.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Methwyd: ni ellid dechrau'r dileu (%1). Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Wedi gorffen: gosodwyd ffeiliau'r system. Ni throwyd dim ymlaen: i ddefnyddio deialog ExplorerQt mewn apiau eraill, cliciwch Troi ymlaen.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Methwyd: daeth y gorchymyn i ben heb wall, ond nid yw'r ffeiliau'n ymddangos fel y disgwylid. Gwiriwch y statws uchod.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Wedi gorffen: dilewyd ffeiliau'r system.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Methwyd: daeth y gorchymyn i ben heb wall, ond mae'r ffeiliau'n dal i ymddangos. Gwiriwch y statws uchod.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Diddymwyd: ni roddwyd y cyfrinair, neu ni wnaeth y system ei awdurdodi. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Methwyd: ni agorodd y system y ffenestr cyfrinair (nid oes asiant dilysu polkit yn y sesiwn, neu ni wnaeth ymateb). Ni newidiwyd dim. Defnyddiwch y gorchymyn isod mewn terfynell.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Methwyd: ni ellid cychwyn pkexec. Ni newidiwyd dim. Defnyddiwch y gorchymyn isod mewn terfynell.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Diddymwyd: stopiwyd y cais. Mae'r statws uchod yn dangos beth sy'n bodoli nawr.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Diddymwyd: ni atebodd neb y ffenestr cyfrinair mewn pryd. Mae'r statws uchod yn dangos beth sy'n bodoli nawr.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Methwyd (cod %1). Mae'r statws uchod yn dangos beth sy'n bodoli nawr.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>Dim ond gosod y ffeiliau ar gyfer rhaglen sydd mewn llwybr syml, y tu allan i ffolderi dros dro (/tmp, /var/tmp, /run) ac sy'n ddim hirach na 200 nod y mae cam y gweinyddwr yn ei dderbyn. Symudwch osodiad ExplorerQt, er enghraifft i'ch ffolder cartref, ac agorwch y Dewisiadau eto.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Mae'r ddwy ffeil yn ddilys ar gyfer pob defnyddiwr y cyfrifiadur hwn ac yn cyfeirio at y gosodiad hwn, yn %1. Y rhaglen borth yw %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>Bydd ExplorerQt yn gofyn am gyfrinair y gweinyddwr yn ffenestr y system ac yn ysgrifennu'r ddwy ffeil hyn i /usr/share. Ffeiliau testun plaen ydyn nhw ac nid ydyn nhw'n troi dim ymlaen ar eu pen eu hunain. I ddefnyddio deialog ExplorerQt mewn apiau eraill, mae angen i chi glicio Troi ymlaen o hyd. Bydd y ffenestr cyfrinair yn dangos y gorchymyn /usr/bin/sh gyda'r testun &quot;# ExplorerQt: instalar arquivos do portal&quot; (mae'r llinell honno bob amser yn Bortiwgaleg). Mae'r system yn dangos y gorchymyn, ond nid yw'n profi pwy a'i gofynnodd: rhowch y cyfrinair dim ond ar ôl i chi glicio Gosod yma, yn ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>Bydd ExplorerQt yn gofyn am gyfrinair y gweinyddwr yn ffenestr y system ac yn dileu ffeiliau system ExplorerQt sydd yn /usr/share. Bydd y ffenestr cyfrinair yn dangos y gorchymyn /usr/bin/sh gyda'r testun &quot;# ExplorerQt: remover arquivos do portal&quot; (mae'r llinell honno bob amser yn Bortiwgaleg). Mae'r system yn dangos y gorchymyn, ond nid yw'n profi pwy a'i gofynnodd: rhowch y cyfrinair dim ond ar ôl i chi glicio Dileu yma, yn ExplorerQt. Nid yw'r opsiwn ei hun (portals.conf y defnyddiwr) yn newid.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Methwyd: er diogelwch ni ysgrifennodd y gweinyddwr ddim: mae un o'r ddwy ffeil gyrchfan eisoes yn bodoli ac nid yw'n perthyn i ExplorerQt (neu mae'n perthyn i'r pecyn .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Methwyd: er diogelwch ni ddileodd y gweinyddwr ddim: nid yw un o'r ddwy ffeil yn perthyn i ExplorerQt, mae'n ddolen, neu mae'n perthyn i'r pecyn .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Efallai bod y cais yn dal i redeg: mae eisoes wedi pasio'r ffenestr cyfrinair ac ni ellir ei stopio o'r fan hon mwyach. Bydd yn gorffen ar ei ben ei hun; ailagorwch y dudalen i weld cyflwr y ffeiliau.</translation>
     </message>
 </context>
 <context>

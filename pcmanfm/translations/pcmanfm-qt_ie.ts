@@ -2158,6 +2158,26 @@ They might be useful if those folders are created again.</source>
         <source>Outros aplicativos</source>
         <translation>Altri aplicationes</translation>
     </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Lingue</translation>
+    </message>
+    <message>
+        <source>Idioma:</source>
+        <translation>Lingue:</translation>
+    </message>
+    <message>
+        <source>Seguir o sistema</source>
+        <translation>Sequer li sistema</translation>
+    </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>Por aplicar li nov lingue correctmen, on deve relansar li programma.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Relansar plu tard</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -7642,6 +7662,11 @@ Contenta vu remplazzar it?</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Omni files (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Gardar quam &amp;tip:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
@@ -7700,6 +7725,166 @@ Contenta vu remplazzar it?</translation>
     <message>
         <source>Arquivos que faltam:</source>
         <translation>Files mancant:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Installar files del sistema</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Demanda li passa-parol del administrator in li fenestre del sistema e scrive li duo files del sistema</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Remover files del sistema</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Demanda li passa-parol del administrator in li fenestre del sistema e deleta li duo files del sistema de ExplorerQt</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Anullar li demande</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Cessa atender li passa-parol del administrator</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>Li files del sistema queles conecte li portal a ExplorerQt manca. Ili es in /usr/share e solmen li administrator posse scrir les.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>Li files del sistema existe, ma li programma del portal a quel ili monstra ne esset trovat. Installar denov reescrive li file con li ver loc.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>Ti computator ne have pkexec (polkit), dunc ExplorerQt ne posse aperter li fenestre del passa-parol.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>Li dossier u ExplorerQt es installat contene carácteres ne acceptat (spacies, citates o ..). Move li installation a un plu simplic via e aperter li Preferenties denov.</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>Li programma del portal de ti installation (libexec/explorerqt-portal) ne esset trovat: installar li files nu les fat monstrar a nulc.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Un altri file quel ne apartene a ExplorerQt (o un ligament) es ja in loc de un de ti files. ExplorerQt ne va surscrir it.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anullar</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>Li files del sistema es ja installat. Nullcos a far.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Fallit: li installation ne posse esser fat nu (vide li textu ci supra). Nullcos esset changeat.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Files queles va esser scrit:</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Installar</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Anullat: nullcos esset changeat.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Installante li files del sistema... intra li passa-parol in li fenestre del sistema.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Fallit: li installation ne posset esser preparat (%1). Nullcos esset changeat.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Fallit: li files del sistema ne posse esser removet de ci (ili ne apartene a ExplorerQt, o ili veni del paccage .deb). Nullcos esset changeat.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Prim desactivar</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Files queles va esser removet:</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Removente li files del sistema... intra li passa-parol in li fenestre del sistema.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Fallit: li remotion ne posset comensar (%1). Nullcos esset changeat.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Fat: li files del sistema esset installat. Nullcos esset activat: por usar li dialog de ExplorerQt in altri aplicationes, clicca Activar.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Fallit: li comande finit sin erra, ma li files ne apare quam atendet. Verifica li statu ci supra.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Fat: li files del sistema esset removet.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Fallit: li comande finit sin erra, ma li files ancor apare. Verifica li statu ci supra.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Anullat: li passa-parol ne esset intrat, o li sistema ne autorisat it. Nullcos esset changeat.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Fallit: li sistema ne apertet li fenestre del passa-parol (in li session ne es un agente de autentication de polkit, o it ne respondet). Nullcos esset changeat. Usa li comande infra in un terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Fallit: pkexec ne posset esser lansat. Nullcos esset changeat. Usa li comande infra in un terminal.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Anullat: li demande esset interrupt. Li statu ci supra monstra quo existe nu.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Anullat: null respondet al fenestre del passa-parol in témpor. Li statu ci supra monstra quo existe nu.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Fallit (code %1). Li statu ci supra monstra quo existe nu.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Ambi files vale por omni usatores de ti computator e monstra a ti installation, in %1. Li programma del portal es %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Fallit: pro securitá li administrator ne scrit nullcos: un de li du files de destination ja existe e ne apartene a ExplorerQt (o it apartene al paccage .deb).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Fallit: pro securitá li administrator ne deletet nullcos: un de li du files ne apartene a ExplorerQt, es un ligament o apartene al paccage .deb.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>Li demande posse esser ancor in curse: it ja ha passat li fenestre del passa-parol e ne posse plu esser interrupt de ci. It va finir se self; reaperte li págine por vider li statu del files.</translation>
     </message>
 </context>
 </TS>
