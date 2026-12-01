@@ -328,6 +328,7 @@ class PortalPrefsTest : public QObject {
                 if(t == answer) target = b;
             }
             if(auto* f = qobject_cast<QAbstractButton*>(box->focusWidget())) { seen.defaultButton = f->text(); seen.defaultButton.remove(u'&'); }
+            if(!shotDir_.isEmpty()) box->grab().save(shotDir_ + u"/box-"_s + QString::number(++boxShots_) + (QApplication::palette().color(QPalette::Window).lightness() < 128 ? u"-dark"_s : u"-light"_s) + u".png"_s);
             if(inspect) inspect(box);
             if(onBox_) onBox_(box);
             if(target) target->click(); else box->reject();
@@ -341,6 +342,7 @@ class PortalPrefsTest : public QObject {
         return seen;
     }
     std::function<void(ExplorerMessageBox*)> onBox_;
+    int boxShots_ = 0;
     // the state line of the files group: waits until the elevated action is over (the running text carries "…")
     QString waitForResult() {
         auto* l = find<QLabel>(u"portalElevateState"_s);
@@ -390,6 +392,8 @@ class PortalPrefsTest : public QObject {
         auto* page = d->findChild<QWidget*>(u"portalPage"_s);
         for(QLabel* l : page->findChildren<QLabel*>()) {
             if(!l->isVisibleTo(d) || l->text().trimmed().isEmpty() || l->visibleRegion().isEmpty()) continue;
+            // a label the page scrolled (to follow the focus) until only a sliver shows has no legible ink to measure
+            if(l->visibleRegion().boundingRect().height() < std::min(l->height(), 2 * l->fontMetrics().height())) continue;
             ink(QRect(l->mapTo(d, QPoint(0, 0)), l->size()), QStringLiteral("label \"%1\"").arg(l->text().left(30)));
         }
         for(QPushButton* b : page->findChildren<QPushButton*>()) {
