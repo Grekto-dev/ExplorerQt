@@ -269,11 +269,16 @@ private Q_SLOTS:
     }
     void theEnvironmentVariableWinsAndThenNothingIsAsked() {
         qputenv("EXPLORERQT_LANG", "de");
-        QVERIFY(open(u"de"_s));
+        QVERIFY(open(u"en"_s));           // the session counts as running in English, the variable says German: the variable still wins, nothing to ask
         pick(u"ja"_s);
         QTest::qWait(300);
         QVERIFY(boxes().isEmpty());       // restarting would change nothing: the variable wins in every session
         QCOMPARE(restarts_, 0);
+        closeEverything();
+        QVERIFY(open(u"de"_s));           // the usual case: started under the variable
+        pick(u"ja"_s);
+        QTest::qWait(300);
+        QVERIFY(boxes().isEmpty());
         QVERIFY(dialog_->findChild<QLabel*>(u"languageEnvNote"_s)->isVisibleTo(dialog_));   // the existing note stays
         QCOMPARE(savedKey(), u"ja"_s);
     }
