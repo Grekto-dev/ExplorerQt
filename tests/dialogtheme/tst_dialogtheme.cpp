@@ -148,6 +148,9 @@ class DialogThemeTest : public QObject {
             {QStringLiteral("messagebox"), [](MainWindow* w) -> QWidget* {
                 auto* b = new ExplorerMessageBox(ExplorerMessageBox::Severity::Warning, QStringLiteral("Aviso"), QStringLiteral("Deseja continuar com a operação?"),
                                                  QMessageBox::Yes | QMessageBox::No, w); b->ensureBuilt(); return b; }},
+            // w31: the question after choosing another interface language (Reiniciar agora / Reiniciar depois), the very box the Preferences open
+            {QStringLiteral("languagerestart"), [](MainWindow* w) -> QWidget* {
+                auto made = PreferencesDialog::makeLanguageRestartBox(w); made.box->ensureBuilt(); return made.box; }},
             {QStringLiteral("qmessagebox"), [](MainWindow* w) -> QWidget* {
                 return new QMessageBox(QMessageBox::Warning, QStringLiteral("Aviso"), QStringLiteral("Texto do aviso."), QMessageBox::Ok | QMessageBox::Cancel, w); }},
         };

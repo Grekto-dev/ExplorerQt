@@ -1550,6 +1550,9 @@ add("PCManFM::PreferencesDialog", [
     ("Idioma", "Language"),
     ("Idioma:", "Language:"),
     ("Seguir o sistema", "Follow system"),
+    # w31: the question after choosing another language (title "Idioma" is the page's own string)
+    ("Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.", "To apply the new language correctly, you need to restart the program."),
+    ("Reiniciar depois", "Restart later"),
 ])
 
 # w31 FD-6: Abrir/Salvar dialog (ExplorerFileDialog), Preferences > Outros aplicativos (portal opt-in). Windows 11 en-US wording where it exists

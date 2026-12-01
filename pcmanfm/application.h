@@ -32,6 +32,7 @@
 #include <QProxyStyle>
 #include <QTimer>
 #include <QTranslator>
+#include <functional>
 #include <gio/gio.h>
 
 #include <libfm-qt6/core/filepath.h>
@@ -98,6 +99,12 @@ public:
     // The tabs of every window are written to a private file named by EXPLORERQT_RESTORE_TABS, the settings are saved, and the new process is
     // started from aboutToQuit (after the D-Bus name is released); doLaunchFiles() of the new process opens those tabs.
     void restartForLanguage();
+#ifdef EXPLORER_TEST_HOOKS
+    // Tests only (EXPLORER_TEST_HOOKS builds, never in a distributed one): `hook` is called INSTEAD of restarting (nothing is written, nothing quits, the
+    // test process is never restarted); an empty function goes back to the real restart. And the language the session counts as "in use".
+    static void setRestartHookForTesting(std::function<void()> hook);
+    void setLanguageChoiceForTesting(const QString& choice) { languageChoice_ = choice; }
+#endif
     // The restart file protocol, public for the tests: write the tabs, get the program arguments / environment of the new process, read them back.
     static QString writeRestartTabs(const QStringList& paths);              // -> file path ("" on failure)
     static QStringList takeRestartTabs();                                    // reads and removes the file named by the environment variable

@@ -636,8 +636,12 @@ bool ExplorerDialogSkin::eventFilter(QObject* watched, QEvent* event) {
     const QEvent::Type t = event->type();
     if(t == QEvent::ApplicationPaletteChange && watched == QCoreApplication::instance()) {
         // The system / application theme changed: dialogs that follow it are repainted in the new colours.
-        for(QWidget* w : QApplication::allWidgets())
-            if(auto* d = qobject_cast<QDialog*>(w))
+        // allWidgets() is a snapshot: applyLook() restyles a whole dialog, and a child of it (the panel of an ExplorerMessageBox that is open over a
+        // Preferences window, for one) rebuilds its buttons on that style change, so a widget later in the snapshot may be gone: QPointer, not raw pointers.
+        QList<QPointer<QWidget>> snapshot;
+        for(QWidget* w : QApplication::allWidgets()) snapshot << w;
+        for(const QPointer<QWidget>& w : snapshot)
+            if(auto* d = qobject_cast<QDialog*>(w.data()))
                 if(Skin* s = Skin::of(d))
                     if(s->chrome_ && !s->light_ && d->property("explorerDialogLook").toString().isEmpty()) s->applyLook();
         return false;

@@ -31,6 +31,7 @@
 #include "application.h"
 #include "settings.h"
 #include "explorerlanguage.h"
+#include "explorermessagebox.h"
 #include "explorerportalpage.h"
 #include <QGroupBox>
 #include <QFormLayout>
@@ -152,14 +153,51 @@ void PreferencesDialog::initLanguagePage(Settings& settings) {
     ui.stackedWidget->addWidget(page);
     ui.listWidget->addItem(tr("Idioma"));
 
-    connect(combo, &QComboBox::activated, this, [&settings, app, combo, restart](int index) {
+    connect(combo, &QComboBox::activated, this, [this, &settings, app, combo, restart](int index) {
         const QString code = combo->itemData(index).toString();
         if(code == settings.language()) return;
         settings.setLanguage(code);
         settings.save();   // at once, like the theme: the app may be killed, and the choice is not part of OK / Cancelar
-        restart->setVisible(ExplorerLanguage::fromEnvironment().isEmpty() && ExplorerLanguage::effective(code) != app->languageChoice());
+        // EXPLORERQT_LANG wins over the choice in every session: restarting would change nothing, so neither the note nor the question.
+        const bool differs = ExplorerLanguage::fromEnvironment().isEmpty() && ExplorerLanguage::effective(code) != app->languageChoice();
+        restart->setVisible(differs);   // the reminder stays on the page when the user answers "Reiniciar depois"
+        if(differs) askToRestartForLanguage();
     });
     connect(restartButton, &QPushButton::clicked, this, [app] { app->restartForLanguage(); });
+}
+
+PreferencesDialog::LanguageRestartBox PreferencesDialog::makeLanguageRestartBox(QWidget* parent) {
+    LanguageRestartBox made;
+    made.box = new ExplorerMessageBox(parent);
+    made.box->setObjectName(QStringLiteral("languageRestartBox"));
+    made.box->setSeverity(ExplorerMessageBox::Severity::Information);
+    made.box->setTitle(tr("Idioma"));
+    made.box->setTextFormat(Qt::PlainText);
+    made.box->setText(tr("Para aplicar o novo idioma corretamente, é preciso reiniciar o programa."));
+    made.now = made.box->addButton(tr("Reiniciar agora"), ExplorerMessageBox::Role::Accept);
+    made.later = made.box->addButton(tr("Reiniciar depois"), ExplorerMessageBox::Role::Reject);
+    made.box->setDefaultButton(made.later);   // Enter never closes the program by accident
+    made.box->setEscapeButton(made.later);    // Esc and the X of the frame are "depois"
+    return made;
+}
+
+// The question after a language change. Not exec(): the box is shown modal and answered through finished(), so closing the Preferences with the box up
+// just deletes it (it is a child of this dialog) and a test never blocks. One box at a time (a second signal for the same change opens nothing).
+void PreferencesDialog::askToRestartForLanguage() {
+    const auto open = findChildren<ExplorerMessageBox*>(QStringLiteral("languageRestartBox"), Qt::FindDirectChildrenOnly);
+    for(const ExplorerMessageBox* b : open) {
+        if(b->isVisible()) return;
+    }
+    const LanguageRestartBox made = makeLanguageRestartBox(this);
+    ExplorerMessageBox* box = made.box;
+    const int now = made.now;
+    connect(box, &QDialog::finished, this, [box, now](int id) {
+        box->setObjectName(QString());   // answered: the next change asks again
+        box->deleteLater();
+        if(id == now) static_cast<Application*>(qApp)->restartForLanguage();
+    });
+    box->setWindowModality(Qt::ApplicationModal);
+    box->show();
 }
 
 // Preferências > Outros aplicativos: the opt-in that lets other programs use this file dialog through the file portal. A page of its own, right

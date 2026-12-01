@@ -7777,6 +7777,14 @@ They might be useful if those folders are created again.</translation>
         <source>Seguir o sistema</source>
         <translation>Follow system</translation>
     </message>
+    <message>
+        <source>Para aplicar o novo idioma corretamente, é preciso reiniciar o programa.</source>
+        <translation>To apply the new language correctly, you need to restart the program.</translation>
+    </message>
+    <message>
+        <source>Reiniciar depois</source>
+        <translation>Restart later</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::StatusBar</name>

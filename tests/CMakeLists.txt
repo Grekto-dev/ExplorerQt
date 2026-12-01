@@ -285,6 +285,8 @@ add_subdirectory(dialogtheme)
 # the page tests inject a stand-in for pkexec and fake the signals through the test hooks (EXPLORER_TEST_HOOKS): not built in a distributable (Release) configuration
 if(EXPLORER_TEST_HOOKS)
     add_subdirectory(portalprefs)
+    # the restart box of the language page: the restart is a test hook, never a real one
+    add_subdirectory(langprefs)
 endif()
 add_subdirectory(w12int)
 add_subdirectory(w13int)

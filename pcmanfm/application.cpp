@@ -585,7 +585,23 @@ void Application::onAboutToQuit() {
     }
 }
 
+#ifdef EXPLORER_TEST_HOOKS
+static std::function<void()>& restartHook() {
+    static std::function<void()> hook;
+    return hook;
+}
+void Application::setRestartHookForTesting(std::function<void()> hook) {
+    restartHook() = std::move(hook);
+}
+#endif
+
 void Application::restartForLanguage() {
+#ifdef EXPLORER_TEST_HOOKS
+    if(restartHook()) {
+        restartHook()();
+        return;
+    }
+#endif
     if(restartRequested_) {
         return;
     }

@@ -26,6 +26,8 @@
 #include "ui_preferences.h"
 #include <QString>
 
+class ExplorerMessageBox;
+
 namespace PCManFM {
 
 class Settings;
@@ -45,6 +47,16 @@ public:
     // leaving any unsaved edit on other pages alone, so accepting here cannot restore the old values.
     void syncFolderOptions();
 
+    // Wave 31: the question asked after the user picks ANOTHER interface language ("restart the program to apply it correctly"): a modal
+    // ExplorerMessageBox with "Reiniciar agora" and "Reiniciar depois"; the default, Esc and the X are "depois". Built here, in one place, so the
+    // dialog and the tests / sweeps see the very same box. `parent` owns it. The box is not shown.
+    struct LanguageRestartBox {
+        ExplorerMessageBox* box = nullptr;
+        int now = 0;     // id of "Reiniciar agora"
+        int later = 0;   // id of "Reiniciar depois" (default and escape)
+    };
+    static LanguageRestartBox makeLanguageRestartBox(QWidget* parent);
+
 protected Q_SLOTS:
     void lockMargins(bool lock);
     void terminalChanged(int index);
@@ -53,6 +65,7 @@ protected Q_SLOTS:
 
 private:
     QComboBox* newTabOpens_ = nullptr;   // w20 (H6): "Abrir novas abas em: Início | Esta pasta" (Behavior/NewTabOpensHome)
+    void askToRestartForLanguage();   // opens the box above over this dialog (one at a time); "agora" restarts through Application::restartForLanguage()
     void initLanguagePage(Settings& settings);   // w29: Idioma (a page added in code; docs/fidelity/i18n-l7.md)
     void initPortalPage();   // w31 FD-9: "Usar este diálogo em outros aplicativos" (opt-in of the file portal; docs/fidelity/file-dialog-portal.md)
     void initIconThemes(Settings& settings);
