@@ -28,12 +28,13 @@ done
 [[ -x "$prefix/bin/explorerqt" && -f "$prefix/share/explorerqt/explorerqt.desktop.in" ]] || {
     printf 'Not a prefix from make-portable-prefix.sh: %s\n' "$prefix" >&2; exit 1; }
 docs="$prefix/share/doc/explorerqt"
-# the FileChooser portal backend (opt-in by the user; the package only carries it and two inert data files)
+# the FileChooser portal backend (opt-in by the user; the package only carries it, two inert data files and the rootless script)
 [[ -x "$prefix/libexec/explorerqt-portal" ]] || { printf 'The prefix lacks libexec/explorerqt-portal (the portal backend): rebuild the prefix with make-portable-prefix.sh\n' >&2; exit 1; }
 portal_src="$prefix/share/explorerqt/portal"
-for f in explorerqt.portal org.freedesktop.impl.portal.desktop.explorerqt.service.in; do
+for f in explorerqt.portal org.freedesktop.impl.portal.desktop.explorerqt.service.in portal-system-files.sh; do
     [[ -s "$portal_src/$f" ]] || { printf 'The prefix lacks share/explorerqt/portal/%s: rebuild the prefix with make-portable-prefix.sh\n' "$f" >&2; exit 1; }
 done
+[[ -x "$portal_src/portal-system-files.sh" ]] || { printf 'share/explorerqt/portal/portal-system-files.sh of the prefix is not executable: rebuild the prefix with make-portable-prefix.sh\n' >&2; exit 1; }
 for d in LICENSE LICENSE.libfm-qt.LGPL-2.1 LICENSE.Qt-LGPL-3.0 LICENSE.Qt-GPL-3.0 LICENSE.ICU LICENSE.Fluent-MIT LICENSE.Selawik-OFL LICENSE.Qt-translations-BSD-3-Clause THIRD_PARTY_NOTICES.md; do
     [[ -s "$docs/$d" ]] || { printf 'The prefix lacks the license document %s (redistributing Qt/ICU without it is not allowed); rebuild the prefix\n' "$d" >&2; exit 1; }
 done
@@ -80,7 +81,8 @@ cp -- "$portal_src/explorerqt.portal" "$stage/usr/share/xdg-desktop-portal/porta
 sed "s#@PREFIX@#$dest#g" "$portal_src/org.freedesktop.impl.portal.desktop.explorerqt.service.in" \
     > "$stage/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"
 ! grep -q '@[A-Z_]*@' "$stage/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service" || { echo "unexpanded @VARIABLE@ in the portal .service" >&2; exit 1; }
-rm -rf -- "$stage/opt/explorerqt/share/explorerqt/portal"   # the data lives under /usr/share in the package; the rootless script is not needed
+# share/explorerqt/portal STAYS under /opt/explorerqt (script + the two templates): `install-stable.sh --from-deb` unpacks only /opt/explorerqt, and the
+# Preferences page ("other applications") looks for <prefix>/share/explorerqt/portal/portal-system-files.sh to show the sudo command of the rootless copy.
 ln -s /usr/share/doc/explorerqt "$stage/opt/explorerqt/share/doc"
 cp -- "$repo/packaging/debian-copyright" "$stage/usr/share/doc/explorerqt/copyright"
 cp -- "$prefix/share/icons/hicolor/scalable/apps/explorerqt.svg" "$stage/usr/share/icons/hicolor/scalable/apps/"

@@ -353,6 +353,9 @@ class Stable:
                 shutil.copytree(ex / 'usr/share/man', dst / 'share/man', dirs_exist_ok=True)
             if not (dst / MARKER).exists():
                 (dst / MARKER).write_text('explorerqt portable prefix (from .deb)\n')
+            if not (dst / 'share/explorerqt/portal/portal-system-files.sh').is_file():
+                say('note: this .deb has no share/explorerqt/portal/portal-system-files.sh (built before the fix): Preferences > other applications '
+                    'will not show the command to turn the portal backend on for this copy; use a newer .deb')
             return dst
         install_dir = Path(a.install_dir or REPO / '.state/install-release')
         overlay = Path(a.overlay or REPO / '.state/libfm-overlay-release')

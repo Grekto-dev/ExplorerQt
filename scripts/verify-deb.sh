@@ -32,7 +32,9 @@ for f in usr/bin/explorerqt usr/share/applications/explorerqt.desktop usr/share/
          usr/share/man/man1/explorerqt.1.gz usr/share/doc/explorerqt/copyright usr/share/doc/explorerqt/LICENSE.Fluent-MIT \
          usr/share/doc/explorerqt/LICENSE.Selawik-OFL usr/share/doc/explorerqt/LICENSE.Qt-LGPL-3.0 usr/share/doc/explorerqt/THIRD_PARTY_NOTICES.md \
          opt/explorerqt/bin/explorerqt opt/explorerqt/libexec/explorerqt opt/explorerqt/libexec/explorerqt-portal \
-         usr/share/xdg-desktop-portal/portals/explorerqt.portal usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service; do
+         usr/share/xdg-desktop-portal/portals/explorerqt.portal usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service \
+         opt/explorerqt/share/explorerqt/portal/portal-system-files.sh opt/explorerqt/share/explorerqt/portal/explorerqt.portal \
+         opt/explorerqt/share/explorerqt/portal/org.freedesktop.impl.portal.desktop.explorerqt.service.in; do
     [[ -e "$ex/$f" || -L "$ex/$f" ]] && ok "has $f" || bad "lacks $f"
 done
 compgen -G "$ex/opt/explorerqt/lib/libfm-qt6.so.*" >/dev/null && ok "private libfm-qt6 in /opt/explorerqt/lib (RPATH, not in the ldconfig path)" || bad "no private libfm-qt6"
@@ -50,6 +52,16 @@ if [[ -f "$portal_f" && -f "$service_f" ]]; then
     grep -qx 'UseIn=x-explorerqt-optin' "$portal_f" && ok "explorerqt.portal: UseIn is no real desktop (never chosen by the old UseIn mechanism)" || bad "explorerqt.portal UseIn"
     grep -qx 'Exec=/opt/explorerqt/libexec/explorerqt-portal --backend' "$service_f" && ok ".service Exec is the absolute /opt/explorerqt/libexec/explorerqt-portal --backend" || bad ".service Exec"
     ! grep -q 'SystemdService' "$service_f" && ok ".service has no SystemdService (no unit is installed)" || bad ".service names a systemd unit"
+fi
+# the rootless copy (install-stable.sh --from-deb keeps only /opt/explorerqt) needs the script + templates there: the Preferences page shows its sudo command
+opt_portal="$ex/opt/explorerqt/share/explorerqt/portal"
+[[ -x "$opt_portal/portal-system-files.sh" ]] && ok "opt/.../portal/portal-system-files.sh is executable (rootless copy)" || bad "opt/.../portal/portal-system-files.sh is not executable"
+if [[ -f "$portal_f" && -f "$opt_portal/explorerqt.portal" ]]; then
+    cmp -s "$portal_f" "$opt_portal/explorerqt.portal" && ok "the /opt template explorerqt.portal equals the /usr/share file" || bad "the /opt explorerqt.portal differs from the /usr/share one"
+fi
+if [[ -f "$service_f" && -f "$opt_portal/org.freedesktop.impl.portal.desktop.explorerqt.service.in" ]]; then
+    cmp -s <(sed 's#@PREFIX@#/opt/explorerqt#g' "$opt_portal/org.freedesktop.impl.portal.desktop.explorerqt.service.in") "$service_f" \
+        && ok "the /opt .service.in template renders to the /usr/share .service" || bad "the /opt .service.in does not render to the /usr/share .service"
 fi
 if find "$ex" \( -name '*portals.conf' -o -path "$ex/etc/*" -o -path "$ex/lib/systemd/*" -o -path "$ex/usr/lib/systemd/*" \) | grep -q .; then
     bad "the package ships a portals.conf, something under /etc or a systemd unit: the portal opt-in must stay on the user's side"

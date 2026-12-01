@@ -44,13 +44,21 @@ def add_docs(prefix: Path):
             (dest / name).write_text(f'text of {name}\n')
 
 
-def add_portal(prefix: Path):
-    """What make-portable-prefix.sh puts in a prefix for the FileChooser portal backend: the binary and the two data templates."""
+PORTAL_TEMPLATES = ('explorerqt.portal', 'org.freedesktop.impl.portal.desktop.explorerqt.service.in')
+PORTAL_SCRIPT = 'portal-system-files.sh'
+
+
+def add_portal(prefix: Path, with_script=True):
+    """What make-portable-prefix.sh puts in a prefix for the FileChooser portal backend: the binary, the two data templates and the
+    rootless script (scripts/portable_prefix.py)."""
     (prefix / 'libexec').mkdir(exist_ok=True)
     shutil.copy2('/usr/bin/ls', prefix / 'libexec/explorerqt-portal')
     (prefix / 'share/explorerqt/portal').mkdir(parents=True, exist_ok=True)
-    for name in ('explorerqt.portal', 'org.freedesktop.impl.portal.desktop.explorerqt.service.in'):
+    for name in PORTAL_TEMPLATES:
         shutil.copy2(ROOT / 'packaging/portal' / name, prefix / 'share/explorerqt/portal' / name)
+    if with_script:
+        shutil.copy2(ROOT / 'scripts' / PORTAL_SCRIPT, prefix / 'share/explorerqt/portal' / PORTAL_SCRIPT)
+        (prefix / 'share/explorerqt/portal' / PORTAL_SCRIPT).chmod(0o755)
 
 
 def fake_prefix(base: Path) -> Path:
@@ -1142,7 +1150,9 @@ class DebPackage(unittest.TestCase):
             # inert: nothing that makes the portal choose it, no maintainer script, nothing in /etc, the template/script are not duplicated
             names = [str(p.relative_to(ex)) for p in ex.rglob('*') if p.is_file() or p.is_symlink()]
             self.assertEqual([n for n in names if n.endswith('portals.conf') or n.startswith('etc/')], [])
-            self.assertFalse((ex / 'opt/explorerqt/share/explorerqt/portal').exists())
+            # the rootless copy (install-stable --from-deb) needs the script and the templates under /opt: see RootlessInstallFromDeb
+            kept = ex / 'opt/explorerqt/share/explorerqt/portal'
+            self.assertEqual(sorted(p.name for p in kept.iterdir()), sorted(PORTAL_TEMPLATES + (PORTAL_SCRIPT,)))
             ctl = Path(tmp) / 'ctl'
             subprocess.run(['dpkg-deb', '-e', str(deb), str(ctl)], check=True)
             self.assertEqual(sorted(p.name for p in ctl.iterdir() if p.name in ('preinst', 'postinst', 'prerm', 'postrm')), [])
@@ -1154,6 +1164,17 @@ class DebPackage(unittest.TestCase):
             self.assertNotEqual(res.returncode, 0)
             self.assertIn('explorerqt-portal', res.stderr)
             self.assertEqual(list(out.glob('*.deb')) if out.exists() else [], [])
+
+    def test_a_prefix_without_the_rootless_portal_script_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res, out = self.build(tmp, with_portal=False)
+            prefix = Path(tmp) / 'opt dir ção' / 'explorerqt'
+            add_portal(prefix, with_script=False)
+            res = subprocess.run(['bash', str(ROOT / 'scripts/make-deb.sh'), '--prefix', str(prefix), '--out', str(out)],
+                                 env=dict(CLEAN_ENV, HOME=tmp, TMPDIR=tmp), text=True, capture_output=True)
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn(PORTAL_SCRIPT, res.stderr)
+            self.assertEqual(list(out.glob('*.deb')), [])
 
     def test_a_prefix_with_the_binary_but_without_the_data_templates_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1316,6 +1337,90 @@ class DebPackage(unittest.TestCase):
                                       '--out', str(Path(tmp) / 'o'), '--version', bad],
                                      env=dict(CLEAN_ENV, HOME=tmp), text=True, capture_output=True)
                 self.assertNotEqual(res.returncode, 0, repr(bad))
+
+
+class RootlessInstallFromDeb(unittest.TestCase):
+    """`install-stable.sh --from-deb` unpacks the .deb with dpkg-deb -x and keeps /opt/explorerqt: that copy must carry the portal script and
+    its two templates, or the Preferences page (pcmanfm/explorerportalpage.cpp) finds no script, shows no sudo command and the user cannot
+    turn "other applications" on. Runs the script FROM that copy, never from the repository."""
+
+    def make_deb(self, tmp):
+        build = DebPackage('test_portal_backend_files_are_inert_data_in_usr_share_and_the_binary_in_opt')
+        res, out = build.build(tmp)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        return build.deb(out)
+
+    def rootless_copy(self, tmp, deb):
+        """The staged prefix install_stable makes from a .deb, placed as <dest>/<version>-<sha> with a `current` link like the installer does."""
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        try:
+            import install_stable
+        finally:
+            sys.path.remove(str(ROOT / 'scripts'))
+        home = Path(tmp) / 'home'
+        home.mkdir()
+        dest = Path(tmp) / 'dest/opt/explorerqt'
+        dest.mkdir(parents=True)
+        old_home = os.environ.get('HOME')
+        os.environ['HOME'] = str(home)
+        try:
+            args = type('Args', (), dict(from_deb=str(deb), from_prefix=None, dest_root=str(dest), applications_dir=str(home / 'apps'),
+                                         profile=None, dry_run=False))()
+            staged = install_stable.Stable(args).make_source(Path(tmp) / 'stage')
+        finally:
+            os.environ.pop('HOME') if old_home is None else os.environ.__setitem__('HOME', old_home)
+        version = dest / '0.2.0-abc1234'
+        shutil.move(str(staged), str(version))
+        (dest / 'current').symlink_to(version.name)
+        return dest
+
+    def test_the_rootless_copy_has_the_script_and_the_two_templates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'stage').mkdir()
+            dest = self.rootless_copy(tmp, self.make_deb(tmp))
+            portal = dest / 'current/share/explorerqt/portal'
+            for name in PORTAL_TEMPLATES:
+                self.assertEqual((portal / name).read_text(), (ROOT / 'packaging/portal' / name).read_text(), name)
+            script = portal / PORTAL_SCRIPT
+            self.assertTrue(script.is_file() and os.access(script, os.X_OK), 'portal-system-files.sh must be executable')
+            self.assertEqual(script.read_text(), (ROOT / 'scripts' / PORTAL_SCRIPT).read_text())
+
+    def test_the_script_run_from_the_rootless_copy_installs_removes_and_reports_with_the_stable_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'stage').mkdir()
+            dest = self.rootless_copy(tmp, self.make_deb(tmp))
+            stable = dest / 'current'
+            script = stable / 'share/explorerqt/portal' / PORTAL_SCRIPT
+            self.assertTrue(script.is_file(), 'no portal-system-files.sh in the rootless copy')
+            sysdir = Path(tmp) / 'sysroot'
+            sysdir.mkdir()
+            env = dict(CLEAN_ENV, HOME=str(Path(tmp) / 'home'), TMPDIR=tmp, PORTAL_SYSTEM_FILES_SUDO='/nonexistent-sudo')
+            portal_f = sysdir / 'usr/share/xdg-desktop-portal/portals/explorerqt.portal'
+            service_f = sysdir / 'usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service'
+
+            def run(*a):
+                return subprocess.run([str(script), *a, '--destdir', str(sysdir)], env=env, text=True, capture_output=True)
+
+            # the sources are found NEXT TO the copy of the script (not in ../packaging/portal of a repository: there is none here)
+            self.assertFalse((stable / 'packaging').exists())
+            res = run('status', '--prefix', str(stable))
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn('ausente', res.stdout)
+            res = run('install', '--prefix', str(stable), '--yes')
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            self.assertEqual(portal_f.read_text(), (ROOT / 'packaging/portal/explorerqt.portal').read_text())
+            service = service_f.read_text()
+            self.assertIn(f'Exec={stable}/libexec/explorerqt-portal --backend\n', service)
+            self.assertNotRegex(service, '@[A-Z_]+@')
+            self.assertNotIn(str(ROOT), service + portal_f.read_text())
+            res = run('status', '--prefix', str(stable))
+            self.assertIn('presente (nosso)', res.stdout)
+            self.assertIn('executável: ok', res.stdout)
+            self.assertIn('igual ao que', res.stdout)
+            res = run('remove', '--yes')
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            self.assertFalse(portal_f.exists() or service_f.exists())
+            self.assertEqual([p for p in sysdir.rglob('*') if p.is_file()], [])
 
 
 class DocsAccuracy(unittest.TestCase):
