@@ -37,12 +37,53 @@ QString plain(QString s) { return s.remove(QLatin1Char('&')); }
 QString oneLine(QString s) { return s.replace(QLatin1Char('\n'), QStringLiteral("\\n")); }   // the probe prints one line per value
 
 struct NewString { const char* key; const char* english; const char* portuguese; };
+// w31 FD-6b: fifteen of the 46 sentences of the polkit install/remove part of the portal page (button, tool tips, the two confirmation boxes, states, the %1 one)
+// and the two "&Tipo:" labels (Save: with a comment; Open: without). The probe prints each one through translate(context, Portuguese source, comment).
+struct PageString { const char* key; const char* ctx; const char* comment; const char* english; const char* portuguese; };
+QList<PageString> pageStrings() {
+    return {
+        {"portal.install", "PCManFM::ExplorerPortalPage", nullptr, "Install system files",
+         "Instalar arquivos do sistema"},
+        {"portal.removetip", "PCManFM::ExplorerPortalPage", nullptr, "Asks for the administrator password in the system window and deletes the two ExplorerQt system files",
+         "Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt"},
+        {"portal.cancelreq", "PCManFM::ExplorerPortalPage", nullptr, "Cancel the request",
+         "Cancelar o pedido"},
+        {"portal.nopkexec", "PCManFM::ExplorerPortalPage", nullptr, "This computer doesn't have pkexec (polkit), so ExplorerQt can't open the password window.",
+         "Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha."},
+        {"portal.confirminstall", "PCManFM::ExplorerPortalPage", nullptr, "ExplorerQt will ask for the administrator password in the system window and write these two files to /usr/share. They are plain text files and don't turn anything on by themselves. To use the ExplorerQt dialog in other apps, you still need to click Turn on. The password window will show a fixed system command (/usr/bin/sh) that only checks the contents and copies these two files.",
+         "O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar um comando fixo do sistema (/usr/bin/sh) que só confere o conteúdo e copia esses dois arquivos."},
+        {"portal.confirmremove", "PCManFM::ExplorerPortalPage", nullptr, "ExplorerQt will ask for the administrator password in the system window and delete the ExplorerQt system files in /usr/share. The password window will show the fixed system command /usr/bin/rm. The option itself (your portals.conf) doesn't change.",
+         "O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando fixo do sistema /usr/bin/rm. A opção em si (portals.conf do usuário) não muda."},
+        {"portal.disablefirst", "PCManFM::ExplorerPortalPage", nullptr, "Turn off first",
+         "Desativar primeiro"},
+        {"portal.done", "PCManFM::ExplorerPortalPage", nullptr, "Done: the system files were installed. Nothing was turned on: to use the ExplorerQt dialog in other apps, click Turn on.",
+         "Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar."},
+        {"portal.failedcode", "PCManFM::ExplorerPortalPage", nullptr, "Failed (code %1). The status above shows what exists now.",
+         "Falhou (código %1). O estado acima mostra o que existe agora."},
+        {"portal.noagent", "PCManFM::ExplorerPortalPage", nullptr, "Failed: the system didn't open the password window (there's no polkit authentication agent in the session, or it didn't respond). Nothing was changed. Use the command below in a terminal.",
+         "Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal."},
+        {"portal.installedtext", "PCManFM::ExplorerPortalPage", nullptr, "The ExplorerQt system files are installed. If you no longer want to use the option, you can remove them: ExplorerQt asks for the password in the system window. If the option is turned on, turn it off first, or other apps will be left without a file dialog.",
+         "Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos."},
+        {"portal.canceled", "PCManFM::ExplorerPortalPage", nullptr, "Canceled: nothing was changed.",
+         "Cancelado: nada foi alterado."},
+        {"portal.running", "PCManFM::ExplorerPortalPage", nullptr, "Installing the system files... enter the password in the system window.",
+         "Instalando os arquivos do sistema... digite a senha na janela do sistema."},
+        {"portal.removed", "PCManFM::ExplorerPortalPage", nullptr, "Done: the system files were removed.",
+         "Concluído: os arquivos do sistema foram removidos."},
+        {"portal.sourcepath", "PCManFM::ExplorerPortalPage", nullptr, "The installation files weren't found next to this program (a development build?). The .deb package already installs these files; for a copy without them, use scripts/portal-system-files.sh from the source code (install --prefix <installation folder>).",
+         "Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix <pasta de instalação>)."},
+        {"fd.savetype", "ExplorerFileDialog", "Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)", "Save as &type:", "&Tipo:"},
+        {"fd.opentype", "ExplorerFileDialog", nullptr, "Files of &type:", "&Tipo:"},
+    };
+}
 QList<NewString> newStrings() {
-    return {{"fd.saveas", "Save As", "Salvar como"}, {"fd.name", "File &name:", "&Nome:"}, {"fd.confirm", "Confirm Save As", "Confirmar Salvar como"},
+    QList<NewString> all = {{"fd.saveas", "Save As", "Salvar como"}, {"fd.name", "File &name:", "&Nome:"}, {"fd.confirm", "Confirm Save As", "Confirmar Salvar como"},
             {"fd.exists", "%1 already exists.\nDo you want to replace it?", "%1 já existe.\nDeseja substituí-lo?"},
             {"fd.notfound", "File not found.\nCheck the file name and try again.", "Arquivo não encontrado.\nVerifique o nome do arquivo e tente novamente."},
             {"portal.title", "Use this dialog in other apps", "Usar este diálogo em outros aplicativos"}, {"portal.enable", "Turn on", "Ativar"},
             {"prefs.other", "Other apps", "Outros aplicativos"}, {"cli.already", "It was already enabled.", "Já estava ativado."}};
+    for(const PageString& s : pageStrings()) all.append({s.key, s.english, s.portuguese});
+    return all;
 }
 // The catalogue of `lang` without the contexts/messages of this wave (what it was before the translators delivered them), as a .qm in `share`.
 bool installWithoutTheNewStrings(const QString& lang, const QString& share) {
@@ -447,6 +488,7 @@ static int probe(PCManFM::Application& app, const QStringList& args) {
         line("portal.enable", T("PCManFM::ExplorerPortalPage", "Ativar"));
         line("prefs.other", T("PCManFM::PreferencesDialog", "Outros aplicativos"));
         line("cli.already", T("ExplorerPortalOptIn", "Já estava ativado."));
+        for(const PageString& s : pageStrings()) line(s.key, oneLine(QCoreApplication::translate(s.ctx, s.portuguese, s.comment)));
         QTemporaryDir folder;
         for(const char* name : {"Alpha", "Beta"}) QDir().mkpath(folder.filePath(QString::fromLatin1(name)));
         PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(folder.path().toUtf8().constData()));

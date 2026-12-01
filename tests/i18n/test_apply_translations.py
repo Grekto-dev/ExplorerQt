@@ -234,6 +234,68 @@ class ApplyTool(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("ids of a batch must continue", r.stdout + r.stderr)
 
+    # ---- later batches (todo4.json + out4/, todo5.json + out5/): the numbers may skip, every batch has its own out directory, nothing already applied is dropped -----
+    TODO4 = [{"id": 4, "context": "Dialog", "source": "&Tipo:", "en": "Save as &type:", "numerus": False, "comment": "Save dialog"}]
+    TODO5 = [{"id": 5, "context": "Page", "source": "O arquivo .service aponta para %1/libexec/x.", "en": "The .service file points to %1/libexec/x.", "numerus": False, "comment": None},
+             {"id": 6, "context": "Page", "source": "Use install --prefix <pasta de instalação>.", "en": "Use install --prefix <installation folder>.", "numerus": False, "comment": None},
+             {"id": 7, "context": "Page", "source": "<b>Pronto</b>: removido.", "en": "<b>Done</b>: removed.", "numerus": False, "comment": None}]
+    GOOD4 = {"4": "Speichern als &Typ:"}
+    GOOD5 = {"5": "Die .service-Datei verweist auf %1/libexec/x.", "6": "Verwenden Sie install --prefix <Installationsordner>.", "7": "<b>Fertig</b>: entfernt."}
+
+    def later_batches(self, out4=None, out5=None):
+        for n, todo, data in ((4, self.TODO4, out4), (5, self.TODO5, out5)):
+            json.dump(todo, open(os.path.join(self.todo, "todo%d.json" % n), "w"))
+            os.makedirs(os.path.join(self.todo, "out%d" % n), exist_ok=True)
+            if data is not None:
+                json.dump(data, open(os.path.join(self.todo, "out%d" % n, "xx.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+    def test_batches_4_and_5_are_applied_on_top_of_the_first_without_dropping_it(self):
+        self.out("xx", self.GOOD_XX)
+        self.assertEqual(self.run_tool().returncode, 0)
+        first = self.read("xx")
+        self.later_batches(self.GOOD4, self.GOOD5)                 # todo2 and todo3 do not exist: the numbering may skip
+        r = self.run_tool("--langs", "xx")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertRegex([l for l in r.stdout.splitlines() if l.startswith("xx")][0], r"applied\s+8/8\s+missing\s+0")
+        m = self.messages("xx")
+        self.assertEqual(m[("Page", "O arquivo .service aponta para %1/libexec/x.")][2], "Die .service-Datei verweist auf %1/libexec/x.")
+        self.assertEqual(m[("Page", "Use install --prefix <pasta de instalação>.")][2], "Verwenden Sie install --prefix <Installationsordner>.")   # not an HTML tag
+        self.assertIn("<translation>Speichern als &amp;Typ:</translation>", self.read("xx"))
+        self.assertIn("<comment>Save dialog</comment>", self.read("xx"))                  # the key of batch 4 keeps its comment
+        self.assertTrue(set(first.splitlines()) <= set(self.read("xx").splitlines()))     # nothing of the first batch was lost
+        after = self.read("xx")
+        self.assertIn("+0 new, 0 replaced", self.run_tool("--langs", "xx").stdout)        # idempotent
+        self.assertEqual(self.read("xx"), after)
+        doc_run = self.run_tool()
+        self.assertEqual(doc_run.returncode, 0, doc_run.stdout)
+        self.assertIn("translation batches: 3 (4, 1, 3 messages)", open(self.doc, encoding="utf-8").read())
+        # a language that has delivered nothing is reported as absent with every message missing, and nothing is invented for it (the English catalogue answers)
+        yy = [l for l in doc_run.stdout.splitlines() if l.startswith("yy")]
+        self.assertRegex(yy[0], r"absent\s.*applied\s+0/8\s+missing\s+8")
+        self.assertNotIn("Speichern", self.read("yy"))
+
+    def test_dropping_out5_does_not_erase_what_batch_5_wrote(self):
+        self.out("xx", self.GOOD_XX)
+        self.later_batches(self.GOOD4, self.GOOD5)
+        self.assertEqual(self.run_tool("--langs", "xx").returncode, 0)
+        after = self.read("xx")
+        os.remove(os.path.join(self.todo, "out5", "xx.json"))
+        r = self.run_tool("--langs", "xx")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertRegex([l for l in r.stdout.splitlines() if l.startswith("xx")][0], r"applied\s+5/8\s+missing\s+3")
+        self.assertEqual(self.read("xx"), after)                                          # a missing delivery only reports; the .ts keeps the text
+
+    def test_a_real_html_tag_or_a_placeholder_lost_in_batch_5_refuses_that_file(self):
+        self.out("xx", self.GOOD_XX)
+        self.later_batches(self.GOOD4, dict(self.GOOD5, **{"7": "Fertig: entfernt."}))   # lost <b>
+        r = self.run_tool("--langs", "xx")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("todo5: 7:", r.stdout)
+        m = self.messages("xx")
+        self.assertEqual(m[("Ctx", "Fechar &janela")][2], "Fenster &schließen")           # batch 1 applied
+        self.assertEqual(m[("Dialog", "&Tipo:")][2], "Speichern als &Typ:")               # batch 4 applied
+        self.assertNotIn(("Page", "<b>Pronto</b>: removido."), m)                         # nothing of the refused file
+
     # ---- honesty: what the translator kept in English is not a translation ------------------------------------------------------------------------------
     def test_kept_in_english_makes_a_language_partial_and_is_not_written(self):
         data = dict(self.GOOD_XX, **{"0": "Open '%1'", "1": "Close &window"})       # 2 of 4 equal the English source (50%)

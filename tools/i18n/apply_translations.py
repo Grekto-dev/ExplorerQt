@@ -4,7 +4,7 @@
 
 Inputs (a "todo directory", default <repo>/.state/i18n-todo, also found through the git common dir of a worktree, or --todo-dir / $I18N_TODO_DIR):
   todo.json           [{id, context, source, en, numerus, comment}]  the Portuguese-source messages that need a translation
-  todo2.json, todo3.json ...  further BATCHES (a later wave: only the NEW messages, ids that continue the previous batch). Every batch N has its own
+  todo2.json, todo3.json, todo4.json, todo5.json ...  further BATCHES (a later wave: only the NEW messages, ids that continue the previous batch). Every batch N has its own
                       out directory (todo.json -> out/, todoN.json -> outN/); the tool reads all of them, so adding a batch never drops what the earlier
                       ones already applied. A language that has not delivered a batch yet only shows "missing" for that batch's messages (they stay
                       untranslated in its .ts: the English catalogue answers) and the doc says "status: partial" until every batch is in.
@@ -57,7 +57,9 @@ SAME_PARTIAL = 0.10   # ~4% of the items are legitimately identical to English (
 SAME_NONE = 0.90
 
 PLACEHOLDER = re.compile(r"%(?:n|L?\d+)")
-TAG = re.compile(r"</?[a-zA-Z][^>]*>")
+# An HTML tag: a known HTML element name (Qt rich text), with whatever attributes. A text between angle brackets that is not one (a placeholder such as
+# "<installation folder>" that the translator must be free to translate, even into a single word) is plain text and is not compared.
+TAG = re.compile(r"</?(?:a|b|i|u|s|p|br|hr|em|strong|span|div|code|tt|pre|ul|ol|li|h[1-6]|font|small|big|sub|sup|table|tr|td|th|thead|tbody|img|blockquote|center|kbd|html|body|head|title|style|meta|nobr|dl|dt|dd|del|ins|q|cite|var|samp)(?![A-Za-z0-9_-])[^>]*>", re.I)
 CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 CTX = re.compile(r"<context>\s*<name>(.*?)</name>(.*?)</context>", re.S)
 MSG = re.compile(r"[ \t]*<message[^>]*>.*?</message>\n?", re.S)
