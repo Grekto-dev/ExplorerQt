@@ -94,13 +94,22 @@ QPalette darkPalette() {
     return dark;
 }
 
-// Runs `inspect` on the application-modal widget as soon as it shows up (QDialog::exec() blocks the caller).
+// The widget the next step of a sweep must inspect: the application-modal one, or the application chooser (a flyout that is NOT modal since the
+// click-outside change: ExplorerChooser::choose() shows it and waits with a local loop, so activeModalWidget() never sees it).
+QWidget* modalOrChooser() {
+    if(QWidget* m = QApplication::activeModalWidget()) return m;
+    for(QWidget* w : QApplication::topLevelWidgets())
+        if(w->isVisible() && QByteArrayView(w->metaObject()->className()) == "ExplorerAppChooser") return w;
+    return nullptr;
+}
+
+// Runs `inspect` on the application-modal widget (or the non-modal application chooser) as soon as it shows up (the call that opens it blocks the caller).
 void withModal(const std::function<void(QWidget*)>& inspect, const std::function<void()>& trigger) {
     bool seen = false;
     QTimer poll;
     poll.setInterval(10);
     QObject::connect(&poll, &QTimer::timeout, [&] {
-        QWidget* modal = QApplication::activeModalWidget();
+        QWidget* modal = modalOrChooser();
         if(!modal || !modal->isVisible()) return;
         poll.stop();
         seen = true;
@@ -109,7 +118,7 @@ void withModal(const std::function<void(QWidget*)>& inspect, const std::function
     });
     QTimer guard;
     guard.setSingleShot(true);
-    QObject::connect(&guard, &QTimer::timeout, [] { if(auto* m = QApplication::activeModalWidget()) m->close(); });
+    QObject::connect(&guard, &QTimer::timeout, [] { if(auto* m = modalOrChooser()) m->close(); });
     guard.start(8000);
     poll.start();
     trigger();
