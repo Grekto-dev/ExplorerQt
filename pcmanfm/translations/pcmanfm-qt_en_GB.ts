@@ -9835,6 +9835,26 @@ Do you want to replace it?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>The request may still be running: it is already past the password window and can no longer be stopped from here. It will finish on its own; reopen the page to see the state of the files.</translation>
     </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Profile used by the dialog:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Use the current profile (%1)</translation>
+    </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Saves this ExplorerQt's profile for the dialog of other applications; the portal configuration does not change</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>The dialog of other applications uses the profile %1 from the next dialog on; there is no need to restart the portal.</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Couldn't use this profile (code: %1). Nothing was changed.</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -9921,6 +9941,14 @@ Do you want to replace it?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>The backup copy doesn't match the record; portals.conf was not touched.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>The dialog of other applications now uses the given profile; portals.conf was not touched.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Invalid profile name (use only letters, digits, _ and -).</translation>
     </message>
 </context>
 </TS>

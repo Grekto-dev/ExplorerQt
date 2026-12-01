@@ -662,6 +662,9 @@ void ExplorerPortalPage::showResult(const ExplorerPortalOptIn::Result& r, bool e
         text = tr("A cópia de segurança não confere com o registro; por segurança o arquivo de configuração do portal não foi tocado.");
     } else if(code == QLatin1String("already-configured")) {
         text = tr("O arquivo de configuração do portal já usa o ExplorerQt, por uma edição feita à mão. Nada foi gravado e o ExplorerQt não vai desfazer essa edição.");
+    } else if(code == QLatin1String("invalid-profile") || code == QLatin1String("no-record") || code == QLatin1String("not-enabled")) {
+        text = tr("Não foi possível usar este perfil (código: %1). Nada foi alterado.").arg(explorerSafeText(code));
+        pathsAreFiles = false;
     } else if(code == QLatin1String("stale-record")) {
         text = tr("O arquivo já tinha voltado ao que era antes. O registro antigo do ExplorerQt foi limpo.");
     } else {

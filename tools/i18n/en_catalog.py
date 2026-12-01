@@ -1789,3 +1789,16 @@ add_gb('PCManFM::ExplorerPortalPage', [
     ('Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.', 'Cancelled: the request was stopped. The status above shows what exists now.'),
     ('Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.', 'Cancelled: nobody answered the password window in time. The status above shows what exists now.'),
 ])
+
+# The dialog of other applications follows the profile of the user's explorer (Preferences > Other apps; ExplorerPortalOptIn::setProfile).
+add('PCManFM::ExplorerPortalPage', [
+    ('Perfil usado pelo diálogo:', 'Profile used by the dialog:'),
+    ('Usar o perfil atual (%1)', 'Use the current profile (%1)'),
+    ('Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda', "Saves this ExplorerQt's profile for the dialog of other applications; the portal configuration does not change"),
+    ('O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.', "The dialog of other applications uses the profile %1 from the next dialog on; there is no need to restart the portal."),
+    ('Não foi possível usar este perfil (código: %1). Nada foi alterado.', "Couldn't use this profile (code: %1). Nothing was changed."),
+])
+add('ExplorerPortalOptIn', [
+    ('O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.', 'The dialog of other applications now uses the given profile; portals.conf was not touched.'),
+    ('Nome de perfil inválido (use só letras, números, _ e -).', 'Invalid profile name (use only letters, digits, _ and -).'),
+])
