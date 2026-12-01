@@ -11,6 +11,8 @@ usage error (exit 2). What it does is chosen by <FAKE_DIALOG_DIR>/mode, read on 
   exit2         exit 2        crash  SIGABRT         garbage  print junk, exit 0        empty  exit 0 with accepted:true and no files
   hang          sleep         hang-noterm  sleep, ignoring SIGTERM        slow:N  wait N seconds then ok
   raw           write <dir>/raw verbatim to stdout (hostile bytes), exit 0        big  write 5 MiB
+The REAL backend puts `--profile NAME` (a valid profile name, nothing else) in front of `--file-dialog` when the opt-in record has one; the fake
+accepts exactly that shape and logs the name.
 Every run appends {argv, env subset, pid, cwd} to <dir>/calls.jsonl (no paths of the user's files: they are the test's own).
 """
 import json, os, signal, sys, time
@@ -29,6 +31,13 @@ def usage(msg):
     sys.exit(2)
 
 
+import re
+profile = None
+full = list(args)   # what the backend really passed (logged as is)
+if len(args) >= 2 and args[0] == '--profile':
+    if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', args[1]):
+        usage('invalid profile name')
+    profile, args = args[1], args[2:]
 # QApplication would eat `-style Fusion` of the launcher; the fake has no launcher
 if not args or args[0] != '--file-dialog' or len(args) < 2 or args[1] not in MODES:
     usage('first arguments must be --file-dialog <mode>')
@@ -54,9 +63,10 @@ except OSError:
     pass
 try:
     with open(os.path.join(d, 'calls.jsonl'), 'a') as f:
-        f.write(json.dumps({'argv': args, 'mode': args[1], 'opts': opts, 'pid': os.getpid(), 'cwd': os.getcwd(), 'behaviour': mode,
+        f.write(json.dumps({'argv': full, 'profile': profile, 'mode': args[1], 'opts': opts, 'pid': os.getpid(), 'cwd': os.getcwd(), 'behaviour': mode,
                             'env': {k: os.environ.get(k) for k in ('DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY', 'QT_QPA_PLATFORMTHEME',
-                                                                      'GTK_USE_PORTAL', 'QT_PLUGIN_PATH', 'HOME')}}) + '\n')
+                                                                      'GTK_USE_PORTAL', 'QT_PLUGIN_PATH', 'HOME', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',
+                                                                      'XDG_CACHE_HOME', 'XDG_STATE_HOME', 'XDG_RUNTIME_DIR', 'XDG_DATA_DIRS')}}) + '\n')
     with open(os.path.join(d, 'pids'), 'a') as f:
         f.write('%d\n' % os.getpid())
 except OSError:

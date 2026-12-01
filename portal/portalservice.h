@@ -110,6 +110,7 @@ public:
         int idleExitMs = PortalLimits::kIdleExitMs;
         bool delegate = true;
         bool killOnClose = true;
+        bool passProfile = true;   // test builds only switch it off (mutation `noprofile`)
         bool passParent = PortalLimits::kPassParentWindow;
         QString dialogProgram;     // empty: <dir of this program>/../bin/explorerqt
         QString systemctl;         // empty: /usr/bin/systemctl

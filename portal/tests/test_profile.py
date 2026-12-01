@@ -1,0 +1,158 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Grekto
+"""End to end: the dialog that the REAL backend opens for another application uses the profile of the user's explorer (its icon theme, light/dark).
+
+The chain under test is the real one, nothing is faked but the icons: private dbus-daemon + real xdg-desktop-portal 1.20 + the real explorerqt-portal backend
+activated BY THE BUS (clean environment) + the real `explorerqt --file-dialog` child + a Gio portal client. The profile `visual-preview` has
+`[Appearance] IconTheme=windows`, the default profile does not; the opt-in record names the profile. The icons are SYNTHETIC (fd_synth_icons: a solid
+colour per .ico, the test hooks of the dialog verify them against a matching manifest), so the pixels tell which theme the dialog drew: the dialog
+process grabs itself (EXPLORERQT_FD_TEST_GRAB) and answers Cancel.
+  with the record   -> the colour of every role (folder, Documents, Downloads, Pictures, Music, Videos, Desktop) is in the picture
+  without / hostile -> Fluent: none of them
+Run through run_portal_tests.py (private namespace); `PORTAL_SHOTS=<dir>` keeps the pictures.
+"""
+import json, os, shutil, subprocess, sys, time, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_session import Base, ROOT, BUS_NAME
+from portal_harness import REPO
+
+BUILD = os.environ.get('PORTAL_BUILD_DIR') or os.path.join(REPO, '.state', 'build-fluent')
+EXPLORERQT = os.environ.get('EXPLORERQT_BIN') or os.path.join(BUILD, 'pcmanfm', 'explorerqt')
+SYNTH = os.environ.get('FD_SYNTH_BIN') or os.path.join(BUILD, 'tests', 'filedialog', 'fd_synth_icons')
+OFFSCREEN = 'offscreen:configfile=' + os.path.join(BUILD, 'tests', 'textfit', 'offscreen-dpr1.json')
+ROLES = ('folder', 'documents', 'downloads', 'pictures', 'music', 'videos', 'desktop')
+
+
+def count_near(img, hexcolour, tol=8):
+    import numpy as np
+    c = np.array([int(hexcolour[i:i + 2], 16) for i in (1, 3, 5)], dtype=int)
+    a = np.asarray(img.convert('RGB'), dtype=int)
+    return int((np.abs(a - c).max(axis=2) <= tol).sum())
+
+
+@unittest.skipUnless(ROOT, 'run through run_portal_tests.py (private namespace)')
+@unittest.skipUnless(os.path.exists(EXPLORERQT) and os.path.exists(SYNTH), 'explorerqt / fd_synth_icons not built (test hooks build)')
+class ProfileIconsTests(Base):
+    def setup_case(self, default_settings, profile_settings, record_profile=None, raw_record=None):
+        """Backend activated by the bus with the real dialog program; returns the sandbox."""
+        from PIL import Image  # noqa: F401  (fail early when the python has no PIL)
+        # the sandbox needs its own names before the service file is written, so build the env of the dialog first
+        base = os.path.join(ROOT, 'synth%d' % Base.counter)
+        os.makedirs(base, exist_ok=True)
+        grab = os.path.join(base, 'grab.png')
+        env = {
+            'EXPLORERQT_PORTAL_DIALOG': EXPLORERQT, 'QT_QPA_PLATFORM': OFFSCREEN, 'QT_FONT_DPI': '96', 'QT_SCALE_FACTOR': '1', 'QT_QPA_PLATFORMTHEME': '',
+            'LD_LIBRARY_PATH': os.environ.get('LD_LIBRARY_PATH', ''), 'EXPLORERQT_FD_TEST_ICONMANIFEST': os.path.join(base, 'manifest.json'),
+            'EXPLORERQT_FD_TEST_GRAB': grab, 'EXPLORERQT_FD_TEST_GRAB_MS': '1800', 'QT_LOGGING_RULES': 'qt.qpa.*=false',
+        }
+        sb = self.new(backend=None, service_env={k: v for k, v in env.items() if v != ''})
+        self.grab = grab
+        self.base = base
+        # synthetic Windows icon set in the sandbox's own data home (what `Baixar` leaves there), plus the places the nav pane lists
+        r = subprocess.run([SYNTH, sb.env['XDG_DATA_HOME'], base], env=dict(os.environ), capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.colours = json.load(open(os.path.join(base, 'colours.json')))
+        home = sb.env['HOME']
+        for d in ('Desktop', 'Documents', 'Downloads', 'Music', 'Pictures', 'Videos'):
+            os.makedirs(os.path.join(home, d), exist_ok=True)
+        os.makedirs(os.path.join(home, 'Documents', 'Fotos'), exist_ok=True)
+        os.makedirs(os.path.join(home, 'Documents', 'Projetos'), exist_ok=True)
+        for n in ('Relatorio.txt', 'Notas.md'):
+            open(os.path.join(home, 'Documents', n), 'w').write('x')
+        self.docs = os.path.join(home, 'Documents')
+        for name, body in (('default', default_settings), ('visual-preview', profile_settings)):
+            if body is None:
+                continue
+            d = os.path.join(sb.env['XDG_CONFIG_HOME'], 'explorerqt', name)
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'settings.conf'), 'w').write(body)
+        if record_profile is not None or raw_record is not None:
+            self.write_record(sb, record_profile, raw_record)
+        return sb
+
+    def write_record(self, sb, profile=None, raw=None):
+        d = os.path.join(sb.env['XDG_STATE_HOME'], 'explorerqt', 'portal-optin')
+        os.makedirs(d, exist_ok=True)
+        rec = {'version': 1, 'target': os.path.join(sb.env['XDG_CONFIG_HOME'], 'xdg-desktop-portal', 'portals.conf'), 'existedBefore': False,
+               'createdDir': False, 'originalSha': '', 'writtenSha': '0' * 64, 'baseSource': '', 'baseSha': '', 'originalPerms': 0}
+        if profile is not None:
+            rec['profile'] = profile
+        if raw is not None:
+            rec['profile'] = raw
+        json.dump(rec, open(os.path.join(d, 'state.json'), 'w'))
+
+    def picture(self, tag, **kw):
+        """One portal OpenFile call; the dialog child grabs itself and cancels. Returns the PIL image."""
+        from PIL import Image
+        if os.path.exists(self.grab):
+            os.remove(self.grab)
+        opts = self.opts(current_folder=self.docs.encode() + b'\0')
+        c = self.sb.call(method='OpenFile', title='Abrir', options=opts, timeout=60).wait(60)
+        self.assertEqual(c.response, 1, 'the dialog child cancels after the grab; backend log:\n' + self.sb.backend_stderr())
+        deadline = time.time() + 5
+        while not os.path.exists(self.grab) and time.time() < deadline:
+            time.sleep(0.1)
+        self.assertTrue(os.path.exists(self.grab), 'the dialog did not write its picture; backend log:\n' + self.sb.backend_stderr())
+        img = Image.open(self.grab)
+        img.load()
+        keep = os.environ.get('PORTAL_SHOTS')
+        if keep:
+            os.makedirs(keep, exist_ok=True)
+            shutil.copy(self.grab, os.path.join(keep, tag + '.png'))
+        return img
+
+    def hayden(self, img):
+        return {r: count_near(img, self.colours[r]) for r in ROLES}
+
+    def assertHayden(self, img, msg=''):
+        n = self.hayden(img)
+        self.assertTrue(all(v >= 30 for v in n.values()), 'Hayden pixels missing %s: %s' % (msg, n))
+
+    def assertFluent(self, img, msg=''):
+        n = self.hayden(img)
+        self.assertTrue(all(v < 30 for v in n.values()), 'synthetic Hayden pixels in a dialog that must be Fluent %s: %s' % (msg, n))
+
+    WINDOWS = '[Appearance]\nIconTheme=windows\nTheme=system\n\n[UI]\nLanguage=pt_BR\n'
+    PLAIN = '[UI]\nLanguage=en\n'   # the default profile of this user has no IconTheme
+
+    def test_with_the_profile_in_the_record_the_dialog_of_the_other_app_has_the_hayden_icons(self):
+        self.setup_case(self.PLAIN, self.WINDOWS, record_profile='visual-preview')
+        img = self.picture('record-light')
+        self.assertHayden(img, '(record names visual-preview)')
+
+
+    def test_without_a_record_the_dialog_reads_the_default_profile_and_is_fluent(self):
+        self.setup_case(self.PLAIN, self.WINDOWS)
+        self.assertFluent(self.picture('norecord-light'), '(no record: default profile)')
+
+    def test_an_opt_in_made_before_the_profile_existed_is_fluent_until_the_profile_is_recorded_and_then_needs_no_restart(self):
+        sb = self.setup_case(self.PLAIN, self.WINDOWS, record_profile=None)
+        self.write_record(sb)                                   # the record the user has today: no profile
+        self.assertFluent(self.picture('old-record'), '(old record)')
+        pid = sb.name_pid(BUS_NAME)
+        self.write_record(sb, 'visual-preview')                 # "Usar o perfil atual (visual-preview)"
+        self.assertHayden(self.picture('migrated'), '(after the migration)')
+        self.assertEqual(sb.name_pid(BUS_NAME), pid, 'same backend process: nothing was restarted')
+
+    def test_an_unsafe_profile_in_the_record_is_ignored_and_the_dialog_is_fluent(self):
+        sb = self.setup_case(self.PLAIN, self.WINDOWS)
+        # `../visual-preview` would name <config>/explorerqt/../visual-preview: put a Windows profile there too, so only the backend's own check stops it
+        d = os.path.join(sb.env['XDG_CONFIG_HOME'], 'visual-preview')
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'settings.conf'), 'w').write(self.WINDOWS)
+        for bad in ('../visual-preview', 'visual preview', 'visual-preview\n', '--file-dialog'):
+            self.write_record(sb, raw=bad)
+            self.assertFluent(self.picture('hostile'), repr(bad))
+
+    def test_dark_theme_of_the_profile_comes_along_with_the_icons(self):
+        from PIL import ImageStat
+        self.setup_case(self.PLAIN, '[Appearance]\nIconTheme=windows\nTheme=dark\n', record_profile='visual-preview')
+        img = self.picture('record-dark')
+        self.assertHayden(img, '(dark)')
+        self.assertLess(ImageStat.Stat(img.convert('L')).mean[0], 115, 'the dialog is not dark')
+
+
+if __name__ == '__main__':
+    unittest.main()

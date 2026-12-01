@@ -12,7 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def main():
     mutation, expected = sys.argv[1], sys.argv[2:]
     env = dict(os.environ, EXPLORERQT_PORTAL_MUTATE=mutation)
-    p = subprocess.run([sys.executable, os.path.join(HERE, 'run_portal_tests.py'), 'test_session'], env=env, capture_output=True, text=True, timeout=900)
+    module = os.environ.get('PORTAL_MUTATION_MODULE', 'test_session')
+    p = subprocess.run([sys.executable, os.path.join(HERE, 'run_portal_tests.py'), module], env=env, capture_output=True, text=True, timeout=900)
     if p.returncode == 77:
         print(p.stdout)
         return 77

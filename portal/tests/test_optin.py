@@ -107,6 +107,26 @@ class OptInTests(unittest.TestCase):
         self.assertEqual(st['target'], b.conf)
         self.assertEqual(b.sandbox_tree(), before, '--status wrote something')
 
+    def test_status_shows_the_recorded_profile_and_the_command_line_records_none(self):
+        # the command line has no profile of its own (it is not the explorer): a record it makes names no profile, which is the default one
+        b = self.box()
+        rc, r = b.js('--enable')
+        self.assertEqual(r['code'], 'enabled')
+        self.assertEqual(b.status()['profile'], '')
+        state = os.path.join(b.state, 'explorerqt', 'portal-optin', 'state.json')
+        rec = json.loads(rd(state))
+        self.assertNotIn('profile', rec)
+        for value, shown in (('visual-preview', 'visual-preview'), ('../x', ''), ('a b', ''), ('x\n', ''), ('', ''), (7, '')):
+            rec['profile'] = value
+            with open(state, 'w') as f:
+                json.dump(rec, f)
+            st = b.status()
+            self.assertEqual((st['mode'], st['profile']), ('enabled', shown), repr(value))   # a bad name never makes the record unusable
+        # and --disable still undoes the original change whatever the profile says
+        rc, r = b.js('--disable')
+        self.assertEqual(r['code'], 'disabled')
+        self.assertFalse(os.path.exists(b.conf))
+
     def test_enable_copies_the_system_conf_and_changes_only_the_file_chooser_line(self):
         b = self.box()
         before = b.sandbox_tree()

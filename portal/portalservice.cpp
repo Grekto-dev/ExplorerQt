@@ -14,6 +14,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QRegularExpression>
+#include "../pcmanfm/explorerportaloptin.h"
 #include <QTextStream>
 
 #include <limits>
@@ -108,7 +109,10 @@ public:
             return delegate(QStringLiteral("no-display"));
         }
         m_cliFilters = toCliFilters(m_opts.filters);
-        const QStringList args = buildArguments(m_opts, m_cliFilters, m_svc->tuning().passParent);
+        // The profile of the app the user turned the option on from (read at EVERY request, read only: "Usar o perfil atual" in Preferences takes
+        // effect at once). Without a valid one the CLI reads the default profile, as before.
+        const QString profile = m_svc->tuning().passProfile ? ExplorerPortalOptIn::recordedProfile(ExplorerPortalOptIn::Dirs::fromEnvironment()) : QString();
+        const QStringList args = buildArguments(m_opts, m_cliFilters, m_svc->tuning().passParent, profile);
 
         m_proc = new QProcess(this);
         m_proc->setProcessEnvironment(env);
@@ -393,6 +397,9 @@ PortalService::Tuning PortalService::tuningFromEnvironment()
     }
     if(mutate.contains(QLatin1String("nolimit"))) {
         t.maxConcurrent = 1 << 20;
+    }
+    if(mutate.contains(QLatin1String("noprofile"))) {
+        t.passProfile = false;
     }
     if(mutate.contains(QLatin1String("noclosekill"))) {
         t.killOnClose = false;

@@ -188,6 +188,111 @@ class RouteTests(Base):
         self.assertEqual(out['effective'], seen[-1])
 
 
+class ProfileTests(Base):
+    """The dialog opened for OTHER applications must read the settings.conf of the profile the user's explorer runs with (icon theme, light/dark,
+    language). The app records that profile's name in the opt-in record (Preferences > Ativar); the backend reads it at every request, read only,
+    and puts `--profile NAME` in front of `--file-dialog`. Anything that is not a plain profile name is never passed."""
+
+    def record(self, sb, profile=None, raw_profile=None):
+        d = os.path.join(sb.env['XDG_STATE_HOME'], 'explorerqt', 'portal-optin')
+        os.makedirs(d, exist_ok=True)
+        rec = {'version': 1, 'target': os.path.join(sb.env['XDG_CONFIG_HOME'], 'xdg-desktop-portal', 'portals.conf'), 'existedBefore': False,
+               'createdDir': False, 'originalSha': '', 'writtenSha': '0' * 64, 'baseSource': '', 'baseSha': '', 'originalPerms': 0,
+               'when': '2026-12-01T00:00:00Z'}
+        if profile is not None:
+            rec['profile'] = profile
+        if raw_profile is not None:
+            rec['profile'] = raw_profile
+        with open(os.path.join(d, 'state.json'), 'w') as f:
+            json.dump(rec, f)
+
+    def test_the_recorded_profile_goes_in_front_of_file_dialog(self):
+        sb = self.new()
+        self.record(sb, 'visual-preview')
+        self.assertEqual(self.ok_call().response, 0)
+        a = self.argv()
+        self.assertEqual(a[:4], ['--profile', 'visual-preview', '--file-dialog', 'open'], a)
+        self.assertEqual(sb.dialog_calls()[-1]['profile'], 'visual-preview')
+        self.assertEqual(a[-1], '--json')
+        self.assertEqual(a.count('--profile'), 1)
+
+    def test_no_record_or_a_record_without_profile_is_the_default_profile_as_before(self):
+        sb = self.new()
+        self.assertEqual(self.ok_call().response, 0)
+        self.assertEqual(self.argv()[:2], ['--file-dialog', 'open'])          # no record at all
+        self.record(sb)                                                       # the record of a version that did not record the profile
+        self.assertEqual(self.ok_call().response, 0)
+        self.assertEqual(self.argv()[:2], ['--file-dialog', 'open'])
+        self.assertIsNone(sb.dialog_calls()[-1]['profile'])
+
+    def test_a_profile_that_is_not_a_plain_name_is_never_passed(self):
+        sb = self.new()
+        bad = ['../x', 'a b', 'x\n', '\nx', '--file-dialog', 'a/b', '..', '.', 'x' * 65, 'é', 'a.b', '', '-style', 'x\r', 'a;b', '$(id)', 'a\u202eb']
+        for name in bad:
+            self.record(sb, raw_profile=name)
+            self.assertEqual(self.ok_call().response, 0, repr(name))
+            a = self.argv()
+            self.assertNotIn('--profile', a, 'unsafe profile %r reached the dialog: %r' % (name, a))
+            self.assertEqual(a[:2], ['--file-dialog', 'open'], repr(name))
+        for value in (5, ['a'], None, {'a': 1}, True):
+            self.record(sb, raw_profile=value)
+            self.assertEqual(self.ok_call().response, 0)
+            self.assertNotIn('--profile', self.argv(), repr(value))
+
+    def test_a_garbled_or_special_record_is_the_default_profile_and_never_blocks(self):
+        sb = self.new()
+        d = os.path.join(sb.env['XDG_STATE_HOME'], 'explorerqt', 'portal-optin')
+        os.makedirs(d, exist_ok=True)
+        path = os.path.join(d, 'state.json')
+        for content in (b'not json', b'', b'[1,2]', b'{"profile": "visual-preview"}', b'\xff\xfe' * 10):   # the last two lack the fields of a valid record
+            with open(path, 'wb') as f:
+                f.write(content)
+            self.assertEqual(self.ok_call().response, 0)
+            self.assertNotIn('--profile', self.argv(), content)
+        os.remove(path)
+        os.mkfifo(path, 0o600)                    # a FIFO where the record should be: the backend must not wait for a writer
+        t0 = time.monotonic()
+        self.assertEqual(self.ok_call().response, 0)
+        self.assertLess(time.monotonic() - t0, 3)
+        self.assertNotIn('--profile', self.argv())
+
+    def test_a_change_of_the_record_takes_effect_at_the_next_dialog_without_restarting_anything(self):
+        sb = self.new()
+        pid = sb.name_pid(BUS_NAME)
+        self.ok_call()
+        self.assertNotIn('--profile', self.argv())
+        self.record(sb, 'visual-preview')                       # "Usar o perfil atual" in Preferences: only the record changes
+        self.ok_call()
+        self.assertEqual(self.argv()[:2], ['--profile', 'visual-preview'])
+        self.record(sb, 'other_profile')
+        self.ok_call()
+        self.assertEqual(self.argv()[:2], ['--profile', 'other_profile'])
+        self.record(sb)                                          # back to none
+        self.ok_call()
+        self.assertEqual(self.argv()[:2], ['--file-dialog', 'open'])
+        self.assertEqual(sb.name_pid(BUS_NAME), pid, 'the backend was not restarted')
+
+    def test_save_and_folder_modes_carry_the_profile_too(self):
+        sb = self.new()
+        self.record(sb, 'visual-preview')
+        self.assertEqual(self.ok_call(method='SaveFile', title='Salvar', options=self.opts(current_name='a.txt')).response, 0)
+        self.assertEqual(self.argv()[:4], ['--profile', 'visual-preview', '--file-dialog', 'save'])
+        self.assertEqual(self.ok_call(options=self.opts(directory=True)).response, 0)
+        self.assertEqual(self.argv()[:4], ['--profile', 'visual-preview', '--file-dialog', 'folder'])
+
+    def test_the_dialog_gets_the_home_and_xdg_directories_of_the_backend_when_the_bus_activates_it(self):
+        # the config (settings.conf of the profile) and the data (the Windows icon cache) are found through these: a child that lost them would silently
+        # read ANOTHER user's / the default location and show the Fluent icons
+        sb = self.new(backend=None)
+        self.record(sb, 'visual-preview')
+        self.assertEqual(self.ok_call().response, 0)
+        self.assertTrue(sb.name_owner(BUS_NAME), 'activated by the bus')
+        env = sb.dialog_calls()[-1]['env']
+        for k in ('HOME', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_CACHE_HOME', 'XDG_STATE_HOME', 'XDG_RUNTIME_DIR', 'XDG_DATA_DIRS'):
+            self.assertEqual(env[k], sb.env[k], k)
+        self.assertEqual(sb.dialog_calls()[-1]['profile'], 'visual-preview')   # the activated backend found the record through ITS environment
+
+
 class TimingTests(Base):
     """Qt 6.8 subscribes to Response only after it got the handle: no answer, of any kind, before 150 ms."""
     def assertSlow(self, c, what):

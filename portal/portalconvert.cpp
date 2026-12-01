@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Grekto
 #include "portalconvert.h"
 
+#include "../pcmanfm/explorerportaloptin.h"
+
 #include <QDBusMetaType>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -298,9 +300,12 @@ bool matchFilter(const QList<CliFilter>& filters, const QString& cliFilter, Filt
     return false;
 }
 
-QStringList buildArguments(const Options& o, const QList<CliFilter>& cliFilters, bool passParent)
+QStringList buildArguments(const Options& o, const QList<CliFilter>& cliFilters, bool passParent, const QString& profile)
 {
     QStringList a;
+    if(ExplorerPortalOptIn::isValidProfileName(profile)) {   // the same rule that wrote it: defence in depth, the value ends in the CLI's argv
+        a << QStringLiteral("--profile") << profile;
+    }
     QString mode = QStringLiteral("open");
     if(o.kind == Kind::SaveFiles || o.directory) {
         mode = QStringLiteral("folder");

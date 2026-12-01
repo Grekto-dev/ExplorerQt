@@ -68,6 +68,7 @@ struct Status {
     QString recordedTarget;    // from our record, when there is one
     bool baseSourceChanged = false;  // Enabled, and the system file we copied from has changed since
     QString problem;           // stable code when something is wrong, else empty (see Result::code)
+    QString profile;           // profile of the app that turned the option on (valid name) or empty: the dialog of the other apps uses it
 };
 
 enum class Outcome { Done, NoChange, Refused, Error };
@@ -92,7 +93,21 @@ QStringList searchOrder(const Dirs& dirs);
 QString effectiveConf(const Dirs& dirs);  // first existing file of searchOrder(), or empty
 
 Status status(const Dirs& dirs);
-Result enable(const Dirs& dirs);
+// `profile`: name of the profile of the app that turns the option on, recorded so that the dialog opened for OTHER applications reads the same
+// settings.conf (icon theme, light/dark, language). An invalid name (see isValidProfileName) is not recorded: the dialog then uses the default
+// profile, as before. Empty = nothing recorded.
+Result enable(const Dirs& dirs, const QString& profile = QString());
+// Migration of an option that was turned on before the profile was recorded (and the way to change it later): writes ONLY the profile into our
+// record. portals.conf, the backup and every hash stay exactly as they are. Refused (nothing written) without a live record of ours.
+//   Done: profile-updated   NoChange: already-enabled (same profile already recorded)   Refused: invalid-profile, no-record, not-enabled (stale record)
+//   Error: state-corrupt, state-write-failed, busy. A record whose portals.conf was changed by others is still updated: that file is not touched.
+Result setProfile(const Dirs& dirs, const QString& profile);
+// What the BACKEND reads at every request (read only; a regular file only; never a lock, never a write): the recorded profile, or an empty string
+// when there is no record, it is unreadable/corrupt or the name is not valid.
+QString recordedProfile(const Dirs& dirs);
+// The names the app accepts for --profile, stricter on the edges: 1..64 of [A-Za-z0-9_-], not starting with '-' (the value must never look like an
+// option), nothing else (no '/', '..', blank, newline).
+bool isValidProfileName(const QString& name);
 Result disable(const Dirs& dirs);
 // Drops our record (and the backup) WITHOUT touching the portals.conf: for ModifiedByOthers / Stale after the user took care of the file.
 Result forget(const Dirs& dirs);

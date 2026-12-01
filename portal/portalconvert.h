@@ -58,7 +58,9 @@ QList<CliFilter> toCliFilters(const QList<Filter>& filters);
 QString joinCliFilters(const QList<CliFilter>& filters);   // joined with ";;"
 
 // argv (without the program) for `--file-dialog`. `passParent`: add `--parent-xid N` (only when the CLI accepts it, see kPassParentWindow).
-QStringList buildArguments(const Options& o, const QList<CliFilter>& cliFilters, bool passParent);
+// `profile`: the profile of the app the user turned the option on from (ExplorerPortalOptIn::recordedProfile). A valid name goes in front,
+// `--profile NAME --file-dialog ...`, where the CLI looks for it (settings.conf: icon theme, light/dark, language); anything else adds nothing.
+QStringList buildArguments(const Options& o, const QList<CliFilter>& cliFilters, bool passParent, const QString& profile = QString());
 
 // The CLI's `--json` output -> paths. ok=false for anything malformed or unsafe (relative, NUL, U+FFFD / unpaired surrogate, too long/many).
 struct CliResult {

@@ -11,6 +11,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLockFile>
+#include <QRegularExpression>
 #include <QSaveFile>
 #include <QStandardPaths>
 
@@ -96,6 +97,7 @@ struct Record {
     bool existedBefore = false;   // the target file existed (so a backup was made)
     bool createdDir = false;      // we created <config>/xdg-desktop-portal
     QString originalSha, writtenSha, baseSource, baseSha;
+    QString profile;              // valid profile name or empty (records written before the profile existed have none)
     int originalPerms = 0;
 };
 
@@ -124,6 +126,8 @@ Record readRecord(const Dirs& d)
     r.baseSource = o.value(L("baseSource")).toString();
     r.baseSha = o.value(L("baseSha")).toString();
     r.originalPerms = o.value(L("originalPerms")).toInt();
+    const QString profile = o.value(L("profile")).toString();
+    r.profile = isValidProfileName(profile) ? profile : QString();   // a hostile/garbled value is the same as none
     if(r.target.isEmpty() || !r.target.startsWith(QLatin1Char('/')) || r.writtenSha.size() != 64 || (r.existedBefore && r.originalSha.size() != 64)) {
         r.corrupt = true;
         return r;
@@ -144,6 +148,9 @@ bool writeRecord(const Dirs& d, const Record& r)
     o.insert(L("baseSource"), r.baseSource);
     o.insert(L("baseSha"), r.baseSha);
     o.insert(L("originalPerms"), r.originalPerms);
+    if(!r.profile.isEmpty()) {
+        o.insert(L("profile"), r.profile);
+    }
     o.insert(L("when"), QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
     return writeAtomic(recordPath(d), QJsonDocument(o).toJson(QJsonDocument::Indented), kPrivateFile);
 }
@@ -238,6 +245,12 @@ Result lockFailed(const Lock& lock)
 void rmdirIfEmpty(const QString& dir) { QDir().rmdir(dir); }
 
 }  // namespace
+
+bool isValidProfileName(const QString& name)
+{
+    static const QRegularExpression re(QStringLiteral("\\A[A-Za-z0-9_][A-Za-z0-9_-]{0,63}\\z"));   // \z, not $: a trailing newline must not pass
+    return re.match(name).hasMatch();
+}
 
 Dirs Dirs::fromEnvironment()
 {
@@ -409,6 +422,8 @@ QString codeText(const QString& code)
         {"file-chooser-none", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.")},
         {"no-record", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não há registro do ExplorerQt para esquecer.")},
         {"stale-record", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.")},
+        {"profile-updated", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.")},
+        {"invalid-profile", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Nome de perfil inválido (use só letras, números, _ e -).")},
         {"busy", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Outro processo está ativando/desativando o portal agora; tente de novo.")},
         {"backup-failed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.")},
         {"write-failed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não foi possível gravar o portals.conf; nada foi alterado.")},
@@ -440,6 +455,7 @@ Status status(const Dirs& d)
     }
     s.recordedTarget = r.target;
     s.targetConf = r.target;
+    s.profile = r.profile;
     const QString cur = currentSha(r.target);
     if(cur == r.writtenSha) {
         s.mode = Mode::Enabled;
@@ -455,7 +471,7 @@ Status status(const Dirs& d)
     return s;
 }
 
-Result enable(const Dirs& d)
+Result enable(const Dirs& d, const QString& profile)
 {
     Lock lock(d);
     if(!lock.held) {
@@ -540,6 +556,7 @@ Result enable(const Dirs& d)
     out.baseSource = baseSource;
     out.baseSha = baseSource.isEmpty() ? QString() : sha256(base);
     out.originalPerms = originalPerms;
+    out.profile = isValidProfileName(profile) ? profile : QString();
 
     if(existed) {  // never replace a file of the user without a verified copy
         if(!writeAtomic(backupPath(d), original, kPrivateFile) || currentSha(backupPath(d)) != out.originalSha) {
@@ -563,6 +580,47 @@ Result enable(const Dirs& d)
         return fail("write-failed", target);
     }
     return {Outcome::Done, L("enabled"), target, target, true};
+}
+
+QString recordedProfile(const Dirs& d)
+{
+    // The backend calls this for every request: a regular file only (a FIFO at that path must not block the backend), size-limited by readSmall.
+    const QFileInfo fi(recordPath(d));
+    if(!fi.isFile()) {
+        return {};
+    }
+    const Record r = readRecord(d);
+    return r.present ? r.profile : QString();
+}
+
+Result setProfile(const Dirs& d, const QString& profile)
+{
+    if(!isValidProfileName(profile)) {
+        return refuse("invalid-profile");
+    }
+    Lock lock(d);
+    if(!lock.held) {
+        return lockFailed(lock);
+    }
+    Record r = readRecord(d);
+    if(r.corrupt) {
+        return fail("state-corrupt", recordPath(d));
+    }
+    if(!r.present) {
+        return refuse("no-record");
+    }
+    const Status st = status(d);
+    if(st.mode == Mode::Stale) {
+        return refuse("not-enabled", r.target);   // nothing of ours is active: the page offers Ativar, not this
+    }
+    if(r.profile == profile) {
+        return {Outcome::NoChange, L("already-enabled"), r.target, {}, false};
+    }
+    r.profile = profile;
+    if(!writeRecord(d, r)) {   // atomic (QSaveFile): a failure leaves the old record as it was
+        return fail("state-write-failed", recordPath(d));
+    }
+    return {Outcome::Done, L("profile-updated"), r.target, {}, false};   // portals.conf is not touched and no restart is needed: the backend reads this at every request
 }
 
 Result disable(const Dirs& d)

@@ -21,6 +21,9 @@
 #include <QCryptographicHash>
 #include <QDirIterator>
 #include <QGroupBox>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLabel>
 #include <QListWidget>
 #include <QPointer>
@@ -34,6 +37,7 @@
 #include <QtTest>
 
 #include <signal.h>
+#include <sys/stat.h>
 #include <cerrno>
 #include <unistd.h>
 #include <functional>
@@ -609,6 +613,156 @@ private Q_SLOTS:
         QCOMPARE(labelText(u"portalStatusState"_s), u"ativado"_s);
         QCOMPARE(find<QPushButton>(u"portalToggle"_s)->text(), u"Desativar"_s);
         QVERIFY(!find<QWidget>(u"portalRestartBox"_s)->isVisibleTo(dialog_));   // the notice belongs to the action done in THIS window
+    }
+
+    // ---- w31 (profile): the dialog the OTHER apps get must read the settings.conf of the profile the user's explorer runs with (icons, light/dark, language)
+    ExplorerPortalPage::Environment envWithProfile(const Sandbox& sb, const QString& profile) {
+        ExplorerPortalPage::Environment e = sb.environment();
+        e.profile = profile;
+        return e;
+    }
+    QJsonObject recordOf(const Sandbox& sb) {
+        const QJsonDocument doc = QJsonDocument::fromJson(readFile(sb.dirs.stateDir + u"/state.json"_s));
+        return doc.object();
+    }
+    void aProfileNameIsOnlyValidWithTheCharactersTheAppAccepts() {
+        for(const QString& ok : QStringList{u"visual-preview"_s, u"default"_s, u"a"_s, u"A_b-9"_s, QString(64, u'x')}) QVERIFY2(Opt::isValidProfileName(ok), qPrintable(ok));
+        for(const QString& bad : QStringList{QString(), u"../x"_s, u"a/b"_s, u".."_s, u"a b"_s, u"x\n"_s, u"\nx"_s, u"x\r"_s, u"a\tb"_s, u"é"_s, u"a.b"_s, u"x\u202e"_s, u"x\u0000y"_s, QString(65, u'x'), u"-p"_s, u"--file-dialog"_s, u"-style"_s})
+            QVERIFY2(!Opt::isValidProfileName(bad), qPrintable(bad.toHtmlEscaped()));
+        QVERIFY(Opt::isValidProfileName(u"a-p"_s) && Opt::isValidProfileName(u"_-"_s));   // a dash inside is fine; at the start the value would look like an option
+    }
+    void activatingRecordsTheProfileOfTheAppAndThePageShowsIt() {
+        Sandbox sb;
+        QVERIFY(open(envWithProfile(sb, u"visual-preview"_s)));
+        QCOMPARE(find<QWidget>(u"portalStatusProfile"_s)->isVisibleTo(dialog_), false);   // nothing to say while it is off
+        QVERIFY(!clickToggle().seen);
+        QCOMPARE(Opt::status(sb.dirs).profile, u"visual-preview"_s);
+        QCOMPARE(Opt::recordedProfile(sb.dirs), u"visual-preview"_s);
+        QCOMPARE(recordOf(sb).value(u"profile"_s).toString(), u"visual-preview"_s);
+        QVERIFY(find<QWidget>(u"portalStatusProfile"_s)->isVisibleTo(dialog_));
+        QCOMPARE(labelText(u"portalStatusProfile"_s), u"visual-preview"_s);
+        QVERIFY(!find<QPushButton>(u"portalUseProfile"_s)->isVisibleTo(dialog_));   // already this one
+        QVERIFY(!clickToggle().seen);   // Desativar: the record (and with it the profile) is gone
+        QCOMPARE(Opt::recordedProfile(sb.dirs), QString());
+        QVERIFY(!QFileInfo::exists(sb.dirs.stateDir + u"/state.json"_s));
+        closeDialog();
+        QVERIFY(open(envWithProfile(sb, u"other-one"_s)));   // activating again from ANOTHER profile records that one
+        QVERIFY(!clickToggle().seen);
+        QCOMPARE(Opt::recordedProfile(sb.dirs), u"other-one"_s);
+    }
+    // THE user's real case: the option was turned on by a build that recorded no profile. The page offers the profile of this app; one click writes it
+    // into the record ONLY: portals.conf, its backup and every hash stay byte for byte, no restart, and Desativar still restores everything.
+    void anOptInMadeBeforeTheProfileExistedGetsItWithoutRedoingPortalsConf_data() {
+        QTest::addColumn<bool>("userConfExisted");
+        QTest::newRow("portals.conf created by us") << false;
+        QTest::newRow("portals.conf the user already had") << true;
+    }
+    void anOptInMadeBeforeTheProfileExistedGetsItWithoutRedoingPortalsConf() {
+        QFETCH(bool, userConfExisted);
+        Sandbox sb;
+        const QByteArray original = "# my portals\n[preferred]\ndefault=gnome;gtk\n";
+        if(userConfExisted) QVERIFY(writeFile(sb.userConf(), original, QFile::ReadOwner | QFile::WriteOwner));
+        const auto beforeAll = snapshot(sb.tmp.path());
+        QCOMPARE(Opt::enable(sb.dirs).outcome, Opt::Outcome::Done);   // what the previous version did: no profile
+        QVERIFY(!recordOf(sb).contains(u"profile"_s));
+        QCOMPARE(Opt::recordedProfile(sb.dirs), QString());
+        const auto enabled = snapshot(sb.tmp.path());
+        const QJsonObject recordBefore = recordOf(sb);
+        QVERIFY(open(envWithProfile(sb, u"visual-preview"_s)));
+        QCOMPARE(labelText(u"portalStatusState"_s), u"ativado"_s);
+        QCOMPARE(labelText(u"portalStatusProfile"_s), u"default"_s);   // no profile recorded = the default one, as before
+        auto* use = find<QPushButton>(u"portalUseProfile"_s);
+        QVERIFY(use && use->isVisibleTo(dialog_) && use->isEnabled());
+        QCOMPARE(use->text(), u"Usar o perfil atual (visual-preview)"_s);
+        QVERIFY(!find<QWidget>(u"portalRestartBox"_s)->isVisibleTo(dialog_));
+        const BoxSeen seen = withBox([use] { QTest::mouseClick(use, Qt::LeftButton); });
+        QVERIFY2(!seen.seen, qPrintable(seen.text));
+        // the page
+        QCOMPARE(labelText(u"portalStatusProfile"_s), u"visual-preview"_s);
+        QVERIFY(!use->isVisibleTo(dialog_));
+        QVERIFY(find<QWidget>(u"portalProfileNote"_s)->isVisibleTo(dialog_));
+        QVERIFY2(labelText(u"portalProfileNote"_s).contains(u"visual-preview"_s), qPrintable(labelText(u"portalProfileNote"_s)));
+        QVERIFY(!find<QWidget>(u"portalRestartBox"_s)->isVisibleTo(dialog_));   // nothing to restart: the backend reads the record at every request
+        // the files: ONLY the record changed; portals.conf (bytes AND mode) and the backup are the very same ones
+        const auto after = snapshot(sb.tmp.path());
+        QStringList changed = fileDifference(enabled, after);
+        QCOMPARE(changed, QStringList{u"r/state/explorerqt/portal-optin/state.json"_s});
+        QCOMPARE(after.value(u"r/cfg/xdg-desktop-portal/portals.conf"_s), enabled.value(u"r/cfg/xdg-desktop-portal/portals.conf"_s));
+        if(userConfExisted) QCOMPARE(after.value(u"r/state/explorerqt/portal-optin/original-portals.conf"_s), enabled.value(u"r/state/explorerqt/portal-optin/original-portals.conf"_s));
+        QJsonObject recordAfter = recordOf(sb);
+        QCOMPARE(recordAfter.value(u"profile"_s).toString(), u"visual-preview"_s);
+        recordAfter.remove(u"profile"_s);
+        for(const QString& k : {u"when"_s}) { recordAfter.remove(k); }
+        QJsonObject was = recordBefore;
+        was.remove(u"when"_s);
+        QCOMPARE(recordAfter, was);   // every other field (target, shas, existedBefore, createdDir, perms) untouched: no hash is broken
+        // still "Enabled" for the module, the backend reads the profile, a second click is a no-op and Desativar undoes the ORIGINAL change
+        QCOMPARE(Opt::status(sb.dirs).mode, Opt::Mode::Enabled);
+        QCOMPARE(Opt::recordedProfile(sb.dirs), u"visual-preview"_s);
+        QCOMPARE(Opt::setProfile(sb.dirs, u"visual-preview"_s).outcome, Opt::Outcome::NoChange);
+        QVERIFY(!clickToggle().seen);
+        QCOMPARE(Opt::status(sb.dirs).mode, Opt::Mode::Disabled);
+        QCOMPARE(filesOf(snapshot(sb.tmp.path())), filesOf(beforeAll));
+        if(userConfExisted) QCOMPARE(readFile(sb.userConf()), original);
+    }
+    void theUseProfileButtonOnlyAppearsWhenThereIsSomethingToChange() {
+        Sandbox sb;
+        QVERIFY(open(envWithProfile(sb, u"visual-preview"_s)));
+        QVERIFY(!find<QPushButton>(u"portalUseProfile"_s)->isVisibleTo(dialog_));   // off
+        QVERIFY(!clickToggle().seen);
+        QVERIFY(!find<QPushButton>(u"portalUseProfile"_s)->isVisibleTo(dialog_));   // on, same profile
+        closeDialog();
+        QVERIFY(open(envWithProfile(sb, u"default"_s)));                             // another app profile than the recorded one: offered
+        QVERIFY(find<QPushButton>(u"portalUseProfile"_s)->isVisibleTo(dialog_));
+        QCOMPARE(find<QPushButton>(u"portalUseProfile"_s)->text(), u"Usar o perfil atual (default)"_s);
+        QVERIFY(find<QPushButton>(u"portalUseProfile"_s)->focusPolicy() != Qt::NoFocus);
+        QVERIFY(find<QPushButton>(u"portalUseProfile"_s)->accessibleDescription().size() > 10);
+    }
+    void aHostileProfileIsNeverRecordedNorReturnedByTheBackendSide() {
+        Sandbox sb;
+        for(const QString& bad : QStringList{u"../x"_s, u"a b"_s, u"x\n"_s, u"--file-dialog/x"_s, QString(65, u'a'), u"é"_s}) {
+            QCOMPARE(Opt::enable(sb.dirs, bad).outcome, Opt::Outcome::Done);   // activating still works: the profile is simply not recorded
+            QVERIFY2(!recordOf(sb).contains(u"profile"_s), qPrintable(bad.toHtmlEscaped()));
+            QCOMPARE(Opt::recordedProfile(sb.dirs), QString());
+            QCOMPARE(Opt::setProfile(sb.dirs, bad).code, u"invalid-profile"_s);
+            QCOMPARE(Opt::disable(sb.dirs).outcome, Opt::Outcome::Done);
+        }
+        // a record written by hand (or by a hostile program) with an unsafe name: valid for everything else, ignored for the profile
+        QCOMPARE(Opt::enable(sb.dirs, u"ok-name"_s).outcome, Opt::Outcome::Done);
+        const QByteArray good = readFile(sb.dirs.stateDir + u"/state.json"_s);
+        for(const QString& bad : QStringList{u"../x"_s, u"a b"_s, u"x\n"_s, u"x\ny"_s, u"a/b"_s, QString(65, u'a'), u""_s}) {
+            QJsonObject o = QJsonDocument::fromJson(good).object();
+            o.insert(u"profile"_s, bad);
+            QVERIFY(writeFile(sb.dirs.stateDir + u"/state.json"_s, QJsonDocument(o).toJson(), QFile::ReadOwner | QFile::WriteOwner));
+            QCOMPARE(Opt::recordedProfile(sb.dirs), QString());
+            QCOMPARE(Opt::status(sb.dirs).mode, Opt::Mode::Enabled);   // the rest of the record is still good
+            QCOMPARE(Opt::status(sb.dirs).profile, QString());
+        }
+        QJsonObject notAString = QJsonDocument::fromJson(good).object();
+        notAString.insert(u"profile"_s, QJsonArray{u"a"_s});
+        QVERIFY(writeFile(sb.dirs.stateDir + u"/state.json"_s, QJsonDocument(notAString).toJson(), QFile::ReadOwner | QFile::WriteOwner));
+        QCOMPARE(Opt::recordedProfile(sb.dirs), QString());
+        // a FIFO where the record should be must never block the backend (it reads this at every request)
+        QVERIFY(QFile::remove(sb.dirs.stateDir + u"/state.json"_s));
+        QCOMPARE(::mkfifo(QFile::encodeName(sb.dirs.stateDir + u"/state.json"_s).constData(), 0600), 0);
+        QElapsedTimer t; t.start();
+        QCOMPARE(Opt::recordedProfile(sb.dirs), QString());
+        QVERIFY2(t.elapsed() < 1000, qPrintable(QString::number(t.elapsed())));
+        QVERIFY(QFile::remove(sb.dirs.stateDir + u"/state.json"_s));
+        QCOMPARE(Opt::recordedProfile(sb.dirs), QString());   // nothing at all
+    }
+    void settingTheProfileNeedsALiveRecordAndNeverTouchesAnythingElse() {
+        Sandbox sb;
+        const auto before = snapshot(sb.tmp.path());
+        QCOMPARE(Opt::setProfile(sb.dirs, u"visual-preview"_s).code, u"no-record"_s);
+        QCOMPARE(filesOf(snapshot(sb.tmp.path())), filesOf(before));   // no file is left behind
+        QCOMPARE(Opt::enable(sb.dirs).outcome, Opt::Outcome::Done);
+        QVERIFY(QFile::remove(sb.userConf()));       // the file is gone: the record is stale, nothing of ours is active
+        QCOMPARE(Opt::setProfile(sb.dirs, u"visual-preview"_s).code, u"not-enabled"_s);
+        QCOMPARE(Opt::recordedProfile(sb.dirs), QString());
+        QVERIFY(writeFile(sb.dirs.stateDir + u"/state.json"_s, "not json", QFile::ReadOwner | QFile::WriteOwner));
+        QCOMPARE(Opt::setProfile(sb.dirs, u"visual-preview"_s).code, u"state-corrupt"_s);
+        QCOMPARE(readFile(sb.dirs.stateDir + u"/state.json"_s), QByteArray("not json"));
     }
 
     // ---- (e) refusals and errors: an ExplorerMessageBox in plain text, nothing changed

@@ -10,6 +10,9 @@
 //    polkit (pkexec) for the system password window and run ONLY system binaries with fixed arguments (explorerportalelevate.h: why it is safe);
 //    it asks first (confirmation box listing the two files and saying they are for every user of the machine), one action at a time,
 //    asynchronous, never waited for (closing the page lets a running request go), and reads the state again by itself afterwards;
+//  * the dialog the other apps get must look like THIS app's (icons, light/dark, language): "Ativar" records the name of the current profile in the
+//    module's record (ExplorerPortalOptIn::enable) and the backend passes it to the dialog; a record made before that existed gets it with the button
+//    "Usar o perfil atual (NOME)" (ExplorerPortalOptIn::setProfile: only the record changes, never the portals.conf);
 //  * the program never restarts the portal: after an enable/disable it shows `systemctl --user restart xdg-desktop-portal` and a button that copies it;
 //  * a refusal or error of the module is an ExplorerMessageBox with PlainText and file names through explorerSafeText.
 #include "explorerportalelevate.h"
@@ -31,6 +34,8 @@ public:
     struct Environment {
         ExplorerPortalOptIn::Dirs dirs;
         QString appDir;
+        // Profile of THIS app (the dialog of the other apps reads its settings.conf). Empty = the running Application's profile, else "default".
+        QString profile;
         // Tests only (EXPLORER_TEST_HOOKS builds; ignored otherwise, nothing reads the environment): the program that stands in for pkexec and the
         // directory of the dpkg lists. Empty = /usr/bin/pkexec and /var/lib/dpkg/info.
         QString elevator;
@@ -59,6 +64,8 @@ protected:
 
 private:
     void toggle();
+    void useCurrentProfile();
+    static QString currentProfile();
     void installClicked();
     void removeClicked();
     void cancelClicked();
@@ -83,6 +90,10 @@ private:
     QLabel* backendValue_ = nullptr;
     QLabel* stateValue_ = nullptr;
     QLabel* confValue_ = nullptr;
+    QLabel* profileLabel_ = nullptr;
+    QLabel* profileValue_ = nullptr;
+    QLabel* profileNote_ = nullptr;
+    QPushButton* profileButton_ = nullptr;
     QLabel* sourceNote_ = nullptr;
     QWidget* filesBox_ = nullptr;
     QLabel* filesText_ = nullptr;

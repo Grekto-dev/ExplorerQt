@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorerportalpage.h"
 
+#include "application.h"
 #include "explorerportalelevate.h"
 #include "explorermessagebox.h"
 #include "explorersafetext.h"
@@ -65,7 +66,18 @@ void ExplorerPortalPage::setEnvironmentForTesting(const Environment* environment
 
 ExplorerPortalPage::Environment ExplorerPortalPage::currentEnvironment() {
     if(g_environment) return *g_environment;
-    return {ExplorerPortalOptIn::Dirs::fromEnvironment(), QCoreApplication::applicationDirPath()};
+    return {ExplorerPortalOptIn::Dirs::fromEnvironment(), QCoreApplication::applicationDirPath(), QString(), QString(), QString()};
+}
+
+// The profile of this app: an injected one (tests), else the running Application's, else "default" (the app's own fallback).
+QString ExplorerPortalPage::currentProfile() {
+    const QString injected = currentEnvironment().profile;
+    if(!injected.isEmpty()) return injected;
+    if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) {
+        const QString name = app->profileName();
+        if(!name.isEmpty()) return name;
+    }
+    return QStringLiteral("default");
 }
 
 ExplorerPortalPage::SystemFilesCommand ExplorerPortalPage::systemFilesCommand(const QString& appDir) {
@@ -124,11 +136,15 @@ ExplorerPortalPage::ExplorerPortalPage(QWidget* parent) : QScrollArea(parent) {
     auto* confLabel = new QLabel(tr("Arquivo que será alterado:"), group);
     confValue_ = makeLabel(QString(), group, "portalStatusConf", true);
     confValue_->setTextInteractionFlags(Qt::TextSelectableByMouse);
-    for(auto* l : {filesLabel, backendLabel, stateLabel, confLabel}) l->setWordWrap(true);
+    profileLabel_ = new QLabel(tr("Perfil usado pelo diálogo:"), group);
+    profileValue_ = makeLabel(QString(), group, "portalStatusProfile", true);
+    profileValue_->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    for(auto* l : {filesLabel, backendLabel, stateLabel, confLabel, profileLabel_}) l->setWordWrap(true);
     form->addRow(filesLabel, filesValue_);
     form->addRow(backendLabel, backendValue_);
     form->addRow(stateLabel, stateValue_);
     form->addRow(confLabel, confValue_);
+    form->addRow(profileLabel_, profileValue_);
     form->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
     groupLayout->addLayout(form);
     sourceNote_ = makeLabel(tr("O arquivo do sistema que serviu de base mudou desde que você ativou. Para copiar a versão nova, desative e ative de novo."), group, "portalSourceNote");
@@ -137,12 +153,20 @@ ExplorerPortalPage::ExplorerPortalPage(QWidget* parent) : QScrollArea(parent) {
 
     toggleButton_ = new QPushButton(tr("Ativar"), group);
     toggleButton_->setObjectName(QStringLiteral("portalToggle"));
+    profileButton_ = new QPushButton(QString(), group);
+    profileButton_->setObjectName(QStringLiteral("portalUseProfile"));
+    profileButton_->hide();
     auto* buttonRow = new QHBoxLayout();
     buttonRow->addWidget(toggleButton_);
+    buttonRow->addWidget(profileButton_);
     buttonRow->addStretch(1);
     groupLayout->addLayout(buttonRow);
+    profileNote_ = makeLabel(QString(), group, "portalProfileNote");
+    profileNote_->hide();
+    groupLayout->addWidget(profileNote_);
     layout->addWidget(group);
     connect(toggleButton_, &QPushButton::clicked, this, &ExplorerPortalPage::toggle);
+    connect(profileButton_, &QPushButton::clicked, this, &ExplorerPortalPage::useCurrentProfile);
 
     // ---- the two system files: install / remove them through polkit (system password window), or the exact command for a terminal
     auto* files = new QGroupBox(tr("Arquivos do sistema"), body);
@@ -220,7 +244,8 @@ ExplorerPortalPage::ExplorerPortalPage(QWidget* parent) : QScrollArea(parent) {
     layout->addStretch(1);
     setWidget(body);
 
-    setTabOrder(toggleButton_, installButton_);
+    setTabOrder(toggleButton_, profileButton_);
+    setTabOrder(profileButton_, installButton_);
     setTabOrder(installButton_, removeButton_);
     setTabOrder(removeButton_, cancelButton_);
     setTabOrder(cancelButton_, filesCopy_);
@@ -255,6 +280,17 @@ void ExplorerPortalPage::updateStatus(const ExplorerPortalOptIn::Status& st) {
     confValue_->setText(conf);
     confValue_->setToolTip(conf);
     sourceNote_->setVisible(st.baseSourceChanged);
+
+    // The profile the other apps' dialog reads. A record made before the profile was recorded has none: that is the default profile.
+    const QString recorded = st.profile.isEmpty() ? QStringLiteral("default") : st.profile;
+    const QString mine = currentProfile();
+    profileLabel_->setVisible(enabledNow_);
+    profileValue_->setVisible(enabledNow_);
+    profileValue_->setText(explorerSafeText(recorded));
+    const bool canUpdate = enabledNow_ && recorded != mine && ExplorerPortalOptIn::isValidProfileName(mine);
+    profileButton_->setText(tr("Usar o perfil atual (%1)").arg(explorerSafeText(mine)));
+    profileButton_->setAccessibleDescription(tr("Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda"));
+    profileButton_->setVisible(canUpdate);
 
     toggleButton_->setText(enabledNow_ ? tr("Desativar") : tr("Ativar"));
     toggleButton_->setEnabled(enabledNow_ || st.health.ok());
@@ -382,7 +418,9 @@ void ExplorerPortalPage::applyBusy() {
         installButton_->setEnabled(false);
         removeButton_->setEnabled(false);
         toggleButton_->setEnabled(false);
+        profileButton_->setEnabled(false);
     } else {
+        profileButton_->setEnabled(true);
         installButton_->setEnabled(true);
         removeButton_->setEnabled(true);
         toggleButton_->setEnabled(enabledNow_ || status_.health.ok());
@@ -558,13 +596,28 @@ void ExplorerPortalPage::copyText(const QString& text, QLabel* feedback) {
 void ExplorerPortalPage::toggle() {
     const bool enabling = !enabledNow_;
     const ExplorerPortalOptIn::Dirs dirs = currentEnvironment().dirs;
-    const ExplorerPortalOptIn::Result result = enabling ? ExplorerPortalOptIn::enable(dirs) : ExplorerPortalOptIn::disable(dirs);
+    const ExplorerPortalOptIn::Result result = enabling ? ExplorerPortalOptIn::enable(dirs, currentProfile()) : ExplorerPortalOptIn::disable(dirs);
+    profileNote_->hide();
     refresh();
     showResult(result, enabling);
     if(result.outcome == ExplorerPortalOptIn::Outcome::Done && result.restartNeeded) {
         restartBox_->show();
         restartCopied_->hide();
     }
+}
+
+// A record made before the profile existed (or by another profile): only the record is rewritten, portals.conf and the backup stay.
+void ExplorerPortalPage::useCurrentProfile() {
+    const QString mine = currentProfile();
+    const ExplorerPortalOptIn::Result result = ExplorerPortalOptIn::setProfile(currentEnvironment().dirs, mine);
+    refresh();
+    if(result.outcome == ExplorerPortalOptIn::Outcome::Done) {
+        profileNote_->setText(tr("O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.").arg(explorerSafeText(mine)));
+        profileNote_->show();
+        return;
+    }
+    profileNote_->hide();
+    showResult(result, true);
 }
 
 void ExplorerPortalPage::showResult(const ExplorerPortalOptIn::Result& r, bool enabling) {
