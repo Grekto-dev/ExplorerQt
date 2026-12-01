@@ -287,12 +287,12 @@ void ExplorerPortalPage::updateStatus(const ExplorerPortalOptIn::Status& st) {
             text += QLatin1Char(' ') + tr("O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.");
         } else if(plan.problem == QLatin1String("script-not-found")) {
             text += QLatin1Char(' ') + tr("Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix <pasta de instalação>).");
+        } else if(plan.problem == QLatin1String("prefix-refused")) {
+            text += QLatin1Char(' ') + tr("O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.");
         } else if(plan.problem == QLatin1String("backend-missing")) {
             text += QLatin1Char(' ') + tr("Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.");
         } else if(plan.problem == QLatin1String("foreign")) {
             text += QLatin1Char(' ') + tr("Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.");
-        } else if(plan.problem != QLatin1String("nothing-to-do")) {
-            text += QLatin1Char(' ') + tr("Os modelos dos arquivos que acompanham o programa não estão utilizáveis; reinstale o ExplorerQt.");
         }
         if(showCommand) {
             text += QLatin1Char(' ') + tr("Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.");
@@ -331,16 +331,17 @@ ExplorerPortalPage::InstallPlan ExplorerPortalPage::installPlan() const {
     using ExplorerPortalElevate::FileState;
     if(!QFileInfo(elevatorProgram()).isExecutable()) { plan.problem = QStringLiteral("no-pkexec"); return plan; }
     if(!setup_.problem.isEmpty()) { plan.problem = setup_.problem; return plan; }
+    if(!ExplorerPortalElevate::prefixIsValid(setup_.prefix)) { plan.problem = QStringLiteral("prefix-refused"); return plan; }
     if(!QFileInfo(setup_.prefix + QStringLiteral("/libexec/explorerqt-portal")).isExecutable()) { plan.problem = QStringLiteral("backend-missing"); return plan; }
     for(const FileState* f : {&portalFile_, &serviceFile_}) {
         if(f->kind == FileState::Foreign || f->kind == FileState::Symlink) { plan.problem = QStringLiteral("foreign"); return plan; }
     }
-    plan.content = ExplorerPortalElevate::render(setup_.prefix + QStringLiteral("/share/explorerqt/portal"), setup_.prefix);
-    if(!plan.content.ok) { plan.problem = plan.content.problem; return plan; }
+    plan.prefix = setup_.prefix;
+    // what root would write (it generates both files itself from templates of its own; nothing of the user's copy is read or sent)
     const auto needs = [](const FileState& f, const QByteArray& wanted) {
         return f.kind == FileState::Absent || (f.kind == FileState::Ours && f.content != wanted);
     };
-    if(!needs(portalFile_, plan.content.portal) && !needs(serviceFile_, plan.content.service)) { plan.problem = QStringLiteral("nothing-to-do"); return plan; }
+    if(!needs(portalFile_, ExplorerPortalElevate::expectedPortal()) && !needs(serviceFile_, ExplorerPortalElevate::expectedService(plan.prefix))) { plan.problem = QStringLiteral("nothing-to-do"); return plan; }
     plan.possible = true;
     return plan;
 }
@@ -400,26 +401,35 @@ void ExplorerPortalPage::installClicked() {
     const auto done = [this] { busy_ = false; refresh(); };
     // the state may have changed since the page was drawn (somebody ran the terminal command): look again BEFORE asking anything
     refresh();
-    const InstallPlan plan = installPlan();
+    InstallPlan plan = installPlan();
     if(!plan.possible) {
         setActionResult(plan.problem == QLatin1String("nothing-to-do") ? tr("Os arquivos do sistema já estão instalados. Nada a fazer.")
                                                                         : tr("Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado."), true);
         done();
         return;
     }
+    const QString prefix = explorerSafeText(plan.prefix);
     const QString info = tr("Arquivos que serão gravados:") + QLatin1Char('\n') + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kPortalDest)) + QLatin1Char('\n')
                          + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kServiceDest)) + QLatin1String("\n\n")
-                         + tr("O arquivo .service aponta para %1/libexec/explorerqt-portal.").arg(explorerSafeText(plan.content.prefix));
-    const bool yes = confirm(tr("O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar um comando fixo do sistema (/usr/bin/sh) que só confere o conteúdo e copia esses dois arquivos."),
+                         + tr("Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.").arg(prefix);
+    const bool yes = confirm(tr("O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: instalar arquivos do portal\". O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt."),
                              info, tr("Instalar"));
     if(!yes) {
         setActionResult(tr("Cancelado: nada foi alterado."), false);
         done();
         return;
     }
+    // the box may have been open for a long time: read the files again and ask only if the plan still holds
+    refresh();
+    plan = installPlan();
+    if(!plan.possible) {
+        setActionResult(tr("Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado."), true);
+        done();
+        return;
+    }
     setActionResult(tr("Instalando os arquivos do sistema... digite a senha na janela do sistema."), false);
     QString error;
-    if(!job_->startInstall(elevatorProgram(), plan.content, &error)) {
+    if(!job_->startInstall(elevatorProgram(), plan.prefix, &error)) {
         setActionResult(tr("Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.").arg(explorerSafeText(error)), true);
         done();
         return;
@@ -452,10 +462,17 @@ void ExplorerPortalPage::removeClicked() {
     }
     const QString info = tr("Arquivos que serão removidos:") + QLatin1Char('\n') + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kPortalDest)) + QLatin1Char('\n')
                          + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kServiceDest));
-    const bool yes = confirm(tr("O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando fixo do sistema /usr/bin/rm. A opção em si (portals.conf do usuário) não muda."),
+    const bool yes = confirm(tr("O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: remover arquivos do portal\". O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda."),
                              info, tr("Remover"));
     if(!yes) {
         setActionResult(tr("Cancelado: nada foi alterado."), false);
+        done();
+        return;
+    }
+    // the box may have been open for a long time: read the files again and ask only if they are still ours
+    refresh();
+    if(!removePossible() || enabledNow_) {
+        setActionResult(tr("Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado."), false);
         done();
         return;
     }
@@ -471,6 +488,8 @@ void ExplorerPortalPage::removeClicked() {
 }
 
 void ExplorerPortalPage::cancelClicked() {
+    // true: pkexec was told to stop and the result follows when it ends; false: it cannot be stopped from here and the job is let go (the result
+    // says so). Either way the page never waits for the process.
     if(job_->running()) job_->cancel();
 }
 
@@ -506,8 +525,12 @@ void ExplorerPortalPage::onJobFinished(ExplorerPortalElevate::Kind kind, Explore
         text = tr("Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.");
         offer = true;
         break;
-    case Result::ContentRefused:
-        text = tr("Falhou: o conteúdo dos arquivos mudou antes de ser gravado; por segurança o administrador não gravou nada.");
+    case Result::Refused:
+        text = kind == Kind::Install ? tr("Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).")
+                                     : tr("Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.");
+        break;
+    case Result::StillRunning:
+        text = tr("O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.");
         break;
     case Result::Interrupted:
         text = tr("Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.");

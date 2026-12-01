@@ -8,7 +8,8 @@
 //  * the program NEVER runs sudo and never writes under /usr by itself. When the two system files are missing it offers two things: the exact
 //    command of scripts/portal-system-files.sh (copy it, run it in a terminal) and the buttons "Instalar/Remover arquivos do sistema", which ask
 //    polkit (pkexec) for the system password window and run ONLY system binaries with fixed arguments (explorerportalelevate.h: why it is safe);
-//    it asks first (confirmation box listing the two files), one action at a time, asynchronous, and reads the state again by itself afterwards;
+//    it asks first (confirmation box listing the two files and saying they are for every user of the machine), one action at a time,
+//    asynchronous, never waited for (closing the page lets a running request go), and reads the state again by itself afterwards;
 //  * the program never restarts the portal: after an enable/disable it shows `systemctl --user restart xdg-desktop-portal` and a button that copies it;
 //  * a refusal or error of the module is an ExplorerMessageBox with PlainText and file names through explorerSafeText.
 #include "explorerportalelevate.h"
@@ -65,7 +66,7 @@ private:
     struct InstallPlan {
         bool possible = false;
         QString problem;   // stable code when !possible
-        ExplorerPortalElevate::Rendered content;
+        QString prefix;    // the prefix root will be given (validated)
     };
     InstallPlan installPlan() const;
     bool removePossible(QString* problem = nullptr) const;

@@ -85,6 +85,15 @@ if found:
 PY
 done
 ((pyres)) && bad "host paths embedded in an ELF (see above)" || ok "no host/worktree path embedded in libexec/explorerqt, libexec/explorerqt-portal and libfm-qt6 (check-private-libfm-runtime)"
+# no test hooks in a distributed binary (EXPLORER_TEST_HOOKS is OFF in a Release build): their switches could change the program that is elevated
+# with a password, the portal's /etc and /usr/share roots or the answers of the file dialog. The names below exist only in a hooks build.
+hooks_found=""
+for hb in "$ex/opt/explorerqt/libexec/explorerqt" "$ex/opt/explorerqt/libexec/explorerqt-portal"; do
+    for hs in EXPLORERQT_PORTAL_SYSROOT EXPLORERQT_FD_TEST_SCRIPT EXPLORER_TEST_HOOKS setEnvironmentForTesting setSignalFunctionForTesting setMaxWaitForTesting setEscalationForTesting; do
+        ! grep -aq -- "$hs" "$hb" || hooks_found+=" ${hb##*/}:$hs"
+    done
+done
+[[ -z "$hooks_found" ]] && ok "no test hook (EXPLORER_TEST_HOOKS) in libexec/explorerqt and libexec/explorerqt-portal" || bad "test hooks compiled into a distributed binary:$hooks_found"
 # RPATH relative only
 rp_bad=0
 while IFS= read -r -d '' f; do
