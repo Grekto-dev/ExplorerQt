@@ -525,6 +525,29 @@ private Q_SLOTS:
         // the same copy reached through `current` itself
         QCOMPARE(ExplorerPortalPage::systemFilesCommand(t.path() + u"/opt/explorerqt/current/libexec"_s).prefix, c.prefix);
     }
+    void aRootlessCopyFromTheDebShowsTheCommandWithTheStableCurrentPath() {
+        // what `install-stable.sh --from-deb` leaves: <dest>/<version>-<sha>/{libexec/explorerqt, share/explorerqt/portal/*} + the `current` link;
+        // the program runs from the version folder (applicationDirPath resolves the link), the command must name the stable `current` path
+        Sandbox sb({}, /*systemFiles=*/false, /*script=*/false);
+        QTemporaryDir t{QDir::tempPath() + u"/pp-XXXXXX"_s};
+        const QString dest = t.path() + u"/opt/explorerqt"_s;
+        const QString version = dest + u"/0.2.0-abc"_s;
+        QVERIFY(writeFile(version + u"/libexec/explorerqt"_s, "#!/bin/sh\n", QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+        QVERIFY(writeFile(version + u"/libexec/explorerqt-portal"_s, "#!/bin/sh\n", QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+        QVERIFY(writeFile(version + u"/share/explorerqt/portal/portal-system-files.sh"_s, "#!/bin/sh\n", QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+        QVERIFY(writeFile(version + u"/share/explorerqt/portal/explorerqt.portal"_s, "[portal]\n"));
+        QVERIFY(writeFile(version + u"/share/explorerqt/portal/org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s, "[D-BUS Service]\n"));
+        QVERIFY(QFile::link(u"0.2.0-abc"_s, dest + u"/current"_s));   // relative, like the installer's link
+        auto* d = open({sb.dirs, version + u"/libexec"_s});
+        QVERIFY(d);
+        const QString stable = dest + u"/current"_s;
+        QVERIFY(find<QWidget>(u"portalFilesBox"_s)->isVisibleTo(d));
+        QCOMPARE(labelText(u"portalFilesCommand"_s), stable + u"/share/explorerqt/portal/portal-system-files.sh install --prefix "_s + stable);
+        QVERIFY(!labelText(u"portalFilesCommand"_s).contains(u"0.2.0-abc"_s));
+        auto* copy = find<QPushButton>(u"portalFilesCopy"_s);
+        QVERIFY(copy && copy->isVisibleTo(d));
+        closeDialog();
+    }
     void noScriptOrAPrefixTheScriptRefusesShowNoCommand() {
         {   // no script next to the program (a development build): an honest text, no invented command, no copy button
             Sandbox sb({}, false, /*script=*/false);
