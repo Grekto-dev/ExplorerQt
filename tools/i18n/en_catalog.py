@@ -1540,12 +1540,16 @@ add("PCManFM::ExplorerDnd", [
      "You can't move or copy the folder \"%1\" into itself or into one of its subfolders."),
 ])
 
-# w29: Preferences > Idioma / Language (docs/fidelity/i18n-l7.md). The AI-translation notice is an English source (no entry here; pt_BR translates it).
+# w29: Preferences > Idioma (docs/fidelity/i18n-l7.md).
 add("PCManFM::PreferencesDialog", [
     ("A variável de ambiente EXPLORERQT_LANG está definida (%1) e vale mais que esta escolha nesta sessão.",
      "The EXPLORERQT_LANG environment variable is set (%1) and takes precedence over this choice in this session."),
     ("A mudança vale na próxima abertura.", "The change takes effect the next time the app opens."),
     ("Reiniciar agora", "Restart now"),
+    # w31: the page and its list entry are in the language in use (they were bilingual literals)
+    ("Idioma", "Language"),
+    ("Idioma:", "Language:"),
+    ("Seguir o sistema", "Follow system"),
 ])
 
 # w31 FD-6: Abrir/Salvar dialog (ExplorerFileDialog), Preferences > Outros aplicativos (portal opt-in). Windows 11 en-US wording where it exists

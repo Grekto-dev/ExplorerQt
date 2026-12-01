@@ -492,7 +492,7 @@ private Q_SLOTS:
         QVERIFY(list);
         QStringList items;
         for(int i = 0; i < list->count(); ++i) items << list->item(i)->text();
-        const int lang = items.indexOf(u"Idioma / Language"_s);
+        const int lang = items.indexOf(u"Idioma"_s);
         QVERIFY2(lang >= 0 && lang + 1 < items.size(), qPrintable(items.join(u'|')));
         QCOMPARE(items.at(lang + 1), u"Outros aplicativos"_s);
         d->selectPage(u"portal"_s);

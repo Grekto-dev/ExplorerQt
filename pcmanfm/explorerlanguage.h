@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Interface language: the choice (Preferences > Idioma / Language, [UI] Language=en|system|<code>, EXPLORERQT_LANG), the catalogues
+// Interface language: the choice (Preferences > Idioma, [UI] Language=en|system|<code>, EXPLORERQT_LANG), the catalogues
 // installed and the names shown in the combo. docs/fidelity/i18n-l7.md has the decisions.
 #ifndef PCMANFM_EXPLORERLANGUAGE_H
 #define PCMANFM_EXPLORERLANGUAGE_H

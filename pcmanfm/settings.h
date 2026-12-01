@@ -1114,7 +1114,7 @@ public:
         themePreference_ = pref;
     }
 
-    // [UI] Language: "en" (default, also for a profile without the key), "system" or a catalogue code (Preferências > Idioma / Language).
+    // [UI] Language: "en" (default, also for a profile without the key), "system" or a catalogue code (Preferências > Idioma).
     // Read at start-up by Application::init(); the EXPLORERQT_LANG environment variable wins over it.
     QString language() const {
         return language_;

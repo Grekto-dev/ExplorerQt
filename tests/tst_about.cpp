@@ -328,6 +328,25 @@ private Q_SLOTS:
         });
     }
 
+    // The page says nothing about the translations having been made by an AI model: that is in the public documents, not in the interface.
+    void theAboutPageHasNoTranslationNotice() {
+        for(const bool english : {false, true}) {
+            QTranslator translator;
+            if(english) {
+                QVERIFY(translator.load(u"pcmanfm-qt_en"_s, QStringLiteral(EXPLORER_QM_DIR)));
+                QVERIFY(QCoreApplication::installTranslator(&translator));
+            }
+            const auto remove = qScopeGuard([&] { if(english) QCoreApplication::removeTranslator(&translator); });
+            inspectAbout([](ExplorerAboutDialog* d) {
+                for(int i = 0; i < 3; ++i) {
+                    const QString t = plain(d->browser(ExplorerAboutDialog::Page(i)));
+                    for(const char* word : {"AI model", "native speakers", "modelo de IA", "inteligência artificial", "Translations other than", "Traduções"})
+                        QVERIFY2(!t.contains(QLatin1String(word), Qt::CaseInsensitive), word);
+                }
+            });
+        }
+    }
+
     void runtimeIdentities() {
         QCOMPARE(QCoreApplication::applicationName(), u"explorerqt"_s);
         QCOMPARE(QGuiApplication::desktopFileName(), u"explorerqt"_s);
