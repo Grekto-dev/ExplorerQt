@@ -28,7 +28,9 @@
 #include <QScrollArea>
 #include <QStackedWidget>
 #include <QTemporaryDir>
+#include <QTextDocumentFragment>
 #include <QTimer>
+#include <QTranslator>
 #include <QtTest>
 
 #include <signal.h>
@@ -245,6 +247,19 @@ struct Rig {
 // the private directories the app makes for the rendered files (must not outlive an action)
 QStringList workDirs() { return QDir(QDir::tempPath()).entryList({u"explorerqt-portal-*"_s}, QDir::Dirs | QDir::NoDotAndDotDot); }
 
+
+// w31 FD-6b: Portuguese words and accented letters that must not appear in an English session (the page, its boxes and the results of the actions).
+QString portugueseIn(const QString& text) {
+    const QString plain = Qt::mightBeRichText(text) ? QTextDocumentFragment::fromHtml(text).toPlainText() : text;
+    static const QRegularExpression accents(u"[áàâãéêíóôõúç]"_s, QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression words(u"\\b(não|nada|foi|arquivos?|senha|janela|sistema|falhou|concluído|cancelad[oa]|cancelar|remover|instalar|instalando|removendo|ativad[oa]|ativar|"
+                                          u"desativar|estado|acima|abaixo|aplicativos?|diálogo|opção|programa|pasta|caminho|encontr\\w+|você|uma?|dos|das|pelo|pela|para|que|com|"
+                                          u"ligam|ficam|pode|mostra|pede|grava|apaga)\\b"_s, QRegularExpression::CaseInsensitiveOption);
+    const auto a = accents.match(plain);
+    if(a.hasMatch()) return a.captured(0);
+    const auto w = words.match(plain);
+    return w.hasMatch() ? w.captured(0) : QString();
+}
 
 struct BoxSeen {
     bool seen = false;
@@ -1277,6 +1292,210 @@ private Q_SLOTS:
     }
 
     // ---- theme / DPR / font: every state is legible and every text fits (the CTest entries run this at DPR 1/1.5/2 x font 1/1.2/1.5)
+    // ---- w31 FD-6b: with the REAL English catalogues (en, en_GB) the page, its confirmation boxes and the result of every action show no Portuguese ----
+    void theEnglishCataloguesLeaveNoPortugueseOnThePageOrInItsBoxes_data() {
+        QTest::addColumn<QString>("lang");
+        QTest::newRow("en") << u"en"_s;
+        QTest::newRow("en_GB") << u"en_GB"_s;
+    }
+    void theEnglishCataloguesLeaveNoPortugueseOnThePageOrInItsBoxes() {
+        QFETCH(QString, lang);
+        QTranslator translator;
+        QVERIFY(translator.load(QString::fromUtf8(APP_QM_DIR) + u"/pcmanfm-qt_"_s + lang + u".qm"_s));
+        QVERIFY(QCoreApplication::installTranslator(&translator));
+        struct Uninstall { QTranslator* t; ~Uninstall() { QCoreApplication::removeTranslator(t); } } uninstall{&translator};
+        const QString canceled = lang == u"en_GB"_s ? u"Cancelled"_s : u"Canceled"_s;
+        QStringList problems;
+        const auto check = [&](const QString& where, const QString& text) {
+            const QString bad = portugueseIn(text);
+            if(!bad.isEmpty()) problems << where + u": \""_s + bad + u"\" in \""_s + text.left(110) + u"\""_s;
+        };
+        const auto sweep = [&](const QString& where) {   // every text of the page (visible or not): labels, buttons, group titles, tool tips, accessible texts
+            auto* page = dialog_ ? dialog_->findChild<ExplorerPortalPage*>() : nullptr;
+            if(!page) { problems << where + u": no page"_s; return; }
+            for(QWidget* w : page->findChildren<QWidget*>()) {
+                if(auto* l = qobject_cast<QLabel*>(w)) check(where + u" label "_s + w->objectName(), l->text());
+                if(auto* b = qobject_cast<QAbstractButton*>(w)) check(where + u" button "_s + w->objectName(), b->text());
+                if(auto* g = qobject_cast<QGroupBox*>(w)) check(where + u" group"_s, g->title());
+                check(where + u" tooltip "_s + w->objectName(), w->toolTip());
+                check(where + u" accessible name "_s + w->objectName(), w->accessibleName());
+                check(where + u" accessible description "_s + w->objectName(), w->accessibleDescription());
+            }
+            for(const QListWidget* list : dialog_->findChildren<QListWidget*>())
+                for(int i = 0; i < list->count(); ++i) check(where + u" page list"_s, list->item(i)->text());
+        };
+        const auto checkBox = [&](const QString& where, const BoxSeen& s) {
+            QVERIFY2(s.seen, qPrintable(where + u": no box"_s));
+            check(where + u" title"_s, s.title);
+            check(where + u" text"_s, s.text);
+            check(where + u" info"_s, s.info);
+            check(where + u" buttons"_s, s.buttons);
+        };
+        const auto install = [&](Rig&, const QString& answer, const QString& where) {
+            const BoxSeen seen = withButton([&] { QTest::mouseClick(button("portalInstallSystem"), Qt::LeftButton); }, answer);
+            checkBox(where, seen);
+            return seen;
+        };
+
+        {   // nothing installed: the page, the install box, a successful install
+            Rig rig;
+            QVERIFY(open(rig.env()));
+            sweep(u"initial"_s);
+            QCOMPARE(labelText(u"portalStatusFiles"_s), u"not installed"_s);
+            QCOMPARE(button("portalInstallSystem")->text(), u"Install system files"_s);
+            const BoxSeen seen = install(rig, u"Install"_s, u"install box"_s);
+            QVERIFY2(seen.buttons.contains(u"Install|"_s) && seen.buttons.contains(u"Cancel|"_s), qPrintable(seen.buttons));
+            QCOMPARE(seen.defaultButton, u"Cancel"_s);
+            QVERIFY2(seen.text.contains(u"plain text files"_s) && seen.text.contains(u"click Turn on"_s) && seen.text.contains(u"/usr/bin/sh"_s), qPrintable(seen.text));
+            QVERIFY2(seen.info.startsWith(u"Files that will be written:\n"_s) && seen.info.contains(u"The .service file points to "_s), qPrintable(seen.info));
+            const QString result = waitForResult();
+            QVERIFY2(result.startsWith(u"Done: the system files were installed. Nothing was turned on"_s), qPrintable(result));
+            check(u"install result"_s, result);
+            sweep(u"after install"_s);
+            QCOMPARE(labelText(u"portalStatusFiles"_s), u"installed"_s);
+            closeDialog();
+        }
+        {   // the confirmation answered Cancel, and the exit codes of pkexec
+            Rig rig;
+            QVERIFY(open(rig.env()));
+            install(rig, u"Cancel"_s, u"install box (cancel)"_s);
+            QCOMPARE(rig.stub.calls(), 0);
+            QCOMPARE(labelText(u"portalElevateState"_s), canceled + u": nothing was changed."_s);
+            check(u"cancel result"_s, labelText(u"portalElevateState"_s));
+            sweep(u"after cancel"_s);
+            closeDialog();
+        }
+        struct Mode { QString mode, starts; };
+        const QList<Mode> modes = {{u"rc126"_s, canceled + u": the password wasn't entered, or the system didn't authorize it. Nothing was changed."_s},
+                                   {u"rc127"_s, u"Failed: the system didn't open the password window"_s}, {u"rc5"_s, u"Failed (code 5). The status above shows what exists now."_s},
+                                   {u"rc3"_s, u"Failed: the contents of the files changed before they were written"_s},
+                                   {u"rc0"_s, u"Failed: the command finished without an error, but the files don't appear as expected. Check the status above."_s}};
+        for(const Mode& m : modes) {
+            Rig rig(false, m.mode);
+            QVERIFY(open(rig.env()));
+            install(rig, u"Install"_s, m.mode + u" box"_s);
+            const QString result = waitForResult();
+            QVERIFY2(result.startsWith(m.starts), qPrintable(m.mode + u": "_s + result));
+            check(m.mode + u" result"_s, result);
+            sweep(m.mode + u" page"_s);
+            closeDialog();
+        }
+        {   // the request is running, then cancelled by the user
+            Rig rig(false, u"sleep"_s);
+            QVERIFY(open(rig.env()));
+            install(rig, u"Install"_s, u"sleep box"_s);
+            QTRY_COMPARE(rig.stub.calls(), 1);
+            QVERIFY2(labelText(u"portalElevateState"_s).startsWith(u"Installing the system files... enter the password in the system window."_s), qPrintable(labelText(u"portalElevateState"_s)));
+            check(u"running"_s, labelText(u"portalElevateState"_s));
+            sweep(u"running page"_s);
+            QCOMPARE(button("portalElevateCancel")->text(), u"Cancel the request"_s);
+            QTest::mouseClick(button("portalElevateCancel"), Qt::LeftButton);
+            const QString result = waitForResult();
+            QVERIFY2(result.startsWith(canceled + u": the request was stopped. The status above shows what exists now."_s), qPrintable(result));
+            check(u"interrupted"_s, result);
+            closeDialog();
+        }
+        {   // pkexec cannot start
+            Rig rig;
+            const QString broken = rig.sb.tmp.path() + u"/broken"_s;
+            writeFile(broken, "not a program\n", QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+            auto env = rig.env();
+            env.elevator = broken;
+            QVERIFY(open(env));
+            install(rig, u"Install"_s, u"broken box"_s);
+            const QString result = waitForResult();
+            QVERIFY2(result.startsWith(u"Failed: "_s), qPrintable(result));
+            check(u"broken result"_s, result);
+            closeDialog();
+        }
+        {   // files ours: the remove box, the successful removal, the removal that leaves the files
+            Rig rig(true);
+            QVERIFY(open(rig.env()));
+            sweep(u"installed page"_s);
+            QCOMPARE(button("portalRemoveSystem")->text(), u"Remove system files"_s);
+            const BoxSeen seen = withButton([&] { QTest::mouseClick(button("portalRemoveSystem"), Qt::LeftButton); }, u"Remove"_s);
+            checkBox(u"remove box"_s, seen);
+            QVERIFY2(seen.info.startsWith(u"Files that will be removed:\n"_s) && seen.text.contains(u"/usr/bin/rm"_s) && seen.text.contains(u"portals.conf"_s), qPrintable(seen.text + seen.info));
+            QCOMPARE(seen.defaultButton, u"Cancel"_s);
+            const QString result = waitForResult();
+            QVERIFY2(result.startsWith(u"Done: the system files were removed."_s), qPrintable(result));
+            check(u"remove result"_s, result);
+            sweep(u"after remove"_s);
+            closeDialog();
+        }
+        {
+            Rig rig(true, u"rc0"_s);
+            QVERIFY(open(rig.env()));
+            withButton([&] { QTest::mouseClick(button("portalRemoveSystem"), Qt::LeftButton); }, u"Remove"_s);
+            const QString result = waitForResult();
+            QVERIFY2(result.startsWith(u"Failed: the command finished without an error, but the files still appear."_s), qPrintable(result));
+            check(u"remove (files remain) result"_s, result);
+            closeDialog();
+        }
+        for(const QString& answer : {u"Cancel"_s, u"Turn off first"_s}) {   // removing with the option turned on
+            Rig rig(true);
+            QVERIFY(Opt::enable(rig.sb.dirs).outcome == Opt::Outcome::Done);
+            QVERIFY(open(rig.env()));
+            sweep(u"enabled page"_s);
+            const BoxSeen seen = withButton([&] { QTest::mouseClick(button("portalRemoveSystem"), Qt::LeftButton); }, answer);
+            checkBox(u"disable first box ("_s + answer + u")"_s, seen);
+            QVERIFY2(seen.text.startsWith(u"The option is turned on."_s) && seen.buttons.contains(u"Turn off first|"_s) && seen.buttons.contains(u"Cancel|"_s), qPrintable(seen.text + seen.buttons));
+            QCOMPARE(seen.defaultButton, u"Cancel"_s);
+            sweep(u"after disable-first box"_s);
+            closeDialog();
+        }
+        {   // the explanations of the files box, one per situation
+            {   Sandbox sb({}, false, /*script=*/false);   // a development build: no script, no installed copy
+                QVERIFY(open(sb.environment()));
+                sweep(u"no script"_s);
+                QVERIFY2(labelText(u"portalFilesText"_s).contains(u"scripts/portal-system-files.sh"_s) && labelText(u"portalFilesText"_s).contains(u"installation files weren't found"_s), qPrintable(labelText(u"portalFilesText"_s)));
+                closeDialog(); }
+            {   Sandbox sb;   // the .service names a program that is gone
+                QFile::remove(sb.appDir + u"/explorerqt-portal"_s);
+                QVERIFY(open(sb.environment()));
+                sweep(u"backend gone"_s);
+                QVERIFY2(labelText(u"portalFilesText"_s).contains(u"wasn't found"_s), qPrintable(labelText(u"portalFilesText"_s)));
+                closeDialog(); }
+            {   Rig rig;   // a folder name the root script refuses
+                const QString prefix = rig.sb.tmp.path() + u"/with space"_s;
+                addInstalledCopy(prefix);
+                auto env = rig.env();
+                env.appDir = prefix + u"/libexec"_s;
+                QVERIFY(open(env));
+                sweep(u"hostile prefix"_s);
+                QVERIFY2(labelText(u"portalFilesText"_s).contains(u"characters that aren't accepted"_s), qPrintable(labelText(u"portalFilesText"_s)));
+                closeDialog(); }
+            {   Rig rig;   // somebody else's file in place of ours
+                writeFile(rig.serviceDest(), "[D-BUS Service]\nName=other\nExec=/bin/true\n");
+                QVERIFY(open(rig.env()));
+                sweep(u"not ours"_s);
+                QVERIFY2(labelText(u"portalFilesText"_s).contains(u"doesn't belong to ExplorerQt"_s), qPrintable(labelText(u"portalFilesText"_s)));
+                closeDialog(); }
+            {   Rig rig;   // templates that cannot be used
+                const QString dir = rig.sb.prefix + u"/share/explorerqt/portal"_s;
+                writeFile(dir + u"/org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s, readFile(dir + u"/org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s) + "ExecStartPost=/bin/touch /tmp/x\n");
+                QVERIFY(open(rig.env()));
+                sweep(u"templates"_s);
+                QVERIFY2(labelText(u"portalFilesText"_s).contains(u"can't be used. Reinstall ExplorerQt."_s), qPrintable(labelText(u"portalFilesText"_s)));
+                closeDialog(); }
+            {   Rig rig;   // no pkexec on the computer
+                auto env = rig.env();
+                env.elevator = rig.sb.tmp.path() + u"/does-not-exist/pkexec"_s;
+                QVERIFY(open(env));
+                sweep(u"no pkexec"_s);
+                QVERIFY2(labelText(u"portalFilesText"_s).contains(u"doesn't have pkexec"_s), qPrintable(labelText(u"portalFilesText"_s)));
+                closeDialog(); }
+        }
+        // the two messages with a %1 the sandbox cannot provoke (a failed mkdtemp / a program that cannot start): the catalogue must still answer in English
+        for(const char* source : {"Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.", "Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.",
+                                  "Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora."}) {
+            const QString text = QCoreApplication::translate("PCManFM::ExplorerPortalPage", source);
+            check(u"catalogue"_s, text);
+            QVERIFY2(text.startsWith(u"Failed: "_s) || text.startsWith(canceled + u": "_s), qPrintable(text));
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(u'\n')));
+    }
+
     void textFitMatrix() {
         QStringList problems;
         for(bool dark : {true, false}) {
