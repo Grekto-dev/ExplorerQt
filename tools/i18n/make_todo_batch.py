@@ -27,10 +27,12 @@ HINTS = {
     "ExplorerFileDialog": "Open/Save file dialog of ExplorerQt (look of the Windows 11 common dialog). A '&' marks the Alt mnemonic letter: keep exactly one '&' "
                           "before a letter of the translation (not the same letter as another button of the dialog if you can avoid it). Short labels must stay short.",
     "PCManFM::ExplorerPortalPage": "Preferences > Other apps: opt-in to use the ExplorerQt Open/Save dialog in other applications through the system file portal. "
-                                   "Keep file names, commands and 'sudo' untranslated (pkexec, polkit, /usr/share, /usr/bin/sh, /usr/bin/rm, .service, .portal, .deb, portals.conf, "
+                                   "Keep file names, commands and 'sudo' untranslated (pkexec, polkit, /usr/share, /usr/bin/sh, /tmp, .service, .portal, .deb, portals.conf, "
                                    "scripts/portal-system-files.sh, libexec/explorerqt-portal, 'ExplorerQt'). Some messages are the text of a confirmation window "
                                    "or a status line (Installed / Installing / Failed / Done / Canceled) of the buttons 'Install system files' / 'Remove system files': plain, short, "
-                                   "friendly words; '%1' is replaced by the program (a path, a message or an exit code); keep the 'Turn on' button name consistent with the other messages of this page.",
+                                   "friendly words; '%1' is replaced by the program (a path, a message or an exit code); keep the 'Turn on' button name consistent with the other messages of this page. "
+                                   "The quoted lines \"# ExplorerQt: instalar arquivos do portal\" / \"# ExplorerQt: remover arquivos do portal\" are the literal first line of a system "
+                                   "script: copy them exactly as they are (do NOT translate them).",
     "ExplorerPortalOptIn": "Sentence printed by the command line of the portal opt-in (plain text). Keep file names, options (--forget) and paths untranslated.",
     "PCManFM::PreferencesDialog": "Label of an item in the list of pages of Preferences (short).",
 }

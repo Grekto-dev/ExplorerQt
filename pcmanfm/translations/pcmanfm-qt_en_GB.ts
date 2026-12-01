@@ -9688,10 +9688,6 @@ Do you want to replace it?</translation>
         <translation>Another file that doesn't belong to ExplorerQt (or a link) is already in place of one of these files. ExplorerQt won't overwrite it.</translation>
     </message>
     <message>
-        <source>Os modelos dos arquivos que acompanham o programa não estão utilizáveis; reinstale o ExplorerQt.</source>
-        <translation>The file templates that come with the program can't be used. Reinstall ExplorerQt.</translation>
-    </message>
-    <message>
         <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
         <translation>You can also open a terminal and run the command below: it shows what it will do, asks you to confirm and only then asks sudo for the password. Then come back here; the status updates when you reopen Preferences.</translation>
     </message>
@@ -9714,14 +9710,6 @@ Do you want to replace it?</translation>
     <message>
         <source>Arquivos que serão gravados:</source>
         <translation>Files that will be written:</translation>
-    </message>
-    <message>
-        <source>O arquivo .service aponta para %1/libexec/explorerqt-portal.</source>
-        <translation>The .service file points to %1/libexec/explorerqt-portal.</translation>
-    </message>
-    <message>
-        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar um comando fixo do sistema (/usr/bin/sh) que só confere o conteúdo e copia esses dois arquivos.</source>
-        <translation>ExplorerQt will ask for the administrator password in the system window and write these two files to /usr/share. They are plain text files and don't turn anything on by themselves. To use the ExplorerQt dialog in other apps, you still need to click Turn on. The password window will show a fixed system command (/usr/bin/sh) that only checks the contents and copies these two files.</translation>
     </message>
     <message>
         <source>Instalar</source>
@@ -9754,10 +9742,6 @@ Do you want to replace it?</translation>
     <message>
         <source>Arquivos que serão removidos:</source>
         <translation>Files that will be removed:</translation>
-    </message>
-    <message>
-        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando fixo do sistema /usr/bin/rm. A opção em si (portals.conf do usuário) não muda.</source>
-        <translation>ExplorerQt will ask for the administrator password in the system window and delete the ExplorerQt system files in /usr/share. The password window will show the fixed system command /usr/bin/rm. The option itself (your portals.conf) doesn't change.</translation>
     </message>
     <message>
         <source>Remover</source>
@@ -9800,10 +9784,6 @@ Do you want to replace it?</translation>
         <translation>Failed: pkexec couldn't be started. Nothing was changed. Use the command below in a terminal.</translation>
     </message>
     <message>
-        <source>Falhou: o conteúdo dos arquivos mudou antes de ser gravado; por segurança o administrador não gravou nada.</source>
-        <translation>Failed: the contents of the files changed before they were written; for safety, nothing was written.</translation>
-    </message>
-    <message>
         <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
         <translation>Cancelled: the request was stopped. The status above shows what exists now.</translation>
     </message>
@@ -9814,6 +9794,34 @@ Do you want to replace it?</translation>
     <message>
         <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
         <translation>Failed (code %1). The status above shows what exists now.</translation>
+    </message>
+    <message>
+        <source>O administrador só aceita instalar os arquivos para um programa que está num caminho simples e fora de pastas temporárias (/tmp, /var/tmp, /run) e com no máximo 200 caracteres; mova a instalação do ExplorerQt, por exemplo para a sua pasta pessoal, e abra as Preferências de novo.</source>
+        <translation>The administrator step only accepts installing the files for a program that sits in a simple path, outside temporary folders (/tmp, /var/tmp, /run), and no longer than 200 characters. Move the ExplorerQt installation, for example to your home folder, and open Preferences again.</translation>
+    </message>
+    <message>
+        <source>Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.</source>
+        <translation>Both files apply to every user of this computer and point to this installation, in %1. The portal program is %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: instalar arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.</source>
+        <translation>ExplorerQt will ask for the administrator password in the system window and write these two files to /usr/share. They are plain text files and don't turn anything on by themselves. To use the ExplorerQt dialog in other apps, you still need to click Turn on. The password window will show the command /usr/bin/sh with the text &quot;# ExplorerQt: instalar arquivos do portal&quot; (that line is always in Portuguese). The system shows the command, but it doesn't prove who asked for it: enter the password only after you have clicked Install here, in ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto &quot;# ExplorerQt: remover arquivos do portal&quot;. O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt will ask for the administrator password in the system window and delete the ExplorerQt system files in /usr/share. The password window will show the command /usr/bin/sh with the text &quot;# ExplorerQt: remover arquivos do portal&quot; (that line is always in Portuguese). The system shows the command, but it doesn't prove who asked for it: enter the password only after you have clicked Remove here, in ExplorerQt. The option itself (your portals.conf) doesn't change.</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não gravou nada: um dos dois arquivos de destino já existe e não é do ExplorerQt (ou é do pacote .deb).</source>
+        <translation>Failed: for safety the administrator did not write anything: one of the two destination files already exists and doesn't belong to ExplorerQt (or belongs to the .deb package).</translation>
+    </message>
+    <message>
+        <source>Falhou: por segurança o administrador não apagou nada: um dos dois arquivos não é do ExplorerQt, é um link ou pertence ao pacote .deb.</source>
+        <translation>Failed: for safety the administrator did not delete anything: one of the two files doesn't belong to ExplorerQt, is a link, or belongs to the .deb package.</translation>
+    </message>
+    <message>
+        <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
+        <translation>The request may still be running: it is already past the password window and can no longer be stopped from here. It will finish on its own; reopen the page to see the state of the files.</translation>
     </message>
 </context>
 <context>
