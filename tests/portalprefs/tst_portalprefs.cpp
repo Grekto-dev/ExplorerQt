@@ -951,9 +951,8 @@ private Q_SLOTS:
         QVERIFY(find<QLabel>(u"portalElevateState"_s)->text().contains(u"Instalando os arquivos do sistema"_s));
         // even if a button were forced on (a bug), the slot refuses a second run
         button("portalInstallSystem")->setEnabled(true);
-        button("portalInstallSystem")->click();
-        button("portalInstallSystem")->click();
-        QTest::qWait(200);
+        const BoxSeen second = withButton([&] { button("portalInstallSystem")->click(); button("portalInstallSystem")->click(); QTest::qWait(400); }, u"Cancelar"_s);
+        QVERIFY2(!second.seen, "a second click opened a second confirmation while the first action runs");
         QCOMPARE(rig.stub.calls(), 1);
         // the request is cancelled by the user: pkexec stops, the page says so, the buttons come back
         QTest::mouseClick(button("portalElevateCancel"), Qt::LeftButton);

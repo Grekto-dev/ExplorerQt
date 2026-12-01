@@ -111,6 +111,7 @@ add_test(NAME naming-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOUR
 add_test(NAME no-other-fm-names COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_naming.py Naming.test_no_other_file_manager_is_named)
 add_test(NAME origin-stats-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_origin_stats.py)
 set_tests_properties(origin-stats-contract PROPERTIES TIMEOUT 120)
+add_test(NAME portal-elevation-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_portal_elevation.py)
 add_test(NAME license-headers COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_licenses.py)
 add_test(NAME public-docs COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_public_docs.py)
 add_subdirectory(options)

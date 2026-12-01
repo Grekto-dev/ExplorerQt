@@ -13,8 +13,11 @@
 #   /usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service      (Exec=<prefix>/libexec/explorerqt-portal --backend)
 #
 # The files change NOTHING on their own: the portal only uses the backend after the USER opts in (`explorerqt-portal --enable`, which writes
-# ~/.config/xdg-desktop-portal/portals.conf) and restarts the portal. The script prints what it is going to do, asks, and only then runs
+# ~/.config/xdg-desktop-portal/portals.conf) and the portal is started again BY THE USER (log out and in, or `systemctl --user restart
+# xdg-desktop-portal`): neither this script nor explorerqt-portal restarts it. The script prints what it is going to do, asks, and only then runs
 # `sudo install` / `sudo rm` (with --destdir it writes into that directory as the current user and never calls sudo).
+# The Preferences page ("Outros aplicativos") can do the same through polkit (pkexec, system password window) without this script; this script
+# stays as the alternative for a terminal.
 #
 # --prefix  where ExplorerQt lives (default /opt/explorerqt). For the rootless copy use the STABLE path, e.g. ~/.local/opt/explorerqt/current:
 #           the file keeps working after an update (the version directory behind `current` changes, the path does not). Only [A-Za-z0-9_./-],
@@ -30,7 +33,7 @@ for cand in "$here" "$here/../packaging/portal"; do
 done
 : "${src:?cannot find explorerqt.portal and the .service.in next to this script (or in ../packaging/portal)}"
 
-usage() { sed -n '4,25p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '4,27p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 die() { printf 'portal-system-files: %s\n' "$*" >&2; exit 2; }
 
 cmd="${1:-}"; shift || true
