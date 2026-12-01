@@ -20,7 +20,7 @@ SKIP = 77
 HOST_DISPLAY = os.environ.get('EXPLORER_XEPHYR_HOST_DISPLAY') or os.environ.get('DISPLAY') or ''
 BINARY = os.environ.get('EXPLORER_BINARY', '')
 try:
-    from Xlib import X, XK, display
+    from Xlib import X, XK, Xutil, display
     from Xlib.ext import xtest
     HAVE_XLIB = True
 except Exception:  # pragma: no cover

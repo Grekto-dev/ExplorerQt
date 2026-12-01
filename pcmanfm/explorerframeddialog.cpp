@@ -11,6 +11,7 @@
 #include <QLayout>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPointer>
 #include <QScreen>
 #include <QTimer>
 #include <algorithm>
@@ -112,6 +113,47 @@ void ExplorerFramedDialog::applyAppLook() {
     update();
 }
 
+// A mouse button pressed on a window of this application that the dialog does not own = "clicked outside": the dialog goes away and the press does
+// not reach the window behind (it must not act on stale state: a Properties window may close right under the caller of choose()). Release / wheel
+// are left alone (a release without its press does nothing). Popups (a menu of the dialog) and windows the dialog owns count as inside.
+class ExplorerFramedDialog::OutsideClickFilter : public QObject {
+public:
+    explicit OutsideClickFilter(ExplorerFramedDialog* dialog) : QObject(dialog), dialog_(dialog) {}
+    bool eventFilter(QObject* watched, QEvent* e) override {
+        if(e->type() != QEvent::MouseButtonPress && e->type() != QEvent::MouseButtonDblClick) return false;
+        if(!e->spontaneous() || !dialog_ || !dialog_->isVisible() || QApplication::activePopupWidget()) return false;
+        const auto* w = qobject_cast<QWidget*>(watched);
+        if(!w || dialog_->owns(w)) return false;
+        dialog_->dismissFromOutside();
+        return true;
+    }
+private:
+    QPointer<ExplorerFramedDialog> dialog_;
+};
+
+ExplorerFramedDialog::~ExplorerFramedDialog() {
+    if(outsideFilter_) qApp->removeEventFilter(outsideFilter_);
+}
+
+bool ExplorerFramedDialog::owns(const QWidget* widget) const {
+    for(const QWidget* top = widget ? widget->window() : nullptr; top; top = top->parentWidget() ? top->parentWidget()->window() : nullptr)
+        if(top == this) return true;
+    return false;
+}
+
+void ExplorerFramedDialog::dismissFromOutside() {
+    // One turn later: never hide a window from inside the dispatch of the mouse event that is going to another one. Several presses before
+    // the turn (a double click) close it once.
+    QTimer::singleShot(0, this, [this] {
+        if(isVisible() && closeOnDeactivate_) reject();
+    });
+}
+
+void ExplorerFramedDialog::hideEvent(QHideEvent* e) {
+    QDialog::hideEvent(e);
+    if(outsideFilter_) qApp->removeEventFilter(outsideFilter_);
+}
+
 bool ExplorerFramedDialog::event(QEvent* e) {
     if(e->type() == QEvent::ApplicationPaletteChange && followApp_) QTimer::singleShot(0, this, [this] { applyAppLook(); });   // after Qt resolved the palettes
     if(e->type() == QEvent::WindowActivate) activatedOnce_ = true;
@@ -134,6 +176,11 @@ void ExplorerFramedDialog::paintEvent(QPaintEvent*) {
 
 void ExplorerFramedDialog::showEvent(QShowEvent* e) {
     QDialog::showEvent(e);
+    if(closeOnDeactivate_) {
+        if(!outsideFilter_) outsideFilter_ = new OutsideClickFilter(this);
+        qApp->removeEventFilter(outsideFilter_);   // (never twice)
+        qApp->installEventFilter(outsideFilter_);
+    }
     chrome_->onShow();
     if(autoPlace_ && !placed_) {
         placed_ = true;

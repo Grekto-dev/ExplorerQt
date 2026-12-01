@@ -98,6 +98,12 @@ private Q_SLOTS:
         e.w->show();
         QVERIFY(QTest::qWaitForWindowExposed(e.w.data()));
     }
+    // The application chooser is no longer modal (a flyout dismissed by a click outside; ExplorerChooser::choose() waits with a local loop).
+    static ExplorerAppChooser* chooserOnScreen() {
+        for(QWidget* w : QApplication::topLevelWidgets())
+            if(auto* c = qobject_cast<ExplorerAppChooser*>(w); c && c->isVisible()) return c;
+        return nullptr;
+    }
     static QPushButton* button(QWidget* w, const char* name) { return w->findChild<QPushButton*>(QString::fromLatin1(name)); }
 
     void menuEditorImportOpensTheCommonOpenDialogAndImportsTheChosenFile() {
@@ -198,7 +204,7 @@ private Q_SLOTS:
         QTimer poll;
         poll.setInterval(10);
         QObject::connect(&poll, &QTimer::timeout, [&] {
-            auto* c = qobject_cast<ExplorerAppChooser*>(QApplication::activeModalWidget());
+            auto* c = chooserOnScreen();
             if(!c || !c->isVisible()) return;
             poll.stop();
             QCoreApplication::processEvents();
@@ -213,7 +219,7 @@ private Q_SLOTS:
         });
         QTimer guard;
         guard.setSingleShot(true);
-        QObject::connect(&guard, &QTimer::timeout, [] { if(auto* m = QApplication::activeModalWidget()) m->close(); });
+        QObject::connect(&guard, &QTimer::timeout, [] { if(auto* m = chooserOnScreen()) m->close(); });
         guard.start(15000);
         poll.start();
         result = ExplorerChooser::choose(nullptr, u"text/plain"_s, u"txt"_s, ExplorerAppChooser::Mode::AlwaysOrOnce);

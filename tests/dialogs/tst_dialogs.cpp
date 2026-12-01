@@ -32,8 +32,10 @@
 #include <QPlainTextEdit>
 #include <QTreeWidget>
 #include <QListWidget>
+#include <QMenu>
 #include <QMessageBox>
 #include <QPointer>
+#include <QWindow>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QScopeGuard>
@@ -110,14 +112,23 @@ QPalette appPalette(bool dark) {
     return p;
 }
 
-// Runs `inspect` on the application-modal widget as soon as it shows up (QDialog::exec() blocks the caller), then dismisses it unless
-// `inspect` already did. The Properties sub-dialogs and the confirmations use exec().
+// The widget a test must drive: the application-modal one (the Properties sub-dialogs and the confirmations use exec()) or the application chooser, which
+// is no longer modal (a flyout: a click outside dismisses it, ExplorerChooser::choose() waits for it with a local event loop; docs/fidelity/dialog-dismiss.md).
+QWidget* dialogToDrive() {
+    if(QWidget* modal = QApplication::activeModalWidget()) return modal;
+    for(QWidget* w : QApplication::topLevelWidgets())
+        if(w->isVisible() && qobject_cast<ExplorerAppChooser*>(w)) return w;
+    return nullptr;
+}
+
+// Runs `inspect` on the dialog as soon as it shows up (QDialog::exec() / the chooser's local loop block the caller), then dismisses it unless
+// `inspect` already did.
 bool driveModal(const std::function<void(QWidget*)>& inspect, const std::function<void()>& trigger) {
     bool seen = false;
     QTimer poll;
     poll.setInterval(10);
     QObject::connect(&poll, &QTimer::timeout, [&] {
-        QWidget* modal = QApplication::activeModalWidget();
+        QWidget* modal = dialogToDrive();
         if(!modal || !modal->isVisible()) return;
         poll.stop();
         seen = true;
@@ -127,11 +138,59 @@ bool driveModal(const std::function<void(QWidget*)>& inspect, const std::functio
     });
     QTimer guard;
     guard.setSingleShot(true);
-    QObject::connect(&guard, &QTimer::timeout, [] { if(auto* m = QApplication::activeModalWidget()) m->close(); });
+    QObject::connect(&guard, &QTimer::timeout, [] { if(auto* m = dialogToDrive()) m->close(); });
     guard.start(8000);
     poll.start();
     trigger();
     return seen;
+}
+
+// ---- the application chooser dismissed by a click outside (docs/fidelity/dialog-dismiss.md) ----
+// Real mouse events through the QWindow (QWindowSystemInterface: the path that does the hit test and, for a window blocked by a modal one, discards the
+// event); the overloads of QTest for widgets skip it and would pass against a modal chooser too.
+struct ChooserRun {
+    ExplorerChooser::Result result;
+    bool returned = false;
+    bool timedOut = false;
+    int presses = 0;   // presses that reached the watched window(s)
+};
+
+class PressCounter : public QObject {
+public:
+    int presses = 0;
+    bool eventFilter(QObject*, QEvent* e) override {
+        if(e->type() == QEvent::MouseButtonPress) ++presses;
+        return false;
+    }
+};
+
+// choose() blocks until the chooser is gone: `act` runs once the chooser is on screen and active, `guard` kills it after 5 s so a failing run does not hang.
+ChooserRun runChooser(QWidget* parent, ExplorerAppChooser::Mode mode, const std::function<void(ExplorerAppChooser*)>& act) {
+    ChooserRun run;
+    QTimer poll;
+    poll.setInterval(10);
+    QObject::connect(&poll, &QTimer::timeout, [&] {
+        QWidget* w = dialogToDrive();
+        auto* c = qobject_cast<ExplorerAppChooser*>(w);
+        if(!c || !c->isVisible() || !c->windowHandle() || !c->windowHandle()->isExposed()) return;
+        poll.stop();
+        c->activateWindow();
+        QTest::qWaitFor([&] { return c->isActiveWindow(); }, 2000);
+        QTest::qWait(150);   // past the first activation turn
+        act(c);
+    });
+    QTimer guard;
+    guard.setSingleShot(true);
+    QObject::connect(&guard, &QTimer::timeout, [&] { run.timedOut = true; if(auto* w = dialogToDrive()) w->close(); });
+    guard.start(5000);
+    poll.start();
+    run.result = ExplorerChooser::choose(parent, QStringLiteral("text/plain"), QStringLiteral("txt"), mode);
+    run.returned = true;
+    return run;
+}
+
+void clickWindow(QWidget* w, const QPoint& local, Qt::MouseButton button = Qt::LeftButton) {
+    QTest::mouseClick(w->windowHandle(), button, {}, local);
 }
 
 // The measured heading is two 24 px lines (Segoe UI Semibold 14 pt); Selawik is taller, and the window grows by the difference (declared: docs).
@@ -525,6 +584,135 @@ private Q_SLOTS:
         child.activateWindow();
         QTest::qWait(300);
         QVERIFY2(c.isVisible(), "a window of its own (an error box, a file picker) must not dismiss the chooser");
+    }
+
+    // ---- click outside: the user's request ("clicar fora do seletor deve fechá-lo") ----
+    // Qt discards the mouse events of a window blocked by an application-modal dialog before any filter, activation change or the window itself sees
+    // them, so a modal (exec()) chooser can never notice a click on its owner: the chooser is shown non-modal and awaited with a local loop.
+    void chooserClosesWhenItsOwnerIsClickedWithAnyButton() {
+        if(QGuiApplication::primaryScreen()->devicePixelRatio() != 1.0) QSKIP("mouse tests live in the DPR 1 entry");
+        for(Qt::MouseButton button : {Qt::LeftButton, Qt::RightButton, Qt::MiddleButton}) {
+            QWidget owner;
+            owner.setWindowTitle(QStringLiteral("Dono"));
+            owner.setGeometry(20, 20, 300, 260);
+            PressCounter counter;
+            owner.installEventFilter(&counter);
+            owner.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&owner));
+            const ChooserRun run = runChooser(&owner, ExplorerAppChooser::Mode::AlwaysOrOnce, [&](ExplorerAppChooser*) { clickWindow(&owner, QPoint(10, 10), button); });
+            QVERIFY2(run.returned && !run.timedOut, qPrintable(QStringLiteral("button %1: a click on the owner did not close the chooser").arg(int(button))));
+            QVERIFY2(!run.result.app && !run.result.remembered, "dismissing chooses nothing");
+            QCOMPARE(counter.presses, 0);   // the click that dismisses is consumed: it cannot act on the window behind
+            QVERIFY(owner.isVisible());
+            QVERIFY(!dialogToDrive());
+        }
+    }
+    void chooserFromPropertiesClosesWhenThePropertiesOrItsOwnerIsClicked() {
+        if(QGuiApplication::primaryScreen()->devicePixelRatio() != 1.0) QSKIP("mouse tests live in the DPR 1 entry");
+        QWidget owner;
+        owner.setGeometry(20, 20, 300, 260);
+        owner.show();
+        QDialog props(&owner);   // Properties: a window of its own that has a parent
+        props.setWindowTitle(QStringLiteral("Propriedades"));
+        props.setGeometry(360, 20, 200, 200);
+        props.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&owner) && QTest::qWaitForWindowExposed(&props));
+        for(QWidget* target : {static_cast<QWidget*>(&props), static_cast<QWidget*>(&owner)}) {
+            const ChooserRun run = runChooser(&props, ExplorerAppChooser::Mode::SetDefault, [&](ExplorerAppChooser*) { clickWindow(target, QPoint(8, 8)); });
+            QVERIFY2(run.returned && !run.timedOut, target == &props ? "click on Properties" : "click on the window that opened Properties");
+            QVERIFY(!run.result.app);
+            QVERIFY(props.isVisible() && owner.isVisible());
+        }
+    }
+    void chooserStaysOnClicksInsideItsMarginItsPopupAndItsChildWindow() {
+        if(QGuiApplication::primaryScreen()->devicePixelRatio() != 1.0) QSKIP("mouse tests live in the DPR 1 entry");
+        QWidget owner;
+        owner.setGeometry(20, 20, 300, 260);
+        owner.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&owner));
+        bool stayed = true;
+        QString why;
+        const ChooserRun run = runChooser(&owner, ExplorerAppChooser::Mode::AlwaysOrOnce, [&](ExplorerAppChooser* c) {
+            auto stays = [&](const char* what) {
+                QTest::qWait(250);   // longer than the zero-turn the dismissal waits
+                if(!c->isVisible()) { stayed = false; why = QString::fromLatin1(what); }
+                return c->isVisible();
+            };
+            clickWindow(c, QPoint(2, 2));                                  // the transparent margin / shadow belongs to the window
+            if(!stays("margin")) return;
+            auto* heading = c->findChild<QLabel*>(QStringLiteral("chooserHeading"));
+            for(Qt::MouseButton b : {Qt::LeftButton, Qt::RightButton, Qt::MiddleButton}) {
+                clickWindow(c, heading->mapTo(c, QPoint(4, 4)), b);        // its own body
+                if(!stays("body")) return;
+            }
+            QMenu menu;                                                    // a popup (no parent): not an outside window while it is open
+            menu.addAction(QStringLiteral("Um"));
+            menu.popup(c->mapToGlobal(QPoint(40, 40)));
+            QVERIFY(QTest::qWaitForWindowExposed(&menu));
+            QVERIFY(QApplication::activePopupWidget() == &menu);
+            clickWindow(&menu, QPoint(6, 6));
+            QTest::qWait(250);
+            menu.close();
+            if(!stays("popup")) return;
+            QDialog child(c);                                              // an error box / the file picker: a window the chooser owns
+            child.setGeometry(c->x() + c->width() + 10, c->y(), 120, 80);
+            child.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&child));
+            child.activateWindow();
+            clickWindow(&child, QPoint(5, 5));
+            if(!stays("child window")) return;
+            child.close();
+            c->reject();                                                   // Esc / reject still closes it
+        });
+        QVERIFY2(stayed, qPrintable(QStringLiteral("a click on the chooser's %1 dismissed it").arg(why)));
+        QVERIFY2(run.returned && !run.timedOut, "reject() must end choose()");
+        QVERIFY(!run.result.app);
+    }
+    void chooserDismissedOnceEvenWithSeveralPresses() {
+        if(QGuiApplication::primaryScreen()->devicePixelRatio() != 1.0) QSKIP("mouse tests live in the DPR 1 entry");
+        QWidget owner;
+        owner.setGeometry(20, 20, 300, 260);
+        owner.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&owner));
+        ExplorerAppChooser c(&owner, QStringLiteral("Selecione um aplicativo"), ExplorerAppChooser::Mode::AlwaysOrOnce, false);
+        c.setApps({{QStringLiteral("Um"), QIcon(), {}}});
+        QSignalSpy finished(&c, &QDialog::finished);
+        c.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&c));
+        c.activateWindow();
+        QVERIFY(QTest::qWaitFor([&] { return c.isActiveWindow(); }, 3000));
+        clickWindow(&owner, QPoint(10, 10));
+        clickWindow(&owner, QPoint(10, 10));   // a double click before the dismissal turn ran
+        QVERIFY(QTest::qWaitFor([&] { return finished.count() >= 1; }, 3000));
+        QTest::qWait(200);
+        QCOMPARE(finished.count(), 1);
+        QCOMPARE(c.result(), int(QDialog::Rejected));
+        QCOMPARE(c.choice(), ExplorerAppChooser::Choice::None);
+    }
+    void chooseSurvivesItsParentBeingDestroyedWhileOpen() {
+        auto* owner = new QWidget;
+        owner->setGeometry(20, 20, 300, 260);
+        owner->show();
+        QVERIFY(QTest::qWaitForWindowExposed(owner));
+        QPointer<QWidget> guard(owner);
+        const ChooserRun run = runChooser(owner, ExplorerAppChooser::Mode::AlwaysOrOnce, [&](ExplorerAppChooser*) { delete owner; });
+        QVERIFY2(run.returned && !run.timedOut, "choose() must return when the parent (and with it the chooser) is destroyed");
+        QVERIFY(!run.result.app);
+        QVERIFY(!guard);
+    }
+    void chooseStillReturnsTheAnswerOfARealChoice() {
+        // the local loop gives the same result / codes as exec() did: a row + "Só uma vez" returns that application and records nothing
+        QWidget owner;
+        owner.setGeometry(20, 20, 300, 260);
+        owner.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&owner));
+        const ChooserRun run = runChooser(&owner, ExplorerAppChooser::Mode::AlwaysOrOnce, [&](ExplorerAppChooser* c) {
+            if(c->appCount() < 1) { c->reject(); return; }
+            c->selectIndex(0);
+            QTest::mouseClick(c->findChild<QPushButton*>(QStringLiteral("chooserOnce")), Qt::LeftButton);
+        });
+        QVERIFY(run.returned && !run.timedOut);
+        QVERIFY(run.result.app && !run.result.remembered);
     }
     void chooseRecordsTheDefaultOnlyForAlways() {
         const QString mime = QStringLiteral("text/plain");

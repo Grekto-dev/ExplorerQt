@@ -7,6 +7,7 @@
 #include <QApplication>
 #include <QCoreApplication>
 #include "explorerfiledialog.h"
+#include <QEventLoop>
 #include <QFileInfo>
 #include <QFontMetrics>
 #include <QKeyEvent>
@@ -468,25 +469,30 @@ Result choose(QWidget* parent, const QString& mimeName, const QString& extension
     const bool dark = ExplorerDialogTheme::paletteIsDark();
     const QString typeText = mimeDescription(mimeName);
     const bool generic = isGenericMime(mimeName);
-    ExplorerAppChooser dlg(parent, headingFor(mode, ExplorerSafeText::safeName(extension), multiple, typeText), mode, dark);
+    // Not modal for the application (the flyout dismisses on a click outside, and Qt discards the clicks on a window blocked by a modal dialog before
+    // any filter or activation change sees them: docs/fidelity/dialog-dismiss.md) but synchronous for the caller: show() + a local event loop that
+    // ends when the dialog finishes. On the heap behind a QPointer: the parent (Properties, a main window) owns it and may be destroyed meanwhile.
+    auto* created = new ExplorerAppChooser(parent, headingFor(mode, ExplorerSafeText::safeName(extension), multiple, typeText), mode, dark);
+    QPointer<ExplorerAppChooser> dlg(created);
     if(!mimeName.isEmpty()) {
-        dlg.setAssociationNote(generic ? QCoreApplication::translate("ExplorerAppChooser", "Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use \"Só uma vez\".").arg(typeText)
-                                       : QCoreApplication::translate("ExplorerAppChooser", "Vale para todos os arquivos do tipo %1").arg(typeText),
-                               generic);
+        dlg->setAssociationNote(generic ? QCoreApplication::translate("ExplorerAppChooser", "Este arquivo é de um tipo genérico (%1): escolher um aplicativo padrão mudaria o aplicativo de todos os arquivos desse tipo. Use \"Só uma vez\".").arg(typeText)
+                                        : QCoreApplication::translate("ExplorerAppChooser", "Vale para todos os arquivos do tipo %1").arg(typeText),
+                                generic);
     }
     QList<ExplorerAppChooser::Entry> entries;
     for(const AppPtr& a : apps) entries.push_back(entryOf(a.get()));
-    dlg.setApps(entries);
-    dlg.setMoreProvider([&]() -> QList<ExplorerAppChooser::Entry> {
+    dlg->setApps(entries);
+    dlg->setMoreProvider([&]() -> QList<ExplorerAppChooser::Entry> {
         const QList<AppPtr> more = otherApps(mimeName, apps);
         QList<ExplorerAppChooser::Entry> out;
         for(const AppPtr& a : more) { apps.push_back(a); out.push_back(entryOf(a.get())); }
         return out;
     });
-    dlg.setBrowseProvider([&]() -> ExplorerAppChooser::Entry {
+    dlg->setBrowseProvider([&apps, dlg]() -> ExplorerAppChooser::Entry {
         // A file picker child of the chooser keeps it open (it does not count as losing the focus). Not the native one: a portal window is not ours.
         // (a static with the chooser as PARENT: a widget child of the chooser, whose focus-loss rule walks the parent chain)
-        const QString executable = ExplorerFileDialog::getOpenFileName(&dlg, QCoreApplication::translate("ExplorerAppChooser", "Escolher um aplicativo"), QStringLiteral("/usr/bin"),
+        if(!dlg) return {};
+        const QString executable = ExplorerFileDialog::getOpenFileName(dlg.data(), QCoreApplication::translate("ExplorerAppChooser", "Escolher um aplicativo"), QStringLiteral("/usr/bin"),
                                                                        QString(), nullptr, QFileDialog::DontUseNativeDialog);
         if(executable.isEmpty()) return {};
         const AppPtr app = appFromExecutable(executable);
@@ -495,11 +501,23 @@ Result choose(QWidget* parent, const QString& mimeName, const QString& extension
         return entryOf(app.get());
     });
     Result r;
-    if(dlg.exec() != QDialog::Accepted) return r;
-    const int index = dlg.selectedIndex();
+    {
+        QEventLoop loop;
+        QObject::connect(dlg.data(), &QDialog::finished, &loop, &QEventLoop::quit);
+        QObject::connect(dlg.data(), &QObject::destroyed, &loop, &QEventLoop::quit);   // the parent went away with it: nothing will finish it
+        dlg->setWindowModality(Qt::NonModal);
+        dlg->show();
+        dlg->raise();
+        dlg->activateWindow();
+        loop.exec();
+    }
+    if(!dlg) return r;   // destroyed with its parent: nothing was chosen
+    struct Deleter { QPointer<ExplorerAppChooser>& d; ~Deleter() { delete d.data(); } } deleter{dlg};
+    if(dlg->result() != QDialog::Accepted) return r;
+    const int index = dlg->selectedIndex();
     if(index < 0 || index >= apps.size()) return r;
     r.app = apps.at(index);
-    const auto choice = dlg.choice();
+    const auto choice = dlg->choice();
     if((choice == ExplorerAppChooser::Choice::Always || choice == ExplorerAppChooser::Choice::SetDefault) && !mimeName.isEmpty() && !generic) {
         GError* err = nullptr;
         if(g_app_info_set_as_default_for_type(r.app.get(), mimeName.toUtf8().constData(), &err)) r.remembered = true;

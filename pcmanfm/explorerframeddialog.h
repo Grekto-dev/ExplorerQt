@@ -12,7 +12,10 @@
 //  * titleStrip = false: no strip and no X (the Windows 11 XAML app chooser has none): client() is the whole frame inside the border and the
 //    window is dragged from any part of the body that is not a control.
 //  * setCloseOnDeactivate(true): the dialog dismisses itself when it stops being the active window and no window of its own took over
-//    (the XAML chooser does: any background operation dismisses it).
+//    (the XAML chooser does: any background operation dismisses it), and when the user presses a mouse button on ANOTHER window of the application
+//    (a flyout: click outside closes it; that press is consumed so it cannot act on the window behind). It must then NOT be modal: Qt discards the
+//    mouse events of a window blocked by an application-modal dialog before any filter or activation change sees them (measured, docs/fidelity/
+//    dialog-dismiss.md), so such a dialog is shown with show() and awaited with a local QEventLoop (ExplorerChooser::choose()).
 #include "explorerdialogchrome.h"
 
 #include <QDialog>
@@ -23,6 +26,10 @@
 class ExplorerFramedDialog : public QDialog {
     Q_OBJECT
 public:
+    // Application-wide filter that turns a press outside the dialog into its dismissal (see setCloseOnDeactivate). Only alive while it is shown.
+    class OutsideClickFilter;
+    ~ExplorerFramedDialog() override;
+
     // Light colours of Windows' own (Win32) dialogs, the same in a dark app (M-G: pixel-identical in both themes): body #F0F0F0, light strip.
     static ExplorerDialogTheme classicTheme();
     // The light palette a classic dialog pins on itself (a palette does not propagate to a child WINDOW: the app's dark one would win otherwise).
@@ -48,6 +55,9 @@ public:
     bool followsApp() const { return followApp_; }
     QRect visibleFrame() const { return chrome_->frameRect(); }   // in dialog coordinates
     void setCloseOnDeactivate(bool on) { closeOnDeactivate_ = on; }
+    bool closesOnDeactivate() const { return closeOnDeactivate_; }
+    // True when `widget` is this dialog, one of its children, or a window owned (parent chain) by it: a click there is "inside".
+    bool owns(const QWidget* widget) const;
     // False: the dialog keeps the position the caller gave it (the default is centred over the parent window).
     void setAutoPlace(bool on) { autoPlace_ = on; }
     // Whole frame (visible size + shadow margin).
@@ -57,6 +67,7 @@ protected:
     bool event(QEvent* event) override;
     void paintEvent(QPaintEvent* event) override;
     void showEvent(QShowEvent* event) override;
+    void hideEvent(QHideEvent* event) override;
     void resizeEvent(QResizeEvent* event) override;
     void mousePressEvent(QMouseEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;
@@ -76,6 +87,8 @@ private:
     bool autoPlace_ = true;
     bool placed_ = false;
     bool activatedOnce_ = false;
+    OutsideClickFilter* outsideFilter_ = nullptr;
+    void dismissFromOutside();
     bool dragging_ = false;
     QPoint dragOffset_;
 };

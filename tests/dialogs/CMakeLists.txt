@@ -20,6 +20,15 @@ foreach(_dpr IN ITEMS 1 1.5 2)
     endforeach()
 endforeach()
 
+# Probe of the click-outside rule (tests/test_chooser_dismiss_xephyr.py, an XTEST driver in a private Xephyr; always built, the test skips without a display).
+add_executable(chooser_dismiss_probe chooser_dismiss_probe.cpp)
+target_include_directories(chooser_dismiss_probe PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(chooser_dismiss_probe PRIVATE pcmanfm-core)
+add_test(NAME chooser-dismiss-xephyr COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E env
+    "CHOOSER_PROBE=$<TARGET_FILE:chooser_dismiss_probe>"
+    ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_chooser_dismiss_xephyr.py)
+set_tests_properties(chooser-dismiss-xephyr PROPERTIES TIMEOUT 300 SKIP_RETURN_CODE 77 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
 # Optional: the framed dialogs on a PRIVATE nested Xephyr with a real window manager (`-DEXPLORER_X11_TESTS=ON`, `ctest -L x11`): metacity without a
 # compositor (opaque + mask) and muffin with one (ARGB + the 24 px shadow margin); drag, Esc / X / Alt+F4 and, for the chooser, closing on focus loss.
 if(EXPLORER_X11_TESTS)
