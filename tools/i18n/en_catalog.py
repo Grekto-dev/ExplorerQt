@@ -8,11 +8,17 @@ Strings that are already English in the source (the upstream ones, the launcher 
 
 E = []
 GB = []   # British-English overrides, applied by fill_en.py on top of E for pcmanfm-qt_en_GB.ts only
+EC = []   # rows of a message that has a <comment> (lupdate "disambiguation"): (context, source, comment, English); they win over E for that exact comment
 
 
 def add(ctx, pairs):
     for src, en in pairs:
         E.append((ctx, src, en))
+
+
+def add_c(ctx, rows):
+    for src, comment, en in rows:
+        EC.append((ctx, src, comment, en))
 
 
 def add_gb(ctx, pairs):
@@ -1665,11 +1671,6 @@ add('PCManFM::ExplorerPortalPage', [
     ('Volta ao diálogo que os aplicativos usavam antes', 'Goes back to the dialog apps used before'),
     ('Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos', 'Uses the ExplorerQt dialog in apps that use the file portal'),
     ('Indisponível: faltam arquivos do sistema, veja abaixo', 'Unavailable: system files are missing, see below'),
-    ('Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.', 'The system files that connect the portal to ExplorerQt are missing. They live in /usr/share and only the administrator can write to them, so ExplorerQt does not install them: it never uses sudo or writes to /usr.'),
-    ('Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.', 'The system files exist, but the portal program they point to was not found. Running the command below again recreates the file with the right location. ExplorerQt never uses sudo or writes to /usr.'),
-    ('Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.', 'Open a terminal and run the command below: it shows what it is going to do, asks for your confirmation, and only then asks sudo for your password. Then come back here; the status refreshes when you reopen Preferences.'),
-    ('O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.', 'The path where ExplorerQt is installed has characters the script does not accept (spaces, quotes or ..). Move the installation to a simple path and open Preferences again.'),
-    ('Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix <pasta de instalação>).', "Couldn't find the portal-system-files.sh script next to this program. The .deb package already installs these files; in a copy without the script, use scripts/portal-system-files.sh from the source code (install --prefix <installation folder>)."),
     ('Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.', 'Not all of the ExplorerQt system files are installed. Nothing was changed.'),
     ('O arquivo de configuração do portal foi alterado por outro programa depois que o ExplorerQt o gravou. Para não perder as suas mudanças, o ExplorerQt não mexeu em nada.', 'The portal configuration file was changed by another program after ExplorerQt wrote it. To avoid losing your changes, ExplorerQt left everything alone.'),
     ('Confira o arquivo. Se quiser que o ExplorerQt esqueça o que registrou, sem tocar no arquivo, rode no terminal: %1', 'Check the file. If you want ExplorerQt to forget what it recorded, without touching the file, run this in a terminal: %1'),
@@ -1691,6 +1692,52 @@ add('PCManFM::ExplorerPortalPage', [
     ('Não foi possível desativar (código: %1). Nada foi alterado.', "Couldn't turn it off (code: %1). Nothing was changed."),
     ('Arquivos que faltam:', 'Missing files:'),
     ('Arquivo:', 'File:'),
+    ('Instalar arquivos do sistema', 'Install system files'),
+    ('Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema', 'Asks for the administrator password in the system window and writes the two system files'),
+    ('Remover arquivos do sistema', 'Remove system files'),
+    ('Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt', 'Asks for the administrator password in the system window and deletes the two ExplorerQt system files'),
+    ('Cancelar o pedido', 'Cancel the request'),
+    ('Interrompe a espera pela senha de administrador', 'Stops waiting for the administrator password'),
+    ('Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.', 'The system files that connect the portal to ExplorerQt are missing. They live in /usr/share, and only the administrator can write them.'),
+    ('Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.', "The system files exist, but the portal program they point to wasn't found. Installing again rewrites the file with the right location."),
+    ('Clique em "Instalar arquivos do sistema": o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.', 'Click "Install system files": ExplorerQt shows what it will write, asks you to confirm and opens the system password window (polkit). ExplorerQt never stores your password.'),
+    ('Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.', "This computer doesn't have pkexec (polkit), so ExplorerQt can't open the password window."),
+    ('O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.', "The folder where ExplorerQt is installed has characters that aren't accepted (spaces, quotes or ..). Move the installation to a simpler path and open Preferences again."),
+    ('Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix <pasta de instalação>).', "The installation files weren't found next to this program (a development build?). The .deb package already installs these files; for a copy without them, use scripts/portal-system-files.sh from the source code (install --prefix <installation folder>)."),
+    ('Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.', "The portal program of this installation (libexec/explorerqt-portal) wasn't found: installing the files now would make them point to nothing."),
+    ('Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.', "Another file that doesn't belong to ExplorerQt (or a link) is already in place of one of these files. ExplorerQt won't overwrite it."),
+    ('Os modelos dos arquivos que acompanham o programa não estão utilizáveis; reinstale o ExplorerQt.', "The file templates that come with the program can't be used. Reinstall ExplorerQt."),
+    ('Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.', 'You can also open a terminal and run the command below: it shows what it will do, asks you to confirm and only then asks sudo for the password. Then come back here; the status updates when you reopen Preferences.'),
+    ('Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.', 'The ExplorerQt system files are installed. If you no longer want to use the option, you can remove them: ExplorerQt asks for the password in the system window. If the option is turned on, turn it off first, or other apps will be left without a file dialog.'),
+    ('Cancelar', 'Cancel'),
+    ('Os arquivos do sistema já estão instalados. Nada a fazer.', 'The system files are already installed. Nothing to do.'),
+    ('Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.', "Failed: the installation can't be done right now (see the text above). Nothing was changed."),
+    ('Arquivos que serão gravados:', 'Files that will be written:'),
+    ('O arquivo .service aponta para %1/libexec/explorerqt-portal.', 'The .service file points to %1/libexec/explorerqt-portal.'),
+    ('O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar um comando fixo do sistema (/usr/bin/sh) que só confere o conteúdo e copia esses dois arquivos.', "ExplorerQt will ask for the administrator password in the system window and write these two files to /usr/share. They are plain text files and don't turn anything on by themselves. To use the ExplorerQt dialog in other apps, you still need to click Turn on. The password window will show a fixed system command (/usr/bin/sh) that only checks the contents and copies these two files."),
+    ('Instalar', 'Install'),
+    ('Cancelado: nada foi alterado.', 'Canceled: nothing was changed.'),
+    ('Instalando os arquivos do sistema... digite a senha na janela do sistema.', 'Installing the system files... enter the password in the system window.'),
+    ('Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.', "Failed: the installation couldn't be prepared (%1). Nothing was changed."),
+    ('Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.', "Failed: the system files can't be removed from here (they don't belong to ExplorerQt, or they come from the .deb package). Nothing was changed."),
+    ('A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.', "The option is turned on. If the system files are removed now, other apps will be left without an Open and Save dialog: the portal looks for ExplorerQt, doesn't find it and doesn't use another one. Turn the option off first, then click Remove again."),
+    ('Desativar primeiro', 'Turn off first'),
+    ('Arquivos que serão removidos:', 'Files that will be removed:'),
+    ('O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando fixo do sistema /usr/bin/rm. A opção em si (portals.conf do usuário) não muda.', "ExplorerQt will ask for the administrator password in the system window and delete the ExplorerQt system files in /usr/share. The password window will show the fixed system command /usr/bin/rm. The option itself (your portals.conf) doesn't change."),
+    ('Remover', 'Remove'),
+    ('Removendo os arquivos do sistema... digite a senha na janela do sistema.', 'Removing the system files... enter the password in the system window.'),
+    ('Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.', "Failed: the removal couldn't be started (%1). Nothing was changed."),
+    ('Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.', 'Done: the system files were installed. Nothing was turned on: to use the ExplorerQt dialog in other apps, click Turn on.'),
+    ('Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.', "Failed: the command finished without an error, but the files don't appear as expected. Check the status above."),
+    ('Concluído: os arquivos do sistema foram removidos.', 'Done: the system files were removed.'),
+    ('Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.', 'Failed: the command finished without an error, but the files still appear. Check the status above.'),
+    ('Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.', "Canceled: the password wasn't entered, or the system didn't authorize it. Nothing was changed."),
+    ('Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.', "Failed: the system didn't open the password window (there's no polkit authentication agent in the session, or it didn't respond). Nothing was changed. Use the command below in a terminal."),
+    ('Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.', "Failed: pkexec couldn't be started. Nothing was changed. Use the command below in a terminal."),
+    ('Falhou: o conteúdo dos arquivos mudou antes de ser gravado; por segurança o administrador não gravou nada.', 'Failed: the contents of the files changed before they were written; for safety, nothing was written.'),
+    ('Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.', 'Canceled: the request was stopped. The status above shows what exists now.'),
+    ('Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.', 'Canceled: nobody answered the password window in time. The status above shows what exists now.'),
+    ('Falhou (código %1). O estado acima mostra o que existe agora.', 'Failed (code %1). The status above shows what exists now.'),
 ])
 
 # w31 FD-6: the command-line sentences of the portal opt-in (codeText) and the default filter of the dialog
@@ -1723,3 +1770,13 @@ add('ExplorerPortalOptIn', [
 
 # en_GB differs from en only where British spelling does (fill_en.py applies these on top of E for pcmanfm-qt_en_GB.ts).
 add_gb('ExplorerFileDialog', [('Organizar', 'Organise')])
+
+# Same source, two meanings: the Save dialog's label carries a comment and says "Save as type:" (the Open dialog's, without comment, stays "Files of type:").
+add_c('ExplorerFileDialog', [('&Tipo:', 'Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)', 'Save as &type:')])
+# British spelling of the polkit install/remove messages ("Cancelled").
+add_gb('PCManFM::ExplorerPortalPage', [
+    ('Cancelado: nada foi alterado.', 'Cancelled: nothing was changed.'),
+    ('Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.', "Cancelled: the password wasn't entered, or the system didn't authorize it. Nothing was changed."),
+    ('Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.', 'Cancelled: the request was stopped. The status above shows what exists now.'),
+    ('Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.', 'Cancelled: nobody answered the password window in time. The status above shows what exists now.'),
+])

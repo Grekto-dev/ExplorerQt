@@ -13,7 +13,7 @@ import sys
 from xml.sax.saxutils import escape as _escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from en_catalog import E, GB  # noqa: E402
+from en_catalog import E, EC, GB  # noqa: E402
 
 def escape(t):
     return _escape(t, {'"': "&quot;"})  # as lupdate writes it
@@ -23,6 +23,7 @@ def escape_source(t):
     return escape(t).replace("'", "&apos;")  # lupdate writes the apostrophe of a SOURCE as &apos; (translations keep it as typed)
 
 
+CMT = re.compile(r"<comment>(.*?)</comment>", re.S)
 CTX = re.compile(r"<context>\s*<name>(.*?)</name>(.*?)</context>", re.S)
 MSG = re.compile(r"<message[^>]*>.*?</message>", re.S)
 SRC = re.compile(r"<source>(.*?)</source>", re.S)
@@ -39,6 +40,9 @@ def fill(text, table):
             msg = mm.group(0)
             src = SRC.search(msg)
             key = (name, src.group(1)) if src else None
+            cm = CMT.search(msg)
+            if key and cm and (key + (cm.group(1),)) in table:   # a message with a <comment> has its own row (EC) and wins over the (context, source) row
+                key = key + (cm.group(1),)
             if key in table:
                 used.add(key)
                 value = table[key]
@@ -58,6 +62,7 @@ def main(paths):
     def build(rows):
         return {(escape(c), escape_source(s)): (tuple(escape(x) for x in e) if isinstance(e, tuple) else escape(e)) for c, s, e in rows if e is not None}
     base = build(E)
+    base.update({(escape(c), escape_source(s), escape(k)): escape(e) for c, s, k, e in EC})
     gb = dict(base)
     gb.update(build(GB))   # en_GB: the en text, with the British spellings of en_catalog.GB on top
     bad = 0

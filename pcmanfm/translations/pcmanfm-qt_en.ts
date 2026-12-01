@@ -9528,26 +9528,6 @@ Do you want to replace it?</translation>
         <translation>Unavailable: system files are missing, see below</translation>
     </message>
     <message>
-        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.</source>
-        <translation>The system files that connect the portal to ExplorerQt are missing. They live in /usr/share and only the administrator can write to them, so ExplorerQt does not install them: it never uses sudo or writes to /usr.</translation>
-    </message>
-    <message>
-        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.</source>
-        <translation>The system files exist, but the portal program they point to was not found. Running the command below again recreates the file with the right location. ExplorerQt never uses sudo or writes to /usr.</translation>
-    </message>
-    <message>
-        <source>Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
-        <translation>Open a terminal and run the command below: it shows what it is going to do, asks for your confirmation, and only then asks sudo for your password. Then come back here; the status refreshes when you reopen Preferences.</translation>
-    </message>
-    <message>
-        <source>O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
-        <translation>The path where ExplorerQt is installed has characters the script does not accept (spaces, quotes or ..). Move the installation to a simple path and open Preferences again.</translation>
-    </message>
-    <message>
-        <source>Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
-        <translation>Couldn't find the portal-system-files.sh script next to this program. The .deb package already installs these files; in a copy without the script, use scripts/portal-system-files.sh from the source code (install --prefix &lt;installation folder&gt;).</translation>
-    </message>
-    <message>
         <source>Os arquivos do sistema do ExplorerQt não estão todos instalados. Nada foi alterado.</source>
         <translation>Not all of the ExplorerQt system files are installed. Nothing was changed.</translation>
     </message>
@@ -9630,6 +9610,190 @@ Do you want to replace it?</translation>
     <message>
         <source>Arquivo:</source>
         <translation>File:</translation>
+    </message>
+    <message>
+        <source>Instalar arquivos do sistema</source>
+        <translation>Install system files</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema</source>
+        <translation>Asks for the administrator password in the system window and writes the two system files</translation>
+    </message>
+    <message>
+        <source>Remover arquivos do sistema</source>
+        <translation>Remove system files</translation>
+    </message>
+    <message>
+        <source>Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt</source>
+        <translation>Asks for the administrator password in the system window and deletes the two ExplorerQt system files</translation>
+    </message>
+    <message>
+        <source>Cancelar o pedido</source>
+        <translation>Cancel the request</translation>
+    </message>
+    <message>
+        <source>Interrompe a espera pela senha de administrador</source>
+        <translation>Stops waiting for the administrator password</translation>
+    </message>
+    <message>
+        <source>Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.</source>
+        <translation>The system files that connect the portal to ExplorerQt are missing. They live in /usr/share, and only the administrator can write them.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.</source>
+        <translation>The system files exist, but the portal program they point to wasn't found. Installing again rewrites the file with the right location.</translation>
+    </message>
+    <message>
+        <source>Clique em &quot;Instalar arquivos do sistema&quot;: o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.</source>
+        <translation>Click &quot;Install system files&quot;: ExplorerQt shows what it will write, asks you to confirm and opens the system password window (polkit). ExplorerQt never stores your password.</translation>
+    </message>
+    <message>
+        <source>Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.</source>
+        <translation>This computer doesn't have pkexec (polkit), so ExplorerQt can't open the password window.</translation>
+    </message>
+    <message>
+        <source>O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.</source>
+        <translation>The folder where ExplorerQt is installed has characters that aren't accepted (spaces, quotes or ..). Move the installation to a simpler path and open Preferences again.</translation>
+    </message>
+    <message>
+        <source>Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix &lt;pasta de instalação&gt;).</source>
+        <translation>The installation files weren't found next to this program (a development build?). The .deb package already installs these files; for a copy without them, use scripts/portal-system-files.sh from the source code (install --prefix &lt;installation folder&gt;).</translation>
+    </message>
+    <message>
+        <source>Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.</source>
+        <translation>The portal program of this installation (libexec/explorerqt-portal) wasn't found: installing the files now would make them point to nothing.</translation>
+    </message>
+    <message>
+        <source>Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.</source>
+        <translation>Another file that doesn't belong to ExplorerQt (or a link) is already in place of one of these files. ExplorerQt won't overwrite it.</translation>
+    </message>
+    <message>
+        <source>Os modelos dos arquivos que acompanham o programa não estão utilizáveis; reinstale o ExplorerQt.</source>
+        <translation>The file templates that come with the program can't be used. Reinstall ExplorerQt.</translation>
+    </message>
+    <message>
+        <source>Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.</source>
+        <translation>You can also open a terminal and run the command below: it shows what it will do, asks you to confirm and only then asks sudo for the password. Then come back here; the status updates when you reopen Preferences.</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos.</source>
+        <translation>The ExplorerQt system files are installed. If you no longer want to use the option, you can remove them: ExplorerQt asks for the password in the system window. If the option is turned on, turn it off first, or other apps will be left without a file dialog.</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Os arquivos do sistema já estão instalados. Nada a fazer.</source>
+        <translation>The system files are already installed. Nothing to do.</translation>
+    </message>
+    <message>
+        <source>Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado.</source>
+        <translation>Failed: the installation can't be done right now (see the text above). Nothing was changed.</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão gravados:</source>
+        <translation>Files that will be written:</translation>
+    </message>
+    <message>
+        <source>O arquivo .service aponta para %1/libexec/explorerqt-portal.</source>
+        <translation>The .service file points to %1/libexec/explorerqt-portal.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar um comando fixo do sistema (/usr/bin/sh) que só confere o conteúdo e copia esses dois arquivos.</source>
+        <translation>ExplorerQt will ask for the administrator password in the system window and write these two files to /usr/share. They are plain text files and don't turn anything on by themselves. To use the ExplorerQt dialog in other apps, you still need to click Turn on. The password window will show a fixed system command (/usr/bin/sh) that only checks the contents and copies these two files.</translation>
+    </message>
+    <message>
+        <source>Instalar</source>
+        <translation>Install</translation>
+    </message>
+    <message>
+        <source>Cancelado: nada foi alterado.</source>
+        <translation>Canceled: nothing was changed.</translation>
+    </message>
+    <message>
+        <source>Instalando os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Installing the system files... enter the password in the system window.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.</source>
+        <translation>Failed: the installation couldn't be prepared (%1). Nothing was changed.</translation>
+    </message>
+    <message>
+        <source>Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado.</source>
+        <translation>Failed: the system files can't be removed from here (they don't belong to ExplorerQt, or they come from the .deb package). Nothing was changed.</translation>
+    </message>
+    <message>
+        <source>A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo.</source>
+        <translation>The option is turned on. If the system files are removed now, other apps will be left without an Open and Save dialog: the portal looks for ExplorerQt, doesn't find it and doesn't use another one. Turn the option off first, then click Remove again.</translation>
+    </message>
+    <message>
+        <source>Desativar primeiro</source>
+        <translation>Turn off first</translation>
+    </message>
+    <message>
+        <source>Arquivos que serão removidos:</source>
+        <translation>Files that will be removed:</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando fixo do sistema /usr/bin/rm. A opção em si (portals.conf do usuário) não muda.</source>
+        <translation>ExplorerQt will ask for the administrator password in the system window and delete the ExplorerQt system files in /usr/share. The password window will show the fixed system command /usr/bin/rm. The option itself (your portals.conf) doesn't change.</translation>
+    </message>
+    <message>
+        <source>Remover</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Removendo os arquivos do sistema... digite a senha na janela do sistema.</source>
+        <translation>Removing the system files... enter the password in the system window.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.</source>
+        <translation>Failed: the removal couldn't be started (%1). Nothing was changed.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.</source>
+        <translation>Done: the system files were installed. Nothing was turned on: to use the ExplorerQt dialog in other apps, click Turn on.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.</source>
+        <translation>Failed: the command finished without an error, but the files don't appear as expected. Check the status above.</translation>
+    </message>
+    <message>
+        <source>Concluído: os arquivos do sistema foram removidos.</source>
+        <translation>Done: the system files were removed.</translation>
+    </message>
+    <message>
+        <source>Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.</source>
+        <translation>Failed: the command finished without an error, but the files still appear. Check the status above.</translation>
+    </message>
+    <message>
+        <source>Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.</source>
+        <translation>Canceled: the password wasn't entered, or the system didn't authorize it. Nothing was changed.</translation>
+    </message>
+    <message>
+        <source>Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Failed: the system didn't open the password window (there's no polkit authentication agent in the session, or it didn't respond). Nothing was changed. Use the command below in a terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.</source>
+        <translation>Failed: pkexec couldn't be started. Nothing was changed. Use the command below in a terminal.</translation>
+    </message>
+    <message>
+        <source>Falhou: o conteúdo dos arquivos mudou antes de ser gravado; por segurança o administrador não gravou nada.</source>
+        <translation>Failed: the contents of the files changed before they were written; for safety, nothing was written.</translation>
+    </message>
+    <message>
+        <source>Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.</source>
+        <translation>Canceled: the request was stopped. The status above shows what exists now.</translation>
+    </message>
+    <message>
+        <source>Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.</source>
+        <translation>Canceled: nobody answered the password window in time. The status above shows what exists now.</translation>
+    </message>
+    <message>
+        <source>Falhou (código %1). O estado acima mostra o que existe agora.</source>
+        <translation>Failed (code %1). The status above shows what exists now.</translation>
     </message>
 </context>
 <context>
