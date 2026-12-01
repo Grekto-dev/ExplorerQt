@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorerdialogskin.h"
 #include "explorerdialogchrome.h"
+#include "explorerfiledialog.h"
 #include "explorerwindowshape.h"
 
 #include <QAbstractButton>
@@ -556,11 +557,11 @@ bool Skin::eventFilter(QObject* watched, QEvent* event) {
         if(underlay_) underlay_->update();
         break;
     case QEvent::Show:
-        // M-E: the common dialog's frame (Abrir / Salvar como) is 706 x 473. QFileDialog sizes itself to its own sizeHint AFTER it is polished (in
+        // M-E: the common dialog's frame (Abrir / Salvar como) is 706 x 473 measured, opened 15 % bigger on request (812 x 544). QFileDialog sizes itself to its own sizeHint AFTER it is polished (in
         // its constructor), so the measured size goes in at the first show.
         if(resizable_ && !sizedOnce_ && isToolkitFileDialog(d)) {   // (the app's own dialog sets its size, minimum and position in ExplorerFileDialog::setVisible)
             sizedOnce_ = true;
-            d->resize(QSize(706, 473) + QSize(2 * chrome_->margin(), 2 * chrome_->margin()));
+            d->resize(QSize(ExplorerFileDialog::kVisibleWidth, ExplorerFileDialog::kVisibleHeight) + QSize(2 * chrome_->margin(), 2 * chrome_->margin()));
         }
         if(underlay_) { underlay_->setGeometry(d->rect()); underlay_->lower(); }
         chrome_->onShow();

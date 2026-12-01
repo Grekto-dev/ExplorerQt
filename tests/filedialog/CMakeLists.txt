@@ -50,6 +50,11 @@ foreach(_fd_dpr IN ITEMS 1 1.5 2)
             ENVIRONMENT "${_fd_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_fd_dpr}.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_fd_dpr};TEXTFIT_FONT_SCALE=${_fd_font}")
     endforeach()
 endforeach()
+# A small screen (700x500): the 812x544 opening size is limited by the screen like any window (never under the minimum).
+file(WRITE ${CMAKE_BINARY_DIR}/tests/filedialog/offscreen-small.json "{\"screens\": [{\"name\": \"small\", \"x\": 0, \"y\": 0, \"width\": 700, \"height\": 500, \"logicalDpi\": 96, \"logicalBaseDpi\": 96, \"dpr\": 1}]}\n")
+add_test(NAME filedialog-smallscreen COMMAND tst_fdlook aSmallScreenLimitsTheOpeningSize)
+set_tests_properties(filedialog-smallscreen PROPERTIES TIMEOUT 300
+    ENVIRONMENT "${_fd_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/filedialog/offscreen-small.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=1")
 fd_add_test(tst_fdcallers fd-callers)   # FD-3: every real caller opens ExplorerFileDialog (menu editor, shortcut dialog, "Abrir com" picker) + EXPLORER_FILE_DIALOG=qt
 
 # W31-icons: the dialog follows the icon theme chosen in the app, inside the app and through the real `explorerqt --file-dialog` process (private HOME, private

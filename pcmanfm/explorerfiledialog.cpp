@@ -324,8 +324,15 @@ public:
         if(hidden) restoreVisible = before;
         if(!placed) return;
         updateMinimum();
-        if(hidden) q->resize(outerFor(QSize(before.width(), minimumVisible().height())));
+        if(hidden) q->resize(outerFor(QSize(before.width(), scaledHiddenHeight())));
         else if(restoreVisible.isValid()) q->resize(outerFor(restoreVisible.expandedTo(minimumVisible())));
+    }
+
+    // The short window of "Ocultar pastas" (address row + footer) is the measured one times the same factor as the opening size (the user's request);
+    // never under the minimum, which is not scaled.
+    int scaledHiddenHeight() const {
+        const int minH = minimumVisible().height();
+        return std::max(minH, ExplorerFileDialog::scaledOpening(minH));
     }
 
     void applyTabOrder() {

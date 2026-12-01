@@ -308,6 +308,7 @@ public:
     int hover = -1;
     bool multi = false;
     QPointer<QAbstractItemView> filtered;   // the child the filters are installed on
+    int dateW = 0, typeW = 0, sizeW = 0;    // the other columns' widths (measured, or the text's when wider); 0 = not dressed yet
 };
 
 ExplorerFdView::ExplorerFdView(QWidget* parent): Fm::FolderView(Fm::FolderView::DetailedListMode, parent), d(new Private) {
@@ -410,8 +411,18 @@ void ExplorerFdView::dress() {
         int typeText = 0;
         for(const QString& type : {PCManFM::explorerTypeText(QStringLiteral("x"), true), PCManFM::explorerTypeText(QStringLiteral("x.txt"), false)}) typeText = qMax(typeText, fm.horizontalAdvance(type));
         const int typeW = qMax(kColType, typeText + 20);
-        setCustomColumnWidths({kColName, dateW, typeW, sizeW, 0, 0, 0, 0});
+        d->dateW = dateW; d->typeW = typeW; d->sizeW = sizeW;
+        fitColumns();
     }
+}
+
+// Windows, resized (round2/H): the columns already measured keep their widths and Nome is the one that grows. At the measured width (and under it)
+// nothing changes: Nome is 272 and the Size column is reached by scrolling, as on Windows.
+void ExplorerFdView::fitColumns() {
+    auto* tree = qobject_cast<QTreeView*>(childView());
+    if(!tree || d->dateW <= 0) return;
+    const int name = std::max(int(kColName), tree->viewport()->width() - d->dateW - d->typeW - d->sizeW);
+    setCustomColumnWidths({name, d->dateW, d->typeW, d->sizeW, 0, 0, 0, 0});
 }
 
 // uniformRowHeights caches -1 when the first layout ran before the header had its sections: heal it (no hover plate / no rect otherwise).
@@ -454,6 +465,9 @@ bool ExplorerFdView::eventFilter(QObject* watched, QEvent* e) {
             if(row != d->hover) { d->hover = row; child->setProperty("fdHoverRow", row + 1); child->viewport()->update(); }
             break;
         }
+        case QEvent::Resize:
+            fitColumns();
+            break;
         case QEvent::Leave: case QEvent::HoverLeave:
             if(d->hover != -1) { d->hover = -1; child->setProperty("fdHoverRow", 0); child->viewport()->update(); }
             break;

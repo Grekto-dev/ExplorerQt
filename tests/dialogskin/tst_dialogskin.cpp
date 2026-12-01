@@ -587,8 +587,8 @@ private Q_SLOTS:
             QVERIFY(showAndWait(&f));
             ExplorerDialogChrome* c = ExplorerDialogSkin::chromeOf(&f);
             QVERIFY(c);
-            // M-E: frame 706 x 473; buttons 86 x 24 (the visible size of the frame, without the shadow margin)
-            QCOMPARE(c->visibleSize(), QSize(706, 473));
+            // M-E: frame 706 x 473 measured + 15 % (812 x 544); buttons 86 x 24 (the visible size of the frame, without the shadow margin)
+            QCOMPARE(c->visibleSize(), QSize(812, 544));
             QDialogButtonBox* box = f.findChild<QDialogButtonBox*>();
             QVERIFY(box);
             QPushButton* open = box->button(QDialogButtonBox::Open);
@@ -621,7 +621,7 @@ private Q_SLOTS:
             QVERIFY(ExplorerDialogSkin::resizableOf(&f));
             ExplorerDialogChrome* c = ExplorerDialogSkin::chromeOf(&f);
             QVERIFY(c);
-            QCOMPARE(c->visibleSize(), QSize(706, 473));          // M-E: set by the dialog itself
+            QCOMPARE(c->visibleSize(), QSize(812, 544));          // M-E: set by the dialog itself
             QCOMPARE(c->theme().dark, darkApp);
             QVERIFY(c->closeButton()->isVisible());              // only the X (measured), no minimise / maximise
             QCOMPARE(f.minimumSize(), QSize(611 + 2 * c->margin(), 299 + 2 * c->margin()));
@@ -634,7 +634,7 @@ private Q_SLOTS:
         q.setOption(QFileDialog::DontUseNativeDialog);
         QVERIFY(showAndWait(&q));
         QVERIFY(ExplorerDialogSkin::isDressed(&q));
-        QCOMPARE(ExplorerDialogSkin::chromeOf(&q)->visibleSize(), QSize(706, 473));
+        QCOMPARE(ExplorerDialogSkin::chromeOf(&q)->visibleSize(), QSize(812, 544));
     }
 
     void theShadowMarginMovesTheContentAndTheEdges() {

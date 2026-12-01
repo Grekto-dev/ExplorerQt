@@ -8,7 +8,7 @@
 // FD-2a (this batch) fills explorerfiledialog.cpp: the window shell. The API below is the frozen one; the additions (marked "FD-2a") are only
 // new members, nothing of the frozen API changed.
 //
-// Window (measured on Windows 11, .state/p8/w31-ref): visible frame 706x473 (minimum 611x299, only the close button, 31 px title strip, shadow);
+// Window (measured on Windows 11, .state/p8/w31-ref): visible frame 706x473, opened 15 % bigger on request (812x544; minimum 611x299, only the close button, 31 px title strip, shadow);
 // first position = the corner of the OWNER's visible frame + (8, 31) moved to fit the screen (no owner: centred on the screen of the pointer, an
 // unmeasured choice); size and position are remembered ONLY under an explicit key (setRememberKey, like SetClientGuid); the owner is blocked
 // but neither dimmed nor closed; Esc / the X / Alt+F4 reject; a 400 ms input shield swallows Enter / Space / shortcuts / presses right after the show.
@@ -28,6 +28,15 @@
 class ExplorerFdFooter;
 class ExplorerFdParts;
 namespace ExplorerFd { class Fs; }
+
+// The numbers of the opening size, outside the class so that the constants below can be computed from them.
+namespace ExplorerFileDialogSize {
+constexpr int kMeasuredWidth = 706, kMeasuredHeight = 473;
+constexpr double kOpeningScale = 1.15;
+constexpr int scaled(int measured) { return int(measured * kOpeningScale + 0.5); }
+constexpr int kWidth = scaled(kMeasuredWidth), kHeight = scaled(kMeasuredHeight);
+static_assert(kWidth == 812 && kHeight == 544, "the user asked for the measured 706x473 + 15 %: 812x544");
+}  // namespace ExplorerFileDialogSize
 
 class ExplorerFileDialog : public QDialog {
     Q_OBJECT
@@ -101,7 +110,13 @@ public:
     int exec() override;
 
     // ---- FD-2a additions ------------------------------------------------------------------------------------------------------------
-    static constexpr int kVisibleWidth = 706, kVisibleHeight = 473;          // measured visible frame of the common dialog (Windows 11)
+    // Measured visible frame of the common dialog on Windows 11: 706x473. The user asked for a window 15 % BIGGER than that, so the OPENING size (when no
+    // size is remembered for the key) is the measured one times kOpeningScale. Only the window grows: the measured rows (28 px), header (25), buttons
+    // (88x26), footer (81/156), nav pane (154) and the minimum (611x299) are NOT scaled; the extra room goes to the list (docs/fidelity/file-dialog-compare.md).
+    static constexpr int kMeasuredVisibleWidth = ExplorerFileDialogSize::kMeasuredWidth, kMeasuredVisibleHeight = ExplorerFileDialogSize::kMeasuredHeight;
+    static constexpr double kOpeningScale = ExplorerFileDialogSize::kOpeningScale;
+    static constexpr int scaledOpening(int measured) { return ExplorerFileDialogSize::scaled(measured); }
+    static constexpr int kVisibleWidth = ExplorerFileDialogSize::kWidth, kVisibleHeight = ExplorerFileDialogSize::kHeight;   // 812 x 544
     static constexpr int kMinimumVisibleWidth = 611, kMinimumVisibleHeight = 299;
     static constexpr int kDefaultInputShieldMs = 400;
     static constexpr int kBandMinHeight = 81;                                // the footer band under the list (measured 82 px with the border)

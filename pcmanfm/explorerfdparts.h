@@ -66,6 +66,7 @@ protected:
 private:
     void dress();
     void healRows();
+    void fitColumns();   // Nome keeps its measured 272 px and takes the room the other columns leave (a window wider than the measured one)
     class Private;
     std::unique_ptr<Private> d;
 };
