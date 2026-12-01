@@ -8260,7 +8260,7 @@ Wilt u het vervangen?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Opslaan als &amp;type:</translation>
+        <translation>Bestands&amp;type:</translation>
     </message>
 </context>
 <context>

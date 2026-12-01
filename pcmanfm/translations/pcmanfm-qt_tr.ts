@@ -8257,7 +8257,7 @@ Bunu değiştirmek istiyor musunuz?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Kayıt &amp;türü:</translation>
+        <translation>Dosya &amp;türü:</translation>
     </message>
 </context>
 <context>

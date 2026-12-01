@@ -8251,7 +8251,7 @@ Deseja substituí-lo?</source>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>保存类型(&amp;T):</translation>
+        <translation>文件类型(&amp;T):</translation>
     </message>
 </context>
 <context>

@@ -8257,7 +8257,7 @@ Deseja substituí-lo?</source>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>प्रकार के रूप में सहेजें (&amp;T):</translation>
+        <translation>फ़ाइल का प्रकार (&amp;T):</translation>
     </message>
 </context>
 <context>

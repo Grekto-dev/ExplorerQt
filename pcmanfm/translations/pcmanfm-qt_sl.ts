@@ -8241,7 +8241,7 @@ Ali ga želite zamenjati?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Shrani kot &amp;vrsto:</translation>
+        <translation>Datoteke &amp;vrste:</translation>
     </message>
 </context>
 <context>

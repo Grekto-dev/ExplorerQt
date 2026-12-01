@@ -8261,7 +8261,7 @@ Deseja substituí-lo?</source>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Сақтау &amp;түрі:</translation>
+        <translation>Файл &amp;түрі:</translation>
     </message>
 </context>
 <context>

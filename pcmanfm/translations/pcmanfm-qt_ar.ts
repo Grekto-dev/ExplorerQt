@@ -8277,7 +8277,7 @@ Deseja substituí-lo?</source>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>حفظ ك&amp;نوع:</translation>
+        <translation>ال&amp;نوع:</translation>
     </message>
 </context>
 <context>

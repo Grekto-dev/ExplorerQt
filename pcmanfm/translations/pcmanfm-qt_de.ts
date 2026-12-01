@@ -8265,7 +8265,7 @@ Möchten Sie die Datei ersetzen?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Speichern als &amp;Typ:</translation>
+        <translation>Dateit&amp;yp:</translation>
     </message>
 </context>
 <context>

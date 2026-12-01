@@ -8236,7 +8236,7 @@ Hoffech chi ei ddisodli?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Cadw fel &amp;math:</translation>
+        <translation>&amp;Math:</translation>
     </message>
 </context>
 <context>

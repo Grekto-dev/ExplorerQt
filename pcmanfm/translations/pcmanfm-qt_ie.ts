@@ -7665,7 +7665,7 @@ Contenta vu remplazzar it?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Gardar quam &amp;tip:</translation>
+        <translation>Tip del &amp;files:</translation>
     </message>
 </context>
 <context>

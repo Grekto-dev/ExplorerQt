@@ -8233,7 +8233,7 @@ Viltu skipta því út?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Vista sem &amp;gerð:</translation>
+        <translation>Skráar&amp;gerð:</translation>
     </message>
 </context>
 <context>

@@ -8256,7 +8256,7 @@ Bạn có muốn thay thế nó không?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Lưu dưới &amp;dạng:</translation>
+        <translation>Loại &amp;tệp:</translation>
     </message>
 </context>
 <context>

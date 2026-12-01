@@ -4407,5 +4407,10 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <source>Fechar</source>
         <translation>Ggalawo</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Files of &amp;type:</translation>
+    </message>
 </context>
 </TS>

@@ -8216,7 +8216,7 @@ Deseja substituí-lo?</source>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Guardar como &amp;tipu:</translation>
+        <translation>&amp;Tipu de ficheros:</translation>
     </message>
 </context>
 <context>

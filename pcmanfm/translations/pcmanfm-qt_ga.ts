@@ -8236,7 +8236,7 @@ An bhfuil fonn ort é a athsholáthar?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Sábháil mar &amp;chineál:</translation>
+        <translation>Comhaid de &amp;chineál:</translation>
     </message>
 </context>
 <context>

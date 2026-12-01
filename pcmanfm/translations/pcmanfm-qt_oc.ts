@@ -8223,7 +8223,7 @@ Volètz lo remplaçar ?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Enregistrar coma &amp;tipe :</translation>
+        <translation>&amp;Tipe :</translation>
     </message>
 </context>
 <context>

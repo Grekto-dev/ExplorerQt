@@ -8227,7 +8227,7 @@ Gusto mo bang palitan ito?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>I-save bilang &amp;uri:</translation>
+        <translation>&amp;Uri:</translation>
     </message>
 </context>
 <context>

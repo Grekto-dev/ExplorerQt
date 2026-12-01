@@ -8232,7 +8232,7 @@ Ordezkatu nahi duzu?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Gorde honela, fitxategi-m&amp;ota:</translation>
+        <translation>Fitxategi-m&amp;ota:</translation>
     </message>
 </context>
 <context>

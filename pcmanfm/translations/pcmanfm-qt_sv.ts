@@ -8261,7 +8261,7 @@ Vill du ersätta den?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Spara som t&amp;yp:</translation>
+        <translation>Filt&amp;yp:</translation>
     </message>
 </context>
 <context>

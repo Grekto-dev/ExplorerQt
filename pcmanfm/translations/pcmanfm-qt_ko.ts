@@ -8254,7 +8254,7 @@ Deseja substituí-lo?</source>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>저장 형식(&amp;T):</translation>
+        <translation>파일 형식(&amp;T):</translation>
     </message>
 </context>
 <context>

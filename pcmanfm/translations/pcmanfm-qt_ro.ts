@@ -8256,7 +8256,7 @@ Doriți să-l înlocuiți?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Salvare ca &amp;tip:</translation>
+        <translation>&amp;Tip fișier:</translation>
     </message>
 </context>
 <context>

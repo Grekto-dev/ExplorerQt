@@ -8244,7 +8244,7 @@ Deseja substituí-lo?</source>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>&amp;වර්ගය ලෙස සුරකින්න:</translation>
+        <translation>ගොනු &amp;වර්ගය:</translation>
     </message>
 </context>
 <context>

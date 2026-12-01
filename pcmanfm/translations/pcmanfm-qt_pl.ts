@@ -8266,7 +8266,7 @@ Czy chcesz go zamienić?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Zapisz jako &amp;typ:</translation>
+        <translation>Pliki &amp;typu:</translation>
     </message>
 </context>
 <context>

@@ -8261,7 +8261,7 @@ Haluatko korvata sen?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Tallenna &amp;tyyppinä:</translation>
+        <translation>Tiedosto&amp;tyyppi:</translation>
     </message>
 </context>
 <context>

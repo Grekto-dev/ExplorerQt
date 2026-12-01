@@ -8256,7 +8256,7 @@ Vil du erstatte den?</translation>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Lagre som &amp;type:</translation>
+        <translation>Filt&amp;ype:</translation>
     </message>
 </context>
 <context>

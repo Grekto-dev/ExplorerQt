@@ -8260,7 +8260,7 @@ Deseja substituí-lo?</source>
     <message>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
-        <translation>Guardar como &amp;tipo:</translation>
+        <translation>Archivos de &amp;tipo:</translation>
     </message>
 </context>
 <context>

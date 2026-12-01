@@ -5680,6 +5680,11 @@ lxsudo dbus-run-session -- %s</translation>
         <source>Todos os arquivos (*)</source>
         <translation>Akk ifuyla (*)</translation>
     </message>
+    <message>
+        <source>&amp;Tipo:</source>
+        <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
+        <translation>Files of &amp;type:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerPortalPage</name>
