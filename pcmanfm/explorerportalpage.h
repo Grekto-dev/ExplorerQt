@@ -5,10 +5,13 @@
 // (docs/fidelity/file-dialog-portal.md §10). All the work is done by ExplorerPortalOptIn (status/enable/disable); this page only shows its state,
 // asks, and explains. Rules it keeps (each one has a test in tests/portalprefs):
 //  * nothing is written until the user presses "Ativar"; nothing goes to Settings at all (the state lives in the module's own record);
-//  * the program NEVER runs sudo and never writes under /usr: when the two system files are missing it shows the exact command of
-//    scripts/portal-system-files.sh (with the real path of the installed script) and a button that copies it;
+//  * the program NEVER runs sudo and never writes under /usr by itself. When the two system files are missing it offers two things: the exact
+//    command of scripts/portal-system-files.sh (copy it, run it in a terminal) and the buttons "Instalar/Remover arquivos do sistema", which ask
+//    polkit (pkexec) for the system password window and run ONLY system binaries with fixed arguments (explorerportalelevate.h: why it is safe);
+//    it asks first (confirmation box listing the two files), one action at a time, asynchronous, and reads the state again by itself afterwards;
 //  * the program never restarts the portal: after an enable/disable it shows `systemctl --user restart xdg-desktop-portal` and a button that copies it;
 //  * a refusal or error of the module is an ExplorerMessageBox with PlainText and file names through explorerSafeText.
+#include "explorerportalelevate.h"
 #include "explorerportaloptin.h"
 
 #include <QScrollArea>
@@ -27,6 +30,10 @@ public:
     struct Environment {
         ExplorerPortalOptIn::Dirs dirs;
         QString appDir;
+        // Tests only (EXPLORER_TEST_HOOKS builds; ignored otherwise, nothing reads the environment): the program that stands in for pkexec and the
+        // directory of the dpkg lists. Empty = /usr/bin/pkexec and /var/lib/dpkg/info.
+        QString elevator;
+        QString dpkgInfoDir;
     };
     // Tests point the page at a sandbox; nullptr goes back to the real environment (Dirs::fromEnvironment, applicationDirPath).
     static void setEnvironmentForTesting(const Environment* environment);
@@ -51,6 +58,21 @@ protected:
 
 private:
     void toggle();
+    void installClicked();
+    void removeClicked();
+    void cancelClicked();
+    void onJobFinished(ExplorerPortalElevate::Kind kind, ExplorerPortalElevate::Result result, int exitCode, const QString& errorText);
+    struct InstallPlan {
+        bool possible = false;
+        QString problem;   // stable code when !possible
+        ExplorerPortalElevate::Rendered content;
+    };
+    InstallPlan installPlan() const;
+    bool removePossible(QString* problem = nullptr) const;
+    QString elevatorProgram() const;
+    bool confirm(const QString& text, const QString& info, const QString& acceptText, const QString& cancelText = QString());
+    void setActionResult(const QString& text, bool offerCommand);
+    void applyBusy();
     void showResult(const ExplorerPortalOptIn::Result& result, bool enabling);
     void copyText(const QString& text, QLabel* feedback);
     void updateStatus(const ExplorerPortalOptIn::Status& status);
@@ -68,6 +90,15 @@ private:
     QLabel* filesCopied_ = nullptr;
     QWidget* restartBox_ = nullptr;
     QLabel* restartCopied_ = nullptr;
+    QPushButton* installButton_ = nullptr;
+    QPushButton* removeButton_ = nullptr;
+    QPushButton* cancelButton_ = nullptr;
+    QLabel* elevateState_ = nullptr;
+    ExplorerPortalElevate::Job* job_ = nullptr;
+    ExplorerPortalElevate::FileState portalFile_, serviceFile_;
+    QString resultText_;
+    bool offerCommand_ = false;
+    bool busy_ = false;   // a confirmation box is open or the elevated program runs: no second action
     ExplorerPortalOptIn::Status status_;
     SystemFilesCommand setup_;
     bool enabledNow_ = false;   // the button means "Desativar"

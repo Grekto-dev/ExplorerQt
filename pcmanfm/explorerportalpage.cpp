@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorerportalpage.h"
 
+#include "explorerportalelevate.h"
 #include "explorermessagebox.h"
 #include "explorersafetext.h"
 
@@ -143,13 +144,34 @@ ExplorerPortalPage::ExplorerPortalPage(QWidget* parent) : QScrollArea(parent) {
     layout->addWidget(group);
     connect(toggleButton_, &QPushButton::clicked, this, &ExplorerPortalPage::toggle);
 
-    // ---- the two system files are missing: the exact command, never run by the program
+    // ---- the two system files: install / remove them through polkit (system password window), or the exact command for a terminal
     auto* files = new QGroupBox(tr("Arquivos do sistema"), body);
     filesBox_ = files;
     files->setObjectName(QStringLiteral("portalFilesBox"));
     auto* filesLayout = new QVBoxLayout(files);
     filesText_ = makeLabel(QString(), files, "portalFilesText");
     filesLayout->addWidget(filesText_);
+    job_ = new ExplorerPortalElevate::Job(this);
+    connect(job_, &ExplorerPortalElevate::Job::finished, this, &ExplorerPortalPage::onJobFinished);
+    installButton_ = new QPushButton(tr("Instalar arquivos do sistema"), files);
+    installButton_->setObjectName(QStringLiteral("portalInstallSystem"));
+    installButton_->setAccessibleDescription(tr("Pede a senha de administrador na janela do sistema e grava os dois arquivos do sistema"));
+    removeButton_ = new QPushButton(tr("Remover arquivos do sistema"), files);
+    removeButton_->setObjectName(QStringLiteral("portalRemoveSystem"));
+    removeButton_->setAccessibleDescription(tr("Pede a senha de administrador na janela do sistema e apaga os dois arquivos do sistema do ExplorerQt"));
+    cancelButton_ = new QPushButton(tr("Cancelar o pedido"), files);
+    cancelButton_->setObjectName(QStringLiteral("portalElevateCancel"));
+    cancelButton_->setAccessibleDescription(tr("Interrompe a espera pela senha de administrador"));
+    cancelButton_->hide();
+    for(QPushButton* b : {installButton_, removeButton_, cancelButton_}) {
+        auto* row = new QHBoxLayout();
+        row->addWidget(b);
+        row->addStretch(1);
+        filesLayout->addLayout(row);
+    }
+    elevateState_ = makeLabel(QString(), files, "portalElevateState");
+    elevateState_->hide();
+    filesLayout->addWidget(elevateState_);
     filesCommand_ = makeLabel(QString(), files, "portalFilesCommand", true);
     filesCommand_->setTextInteractionFlags(Qt::TextSelectableByMouse);
     filesCommand_->setAccessibleName(tr("Comando para instalar os arquivos do sistema"));
@@ -167,6 +189,9 @@ ExplorerPortalPage::ExplorerPortalPage(QWidget* parent) : QScrollArea(parent) {
     files->hide();
     layout->addWidget(files);
     connect(filesCopy_, &QPushButton::clicked, this, [this] { copyText(setup_.command, filesCopied_); });
+    connect(installButton_, &QPushButton::clicked, this, &ExplorerPortalPage::installClicked);
+    connect(removeButton_, &QPushButton::clicked, this, &ExplorerPortalPage::removeClicked);
+    connect(cancelButton_, &QPushButton::clicked, this, &ExplorerPortalPage::cancelClicked);
 
     // ---- after an enable/disable: the portal reads its configuration only when it starts
     auto* restart = new QGroupBox(tr("Reinício do portal"), body);
@@ -195,7 +220,10 @@ ExplorerPortalPage::ExplorerPortalPage(QWidget* parent) : QScrollArea(parent) {
     layout->addStretch(1);
     setWidget(body);
 
-    setTabOrder(toggleButton_, filesCopy_);
+    setTabOrder(toggleButton_, installButton_);
+    setTabOrder(installButton_, removeButton_);
+    setTabOrder(removeButton_, cancelButton_);
+    setTabOrder(cancelButton_, filesCopy_);
     setTabOrder(filesCopy_, restartCopy);
 }
 
@@ -234,27 +262,268 @@ void ExplorerPortalPage::updateStatus(const ExplorerPortalOptIn::Status& st) {
                                                          : st.health.ok() ? tr("Usa o diálogo do ExplorerQt nos aplicativos que usam o portal de arquivos")
                                                                           : tr("Indisponível: faltam arquivos do sistema, veja abaixo"));
 
-    // the command only when something is missing (and the opt-in is not already on: then "Desativar" is what matters)
+    // the two destination files, as the current user sees them (/usr/share is world readable)
+    const Environment env = currentEnvironment();
+    const QString dpkgInfo = env.dpkgInfoDir.isEmpty() ? QStringLiteral("/var/lib/dpkg/info") : env.dpkgInfoDir;
+    portalFile_ = ExplorerPortalElevate::inspect(env.dirs.portalDir + QStringLiteral("/explorerqt.portal"), dpkgInfo);
+    serviceFile_ = ExplorerPortalElevate::inspect(env.dirs.dataDir + QStringLiteral("/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"), dpkgInfo);
+
+    // the install buttons only when something is missing (and the opt-in is not already on: then "Desativar" is what matters)
     const bool needFiles = !st.health.ok() && !enabledNow_;
+    setup_ = systemFilesCommand(env.appDir);
+    const InstallPlan plan = installPlan();
+    QString removeProblem;
+    const bool canRemove = removePossible(&removeProblem);
+    const bool showCommand = (needFiles || offerCommand_) && !setup_.command.isEmpty();
     if(needFiles) {
-        setup_ = systemFilesCommand(currentEnvironment().appDir);
         QString text = st.health.backendExecutable || !st.health.serviceFile
-                           ? tr("Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los, por isso o ExplorerQt não os instala: ele nunca usa sudo nem escreve em /usr.")
-                           : tr("Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Rodar o comando abaixo de novo refaz o arquivo para o local certo. O ExplorerQt nunca usa sudo nem escreve em /usr.");
-        if(setup_.problem.isEmpty()) {
-            text += QLatin1Char(' ') + tr("Abra um terminal e rode o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.");
-        } else if(setup_.problem == QLatin1String("prefix-unsupported")) {
-            text += QLatin1Char(' ') + tr("O caminho onde o ExplorerQt está instalado tem caracteres que o script não aceita (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.");
-        } else {
-            text += QLatin1Char(' ') + tr("Não encontrei o script portal-system-files.sh ao lado deste programa. O pacote .deb já instala esses arquivos; numa cópia sem o script, use scripts/portal-system-files.sh do código-fonte (install --prefix <pasta de instalação>).");
+                           ? tr("Faltam os arquivos do sistema que ligam o portal ao ExplorerQt. Eles ficam em /usr/share e só o administrador pode gravá-los.")
+                           : tr("Os arquivos do sistema existem, mas o programa do portal que eles apontam não foi encontrado. Instalar de novo refaz o arquivo para o local certo.");
+        if(plan.possible) {
+            text += QLatin1Char(' ') + tr("Clique em \"Instalar arquivos do sistema\": o ExplorerQt mostra o que vai gravar, pede a sua confirmação e abre a janela de senha do sistema (polkit). O ExplorerQt nunca guarda a sua senha.");
+        } else if(plan.problem == QLatin1String("no-pkexec")) {
+            text += QLatin1Char(' ') + tr("Este computador não tem o pkexec (polkit), então o ExplorerQt não consegue abrir a janela de senha.");
+        } else if(plan.problem == QLatin1String("prefix-unsupported")) {
+            text += QLatin1Char(' ') + tr("O caminho onde o ExplorerQt está instalado tem caracteres que não são aceitos (espaços, aspas ou ..); mova a instalação para um caminho simples e abra as Preferências de novo.");
+        } else if(plan.problem == QLatin1String("script-not-found")) {
+            text += QLatin1Char(' ') + tr("Não encontrei os arquivos de instalação ao lado deste programa (build de desenvolvimento?). O pacote .deb já instala esses arquivos; numa cópia sem eles, use scripts/portal-system-files.sh do código-fonte (install --prefix <pasta de instalação>).");
+        } else if(plan.problem == QLatin1String("backend-missing")) {
+            text += QLatin1Char(' ') + tr("Não encontrei o programa do portal desta instalação (libexec/explorerqt-portal): instalar os arquivos agora os faria apontar para o nada.");
+        } else if(plan.problem == QLatin1String("foreign")) {
+            text += QLatin1Char(' ') + tr("Já existe, no lugar de um desses arquivos, outro arquivo que não é do ExplorerQt (ou um link): o ExplorerQt não o sobrescreve.");
+        } else if(plan.problem != QLatin1String("nothing-to-do")) {
+            text += QLatin1Char(' ') + tr("Os modelos dos arquivos que acompanham o programa não estão utilizáveis; reinstale o ExplorerQt.");
+        }
+        if(showCommand) {
+            text += QLatin1Char(' ') + tr("Também dá para abrir um terminal e rodar o comando abaixo: ele mostra o que vai fazer, pede a sua confirmação e só então pede a senha ao sudo. Depois volte aqui; o estado se atualiza ao reabrir as Preferências.");
         }
         filesText_->setText(text);
-        filesCommand_->setText(explorerSafeText(setup_.command));
-        filesCommand_->setVisible(!setup_.command.isEmpty());
-        filesCopy_->setVisible(!setup_.command.isEmpty());
-        filesCopied_->hide();
+    } else if(canRemove) {
+        filesText_->setText(tr("Os arquivos do sistema do ExplorerQt estão instalados. Se você não for mais usar a opção, pode removê-los: o ExplorerQt pede a senha na janela do sistema. Com a opção ativada, desative-a antes, senão os outros aplicativos ficam sem diálogo de arquivos."));
+    } else {
+        filesText_->setText(QString());
     }
-    filesBox_->setVisible(needFiles);
+    filesText_->setVisible(!filesText_->text().isEmpty());
+    installButton_->setVisible(needFiles && plan.possible);
+    removeButton_->setVisible(canRemove);
+    filesCommand_->setText(explorerSafeText(setup_.command));
+    filesCommand_->setVisible(showCommand);
+    filesCopy_->setVisible(showCommand);
+    if(!showCommand) filesCopied_->hide();
+    elevateState_->setText(resultText_);
+    elevateState_->setVisible(!resultText_.isEmpty());
+    applyBusy();
+    filesBox_->setVisible(needFiles || canRemove || !resultText_.isEmpty() || job_->running());
+}
+
+// ---- install / remove through polkit
+
+QString ExplorerPortalPage::elevatorProgram() const {
+#ifdef EXPLORER_TEST_HOOKS
+    const QString injected = currentEnvironment().elevator;
+    if(!injected.isEmpty()) return injected;
+#endif
+    return QString::fromLatin1(ExplorerPortalElevate::kPkexec);
+}
+
+ExplorerPortalPage::InstallPlan ExplorerPortalPage::installPlan() const {
+    InstallPlan plan;
+    using ExplorerPortalElevate::FileState;
+    if(!QFileInfo(elevatorProgram()).isExecutable()) { plan.problem = QStringLiteral("no-pkexec"); return plan; }
+    if(!setup_.problem.isEmpty()) { plan.problem = setup_.problem; return plan; }
+    if(!QFileInfo(setup_.prefix + QStringLiteral("/libexec/explorerqt-portal")).isExecutable()) { plan.problem = QStringLiteral("backend-missing"); return plan; }
+    for(const FileState* f : {&portalFile_, &serviceFile_}) {
+        if(f->kind == FileState::Foreign || f->kind == FileState::Symlink) { plan.problem = QStringLiteral("foreign"); return plan; }
+    }
+    plan.content = ExplorerPortalElevate::render(setup_.prefix + QStringLiteral("/share/explorerqt/portal"), setup_.prefix);
+    if(!plan.content.ok) { plan.problem = plan.content.problem; return plan; }
+    const auto needs = [](const FileState& f, const QByteArray& wanted) {
+        return f.kind == FileState::Absent || (f.kind == FileState::Ours && f.content != wanted);
+    };
+    if(!needs(portalFile_, plan.content.portal) && !needs(serviceFile_, plan.content.service)) { plan.problem = QStringLiteral("nothing-to-do"); return plan; }
+    plan.possible = true;
+    return plan;
+}
+
+bool ExplorerPortalPage::removePossible(QString* problem) const {
+    using ExplorerPortalElevate::FileState;
+    const auto no = [&](const char* code) { if(problem) *problem = QString::fromLatin1(code); return false; };
+    if(!QFileInfo(elevatorProgram()).isExecutable()) return no("no-pkexec");
+    bool any = false;
+    for(const FileState* f : {&portalFile_, &serviceFile_}) {
+        if(f->kind == FileState::Absent) continue;
+        if(f->kind != FileState::Ours) return no("not-ours");   // a file of the .deb, of somebody else, a link: never removed from here
+        any = true;
+    }
+    return any ? true : no("nothing-to-do");
+}
+
+bool ExplorerPortalPage::confirm(const QString& text, const QString& info, const QString& acceptText, const QString& cancelText) {
+    ExplorerMessageBox box(window());
+    box.setObjectName(QStringLiteral("portalConfirm"));
+    box.setSeverity(ExplorerMessageBox::Severity::Question);
+    box.setTitle(tr("Usar este diálogo em outros aplicativos"));
+    box.setTextFormat(Qt::PlainText);   // file names are text, never markup
+    box.setText(text);
+    box.setInformativeText(info);
+    const int yes = box.addButton(acceptText, ExplorerMessageBox::Role::Accept);
+    const int no = box.addButton(cancelText.isEmpty() ? tr("Cancelar") : cancelText, ExplorerMessageBox::Role::Reject);
+    box.setDefaultButton(no);    // Cancelar is the default: Enter never starts the password window
+    box.setEscapeButton(no);
+    return box.exec() == yes;
+}
+
+void ExplorerPortalPage::applyBusy() {
+    const bool running = job_->running();
+    cancelButton_->setVisible(running);
+    cancelButton_->setEnabled(running);
+    if(busy_ || running) {
+        installButton_->setEnabled(false);
+        removeButton_->setEnabled(false);
+        toggleButton_->setEnabled(false);
+    } else {
+        installButton_->setEnabled(true);
+        removeButton_->setEnabled(true);
+        toggleButton_->setEnabled(enabledNow_ || status_.health.ok());
+    }
+}
+
+void ExplorerPortalPage::setActionResult(const QString& text, bool offerCommand) {
+    resultText_ = text;
+    offerCommand_ = offerCommand;
+}
+
+void ExplorerPortalPage::installClicked() {
+    if(busy_ || job_->running()) return;
+    busy_ = true;
+    applyBusy();
+    const auto done = [this] { busy_ = false; refresh(); };
+    // the state may have changed since the page was drawn (somebody ran the terminal command): look again BEFORE asking anything
+    refresh();
+    const InstallPlan plan = installPlan();
+    if(!plan.possible) {
+        setActionResult(plan.problem == QLatin1String("nothing-to-do") ? tr("Os arquivos do sistema já estão instalados. Nada a fazer.")
+                                                                        : tr("Falhou: a instalação não pode ser feita agora (veja o texto acima). Nada foi alterado."), true);
+        done();
+        return;
+    }
+    const QString info = tr("Arquivos que serão gravados:") + QLatin1Char('\n') + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kPortalDest)) + QLatin1Char('\n')
+                         + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kServiceDest)) + QLatin1String("\n\n")
+                         + tr("O arquivo .service aponta para %1/libexec/explorerqt-portal.").arg(explorerSafeText(plan.content.prefix));
+    const bool yes = confirm(tr("O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar um comando fixo do sistema (/usr/bin/sh) que só confere o conteúdo e copia esses dois arquivos."),
+                             info, tr("Instalar"));
+    if(!yes) {
+        setActionResult(tr("Cancelado: nada foi alterado."), false);
+        done();
+        return;
+    }
+    setActionResult(tr("Instalando os arquivos do sistema... digite a senha na janela do sistema."), false);
+    QString error;
+    if(!job_->startInstall(elevatorProgram(), plan.content, &error)) {
+        setActionResult(tr("Falhou: não foi possível preparar a instalação (%1). Nada foi alterado.").arg(explorerSafeText(error)), true);
+        done();
+        return;
+    }
+    busy_ = false;   // the running job keeps everything disabled
+    refresh();
+}
+
+void ExplorerPortalPage::removeClicked() {
+    if(busy_ || job_->running()) return;
+    busy_ = true;
+    applyBusy();
+    const auto done = [this] { busy_ = false; refresh(); };
+    refresh();
+    if(!removePossible()) {
+        setActionResult(tr("Falhou: os arquivos do sistema não podem ser removidos daqui (não são do ExplorerQt ou vêm do pacote .deb). Nada foi alterado."), false);
+        done();
+        return;
+    }
+    if(enabledNow_) {
+        // measured in the spike: with the option on and the files gone, the portal looks for the ExplorerQt backend, finds nothing and does
+        // not fall back to another one: other applications are left without a file dialog
+        const bool disableFirst = confirm(tr("A opção está ativada. Se os arquivos do sistema forem removidos agora, os outros aplicativos ficam sem diálogo de abrir e salvar: o portal procura o ExplorerQt, não o encontra e não usa outro. Desative a opção primeiro; depois clique em Remover de novo."),
+                                          QString(), tr("Desativar primeiro"));
+        busy_ = false;
+        if(disableFirst) toggle();
+        else setActionResult(tr("Cancelado: nada foi alterado."), false);
+        refresh();
+        return;
+    }
+    const QString info = tr("Arquivos que serão removidos:") + QLatin1Char('\n') + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kPortalDest)) + QLatin1Char('\n')
+                         + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kServiceDest));
+    const bool yes = confirm(tr("O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando fixo do sistema /usr/bin/rm. A opção em si (portals.conf do usuário) não muda."),
+                             info, tr("Remover"));
+    if(!yes) {
+        setActionResult(tr("Cancelado: nada foi alterado."), false);
+        done();
+        return;
+    }
+    setActionResult(tr("Removendo os arquivos do sistema... digite a senha na janela do sistema."), false);
+    QString error;
+    if(!job_->startRemove(elevatorProgram(), &error)) {
+        setActionResult(tr("Falhou: não foi possível iniciar a remoção (%1). Nada foi alterado.").arg(explorerSafeText(error)), false);
+        done();
+        return;
+    }
+    busy_ = false;
+    refresh();
+}
+
+void ExplorerPortalPage::cancelClicked() {
+    if(job_->running()) job_->cancel();
+}
+
+void ExplorerPortalPage::onJobFinished(ExplorerPortalElevate::Kind kind, ExplorerPortalElevate::Result result, int exitCode, const QString& errorText) {
+    using ExplorerPortalElevate::Kind;
+    using ExplorerPortalElevate::Result;
+    busy_ = false;
+    QString text;
+    bool offer = false;
+    const QString line = explorerSafeText(errorText.section(QLatin1Char('\n'), 0, 0).left(200));
+    switch(result) {
+    case Result::Success:
+        refresh();   // the state is read again by itself; the message depends on what is really there now
+        if(kind == Kind::Install) {
+            const bool ok = portalFile_.kind == ExplorerPortalElevate::FileState::Ours && serviceFile_.kind == ExplorerPortalElevate::FileState::Ours;
+            text = ok ? tr("Concluído: os arquivos do sistema foram instalados. Nada foi ligado: para usar o diálogo do ExplorerQt nos outros aplicativos, clique em Ativar.")
+                      : tr("Falhou: o comando terminou sem erro, mas os arquivos não aparecem como esperado. Confira o estado acima.");
+            offer = !ok;
+        } else {
+            const bool ok = portalFile_.kind == ExplorerPortalElevate::FileState::Absent && serviceFile_.kind == ExplorerPortalElevate::FileState::Absent;
+            text = ok ? tr("Concluído: os arquivos do sistema foram removidos.")
+                      : tr("Falhou: o comando terminou sem erro, mas os arquivos ainda aparecem. Confira o estado acima.");
+        }
+        break;
+    case Result::NotAuthorized:
+        text = tr("Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado.");
+        break;
+    case Result::NoAgent:
+        text = tr("Falhou: o sistema não abriu a janela de senha (não há agente de autenticação do polkit na sessão, ou ele não respondeu). Nada foi alterado. Use o comando abaixo no terminal.");
+        offer = true;
+        break;
+    case Result::NotStarted:
+        text = tr("Falhou: não foi possível iniciar o pkexec. Nada foi alterado. Use o comando abaixo no terminal.");
+        offer = true;
+        break;
+    case Result::ContentRefused:
+        text = tr("Falhou: o conteúdo dos arquivos mudou antes de ser gravado; por segurança o administrador não gravou nada.");
+        break;
+    case Result::Interrupted:
+        text = tr("Cancelado: o pedido foi interrompido. O estado acima mostra o que existe agora.");
+        break;
+    case Result::TimedOut:
+        text = tr("Cancelado: ninguém respondeu à janela de senha a tempo. O estado acima mostra o que existe agora.");
+        break;
+    case Result::Failed:
+    default:
+        text = tr("Falhou (código %1). O estado acima mostra o que existe agora.").arg(exitCode);
+        if(!line.isEmpty()) text += QLatin1Char(' ') + line;
+        offer = true;
+        break;
+    }
+    setActionResult(text, offer);
+    refresh();
 }
 
 void ExplorerPortalPage::copyText(const QString& text, QLabel* feedback) {

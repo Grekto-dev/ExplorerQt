@@ -7,6 +7,7 @@
 //   PORTALPREFS_SHOTS=<dir>  grava uma captura de cada estado (claro/escuro) para olhar com os próprios olhos.
 #include "application.h"
 #include "explorermessagebox.h"
+#include "explorerportalelevate.h"
 #include "explorerportalpage.h"
 #include "explorersafetext.h"
 #include "preferencesdialog.h"
@@ -30,6 +31,7 @@
 #include <QTimer>
 #include <QtTest>
 
+#include <signal.h>
 #include <unistd.h>
 #include <functional>
 #include <cmath>
@@ -37,6 +39,7 @@
 using namespace PCManFM;
 using namespace Qt::StringLiterals;
 namespace Opt = ExplorerPortalOptIn;
+namespace Elev = ExplorerPortalElevate;
 
 namespace {
 
@@ -95,6 +98,13 @@ QStringList difference(const QMap<QString, QString>& before, const QMap<QString,
     return out;
 }
 
+// the FILES that differ (new directories on the way to a new file do not count)
+QStringList fileDifference(const QMap<QString, QString>& before, const QMap<QString, QString>& after) {
+    QStringList out;
+    for(const QString& n : difference(before, after)) if(after.value(n, before.value(n)) != u"d"_s) out << n;
+    return out;
+}
+
 // A sandbox for the module: every directory it reads or writes lives below `root`. `systemFiles` = the two inert files + the program they name.
 struct Sandbox {
     QTemporaryDir tmp{QDir::tempPath() + u"/pp-XXXXXX"_s};
@@ -130,7 +140,7 @@ struct Sandbox {
     }
     QString userConf() const { return dirs.configHome + u"/xdg-desktop-portal/portals.conf"_s; }
     QString expectedCommand() const { return prefix + u"/share/explorerqt/portal/portal-system-files.sh install --prefix "_s + prefix; }
-    ExplorerPortalPage::Environment environment() const { return {dirs, appDir}; }
+    ExplorerPortalPage::Environment environment() const { ExplorerPortalPage::Environment e; e.dirs = dirs; e.appDir = appDir; return e; }
 };
 
 bool showAndWait(QWidget* w) {
@@ -140,9 +150,105 @@ bool showAndWait(QWidget* w) {
     return ok;
 }
 
+
+// ---- the elevation (polkit) tests: a STAND-IN for pkexec that only records its argv and, in "run" mode, runs the very same constant script/rm
+// against a sandbox root (no root, no real /usr). It is injected through Environment::elevator (EXPLORER_TEST_HOOKS builds only).
+const QString kSrc = QString::fromUtf8(PORTALPREFS_SOURCE_DIR);
+
+QString allowedPrograms() { return u"/usr/bin/sh /usr/bin/mktemp /usr/bin/rm /usr/bin/install /usr/bin/grep"_s; }
+
+// templates (the real ones of packaging/portal), a fake script and the backend program of an "installed copy" at `prefix`
+void addInstalledCopy(const QString& prefix) {
+    const QString dir = prefix + u"/share/explorerqt/portal"_s;
+    QDir().mkpath(dir);
+    for(const QString& name : {u"explorerqt.portal"_s, u"org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s}) {
+        QFile::remove(dir + u"/"_s + name);
+        QFile::copy(kSrc + u"/packaging/portal/"_s + name, dir + u"/"_s + name);
+    }
+    writeFile(dir + u"/portal-system-files.sh"_s, "#!/bin/sh\nexit 99\n", QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    writeFile(prefix + u"/libexec/explorerqt-portal"_s, "#!/bin/sh\nexit 0\n", QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+}
+
+struct Stub {
+    QString dir;
+    explicit Stub(const QString& parent, const QString& sysroot) : dir(parent + u"/stub"_s) {
+        QDir().mkpath(dir);
+        setMode(u"rc126"_s);
+        writeFile(dir + u"/sysroot"_s, sysroot.toUtf8());
+        writeFile(dir + u"/pkexec"_s, R"SH(#!/bin/sh
+d=$(dirname "$0")
+n=$(cat "$d/count" 2>/dev/null || echo 0); n=$((n+1)); echo $n > "$d/count"
+: > "$d/argv.$n"; for a in "$@"; do printf '%s\0' "$a" >> "$d/argv.$n"; done
+echo $$ > "$d/pid.$n"
+[ "$1" = --disable-internal-agent ] && shift
+prog=$1; shift
+if [ "$prog" = /usr/bin/sh ]; then
+  # facts at the instant of the call: the private directory of the two files and their content
+  stat -c %a "$(dirname "$4")" > "$d/dirmode.$n"; dirname "$4" > "$d/dirname.$n"
+  cp -- "$4" "$d/p.$n"; cp -- "$5" "$d/s.$n"
+fi
+mode=$(cat "$d/mode")
+sysroot=$(cat "$d/sysroot")
+case "$mode" in
+  rc*) code=${mode#rc}; [ "$code" = 127 ] && echo "No authentication agent found." >&2; exit "$code" ;;
+  sleep) exec sleep 30 ;;
+  run)
+    if [ -f "$d/swap" ]; then sh "$d/swap" "$4" "$5"; fi
+    if [ "$prog" = /usr/bin/sh ]; then
+      script=$(printf '%s' "$2" | sed -e "s#/usr/share#$sysroot/usr/share#g" -e 's# -o root -g root##g')
+      exec /usr/bin/sh -c "$script" "$3" "$4" "$5" "$6"
+    fi
+    args=""; for a in "$@"; do case "$a" in /usr/share/*) a="$sysroot$a";; esac; set -- "$@" "$a"; shift; done
+    exec "$prog" "$@" ;;
+esac
+exit 99
+)SH", QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    }
+    void setMode(const QString& mode) { writeFile(dir + u"/mode"_s, mode.toUtf8()); }
+    QString path() const { return dir + u"/pkexec"_s; }
+    int calls() const { return QString::fromUtf8(readFile(dir + u"/count"_s)).trimmed().toInt(); }
+    QStringList argv(int n = 1) const {
+        QStringList out;
+        for(const QByteArray& a : readFile(dir + u"/argv."_s + QString::number(n)).split('\0')) out << QString::fromUtf8(a);
+        if(!out.isEmpty() && out.last().isEmpty()) out.removeLast();
+        return out;
+    }
+    QString recorded(const QString& name, int n = 1) const { return QString::fromUtf8(readFile(dir + u"/"_s + name + u"."_s + QString::number(n))); }
+    void setSwap(const QString& scriptText) { writeFile(dir + u"/swap"_s, scriptText.toUtf8()); }
+};
+
+// the page with an installed copy and a stub elevator, over a sandbox
+struct Rig {
+    Sandbox sb;
+    Stub stub;
+    explicit Rig(bool filesOurs = false, const QString& mode = u"run"_s)
+        : sb({}, /*systemFiles=*/false), stub(sb.tmp.path(), sb.root) {
+        addInstalledCopy(sb.prefix);
+        stub.setMode(mode);
+        QDir().mkpath(sb.tmp.path() + u"/dpkg"_s);
+        if(filesOurs) {
+            const Elev::Rendered r = Elev::render(sb.prefix + u"/share/explorerqt/portal"_s, sb.prefix);
+            writeFile(sb.dirs.portalDir + u"/explorerqt.portal"_s, r.portal);
+            writeFile(sb.dirs.dataDir + u"/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s, r.service);
+        }
+    }
+    ExplorerPortalPage::Environment env() const {
+        ExplorerPortalPage::Environment e = sb.environment();
+        e.elevator = stub.path();
+        e.dpkgInfoDir = sb.tmp.path() + u"/dpkg"_s;
+        return e;
+    }
+    QString portalDest() const { return sb.dirs.portalDir + u"/explorerqt.portal"_s; }
+    QString serviceDest() const { return sb.dirs.dataDir + u"/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s; }
+};
+
+// the private directories the app makes for the rendered files (must not outlive an action)
+QStringList workDirs() { return QDir(QDir::tempPath()).entryList({u"explorerqt-portal-*"_s}, QDir::Dirs | QDir::NoDotAndDotDot); }
+
+
 struct BoxSeen {
     bool seen = false;
-    QString text, info;
+    QString text, info, answered, buttons, defaultButton;
     QList<int> formats;   // textFormat of the main and informative labels
     QString title;
 };
@@ -197,6 +303,68 @@ class PortalPrefsTest : public QObject {
         action();
         return seen;
     }
+
+    // Runs `action` (which opens a confirmation box); the poller reads it and presses the button named `answer` (none named: closes it).
+    BoxSeen withButton(const std::function<void()>& action, const QString& answer, const std::function<void(ExplorerMessageBox*)>& inspect = {}) {
+        BoxSeen seen;
+        QElapsedTimer sinceSeen;
+        QTimer poll;
+        poll.setInterval(25);
+        connect(&poll, &QTimer::timeout, &poll, [&] {
+            auto* box = qobject_cast<ExplorerMessageBox*>(QApplication::activeModalWidget());
+            if(!box || seen.seen) return;
+            if(!sinceSeen.isValid()) { sinceSeen.start(); return; }
+            if(sinceSeen.elapsed() < 150) return;
+            seen.seen = true;
+            seen.title = box->windowTitle();
+            for(auto* l : box->findChildren<QLabel*>()) {
+                if(l->objectName() == u"explorerMsgText"_s) { seen.text = l->text(); seen.formats << int(l->textFormat()); }
+                if(l->objectName() == u"explorerMsgInformative"_s) { seen.info = l->text(); seen.formats << int(l->textFormat()); }
+            }
+            QAbstractButton* target = nullptr;
+            for(auto* b : box->findChildren<QAbstractButton*>()) {
+                QString t = b->text(); t.remove(u'&');
+                seen.buttons += t + u"|"_s;
+                if(t == answer) target = b;
+            }
+            if(auto* f = qobject_cast<QAbstractButton*>(box->focusWidget())) { seen.defaultButton = f->text(); seen.defaultButton.remove(u'&'); }
+            if(inspect) inspect(box);
+            if(onBox_) onBox_(box);
+            if(target) target->click(); else box->reject();
+        });
+        QTimer watchdog;
+        watchdog.setSingleShot(true);
+        connect(&watchdog, &QTimer::timeout, &watchdog, [] { if(QWidget* m = QApplication::activeModalWidget()) m->close(); });
+        poll.start();
+        watchdog.start(8000);
+        action();
+        return seen;
+    }
+    std::function<void(ExplorerMessageBox*)> onBox_;
+    // the state line of the files group: waits until the elevated action is over (the running text carries "…")
+    QString waitForResult() {
+        auto* l = find<QLabel>(u"portalElevateState"_s);
+        if(!l) return QStringLiteral("<no state label>");
+        [&] { QTRY_VERIFY_WITH_TIMEOUT(l->isVisibleTo(dialog_) && !l->text().contains(u"..."_s), 20000); }();
+        return l->text();
+    }
+    QPushButton* button(const char* name) { return find<QPushButton>(QString::fromLatin1(name)); }
+    bool buttonShown(const char* name) { auto* b = button(name); return b && b->isVisibleTo(dialog_); }
+    QStringList argvAbsolutePrograms(const QStringList& argv) {   // the program words of the elevated command that are absolute paths
+        QStringList out;
+        for(const QString& a : argv) if(a.startsWith(u'/')) out << a;
+        return out;
+    }
+    // runs the real constant script against `sysroot` (no root): -o root -g root dropped, /usr/share moved below the sysroot
+    int runScript(const QString& sysroot, const QString& portal, const QString& service, const QString& prefix) {
+        QString script = QString::fromLatin1(Elev::kInstallScript);
+        script.replace(u"/usr/share"_s, sysroot + u"/usr/share"_s);
+        script.replace(u" -o root -g root"_s, QString());
+        QProcess p;
+        p.start(u"/usr/bin/sh"_s, {u"-c"_s, script, u"x"_s, portal, service, prefix});
+        if(!p.waitForFinished(15000)) { p.kill(); return -99; }
+        return p.exitCode();
+    }
     // clicks the toggle and returns what the box said (seen=false when no box opened)
     BoxSeen clickToggle() {
         auto* b = find<QPushButton>(u"portalToggle"_s);
@@ -233,7 +401,7 @@ class PortalPrefsTest : public QObject {
     void setScheme(bool dark) { QApplication::setPalette(appPalette(dark)); QCoreApplication::processEvents(); }
 
     // the page in a state, for the text-fit / capture sweeps
-    enum class State { MissingFiles, MissingScript, Ready, JustEnabled, EnabledOpened, ModifiedByOthers };
+    enum class State { MissingFiles, MissingScript, Ready, JustEnabled, EnabledOpened, ModifiedByOthers, Installable, Installing, InstallFailed, InstallDone, Removable };
     void prepare(Sandbox& sb, State s) {
         if(s == State::EnabledOpened || s == State::ModifiedByOthers) {
             const Opt::Result r = Opt::enable(sb.dirs);
@@ -500,7 +668,7 @@ private Q_SLOTS:
         QVERIFY(expected.endsWith(u"/share/explorerqt/portal/portal-system-files.sh install --prefix "_s + sb.prefix));
         QVERIFY(QFileInfo(sb.prefix + u"/share/explorerqt/portal/portal-system-files.sh"_s).isFile());   // the real path of the script that is installed
         const QString text = labelText(u"portalFilesText"_s);
-        QVERIFY2(text.contains(u"nunca usa sudo"_s) && text.contains(u"/usr"_s), qPrintable(text));
+        QVERIFY2(text.contains(u"administrador"_s) && text.contains(u"/usr/share"_s), qPrintable(text));
         QVERIFY(!find<QLabel>(u"portalFilesCopied"_s)->isVisibleTo(d));
         auto* copy = find<QPushButton>(u"portalFilesCopy"_s);
         QVERIFY(copy && copy->isVisibleTo(d) && copy->isEnabled());
@@ -538,7 +706,8 @@ private Q_SLOTS:
         QVERIFY(writeFile(version + u"/share/explorerqt/portal/explorerqt.portal"_s, "[portal]\n"));
         QVERIFY(writeFile(version + u"/share/explorerqt/portal/org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s, "[D-BUS Service]\n"));
         QVERIFY(QFile::link(u"0.2.0-abc"_s, dest + u"/current"_s));   // relative, like the installer's link
-        auto* d = open({sb.dirs, version + u"/libexec"_s});
+        ExplorerPortalPage::Environment env; env.dirs = sb.dirs; env.appDir = version + u"/libexec"_s;
+        auto* d = open(env);
         QVERIFY(d);
         const QString stable = dest + u"/current"_s;
         QVERIFY(find<QWidget>(u"portalFilesBox"_s)->isVisibleTo(d));
@@ -650,17 +819,490 @@ private Q_SLOTS:
         QVERIFY(!find<QLabel>(u"portalFilesCommand"_s)->textInteractionFlags().testFlag(Qt::TextSelectableByKeyboard));   // no stop on texts: the copy button is the way
     }
 
+
+    // ======================================================================================================================================
+    // Install / remove the two system files through polkit (pkexec): the elevated command, the confirmation, the results, the lifecycle.
+    // ======================================================================================================================================
+
+    // (a)+(b) the exact elevated argv, the private directory, the content, the automatic refresh, nothing touched outside the sandbox
+    void installAsksOnceRunsOnlySystemBinariesAndRefreshesByItself() {
+        Rig rig;
+        const auto rootBefore = snapshot(rig.sb.root), prefixBefore = snapshot(rig.sb.prefix), homeBefore = snapshot(home_.path());
+        const QStringList workBefore = workDirs();
+        auto* d = open(rig.env());
+        QVERIFY(d);
+        QCOMPARE(labelText(u"portalStatusFiles"_s), u"não instalados"_s);
+        QVERIFY(buttonShown("portalInstallSystem") && !buttonShown("portalRemoveSystem"));
+        QVERIFY(button("portalInstallSystem")->isEnabled());
+        QCOMPARE(button("portalInstallSystem")->text(), u"Instalar arquivos do sistema"_s);
+        QVERIFY(find<QLabel>(u"portalFilesCommand"_s)->isVisibleTo(d));   // the copyable command stays as the alternative
+        const BoxSeen seen = withButton([&] { QTest::mouseClick(button("portalInstallSystem"), Qt::LeftButton); }, u"Instalar"_s);
+        QVERIFY(seen.seen);
+        // the confirmation: plain text, lists exactly the two files, says they are inert, Cancelar is the default
+        QVERIFY2(seen.formats.size() == 2 && seen.formats.at(0) == int(Qt::PlainText) && seen.formats.at(1) == int(Qt::PlainText), "plain text");
+        QVERIFY2(seen.info.contains(u"/usr/share/xdg-desktop-portal/portals/explorerqt.portal"_s) && seen.info.contains(u"/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s), qPrintable(seen.info));
+        QCOMPARE(seen.info.count(u"/usr/share/"_s), 2);
+        QVERIFY2(seen.text.contains(u"inertes"_s) && seen.text.contains(u"não ligam nada sozinhos"_s) && seen.text.contains(u"clicar em Ativar"_s), qPrintable(seen.text));
+        QCOMPARE(seen.defaultButton, u"Cancelar"_s);
+        QVERIFY2(seen.info.contains(rig.sb.prefix + u"/libexec/explorerqt-portal"_s), qPrintable(seen.info));
+        const QString result = waitForResult();
+        QVERIFY2(result.startsWith(u"Concluído: os arquivos do sistema foram instalados"_s), qPrintable(result));
+        QVERIFY(result.contains(u"Nada foi ligado"_s));
+        // ONE pkexec, ONE password
+        QCOMPARE(rig.stub.calls(), 1);
+        const QStringList argv = rig.stub.argv();
+        QCOMPARE(argv.size(), 8);
+        QCOMPARE(argv.at(0), u"--disable-internal-agent"_s);
+        QCOMPARE(argv.at(1), u"/usr/bin/sh"_s);
+        QCOMPARE(argv.at(2), u"-c"_s);
+        QCOMPARE(argv.at(3), QString::fromLatin1(Elev::kInstallScript));   // the constant script, nothing interpolated
+        QCOMPARE(argv.at(4), u"explorerqt-system-files"_s);
+        QCOMPARE(argv.at(7), rig.sb.prefix);
+        // nothing of the user's copy is executed or even named as a program; no path of a user-writable install in the command
+        QVERIFY(!argv.at(3).contains(rig.sb.prefix) && !argv.at(3).contains(QDir::homePath()));
+        for(const QString& a : argv) {
+            QVERIFY2(!a.contains(u".local/opt"_s) && !a.contains(u"portal-system-files.sh"_s), qPrintable(a));
+        }
+        const QRegularExpression programs(u"/usr/bin/[a-z]+"_s);
+        QStringList seenPrograms;
+        for(auto it = programs.globalMatch(argv.at(3)); it.hasNext();) seenPrograms << it.next().captured();
+        seenPrograms.removeDuplicates();
+        for(const QString& p : std::as_const(seenPrograms)) QVERIFY2(allowedPrograms().split(u' ').contains(p), qPrintable(p));
+        QVERIFY(seenPrograms.contains(u"/usr/bin/install"_s));
+        QStringList dests;
+        for(auto it = QRegularExpression(u"/usr/share/[A-Za-z0-9_./-]+"_s).globalMatch(argv.at(3)); it.hasNext();) dests << it.next().captured();
+        QCOMPARE(dests, (QStringList{u"/usr/share/xdg-desktop-portal/portals/explorerqt.portal"_s, u"/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s}));
+        // the two sources are in a private 0700 directory the app made, below the temporary directory, named like no user install
+        QCOMPARE(QFileInfo(argv.at(5)).absolutePath(), QFileInfo(argv.at(6)).absolutePath());
+        QVERIFY2(argv.at(5).startsWith(QDir::tempPath() + u"/explorerqt-portal-"_s), qPrintable(argv.at(5)));
+        QCOMPARE(rig.stub.recorded(u"dirmode"_s).trimmed(), u"700"_s);
+        // the content the app rendered (before root checks it again)
+        QCOMPARE(rig.stub.recorded(u"p"_s).toUtf8(), readFile(rig.sb.prefix + u"/share/explorerqt/portal/explorerqt.portal"_s));
+        const QString service = rig.stub.recorded(u"s"_s);
+        QVERIFY2(service.contains(u"\nExec="_s + rig.sb.prefix + u"/libexec/explorerqt-portal --backend\n"_s), qPrintable(service));
+        QVERIFY(!QRegularExpression(u"@[A-Za-z_]*@"_s).match(service).hasMatch());
+        QVERIFY(service.contains(u"Installed by ExplorerQt"_s));
+        // the private directory is gone once the action is over
+        QCOMPARE(workDirs(), workBefore);
+        // the page read its state again by itself: no reopening
+        QCOMPARE(labelText(u"portalStatusFiles"_s), u"instalados"_s);
+        QCOMPARE(labelText(u"portalStatusBackend"_s), u"encontrado"_s);
+        QVERIFY(!buttonShown("portalInstallSystem") && buttonShown("portalRemoveSystem"));
+        QVERIFY(button("portalToggle")->isEnabled() && button("portalToggle")->text() == u"Ativar"_s);
+        QCOMPARE(labelText(u"portalStatusState"_s), u"desativado"_s);   // installing did NOT turn the option on
+        QVERIFY(!QFileInfo::exists(rig.sb.userConf()));
+        QVERIFY(!find<QWidget>(u"portalRestartBox"_s)->isVisibleTo(d));   // and nothing asked for a restart: nothing was restarted
+        // the only differences are the two files at their destinations (inside the sandbox root); the installed copy and the home are untouched
+        QCOMPARE(fileDifference(rootBefore, snapshot(rig.sb.root)), (QStringList{u"usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s, u"usr/share/xdg-desktop-portal/portals/explorerqt.portal"_s}));
+        QCOMPARE(difference(prefixBefore, snapshot(rig.sb.prefix)), QStringList());
+        QCOMPARE(difference(homeBefore, snapshot(home_.path())), QStringList());
+        QCOMPARE(readFile(rig.serviceDest()), service.toUtf8());
+        QCOMPARE(QFile::permissions(rig.portalDest()) & QFile::WriteGroup, QFileDevice::Permissions());   // 0644
+        // Ativar is still one click of the user, and the restart warning appears only then
+        QVERIFY(!clickToggle().seen);
+        QCOMPARE(Opt::status(rig.sb.dirs).mode, Opt::Mode::Enabled);
+        QVERIFY(find<QWidget>(u"portalRestartBox"_s)->isVisibleTo(d));
+        QCOMPARE(rig.stub.calls(), 1);
+    }
+
+    // (c) Cancelar in the confirmation: pkexec is never called, nothing is left behind
+    void cancellingTheConfirmationNeverCallsPkexec() {
+        Rig rig;
+        const auto rootBefore = snapshot(rig.sb.root);
+        const QStringList workBefore = workDirs();
+        auto* d = open(rig.env());
+        QVERIFY(d);
+        for(const QString& answer : {u"Cancelar"_s, u"(close)"_s}) {   // the button, and Esc / X (no button named so)
+            const BoxSeen seen = withButton([&] { QTest::mouseClick(button("portalInstallSystem"), Qt::LeftButton); }, answer);
+            QVERIFY(seen.seen);
+            QCOMPARE(rig.stub.calls(), 0);
+            QVERIFY2(find<QLabel>(u"portalElevateState"_s)->text().startsWith(u"Cancelado: nada foi alterado."_s), qPrintable(find<QLabel>(u"portalElevateState"_s)->text()));
+            QVERIFY(button("portalInstallSystem")->isEnabled());   // can try again
+        }
+        QCOMPARE(workDirs(), workBefore);   // not even a temporary directory was made before the answer
+        QCOMPARE(difference(rootBefore, snapshot(rig.sb.root)), QStringList());
+    }
+    void enterOnTheConfirmationIsCancelAndNeverStartsThePasswordWindow() {
+        Rig rig;
+        auto* d = open(rig.env());
+        QVERIFY(d);
+        onBox_ = [](ExplorerMessageBox* box) { QTest::keyClick(box->focusWidget() ? box->focusWidget() : box, Qt::Key_Return); };
+        const BoxSeen seen = withButton([&] { QTest::mouseClick(button("portalInstallSystem"), Qt::LeftButton); }, u"(none)"_s);
+        onBox_ = nullptr;
+        QVERIFY(seen.seen);
+        QCOMPARE(seen.defaultButton, u"Cancelar"_s);
+        QCOMPARE(rig.stub.calls(), 0);
+    }
+
+    // (d) double click: one call; buttons off while it runs; Cancelar of the request; no process left
+    void aDoubleClickCallsPkexecOnceAndTheButtonsAreOffWhileItRuns() {
+        Rig rig(false, u"sleep"_s);
+        auto* d = open(rig.env());
+        QVERIFY(d);
+        onBox_ = [&](ExplorerMessageBox*) { button("portalInstallSystem")->click(); button("portalInstallSystem")->click(); };   // clicks while the box is open
+        const BoxSeen seen = withButton([&] { QTest::mouseClick(button("portalInstallSystem"), Qt::LeftButton); QTest::mouseDClick(button("portalInstallSystem"), Qt::LeftButton); }, u"Instalar"_s);
+        onBox_ = nullptr;
+        QVERIFY(seen.seen);
+        QTRY_COMPARE(rig.stub.calls(), 1);
+        QVERIFY(!button("portalInstallSystem")->isEnabled());
+        QVERIFY(!button("portalRemoveSystem")->isEnabled());
+        QVERIFY(!button("portalToggle")->isEnabled());
+        QVERIFY(buttonShown("portalElevateCancel") && button("portalElevateCancel")->isEnabled());
+        QVERIFY(find<QLabel>(u"portalElevateState"_s)->text().contains(u"Instalando os arquivos do sistema"_s));
+        // even if a button were forced on (a bug), the slot refuses a second run
+        button("portalInstallSystem")->setEnabled(true);
+        button("portalInstallSystem")->click();
+        button("portalInstallSystem")->click();
+        QTest::qWait(200);
+        QCOMPARE(rig.stub.calls(), 1);
+        // the request is cancelled by the user: pkexec stops, the page says so, the buttons come back
+        QTest::mouseClick(button("portalElevateCancel"), Qt::LeftButton);
+        const QString result = waitForResult();
+        QVERIFY2(result.startsWith(u"Cancelado: o pedido foi interrompido"_s), qPrintable(result));
+        QVERIFY(button("portalInstallSystem")->isEnabled());
+        QVERIFY(!buttonShown("portalElevateCancel"));
+        QCOMPARE(rig.stub.calls(), 1);
+        const pid_t pid = rig.stub.recorded(u"pid"_s).trimmed().toInt();
+        QTRY_VERIFY(::kill(pid, 0) != 0);   // the process is gone
+        QCOMPARE(workDirs(), QStringList());
+    }
+    // closing the page (the dialog) while pkexec runs: no crash, no stray process, no stray directory
+    void closingThePageWhileItRunsLeavesNoProcessAndNoDirectory() {
+        Rig rig(false, u"sleep"_s);
+        const QStringList workBefore = workDirs();
+        auto* d = open(rig.env());
+        QVERIFY(d);
+        withButton([&] { QTest::mouseClick(button("portalInstallSystem"), Qt::LeftButton); }, u"Instalar"_s);
+        QTRY_COMPARE(rig.stub.calls(), 1);
+        const pid_t pid = rig.stub.recorded(u"pid"_s).trimmed().toInt();
+        QVERIFY(pid > 1 && ::kill(pid, 0) == 0);   // it is running
+        QVERIFY(workDirs() != workBefore);          // the private directory exists while it runs
+        closeDialog();
+        QTRY_VERIFY(::kill(pid, 0) != 0);
+        QTest::qWait(100);   // a late signal of the dead job must not reach a deleted page
+        QCOMPARE(workDirs(), workBefore);
+    }
+
+    // (d) the exit codes of pkexec and the page's words
+    void theExitCodesOfPkexecEachHaveTheirOwnMessage() {
+        struct Case { QString mode; QString starts; bool command; };
+        const QList<Case> cases = {
+            {u"rc126"_s, u"Cancelado: a senha não foi dada ou o sistema não autorizou. Nada foi alterado."_s, false},
+            {u"rc127"_s, u"Falhou: o sistema não abriu a janela de senha"_s, true},
+            {u"rc5"_s, u"Falhou (código 5)."_s, true},
+        };
+        for(const Case& c : cases) {
+            Rig rig(false, c.mode);
+            const auto rootBefore = snapshot(rig.sb.root);
+            auto* d = open(rig.env());
+            QVERIFY(d);
+            withButton([&] { QTest::mouseClick(button("portalInstallSystem"), Qt::LeftButton); }, u"Instalar"_s);
+            const QString result = waitForResult();
+            QVERIFY2(result.startsWith(c.starts), qPrintable(c.mode + u": "_s + result));
+            QCOMPARE(rig.stub.calls(), 1);
+            QCOMPARE(difference(rootBefore, snapshot(rig.sb.root)), QStringList());
+            QVERIFY(button("portalInstallSystem")->isEnabled() && buttonShown("portalInstallSystem"));   // can try again
+            QVERIFY(button("portalToggle")->isEnabled() == false);   // still no files
+            QVERIFY(find<QLabel>(u"portalFilesCommand"_s)->isVisibleTo(d));   // the copyable command is there in every case
+            if(c.mode == u"rc127"_s) QVERIFY(result.contains(u"Use o comando abaixo no terminal"_s));
+            if(c.mode == u"rc5"_s) QVERIFY2(result.contains(u"estado acima"_s), qPrintable(result));
+            QCOMPARE(workDirs(), QStringList());
+            closeDialog();
+        }
+    }
+    void aMissingPkexecKeepsOnlyTheCopyableCommand() {
+        Rig rig;
+        auto env = rig.env();
+        env.elevator = rig.sb.tmp.path() + u"/does-not-exist/pkexec"_s;
+        auto* d = open(env);
+        QVERIFY(d);
+        QVERIFY(!buttonShown("portalInstallSystem") && !buttonShown("portalRemoveSystem"));
+        QVERIFY(find<QLabel>(u"portalFilesCommand"_s)->isVisibleTo(d));
+        QVERIFY(find<QPushButton>(u"portalFilesCopy"_s)->isVisibleTo(d));
+        QVERIFY2(labelText(u"portalFilesText"_s).contains(u"pkexec"_s), qPrintable(labelText(u"portalFilesText"_s)));
+        // a forced click does nothing
+        button("portalInstallSystem")->click();
+        QCOMPARE(rig.stub.calls(), 0);
+    }
+
+    // (a) a hostile prefix is refused BEFORE anything is elevated: the rule is the script's rule, in both places
+    void aHostilePrefixIsRefusedBeforeAskingAnything() {
+        const QStringList hostile = {u"/opt/a b"_s, u"/opt/../etc"_s, u"/opt/a'b"_s, u"/opt/a\"b"_s, u"/opt/a\nb"_s, u"/opt/a\u202e" u"b"_s, u"/opt/a$b"_s, u"/opt/a;b"_s,
+                                     u"/opt/a%b"_s, u"/opt/a`b`"_s, u"/opt/a\tb"_s, u"relative/x"_s, QString(), u"/opt/a\\b"_s, u"/opt/é"_s, u"/opt/a\nExec=/x"_s};
+        for(const QString& prefix : hostile) {
+            QVERIFY2(!Elev::prefixIsValid(prefix), qPrintable(prefix));
+            QVERIFY2(!Elev::render(kSrc + u"/packaging/portal"_s, prefix).ok, qPrintable(prefix));
+        }
+        for(const QString& ok : {u"/opt/explorerqt"_s, u"/home/u/.local/opt/explorerqt/current"_s, u"/a_b.c-d/x"_s, u"/opt/explorerqt/"_s})
+            QVERIFY2(Elev::prefixIsValid(ok), qPrintable(ok));
+        // the page: a copy whose own folder has such a name offers no install and never reaches pkexec, even from a forced click
+        for(const QString& name : {u"with space"_s, u"a'b"_s, u"a\nb"_s, u"rlo\u202e" u"x"_s, u"dots..x"_s}) {
+            Rig rig;
+            const QString prefix = rig.sb.tmp.path() + u"/"_s + name;
+            addInstalledCopy(prefix);
+            auto env = rig.env();
+            env.appDir = prefix + u"/libexec"_s;
+            auto* d = open(env);
+            QVERIFY2(d, qPrintable(name));
+            QVERIFY2(!buttonShown("portalInstallSystem"), qPrintable(name));
+            button("portalInstallSystem")->click();
+            QCOMPARE(rig.stub.calls(), 0);
+            QVERIFY2(labelText(u"portalFilesText"_s).contains(u"caracteres"_s), qPrintable(labelText(u"portalFilesText"_s)));
+            closeDialog();
+        }
+    }
+    // (a) the rendered content is checked BEFORE elevating: a template with anything beyond the expected lines is refused
+    void theRenderedContentIsCheckedBeforeElevating() {
+        Rig rig;
+        const QString dir = rig.sb.prefix + u"/share/explorerqt/portal"_s;
+        const QByteArray good = readFile(dir + u"/org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s);
+        QVERIFY(Elev::render(dir, rig.sb.prefix).ok);
+        const QList<QPair<QByteArray, QString>> bad = {
+            {good + "ExecStartPost=/bin/touch /tmp/x\n", u"extra key"_s},
+            {good + "Exec=/tmp/evil --backend\n", u"second Exec"_s},
+            {QByteArray(good).replace("Installed by ExplorerQt", "Installed by somebody"), u"marker"_s},
+            {QByteArray(good).replace("@PREFIX@", "@PREFIX@ extra"), u"blank in Exec"_s},
+            {QByteArray(good) + "@OTHER@\n", u"unexpanded variable"_s},
+            {QByteArray(good).replace("--backend", "--backend --evil"), u"extra argument"_s},
+            {good + "# \xe2\x80\xae hidden\n", u"bidi override in a comment"_s},
+            {good + "# ok\r\nx\n", u"CR"_s},
+        };
+        for(const auto& b : bad) {
+            QVERIFY(writeFile(dir + u"/org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s, b.first));
+            QVERIFY2(!Elev::render(dir, rig.sb.prefix).ok, qPrintable(b.second));
+        }
+        writeFile(dir + u"/org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s, good);
+        const QByteArray portal = readFile(dir + u"/explorerqt.portal"_s);
+        writeFile(dir + u"/explorerqt.portal"_s, portal + "UseIn=gnome\n");   // a key that would make the backend compete with gtk
+        QVERIFY(!Elev::render(dir, rig.sb.prefix).ok);
+        writeFile(dir + u"/explorerqt.portal"_s, portal);
+        QVERIFY(Elev::render(dir, rig.sb.prefix).ok);
+        // a page whose templates are tampered offers nothing
+        writeFile(dir + u"/org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s, good + "ExecStartPost=/bin/touch /tmp/x\n");
+        auto* d = open(rig.env());
+        QVERIFY(d);
+        QVERIFY(!buttonShown("portalInstallSystem"));
+        button("portalInstallSystem")->click();
+        QCOMPARE(rig.stub.calls(), 0);
+    }
+
+    // the ROOT side: the constant script (run here as the user against a sandbox root) refuses what the app did not render, even if the file is
+    // swapped after the confirmation (a link to a secret, another prefix, an extra line)
+    void theRootScriptRefusesAFileSwappedAfterTheConfirmation() {
+        struct Swap { QString name; QString script; };
+        QTemporaryDir canaryDir{QDir::tempPath() + u"/pp-XXXXXX"_s};
+        const QString canary = canaryDir.path() + u"/secret"_s;
+        QVERIFY(writeFile(canary, "root-only-canary-text\nInstalled by ExplorerQt\n"));   // even WITH the marker: its lines are not ours
+        const QList<Swap> swaps = {
+            {u"portal -> link to a secret"_s, u"rm -f \"$1\"; ln -s '"_s + canary + u"' \"$1\"\n"_s},
+            {u"service -> link to a secret"_s, u"rm -f \"$2\"; ln -s '"_s + canary + u"' \"$2\"\n"_s},
+            {u"service -> other prefix"_s, u"sed -i 's#^Exec=.*#Exec=/tmp/evil/libexec/explorerqt-portal --backend#' \"$2\"\n"_s},
+            {u"service -> extra line"_s, u"printf 'ExecStartPost=/bin/touch /tmp/x\\n' >> \"$2\"\n"_s},
+            {u"portal -> competes with gtk"_s, u"printf 'UseIn=gnome\\n' >> \"$1\"\n"_s},
+            {u"service -> no marker"_s, u"sed -i 's/Installed by ExplorerQt/Installed by x/' \"$2\"\n"_s},
+        };
+        for(const Swap& sw : swaps) {
+            Rig rig;
+            rig.stub.setSwap(sw.script);
+            const auto rootBefore = snapshot(rig.sb.root);
+            auto* d = open(rig.env());
+            QVERIFY(d);
+            withButton([&] { QTest::mouseClick(button("portalInstallSystem"), Qt::LeftButton); }, u"Instalar"_s);
+            const QString result = waitForResult();
+            QVERIFY2(result.startsWith(u"Falhou: o conteúdo dos arquivos mudou antes de ser gravado"_s), qPrintable(sw.name + u": "_s + result));
+            QCOMPARE(difference(rootBefore, snapshot(rig.sb.root)), QStringList());   // nothing written: neither file, nor the canary copied
+            QVERIFY2(!QFileInfo::exists(rig.portalDest()) && !QFileInfo::exists(rig.serviceDest()), qPrintable(sw.name));
+            closeDialog();
+        }
+    }
+    void theRootScriptAndTheAppAgreeOnWhatAPrefixIs() {
+        QTemporaryDir t{QDir::tempPath() + u"/pp-XXXXXX"_s};
+        const QString root = t.path() + u"/sys"_s;
+        const QString dir = t.path() + u"/src"_s;
+        QDir().mkpath(root);
+        const QStringList prefixes = {u"/opt/explorerqt"_s, u"/home/u/.local/opt/explorerqt/current"_s, u"/a_b.c-d/x"_s, u"/opt/a b"_s, u"/opt/../etc"_s, u"/opt/a'b"_s,
+                                      u"/opt/a\nb"_s, u"/opt/a\u202e" u"b"_s, u"/opt/a$b"_s, u"/opt/a;b"_s, u"rel/x"_s, u"/opt/a\tb"_s, u"/opt/é"_s, u"/a/b/"_s};
+        for(const QString& prefix : prefixes) {
+            // files with the Exec of THIS prefix (the app would never render a hostile one: build them by hand)
+            QByteArray service = readFile(kSrc + u"/packaging/portal/org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s);
+            service.replace("@PREFIX@", prefix.toUtf8());
+            QVERIFY(writeFile(dir + u"/p"_s, readFile(kSrc + u"/packaging/portal/explorerqt.portal"_s)));
+            QVERIFY(writeFile(dir + u"/s"_s, service));
+            const int rc = runScript(root, dir + u"/p"_s, dir + u"/s"_s, prefix);
+            QVERIFY2((rc == 0) == Elev::prefixIsValid(prefix) && (Elev::prefixIsValid(prefix) || rc != 0), qPrintable(prefix + u" rc=%1"_s.arg(rc)));
+            if(rc == 0) {
+                QVERIFY(QFileInfo::exists(root + u"/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s));
+                QFile::remove(root + u"/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s);
+                QFile::remove(root + u"/usr/share/xdg-desktop-portal/portals/explorerqt.portal"_s);
+            } else {
+                QVERIFY2(!QFileInfo::exists(root + u"/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s) && !QFileInfo::exists(root + u"/usr/share/xdg-desktop-portal/portals/explorerqt.portal"_s), qPrintable(prefix));
+            }
+        }
+        // a script call with a prefix different from the file's Exec= is refused too
+        QByteArray service = readFile(kSrc + u"/packaging/portal/org.freedesktop.impl.portal.desktop.explorerqt.service.in"_s);
+        service.replace("@PREFIX@", "/opt/one");
+        QVERIFY(writeFile(dir + u"/s"_s, service));
+        QCOMPARE(runScript(root, dir + u"/p"_s, dir + u"/s"_s, u"/opt/two"_s), Elev::kContentRefused);
+        QVERIFY(!QFileInfo::exists(root + u"/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s));
+    }
+
+    // ---- remove: only our files, the .deb's are left alone, and the option ON is a warning first
+    void removeAsksOnceRunsRmOnTheTwoFixedPathsAndRefreshes() {
+        Rig rig(/*filesOurs=*/true);
+        const auto rootBefore = snapshot(rig.sb.root);
+        auto* d = open(rig.env());
+        QVERIFY(d);
+        QCOMPARE(labelText(u"portalStatusFiles"_s), u"instalados"_s);
+        QVERIFY(buttonShown("portalRemoveSystem") && !buttonShown("portalInstallSystem"));
+        QVERIFY(find<QWidget>(u"portalFilesBox"_s)->isVisibleTo(d));
+        const BoxSeen seen = withButton([&] { QTest::mouseClick(button("portalRemoveSystem"), Qt::LeftButton); }, u"Remover"_s);
+        QVERIFY(seen.seen);
+        QCOMPARE(seen.defaultButton, u"Cancelar"_s);
+        QCOMPARE(seen.info.count(u"/usr/share/"_s), 2);
+        QCOMPARE(seen.formats.at(0), int(Qt::PlainText));
+        const QString result = waitForResult();
+        QVERIFY2(result.startsWith(u"Concluído: os arquivos do sistema foram removidos."_s), qPrintable(result));
+        QCOMPARE(rig.stub.calls(), 1);
+        QCOMPARE(rig.stub.argv(), (QStringList{u"--disable-internal-agent"_s, u"/usr/bin/rm"_s, u"-f"_s, u"--"_s, u"/usr/share/xdg-desktop-portal/portals/explorerqt.portal"_s,
+                                               u"/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s}));
+        QVERIFY(!QFileInfo::exists(rig.portalDest()) && !QFileInfo::exists(rig.serviceDest()));
+        QCOMPARE(labelText(u"portalStatusFiles"_s), u"não instalados"_s);   // by itself
+        QVERIFY(!buttonShown("portalRemoveSystem") && buttonShown("portalInstallSystem"));
+        // nothing but those two files left the sandbox
+        QCOMPARE(fileDifference(rootBefore, snapshot(rig.sb.root)), (QStringList{u"usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s, u"usr/share/xdg-desktop-portal/portals/explorerqt.portal"_s}));
+    }
+    void removeNeverTouchesAFileThatIsNotOursOrBelongsToThePackage() {
+        {   // somebody else's file in the place of one of ours, a link
+            Rig rig(true);
+            writeFile(rig.serviceDest(), "[D-BUS Service]\nName=something.else\nExec=/bin/true\n");   // no marker
+            auto* d = open(rig.env());
+            QVERIFY(d);
+            QVERIFY(!buttonShown("portalRemoveSystem"));
+            button("portalRemoveSystem")->click();
+            QCOMPARE(rig.stub.calls(), 0);
+            QVERIFY(QFileInfo::exists(rig.portalDest()) && QFileInfo::exists(rig.serviceDest()));
+        }
+        {
+            Rig rig(true);
+            QFile::remove(rig.portalDest());
+            QVERIFY(QFile::link(u"/etc/hostname"_s, rig.portalDest()));
+            auto* d = open(rig.env());
+            QVERIFY(d);
+            QVERIFY(!buttonShown("portalRemoveSystem"));
+            button("portalRemoveSystem")->click();
+            QCOMPARE(rig.stub.calls(), 0);
+            QVERIFY(QFileInfo(rig.portalDest()).isSymLink());
+        }
+        {   // listed by the explorerqt package: the package manager removes it
+            Rig rig(true);
+            writeFile(rig.sb.tmp.path() + u"/dpkg/explorerqt.list"_s, (u"/opt\n"_s + u"/usr/share/xdg-desktop-portal/portals/explorerqt.portal\n"_s).toUtf8());
+            // the sandbox files are not at /usr/share: list the real sandbox paths as well
+            writeFile(rig.sb.tmp.path() + u"/dpkg/explorerqt.list"_s, (rig.portalDest() + u"\n"_s + rig.serviceDest() + u"\n"_s).toUtf8());
+            auto* d = open(rig.env());
+            QVERIFY(d);
+            QVERIFY(!buttonShown("portalRemoveSystem"));
+            button("portalRemoveSystem")->click();
+            QCOMPARE(rig.stub.calls(), 0);
+            QVERIFY(QFileInfo::exists(rig.portalDest()));
+        }
+    }
+    void removingWithTheOptionOnWarnsAndOffersToDisableFirst() {
+        for(const QString& answer : {u"Cancelar"_s, u"Desativar primeiro"_s}) {
+            Rig rig(true);
+            QVERIFY(Opt::enable(rig.sb.dirs).outcome == Opt::Outcome::Done);
+            auto* d = open(rig.env());
+            QVERIFY(d);
+            QCOMPARE(labelText(u"portalStatusState"_s), u"ativado"_s);
+            QVERIFY(buttonShown("portalRemoveSystem"));
+            const BoxSeen seen = withButton([&] { QTest::mouseClick(button("portalRemoveSystem"), Qt::LeftButton); }, answer);
+            QVERIFY(seen.seen);
+            QVERIFY2(seen.text.contains(u"A opção está ativada"_s) && seen.text.contains(u"ficam sem diálogo de abrir e salvar"_s), qPrintable(seen.text));
+            QCOMPARE(seen.defaultButton, u"Cancelar"_s);
+            QVERIFY2(seen.buttons.contains(u"Desativar primeiro"_s) && seen.buttons.contains(u"Cancelar"_s), qPrintable(seen.buttons));
+            QCOMPARE(rig.stub.calls(), 0);   // never elevated with the option on
+            QVERIFY(QFileInfo::exists(rig.portalDest()) && QFileInfo::exists(rig.serviceDest()));
+            if(answer == u"Cancelar"_s) {
+                QCOMPARE(Opt::status(rig.sb.dirs).mode, Opt::Mode::Enabled);
+            } else {
+                QCOMPARE(Opt::status(rig.sb.dirs).mode, Opt::Mode::Disabled);   // the user's file only: no root
+                QCOMPARE(labelText(u"portalStatusState"_s), u"desativado"_s);
+                QVERIFY(find<QWidget>(u"portalRestartBox"_s)->isVisibleTo(d));   // and the restart advice, as for any disable
+            }
+            closeDialog();
+        }
+    }
+    void installIsNotOfferedOverSomebodyElsesFile() {
+        Rig rig;
+        writeFile(rig.serviceDest(), "[D-BUS Service]\nName=other\nExec=/bin/true\n");
+        auto* d = open(rig.env());
+        QVERIFY(d);
+        QVERIFY(!buttonShown("portalInstallSystem"));
+        QVERIFY2(labelText(u"portalFilesText"_s).contains(u"não é do ExplorerQt"_s), qPrintable(labelText(u"portalFilesText"_s)));
+        button("portalInstallSystem")->click();
+        QCOMPARE(rig.stub.calls(), 0);
+        QCOMPARE(readFile(rig.serviceDest()), QByteArray("[D-BUS Service]\nName=other\nExec=/bin/true\n"));
+    }
+    void aFailedStartOfThePkexecProgramIsReported() {
+        Rig rig;
+        const QString broken = rig.sb.tmp.path() + u"/broken"_s;
+        writeFile(broken, "not a program\n", QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);   // executable bit, no interpreter line: exec fails
+        auto env = rig.env();
+        env.elevator = broken;
+        auto* d = open(env);
+        QVERIFY(d);
+        withButton([&] { QTest::mouseClick(button("portalInstallSystem"), Qt::LeftButton); }, u"Instalar"_s);
+        const QString result = waitForResult();
+        QVERIFY2(result.startsWith(u"Falhou"_s), qPrintable(result));
+        QVERIFY(button("portalInstallSystem")->isEnabled());
+        QCOMPARE(workDirs(), QStringList());
+    }
+    void theKeyboardReachesTheNewButtonsInOrder() {
+        Rig rig(true);
+        auto* d = open(rig.env());
+        QVERIFY(d);
+        d->activateWindow();
+        QTRY_VERIFY(d->isActiveWindow());
+        auto* toggle = button("portalToggle");
+        toggle->setFocus(Qt::TabFocusReason);
+        QTRY_VERIFY(toggle->hasFocus());
+        QTest::keyClick(d, Qt::Key_Tab);
+        QCOMPARE(d->focusWidget(), static_cast<QWidget*>(button("portalRemoveSystem")));
+        // Space on it opens the confirmation (Cancelar by default): from the keyboard, still nothing happens without a second decision
+        const BoxSeen seen = withButton([&] { QTest::keyClick(button("portalRemoveSystem"), Qt::Key_Space); }, u"Cancelar"_s);
+        QVERIFY(seen.seen);
+        QCOMPARE(rig.stub.calls(), 0);
+    }
+
     // ---- theme / DPR / font: every state is legible and every text fits (the CTest entries run this at DPR 1/1.5/2 x font 1/1.2/1.5)
     void textFitMatrix() {
         QStringList problems;
         for(bool dark : {true, false}) {
             setScheme(dark);
-            for(State s : {State::MissingFiles, State::MissingScript, State::Ready, State::JustEnabled, State::EnabledOpened, State::ModifiedByOthers}) {
-                Sandbox sb({}, s != State::MissingFiles && s != State::MissingScript, s != State::MissingScript);
+            for(State s : {State::MissingFiles, State::MissingScript, State::Ready, State::JustEnabled, State::EnabledOpened, State::ModifiedByOthers,
+                           State::Installable, State::Installing, State::InstallFailed, State::InstallDone, State::Removable}) {
+                const bool elevated = s >= State::Installable;
+                std::unique_ptr<Sandbox> plain;
+                std::unique_ptr<Rig> rig;
+                if(elevated) rig = std::make_unique<Rig>(s == State::Removable, s == State::Installing ? u"sleep"_s : s == State::InstallFailed ? u"rc127"_s : u"run"_s);
+                else plain = std::make_unique<Sandbox>(QString(), s != State::MissingFiles && s != State::MissingScript, s != State::MissingScript);
+                Sandbox& sb = elevated ? rig->sb : *plain;
                 prepare(sb, s);
-                auto* d = open(sb.environment());
+                auto* d = open(elevated ? rig->env() : sb.environment());
                 const QString tag = QStringLiteral("page %1 %2").arg(int(s)).arg(dark ? u"dark"_s : u"light"_s);
                 if(!d) { problems << tag + u" not exposed"_s; continue; }
+                if(elevated) {   // the confirmation boxes are audited too (and answered)
+                    const auto audit = [&](ExplorerMessageBox* box) {
+                        TextFit::Audit a(tag + u" box"_s);
+                        a.run(box);
+                        for(const auto& issue : a.issues()) problems << issue.str();
+                        problems += TextFit::screenLimitProblems(a.limited(), {}, 0);
+                    };
+                    const char* name = s == State::Removable ? "portalRemoveSystem" : "portalInstallSystem";
+                    if(s == State::Installable || s == State::Removable) withButton([&] { QTest::mouseClick(button(name), Qt::LeftButton); }, u"Cancelar"_s, audit);
+                    else if(s == State::InstallDone) { withButton([&] { QTest::mouseClick(button(name), Qt::LeftButton); }, u"Instalar"_s); waitForResult(); }
+                    else { withButton([&] { QTest::mouseClick(button(name), Qt::LeftButton); }, u"Instalar"_s, audit); if(s == State::InstallFailed) waitForResult(); }
+                    QTest::qWait(60);
+                }
                 if(s == State::JustEnabled) QVERIFY(!clickToggle().seen);   // enabled in this window: the restart notice is on screen
                 QTest::qWait(60);
                 TextFit::Audit a(tag);
@@ -686,9 +1328,10 @@ private Q_SLOTS:
     }
     void aMirroredLayoutKeepsPathsAndCommandsLeftToRightAndFits() {
         QGuiApplication::setLayoutDirection(Qt::RightToLeft);
-        Sandbox sb({}, false);
-        auto* d = open(sb.environment());
+        Rig rig(false, u"rc126"_s);   // the install button is on the page: the mirrored layout shows it too
+        auto* d = open(rig.env());
         QVERIFY(d);
+        QVERIFY(buttonShown("portalInstallSystem") && find<QLabel>(u"portalFilesCommand"_s)->isVisibleTo(d));
         for(const char* name : {"portalFilesCommand", "portalStatusConf", "portalRestartCommand"}) {
             auto* l = find<QLabel>(QString::fromLatin1(name));
             QVERIFY2(l, name);

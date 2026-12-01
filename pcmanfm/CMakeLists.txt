@@ -44,6 +44,8 @@ set(pcmanfm_CORE_SRCS
     explorerlegacymigration.h
     explorerportaloptin.cpp
     explorerportaloptin.h
+    explorerportalelevate.cpp
+    explorerportalelevate.h
     explorerportalpage.cpp
     explorerportalpage.h
     explorercomputersource.cpp
