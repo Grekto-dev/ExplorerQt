@@ -710,6 +710,16 @@ private Q_SLOTS:
             for(const QString& role : *list) {
                 QVERIFY2(!ExplorerIcons::hasRedrawnArt(role) && !ExplorerIcons::hasWindowsArt(role), qPrintable(role));
                 QVERIFY2(!ExplorerIcons::resourcePath(role, dark).contains(QLatin1String("redrawn")), qPrintable(role));
+                // w33: the two states of the Lixeira exist in Fluent too (the outline / the filled Delete glyph), framed as the role they stand for
+                if(role.startsWith(QLatin1String("recycle-bin"))) {
+                    const QString stand = role == QLatin1String("recycle-bin-full") ? QStringLiteral("trash") : QStringLiteral("delete");
+                    const QString file = fromNames(QStringLiteral(":/icons/names.json"), stand);
+                    QVERIFY2(!file.isEmpty() && !ExplorerIcons::icon(role).isNull(), qPrintable(role));
+                    const QIcon art(QStringLiteral(":/icons/") + (dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent")) + QStringLiteral("/scalable/") + file + QStringLiteral(".svg"));
+                    const QImage reference = IconFrame::normalize([&](int px) { return art.pixmap(px, px).toImage(); }, IconFrame::categoryOf(role), 32);
+                    QVERIFY2(drawn(role) == reference, qPrintable(role + QStringLiteral(": not the Fluent Delete glyph of its state")));
+                    continue;
+                }
                 const QImage fluent = fluentReference(role, dark, 32);
                 if(fluent.isNull()) { QVERIFY2(ExplorerIcons::icon(role).isNull(), qPrintable(role + QStringLiteral(": a redrawn-only name must not resolve in Fluent"))); continue; }
                 QVERIFY2(drawn(role) == fluent, qPrintable(role + QStringLiteral(": not pure Fluent")));

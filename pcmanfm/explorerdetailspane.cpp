@@ -174,6 +174,7 @@ Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, 
         else if(folder && folder.isNative() && QDir::cleanPath(localPathOf(folder)) == QDir::homePath()) iconName = QStringLiteral("home");
         c.title = QObject::tr("%1 (%2)").arg(name, itemsText(itemCount));
         c.icon = ExplorerIcons::icon(iconName);
+        if(uri == QLatin1String("trash:///")) c.icon = ExplorerIcons::trashIcon(itemCount > 0);   // the empty / the full bin, by what the folder lists now
         c.info = info;
         return c;
     }

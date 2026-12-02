@@ -66,6 +66,7 @@ namespace {
 
 constexpr int kRoleKey = Qt::UserRole + 100;     // semantic icon role we attach to items we create/rename
 constexpr int kPinnedKey = Qt::UserRole + 101;   // bool: show the pin glyph
+constexpr int kTrashFullKey = Qt::UserRole + 104;   // bool, on the node of the Lixeira: it holds something (libfm's own count, refreshed live)
 constexpr int kIconLeft = 36;                    // measured: icon box starts at x=37 in the crop (pane at x=1)
 constexpr int kTextLeft = 55;                    // measured: label ink starts at x~56 in the crop
 constexpr int kLabelRightPad = 4;
@@ -107,6 +108,14 @@ Fm::PlacesModelItem* placesItem(const QModelIndex& proxyIndex) {
     QStandardItem* item = src->itemFromIndex(proxy->mapToSource(proxyIndex));
     if(!item || item->type() < Fm::PlacesModelItem::Places) return nullptr;
     return static_cast<Fm::PlacesModelItem*>(item);
+}
+
+// libfm's own test for an empty bin: PlacesModel watches trash:/// (GFileMonitor, 250 ms debounce), asks the item count and swaps the item's icon between
+// "user-trash" (nothing in it) and "user-trash-full" (something in it). The row of the navigation pane follows that item at every change.
+bool trashIsEmpty(Fm::PlacesModelItem* item) {
+    if(!item) return true;
+    auto icn = item->icon();
+    return !icn || icn->qicon().name() == QLatin1String("user-trash");
 }
 
 QString semanticRole(const QModelIndex& index) {
@@ -195,7 +204,10 @@ public:
         }
         p->setRenderHint(QPainter::Antialiasing, false);
         const QString role = semanticRole(index);
-        const QIcon icon = ExplorerIcons::icon(role);
+        // The Lixeira is the one row whose picture depends on what is inside it (Windows: empty / full bin), decided at every paint
+        // like the theme: our tree keeps the state on the node, libfm's own view asks the item.
+        const QVariant full = index.data(kTrashFullKey);
+        const QIcon icon = role == QLatin1String("trash") ? ExplorerIcons::trashIcon(full.isValid() ? full.toBool() : !trashIsEmpty(placesItem(index))) : ExplorerIcons::icon(role);
         const QRect iconRect(kIconLeft + off, row.top() + (kExplorerNavItemHeight - kExplorerNavIconSize) / 2, kExplorerNavIconSize, kExplorerNavIconSize);
         if(!icon.isNull()) icon.paint(p, iconRect, Qt::AlignCenter, QIcon::Normal);
         const bool pinned = index.data(kPinnedKey).toBool();
@@ -339,13 +351,6 @@ bool terminalConfigured() {
     auto* app = qobject_cast<Application*>(QCoreApplication::instance());
     return app && !app->settings().terminal().isEmpty();
 }
-// libfm's own test for an empty bin: the place keeps the "user-trash" icon until something is in it.
-bool trashIsEmpty(Fm::PlacesModelItem* item) {
-    if(!item) return true;
-    auto icn = item->icon();
-    return !icn || icn->qicon().name() == QLatin1String("user-trash");
-}
-
 std::function<QString(const QString&)>& emptyTrashTargetHook() { static std::function<QString(const QString&)> h; return h; }
 
 class NavTree final : public QTreeView {
@@ -1022,7 +1027,8 @@ private:
         for(const Plan& p : std::as_const(plan)) now << QPersistentModelIndex(p.src->index());
         bool nodesLive = model_->rowCount() > 0 && built_.size() == now.size();
         for(int i = 0; nodesLive && i < now.size(); ++i) nodesLive = built_[i].isValid() && built_[i] == now[i];
-        if(sig == signature_ && nodesLive) return;
+        const bool trashFull = trash && !trashIsEmpty(trash);
+        if(sig == signature_ && nodesLive) { applyTrashState(trashFull); return; }   // the bin filling / emptying changes only its glyph
         signature_ = sig;
         built_ = now;
         setProperty("explorerNavRebuilds", property("explorerNavRebuilds").toInt() + 1);
@@ -1046,6 +1052,7 @@ private:
             (p.parent < 0 ? model_->invisibleRootItem() : nodes[p.parent])->appendRow(node);
             nodes << node;
         }
+        applyTrashState(trashFull);
         for(const QString& k : std::as_const(expandedKeys_)) { const QModelIndex i = findRole(k); if(i.isValid()) setExpanded(i, true); }
         if(expandAll_) expandAll();
         if(keepCursor && find(QModelIndex(), cursor).isValid()) selectionModel()->setCurrentIndex(find(QModelIndex(), cursor), QItemSelectionModel::ClearAndSelect);
@@ -1053,6 +1060,16 @@ private:
         doItemsLayout();
         verticalScrollBar()->setValue(qMin(scroll, verticalScrollBar()->maximum()));
         setUpdatesEnabled(true);
+    }
+    // The Lixeira node shows the empty or the full bin: set from libfm's item at every rebuild (PlacesModel refreshes that item's icon when
+    // trash:/// changes, whoever changed it) and repainted only when the state really flipped.
+    void applyTrashState(bool full) {
+        const QModelIndex node = findRole(QStringLiteral("trash"));
+        if(!node.isValid()) return;
+        const QVariant now = node.data(kTrashFullKey);
+        if(now.isValid() && now.toBool() == full) return;
+        model_->setData(node, full, kTrashFullKey);
+        viewport()->update();
     }
     static QByteArray readMountInfo() {
         // EXPLORER_NAV_MOUNTINFO: test seam (a file in the mountinfo format); the real table lives in /proc and never blocks

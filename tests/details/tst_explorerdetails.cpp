@@ -5,6 +5,7 @@
 #include "application.h"
 #include "exploreranimation.h"
 #include "explorerdetailspane.h"
+#include "explorericons.h"
 #include "explorercomputerpage.h"
 #include "mainwindow.h"
 #include "settings.h"
@@ -234,6 +235,17 @@ private Q_SLOTS:
         const Content c = describe({}, Fm::FilePath::fromLocalPath("/usr/share"), 12, pt);
         QCOMPARE(c.title, QStringLiteral("share (12 itens)"));
         QVERIFY(c.kind == Content::Kind::Location && !c.icon.isNull() && !c.info.isEmpty());
+    }
+
+    // w33: the pane of an open Lixeira shows the empty bin with nothing in it and the full bin with something
+    void theLixeiraLocationShowsTheEmptyOrTheFullBin() {
+        const QLocale pt(QLocale::Portuguese, QLocale::Brazil);
+        const auto pixels = [&](int n) { return describe({}, Fm::FilePath::fromUri("trash:///"), n, pt).icon.pixmap(32, 32).toImage(); };
+        const QImage empty = pixels(0), full = pixels(3);
+        QVERIFY(!empty.isNull() && !full.isNull());
+        QCOMPARE(empty, ExplorerIcons::trashIcon(false).pixmap(32, 32).toImage());
+        QCOMPARE(full, ExplorerIcons::trashIcon(true).pixmap(32, 32).toImage());
+        QVERIFY2(empty != full, "the empty and the full bin must be different pictures");
     }
 
     // ---- item 12: geometry of the command buttons (6 above, 4 below, 12 to the right, 92x36) -----------------------------

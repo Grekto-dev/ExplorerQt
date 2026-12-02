@@ -68,6 +68,21 @@ target_compile_options(tst_nav PRIVATE -fexceptions)
 target_include_directories(tst_nav PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_nav PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME nav-ui COMMAND tst_nav)
+# w33: the Lixeira row follows trash:/// live (empty / full glyph) in the three icon layers. The wrapper makes the private HOME/XDG tree and the
+# D-Bus session (gvfsd-trash serves the test's own bin); the Windows-theme rows need the synthetic icon hooks.
+if(EXPLORER_TEST_HOOKS)
+    find_program(TRASHLIVE_DBUS_RUN_SESSION dbus-run-session)
+    find_program(TRASHLIVE_BASH bash REQUIRED)
+    if(TRASHLIVE_DBUS_RUN_SESSION)
+        add_executable(tst_trashlive nav/tst_trashlive.cpp)
+        target_compile_options(tst_trashlive PRIVATE -fexceptions)
+        target_include_directories(tst_trashlive PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
+        target_link_libraries(tst_trashlive PRIVATE pcmanfm-core Qt6::Test Qt6::Network)
+        add_test(NAME nav-trash-live COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_trashlive>)
+        set_tests_properties(nav-trash-live PROPERTIES TIMEOUT 300
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+    endif()
+endif()
 set_tests_properties(nav-ui PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)
 # Wave 6 (lists): Details column order/widths after navigation and the colour of a selected folder icon, with the Fluent set at 1.5x / 2x
 # (DPR 1 is covered by explorer-content).
