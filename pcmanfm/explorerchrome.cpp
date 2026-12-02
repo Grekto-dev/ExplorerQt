@@ -1500,6 +1500,7 @@ private:
         setGeometry(parentWidget()->rect());
 
         auto* layout = area_->widget()->layout();
+        QToolButton* first = nullptr;
         for(int i = 0; i < layout->count(); ++i) {
             auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
             if(!segment) continue;
@@ -1508,6 +1509,14 @@ private:
             // The first crumb carries the Windows-style monochrome root silhouette of the current location (house, picture,
             // globe+monitor, monitor): pcmanfm/exploreraddressicon.cpp, docs/fidelity/icons-clean-d7.md.
             if(i == 0 && bar_->path().isValid()) ExplorerAddressIcon::apply(segment, bar_->path());
+            // The crumb right after the icon-only root "/" starts its text where the label that follows the start group does in Windows
+            // (its plate begins at the end of the 64 px group and the text 9 px in): 4 px less padding than a crumb in the middle of the path.
+            const bool afterRoot = i == 1 && first && BreadcrumbBehavior::isLeadFolders(first);
+            if(i >= 1 && segment->property("explorerAfterLead").toBool() != afterRoot) {
+                segment->setProperty("explorerAfterLead", afterRoot);
+                segment->style()->unpolish(segment); segment->style()->polish(segment); segment->updateGeometry();
+            }
+            if(i == 0) first = segment;
         }
         behavior_->refresh();
         update();
@@ -1625,14 +1634,19 @@ QWidget#explorerAddress { background:@field@; border:0; border-radius:4px; }
 QWidget#explorerAddress[explorerBarHot="true"] { background:@fieldHover@; }
 QWidget#explorerAddress QToolButton { background:transparent; border:0; border-radius:4px; padding:0 33px 0 9px; margin:0; min-height:32px; max-height:32px; color:@text@; }
 QWidget#explorerAddress QToolButton[explorerChevron="false"] { padding-right:9px; }
-/* the leading crumb (Home and This PC pages): 13 px, the 57 px icon box (16 px glyph + the room of the chevron plate), the name; QToolButton paints the name 4 px after
-   the icon box and reserves 14, so the right padding is 0 (nothing after the name) / 24 (the chevron box) instead of 9 / 33: the name gets the Windows 9 px of room */
-QWidget#explorerAddress QToolButton[explorerLead="true"] { padding:0 24px 0 13px; }
+/* the leading crumb (every first crumb: the places, a remote host; the root "/" below): 11 px + the 59 px icon box (the glyph, painted 2 px in by QToolButton = at +13, as in
+   Windows, + the room of the chevron plate), the name; QToolButton paints the name 4 px after the icon box and reserves 14, so the right padding is 0 (nothing after the
+   name) / 24 (the chevron box) instead of 9 / 33: the name gets the Windows 9 px of room */
+QWidget#explorerAddress QToolButton[explorerLead="true"] { padding:0 24px 0 11px; }
+QWidget#explorerAddress QToolButton[explorerLead="true"][explorerLeadFolders="true"] { padding:0 0 0 13px; }
+QWidget#explorerAddress QToolButton[explorerAfterLead="true"] { padding-left:5px; }
 QWidget#explorerAddress QToolButton[explorerLead="true"][explorerChevron="false"] { padding-right:0; }
-QWidget#explorerAddress QToolButton[explorerLead="true"][layoutDirection="RightToLeft"] { padding:0 13px 0 24px; }
+QWidget#explorerAddress QToolButton[explorerLead="true"][layoutDirection="RightToLeft"] { padding:0 11px 0 24px; }
 QWidget#explorerAddress QToolButton[explorerLead="true"][layoutDirection="RightToLeft"][explorerChevron="false"] { padding-left:0; }
+QWidget#explorerAddress QToolButton[explorerLead="true"][explorerLeadFolders="true"][layoutDirection="RightToLeft"] { padding:0 13px 0 0; }
 QWidget#explorerAddress QToolButton[layoutDirection="RightToLeft"] { padding:0 9px 0 33px; }
 QWidget#explorerAddress QToolButton[layoutDirection="RightToLeft"][explorerChevron="false"] { padding-left:9px; }
+QWidget#explorerAddress QToolButton[explorerAfterLead="true"][layoutDirection="RightToLeft"] { padding-right:5px; }
 QWidget#explorerAddress QToolButton#explorerPathMore, QWidget#explorerAddress QToolButton#explorerPathEnd { padding:0; margin:2px 0; min-height:28px; max-height:28px; }
 QWidget#explorerAddress QToolButton#explorerPathMore:hover, QWidget#explorerAddress QToolButton#explorerPathEnd:hover { background-color:@segHover@; }
 QWidget#explorerAddress QToolButton#explorerPathMore:pressed, QWidget#explorerAddress QToolButton#explorerPathEnd:pressed { background-color:@navPressed@; }

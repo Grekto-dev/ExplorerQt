@@ -269,7 +269,9 @@ private Q_SLOTS:
         auto* fly = flyoutOf(w.get());
         const int count = itemsOf(fly).size();
         QVERIFY(count >= 3);
-        const QPoint chevronBox = seg->mapToGlobal(QPoint(seg->width() - 24, 0));
+        // the first crumb is the start group of every path (icon + a 26 px chevron box that ends the 64 px crumb: docs/fidelity/address-first-crumb.md)
+        QVERIFY(seg->property("explorerLeadFolders").toBool() && seg->width() == 64);
+        const QPoint chevronBox = seg->mapToGlobal(QPoint(seg->width() - 26, 0));
         QVERIFY2(qAbs(fly->x() - chevronBox.x()) <= 1, qPrintable(QStringLiteral("x %1 vs chevron box %2").arg(fly->x()).arg(chevronBox.x())));
         const int barBottom = bar->mapToGlobal(QPoint(0, bar->height())).y();
         QVERIFY2(fly->y() >= barBottom && fly->y() <= barBottom + 3, qPrintable(QStringLiteral("y %1 vs bar bottom %2").arg(fly->y()).arg(barBottom)));

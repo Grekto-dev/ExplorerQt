@@ -1257,13 +1257,17 @@ void BreadcrumbBehavior::requestProbe(const QByteArray& dir) {
 }
 
 bool BreadcrumbBehavior::isLead(const QToolButton* segment) { return segment && segment->property("explorerLead").toBool(); }
+bool BreadcrumbBehavior::isLeadFolders(const QToolButton* segment) { return isLead(segment) && segment->property("explorerLeadFolders").toBool(); }
 
 BreadcrumbBehavior::Zone BreadcrumbBehavior::zoneAt(QToolButton* segment, const QPoint& local) const {
     if(local.y() < kGroupInset || local.y() >= segment->height() - kGroupInset) return Zone::None;
     if(isLead(segment)) {
         const int x = segment->layoutDirection() == Qt::RightToLeft ? segment->width() - 1 - local.x() : local.x();   // distance from the leading edge
         if(x < kLeadPadLeft + kLeadIconCell) return Zone::Icon;
-        if(x < kLeadWidth) return Zone::Lead;
+        if(x < kLeadWidth) {
+            if(!isLeadFolders(segment)) return Zone::Lead;
+            return chevronActive(segment) ? Zone::Chevron : Zone::Icon;   // the root of the file system: its chevron lists its sub-folders
+        }
     }
     if(chevronActive(segment)) {
         const bool rtl = segment->layoutDirection() == Qt::RightToLeft;
@@ -1286,9 +1290,14 @@ void BreadcrumbBehavior::paintSegment(QPainter& painter, QToolButton* segment, c
         // an ordinary label (+ chevron) group that starts 64 px in.
         const QRect leadBox = rtl ? QRect(allBounds.right() + 1 - kLeadWidth, allBounds.y() + kGroupInset, kLeadChevronWidth, allBounds.height() - 2 * kGroupInset)
                                   : QRect(allBounds.x() + kLeadPadLeft + kLeadIconCell, allBounds.y() + kGroupInset, kLeadChevronWidth, allBounds.height() - 2 * kGroupInset);
-        const bool hotLead = hot_ == segment && hotZone_ == Zone::Lead, pressLead = pressed_ == segment && pressedZone_ == Zone::Lead;
+        // The root of the file system ("/", icon only) has the same icon + chevron group as the places, but ITS chevron is the crumb's own (the list of
+        // its sub-folders, zone Chevron), not the list of places; there is nothing after the group.
+        const bool folders = isLeadFolders(segment);
+        const Zone leadZone = folders ? Zone::Chevron : Zone::Lead;
+        const bool hotLead = hot_ == segment && hotZone_ == leadZone, pressLead = pressed_ == segment && pressedZone_ == leadZone;
+        const bool leadOpen = open && openLead_ != folders;
         QColor fill(Qt::transparent);
-        if(pressLead || (open && openLead_)) fill = w.pressed; else if(hotLead) fill = w.hover;
+        if(pressLead || leadOpen) fill = w.pressed; else if(hotLead) fill = w.hover;
         if(fill.alpha()) {
             painter.save();
             painter.setRenderHint(QPainter::Antialiasing);
@@ -1296,8 +1305,10 @@ void BreadcrumbBehavior::paintSegment(QPainter& painter, QToolButton* segment, c
             painter.fillRect(leadBox, fill);
             painter.restore();
         }
-        const double leadAngle = turning_ == segment && turningLead_ ? angle_ : 0.0;
-        paintChevronGlyph(painter, QRect(leadBox.x(), allBounds.y(), leadBox.width(), allBounds.height()), segment->palette().color(QPalette::ButtonText), rtl, leadAngle);
+        const double leadAngle = turning_ == segment && turningLead_ != folders ? angle_ : 0.0;
+        if(!folders || chevronPainted(segment))
+            paintChevronGlyph(painter, QRect(leadBox.x(), allBounds.y(), leadBox.width(), allBounds.height()), segment->palette().color(QPalette::ButtonText), rtl, leadAngle);
+        if(folders) return;
         bounds = rtl ? allBounds.adjusted(0, 0, -kLeadWidth, 0) : allBounds.adjusted(kLeadWidth, 0, 0, 0);
     }
     const bool painted = chevronPainted(segment);
@@ -1592,7 +1603,9 @@ void BreadcrumbBehavior::toggleFlyout(QToolButton* segment, bool byKeyboard) {
     if(cached && !cached->entries.isEmpty()) shown = fillFlyout(*cached);
     if(!shown) flyout->setMessage(tr("Carregando…"));
     const bool rtl = segment->layoutDirection() == Qt::RightToLeft;
-    const QRect box(segment->mapToGlobal(QPoint(rtl ? 0 : segment->width() - kChevronWidth, 0)), QSize(kChevronWidth, segment->height()));
+    const QRect box = isLeadFolders(segment)
+        ? QRect(segment->mapToGlobal(QPoint(rtl ? segment->width() - kLeadWidth : kLeadPadLeft + kLeadIconCell, 0)), QSize(kLeadChevronWidth, segment->height()))
+        : QRect(segment->mapToGlobal(QPoint(rtl ? 0 : segment->width() - kChevronWidth, 0)), QSize(kChevronWidth, segment->height()));
     const int top = bar_->mapToGlobal(QPoint(0, bar_->height())).y() + 1;   // f92: the flyout starts ~1 px under the bar
     turnChevron(segment, 90.0, 70);
     updateBarHot();

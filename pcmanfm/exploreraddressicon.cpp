@@ -282,22 +282,30 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
     const Kind kind = kindFor(current);
     const QString rootName = virtualRootName(current);   // Início, Este Computador, Lixeira, Rede: the place the bar starts at, if it is one of them
     {   // the leading crumb of those places: icon + its own chevron + name (docs/fidelity/address-bar-start.md; the Lixeira and Rede in the same form: trash-live.md)
-        const bool lead = !rootName.isEmpty();
+        // EVERY first crumb has the same start (Windows: FirstCrumbStackPanel is the same in every folder, only the glyph changes): the places, the
+        // root of the file system ("/", icon only: `leadFolders`) and a remote host (sftp://, smb://...: its name beside the icon). docs/fidelity/address-first-crumb.md.
+        const bool leadFolders = rootName.isEmpty() && current.isNative();
+        const bool lead = true;
         // Windows (VM, address-bar-by-folder.md): no chevron after the name of Início, Lixeira, Galeria and Rede; Este Computador keeps it (it lists the
         // drives). Only while the name is the LAST crumb: inside the Lixeira (trash:///pasta) the chevron is what separates it from the folder.
         const QString rootUri = virtualRootUri(current);
         const bool noChevron = rootUri == QLatin1String("home:///") || rootUri == QLatin1String("trash:///") || rootUri == QLatin1String("network:///");
-        if(segment->property("explorerLead").toBool() != lead || segment->property("explorerNoChevron").toBool() != noChevron) {
+        if(segment->property("explorerLead").toBool() != lead || segment->property("explorerNoChevron").toBool() != noChevron || segment->property("explorerLeadFolders").toBool() != leadFolders) {
             segment->setProperty("explorerLead", lead);
             segment->setProperty("explorerNoChevron", noChevron);
+            segment->setProperty("explorerLeadFolders", leadFolders);
+            // the icon-only root is exactly the width of the start group (13 + icon + chevron plate = 64): the crumb after it starts where Windows' label does
+            if(leadFolders) segment->setFixedWidth(BreadcrumbBehavior::kLeadWidth);
+            else { segment->setMinimumWidth(0); segment->setMaximumWidth(QWIDGETSIZE_MAX); }
             segment->style()->unpolish(segment);
             segment->style()->polish(segment);
             segment->updateGeometry();
         }
     }
     {
-        // The lead crumb's icon box is 57 px wide (16 px glyph + the room of the chevron that follows it); Fm::PathButton puts 24 back on a style change.
-        const QSize want = segment->property("explorerLead").toBool() ? QSize(57, 16) : QSize();
+        // The lead crumb's icon box is 59 px wide with 11 px of padding (QToolButton puts the glyph 2 px in: at +13; the room of the chevron that follows it); Fm::PathButton puts 24 back on a style change.
+        const QSize want = segment->property("explorerLeadFolders").toBool() ? QSize(BreadcrumbBehavior::kLeadWidth - BreadcrumbBehavior::kLeadPadLeft, 16)
+                         : segment->property("explorerLead").toBool() ? QSize(59, 16) : QSize();
         if(want.isValid() && segment->iconSize() != want) segment->setIconSize(want);
     }
     segment->setProperty("explorerHomePage", current.hasUriScheme("home"));   // the Início page: the coloured house in the Fluent set (the other roots keep the monitor)
@@ -307,7 +315,8 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
         segment->setIcon(icon(segment, kind));
         // Fm::PathButton re-applies PM_ToolBarIconSize (24) on a style change; the glyph is painted as a fixed 16 px cell anyway
         // (AddressGlyphEngine::paint), so this is NOT repeated on every refresh: a geometry change would close the overflow popup.
-        segment->setIconSize(segment->property("explorerLead").toBool() ? QSize(57, 16) : QSize(16, 16));
+        segment->setIconSize(segment->property("explorerLeadFolders").toBool() ? QSize(BreadcrumbBehavior::kLeadWidth - BreadcrumbBehavior::kLeadPadLeft, 16)
+                             : segment->property("explorerLead").toBool() ? QSize(59, 16) : QSize(16, 16));
     }
     if(current.isNative()) {
         if(!segment->property("explorerComputer").toBool()) {

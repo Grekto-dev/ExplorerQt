@@ -317,13 +317,16 @@ private Q_SLOTS:
         QVERIFY(virtualRootName(Fm::FilePath()).isEmpty());
         QVERIFY(uriForTypedName(u"Lixeira2"_s).isEmpty() && uriForTypedName(u""_s).isEmpty() && uriForTypedName(u"/usr"_s).isEmpty());
     }
-    // The ordinary roots keep their layout (nothing of this wave touches them).
-    void folderStartIsUnchanged() {
+    // The root of the file system has the SAME start group as the places (Windows: FirstCrumbStackPanel is the same in every folder; address-first-crumb.md):
+    // icon + chevron in a 64 px crumb, and the crumb after it starts where the label of a place does. The positions in pixels are tests/chrome/tst_firstcrumb.cpp.
+    void folderStartIsTheSameGroupAsThePlaces() {
         const QString dir = QStringLiteral("/dev/shm");
         auto w = openAt(true, dir);
         auto* seg = firstSeg(w.get());
-        QVERIFY(!seg->property("explorerLead").toBool());
-        QCOMPARE(seg->width(), 69);
+        QVERIFY(seg->property("explorerLead").toBool() && seg->property("explorerLeadFolders").toBool());
+        QCOMPARE(seg->width(), PCManFM::BreadcrumbBehavior::kLeadWidth);
+        QVERIFY(seg->text().isEmpty());
+        QVERIFY2(PCManFM::BreadcrumbBehavior::isLeadFolders(seg), "the sub-folder chevron sits in the lead box");
     }
     // evidence for the docs and the side-by-side with the VM (ADDRESS_START_SHOTS=<dir>): rest, hover of the chevron / name (DPR 1), the places list.
     void captures() {

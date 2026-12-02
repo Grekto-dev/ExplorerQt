@@ -280,6 +280,20 @@ foreach(_dpr IN ITEMS 1 1.5 2)
     set_tests_properties(${_nh_name} PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endforeach()
 
+# The first item of the address bar (icon, its chevron, the start of the text) at the same x in every kind of folder (docs/fidelity/address-first-crumb.md).
+add_executable(tst_firstcrumb chrome/tst_firstcrumb.cpp)
+target_include_directories(tst_firstcrumb PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_firstcrumb PRIVATE pcmanfm-core Qt6::Test)
+foreach(_dpr IN ITEMS 1 1.5 2)
+    if(_dpr STREQUAL "1")
+        set(_fc_name explorer-firstcrumb)
+    else()
+        set(_fc_name explorer-firstcrumb-dpr-${_dpr})
+    endif()
+    add_test(NAME ${_fc_name} COMMAND tst_firstcrumb)
+    set_tests_properties(${_fc_name} PROPERTIES TIMEOUT 400 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+endforeach()
+
 # Wave 24 integration: the live theme dropdown (w22) x the gear of the "···" menu and the new start of the address bar (w23) x Início > Filtro (w22).
 add_executable(tst_w24int w24int/tst_w24int.cpp)
 target_include_directories(tst_w24int PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)

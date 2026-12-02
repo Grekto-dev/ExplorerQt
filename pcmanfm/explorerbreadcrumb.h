@@ -214,6 +214,8 @@ public:
     static constexpr int kLeadChevronWidth = 26;
     static constexpr int kLeadWidth = kLeadPadLeft + kLeadIconCell + kLeadChevronWidth;   // 64
     static bool isLead(const QToolButton* segment);
+    // The lead crumb of a path of the file system: the root "/", icon only. Same group geometry as the places; its chevron is the sub-folder chevron.
+    static bool isLeadFolders(const QToolButton* segment);
     static constexpr int kGroupInset = 4;       // f60: 4 px of bar above and below the 26 px group (video) -> 24 of 32
     BreadcrumbBehavior(Fm::PathBar* bar, QScrollArea* area, QWidget* overlay);
     ~BreadcrumbBehavior() override;
