@@ -102,6 +102,18 @@ QString ExplorerAnimation::buttonStyleSheet() {
 void ExplorerAnimation::styleMenu(QMenu* menu) {
     if(menu) menu->setStyleSheet(menuStyleSheet());
 }
+namespace {
+// Address-row button plates, measured on the Windows 11 VM (.state/p8/w32-ref/hover-plates.md, 96 dpi): Voltar/Avançar/Subir/Atualizar have a 32 x 32
+// plate (= the UIA rectangle, radius ~4, no border) whose colour is a TRANSLUCENT overlay on the row: white 6 % (hover) / 4 % (pressed) in the dark
+// theme (#261d1a -> #322a27 / #2f2623), black 3.6 % / 2.4 % in the light one (#faf2f0 -> #f1e9e7 / #f4ecea). Alpha, not hex: the colour behind is the
+// row (Mica), which changes with the wallpaper. QSS takes the alpha as 0..255 (6 % = 15, 4 % = 10, 3.6 % = 9, 2.4 % = 6).
+struct NavPlate { const char* hover; const char* pressed; };
+constexpr NavPlate kNavPlateLight{"rgba(0, 0, 0, 9)", "rgba(0, 0, 0, 6)"};
+constexpr NavPlate kNavPlateDark{"rgba(255, 255, 255, 15)", "rgba(255, 255, 255, 10)"};
+constexpr const NavPlate& navPlate(bool dark) { return dark ? kNavPlateDark : kNavPlateLight; }
+constexpr int kNavButtonWidth = 48, kNavButtonHeight = 36, kNavPlateSize = 32;   // the 48 px pitch of the four buttons; the 32 x 32 plate centred in the slot
+}   // namespace
+
 void ExplorerAnimation::styleButton(QWidget* button) {
     if(!button) return;
     const auto& c = ExplorerTokens::chrome(darkMode());
@@ -128,11 +140,16 @@ void ExplorerAnimation::styleButton(QWidget* button) {
         const auto& more = ExplorerTokens::morePlate(darkMode());   // measured on the Windows 11 VM (wave 19, B): 40 x 36 plate, radius 4
         fill(QStringLiteral("QToolButton"), more.hover, more.pressed);
     } else if(name == QLatin1String("explorerAdvanced")) {
-        fill(QStringLiteral("QToolButton"), c.navHover, c.navPressed);   // address-row plate fills, full 40x40 (wave 11)
+        // address-row plate (wave 11: full 40x40), with the overlay of the other buttons of the row (wave 32)
+        const NavPlate plate = navPlate(darkMode());
+        fill(QStringLiteral("QToolButton"), plate.hover, plate.pressed);
     } else if(name == QLatin1String("explorerBack") || name == QLatin1String("explorerForward") || name == QLatin1String("explorerUp") || name == QLatin1String("explorerRefresh")) {
-        // 48 px pitch with a 32 px hover plate: transparent 8 px side borders, background clipped to the padding box.
-        css += QStringLiteral("QToolButton { border:0 solid transparent; border-left-width:8px; border-right-width:8px; background-clip:padding; }");
-        fill(QStringLiteral("QToolButton"), c.navHover, c.navPressed, QStringLiteral("background-clip:padding;"));
+        // Windows (VM, hover-plates.md): the plate is the 32 x 32 UIA rectangle, radius 4, no border, a translucent white/black overlay on the row. The
+        // button keeps its 48 x 36 slot (48 px pitch); the margins leave the 32 x 32 box in its centre and QSS paints the plate on that box only
+        // (a transparent 8 px side border left a 24 x 36 square plate: the content box minus the padding, in the row's full height).
+        const NavPlate plate = navPlate(darkMode());
+        css += QStringLiteral("QToolButton { border:0; margin:%1px %2px; padding:0; }").arg((kNavButtonHeight - kNavPlateSize) / 2).arg((kNavButtonWidth - kNavPlateSize) / 2);
+        fill(QStringLiteral("QToolButton"), plate.hover, plate.pressed);
     }
     button->setStyleSheet(css);
 }

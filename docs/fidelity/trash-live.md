@@ -44,7 +44,11 @@ anexada e a medição mostram o monitor). A diferença real era o TEXTO e a estr
 **Correção** (`exploreraddressicon.{h,cpp}`, `explorerbreadcrumb.cpp`): o libfm nomeia a raiz de um lugar virtual pelo URI (`displayName` de `trash:///`). O primeiro crumb
 agora lê `glifo › nome` na mesma forma de `Este Computador` (`explorerLead`: ícone 16 px em +13, chevron próprio em +38, nome em +64), para os quatro lugares que o app abre sem pasta
 do sistema de arquivos: `home:///` Início, `computer:///` Este Computador, `trash:///` **Lixeira**, `network:///` **Rede** (mesmos textos do painel de navegação, contexto
-`PCManFM::ExplorerNav`: nenhuma cadeia nova). Dentro da Lixeira (`trash:///pasta`) a barra lê `glifo › Lixeira › pasta`. Glifo: o monitor (silhueta no tema Windows, `computer`
+`PCManFM::ExplorerNav`: nenhuma cadeia nova). Dentro da Lixeira (`trash:///pasta`) a barra lê `glifo › Lixeira › pasta`.
+**Correção da onda 32 (chevron final):** o `›` DEPOIS do nome (`glifo › Lixeira ›`) não existe no Windows: a tabela medida (`address-bar-by-folder.md`) o dá como AUSENTE em Lixeira, Início, Galeria e
+Rede e presente em Este Computador e nas pastas. O app o mantinha após `Lixeira` e `Rede` (copiado de Este Computador); agora a Lixeira e a Rede terminam em `glifo › Lixeira` / `glifo › Rede` (como o Início),
+e dentro da Lixeira o nome segue com chevron (há uma pasta depois). **Subir** na raiz da Lixeira (e de Início, Este Computador, Rede) leva à Área de Trabalho (UIA: `Até "Área de Trabalho"`), antes ficava
+desabilitado; detalhes, medidas das placas de hover e testes em `address-hover.md`. Glifo: o monitor (silhueta no tema Windows, `computer`
 colorido no Fluent) para a Lixeira; globo+monitor para a Rede (inalterado, medido). Hosts remotos (`sftp://`, `smb://`...) e `search://`/`menu://` não mudam (sem nome medido).
 
 **Modo de edição (INFERIDO, não medido):** o campo da raiz de um lugar (Lixeira, Rede) mostra o NOME, selecionado, como Início e Este Computador (estes foram medidos na VM,

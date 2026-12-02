@@ -7672,6 +7672,10 @@ They might be useful if those folders are created again.</translation>
         <source>Girar para a direita (indisponível nesta versão)</source>
         <translation>Rotate right (not available in this version)</translation>
     </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Up to &quot;%1&quot; (Alt + Up Arrow)</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

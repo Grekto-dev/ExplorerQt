@@ -1767,6 +1767,11 @@ void MainWindow::setupExplorerChrome() {
     };
     nav(ui.actionGoBack,"explorerBack","back",tr("Voltar")); nav(ui.actionGoForward,"explorerForward","forward",tr("Avançar"));
     nav(ui.actionGoUp,"explorerUp","up",tr("Uma pasta acima")); nav(ui.actionReload,"explorerRefresh","refresh",tr("Atualizar"));
+    if(auto* page = currentPage()) {   // a page that was already showing when the chrome came up keeps the name of its own Subir (updateUIForCurrentPage ran before the button existed)
+        const QString up = ExplorerAddressIcon::upToolTip(page->path());
+        ui.actionGoUp->setToolTip(up);
+        if(auto* b = qobject_cast<QToolButton*>(ui.toolBar->widgetForAction(ui.actionGoUp))) b->setAccessibleName(up);
+    }
     // Keep the four navigation hit targets on a 48 px pitch; the address
     // field is inserted before actionGo, after this extra inset.
     auto* addressInset = new QWidget(ui.toolBar);

@@ -49,6 +49,7 @@
 #include "tabpage.h"
 #include "launcher.h"
 #include "explorerchrome.h"
+#include "exploreraddressicon.h"
 #include "explorerproperties.h"
 #include "exploreranimation.h"
 #include "explorercontent.h"
@@ -2006,6 +2007,12 @@ void MainWindow::updateUIForCurrentPage(bool setFocus) {
 
         // update back/forward/up toolbar buttons
         ui.actionGoUp->setEnabled(tabPage->canUp());
+        // Início / Este Computador / Lixeira / Rede: Subir goes to the Área de Trabalho and says so (Windows: `Até "Área de Trabalho" (Alt + Seta para Cima)`)
+        {
+            const QString tip = ExplorerAddressIcon::upToolTip(tabPage->path());
+            if(ui.actionGoUp->toolTip() != tip) ui.actionGoUp->setToolTip(tip);
+            if(auto* upButton = findChild<QToolButton*>(QStringLiteral("explorerUp")); upButton && upButton->accessibleName() != tip) upButton->setAccessibleName(tip);
+        }
         ui.actionGoBack->setEnabled(tabPage->canBackward());
         ui.actionGoForward->setEnabled(tabPage->canForward());
 

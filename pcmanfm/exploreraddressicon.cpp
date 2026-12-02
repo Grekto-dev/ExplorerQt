@@ -15,6 +15,7 @@
 #include <QPainter>
 #include <QPixmap>
 #include <QPointer>
+#include <QStandardPaths>
 #include <QStyle>
 #include <QToolButton>
 #include <QtGlobal>
@@ -208,6 +209,30 @@ QString virtualRootName(const Fm::FilePath& current) {
     return {};
 }
 
+Fm::FilePath desktopUpTarget(const Fm::FilePath& current) {
+    if(!current.isValid() || current.isNative()) return Fm::FilePath();
+    const QString uri = QString::fromUtf8(current.uri().get());
+    if(virtualRootUri(current) != uri) return Fm::FilePath();   // a folder inside the Lixeira, a remote host...: its own parent
+    const QString desktop = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
+    if(desktop.isEmpty()) return Fm::FilePath();
+    const QByteArray local = QFile::encodeName(QDir::cleanPath(desktop));
+    // the folder is local, but a hung mount behind a link must not stop the GUI thread: not on a remote mount, and only a plain existence check
+    if(CrumbIO::isRemoteMountCached(local) || !QFileInfo(desktop).isDir()) return Fm::FilePath();
+    return Fm::FilePath::fromLocalPath(local.constData());
+}
+
+QString desktopUpName(const Fm::FilePath& current) {
+    const Fm::FilePath target = desktopUpTarget(current);
+    return target.isValid() ? QFileInfo(QString::fromUtf8(target.localPath().get())).fileName() : QString();
+}
+
+QString upToolTip(const Fm::FilePath& current) {
+    const QString desktop = desktopUpName(current);
+    // the context is MainWindow's: the same string the navigation row was always named with
+    if(desktop.isEmpty()) return QCoreApplication::translate("PCManFM::MainWindow", "Uma pasta acima");
+    return QCoreApplication::translate("PCManFM::MainWindow", "Até \"%1\" (Alt + Seta para Cima)").arg(desktop);
+}
+
 QString uriForTypedName(const QString& typed) {
     const QString text = typed.trimmed();
     if(text.isEmpty()) return {};
@@ -258,7 +283,10 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
     const QString rootName = virtualRootName(current);   // Início, Este Computador, Lixeira, Rede: the place the bar starts at, if it is one of them
     {   // the leading crumb of those places: icon + its own chevron + name (docs/fidelity/address-bar-start.md; the Lixeira and Rede in the same form: trash-live.md)
         const bool lead = !rootName.isEmpty();
-        const bool noChevron = virtualRootUri(current) == QLatin1String("home:///");   // Windows: nothing after Início
+        // Windows (VM, address-bar-by-folder.md): no chevron after the name of Início, Lixeira, Galeria and Rede; Este Computador keeps it (it lists the
+        // drives). Only while the name is the LAST crumb: inside the Lixeira (trash:///pasta) the chevron is what separates it from the folder.
+        const QString rootUri = virtualRootUri(current);
+        const bool noChevron = rootUri == QLatin1String("home:///") || rootUri == QLatin1String("trash:///") || rootUri == QLatin1String("network:///");
         if(segment->property("explorerLead").toBool() != lead || segment->property("explorerNoChevron").toBool() != noChevron) {
             segment->setProperty("explorerLead", lead);
             segment->setProperty("explorerNoChevron", noChevron);

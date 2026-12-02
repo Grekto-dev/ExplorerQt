@@ -265,6 +265,21 @@ foreach(_dpr IN ITEMS 1.5 2)
     set_tests_properties(explorer-addressstart-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 endforeach()
 
+# Hover/pressed plates of the address row and the end of the address bar of the places that are not folders (VM: hover-plates.md, address-bar-by-folder.md).
+# The pointer is the real one (QWindow events); the DPR entries use the 1920x1080-logical offscreen screens of the textfit sweep so that it is not clipped.
+add_executable(tst_navhover chrome/tst_navhover.cpp)
+target_include_directories(tst_navhover PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_navhover PRIVATE pcmanfm-core Qt6::Test)
+foreach(_dpr IN ITEMS 1 1.5 2)
+    if(_dpr STREQUAL "1")
+        set(_nh_name explorer-navhover)
+    else()
+        set(_nh_name explorer-navhover-dpr-${_dpr})
+    endif()
+    add_test(NAME ${_nh_name} COMMAND tst_navhover)
+    set_tests_properties(${_nh_name} PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+endforeach()
+
 # Wave 24 integration: the live theme dropdown (w22) x the gear of the "···" menu and the new start of the address bar (w23) x Início > Filtro (w22).
 add_executable(tst_w24int w24int/tst_w24int.cpp)
 target_include_directories(tst_w24int PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)

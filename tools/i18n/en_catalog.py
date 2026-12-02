@@ -707,6 +707,7 @@ add("PCManFM::MainWindow", [
     ("Voltar", "Back"),
     ("Avançar", "Forward"),
     ("Uma pasta acima", "Up one level"),
+    ("Até \"%1\" (Alt + Seta para Cima)", "Up to \"%1\" (Alt + Up Arrow)"),
     ("Atualizar", "Refresh"),
     ("esta pasta", "this folder"),
     ("Filtrar arquivos nesta pasta", "Filter files in this folder"),

@@ -83,12 +83,13 @@ bool showHidden() {
     return app && app->settings().showHidden();
 }
 
-// Hover/pressed/outline as white (dark) or black (light) overlays. Dark: the Windows recording (f50 +13, f82 +7.7, outline +11 over a
-// background of ~51..55 => 6.4 % / 3.8 % / 5.4 % white). Light: NOT MEASURED; derived from the measured segHover (#f2f3f4 on #fbfcfd = 3.6 % black).
+// Hover/pressed/outline as white (dark) or black (light) overlays. Windows 11 VM (hover-plates.md, 96 dpi): hover +13 over a background of ~51..55 (6 %
+// white), pressed +8 (4 %), and the 1 px outline of the control is the HOVER colour whichever part is touched; light: -9 / -6 / -9 (black 3.6 % / 2.4 %).
+// The same overlay as the four buttons of the row. (The earlier recording measured 6.4 % / 3.8 % / 5.4 %: within 2 levels of these.)
 struct Wash { QColor hover, pressed, outline; };
 Wash wash() {
-    if(ExplorerAnimation::darkMode()) return {QColor(255, 255, 255, qRound(255 * 0.064)), QColor(255, 255, 255, qRound(255 * 0.038)), QColor(255, 255, 255, qRound(255 * 0.054))};
-    return {QColor(0, 0, 0, qRound(255 * 0.036)), QColor(0, 0, 0, qRound(255 * 0.024)), QColor(0, 0, 0, qRound(255 * 0.030))};
+    if(ExplorerAnimation::darkMode()) return {QColor(255, 255, 255, 15), QColor(255, 255, 255, 10), QColor(255, 255, 255, 15)};
+    return {QColor(0, 0, 0, 9), QColor(0, 0, 0, 6), QColor(0, 0, 0, 9)};
 }
 
 QPainterPath roundedGroup(const QRect& r, qreal radius) {
@@ -1190,7 +1191,9 @@ void BreadcrumbBehavior::refresh() {
             requestProbe(dir);
             painted = probedKnown_ && probedDir_ == dir && (probedHas_ || (showHidden() && probedHasHidden_));
         }
-        if(segment->property("explorerNoChevron").toBool()) painted = false;   // Início: nothing follows it (Windows: no chevron after the name)
+        // Início, Lixeira, Rede: no chevron after the name (Windows). Not when a crumb follows it: inside the Lixeira (and after Subir, libfm keeps the
+        // crumbs that were ahead) the chevron separates the name from the next one.
+        if(segment->property("explorerNoChevron").toBool() && i == segs.size() - 1) painted = false;
         const bool active = painted && native;
         segment->setProperty("explorerChevronActive", active);
         if(!segment->property("explorerChevron").isValid() || segment->property("explorerChevron").toBool() != painted) {
