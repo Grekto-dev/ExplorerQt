@@ -1814,6 +1814,7 @@ add('PCManFM::ExplorerCommandBar', [
     ('Girar para a esquerda', 'Rotate left'),
     ('Girar para a direita', 'Rotate right'),
     ('Extrair tudo', 'Extract all'),
+    ('Mais opções', 'More options'),
 ])
 add('PCManFM::MainWindow', [
     ('Definir como fundo de tela (indisponível nesta versão)', 'Set as background (not available in this version)'),

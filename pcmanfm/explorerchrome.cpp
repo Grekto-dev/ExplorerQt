@@ -1871,6 +1871,7 @@ void MainWindow::setupExplorerChrome() {
     extra(CB::Id::SetAsBackground, "explorerSetBackground", icon("image"), tr("Definir como fundo de tela (indisponível nesta versão)"), {})->setEnabled(false);
     extra(CB::Id::RotateLeft, "explorerRotateLeft", QIcon(new CommandIcon(CommandGlyph::RotateLeft)), tr("Girar para a esquerda (indisponível nesta versão)"), {})->setEnabled(false);
     extra(CB::Id::ExtractAll, "explorerExtractAll", icon("archive"), QString(), [this] { extractSelectedArchive(); });
+    divider();   // before "···": the VM has it in every folder (the matrix' own divider flags only mark the wider gaps), after the selection group as well
     auto* moreMenu = new ExplorerMoreMenu(explorerCommands_);
     auto* more = menuButton(moreMenu, "explorerMore", icon("more"), tr("Ver mais"), ExplorerTokens::kMoreButtonWidth, false);   // wave 19 (B): measured 40 x 36 plate, "Ver mais" like the Windows tooltip
     more->setToolButtonStyle(Qt::ToolButtonIconOnly);

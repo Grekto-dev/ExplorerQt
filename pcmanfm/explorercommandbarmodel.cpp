@@ -70,7 +70,7 @@ QString sourceText(Id id) {
     case Id::RotateLeft: return QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Girar para a esquerda");
     case Id::RotateRight: return QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Girar para a direita");
     case Id::ExtractAll: return QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Extrair tudo");
-    case Id::More: return QStringLiteral("Mais opções");   // the VM's accessible name; the app shows its own tooltip ("Ver mais")
+    case Id::More: return QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Mais opções");   // the VM's accessible name; the app shows its own tooltip ("Ver mais")
     }
     return {};
 }

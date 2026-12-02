@@ -10005,5 +10005,9 @@ Do you want to replace it?</translation>
         <source>Extrair tudo</source>
         <translation>Extract all</translation>
     </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>More options</translation>
+    </message>
 </context>
 </TS>

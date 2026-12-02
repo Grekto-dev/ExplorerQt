@@ -625,7 +625,8 @@ private Q_SLOTS:
         auto* bar = w->findChild<QToolBar*>(QStringLiteral("explorerCommands"));
         QVERIFY(bar);
         QCOMPARE(w->minimumWidth(), 760);
-        const auto buttons = bar->findChildren<QToolButton*>(QRegularExpression(QStringLiteral("^explorer")), Qt::FindDirectChildrenOnly);
+        QList<QToolButton*> buttons;   // wave 34: the buttons of the selection (Esvaziar, Definir, Girar, Extrair) exist but are hidden until their folder/selection asks for them
+        for(auto* b : bar->findChildren<QToolButton*>(QRegularExpression(QStringLiteral("^explorer")), Qt::FindDirectChildrenOnly)) if(b->isVisibleTo(bar)) buttons << b;
         QCOMPARE(buttons.size(), 11);   // wave 11: the advanced-menu chevron moved to the address row (it was the 12th)
         QList<QRect> wide;
         for(auto* b : buttons) wide << b->geometry();
