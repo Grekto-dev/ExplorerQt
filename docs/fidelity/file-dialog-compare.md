@@ -48,6 +48,28 @@ Regras:
   `theWindowOpensAtTheUsersSizeInEveryLanguage`; `theExtraRoomGoesToTheNameColumnAndNothingElseScales`; `hidingTheFolders...`; `aSmallScreenLimitsTheOpeningSize`),
   `tst_filedialog` (tamanho lembrado vence; bordas da moldura), `tst_dialogskin`, `tests/test_fd_xephyr.py` (janela real). Mutação: voltar a 812x544 derruba.
 
+### 1.2 O que o diálogo lembra (pedido do usuário: "o tamanho das colunas e da barra lateral esquerda deve ser persistente")
+
+* **Chave.** `file-dialog-windows.json` guarda uma entrada por chave (como o Windows, que lembra por GUID do cliente): no CLI a chave é `--remember-key K`; o **backend do portal**
+  passa o `app_id` que o portal manda em `OpenFile`/`SaveFile` (ex. `com.google.Chrome`), só se for nome simples (`[A-Za-z0-9][A-Za-z0-9._-]{0,79}`); vazio (aplicativo fora de sandbox) ou
+  qualquer outra coisa (`../x`, espaço, quebra de linha, mais de 80) vira `portal`. Cada aplicativo acha o diálogo como o deixou; o padrão 981x690 vale na primeira abertura de cada chave.
+* **O que é gravado:** `x,y,w,h` da moldura, `nav` (largura do painel, só se o usuário arrastou) e `cols` (4 inteiros: Nome, Data, Tipo, Tamanho; 0 = automática). **Só entra larguras que o USUÁRIO
+  mudou** (arrastar o divisor, ou duplo clique no divisor para ajustar ao conteúdo: o libfm avisa `columnResizedByUser`, nunca o layout próprio): uma coluna que ele nunca tocou fica automática e segue o
+  tamanho da janela e o idioma (a largura calculada nunca é gravada). Nome só é absoluta depois que o usuário a arrasta. Nada de pasta, nome de arquivo, histórico: o JSON só tem números e a chave.
+* **Quando:** ao fechar o diálogo (OK, Cancelar ou ×; Cancelar também grava tamanho, painel e colunas, nunca a pasta), ao mexer em tamanho/posição/painel (como antes) e ~400 ms depois de a última
+  coluna mudar. Restaura **antes** do primeiro layout; `fitColumns()` usa a largura do usuário e só calcula o que está automático (Nome = o que sobra), então abrir outra pasta, mudar o modo ou a
+  largura da janela não desfaz o arrasto. Salvar e Pasta usam as mesmas chaves e dados (Pasta só lista a coluna se mostrar detalhes).
+* **Onde/como grava (`ExplorerFdMemory`):** só na pasta do perfil que **já existe**, do usuário e sem escrita para grupo/outros (senão não grava; o CLI não cria perfil); pelo descritor da pasta
+  (`openat`/`renameat`, `O_NOFOLLOW`: link, FIFO ou diretório no lugar do arquivo não são lidos nem trocados; arquivo somente leitura fica como está); temporário `O_EXCL` 0600 + `fsync` + `rename`
+  (ninguém lê meio arquivo); `flock` na pasta (espera até ~1 s, nunca trava) em volta de **ler, mesclar SÓ a chave própria, gravar**: dois diálogos ao mesmo tempo (dois aplicativos, ou o
+  aplicativo e o CLI) não perdem a entrada um do outro. Validação ao carregar por entrada e por campo (tipos errados, negativos, gigantes, `cols` com mais de 8 itens, chave com `/`), no máximo
+  64 chaves (a mais antiga sai), 64 KiB; entrada inválida é ignorada sem derrubar o resto. Arquivo/pasta que não gravam: o diálogo funciona do mesmo jeito.
+* **Limites medidos de coluna:** 40..4000 px (fora disso a coluna volta a ser automática).
+* **Incerteza:** os chamadores internos do aplicativo (editor de menu, "Abrir com"...) não passam chave hoje (só os testes passam), então só o CLI/portal lembra na prática; não há prova de que o painel
+  de ~201 px da captura seja o padrão (154 + extra pt-BR) ou um arrasto do usuário: o padrão não mudou.
+* Testes: `tst_fdmemory` (+ mutações `fd-memory-mutation-*`), `tst_fdparts` (arrastar divisor/duplo clique/restaurar), `tst_filedialog` (fecha e reabre, chave igual/outra/sem chave), `tst_fdcli`
+  (parser), `tests/test_fd_remember.py` (`fd-cli-remember`: CLI como processo real, dois lançamentos), `portal/tests` (`RememberKeyTests`, `RememberedWidthsTests`, mutação `nokey`).
+
 | Elemento | MEDIDO (Windows 11) | IMPLEMENTADO (pixels da captura) | |
 |---|---|---|---|
 | Quadro visível | 706x473 | **981x690** (janela X 981x690 em `mask`; com compositor há mais 24 px de sombra por lado): o tamanho PADRÃO de abertura é o **da captura do usuário, POR PEDIDO DELE** (§1.1) | maior de propósito |

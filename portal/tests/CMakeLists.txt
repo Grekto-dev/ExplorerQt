@@ -25,11 +25,17 @@ if(EXPLORER_TEST_HOOKS)
     add_test(NAME portal-mutation-nolimit COMMAND ${PORTAL_TEST_PYTHON} ${_t}/check_mutation.py nolimit test_at_most_four_dialogs_at_once)
     add_test(NAME portal-mutation-noclosekill COMMAND ${PORTAL_TEST_PYTHON} ${_t}/check_mutation.py noclosekill
         test_close_escalates_to_sigkill)
+    add_test(NAME portal-mutation-nokey COMMAND ${PORTAL_TEST_PYTHON} ${_t}/check_mutation.py nokey
+        test_the_app_id_of_the_client_becomes_the_remember_key test_the_key_comes_with_the_recorded_profile test_a_host_application_without_an_app_id)
+    set_tests_properties(portal-mutation-nokey PROPERTIES ENVIRONMENT "${_env}" TIMEOUT 600 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE)
     add_test(NAME portal-profile COMMAND ${PORTAL_TEST_PYTHON} ${_t}/run_portal_tests.py test_profile)
     add_test(NAME portal-mutation-noprofile COMMAND ${PORTAL_TEST_PYTHON} ${_t}/check_mutation.py noprofile
         test_the_recorded_profile_goes_in_front_of_file_dialog test_a_change_of_the_record_takes_effect test_save_and_folder_modes_carry_the_profile_too)
     add_test(NAME portal-mutation-noprofile-icons COMMAND ${CMAKE_COMMAND} -E env PORTAL_MUTATION_MODULE=test_profile ${PORTAL_TEST_PYTHON} ${_t}/check_mutation.py noprofile
         test_with_the_profile_in_the_record test_dark_theme_of_the_profile test_an_opt_in_made_before)
+    add_test(NAME portal-mutation-nokey-widths COMMAND ${CMAKE_COMMAND} -E env PORTAL_MUTATION_MODULE=test_profile ${PORTAL_TEST_PYTHON} ${_t}/check_mutation.py nokey
+        test_the_widths_of_the_client_come_back test_a_hostile_app_id_shares_the_portal_key)
+    set_tests_properties(portal-mutation-nokey-widths PROPERTIES ENVIRONMENT "${_env};${_env_profile}" TIMEOUT 900 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE)
     set_tests_properties(portal-profile portal-mutation-noprofile-icons PROPERTIES ENVIRONMENT "${_env};${_env_profile}")
     set_tests_properties(portal-profile portal-mutation-noprofile portal-mutation-noprofile-icons PROPERTIES TIMEOUT 600 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE)
     set_tests_properties(portal-mutation-noprofile PROPERTIES ENVIRONMENT "${_env}")

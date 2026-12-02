@@ -83,8 +83,8 @@ const QDBusArgument& operator>>(const QDBusArgument& a, ChoicePair& c)
 class PortalRequest : public QObject {
     Q_OBJECT
 public:
-    PortalRequest(PortalService* svc, Kind kind, const QString& handle, const QDBusMessage& msg)
-        : QObject(svc), m_svc(svc), m_kind(kind), m_handle(handle), m_msg(msg), m_args(msg.arguments())
+    PortalRequest(PortalService* svc, Kind kind, const QString& handle, const QString& appId, const QDBusMessage& msg)
+        : QObject(svc), m_svc(svc), m_kind(kind), m_handle(handle), m_appId(appId), m_msg(msg), m_args(msg.arguments())
     {
         m_since.start();
     }
@@ -112,7 +112,9 @@ public:
         // The profile of the app the user turned the option on from (read at EVERY request, read only: "Usar o perfil atual" in Preferences takes
         // effect at once). Without a valid one the CLI reads the default profile, as before.
         const QString profile = m_svc->tuning().passProfile ? ExplorerPortalOptIn::recordedProfile(ExplorerPortalOptIn::Dirs::fromEnvironment()) : QString();
-        const QStringList args = buildArguments(m_opts, m_cliFilters, m_svc->tuning().passParent, profile);
+        // The dialog remembers its size, the pane and the columns per asking application (Windows: per client GUID): the app id, sanitized.
+        const QString rememberKey = m_svc->tuning().passKey ? rememberKeyFor(m_appId) : QString();
+        const QStringList args = buildArguments(m_opts, m_cliFilters, m_svc->tuning().passParent, profile, rememberKey);
 
         m_proc = new QProcess(this);
         m_proc->setProcessEnvironment(env);
@@ -325,6 +327,7 @@ private:
     PortalService* m_svc;
     Kind m_kind;
     QString m_handle;
+    QString m_appId;
     QDBusMessage m_msg;
     QVariantList m_args;
     QElapsedTimer m_since;
@@ -401,6 +404,9 @@ PortalService::Tuning PortalService::tuningFromEnvironment()
     if(mutate.contains(QLatin1String("noprofile"))) {
         t.passProfile = false;
     }
+    if(mutate.contains(QLatin1String("nokey"))) {
+        t.passKey = false;
+    }
     if(mutate.contains(QLatin1String("noclosekill"))) {
         t.killOnClose = false;
     }
@@ -471,12 +477,12 @@ void PortalService::scheduleIdle()
     }
 }
 
-void PortalService::call(Kind kind, const QDBusObjectPath& handle, const QString& /*appId*/, const QString& parentWindow, const QString& title,
+void PortalService::call(Kind kind, const QDBusObjectPath& handle, const QString& appId, const QString& parentWindow, const QString& title,
                          const QVariantMap& options, const QDBusMessage& message)
 {
     m_idle.stop();
     const QString h = handle.path();
-    auto* req = new PortalRequest(this, kind, h, message);
+    auto* req = new PortalRequest(this, kind, h, appId, message);
     if(m_requests.size() >= m_tuning.maxConcurrent) {
         req->rejectOnly("too-many-dialogs");
         return;

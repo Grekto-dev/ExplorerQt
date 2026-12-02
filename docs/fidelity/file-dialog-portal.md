@@ -77,6 +77,7 @@ QtCore + QtDBus (sem widgets, sem libfm-qt): sobe em poucos ms e funciona sem di
 | `current_filter` | `--selected-filter` | pelo rótulo gerado |
 | `accept_label` | `--accept-label` | máx. 64 |
 | `parent_window` `x11:<hex>` | `--parent-xid N` **previsto, NÃO passado** | `kPassParentWindow=false` em `portalservice.h`: o CLI desta etapa não o implementa (o stub só reporta «não implementado»); troque para `true` quando o FD-5 o aceitar. Sob `EXPLORER_TEST_HOOKS` o teste liga com `EXPLORERQT_PORTAL_PASS_PARENT=1`. `wayland:` → nada. **PROVADO** `test_parent_window_is_passed_only_when_the_flag_is_flipped` |
+| `app_id` (1º argumento de `OpenFile`/`SaveFile`) | `--remember-key K` logo depois do modo | K = o `app_id` se for nome simples (`[A-Za-z0-9][A-Za-z0-9._-]{0,79}`), senão `portal` (aplicativo fora de sandbox, `../x`, espaço, quebra de linha, > 80). O CLI lembra por K tamanho, painel e colunas arrastadas na pasta do perfil gravado (`file-dialog-compare.md` §1.2); o backend em si continua sem gravar nada. **PROVADO** `RememberKeyTests`, `RememberedWidthsTests`, mutação `nokey` |
 | `modal` | — | o diálogo do CLI não tem como ser modal de outro processo sem o pai |
 | `choices` | **delegado ao GTK** | fase 1: o diálogo não mostra combos/caixas. Qualquer `choices` não vazio delega (o portal não diz o que é «obrigatório»; devolver o valor inicial calado seria perder a escolha do usuário) |
 | `SaveFiles` | **delegado ao GTK** | pasta + nomes: o fluxo não existe no diálogo, e sem confirmação de sobrescrever (nomes prontos) seria arriscado |

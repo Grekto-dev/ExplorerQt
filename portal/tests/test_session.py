@@ -293,6 +293,65 @@ class ProfileTests(Base):
         self.assertEqual(sb.dialog_calls()[-1]['profile'], 'visual-preview')   # the activated backend found the record through ITS environment
 
 
+class RememberKeyTests(Base):
+    """The dialog remembers its size, the pane and the columns PER ASKING APPLICATION: the backend turns the `app_id` the portal sends with OpenFile / SaveFile
+    into `--remember-key`. A hostile or odd id never reaches the CLI's argv: it becomes "portal"."""
+
+    def direct(self, sb, app_id, method='OpenFile', token='k', options=None):
+        GLib, Gio = sb.GLib, sb.Gio
+        r = sb.conn.call_sync(BUS_NAME, '/org/freedesktop/portal/desktop', 'org.freedesktop.impl.portal.FileChooser', method,
+                              GLib.Variant('(osssa{sv})', ('/org/freedesktop/portal/desktop/request/x/%s' % token, app_id, '', 't', options or {})),
+                              GLib.VariantType('(ua{sv})'), Gio.DBusCallFlags.NONE, 15000, None)
+        return r.unpack()
+
+    def key(self, i=-1):
+        a = self.argv(i)
+        self.assertEqual(a.count('--remember-key'), 1, a)
+        return self.opt(a, '--remember-key')
+
+    def test_the_app_id_of_the_client_becomes_the_remember_key(self):
+        sb = self.new(portal=False)
+        for n, app in enumerate(('com.google.Chrome', 'org.mozilla.firefox', 'io.github.some_app-2', 'a', 'A' * 80)):
+            resp, _ = self.direct(sb, app, token='k%d' % n)
+            self.assertEqual(resp, 0)
+            a = self.argv()
+            self.assertEqual(self.key(), app)
+            self.assertEqual(a[a.index('--file-dialog') + 2:a.index('--file-dialog') + 4], ['--remember-key', app], a)   # right after the mode
+        self.direct(sb, 'com.google.Chrome', method='SaveFile', token='s1')
+        self.assertEqual((self.argv()[:2], self.key()), (['--file-dialog', 'save'], 'com.google.Chrome'))
+        self.direct(sb, 'com.google.Chrome', token='d1', options={'directory': sb.GLib.Variant('b', True)})
+        self.assertEqual((self.argv()[:2], self.key()), (['--file-dialog', 'folder'], 'com.google.Chrome'))
+
+    def test_the_key_comes_with_the_recorded_profile(self):
+        sb = self.new(portal=False)
+        ProfileTests.record(self, sb, 'visual-preview')
+        self.direct(sb, 'com.google.Chrome')
+        a = self.argv()
+        self.assertEqual(a[:5], ['--profile', 'visual-preview', '--file-dialog', 'open', '--remember-key'], a)
+        self.assertEqual(a[5], 'com.google.Chrome')
+
+    def test_a_host_application_without_an_app_id_gets_the_key_portal(self):
+        sb = self.new(portal=False)
+        self.direct(sb, '')
+        self.assertEqual(self.key(), 'portal')
+        sb2 = self.new()
+        self.assertEqual(self.ok_call().response, 0)    # through xdg-desktop-portal: a process that is not in a sandbox has no app id (or one the portal derived)
+        self.assertRegex(self.key(), r'\A(portal|[A-Za-z0-9][A-Za-z0-9._-]{0,79})\Z')
+
+    def test_a_hostile_app_id_is_never_passed_it_becomes_portal(self):
+        sb = self.new(portal=False)
+        hostile = ['../x', '../../etc/passwd', 'a b', 'a\nb', 'a\tb', 'x' * 81, 'x' * 5000, '-x', '--json', '.hidden', '.', '..', '\u00e9', 'a/b', '/abs', 'a\\b',
+                   'a;b', 'a$(x)', ' lead', 'trail ', '{curly}', 'a:b', '\u202ertl', '\U0001f600']
+        for n, app in enumerate(hostile):
+            resp, _ = self.direct(sb, app, token='h%d' % n)
+            self.assertEqual(resp, 0, repr(app))
+            a = self.argv()
+            self.assertEqual(self.key(), 'portal', repr(app))
+            self.assertEqual(a.count('--file-dialog'), 1, a)
+            if app != '--json':
+                self.assertNotIn(app, a, 'the hostile id reached argv')
+
+
 class TimingTests(Base):
     """Qt 6.8 subscribes to Response only after it got the handle: no answer, of any kind, before 150 ms."""
     def assertSlow(self, c, what):

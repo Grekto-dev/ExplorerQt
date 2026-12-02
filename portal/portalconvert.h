@@ -60,7 +60,15 @@ QString joinCliFilters(const QList<CliFilter>& filters);   // joined with ";;"
 // argv (without the program) for `--file-dialog`. `passParent`: add `--parent-xid N` (only when the CLI accepts it, see kPassParentWindow).
 // `profile`: the profile of the app the user turned the option on from (ExplorerPortalOptIn::recordedProfile). A valid name goes in front,
 // `--profile NAME --file-dialog ...`, where the CLI looks for it (settings.conf: icon theme, light/dark, language); anything else adds nothing.
-QStringList buildArguments(const Options& o, const QList<CliFilter>& cliFilters, bool passParent, const QString& profile = QString());
+// `rememberKey`: the key of the dialog's memory (size, pane and column widths): the sanitized app id of the asking application, see rememberKeyFor().
+// A key that the CLI would refuse is not passed (the dialog then remembers nothing); an empty one adds nothing.
+QStringList buildArguments(const Options& o, const QList<CliFilter>& cliFilters, bool passParent, const QString& profile = QString(),
+                           const QString& rememberKey = QString());
+
+// The memory key of a request: the `app_id` the portal sends with OpenFile / SaveFile (a Flatpak id such as com.google.Chrome; empty for host applications),
+// when it is a plain reverse-DNS-like name (letters, digits, '.', '_', '-'; 1..80; starts with a letter or digit), else "portal". Never anything that
+// could be a path, an option, a space or a control character.
+QString rememberKeyFor(const QString& appId);
 
 // The CLI's `--json` output -> paths. ok=false for anything malformed or unsafe (relative, NUL, U+FFFD / unpaired surrogate, too long/many).
 struct CliResult {

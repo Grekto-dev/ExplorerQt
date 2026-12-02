@@ -442,11 +442,13 @@ Outcome runRealDialog(const Request& rq) {
     }
     Outcome o;
 #ifdef EXPLORER_TEST_HOOKS
-    // Test builds only: EXPLORERQT_FD_TEST_DRAGS={"cols":[dx0,dx1,dx2,dx3],"nav":dx,"report":"<file.json>","wait_ms":N} shows the REAL dialog, writes what it
+    // Test builds only: EXPLORERQT_FD_TEST_DRAGS=(or @<file> holding) {"cols":[dx0,dx1,dx2,dx3],"nav":dx,"report":"<file.json>","wait_ms":N} shows the REAL dialog, writes what it
     // opened with (size, pane, the four column widths, the widths the user gave) to the report, drags the column dividers / the pane divider by the given
     // dx (real press / move / release events sent to the header and to the divider's catch area), reports again, and closes it like a Cancel (which remembers).
     if(const QByteArray drags = qgetenv("EXPLORERQT_FD_TEST_DRAGS"); !drags.isEmpty()) {
-        const QJsonObject cfg = QJsonDocument::fromJson(drags).object();
+        QByteArray text = drags;   // "@<file>": the plan is read from that file at each launch (a backend started once serves several dialogs)
+        if(text.startsWith('@')) { QFile plan(QFile::decodeName(text.mid(1))); text = plan.open(QIODevice::ReadOnly) ? plan.readAll() : QByteArray(); }
+        const QJsonObject cfg = QJsonDocument::fromJson(text).object();
         dlg.show();
         const auto pause = [](int ms) { QEventLoop w; QTimer::singleShot(ms, &w, &QEventLoop::quit); w.exec(); };
         pause(cfg.value(QStringLiteral("wait_ms")).toInt(1500));

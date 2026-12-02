@@ -129,14 +129,17 @@ Caminho em montagem remota (`Environment::isRemoteMount`) nem cria thread. `ENOE
 ## 7. CLI `explorerqt --file-dialog`
 
 Contrato: `explorerqt --file-dialog open|open-multiple|save|folder [--title T] [--dir D] [--name N] [--filter F] [--selected-filter F] [--default-suffix S] [--no-confirm-overwrite]
-[--hide-filter-details] [--accept-label L] [--parent-xid N] [--multiple] [--print0|--json] [--help]`; `--opt=valor` também vale; o valor de `--opt valor` é **sempre** o próximo argumento (mesmo se começar com `-`).
+[--hide-filter-details] [--accept-label L] [--parent-xid N] [--remember-key K] [--multiple] [--print0|--json] [--help]`; `--opt=valor` também vale; o valor de `--opt valor` é **sempre** o próximo argumento (mesmo se começar com `-`).
 Saída: um caminho por linha; `--print0`: separados por NUL; `--json`: `{"accepted":true,"files":[...],"filter":"..."}` (cancelado: `{"accepted":false,"files":[],"filter":""}`).
 **Código de saída: 0 escolheu · 1 cancelou · 2 erro de uso.** Um caminho com `\n`/`\r` no modo de linhas não é representável: nada em stdout, mensagem em stderr, código 2 (use `--print0`/`--json`).
 Limites: 64 argumentos; `--title` 1024 e `--selected-filter` 1024 caracteres; `--accept-label` 128; `--default-suffix` 32 (sem `/` nem controle); `--dir`/`--name` 4096 bytes; `--filter` 16384 bytes;
 `--parent-xid` 1..4294967295 (decimal ou `0x…`). Recusa: opção repetida, opção desconhecida, opção sem valor, valor em opção sem valor (`--json=1`), `--` solto, palavra solta depois do modo,
 `--json` com `--print0`, `--multiple` fora de `open`. Sem modo: erro de uso. Opções que não fazem sentido no modo (`--default-suffix` fora de `save`) são **ignoradas** (adaptadores mandam o mesmo pedido para
 todos os modos).
-Sem efeitos colaterais: sai em `main()` **antes** de `PCManFM::Application` (não registra o serviço D-Bus, não repassa à instância primária, não lê nem grava perfil, histórico, recentes ou favoritos);
-`Environment::storageDir` fica vazio (nada é lembrado) e `rememberLastFolderPerCaller=false`. Erro de uso é detectado **antes** de criar qualquer objeto Qt (não abre display).
+Sem efeitos colaterais: sai em `main()` **antes** de `PCManFM::Application` (não registra o serviço D-Bus, não repassa à instância primária, não grava histórico, recentes ou favoritos; do perfil só LÊ
+`settings.conf`);
+`rememberLastFolderPerCaller=false`. **Única escrita: a memória da janela, só com `--remember-key K`** (K: letras, dígitos e `-_.{}:`, 1..80, não começa com `-` nem `.`; senão erro de uso, código 2):
+`Environment::storageDir` aponta para a pasta do perfil (`--profile NAME`, padrão `default`) e `file-dialog-windows.json` guarda, por chave, tamanho/posição, largura do painel e larguras das colunas
+arrastadas (§1.2 de `file-dialog-compare.md`); sem a opção, `storageDir` fica vazio e nada é lembrado. A pasta NUNCA é criada pelo CLI. Erro de uso é detectado **antes** de criar qualquer objeto Qt (não abre display).
 Idioma: `EXPLORERQT_LANG`, senão o idioma salvo em `[UI] Language` do `settings.conf` do perfil padrão ou do `--profile` (leitura apenas: nada é criado nem gravado), senão o locale do sistema (C/POSIX ou sem catálogo = inglês); `pt*` usa o idioma-fonte. Vale para `explorerqt --file-dialog` (o backend de portal chama o CLI).
 Testes sem GUI: `setDialogRunnerForTesting` (C++) e, só com `EXPLORER_TEST_HOOKS`, `EXPLORERQT_FD_TEST_SCRIPT` / `EXPLORERQT_FD_TEST_DUMP` (processo real, `tests/test_cli.py`).

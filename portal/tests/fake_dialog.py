@@ -11,6 +11,7 @@ usage error (exit 2). What it does is chosen by <FAKE_DIALOG_DIR>/mode, read on 
   exit2         exit 2        crash  SIGABRT         garbage  print junk, exit 0        empty  exit 0 with accepted:true and no files
   hang          sleep         hang-noterm  sleep, ignoring SIGTERM        slow:N  wait N seconds then ok
   raw           write <dir>/raw verbatim to stdout (hostile bytes), exit 0        big  write 5 MiB
+`--remember-key K` is checked like the real parser does (letters, digits and -_.{}:, 1..80, not starting with '-' or '.').
 The REAL backend puts `--profile NAME` (a valid profile name, nothing else) in front of `--file-dialog` when the opt-in record has one; the fake
 accepts exactly that shape and logs the name.
 Every run appends {argv, env subset, pid, cwd} to <dir>/calls.jsonl (no paths of the user's files: they are the test's own).
@@ -20,7 +21,7 @@ import json, os, signal, sys, time
 d = os.environ.get('FAKE_DIALOG_DIR', '')
 args = sys.argv[1:]
 MODES = {'open', 'open-multiple', 'save', 'folder'}
-VALUE_OPTS = {'--title', '--dir', '--name', '--filter', '--selected-filter', '--default-suffix', '--accept-label'}
+VALUE_OPTS = {'--title', '--dir', '--name', '--filter', '--selected-filter', '--default-suffix', '--accept-label', '--remember-key'}
 if os.environ.get('FAKE_ACCEPT_PARENT') == '1':
     VALUE_OPTS.add('--parent-xid')
 FLAGS = {'--json', '--print0', '--no-confirm-overwrite', '--hide-filter-details'}
@@ -52,6 +53,8 @@ while i < len(args):
         if i + 1 >= len(args):
             usage('missing value for ' + a)
         opts[a] = args[i + 1]
+        if a == '--remember-key' and not re.fullmatch(r'[A-Za-z0-9_{}:][A-Za-z0-9_.{}:-]{0,79}', args[i + 1]):   # the real parser's rule
+            usage('invalid --remember-key')
         i += 2
     else:
         usage('unknown option ' + a)

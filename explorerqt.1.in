@@ -53,9 +53,13 @@ Show only the common Open / Save as / Select folder dialog and print the choice.
 (\fB\-\-opt\fR \fIvalue\fR or \fB\-\-opt\fR=\fIvalue\fR): \fB\-\-title\fR, \fB\-\-dir\fR, \fB\-\-name\fR,
 \fB\-\-filter\fR "Text (*.txt *.md);;All (*)", \fB\-\-selected\-filter\fR, \fB\-\-default\-suffix\fR,
 \fB\-\-no\-confirm\-overwrite\fR, \fB\-\-hide\-filter\-details\fR, \fB\-\-accept\-label\fR,
-\fB\-\-parent\-xid\fR, \fB\-\-multiple\fR, \fB\-\-print0\fR (paths separated by NUL), \fB\-\-json\fR.
+\fB\-\-parent\-xid\fR, \fB\-\-remember\-key\fR \fIKEY\fR, \fB\-\-multiple\fR, \fB\-\-print0\fR (paths separated by NUL), \fB\-\-json\fR.
 One path per line on standard output. Exit status: 0 a choice was made, 1 cancelled, 2 usage error.
-It never contacts a running ExplorerQt and writes no profile, history or list of recent files.
+It never contacts a running ExplorerQt and writes no history or list of recent files.
+With \fB\-\-remember\-key\fR \fIKEY\fR (1 to 80 letters, digits or \fB\-_.{}:\fR, not starting with \fB\-\fR or \fB.\fR) the dialog remembers, under that key,
+its size and position, the width of the navigation pane and the widths of the columns that were dragged (never a folder or a file name). They are kept in
+\fIfile\-dialog\-windows.json\fR of the profile folder (\fB\-\-profile\fR, default \fIdefault\fR), only when that folder already exists and is private to the user.
+The portal backend passes the application id of the program that asked, so that each program finds its own dialog as it left it.
 .SH "AUTHORS"
 .B ExplorerQt
 is derived from PCManFM-Qt, which was primarily written by Hong Jen Yee (PCMan) <pcman.tw@gmail.com>.

@@ -300,7 +300,13 @@ bool matchFilter(const QList<CliFilter>& filters, const QString& cliFilter, Filt
     return false;
 }
 
-QStringList buildArguments(const Options& o, const QList<CliFilter>& cliFilters, bool passParent, const QString& profile)
+QString rememberKeyFor(const QString& appId)
+{
+    static const QRegularExpression plain(QStringLiteral("\\A[A-Za-z0-9][A-Za-z0-9._-]{0,79}\\z"));
+    return plain.match(appId).hasMatch() ? appId : QStringLiteral("portal");
+}
+
+QStringList buildArguments(const Options& o, const QList<CliFilter>& cliFilters, bool passParent, const QString& profile, const QString& rememberKey)
 {
     QStringList a;
     if(ExplorerPortalOptIn::isValidProfileName(profile)) {   // the same rule that wrote it: defence in depth, the value ends in the CLI's argv
@@ -315,6 +321,9 @@ QStringList buildArguments(const Options& o, const QList<CliFilter>& cliFilters,
         mode = QStringLiteral("open-multiple");  // design 4.1 / explorerfdcli.h: a mode of its own, not a flag
     }
     a << QStringLiteral("--file-dialog") << mode;
+    if(!rememberKey.isEmpty() && rememberKeyFor(rememberKey) == rememberKey) {   // defence in depth: the value ends in the CLI's argv
+        a << QStringLiteral("--remember-key") << rememberKey;
+    }
     if(!o.title.isEmpty()) {
         a << QStringLiteral("--title") << o.title;
     }

@@ -35,7 +35,7 @@ def count_near(img, hexcolour, tol=8):
 @unittest.skipUnless(ROOT, 'run through run_portal_tests.py (private namespace)')
 @unittest.skipUnless(os.path.exists(EXPLORERQT) and os.path.exists(SYNTH), 'explorerqt / fd_synth_icons not built (test hooks build)')
 class ProfileIconsTests(Base):
-    def setup_case(self, default_settings, profile_settings, record_profile=None, raw_record=None):
+    def setup_case(self, default_settings, profile_settings, record_profile=None, raw_record=None, extra_env=None, drop_env=()):
         """Backend activated by the bus with the real dialog program; returns the sandbox."""
         from PIL import Image  # noqa: F401  (fail early when the python has no PIL)
         # the sandbox needs its own names before the service file is written, so build the env of the dialog first
@@ -47,6 +47,9 @@ class ProfileIconsTests(Base):
             'LD_LIBRARY_PATH': os.environ.get('LD_LIBRARY_PATH', ''), 'EXPLORERQT_FD_TEST_ICONMANIFEST': os.path.join(base, 'manifest.json'),
             'EXPLORERQT_FD_TEST_GRAB': grab, 'EXPLORERQT_FD_TEST_GRAB_MS': '1800', 'QT_LOGGING_RULES': 'qt.qpa.*=false',
         }
+        env.update(extra_env or {})
+        for k in drop_env:
+            env.pop(k, None)
         sb = self.new(backend=None, service_env={k: v for k, v in env.items() if v != ''})
         self.grab = grab
         self.base = base
@@ -152,6 +155,74 @@ class ProfileIconsTests(Base):
         img = self.picture('record-dark')
         self.assertHayden(img, '(dark)')
         self.assertLess(ImageStat.Stat(img.convert('L')).mean[0], 115, 'the dialog is not dark')
+
+
+class RememberedWidthsTests(ProfileIconsTests):
+    """The dialog the REAL backend opens for another application remembers, per asking application (the app_id of the call), the widths of the columns and
+    of the navigation pane the user dragged, in the folder of the recorded profile: real backend (activated by the bus) + real CLI child, offscreen, with
+    the test hook that drags the dividers (plan read from a file at each launch)."""
+
+    def start(self):
+        base = os.path.join(ROOT, 'plan%d' % Base.counter)
+        os.makedirs(base, exist_ok=True)
+        self.plan = os.path.join(base, 'plan.json')
+        sb = self.setup_case(self.PLAIN, self.WINDOWS, record_profile='visual-preview',
+                             extra_env={'EXPLORERQT_FD_TEST_DRAGS': '@' + self.plan}, drop_env=('EXPLORERQT_FD_TEST_GRAB', 'EXPLORERQT_FD_TEST_GRAB_MS'))
+        self.pdir = os.path.join(sb.env['XDG_CONFIG_HOME'], 'explorerqt', 'visual-preview')
+        os.chmod(self.pdir, 0o700)       # the folder the user's explorer made: private
+        self.reports = 0
+        return sb
+
+    def ask(self, sb, app_id, drags=None):
+        """One OpenFile straight on the backend (the app_id travels as the portal sends it); returns what the dialog reported."""
+        GLib, Gio = sb.GLib, sb.Gio
+        self.reports += 1
+        report = os.path.join(os.path.dirname(self.plan), 'report%d.json' % self.reports)
+        json.dump(dict(drags or {}, report=report, wait_ms=1500), open(self.plan, 'w'))
+        r = sb.conn.call_sync(BUS_NAME, '/org/freedesktop/portal/desktop', 'org.freedesktop.impl.portal.FileChooser', 'OpenFile',
+                              GLib.Variant('(osssa{sv})', ('/org/freedesktop/portal/desktop/request/x/w%d' % self.reports, app_id, '', 'Abrir',
+                                                           {'current_folder': GLib.Variant('ay', self.docs.encode() + b'\0')})),
+                              GLib.VariantType('(ua{sv})'), Gio.DBusCallFlags.NONE, 90000, None)
+        self.assertEqual(r.unpack()[0], 1, 'the dialog child cancels itself; backend log:\n' + sb.backend_stderr())
+        deadline = time.time() + 5
+        while not os.path.exists(report) and time.time() < deadline:
+            time.sleep(0.1)
+        self.assertTrue(os.path.exists(report), 'no report from the dialog; backend log:\n' + sb.backend_stderr())
+        return json.load(open(report))
+
+    def test_the_widths_of_the_client_come_back_the_next_time_it_asks_and_only_for_it(self):
+        sb = self.start()
+        first = self.ask(sb, 'com.google.Chrome', {'cols': [-60, 35, 0, 0], 'nav': 45})
+        self.assertEqual((first['opened']['w'], first['opened']['h']), (981, 690))
+        self.assertEqual(first['opened']['user'], [0, 0, 0, 0])
+        self.assertNotEqual(first['final']['cols'], first['opened']['cols'], 'the drag changed nothing')
+        memory = os.path.join(self.pdir, 'file-dialog-windows.json')
+        self.assertTrue(os.path.exists(memory), 'nothing was remembered in the profile folder; backend log:\n' + sb.backend_stderr())
+        again = self.ask(sb, 'com.google.Chrome')
+        self.assertEqual(again['opened']['cols'], first['final']['cols'])
+        self.assertEqual(again['opened']['nav'], first['final']['nav'])
+        self.assertEqual((again['opened']['w'], again['opened']['h']), (first['final']['w'], first['final']['h']))
+        other = self.ask(sb, 'org.mozilla.firefox')
+        self.assertEqual(other['opened']['cols'], first['opened']['cols'])         # another application: the defaults
+        self.assertEqual(other['opened']['nav'], first['opened']['nav'])
+        data = open(memory, 'rb').read()
+        self.assertEqual(sorted(e['key'] for e in json.loads(data)), ['com.google.Chrome', 'org.mozilla.firefox'])
+        for forbidden in (self.docs.encode(), b'Relatorio', b'Notas', b'Projetos', b'/'):
+            self.assertNotIn(forbidden, data)
+        self.assertEqual(os.stat(memory).st_mode & 0o777, 0o600)
+
+    def test_a_hostile_app_id_shares_the_portal_key_and_writes_nothing_else(self):
+        sb = self.start()
+        self.ask(sb, '../../x', {'cols': [0, 40, 0, 0]})
+        again = self.ask(sb, 'a b\nc')                                              # another hostile id: the same "portal" entry
+        self.assertGreater(again['opened']['user'][1], 0)
+        memory = os.path.join(self.pdir, 'file-dialog-windows.json')
+        self.assertEqual([e['key'] for e in json.load(open(memory))], ['portal'])
+        self.assertEqual(sorted(os.listdir(self.pdir)), ['file-dialog-windows.json', 'settings.conf'])
+
+
+for _inherited in [n for n in dir(ProfileIconsTests) if n.startswith('test_')]:
+    setattr(RememberedWidthsTests, _inherited, None)   # only the base's helpers (setup_case ...) are reused, not its tests
 
 
 if __name__ == '__main__':
