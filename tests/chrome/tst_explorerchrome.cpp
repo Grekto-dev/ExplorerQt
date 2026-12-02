@@ -1371,7 +1371,10 @@ private Q_SLOTS:
         const QPoint c = back->mapTo(w.get(), QPoint(back->width() / 2, 4 + 2));
         QTest::mouseMove(back, QPoint(back->width() / 2, 6)); QTest::qWait(80);
         const QImage im = shot(w.get(), QStringLiteral("light-refresh-hover"));
-        QCOMPARE(hex(im, c.x(), c.y()), QStringLiteral("#e7edf0"));    // A12-hover-atualizar plate
+        // The plate is a translucent overlay on the row (VM, wave 32, hover-plates.md: light = black 3.6 %): #f0f5fa -> #e8ecf1 (the old opaque #e7edf0 is within 2 levels)
+        const QColor behind(0xf0, 0xf5, 0xfa), plate = im.pixelColor(c.x(), c.y());
+        QVERIFY2(qAbs(plate.red() - qRound(behind.red() * (1 - 0.036))) <= 2 && qAbs(plate.green() - qRound(behind.green() * (1 - 0.036))) <= 2 && qAbs(plate.blue() - qRound(behind.blue() * (1 - 0.036))) <= 2,
+                 qPrintable(plate.name()));   // A12-hover-atualizar plate
     }
     void addressFieldHasRoundedCornersAndNoNativeFrame() {
         auto w = open(lightPalette());
