@@ -44,12 +44,12 @@ struct Context {
     bool allImages = false;         // selected > 0 and every selected item is an image
     bool singleArchive = false;     // exactly one selected item and it is a .zip
     bool canRename = true;          // the system lets the selection be renamed (a protected folder or an optical drive does not)
-    // Removable media (wave 35). What the system says (GIO can_eject of the volume / mount) about the drive the folder is on, or about the drive(s)
-    // selected in Este Computador; the app fills them from ExplorerComputerSource entries (a fake source in the tests).
-    bool ejectable = false;         // every selected drive (Este Computador) / the drive the folder is on can be ejected (USB disk, card, optical)
-    bool disconnectable = false;    // the same, for a network mount (Windows says "Desconectar", not "Ejetar")
-    bool onMedia = false;           // the folder is on a removable drive (its root or inside it); Este Computador: a drive is selected
-    bool atMediaRoot = false;       // the folder IS the root of that drive
+    // Removable media (wave 35; measured: .state/p8/w33-ref/eject-commandbar.md). What the system says (GIO can_eject of the volume / mount) about the
+    // drive. The app fills them from the entries of a computer source (a fake in the tests); a network mount is NEVER ejectable here (Windows shows no
+    // Ejetar for it: its action is "Desconectar unidade de rede", in "···").
+    bool ejectable = false;         // the ONE drive in question (Este Computador: the selected drive; a folder: the drive it is the root of) can be ejected
+    bool removableDisk = false;     // that drive is a removable disk (USB, card), not an optical drive: "···" gets Otimizar and Formatar
+    bool atMediaRoot = false;       // the folder IS the root of a mounted drive (Folder / DriveRoot only)
     int drivesSelected = 0;         // Este Computador: how many drives are selected (selected == drivesSelected there)
     bool pasteable = false;         // the clipboard holds files and the folder takes them (the matrix was measured with an empty clipboard)
     int width = 0;                  // width of the bar in px; 0 = unlimited
@@ -70,6 +70,7 @@ struct Layout {
     QList<Button> overflow;         // moved to the top of the "···" menu, in order (a button listed here is NOT in `bar`)
     bool sortAsSubmenu = false;     // Classificar / Visualizar became submenus of "···" (narrow)
     bool viewAsSubmenu = false;
+    bool optimizeFormat = false;    // "···" gets Otimizar and Formatar (a removable disk selected in Este Computador, or the root of one with nothing selected)
     bool measured = true;           // false: this place + selection was not measured; the app keeps what it did before for the enabled state
 };
 

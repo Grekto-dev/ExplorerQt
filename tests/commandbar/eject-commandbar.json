@@ -1,0 +1,3120 @@
+{
+ "meta": {
+  "so": "Windows 11 26H2 build 26300 pt-BR, 1440x900, 96 dpi, janela 1440x852",
+  "unidade_de_teste": "disco USB virtual 128 MB (QEMU usb-storage removable=on, FAT32, rótulo W33USB, letra E:), DriveType Removable, tipo Shell «Unidade de USB»",
+  "tema": "claro (canônico) e escuro; barra idêntica nos dois onde medido",
+  "ressalva": "USB emulada: um HD externo real pode ser classificado diferente pelo Windows (Fixed vs Removable); o critério real do Explorer (capacidade de remoção segura do dispositivo) NÃO foi medido"
+ },
+ "regra_ejetar": {
+  "resumo": "O botão «Ejetar» fica na BARRA (à direita de «Visualizar», antes de «···») só em dois casos: (A) em «Este Computador» com EXATAMENTE UMA unidade ejetável selecionada (USB removível ou unidade de CD, com ou sem disco); (B) na RAIZ de uma unidade ejetável (E:\\, D:\\) SEM nenhum item selecionado. Em qualquer outra situação o botão não existe (nem esmaecido, nem no «···» em 1440 px).",
+  "aparece": [
+   "pc: seleção = 1 unidade USB (DriveType Removable) -> Ejetar habilitado",
+   "pc: seleção = 1 unidade de CD (com disco OU vazia) -> Ejetar habilitado",
+   "raiz da unidade ejetável (USB E:\\ ou CD D:\\ com disco), nada selecionado -> Ejetar habilitado"
+  ],
+  "nao_aparece": [
+   "pc sem seleção",
+   "pc: C: selecionada",
+   "pc: unidade de rede selecionada",
+   "pc: USB+C, USB+CD (2 ou mais unidades, mesmo ambas ejetáveis)",
+   "raiz da USB/CD com 1 ou mais itens selecionados (arquivo, pasta, ambos)",
+   "qualquer subfolder da USB",
+   "raiz do C:\\ (sem/ com seleção)"
+  ],
+  "posicao_barra": "ordem: Novo ┃ Recortar Copiar Colar Renomear Compartilhar Excluir ┃ Classificar Visualizar ┃ [Ejetar] ┃ ··· ... Detalhes (à direita). Sem Ejetar, «···» fica em x=648 e há só o divisor x=643; com Ejetar: divisor x=643, botão x=650 (79x46, y=89), divisor x=735, «···» desloca de 648 para 738.",
+  "estreita": "Ejetar é o PRIMEIRO botão a sair da barra: some entre as larguras de janela 925 e 900 px (claro, 96 dpi) e passa para o menu «···» como PRIMEIRO item (acima de «Desfazer»; separador entre Ejetar e Desfazer). Abaixo disso, Visualizar (≤800), Classificar (≤640), Excluir (≤560), Compartilhar (≤480) vão para o «···» ANTES do Ejetar: em 640 o menu começa 'Classificar › · Visualizar › · Ejetar · —· Desfazer'; em 480 'Compartilhar(desab.) · Excluir(desab.) · Classificar › · Visualizar › · Ejetar · —· Desfazer'.",
+  "menu_mais_opcoes_1440": "Em 1440 px o «···» NÃO contém Ejetar. Itens novos no «···» (não Ejetar): «Otimizar», «Formatar» quando 1 USB está selecionada em pc OU na RAIZ da USB sem seleção; «Limpeza», «Otimizar», «Formatar» para C: (pc ou raiz C:\\); «Otimizar» só para unidade de rede selecionada; CD: nenhum (Desfazer + 4 de rede + seleção + Propriedades/Opções). Subpastas e itens selecionados: sem Otimizar/Formatar."
+ },
+ "botao_ejetar": {
+  "texto": "Ejetar",
+  "tooltip": "Ejetar ou remover a unidade ou dispositivo selecionado.",
+  "classe_uia": "AppBarButton",
+  "automation_id": "(vazio)",
+  "padroes_uia": "Invoke,ScrollItem (sem ExpandCollapse: não abre menu)",
+  "x": 650,
+  "y": 89,
+  "largura": 79,
+  "altura": 46,
+  "icone_px": "14x14 em (botão.x+13, botão.y+16)",
+  "icone": "triângulo ▲ contornado sobre uma barra horizontal (símbolo eject), traço ~1,5px, azul de destaque (claro ≈#2A8DDA, escuro ≈#45A7DA); varredura por pixel 14x14: triângulo nas linhas 0-10 (vértice x=7-8, base y=10 de x=1 a 14), barra isolada na linha 13 (x=1..14), 2 linhas vazias entre. Texto «Ejetar» (pt-BR) fonte da barra, 79 px de largura total, espaço ícone-texto como nos demais botões.",
+  "divisores": "1x32 px, y=97..128 (tela), cor #F0F0F0 (claro) / #2C2C2C (escuro); em x=643 (sempre, antes de ···/Ejetar) e x=735 (só quando Ejetar existe); os outros: x=109 e x=402.",
+  "limiar_largura": "janela (GetWindowRect) 925 px: Ejetar ainda na barra; 900 px: fora. Testado em passo de 25 px no claro; não medido no escuro nem em outras escalas."
+ },
+ "situacoes": {
+  "pc/none": {
+   "situacao": "Este Computador, sem seleção",
+   "selecao_ui": " => none",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": false,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Conectar a um servidor de mídia",
+     "Adicionar um local de rede",
+     "Mapear unidade de rede",
+     "Desconectar unidade de rede"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "pc/usb": {
+   "situacao": "Este Computador, USB (E:) selecionada",
+   "selecao_ui": "#2 => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": true,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": true,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Ejetar",
+     "icone": "triângulo ▲ contornado (traço ~1,5px, azul de destaque: claro ≈#2A8DDA, escuro ≈#45A7DA) sobre uma barra horizontal separada por vão de 2px; 14x14 px em (botão.x+13, botão.y+16); mesmo glifo no menu ···",
+     "habilitado": true,
+     "x": 650,
+     "largura": 79,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 738,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "barra, habilitado, x=650, largura=79",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Otimizar",
+     "Formatar"
+    ],
+    [
+     "Conectar a um servidor de mídia",
+     "Adicionar um local de rede",
+     "Mapear unidade de rede",
+     "Desconectar unidade de rede"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "pc/usb+C": {
+   "situacao": "Este Computador, USB + C: selecionadas",
+   "selecao_ui": "#2+#0 => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": true,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Conectar a um servidor de mídia",
+     "Adicionar um local de rede",
+     "Mapear unidade de rede",
+     "Desconectar unidade de rede"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "pc/cd": {
+   "situacao": "Este Computador, unidade de CD (D:) com disco selecionada",
+   "selecao_ui": "#1 => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Ejetar",
+     "icone": "triângulo ▲ contornado (traço ~1,5px, azul de destaque: claro ≈#2A8DDA, escuro ≈#45A7DA) sobre uma barra horizontal separada por vão de 2px; 14x14 px em (botão.x+13, botão.y+16); mesmo glifo no menu ···",
+     "habilitado": true,
+     "x": 650,
+     "largura": 79,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 738,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "barra, habilitado, x=650, largura=79",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Conectar a um servidor de mídia",
+     "Adicionar um local de rede",
+     "Mapear unidade de rede",
+     "Desconectar unidade de rede"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "pc/C": {
+   "situacao": "Este Computador, C: selecionada",
+   "selecao_ui": "#0 => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": true,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Limpeza",
+     "Otimizar",
+     "Formatar"
+    ],
+    [
+     "Conectar a um servidor de mídia",
+     "Adicionar um local de rede",
+     "Mapear unidade de rede",
+     "Desconectar unidade de rede"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades"
+    ]
+   ]
+  },
+  "pc/usb+cd": {
+   "situacao": "Este Computador, USB + CD selecionadas",
+   "selecao_ui": "#1+#2 => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Conectar a um servidor de mídia",
+     "Adicionar um local de rede",
+     "Mapear unidade de rede",
+     "Desconectar unidade de rede"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "pc/rede": {
+   "situacao": "Este Computador, unidade de rede (Z:) selecionada",
+   "selecao_ui": "#3 => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": true,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Otimizar"
+    ],
+    [
+     "Conectar a um servidor de mídia",
+     "Adicionar um local de rede",
+     "Mapear unidade de rede",
+     "Desconectar unidade de rede"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "usb-root/none": {
+   "situacao": "Raiz da USB (E:\\), sem seleção",
+   "selecao_ui": " => none",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": true,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": false,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Ejetar",
+     "icone": "triângulo ▲ contornado (traço ~1,5px, azul de destaque: claro ≈#2A8DDA, escuro ≈#45A7DA) sobre uma barra horizontal separada por vão de 2px; 14x14 px em (botão.x+13, botão.y+16); mesmo glifo no menu ···",
+     "habilitado": true,
+     "x": 650,
+     "largura": 79,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 738,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "barra, habilitado, x=650, largura=79",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Otimizar",
+     "Formatar"
+    ],
+    [
+     "Fixar no Acesso rápido"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "usb-root/arquivo": {
+   "situacao": "Raiz da USB, 1 arquivo",
+   "selecao_ui": "w33t-a.txt => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": true,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": true,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": true,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": true,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": true,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Compactar para arquivo ZIP",
+     "Adicionar a favoritos",
+     "Copiar caminho"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "usb-root/pasta": {
+   "situacao": "Raiz da USB, 1 pasta",
+   "selecao_ui": "w33t-dir => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": true,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": true,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": true,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": true,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Compactar para arquivo ZIP",
+     "Fixar no Acesso rápido",
+     "Copiar caminho"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "usb-root/arq+pasta": {
+   "situacao": "Raiz da USB, arquivo + pasta",
+   "selecao_ui": "w33t-a.txt+w33t-dir => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": true,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": true,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": true,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": true,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Compactar para arquivo ZIP",
+     "Fixar no Acesso rápido",
+     "Copiar caminho"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "usb-sub/none": {
+   "situacao": "Subpasta da USB, sem seleção",
+   "selecao_ui": " => none",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": true,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": false,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Fixar no Acesso rápido"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "usb-sub/arquivo": {
+   "situacao": "Subpasta da USB, 1 arquivo",
+   "selecao_ui": "inner.txt => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": true,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": true,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": true,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": true,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": true,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Compactar para arquivo ZIP",
+     "Adicionar a favoritos",
+     "Copiar caminho"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "usb-sub/pasta": {
+   "situacao": "Subpasta da USB, 1 pasta",
+   "selecao_ui": "sub => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": true,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": true,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": true,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": true,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Compactar para arquivo ZIP",
+     "Fixar no Acesso rápido",
+     "Copiar caminho"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "cd-root/none": {
+   "situacao": "Raiz da unidade de CD (D:\\) com disco, sem seleção",
+   "selecao_ui": " => none",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": false,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Ejetar",
+     "icone": "triângulo ▲ contornado (traço ~1,5px, azul de destaque: claro ≈#2A8DDA, escuro ≈#45A7DA) sobre uma barra horizontal separada por vão de 2px; 14x14 px em (botão.x+13, botão.y+16); mesmo glifo no menu ···",
+     "habilitado": true,
+     "x": 650,
+     "largura": 79,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 738,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "barra, habilitado, x=650, largura=79",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Fixar no Acesso rápido"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "cd-root/arquivo": {
+   "situacao": "Raiz do CD, 1 PASTA (amd64; tag \"arquivo\")",
+   "selecao_ui": "#0 => ok",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Compactar para arquivo ZIP",
+     "Fixar no Acesso rápido",
+     "Copiar caminho"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ],
+   "nota": "A «seleção» '#0' da raiz do CD é a PASTA 'amd64' (todos os itens da raiz do virtio-win são pastas; Compartilhar desab. confirma). Não há arquivo medido na raiz do CD."
+  },
+  "cd-root/pasta": {
+   "situacao": "Raiz do CD, 1 pasta (Balloon)",
+   "selecao_ui": "#1 => ok",
+   "tema_medido": "claro (escuro não medido)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "nota": "'#1' = pasta 'Balloon'."
+  },
+  "c-root/none": {
+   "situacao": "Raiz do C:\\, sem seleção",
+   "selecao_ui": " => none",
+   "tema_medido": "claro + escuro (idêntico)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": true,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": false,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Limpeza",
+     "Otimizar",
+     "Formatar"
+    ],
+    [
+     "Fixar no Acesso rápido"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "c-root/pasta": {
+   "situacao": "Raiz do C:\\, 1 pasta",
+   "selecao_ui": "Users => ok",
+   "tema_medido": "claro (escuro não medido)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": true,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": true,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": true,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Compactar para arquivo ZIP",
+     "Fixar no Acesso rápido",
+     "Copiar caminho"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  },
+  "cd-empty/none": {
+   "situacao": "Este Computador (CD vazio), sem seleção",
+   "selecao_ui": " => none",
+   "tema_medido": "claro (escuro não medido)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": false,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 646,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "ausente da barra (1440 px)"
+  },
+  "cd-empty/cd": {
+   "situacao": "Este Computador, CD VAZIO (D:) selecionada",
+   "selecao_ui": "#1 => ok",
+   "tema_medido": "claro (escuro não medido)",
+   "botoes": [
+    {
+     "texto": "Novo",
+     "icone": "círculo com + (Add)",
+     "habilitado": false,
+     "x": 14,
+     "largura": 91,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Recortar",
+     "icone": "tesoura (Cut)",
+     "habilitado": false,
+     "x": 116,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Copiar",
+     "icone": "dois retângulos sobrepostos (Copy)",
+     "habilitado": true,
+     "x": 164,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Colar",
+     "icone": "prancheta com folha (Paste)",
+     "habilitado": false,
+     "x": 212,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Renomear",
+     "icone": "caixa de texto com cursor I (Rename)",
+     "habilitado": false,
+     "x": 260,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Compartilhar",
+     "icone": "quadrado com seta p/ cima-direita (Share)",
+     "habilitado": false,
+     "x": 308,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Excluir",
+     "icone": "lixeira (Delete)",
+     "habilitado": false,
+     "x": 356,
+     "largura": 40,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Classificar",
+     "icone": "setas ↑↓ (Sort)",
+     "habilitado": true,
+     "x": 407,
+     "largura": 115,
+     "menu_seta": true,
+     "separador_depois": false
+    },
+    {
+     "texto": "Visualizar",
+     "icone": "linhas (View)",
+     "habilitado": true,
+     "x": 526,
+     "largura": 113,
+     "menu_seta": true,
+     "separador_depois": true
+    },
+    {
+     "texto": "Ejetar",
+     "icone": "triângulo ▲ contornado (traço ~1,5px, azul de destaque: claro ≈#2A8DDA, escuro ≈#45A7DA) sobre uma barra horizontal separada por vão de 2px; 14x14 px em (botão.x+13, botão.y+16); mesmo glifo no menu ···",
+     "habilitado": true,
+     "x": 650,
+     "largura": 79,
+     "menu_seta": false,
+     "separador_depois": true
+    },
+    {
+     "texto": "Mais opções",
+     "icone": "três pontos horizontais, sem texto",
+     "habilitado": true,
+     "x": 738,
+     "largura": 48,
+     "menu_seta": false,
+     "separador_depois": false
+    },
+    {
+     "texto": "Detalhes",
+     "icone": "painel lateral (Details pane)",
+     "habilitado": true,
+     "x": 1326,
+     "largura": 96,
+     "menu_seta": false,
+     "separador_depois": false
+    }
+   ],
+   "ejetar": "barra, habilitado, x=650, largura=79",
+   "menu_mais_opcoes_1440": [
+    [
+     "Desfazer"
+    ],
+    [
+     "Conectar a um servidor de mídia",
+     "Adicionar um local de rede",
+     "Mapear unidade de rede",
+     "Desconectar unidade de rede"
+    ],
+    [
+     "Selecionar tudo",
+     "Limpar seleção",
+     "Inverter seleção"
+    ],
+    [
+     "Propriedades",
+     "Opções"
+    ]
+   ]
+  }
+ },
+ "janela_estreita_barra": {
+  "pc-usb": {
+   "1440": {
+    "ejetar_na_barra": true,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Visualizar",
+     "Ejetar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "1100": {
+    "ejetar_na_barra": true,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Visualizar",
+     "Ejetar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "900": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Visualizar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "800": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "700": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "640": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "560": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "480": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Mais opções",
+     "Detalhes"
+    ]
+   }
+  },
+  "usbroot-none": {
+   "1440": {
+    "ejetar_na_barra": true,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Visualizar",
+     "Ejetar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "1100": {
+    "ejetar_na_barra": true,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Visualizar",
+     "Ejetar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "900": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Visualizar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "800": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "700": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "640": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "560": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "480": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Mais opções",
+     "Detalhes"
+    ]
+   }
+  },
+  "pc-cd": {
+   "1440": {
+    "ejetar_na_barra": true,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Visualizar",
+     "Ejetar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "1100": {
+    "ejetar_na_barra": true,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Visualizar",
+     "Ejetar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "900": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Visualizar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "800": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "700": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Classificar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "640": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Excluir",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "560": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Compartilhar",
+     "Mais opções",
+     "Detalhes"
+    ]
+   },
+   "480": {
+    "ejetar_na_barra": false,
+    "botoes_na_barra": [
+     "Novo",
+     "Recortar",
+     "Copiar",
+     "Colar",
+     "Renomear",
+     "Mais opções",
+     "Detalhes"
+    ]
+   }
+  }
+ },
+ "acao_ejetar": {
+  "sem_uso": "Clicar Ejetar (USB, nenhum processo usando): SEM diálogo de confirmação. Em ≤0,8 s a janela do Explorer que estava DENTRO da unidade FECHA (não navega; foi medido 2x, com a janela secundária e a janela «Este Computador» continuou), a unidade some da grade de «Este Computador» (4 -> 3 itens) e dos DOIS lugares do painel de navegação (filho de «Este Computador» e item de nível superior das mídias removíveis) em ≤1,5 s. Aparece um toast do Windows (cabeçalho «Processo de host do Windows (Rundll32)», ícone de pendrive, botões ··· e ×; título «O hardware pode ser removido com segurança»; corpo «O dispositivo 'W33USB (E:)' já pode ser removido com segurança do computador.»), visível de ≤0,8 s até ≥4 s e ausente em 6,5 s. A barra de comandos de «Este Computador» manteve o botão Ejetar (+ «1 item selecionado», «3 itens») por ≥12 s depois do eject (estado obsoleto; clicar de novo NÃO foi testado).",
+  "em_uso": "Com um processo com diretório corrente em E:\\ (cmd), Ejetar abre um diálogo Win32 modal, título «Microsoft Windows», ícone de aviso (triângulo amarelo). Texto: «'W33USB (E:)' está em uso no momento.» / «Salve os arquivos abertos no disco e feche os arquivos ou programas que os utilizam antes de tentar novamente.» / «Se você optar por continuar, os arquivos serão fechados, o que poderá resultar na perda de dados.» Botões: «Cancelar» (padrão, foco), «Tentar novamente», «Continuar». Enquanto o diálogo está aberto a janela do Explorer fica inativa e o botão Ejetar NÃO aparece na barra (apesar da USB continuar selecionada em cinza). Cancelar fecha o diálogo e nada muda. «Continuar»/«Tentar novamente» NÃO testados.",
+  "janela_do_explorer_dentro_da_unidade": "NÃO conta como «em uso»: ejetou sem diálogo e a janela foi fechada.",
+  "apos_eject_no_sistema": "O dispositivo continua enumerado (Get-Disk: BusType USB, 'No Media'; Get-Volume: E: Removable sem rótulo/tamanho) mas some do Explorer; reanexar o USB (detach+attach) traz E: de volta com os dados.",
+  "cd_vazio": "Unidade de CD sem disco (D:): em «Este Computador» aparece como «Unidade de CD (D:)» sem rótulo/barra; selecionada -> Ejetar habilitado (mesmo texto, posição e tooltip); Copiar habilitado, Renomear desab. Não aparece no painel de navegação (nem filho de Este Computador nem nível superior). O clique em Ejetar do CD NÃO foi medido."
+ },
+ "painel_navegacao_e_contexto": {
+  "usb_no_painel": "SIM, DUAS vezes: (1) como filho de «Este Computador» («W33USB (E:)», entre «Unidade de CD (D:)…» e «Data (\\\\host.lan)»); (2) como item de nível superior das mídias removíveis, DEPOIS da subárvore de Este Computador e ANTES de «Rede» (ordem: «Unidade de CD (D:) virtio-win-0.1.302», «W33USB (E:)», «Rede»). Ambos com chevron › (expansível). Ícone: o glifo genérico de unidade (cinza com LED verde), SEM selo USB e sem barra de espaço. O texto do tipo (UIA/Shell) é «Unidade de USB». Rótulo = «<rótulo> (E:)».",
+  "cd_vazio_no_painel": "ausente",
+  "menu_contexto_nav_usb": "menu CLÁSSICO (a VM tem a chave InprocServer32 do menu clássico ativa; o menu moderno do Win11 NÃO foi medido): «Expandir» (negrito) | Abrir Reprodução Automática... · Verificar com o Microsoft Defender... | Ligar BitLocker · Fixar no Acesso rápido · Abrir em nova guia · Abrir em nova janela · Conceder acesso a › · Abrir como Dispositivo Portátil · Incluir na biblioteca › · Fixar em Iniciar · Formatar... · Ejetar | [Abrir no Terminal na 2ª abertura] | Recortar · Copiar | Renomear | Novo › | Propriedades. => «Ejetar» PRESENTE (logo após Formatar...).",
+  "menu_contexto_nav_cd_topo": "Expandir (negrito) | Fixar no Acesso rápido · Verificar com o Microsoft Defender... | Abrir em nova guia · Abrir em nova janela · Conceder acesso a › · Fixar em Iniciar · Ejetar | Abrir no Terminal | Copiar | Propriedades.",
+  "menu_contexto_nav_C": "Expandir | Ligar BitLocker · Fixar no Acesso rápido · Verificar com o Microsoft Defender... | Abrir em nova guia · Abrir em nova janela · Conceder acesso a › · Restaurar versões anteriores · Fixar em Iniciar · Formatar... | Abrir no Terminal | Copiar | Renomear | Novo › | Propriedades. => SEM Ejetar.",
+  "menu_contexto_grade_usb": "Abrir (negrito) · Abrir em nova guia · Abrir em nova janela · Fixar no Acesso rápido · Ligar BitLocker · Abrir Reprodução Automática... · Verificar com o Microsoft Defender... | Conceder acesso a › · Abrir como Dispositivo Portátil · Incluir na biblioteca › · Fixar em Iniciar | Formatar... · Ejetar | Recortar · Copiar | Criar atalho · Renomear | Propriedades. (A barra de comandos mostra Ejetar enquanto o item está selecionado.)",
+  "menu_contexto_grade_cd": "Abrir (negrito) · Abrir em nova guia · Abrir em nova janela · Fixar no Acesso rápido · Verificar com o Microsoft Defender... | Conceder acesso a › · Fixar em Iniciar | Ejetar | Copiar | Criar atalho | Propriedades.",
+  "menu_contexto_grade_C": "Abrir · Abrir em nova guia · Abrir em nova janela · Fixar no Acesso rápido · Ligar BitLocker · Verificar com o Microsoft Defender... | Conceder acesso a › · Restaurar versões anteriores · Fixar em Iniciar | Formatar... | Copiar | Criar atalho · Renomear | Propriedades. => SEM Ejetar."
+ },
+ "tabela_barra_ordem_fixa": [
+  "Novo ▾",
+  "┃",
+  "Recortar",
+  "Copiar",
+  "Colar",
+  "Renomear",
+  "Compartilhar",
+  "Excluir",
+  "┃",
+  "Classificar ▾",
+  "Visualizar ▾",
+  "┃",
+  "[Ejetar]",
+  "[┃ só com Ejetar]",
+  "···",
+  "Detalhes (x=1326, fixo à direita)"
+ ]
+}

@@ -614,9 +614,9 @@ public:
         case CommandGlyph::Eject: {   // wave 35: the triangle over its bar (own drawing; the clean set has the measured one, `eject`)
             pen(blue);
             QPainterPath up;
-            up.moveTo(9.5, 4.2); up.lineTo(15.8, 12.0); up.lineTo(3.2, 12.0); up.closeSubpath();
+            up.moveTo(9.5, 4.4); up.lineTo(15.8, 11.4); up.lineTo(3.2, 11.4); up.closeSubpath();
             p->drawPath(up);
-            line(3.2, 15.2, 15.8, 15.2);
+            line(3.2, 14.6, 15.8, 14.6);
             break;
         }
         case CommandGlyph::Details: {
@@ -1886,7 +1886,7 @@ void MainWindow::setupExplorerChrome() {
     extra(CB::Id::SetAsBackground, "explorerSetBackground", icon("image"), tr("Definir como fundo de tela (indisponível nesta versão)"), {})->setEnabled(false);
     extra(CB::Id::RotateLeft, "explorerRotateLeft", QIcon(new CommandIcon(CommandGlyph::RotateLeft)), tr("Girar para a esquerda (indisponível nesta versão)"), {})->setEnabled(false);
     extra(CB::Id::ExtractAll, "explorerExtractAll", icon("archive"), QString(), [this] { extractSelectedArchive(); });
-    extra(CB::Id::Eject, "explorerEject", seamIcon("eject", QIcon(new CommandIcon(CommandGlyph::Eject))), QString(), [this] { ejectFromCommandBar(); });
+    extra(CB::Id::Eject, "explorerEject", seamIcon("eject", QIcon(new CommandIcon(CommandGlyph::Eject))), tr("Ejetar ou remover a unidade ou dispositivo selecionado."), [this] { ejectFromCommandBar(); });   // the Windows tooltip
     divider();   // before "···": the VM has it in every folder (the matrix' own divider flags only mark the wider gaps), after the selection group as well
     auto* moreMenu = new ExplorerMoreMenu(explorerCommands_);
     auto* more = menuButton(moreMenu, "explorerMore", icon("more"), tr("Ver mais"), ExplorerTokens::kMoreButtonWidth, false);   // wave 19 (B): measured 40 x 36 plate, "Ver mais" like the Windows tooltip
@@ -2046,10 +2046,9 @@ CB::Context MainWindow::explorerCommandContext() {
     }
     const auto takeEject = [&](const ExplorerEjectTarget::Target& t, ExplorerComputerSource* source) {
         c.ejectable = t.ejectable;
-        c.disconnectable = t.disconnectable;
-        c.onMedia = t.onMedia;
+        c.removableDisk = t.drives.size() == 1 && t.drives.first().kind == ExplorerDriveEntry::Removable;
         c.atMediaRoot = t.atRoot;
-        if(!t.ejectable && !t.disconnectable) return;
+        if(!t.ejectable) return;
         for(const ExplorerDriveEntry& e : t.drives) explorerEjectIds_ << e.id;
         explorerEjectSourceOfIds_ = source;
     };
@@ -2093,6 +2092,12 @@ ExplorerComputerSource* MainWindow::explorerEjectSource() {
     if(!explorerEjectSource_) {
         explorerEjectSource_ = explorerCreateEjectSource(this);
         connect(explorerEjectSource_, &ExplorerComputerSource::changed, this, [this] { QTimer::singleShot(0, this, [this] { updateSelectedActions(); }); });
+        connect(explorerEjectSource_, &ExplorerComputerSource::ejected, this, [this](const QString& uri) {
+            // Windows closes the Explorer window that was inside the drive; this window goes to Este Computador instead (closing the last window would end the app)
+            TabPage* page = currentPage();
+            const Fm::FilePath root = uri.isEmpty() ? Fm::FilePath() : Fm::FilePath::fromUri(uri.toUtf8().constData());
+            if(page && root && page->path() && (page->path() == root || root.isParentOf(page->path()))) chdir(Fm::FilePath::fromUri("computer:///"));
+        });
         connect(explorerEjectSource_, &ExplorerComputerSource::operationFailed, this, [this](const ExplorerNetErrors::Input& input, std::function<void()> retry) {
             if(TabPage* page = currentPage()) page->errorPresenter()->report(input, std::move(retry));
         });
@@ -2124,6 +2129,7 @@ void MainWindow::syncExplorerCommandBar() {
     QList<int> overflow;
     for(const CB::Button& b : lay.overflow) overflow << int(b.id);
     explorerOverflowIds_ = overflow;
+    explorerOptimizeFormat_ = lay.optimizeFormat;
     explorerSortInMore_ = lay.sortAsSubmenu;
     explorerViewInMore_ = lay.viewAsSubmenu;
 
@@ -2184,12 +2190,25 @@ void MainWindow::fillExplorerMoreLead(QMenu* menu) {
         QAction* bar = explorerCommandActions_.value(id);
         if(!bar) continue;
         auto* a = new QAction(bar->icon(), CB::sourceText(CB::Id(id)), menu);
-        a->setEnabled(bar->isEnabled());
+        a->setEnabled(bar->isEnabled() || CB::Id(id) == CB::Id::Eject);   // Ejetar is always enabled when it exists (VM)
         a->setToolTip(bar->toolTip());
         connect(a, &QAction::triggered, bar, &QAction::trigger);
         add(a);
     }
     if(!explorerMoreLead_.isEmpty()) {
+        auto* separator = new QAction(menu);
+        separator->setSeparator(true);
+        add(separator);
+    }
+    if(explorerOptimizeFormat_) {   // VM: "Otimizar" and "Formatar" for a removable disk; the app has neither (formatting is destructive, trimming needs a privileged tool): dimmed, honest
+        const auto missing = [&](const QString& text, const QString& tip) {
+            auto* a = new QAction(text, menu);
+            a->setEnabled(false);
+            a->setToolTip(tip);
+            add(a);
+        };
+        missing(tr("Otimizar"), tr("Otimizar (indisponível nesta versão)"));
+        missing(tr("Formatar"), tr("Formatar (indisponível nesta versão)"));
         auto* separator = new QAction(menu);
         separator->setSeparator(true);
         add(separator);

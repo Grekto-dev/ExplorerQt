@@ -1823,4 +1823,9 @@ add('PCManFM::MainWindow', [
     ('Girar para a esquerda (indisponível nesta versão)', 'Rotate left (not available in this version)'),
     ('Girar para a direita (indisponível nesta versão)', 'Rotate right (not available in this version)'),
     ('Extrair tudo (nenhum programa de arquivos compactados instalado)', 'Extract all (no archive program installed)'),
+    ('Ejetar ou remover a unidade ou dispositivo selecionado.', 'Eject or remove the selected drive or device.'),
+    ('Otimizar', 'Optimize'),
+    ('Formatar', 'Format'),
+    ('Otimizar (indisponível nesta versão)', 'Optimize (not available in this version)'),
+    ('Formatar (indisponível nesta versão)', 'Format (not available in this version)'),
 ])

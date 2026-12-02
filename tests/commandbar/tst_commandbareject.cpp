@@ -24,6 +24,14 @@ using namespace Qt::StringLiterals;
 namespace NE = PCManFM::ExplorerNetErrors;
 
 namespace {
+QPalette paletteFor(bool dark) {
+    QPalette p;
+    p.setColor(QPalette::Window, dark ? QColor(0x20, 0x20, 0x20) : QColor(0xf0, 0xf0, 0xf0));
+    p.setColor(QPalette::WindowText, dark ? QColor(0xf0, 0xf0, 0xf0) : Qt::black);
+    p.setColor(QPalette::Base, dark ? QColor(0x2b, 0x2b, 0x2b) : Qt::white);
+    p.setColor(QPalette::Text, dark ? QColor(0xf0, 0xf0, 0xf0) : Qt::black);
+    return p;
+}
 // The drives of the fixture; every source made by the factory (the page's and the window's) answers with this list and records the ejects in the SAME counters.
 struct World {
     QList<ExplorerDriveEntry> list;
@@ -79,6 +87,7 @@ private Q_SLOTS:
     void initTestCase() {
         QVERIFY(fx_.isValid());
         for(const char* d : {"usb", "usb/sub", "cdrom", "internal", "internal/sub", "share", "plain", "sys", "sys/sub"}) QVERIFY(QDir().mkpath(dir(d)));
+        QFile a(dir("usb") + u"/a.txt"_s); QVERIFY(a.open(QIODevice::WriteOnly)); a.write("x"); a.close();
         explorerSetComputerSourceFactory([](QObject* parent) -> ExplorerComputerSource* { return new FakeSource(parent); });
         explorerSetEjectSourceFactory([](QObject* parent) -> ExplorerComputerSource* { return new FakeSource(parent); });
     }
@@ -157,7 +166,18 @@ private Q_SLOTS:
     }
 
     // ---- the real window ----------------------------------------------------------------------------------------------------------------------------------
-    void insideAnEjectableDriveTheBarHasEjetarAndOnlyThere() {
+    static void selectNames(MainWindow& w, const QStringList& names) {
+        auto* view = w.currentPage()->folderView()->childView();
+        view->selectionModel()->clearSelection();
+        for(const QString& n : names) {
+            for(int i = 0; i < view->model()->rowCount(); ++i) {
+                const QModelIndex idx = view->model()->index(i, 0);
+                if(idx.data().toString() == n) view->selectionModel()->select(idx, QItemSelectionModel::Select | QItemSelectionModel::Rows);
+            }
+        }
+        QTest::qWait(450);   // FolderView announces the selection after a short timer
+    }
+    void insideAnEjectableDriveTheBarHasEjetarOnlyAtTheRootWithNothingSelected() {
         auto w = open(dir("plain"));
         QVERIFY(eject(*w));
         QVERIFY(!shown(*w));
@@ -165,14 +185,40 @@ private Q_SLOTS:
         QVERIFY(shown(*w));
         QVERIFY(eject(*w)->isEnabled());
         QCOMPARE(eject(*w)->text(), u"Ejetar"_s);
-        navigate(*w, dir("usb/sub"));
+        QCOMPARE(eject(*w)->toolTip(), u"Ejetar ou remover a unidade ou dispositivo selecionado."_s);
+        selectNames(*w, {u"a.txt"_s});
+        QVERIFY(!shown(*w));                                   // VM: one item selected in the root, no Ejetar
+        selectNames(*w, {u"sub"_s});
+        QVERIFY(!shown(*w));
+        selectNames(*w, {});
         QVERIFY(shown(*w));
+        navigate(*w, dir("usb/sub"));
+        QVERIFY(!shown(*w));                                   // a sub-folder of the drive: no Ejetar
         navigate(*w, dir("internal"));
+        QVERIFY(!shown(*w));                                   // a fixed disk
+        navigate(*w, dir("sys"));
         QVERIFY(!shown(*w));
-        navigate(*w, dir("sys/sub"));
-        QVERIFY(!shown(*w));
+        navigate(*w, dir("share"));
+        QVERIFY(!shown(*w));                                   // a network share: Windows has no Ejetar there either
         navigate(*w, dir("cdrom"));
         QVERIFY(shown(*w));
+    }
+    void theButtonSitsBetweenVisualizarAndMoreWithTheTwoDividers() {
+        auto w = open(dir("usb"));
+        QVERIFY(shown(*w));
+        auto* view = w->findChild<QToolButton*>(u"explorerView"_s);
+        auto* more = w->findChild<QToolButton*>(u"explorerMore"_s);
+        auto* bar = w->findChild<QToolBar*>(u"explorerCommands"_s);
+        const int viewRight = view->mapTo(bar, QPoint()).x() + view->width();
+        const int ejectLeft = eject(*w)->mapTo(bar, QPoint()).x(), ejectRight = ejectLeft + eject(*w)->width();
+        const int moreLeft = more->mapTo(bar, QPoint()).x();
+        QVERIFY(ejectLeft > viewRight && ejectRight < moreLeft);
+        // a divider in between, as at the other two (Novo | ... | Classificar): the gap across the divider is the one the bar already has after Excluir
+        auto* sort = w->findChild<QToolButton*>(u"explorerSort"_s);
+        auto* del = w->findChild<QToolButton*>(u"explorerDelete"_s);
+        const int dividerGap = sort->mapTo(bar, QPoint()).x() - (del->mapTo(bar, QPoint()).x() + del->width());
+        QCOMPARE(ejectLeft - viewRight, dividerGap);
+        QCOMPARE(moreLeft - ejectRight, dividerGap);
     }
     void theButtonEjectsTheDriveOnceThroughTheSourceAndDoesNotBlock() {
         auto w = open(dir("usb"));
@@ -189,25 +235,77 @@ private Q_SLOTS:
         eject(*w)->click();   // hidden, but a stray click (a shortcut) must not eject anything either
         QVERIFY(world.ejected.isEmpty());
     }
-    void thisComputerEjectsTheSelectedDrivesOnly() {
+    void thisComputerEjectsExactlyOneSelectedEjectableDrive() {
         auto w = open(u"computer:///"_s);
         auto* page = w->currentPage()->computerPage();
         QVERIFY(page);
+        const auto settle = [] { QTest::qWait(150); };
         QVERIFY(!shown(*w));                                   // nothing selected
-        page->setCurrentId(u"vol:usb"_s);
-        QTest::qWait(150);
+        page->setCurrentId(u"vol:usb"_s); settle();
         QVERIFY(shown(*w));
-        page->setCurrentId(u"vol:int"_s);                       // a fixed disk
-        QTest::qWait(150);
+        page->setCurrentId(u"vol:cd"_s); settle();
+        QVERIFY(shown(*w));
+        page->setCurrentId(u"vol:int"_s); settle();             // a fixed disk
         QVERIFY(!shown(*w));
-        page->setCurrentId(u"root"_s);
-        QTest::qWait(150);
+        page->setCurrentId(u"root"_s); settle();                // the system volume
         QVERIFY(!shown(*w));
-        page->setCurrentId(u"vol:usb"_s);
-        QTest::qWait(150);
+        page->setCurrentId(u"mnt:share"_s); settle();           // a network drive
+        QVERIFY(!shown(*w));
+        page->selectAll(); settle();                            // several drives, some ejectable
+        QVERIFY(!shown(*w));
+        page->clearSelection(); settle();
+        QVERIFY(!shown(*w));
+        page->setCurrentId(u"vol:usb"_s); settle();
         QVERIFY(shown(*w));
         eject(*w)->click();
         QCOMPARE(world.ejected, QStringList{u"vol:usb"_s});
+    }
+    void theMoreMenuGetsDimmedOtimizarAndFormatarForAUsbDiskOnly() {
+        const auto texts = [](MainWindow& w) {
+            QStringList out;
+            auto* menu = w.findChild<QToolButton*>(u"explorerMore"_s)->menu();
+            menu->aboutToShow();
+            for(auto* a : menu->actions()) if(a->isVisible() && !a->isSeparator()) out << a->text() + (a->isEnabled() ? QString() : u"(off)"_s);
+            return out;
+        };
+        auto w = open(dir("usb"));
+        const QStringList usb = texts(*w);
+        QVERIFY2(usb.contains(u"Otimizar(off)"_s) && usb.contains(u"Formatar(off)"_s), qPrintable(usb.join(u"|"_s)));
+        QVERIFY(!usb.contains(u"Ejetar"_s));                    // 1440 px: Ejetar is on the bar
+        navigate(*w, dir("cdrom"));                              // an optical drive: Ejetar yes, Otimizar / Formatar no
+        QVERIFY(shown(*w));
+        QVERIFY(!texts(*w).contains(u"Otimizar(off)"_s));
+        navigate(*w, dir("usb/sub"));
+        QVERIFY(!texts(*w).contains(u"Otimizar(off)"_s));
+    }
+    void aNarrowWindowMovesEjetarToTheTopOfTheMoreMenu() {
+        auto w = open(dir("usb"), 860);
+        QVERIFY(!shown(*w));                                   // below ~910 px the button leaves the bar first
+        auto* menu = w->findChild<QToolButton*>(u"explorerMore"_s)->menu();
+        menu->aboutToShow();
+        QStringList texts;
+        for(auto* a : menu->actions()) if(a->isVisible() && !a->isSeparator()) texts << a->text();
+        QCOMPARE(texts.value(0), u"Ejetar"_s);
+        QVERIFY(menu->actions().value(0)->isEnabled());
+        w->resize(1440, 642); QTest::qWait(250);
+        QVERIFY(shown(*w));
+        menu->aboutToShow();
+        texts.clear();
+        for(auto* a : menu->actions()) if(a->isVisible() && !a->isSeparator()) texts << a->text();
+        QVERIFY(!texts.contains(u"Ejetar"_s));
+    }
+    void afterASuccessfulEjectTheTabInsideTheDriveGoesToEsteComputador() {
+        auto w = open(dir("usb"));
+        QVERIFY(shown(*w));
+        // the fake source ends the ejection like GIO does: the drive's root goes with the signal
+        auto* source = w->findChild<ExplorerComputerSource*>();
+        QVERIFY(source);
+        Q_EMIT source->ejected(world.list[1].uri);
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        navigate(*w, dir("plain"));
+        Q_EMIT source->ejected(world.list[1].uri);               // another drive's tab is left alone
+        QTest::qWait(200);
+        QVERIFY(!w->currentPage()->isComputerPage());
     }
     void aFailedEjectIsShownByTheTabAndNeverCrashes() {
         world.failing = true;
@@ -220,6 +318,34 @@ private Q_SLOTS:
         QVERIFY(presenter->box());
         presenter->closeBox();
         QCOMPARE(world.ejected.size(), 1);
+    }
+    // EJECT_SHOTS=<dir>: captures of the bar (light/dark) with a FAKE removable drive: selected in Este Computador, and inside its root; the Windows ones are in
+    // .state/p8/w33-ref/full/cb-*-pc-usb.png and cb-*-usb-root-none.png
+    void capturesOfTheBar() {
+        const QString dirOut = qEnvironmentVariable("EJECT_SHOTS");
+        if(dirOut.isEmpty()) QSKIP("EJECT_SHOTS not set");
+        QDir().mkpath(dirOut);
+        for(bool dark : {false, true}) {
+            QApplication::setPalette(paletteFor(dark));
+            const QString tag = dark ? u"dark"_s : u"light"_s;
+            {
+                auto w = open(u"computer:///"_s, 1440);
+                w->currentPage()->computerPage()->setCurrentId(u"vol:usb"_s);
+                QTest::qWait(300);
+                w->grab().save(dirOut + u"/eject-pc-usb-"_s + tag + u"-full.png"_s);
+                w->findChild<QToolBar*>(u"explorerCommands"_s)->grab().save(dirOut + u"/eject-pc-usb-"_s + tag + u".png"_s);
+            }
+            {
+                auto w = open(dir("usb"), 1440);
+                w->grab().save(dirOut + u"/eject-usb-root-"_s + tag + u"-full.png"_s);
+                w->findChild<QToolBar*>(u"explorerCommands"_s)->grab().save(dirOut + u"/eject-usb-root-"_s + tag + u".png"_s);
+                w->resize(860, 642); QTest::qWait(300);
+                auto* menu = w->findChild<QToolButton*>(u"explorerMore"_s)->menu();
+                menu->aboutToShow();
+                menu->adjustSize(); menu->grab().save(dirOut + u"/eject-more-narrow-"_s + tag + u".png"_s);
+            }
+        }
+        QApplication::setPalette(paletteFor(false));
     }
     void theSourceOfTheWindowIsMadeOnlyForAFolderAndOnlyOnce() {
         const int before = world.sources;

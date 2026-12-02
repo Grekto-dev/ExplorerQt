@@ -112,6 +112,9 @@ public:
     virtual void setActive(bool active) { Q_UNUSED(active); }
 Q_SIGNALS:
     void changed();
+    // An eject / unmount / disconnect ENDED without an error: `uri` is the root of the drive that went away (empty: unknown). The command bar's "Ejetar"
+    // takes the tab that was inside it to Este Computador (Windows closes that window).
+    void ejected(const QString& uri);
     // L4: a mount / eject failed with a GIO error (the operation is not interactive: libfm shows no box of its own). `retry` repeats the action.
     void operationFailed(const ExplorerNetErrors::Input& input, std::function<void()> retry);
 };

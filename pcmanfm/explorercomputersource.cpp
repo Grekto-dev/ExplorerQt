@@ -352,6 +352,11 @@ void ExplorerGioComputerSource::eject(const QString& id) {
     auto* op = new Fm::MountOperation(false);   // L4: see open()
     static_cast<QObject*>(op)->setParent(this);
     QPointer<ExplorerGioComputerSource> self(this);
+    QString rootUri;
+    for(const ExplorerDriveEntry& e : std::as_const(d->entries)) if(e.id == id) rootUri = e.uri;
+    connect(op, &Fm::MountOperation::finished, this, [self, rootUri](GError* error) {
+        if(!error && self) Q_EMIT self->ejected(rootUri);
+    });
     connect(op, &Fm::MountOperation::finished, this, [self, id, name = nameOfEntry(id)](GError* error) {
         if(error && self) self->reportFailure(error->domain, error->code, QString::fromUtf8(error->message), ExplorerNetErrors::Operation::Eject, name, [self, id] { if(self) self->eject(id); });
     });

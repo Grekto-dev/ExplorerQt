@@ -321,6 +321,7 @@ private:
     QList<QAction*> explorerCommandDividers_;                       // after Novo, after Excluir, before the selection group
     QList<int> explorerOverflowIds_;                                // what the width moved into "···"
     bool explorerSortInMore_ = false, explorerViewInMore_ = false;
+    bool explorerOptimizeFormat_ = false;                           // "···" lists Otimizar / Formatar (dimmed) for a removable disk
     QList<QAction*> explorerMoreLead_;
     QString explorerCommandSignature_;
     int explorerTrashFull_ = -1;                                    // -1 unknown; set by the navigation pane (it owns the monitor of trash:///)

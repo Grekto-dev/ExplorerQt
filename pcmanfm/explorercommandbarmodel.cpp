@@ -33,7 +33,7 @@ int measuredWidth(Id id) {
     case Id::RotateLeft: return 165;
     case Id::RotateRight: return 149;
     case Id::ExtractAll: return 111;
-    case Id::Eject: return 91;   // PROVISIONAL until the Windows measurement (w33-ref/eject-commandbar) is read
+    case Id::Eject: return 79;   // VM: Ejetar x=650 w=79 (eject-commandbar.json)
     case Id::More: return 48;
     case Id::Details: return 96;
     }
@@ -163,8 +163,12 @@ Layout layout(const Context& c) {
         menuOnly << make(c, Id::RotateRight, true);
     }
     if(c.singleArchive && fileFolder) selectionGroup << make(c, Id::ExtractAll, true);
-    // PROVISIONAL (wave 35, plumbing): Ejetar for an ejectable drive; the exact place/order/states come from the VM matrix.
-    if(c.ejectable && !c.disconnectable && (c.onMedia || c.place == Place::Computer)) selectionGroup << make(c, Id::Eject, true);
+    // Ejetar (wave 35, VM): in Este Computador with EXACTLY ONE ejectable drive selected, and in the ROOT of an ejectable drive with nothing selected; never
+    // elsewhere (not for two drives, not with an item selected in the root, not in a sub-folder, not for the system disk or a network drive). Always enabled.
+    const bool eject = c.ejectable && ((c.place == Place::Computer && c.drivesSelected == 1 && c.selected == 1)
+                                       || (fileFolder && c.atMediaRoot && c.selected == 0));
+    if(eject) selectionGroup << make(c, Id::Eject, true);
+    out.optimizeFormat = eject && c.removableDisk;
     out.bar << selectionGroup << make(c, Id::More, true) << make(c, Id::Details, true);
 
     // Dividers (VM): after Novo; after the last of Recortar..Excluir when something follows but "···"; after the place group when the selection group follows; before Detalhes.
@@ -173,7 +177,7 @@ Layout layout(const Context& c) {
         for(int i = 0; i < out.bar.size(); ++i) {
             Button& b = out.bar[i];
             const Id next = i + 1 < out.bar.size() ? out.bar[i + 1].id : Id::Details;
-            b.dividerAfter = b.id == Id::New || b.id == Id::More
+            b.dividerAfter = b.id == Id::New || b.id == Id::More || b.id == Id::Eject
                 || (isIconOnly(b.id) && !isIconOnly(next) && next != Id::More && next != Id::Details)
                 || (!isIconOnly(b.id) && b.id != Id::Details && isSelectionExtra(next) && !isSelectionExtra(b.id));
         }
@@ -190,8 +194,10 @@ Layout layout(const Context& c) {
         }
     };
     if(!fits()) for(const Button& b : selectionGroup) move(b.id);   // 1. what follows the divider (Girar, Definir, Extrair, Esvaziar, Restaurar...)
-    if(!fits()) { out.sortAsSubmenu = out.viewAsSubmenu = true; move(Id::Sort); move(Id::View); }   // 2. Classificar / Visualizar become submenus of "···"
-    if(!fits()) { move(Id::Share); move(Id::Delete); }   // 3. Compartilhar, Excluir
+    if(!fits()) { out.viewAsSubmenu = true; move(Id::View); }   // 2. Visualizar (VM, wave 35: at 800 px), then Classificar (at 640 px) become submenus of "···"
+    if(!fits()) { out.sortAsSubmenu = true; move(Id::Sort); }
+    if(!fits()) move(Id::Delete);                         // 3. Excluir (VM, wave 35: at 560 px), then Compartilhar (at 480 px)
+    if(!fits()) move(Id::Share);
     for(const Button& b : menuOnly) out.overflow << b;   // Girar para a direita: always in the menu, after whatever else was left out
     settleDividers();
     return out;

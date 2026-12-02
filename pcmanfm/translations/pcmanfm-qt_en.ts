@@ -7666,6 +7666,26 @@ They might be useful if those folders are created again.</source>
         <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
         <translation>Up to &quot;%1&quot; (Alt + Up Arrow)</translation>
     </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Eject or remove the selected drive or device.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimize</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimize (not available in this version)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Format</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Format (not available in this version)</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

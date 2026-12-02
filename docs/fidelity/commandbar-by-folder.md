@@ -38,8 +38,8 @@ uma ação que o app não tem.
 
 ## Janela estreita (medido a 1440/900/640/480 px)
 
-Ordem de recuo: (1) Definir/Girar (e, por analogia, Esvaziar/Restaurar/Extrair) → topo do «···»; (2) Classificar e Visualizar viram submenus do «···»;
-(3) Compartilhar e Excluir. Detalhes e «···» nunca saem. «Girar para a direita» vive sempre no «···» (a medição o põe na barra 1 vez em ~9).
+Ordem de recuo: (1) Definir/Girar (e, por analogia, Esvaziar/Restaurar/Extrair; **Ejetar**, medido na onda 35 em 925→900 px) → topo do «···»; (2) Visualizar (≤800 px) e depois Classificar (≤640 px)
+viram submenus do «···» (onda 35: um de cada vez); (3) Excluir (≤560 px) e depois Compartilhar (≤480 px). Ver `docs/fidelity/eject-commandbar.md`. Detalhes e «···» nunca saem. «Girar para a direita» vive sempre no «···» (a medição o põe na barra 1 vez em ~9).
 **Limiares não medidos** (só 4 larguras): derivados das larguras medidas dos botões + as margens medidas (14 px à esquerda, 18 px à direita, vãos 4/8/11 px)
 com a largura REAL dos botões do app (`explorerCommandContext`). Resultado prático: com uma imagem selecionada, Definir/Girar cabem na barra a partir de ≈1200 px;
 abaixo vão para o «···». A 760 px (mínimo da janela) a barra padrão cabe inteira como antes.
