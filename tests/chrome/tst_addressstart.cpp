@@ -10,6 +10,7 @@
 #include <QDir>
 #include <QLineEdit>
 #include "explorerbreadcrumb.h"
+#include "exploreraddressicon.h"
 #include <QScrollArea>
 #include <QTemporaryDir>
 #include <QToolButton>
@@ -218,6 +219,103 @@ private Q_SLOTS:
         QCOMPARE(edit->text(), u"Início"_s);
         QCOMPARE(edit->selectedText(), u"Início"_s);
         bar->closeEditor();
+    }
+    // ---- w33: the Lixeira, Rede and the other places that are not folders read `glyph > name`, never their URI ------------------------------------
+    // The user's capture: ours `monitor trash:///`, Windows `monitor > Lixeira` (the glyph is the monitor in Windows too: .state/p8/ref/REPORT.md §7).
+    void virtualRootsReadGlyphChevronAndNameNeverTheUri_data() {
+        QTest::addColumn<QString>("uri"); QTest::addColumn<QString>("name"); QTest::addColumn<int>("kind"); QTest::addColumn<bool>("dark");
+        for(const bool dark : {false, true}) {
+            const QByteArray t = dark ? QByteArray("-dark") : QByteArray("-light");
+            QTest::newRow(qPrintable(u"trash"_s + QString::fromLatin1(t))) << u"trash:///"_s << u"Lixeira"_s << int(PCManFM::ExplorerAddressIcon::Kind::Computer) << dark;
+            QTest::newRow(qPrintable(u"network"_s + QString::fromLatin1(t))) << u"network:///"_s << u"Rede"_s << int(PCManFM::ExplorerAddressIcon::Kind::Network) << dark;
+            QTest::newRow(qPrintable(u"computer"_s + QString::fromLatin1(t))) << u"computer:///"_s << u"Este Computador"_s << int(PCManFM::ExplorerAddressIcon::Kind::Computer) << dark;
+        }
+    }
+    void virtualRootsReadGlyphChevronAndNameNeverTheUri() {
+        QFETCH(QString, uri); QFETCH(QString, name); QFETCH(int, kind); QFETCH(bool, dark);
+        auto w = openAt(dark, uri);
+        auto* seg = firstSeg(w.get());
+        QVERIFY(seg);
+        QCOMPARE(seg->text(), name);
+        QVERIFY2(seg->property("explorerLead").toBool(), "icon + its own chevron + name, like Este Computador");
+        QCOMPARE(seg->property("explorerAddressKind").toInt(), kind);
+        for(auto* b : barOf(w.get())->findChildren<QToolButton*>()) QVERIFY2(!b->text().contains(u":///"_s), qPrintable(u"a crumb shows the raw URI: "_s + b->text()));
+        park(w.get());
+        const Shot s = take(w.get(), seg);
+        const QRgb bg = s.at(2, seg->height() / 2);
+        const QRectF icon = inkBox(s, QRect(0, 0, 36, seg->height()), bg), chev = inkBox(s, QRect(36, 0, 28, seg->height()), bg), label = inkBox(s, QRect(64, 0, seg->width() - 64 - 24, seg->height()), bg);
+        QVERIFY2(icon.isValid() && icon.left() >= 12.5 && icon.left() <= 18 && icon.right() <= 32 && icon.width() >= 10, qPrintable(u"icon ink %1,%2 %3x%4 (Windows: x 14..28; the Fluent computer is 16 px wide)"_s.arg(icon.left()).arg(icon.top()).arg(icon.width()).arg(icon.height())));
+        QVERIFY2(chev.isValid() && qAbs(chev.width() - 5) <= 1.5 && qAbs(chev.center().x() - 51) <= 1.5, "leading chevron 5 px wide centred at +51");
+        QVERIFY2(label.isValid() && label.left() >= 73 && label.left() <= 77, qPrintable(u"name ink starts at %1 (Windows: +74)"_s.arg(label.left())));
+        shot(w.get(), u"w33-"_s + uri.left(uri.indexOf(u':')) + u"-"_s + AddressStartTest::name(dark) + u"-dpr%1"_s.arg(qApp->devicePixelRatio()));
+    }
+    // a folder inside the Lixeira: `glyph > Lixeira > pasta`
+    void aFolderInsideTheLixeiraReadsGlyphLixeiraFolder() {
+        for(const bool dark : {false, true}) {
+            auto w = openAt(dark, u"trash:///pasta"_s);
+            auto* bar = barOf(w.get());
+            auto* layout = bar->findChild<QScrollArea*>()->widget()->layout();
+            QStringList texts;
+            for(int i = 0; i < layout->count(); ++i) if(auto* b = qobject_cast<QToolButton*>(layout->itemAt(i)->widget())) texts << b->text();
+            QCOMPARE(texts, (QStringList{u"Lixeira"_s, u"pasta"_s}));
+            QVERIFY(firstSeg(w.get())->property("explorerLead").toBool());
+            shot(w.get(), u"w33-trash-folder-"_s + name(dark) + u"-dpr%1"_s.arg(qApp->devicePixelRatio()));
+        }
+    }
+    // edit mode: the field of the root place reads its name (INFERRED from Início / Este Computador, which were measured); a folder inside keeps its URI
+    void editorOnTheLixeiraShowsTheNameAndAFolderInsideKeepsItsUri() {
+        {
+            auto w = openAt(true, u"trash:///"_s);
+            auto* bar = barOf(w.get());
+            bar->openEditor(); QTest::qWait(100);
+            auto* edit = bar->findChild<QLineEdit*>();
+            QVERIFY(edit);
+            QCOMPARE(edit->text(), u"Lixeira"_s);
+            QCOMPARE(edit->selectedText(), u"Lixeira"_s);
+            bar->closeEditor();
+        }
+        auto w = openAt(true, u"trash:///pasta"_s);
+        auto* bar = barOf(w.get());
+        bar->openEditor(); QTest::qWait(100);
+        auto* edit = bar->findChild<QLineEdit*>();
+        QVERIFY(edit);
+        QCOMPARE(edit->text(), u"trash:///pasta"_s);
+        bar->closeEditor();
+    }
+    // typing the name (any case, spaces around) or the URI goes to the place
+    void typingTheNameOrTheUriOfAPlaceGoesThere_data() {
+        QTest::addColumn<QString>("typed"); QTest::addColumn<QString>("uri");
+        QTest::newRow("Lixeira") << u"Lixeira"_s << u"trash:///"_s;
+        QTest::newRow("lixeira  lower, spaces") << u"  lixeira "_s << u"trash:///"_s;
+        QTest::newRow("trash:///") << u"trash:///"_s << u"trash:///"_s;
+        QTest::newRow("Rede") << u"Rede"_s << u"network:///"_s;
+        QTest::newRow("Este Computador") << u"este computador"_s << u"computer:///"_s;
+        QTest::newRow("Início") << u"Início"_s << u"home:///"_s;
+    }
+    void typingTheNameOrTheUriOfAPlaceGoesThere() {
+        QFETCH(QString, typed); QFETCH(QString, uri);
+        const QString from = uri == u"computer:///"_s ? u"trash:///"_s : u"computer:///"_s;
+        auto w = openAt(true, from);
+        auto* bar = barOf(w.get());
+        bar->openEditor(); QTest::qWait(100);
+        auto* edit = bar->findChild<QLineEdit*>();
+        QVERIFY(edit);
+        edit->setText(typed);
+        QTest::keyClick(edit, Qt::Key_Return);
+        QTRY_VERIFY2(w->currentPage()->path() == Fm::FilePath::fromUri(uri.toUtf8().constData()), qPrintable(u"went to "_s + QString::fromUtf8(w->currentPage()->path().uri().get())));
+    }
+    // the pure mapping (and a folder of the file system is never one of the places)
+    void virtualRootMappingIsExactAndOnlyForThePlaces() {
+        using namespace PCManFM::ExplorerAddressIcon;
+        QCOMPARE(virtualRootName(Fm::FilePath::fromUri("trash:///")), u"Lixeira"_s);
+        QCOMPARE(virtualRootName(Fm::FilePath::fromUri("trash:///a/b")), u"Lixeira"_s);
+        QCOMPARE(virtualRootName(Fm::FilePath::fromUri("network:///")), u"Rede"_s);
+        QCOMPARE(virtualRootName(Fm::FilePath::fromUri("computer:///")), u"Este Computador"_s);
+        QCOMPARE(virtualRootName(Fm::FilePath::fromUri("home:///")), u"Início"_s);
+        QVERIFY(virtualRootName(Fm::FilePath::fromLocalPath("/usr")).isEmpty());
+        QVERIFY(virtualRootName(Fm::FilePath::fromUri("sftp://host.invalid/x")).isEmpty());
+        QVERIFY(virtualRootName(Fm::FilePath()).isEmpty());
+        QVERIFY(uriForTypedName(u"Lixeira2"_s).isEmpty() && uriForTypedName(u""_s).isEmpty() && uriForTypedName(u"/usr"_s).isEmpty());
     }
     // The ordinary roots keep their layout (nothing of this wave touches them).
     void folderStartIsUnchanged() {

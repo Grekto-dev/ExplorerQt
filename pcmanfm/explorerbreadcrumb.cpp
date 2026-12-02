@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorerbreadcrumb.h"
 #include "application.h"
+#include "exploreraddressicon.h"
 #include "exploreranimation.h"
 #include "explorertokens.h"
 #include <libfm-qt6/pathbar.h>
@@ -1401,6 +1402,12 @@ bool BreadcrumbBehavior::eventFilter(QObject* watched, QEvent* event) {
             if((key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) && edit->property("explorerShownText").isValid()
                && edit->text() == edit->property("explorerShownText").toString())
                 edit->setText(edit->property("explorerShownUri").toString());
+            // Typing the NAME of one of those places goes there (Windows: "Lixeira", "Rede", "Este Computador" in the box + Enter), not to a
+            // folder of that name in the working directory; the URI (trash:///) works as it always did.
+            else if(key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) {
+                const QString uri = ExplorerAddressIcon::uriForTypedName(edit->text());
+                if(!uri.isEmpty()) edit->setText(uri);
+            }
         }
         return false;
     }
@@ -1442,9 +1449,11 @@ void BreadcrumbBehavior::polishEditor() {
         if(edit->property("explorerEscFilter").toBool()) continue;
         edit->setProperty("explorerEscFilter", true);
         edit->installEventFilter(this);
-        // Windows, edit mode on the pages that have no folder path: the field reads "Início" (selected) / "Este Computador", never "home:///".
+        // Windows, edit mode on the places that have no folder path: the field reads "Início" (selected) / "Este Computador", never "home:///".
+        // The Lixeira and Rede are the same kind of place: INFERRED (not measured in the VM) that they read "Lixeira" / "Rede"; a folder inside
+        // the Lixeira keeps its URI (trash:///pasta) in the field.
         const QString uri = bar_->path().isValid() ? QString::fromUtf8(bar_->path().uri().get()) : QString();
-        const QString shown = uri == QLatin1String("home:///") ? tr("Início") : uri == QLatin1String("computer:///") ? tr("Este Computador") : QString();
+        const QString shown = bar_->path().isValid() && ExplorerAddressIcon::virtualRootUri(bar_->path()) == uri ? ExplorerAddressIcon::virtualRootName(bar_->path()) : QString();
         if(!shown.isEmpty() && edit->text() == uri) {
             edit->setProperty("explorerShownText", shown);
             edit->setProperty("explorerShownUri", uri);

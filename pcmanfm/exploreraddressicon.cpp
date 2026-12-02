@@ -4,6 +4,7 @@
 #include "explorericons.h"
 #include "explorerbreadcrumb.h"
 #include <QBuffer>
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -176,6 +177,44 @@ Kind kindFor(const Fm::FilePath& current) {
     return kindFor(current, QDir::homePath());
 }
 
+namespace {
+struct VirtualPlace { const char* uri; const char* source; };
+// the strings are the navigation pane's (context PCManFM::ExplorerNav): the bar and the pane never name a place differently
+const VirtualPlace kPlaces[] = {
+    {"home:///", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Início")},
+    {"computer:///", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Este Computador")},
+    {"trash:///", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Lixeira")},
+    {"network:///", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Rede")},
+};
+QString nameOf(const VirtualPlace& place) { return QCoreApplication::translate("PCManFM::ExplorerNav", place.source); }
+}   // namespace
+
+QString virtualRootUri(const Fm::FilePath& current) {
+    if(!current.isValid() || current.isNative()) return {};
+    Fm::FilePath root = current;
+    for(int depth = 0; depth < 256; ++depth) {   // a bounded walk: some URI types return the path itself as its own parent
+        const Fm::FilePath parent = root.parent();
+        if(!parent.isValid() || parent == root) break;
+        root = parent;
+    }
+    const QString uri = QString::fromUtf8(root.uri().get());
+    for(const VirtualPlace& place : kPlaces) if(uri == QLatin1String(place.uri)) return uri;
+    return {};
+}
+
+QString virtualRootName(const Fm::FilePath& current) {
+    const QString uri = virtualRootUri(current);
+    for(const VirtualPlace& place : kPlaces) if(uri == QLatin1String(place.uri)) return nameOf(place);
+    return {};
+}
+
+QString uriForTypedName(const QString& typed) {
+    const QString text = typed.trimmed();
+    if(text.isEmpty()) return {};
+    for(const VirtualPlace& place : kPlaces) if(text.compare(nameOf(place), Qt::CaseInsensitive) == 0) return QString::fromLatin1(place.uri);
+    return {};
+}
+
 QImage render(Kind kind, const QSize& logical, qreal dpr, const QColor& ink) {
     if(logical.isEmpty() || dpr <= 0) return {};
     QHash<RasterKey, QImage>& cache = renderCache();
@@ -216,10 +255,10 @@ QIcon icon(QToolButton* owner, Kind kind) {
 void apply(QToolButton* segment, const Fm::FilePath& current) {
     if(!segment || !current.isValid()) return;
     const Kind kind = kindFor(current);
-    {   // the leading crumb of the Início / Este Computador pages: icon + its own chevron + name (docs/fidelity/address-bar-start.md)
-        const QString uri = QString::fromUtf8(current.uri().get());
-        const bool lead = uri == QLatin1String("home:///") || uri == QLatin1String("computer:///");
-        const bool noChevron = uri == QLatin1String("home:///");   // Windows: nothing after Início
+    const QString rootName = virtualRootName(current);   // Início, Este Computador, Lixeira, Rede: the place the bar starts at, if it is one of them
+    {   // the leading crumb of those places: icon + its own chevron + name (docs/fidelity/address-bar-start.md; the Lixeira and Rede in the same form: trash-live.md)
+        const bool lead = !rootName.isEmpty();
+        const bool noChevron = virtualRootUri(current) == QLatin1String("home:///");   // Windows: nothing after Início
         if(segment->property("explorerLead").toBool() != lead || segment->property("explorerNoChevron").toBool() != noChevron) {
             segment->setProperty("explorerLead", lead);
             segment->setProperty("explorerNoChevron", noChevron);
@@ -254,16 +293,8 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
     }
     else {
         if(segment->toolButtonStyle() != Qt::ToolButtonTextBesideIcon) segment->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-        // The PathBar names a root by its URI. For computer:/// that is the page the app now draws itself (and whose tab and search box
-        // already say "Este Computador"): the crumb reads like the Windows one (monitor > Este Computador).
-        if(QString::fromUtf8(current.uri().get()) == QLatin1String("computer:///")) {
-            const QString name = QObject::tr("Este Computador");
-            if(segment->text() != name) segment->setText(name);
-        }
-        else if(QString::fromUtf8(current.uri().get()) == QLatin1String("home:///")) {   // Início: house > Início
-            const QString name = QObject::tr("Início");
-            if(segment->text() != name) segment->setText(name);
-        }
+        // The PathBar names a root by its URI (computer:///, trash:///): the crumb reads like the Windows one (monitor > Este Computador, monitor > Lixeira).
+        if(!rootName.isEmpty() && segment->text() != rootName) segment->setText(rootName);
     }
 }
 

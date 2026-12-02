@@ -40,6 +40,15 @@ void setSvgSourceOverride(std::optional<QByteArray> svg);
 Kind kindFor(const Fm::FilePath& current, const QString& homePath);
 Kind kindFor(const Fm::FilePath& current);   // homePath = QDir::homePath()
 
+// The places the app opens that are not folders of the file system, with the name Windows shows in the bar (the navigation pane's own strings):
+// home:/// Início, computer:/// Este Computador, trash:/// Lixeira, network:/// Rede. Their first crumb reads `glyph > name` (Windows) instead of
+// the raw URI the PathBar makes of them (trash:///), and a folder inside (trash:///pasta) shows `glyph > Lixeira > pasta`.
+// virtualRootUri: the root place `current` lives in ("" for a folder of the file system, a remote host...); virtualRootName: its name.
+QString virtualRootUri(const Fm::FilePath& current);
+QString virtualRootName(const Fm::FilePath& current);
+// What a user may type for one of them (the localised name, any case, spaces around): its URI, "" for anything else.
+QString uriForTypedName(const QString& typed);
+
 QString kindName(Kind kind);    // "addressbar-home", ...
 QString resourcePath(Kind kind);
 
