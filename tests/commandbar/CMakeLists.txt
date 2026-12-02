@@ -23,3 +23,11 @@ foreach(_dpr 1.5 2)
     add_test(NAME commandbar-window-dpr${_tag} COMMAND tst_commandbar noOverlapAndEverythingInsideTheBar anImageGetsDefinirComoFundoAndGirar)
     set_tests_properties(commandbar-window-dpr${_tag} PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};${_cb_env}")
 endforeach()
+
+# Wave 35: "Ejetar" (removable media). FAKE sources only (explorerSetComputerSourceFactory): no volume of the machine is mounted, unmounted or ejected.
+add_executable(tst_commandbareject tst_commandbareject.cpp)
+target_compile_options(tst_commandbareject PRIVATE -fexceptions)
+target_include_directories(tst_commandbareject PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_commandbareject PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME commandbar-eject COMMAND tst_commandbareject)
+set_tests_properties(commandbar-eject PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=1;${_cb_env}")

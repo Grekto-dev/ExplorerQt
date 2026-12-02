@@ -33,6 +33,8 @@ QStringList explorerDedupeIds(const QStringList& keys) {
     return out;
 }
 
+bool explorerVolumeEjectable(bool canEject, bool driveRemovable, bool mounted, bool canUnmount) { return canEject || (driveRemovable && mounted && canUnmount); }
+
 namespace {
 QString fromC(const char* s) { return s ? QString::fromUtf8(s) : QString(); }
 
@@ -97,6 +99,7 @@ struct ExplorerGioComputerSource::Private {
     QTimer debounce;
     QList<gulong> handlers;
     quint64 generation = 0;
+    bool capacities = true;                // false: no capacity queries at all (window-level eject source)
     bool active = true;                    // false: the tab left the page, the monitor handlers are blocked
     struct InFlight { QString uri; quint64 gen; };
     QHash<QString, InFlight> inFlight;     // capacity queries running per entry: a rescan does not ask the same question twice
@@ -126,6 +129,7 @@ struct ExplorerGioComputerSource::Private {
         if(info) g_object_unref(info);
     }
     void queryTotals(const ExplorerDriveEntry& e) {
+        if(!capacities) return;
         if(e.uri.isEmpty() || (spaceUri.value(e.id) == e.uri && space.contains(e.id))) return;
         const auto running = inFlight.constFind(e.id);
         if(running != inFlight.cend() && running->gen == generation && running->uri == e.uri) return;   // already asked, answer pending
@@ -197,6 +201,10 @@ struct ExplorerGioComputerSource::Private {
             }
             e.canEject = g_volume_can_eject(v);
             GMount* mount = g_volume_get_mount(v);
+            // A removable drive (USB disk, card) may answer can_eject = false and still be \"Ejetar\" on Windows: GIO only says can_unmount (a USB HDD in
+            // an enclosure without power-off reports can_eject = can_stop = 0 with is_removable = 1). Ejecting such a drive is unmounting it (flush, then
+            // the user may pull the cable): eject() below does exactly that when the volume cannot be ejected.
+            e.canEject = explorerVolumeEjectable(e.canEject, removable, mount != nullptr, mount && g_mount_can_unmount(mount));
             fill(e, mount);
             if(mount) {
                 seenMounts.insert(idOfMount(mount));
@@ -270,8 +278,9 @@ struct ExplorerGioComputerSource::Private {
     }
 };
 
-ExplorerGioComputerSource::ExplorerGioComputerSource(QObject* parent) : ExplorerComputerSource(parent), d(new Private) {
+ExplorerGioComputerSource::ExplorerGioComputerSource(QObject* parent, bool capacities) : ExplorerComputerSource(parent), d(new Private) {
     d->q = this;
+    d->capacities = capacities;
     d->monitor = g_volume_monitor_get();
     d->cancel = g_cancellable_new();
     d->debounce.setSingleShot(true);
@@ -351,7 +360,7 @@ void ExplorerGioComputerSource::eject(const QString& id) {
         bool network = false;
         if(m) { for(const ExplorerDriveEntry& e : std::as_const(d->entries)) if(e.id == id) network = e.canDisconnect; }
         if(m) g_object_unref(m);
-        if(network) op->unmount(vol); else op->eject(vol);
+        if(network || !g_volume_can_eject(vol)) op->unmount(vol); else op->eject(vol);   // a removable drive that cannot be ejected is \"ejected\" by unmounting it
         g_object_unref(vol);
         return;
     }
@@ -418,6 +427,20 @@ ExplorerComputerSource* explorerCreateComputerSource(QObject* parent) {
     if(sourceFactory()) return sourceFactory()(parent);
     return new ExplorerGioComputerSource(parent);
 }
+
+namespace {
+std::function<ExplorerComputerSource*(QObject*)>& ejectSourceFactory() {
+    static std::function<ExplorerComputerSource*(QObject*)> f;
+    return f;
+}
+}  // namespace
+
+ExplorerComputerSource* explorerCreateEjectSource(QObject* parent) {
+    if(ejectSourceFactory()) return ejectSourceFactory()(parent);
+    return new ExplorerGioComputerSource(parent, false);
+}
+
+void explorerSetEjectSourceFactory(std::function<ExplorerComputerSource*(QObject*)> factory) { ejectSourceFactory() = std::move(factory); }
 
 void explorerSetComputerSourceFactory(std::function<ExplorerComputerSource*(QObject*)> factory) { sourceFactory() = std::move(factory); }
 

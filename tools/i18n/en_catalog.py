@@ -1815,6 +1815,7 @@ add('PCManFM::ExplorerCommandBar', [
     ('Girar para a esquerda', 'Rotate left'),
     ('Girar para a direita', 'Rotate right'),
     ('Extrair tudo', 'Extract all'),
+    ('Ejetar', 'Eject'),
     ('Mais opções', 'More options'),
 ])
 add('PCManFM::MainWindow', [

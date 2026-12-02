@@ -678,6 +678,11 @@ QStringList ExplorerComputerPage::selectedIds() const {
     for(const QString& id : visibleIds()) if(selection_.contains(id)) out << id;
     return out;
 }
+QList<ExplorerDriveEntry> ExplorerComputerPage::selectedEntries() const {
+    QList<ExplorerDriveEntry> out;
+    for(int e : visible_) if(selection_.contains(entries_.at(e).id)) out << entries_.at(e);
+    return out;
+}
 QString ExplorerComputerPage::currentId() const { return currentId_; }
 
 QRect ExplorerComputerPage::tileRect(const QString& id) const {

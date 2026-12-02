@@ -13,6 +13,8 @@
 #include "exploreraddressicon.h"
 #include "explorertokens.h"
 #include "explorerwindowshape.h"
+#include "explorercomputerpage.h"
+#include "explorerejecttarget.h"
 #include <memory>
 #include <QFontDatabase>
 #include <QApplication>
@@ -520,7 +522,7 @@ private:
     QString cleanArt_;
 };
 
-enum class CommandGlyph { New, Sort, View, Details, Restore, RotateLeft, RotateRight };
+enum class CommandGlyph { New, Sort, View, Details, Restore, RotateLeft, RotateRight, Eject };
 
 // Original vector drawings on the 20 logical px command grid. Keep the
 // enabled and disabled artwork separate from Qt's generated icon tint.
@@ -607,6 +609,14 @@ public:
             p->drawPath(arc);
             line(4.2, 10.0, 4.2, 5.9);
             line(4.2, 10.0, 8.3, 10.0);
+            break;
+        }
+        case CommandGlyph::Eject: {   // wave 35: the triangle over its bar (own drawing; the clean set has the measured one, `eject`)
+            pen(blue);
+            QPainterPath up;
+            up.moveTo(9.5, 4.2); up.lineTo(15.8, 12.0); up.lineTo(3.2, 12.0); up.closeSubpath();
+            p->drawPath(up);
+            line(3.2, 15.2, 15.8, 15.2);
             break;
         }
         case CommandGlyph::Details: {
@@ -1876,6 +1886,7 @@ void MainWindow::setupExplorerChrome() {
     extra(CB::Id::SetAsBackground, "explorerSetBackground", icon("image"), tr("Definir como fundo de tela (indisponível nesta versão)"), {})->setEnabled(false);
     extra(CB::Id::RotateLeft, "explorerRotateLeft", QIcon(new CommandIcon(CommandGlyph::RotateLeft)), tr("Girar para a esquerda (indisponível nesta versão)"), {})->setEnabled(false);
     extra(CB::Id::ExtractAll, "explorerExtractAll", icon("archive"), QString(), [this] { extractSelectedArchive(); });
+    extra(CB::Id::Eject, "explorerEject", seamIcon("eject", QIcon(new CommandIcon(CommandGlyph::Eject))), QString(), [this] { ejectFromCommandBar(); });
     divider();   // before "···": the VM has it in every folder (the matrix' own divider flags only mark the wider gaps), after the selection group as well
     auto* moreMenu = new ExplorerMoreMenu(explorerCommands_);
     auto* more = menuButton(moreMenu, "explorerMore", icon("more"), tr("Ver mais"), ExplorerTokens::kMoreButtonWidth, false);   // wave 19 (B): measured 40 x 36 plate, "Ver mais" like the Windows tooltip
@@ -2023,6 +2034,8 @@ CB::Context MainWindow::explorerCommandContext() {
     }
     // before the first layout the bar is as wide as its hint: no opinion about the width until the window gave it a real one
     c.width = explorerCommands_ && explorerCommands_->width() >= 600 ? explorerCommands_->width() : 0;
+    explorerEjectIds_.clear();
+    explorerEjectSourceOfIds_ = nullptr;
     TabPage* page = currentPage();
     if(!page) return c;
     const Fm::FilePath path = page->path();
@@ -2031,9 +2044,22 @@ CB::Context MainWindow::explorerCommandContext() {
         if(auto* home = page->homePage()) c.selected = home->selectedCount();
         return c;
     }
+    const auto takeEject = [&](const ExplorerEjectTarget::Target& t, ExplorerComputerSource* source) {
+        c.ejectable = t.ejectable;
+        c.disconnectable = t.disconnectable;
+        c.onMedia = t.onMedia;
+        c.atMediaRoot = t.atRoot;
+        if(!t.ejectable && !t.disconnectable) return;
+        for(const ExplorerDriveEntry& e : t.drives) explorerEjectIds_ << e.id;
+        explorerEjectSourceOfIds_ = source;
+    };
     if(page->isComputerPage()) {
         c.place = CB::Place::Computer;
-        if(auto* computer = page->computerPage()) c.selected = computer->selectedCount();
+        if(auto* computer = page->computerPage()) {
+            c.selected = computer->selectedCount();
+            c.drivesSelected = c.selected;
+            takeEject(ExplorerEjectTarget::ofSelection(computer->selectedEntries()), computer->source());
+        }
         c.canRename = false;   // the app has no "set the label of a drive"
         return c;
     }
@@ -2056,7 +2082,31 @@ CB::Context MainWindow::explorerCommandContext() {
     else if(path && path.hasUriScheme("network")) c.place = CB::Place::Network;
     else if(path && path.isNative() && !path.parent()) c.place = CB::Place::DriveRoot;
     else c.place = CB::Place::Folder;
+    if(c.place == CB::Place::Folder || c.place == CB::Place::DriveRoot) {
+        if(ExplorerComputerSource* source = explorerEjectSource()) takeEject(ExplorerEjectTarget::ofFolder(source->entries(), path), source);
+    }
     return c;
+}
+
+ExplorerComputerSource* MainWindow::explorerEjectSource() {
+    // Created at the first folder the bar looks at, never at startup of a window that stays in Início; no capacity queries (GIO source). Never ejects by itself.
+    if(!explorerEjectSource_) {
+        explorerEjectSource_ = explorerCreateEjectSource(this);
+        connect(explorerEjectSource_, &ExplorerComputerSource::changed, this, [this] { QTimer::singleShot(0, this, [this] { updateSelectedActions(); }); });
+        connect(explorerEjectSource_, &ExplorerComputerSource::operationFailed, this, [this](const ExplorerNetErrors::Input& input, std::function<void()> retry) {
+            if(TabPage* page = currentPage()) page->errorPresenter()->report(input, std::move(retry));
+        });
+    }
+    return explorerEjectSource_;
+}
+
+void MainWindow::ejectFromCommandBar() {
+    // The drives were decided by the last explorerCommandContext(); the call is the one of the context menu of Este Computador (source->eject(id)): the
+    // operation is asynchronous (GIO), a failure comes back through operationFailed() and is shown by the tab's non-modal box.
+    ExplorerComputerSource* source = explorerEjectSourceOfIds_;
+    const QStringList ids = explorerEjectIds_;
+    if(!source) return;
+    for(const QString& id : ids) source->eject(id);
 }
 
 void MainWindow::syncExplorerCommandBar() {
@@ -2085,7 +2135,7 @@ void MainWindow::syncExplorerCommandBar() {
         const bool visible = always || onBar.contains(it.key());
         if(it.value() && it.value()->isVisible() != visible) it.value()->setVisible(visible);
         if(visible && (id == CB::Id::EmptyTrash || id == CB::Id::RestoreAll || id == CB::Id::RestoreSelected || id == CB::Id::SetAsBackground
-                       || id == CB::Id::RotateLeft || id == CB::Id::ExtractAll)) selectionGroup = true;
+                       || id == CB::Id::RotateLeft || id == CB::Id::ExtractAll || id == CB::Id::Eject)) selectionGroup = true;
     }
     // Enabled: the generic actions get the model's word through explorerCommandAllows() in updateSelectedActions(); the buttons that are not actions follow it here.
     const auto setButton = [&](CB::Id id, bool enabled) {
@@ -2093,7 +2143,7 @@ void MainWindow::syncExplorerCommandBar() {
     };
     if(onBar.contains(int(CB::Id::Sort))) setButton(CB::Id::Sort, onBar[int(CB::Id::Sort)].enabled);
     if(onBar.contains(int(CB::Id::New))) setButton(CB::Id::New, onBar[int(CB::Id::New)].enabled && ui.menuCreateNew->isEnabled());
-    for(CB::Id id : {CB::Id::EmptyTrash, CB::Id::RestoreAll, CB::Id::RestoreSelected}) {
+    for(CB::Id id : {CB::Id::EmptyTrash, CB::Id::RestoreAll, CB::Id::RestoreSelected, CB::Id::Eject}) {
         if(QAction* a = explorerCommandActions_.value(int(id)); a && a->isEnabled() != true) a->setEnabled(true);
     }
     if(QAction* a = explorerCommandActions_.value(int(CB::Id::ExtractAll)); a && onBar.contains(int(CB::Id::ExtractAll))) {

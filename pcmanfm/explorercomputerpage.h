@@ -52,6 +52,10 @@ struct ExplorerDriveEntry {
     bool inNetworkGroup() const { return kind == Network; }
 };
 
+// Whether "Ejetar" is offered for a volume. GIO's can_eject is false for a USB disk in an enclosure without power-off (is_removable = 1, can_eject = can_stop = 0,
+// only can_unmount = 1: the HD of the user), and Windows still calls it "Ejetar": a removable, mounted, unmountable volume is ejectable (the action unmounts it).
+bool explorerVolumeEjectable(bool canEject, bool driveRemovable, bool mounted, bool canUnmount);
+
 // Windows (StrFormatByteSize) style: "0 bytes", "836 MB", "10,3 GB", 3 significant digits TRUNCATED, binary units, pt-BR separators.
 // The same formatter as the details pane (ExplorerDetails::formatSize): there is only one.
 QString explorerComputerSizeText(qint64 bytes);
@@ -116,7 +120,8 @@ Q_SIGNALS:
 class ExplorerGioComputerSource final : public ExplorerComputerSource {
     Q_OBJECT
 public:
-    explicit ExplorerGioComputerSource(QObject* parent = nullptr);
+    // `capacities` false: no free-space queries (the window-level source that only answers "can this drive be ejected" for the command bar)
+    explicit ExplorerGioComputerSource(QObject* parent = nullptr, bool capacities = true);
     ~ExplorerGioComputerSource() override;
     QList<ExplorerDriveEntry> entries() const override;
     void refresh() override;
@@ -139,6 +144,10 @@ QStringList explorerDedupeIds(const QStringList& keys);
 
 // The source a TabPage uses: GIO by default; tests install a fixture factory (never touches the host's volumes).
 ExplorerComputerSource* explorerCreateComputerSource(QObject* parent);
+// The source of a WINDOW (command bar "Ejetar" for a folder on a drive): GIO without capacity queries; tests install a fake with its own factory (the page's
+// factory is not shared: tests that follow the page's source keep seeing exactly one per page).
+ExplorerComputerSource* explorerCreateEjectSource(QObject* parent);
+void explorerSetEjectSourceFactory(std::function<ExplorerComputerSource*(QObject*)> factory);
 void explorerSetComputerSourceFactory(std::function<ExplorerComputerSource*(QObject*)> factory);
 
 class ExplorerComputerPage : public QAbstractScrollArea {
@@ -186,6 +195,7 @@ public:
     int itemCount() const { return visible_.size(); }                 // tiles after the filter
     int selectedCount() const { return selection_.size(); }
     QStringList selectedIds() const;
+    QList<ExplorerDriveEntry> selectedEntries() const;                 // the entries of the selected tiles, in display order (the command bar's "Ejetar")
     QStringList visibleIds() const;                                    // in display order
     QString currentId() const;
     QString hoveredId() const { return hoverId_; }

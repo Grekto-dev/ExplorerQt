@@ -79,6 +79,7 @@ private:
 class TabPage;
 class Settings;
 namespace ExplorerCommandBarModel { struct Context; }
+class ExplorerComputerSource;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -306,6 +307,13 @@ private:
     ExplorerCommandBarModel::Context explorerCommandContext();
     void fillExplorerMoreLead(QMenu* menu);                         // the entries a narrow window / the Lixeira put at the top of "···"
     void restoreFromTrash(bool all);
+    // Wave 35: "Ejetar" of the bar. The drive(s) come from the computer source of the page (Este Computador) or from a window-level source (a folder on a
+    // removable drive); the action is source->eject(id), the same call the context menu of Este Computador makes (asynchronous, errors reported by the tab).
+    void ejectFromCommandBar();
+    class ExplorerComputerSource* explorerEjectSource();
+    QPointer<class ExplorerComputerSource> explorerEjectSource_;
+    QList<QString> explorerEjectIds_;                               // the drives the bar's "Ejetar" would take now (set by explorerCommandContext)
+    QPointer<class ExplorerComputerSource> explorerEjectSourceOfIds_;
     void extractSelectedArchive();
     QHash<int, QAbstractButton*> explorerCommandButtons_;               // ExplorerCommandBarModel::Id -> its button
     QHash<int, QAction*> explorerCommandActions_;                   // ... -> the action that shows/hides it in the bar

@@ -33,6 +33,7 @@ int measuredWidth(Id id) {
     case Id::RotateLeft: return 165;
     case Id::RotateRight: return 149;
     case Id::ExtractAll: return 111;
+    case Id::Eject: return 91;   // PROVISIONAL until the Windows measurement (w33-ref/eject-commandbar) is read
     case Id::More: return 48;
     case Id::Details: return 96;
     }
@@ -70,6 +71,7 @@ QString sourceText(Id id) {
     case Id::RotateLeft: return QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Girar para a esquerda");
     case Id::RotateRight: return QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Girar para a direita");
     case Id::ExtractAll: return QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Extrair tudo");
+    case Id::Eject: return QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Ejetar");
     case Id::More: return QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Mais opções");   // the VM's accessible name; the app shows its own tooltip ("Ver mais")
     }
     return {};
@@ -161,6 +163,8 @@ Layout layout(const Context& c) {
         menuOnly << make(c, Id::RotateRight, true);
     }
     if(c.singleArchive && fileFolder) selectionGroup << make(c, Id::ExtractAll, true);
+    // PROVISIONAL (wave 35, plumbing): Ejetar for an ejectable drive; the exact place/order/states come from the VM matrix.
+    if(c.ejectable && !c.disconnectable && (c.onMedia || c.place == Place::Computer)) selectionGroup << make(c, Id::Eject, true);
     out.bar << selectionGroup << make(c, Id::More, true) << make(c, Id::Details, true);
 
     // Dividers (VM): after Novo; after the last of Recortar..Excluir when something follows but "···"; after the place group when the selection group follows; before Detalhes.

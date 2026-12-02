@@ -4,6 +4,7 @@
 #include "application.h"
 #include "explorercontent.h"
 #include "explorercontextmenu.h"
+#include "explorercomputerpage.h"
 #include "explorernavmenu.h"
 #include "explorerfileprompts.h"
 #include "explorertransient.h"
@@ -663,7 +664,13 @@ private:
         c.canDisconnect = item && item->type() == Fm::PlacesModelItem::Mount;
         const bool ejectable = c.kind == Kind::OpticalDrive || c.removable;
         if(item && ejectable) {
-            if(item->type() == Fm::PlacesModelItem::Volume) c.canEject = static_cast<Fm::PlacesModelVolumeItem*>(item)->canEject();
+            if(item->type() == Fm::PlacesModelItem::Volume) {
+                // a removable USB disk answers can_eject = false and is still \"Ejetar\" (explorerVolumeEjectable): the action unmounts it
+                auto* vol = static_cast<Fm::PlacesModelVolumeItem*>(item);
+                bool canUnmount = false;
+                if(GMount* m = vol->isMounted() ? g_volume_get_mount(vol->volume()) : nullptr) { canUnmount = g_mount_can_unmount(m); g_object_unref(m); }
+                c.canEject = explorerVolumeEjectable(vol->canEject(), c.removable, vol->isMounted(), canUnmount);
+            }
             else if(item->type() == Fm::PlacesModelItem::Mount) c.canEject = true;
         }
         if(c.kind == Kind::Trash) c.trashEmpty = trashIsEmpty(item);

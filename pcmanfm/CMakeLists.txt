@@ -90,6 +90,7 @@ set(pcmanfm_CORE_SRCS
     explorerfolderviews.cpp
     explorerhomefilter.cpp
     explorercommandbarmodel.cpp
+    explorerejecttarget.cpp
     explorerlanguage.cpp
     explorertheme.cpp
     explorerproperties.cpp

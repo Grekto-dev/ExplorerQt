@@ -31,6 +31,7 @@ enum class Id {
     Filter, Collection, AddPhonePhotos,                          // after View, by place
     EmptyTrash, RestoreAll, RestoreSelected,                     // Lixeira with something in it
     SetAsBackground, RotateLeft, RotateRight, ExtractAll,        // by what is selected
+    Eject,                                                       // removable media (wave 35): a drive selected in Este Computador / the folder is on one
     More, Details
 };
 constexpr int kIdCount = int(Id::Details) + 1;
@@ -43,6 +44,13 @@ struct Context {
     bool allImages = false;         // selected > 0 and every selected item is an image
     bool singleArchive = false;     // exactly one selected item and it is a .zip
     bool canRename = true;          // the system lets the selection be renamed (a protected folder or an optical drive does not)
+    // Removable media (wave 35). What the system says (GIO can_eject of the volume / mount) about the drive the folder is on, or about the drive(s)
+    // selected in Este Computador; the app fills them from ExplorerComputerSource entries (a fake source in the tests).
+    bool ejectable = false;         // every selected drive (Este Computador) / the drive the folder is on can be ejected (USB disk, card, optical)
+    bool disconnectable = false;    // the same, for a network mount (Windows says "Desconectar", not "Ejetar")
+    bool onMedia = false;           // the folder is on a removable drive (its root or inside it); Este Computador: a drive is selected
+    bool atMediaRoot = false;       // the folder IS the root of that drive
+    int drivesSelected = 0;         // Este Computador: how many drives are selected (selected == drivesSelected there)
     bool pasteable = false;         // the clipboard holds files and the folder takes them (the matrix was measured with an empty clipboard)
     int width = 0;                  // width of the bar in px; 0 = unlimited
     int widths[kIdCount] = {};      // measured width of each button; 0 = the measured one (kMeasuredWidth). The app passes its own.

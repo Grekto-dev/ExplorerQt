@@ -10013,5 +10013,9 @@ Do you want to replace it?</translation>
         <source>Mais opções</source>
         <translation>More options</translation>
     </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Eject</translation>
+    </message>
 </context>
 </TS>
