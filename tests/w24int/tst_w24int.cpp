@@ -319,10 +319,10 @@ private Q_SLOTS:
             w->chdir(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData()));
             QTest::qWait(400);
             QVERIFY(!button->isVisible());
-            QTRY_VERIFY_WITH_TIMEOUT(!BreadcrumbBehavior::isLead(firstSeg(w.get())), 3000);
+            QTRY_VERIFY_WITH_TIMEOUT(!BreadcrumbBehavior::isLead(firstSeg(w.get())) || BreadcrumbBehavior::isLeadFolders(firstSeg(w.get())), 3000);   // the root "/" is the same start group, icon only
             { auto* bar = w->findChild<Fm::PathBar*>(); QStringList seen; auto* lay = bar->findChild<QScrollArea*>()->widget()->layout();
               for(int i = 0; i < lay->count(); ++i) if(auto* b = qobject_cast<QToolButton*>(lay->itemAt(i)->widget())) seen << u"%1[%2,lead=%3,vis=%4]"_s.arg(b->text()).arg(i).arg(BreadcrumbBehavior::isLead(b)).arg(b->isVisible());
-              QVERIFY2(!BreadcrumbBehavior::isLead(firstSeg(w.get())), qPrintable(u"a plain folder keeps the lead crumb: "_s + seen.join(u' '))); }
+              QVERIFY2(!BreadcrumbBehavior::isLead(firstSeg(w.get())) || BreadcrumbBehavior::isLeadFolders(firstSeg(w.get())), qPrintable(u"a plain folder keeps the place start: "_s + seen.join(u' '))); }
             w->chdir(Fm::FilePath::fromUri("home:///"));
             QTest::qWait(400);
             QVERIFY(button->isVisible() && BreadcrumbBehavior::isLead(firstSeg(w.get())));
