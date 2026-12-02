@@ -1040,6 +1040,54 @@ private Q_SLOTS:
         QVERIFY2(parts.navPane()->width() <= 280, qPrintable(QString::number(parts.navPane()->width())));
         QVERIFY(parts.view()->width() >= 240);
     }
+    // ---- the header bar after the last section: the user's capture showed a LIGHTER band there (the style's empty-area colour from the palette) ----
+    // QHeaderView paints the room right of the last section itself (CE_HeaderEmptyArea); it must be the colour of the sections (the list's own colour:
+    // #FFFFFF / #191919, measured: "o fundo do cabecalho = o fundo da lista"). The band only exists once a column is narrower than the room (the user
+    // dragged a divider), so the slot drags the Nome divider with the real mouse and looks at the band, in both themes and at three widths.
+    void theHeaderBarIsOneColourAfterTheLastSection_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::addColumn<int>("width");
+        for(const bool dark : {false, true})
+            for(const int w : {704, 840, 975})
+                QTest::newRow(qPrintable(u"%1-%2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(w))) << dark << w;
+    }
+    void theHeaderBarIsOneColourAfterTheLastSection() {
+        QFETCH(bool, dark);
+        QFETCH(int, width);
+        setPalette(dark);
+        Fixture fx; fx.mkdir(u"pasta"_s); touch(fx.path(u"a.txt"_s), 10);
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        if(parts.devicePixelRatioF() != 1.0) QSKIP("real mouse events are asserted at DPR 1 only (the offscreen screen of the scaled runs is 800x600 device px)");
+        parts.resize(width, 400);
+        load(parts, fx.path());
+        auto* t = tree(parts);
+        QTRY_COMPARE(t->model()->rowCount(), 2);
+        QTest::qWait(150);
+        QHeaderView* h = t->header();
+        const QString expected = dark ? u"#191919"_s : u"#FFFFFF"_s;
+        const auto look = [&](const char* when) {
+            const QImage img = h->viewport()->grab().toImage();
+            const int end = h->length() - h->offset();
+            QStringList bad;
+            // the band right of the last section (when there is one), three rows of the header (the label lives lower than y 4: the rows are text-free)
+            for(int x = end + 4; x < h->viewport()->width() - 2; x += 17)
+                for(const int y : {2, 3, 24}) { const QString c = hex(pixelAt(img, QPointF(x, y), 1.0)); if(c != expected) bad << u"x%1 y%2 %3"_s.arg(x).arg(y).arg(c); }
+            // the sections themselves (a text-free spot of the last section)
+            const int lastEnd = h->sectionViewportPosition(h->logicalIndex(3)) + h->sectionSize(h->logicalIndex(3));
+            if(lastEnd - 6 < h->viewport()->width()) { const QString c = hex(pixelAt(img, QPointF(lastEnd - 6, 3), 1.0)); if(c != expected) bad << u"section x%1 %2"_s.arg(lastEnd - 6).arg(c); }
+            QVERIFY2(bad.isEmpty(), qPrintable(u"%1 (%2 px wide, band from x=%3): %4"_s.arg(QString::fromLatin1(when)).arg(width).arg(end).arg(bad.mid(0, 6).join(u"; "_s))));
+        };
+        look("before any drag");
+        // drag the Nome divider 230 px to the left: the other columns keep their width, the room appears at the right
+        const int dividerX = h->sectionViewportPosition(0) + h->sectionSize(0) - 1;
+        const QPoint from = h->viewport()->mapTo(&parts, QPoint(dividerX, 10));
+        mouseDrag(&parts, from, -230);   // Nome stops at the minimum section size (40)
+        QTest::qWait(100);
+        const int end = h->length() - h->offset();
+        QVERIFY2(end + 20 < h->viewport()->width(), qPrintable(u"the drag left no band (sections end at %1 of %2): the slot proves nothing"_s.arg(end).arg(h->viewport()->width())));
+        look("after dragging the Nome divider");
+    }
     void theDividerWorksMirroredToo() {
         ExplorerFdParts parts;
         parts.setLayoutDirection(Qt::RightToLeft);

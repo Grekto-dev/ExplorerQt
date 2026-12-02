@@ -133,6 +133,12 @@ public:
     explicit FdStyle(const QString& baseName): QProxyStyle(new PCManFM::ExplorerContentStyle(baseName)) {}
 
     void drawControl(ControlElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const override {
+        if(element == CE_HeaderEmptyArea && option && qobject_cast<const QHeaderView*>(widget)) {
+            // The room right of the last section (a column narrower than the list, e.g. one the user dragged) is painted by QHeaderView itself with the
+            // palette's Window colour (#F0F0F0 / #202020: a lighter band in the user's capture). It is part of the header bar: the colour of the sections.
+            painter->fillRect(option->rect, PCManFM::explorerContentTokens(PCManFM::ExplorerAnimation::darkMode()).background);
+            return;
+        }
         const auto* view = qobject_cast<const QAbstractItemView*>(widget);
         const auto* vo = element == CE_ItemViewItem ? qstyleoption_cast<const QStyleOptionViewItem*>(option) : nullptr;
         if(view && vo) {
