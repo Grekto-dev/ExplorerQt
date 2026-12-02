@@ -464,13 +464,16 @@ Outcome runRealDialog(const Request& rq) {
             return o;
         };
         const auto drag = [&](QWidget* w, QPoint from, int dx) {
-            const auto send = [&](QEvent::Type t, QPoint at, Qt::MouseButtons buttons) {
-                QMouseEvent ev(t, QPointF(at), QPointF(w->mapToGlobal(at)), t == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton, buttons, Qt::NoModifier);
+            // the pointer is a GLOBAL position: the widget under it may move while it is dragged (the pane divider moves with the pane)
+            const QPoint start = w->mapToGlobal(from);
+            const auto send = [&](QEvent::Type t, int along, Qt::MouseButtons buttons) {
+                const QPoint global = start + QPoint(along, 0), local = w->mapFromGlobal(global);
+                QMouseEvent ev(t, QPointF(local), QPointF(global), t == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton, buttons, Qt::NoModifier);
                 QCoreApplication::sendEvent(w, &ev);
             };
-            send(QEvent::MouseButtonPress, from, Qt::LeftButton);
-            for(int i = 1; i <= 6; ++i) { send(QEvent::MouseMove, from + QPoint(dx * i / 6, 0), Qt::LeftButton); QCoreApplication::processEvents(); }
-            send(QEvent::MouseButtonRelease, from + QPoint(dx, 0), Qt::NoButton);
+            send(QEvent::MouseButtonPress, 0, Qt::LeftButton);
+            for(int i = 1; i <= 6; ++i) { send(QEvent::MouseMove, dx * i / 6, Qt::LeftButton); QCoreApplication::processEvents(); }
+            send(QEvent::MouseButtonRelease, dx, Qt::NoButton);
             QCoreApplication::processEvents();
         };
         QJsonObject report;

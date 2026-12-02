@@ -100,6 +100,18 @@ private Q_SLOTS:
         QVERIFY(c.request.title.isEmpty() && c.request.dir.isEmpty() && c.request.parentXid == 0);
     }
 
+    void theRememberKeyIsParsedAndBoundedButNothingElseChanges() {
+        const Parsed a = parseArguments(args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, u"com.google.Chrome"_s}));
+        QVERIFY2(a.ok, qPrintable(a.error));
+        QCOMPARE(a.request.rememberKey, u"com.google.Chrome"_s);
+        const Parsed b = parseArguments(args({u"--file-dialog=save"_s, u"--remember-key={5d1f0e60-4f89}"_s, u"--json"_s}));
+        QVERIFY2(b.ok, qPrintable(b.error));
+        QCOMPARE(b.request.rememberKey, u"{5d1f0e60-4f89}"_s);
+        QVERIFY(parseArguments(args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, QString(80, u'k')})).ok);
+        QVERIFY(parseArguments(args({u"--file-dialog"_s, u"open"_s})).request.rememberKey.isEmpty());   // no option: nothing is remembered
+        QVERIFY(usageText().contains(u"--remember-key"_s));
+    }
+
     void aValueIsAlwaysTheNextArgumentEvenIfItLooksLikeAnOption() {
         const Parsed p = parseArguments(args({u"--file-dialog"_s, u"open"_s, u"--title"_s, u"--json"_s, u"--name"_s, u"--"_s, u"--dir"_s, u"-rf"_s}));
         QVERIFY2(p.ok, qPrintable(p.error));
@@ -146,6 +158,17 @@ private Q_SLOTS:
             {args({u"--file-dialog"_s, u"open"_s, u"--parent-xid"_s, u"4294967296"_s}), "xid beyond 32 bits"},
             {args({u"--file-dialog"_s, u"open"_s, u"--parent-xid"_s, u"1 2"_s}), "xid with a space"},
             {args({u"--file-dialog"_s, u"open"_s, u"--parent-xid"_s, u""_s}), "xid empty"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s}), "remember-key without value"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, u""_s}), "remember-key empty"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, u"-x"_s}), "remember-key starting with a dash"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, u"--json"_s}), "remember-key that looks like an option"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key=.hidden"_s}), "remember-key starting with a dot"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, u"../x"_s}), "remember-key with a slash"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, u"a b"_s}), "remember-key with a space"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, u"a\nb"_s}), "remember-key with a newline"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, u"\u00e9"_s}), "remember-key outside the list"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, QString(81, u'k')}), "remember-key too long"},
+            {args({u"--file-dialog"_s, u"open"_s, u"--remember-key"_s, u"a"_s, u"--remember-key=b"_s}), "remember-key twice"},
             {args({u"--file-dialog"_s, u"save"_s, u"--default-suffix"_s, u"a/b"_s}), "suffix with a slash"},
             {args({u"--file-dialog"_s, u"save"_s, u"--default-suffix"_s, u"a\nb"_s}), "suffix with a newline"},
             {args({u"--file-dialog"_s, u"save"_s, u"--default-suffix"_s, longText(33)}), "suffix too long"},

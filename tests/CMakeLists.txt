@@ -92,6 +92,15 @@ add_test(NAME fd-cli-xephyr COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E e
     ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_fd_xephyr.py)
 set_tests_properties(fd-cli-xephyr PROPERTIES TIMEOUT 180 SKIP_RETURN_CODE 77 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 
+# W31-persist: the dialog of `explorerqt --file-dialog --remember-key K` as a real process, twice in a row (needs the test hooks: EXPLORERQT_FD_TEST_DRAGS)
+if(EXPLORER_TEST_HOOKS)
+    add_test(NAME fd-cli-remember COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E env
+        "EXPLORER_BINARY=$<TARGET_FILE:explorerqt>"
+        "FD_REMEMBER_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr1.json"
+        ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_fd_remember.py)
+    set_tests_properties(fd-cli-remember PROPERTIES TIMEOUT 600 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH};EXPLORER_ICON_SET=fluent")
+endif()
+
 add_executable(tst_about tst_about.cpp)
 target_include_directories(tst_about PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_compile_definitions(tst_about PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm"
