@@ -216,11 +216,9 @@ public:
     bool explicitTitle = false, settingTitle = false, placed = false, typedFilterActive = false;
     bool foldersHidden = false;      // Save as: "Ocultar pastas" used (the window is the short one)
     QSize restoreVisible;            // the visible size to go back to when the folders are shown again
-    // FD-10: the measured width (706 / 611) is for a 154 px nav pane. A pane that needs more room (pt-BR labels, a scroll bar) widens the window by
-    // the same amount, so the LIST keeps its measured width (Nome 272 / Data 144 / Tipo 120). The minimum always follows; the opening width follows while
-    // the places fill in (followNav), until the user's own sizing (hiding the folders) or the settle timer ends it.
-    bool followNav = false;
-    int navExtraApplied = 0;
+    // FD-10: the measured minimum (611) is for a 154 px nav pane. A pane that needs more room (pt-BR labels, a scroll bar) raises the minimum by the same
+    // amount. The OPENING size is the user's own (981x690, measured on his capture) in every language: the pane takes its room from the list, the window
+    // does not grow with it (it used to, while the opening size was the measured one).
 
     // what was last pushed to the children (they may do real work on a setter: only changes go through)
     struct Pushed { int fileMode = -1, acceptMode = -1, filter = -2; bool dirsOnly = false, multi = false, readOnly = false, confirm = true, haveBool = false; QString suffix; } pushed;
@@ -319,7 +317,6 @@ public:
         if(hidden == foldersHidden) return;
         const QSize before = visibleNow();
         foldersHidden = hidden;
-        followNav = false;   // the user decides the width from here on
         parts->setBrowserHidden(hidden);
         if(hidden) restoreVisible = before;
         if(!placed) return;
@@ -328,8 +325,8 @@ public:
         else if(restoreVisible.isValid()) q->resize(outerFor(restoreVisible.expandedTo(minimumVisible())));
     }
 
-    // The short window of "Ocultar pastas" (address row + footer) is the measured one times the same factor as the opening size (the user's request);
-    // never under the minimum, which is not scaled.
+    // The short window of "Ocultar pastas" (address row + footer) is the measured one times the same factor as the opening HEIGHT (690 / 473, from the
+    // user's capture); never under the minimum, which is not scaled.
     int scaledHiddenHeight() const {
         const int minH = minimumVisible().height();
         return std::max(minH, ExplorerFileDialog::scaledOpening(minH));
@@ -420,12 +417,6 @@ public:
             }
         }
         const QSize minVis = minimumVisible();
-        if(!haveRemembered) {   // the default opens as wide as the measured size PLUS what the pane needs beyond its measured 154 px (the places may still fill in: followNav)
-            navExtraApplied = parts->navExtraWidth();
-            vis.setWidth(vis.width() + navExtraApplied);
-            followNav = true;
-            QTimer::singleShot(2500, q, [this] { followNav = false; });
-        }
         vis = QSize(std::min(vis.width(), std::max(minVis.width(), avail.width())), std::min(vis.height(), std::max(minVis.height(), avail.height()))).expandedTo(minVis);   // never under the minimum, never bigger than the screen
         q->setMinimumSize(outerFor(minVis));
         q->resize(outerFor(vis).expandedTo(outerFor(minVis)));
@@ -484,17 +475,13 @@ ExplorerFileDialog::ExplorerFileDialog(QWidget* parent, const QString& caption, 
     d->shield = new Shield(this);
 
     connect(d->parts, &ExplorerFdParts::navWidthDragged, this, [this](int) {
-        d->followNav = false;   // the user chose the width: the window does not follow the rows any more
         d->updateMinimum();
         d->remember();
     });
     connect(d->parts, &ExplorerFdParts::navExtraWidthChanged, this, [this](int extra) {
+        Q_UNUSED(extra);
         if(!d->placed) return;
-        d->updateMinimum();
-        if(!d->followNav || d->foldersHidden || isMaximized() || isFullScreen()) return;
-        const int delta = extra - d->navExtraApplied;
-        d->navExtraApplied = extra;
-        if(delta != 0) resize(qMax(minimumWidth(), width() + delta), height());
+        d->updateMinimum();   // only the minimum follows the pane: the opening width is the user's 981 px in every language
     });
     connect(d->parts, &ExplorerFdParts::directoryChanged, this, [this](const QString& path) {
         const QString p = d->normalised(path);

@@ -195,8 +195,8 @@ class FileDialogCliInXephyr(unittest.TestCase):
     def test_open_returns_the_path_typed_in_the_name_field(self):
         proc = self.start('open', '--dir', self.dir)
         win, w, h = self.open_window(proc)
-        self.assertGreaterEqual(w, 812)                       # the real window: 812x544 visible frame (706x473 measured + 15 %), + shadow margin
-        self.assertGreaterEqual(h, 544)
+        self.assertGreaterEqual(w, 981)                       # the real window: the 981x690 visible frame of the user's capture, + shadow margin
+        self.assertGreaterEqual(h, 690)
         self.session.type('b.txt')
         self.session.key('Return')
         rc, out, err = self.finish(proc)

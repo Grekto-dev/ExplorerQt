@@ -105,8 +105,8 @@ class TstFileDialog : public QObject {
 
 private Q_SLOTS:
     void initTestCase() {
-        // The measured geometry (706x473 measured, opened 15 % bigger = 812x544 at the user's request; minimum 611x299, the 154 px pane) is the ENGLISH dialog; pt-BR labels widen the pane and the window with it
-        // (tst_fdlook theListKeepsTheMeasuredWidthInEveryLanguage). Only the nav pane's labels are English here: the slots do not read the other texts.
+        // The measured geometry (minimum 611x299, the 154 px pane) is the ENGLISH dialog; pt-BR labels widen the pane and raise the minimum (the opening size, 981x690 from the
+        // user's capture, is the same in every language: tst_fdlook theWindowOpensAtTheUsersSizeInEveryLanguage). Only the nav pane's labels are English here: the slots do not read the other texts.
         QVERIFY(english_.load(u"pcmanfm-qt_en"_s, QStringLiteral(EXPLORER_QM_DIR)));
         QVERIFY(QCoreApplication::installTranslator(&english_));
         QVERIFY(home_.isValid());
@@ -476,8 +476,8 @@ private Q_SLOTS:
         auto* c = ExplorerDialogSkin::chromeOf(&dlg);
         QVERIFY(c);
         QCOMPARE(dlg.visibleSize(), QSize(ExplorerFileDialog::kVisibleWidth, ExplorerFileDialog::kVisibleHeight));
-        QCOMPARE(c->visibleSize(), QSize(812, 544));
-        QCOMPARE(dlg.size(), QSize(812, 544) + QSize(2 * c->margin(), 2 * c->margin()));
+        QCOMPARE(c->visibleSize(), QSize(981, 690));
+        QCOMPARE(dlg.size(), QSize(981, 690) + QSize(2 * c->margin(), 2 * c->margin()));
         QCOMPARE(c->caption(), ExplorerDialogChrome::Caption::CloseOnly);
         QVERIFY(c->closeButton()->isVisible());
         QVERIFY(!c->minimizeButton()->isVisible());   // only the X: no minimise / maximise
@@ -568,7 +568,7 @@ private Q_SLOTS:
             dlg.setRememberKey(key);
             QCOMPARE(dlg.rememberKey(), key);
             QVERIFY(showAndWait(&dlg));
-            QCOMPARE(dlg.visibleSize(), QSize(812, 544));   // first time under this key: the default
+            QCOMPARE(dlg.visibleSize(), QSize(981, 690));   // first time under this key: the default
             const int m = margin(dlg);
             dlg.resize(820 + 2 * m, 560 + 2 * m);
             dlg.move(70, 60);
@@ -592,12 +592,12 @@ private Q_SLOTS:
             ExplorerFileDialog dlg;   // another key and no key: the default
             dlg.setRememberKey(u"{other}"_s);
             QVERIFY(showAndWait(&dlg));
-            QCOMPARE(dlg.visibleSize(), QSize(812, 544));
+            QCOMPARE(dlg.visibleSize(), QSize(981, 690));
         }
         {
             ExplorerFileDialog dlg;
             QVERIFY(showAndWait(&dlg));
-            QCOMPARE(dlg.visibleSize(), QSize(812, 544));
+            QCOMPARE(dlg.visibleSize(), QSize(981, 690));
         }
     }
     // The pane the user dragged to a width comes back at that width under the same key (with the size and position), and only under it.
@@ -700,7 +700,7 @@ private Q_SLOTS:
         ExplorerFileDialog junk;
         junk.setRememberKey(u"{offscreen}"_s);
         QVERIFY(showAndWait(&junk));
-        QCOMPARE(junk.visibleSize(), QSize(812, 544));
+        QCOMPARE(junk.visibleSize(), QSize(981, 690));
         junk.hide();
     }
 
@@ -932,7 +932,7 @@ private Q_SLOTS:
         QTest::qWait(100);
         QCOMPARE(dlg.footer()->height(), height);
         QCOMPARE(dlg.footer()->height(), ExplorerFdFooter::heightFor(ExplorerFd::FileMode(mode), accept == QFileDialog::AcceptSave ? ExplorerFd::AcceptMode::AcceptSave : ExplorerFd::AcceptMode::AcceptOpen));
-        QCOMPARE(dlg.visibleSize(), QSize(812, 544));   // the window is the same size; the list gives the room
+        QCOMPARE(dlg.visibleSize(), QSize(981, 690));   // the window is the same size; the list gives the room
         auto* c = ExplorerDialogSkin::chromeOf(&dlg);
         QVERIFY(c);
         const QRect parts = dlg.parts()->geometry();
@@ -943,7 +943,7 @@ private Q_SLOTS:
         dlg.setFileMode(accept == QFileDialog::AcceptSave ? QFileDialog::ExistingFile : QFileDialog::AnyFile);
         QTest::qWait(100);
         QCOMPARE(dlg.footer()->height(), accept == QFileDialog::AcceptSave ? 81 : 156);
-        QCOMPARE(dlg.visibleSize(), QSize(812, 544));
+        QCOMPARE(dlg.visibleSize(), QSize(981, 690));
     }
     void execRunsTheTestScriptToo() {   // the CLI and the callers that build an instance (the "Abrir com" picker) use exec(), not a static
         ExplorerFileDialog dlg;
@@ -1048,8 +1048,8 @@ private Q_SLOTS:
             const QImage img = dlg.grab().toImage();
             const qreal dpr = img.devicePixelRatio();
             const QRect fr = c->frameRect();
-            QCOMPARE(fr.size(), QSize(812, 544));
-            // 812 x 544 logical (706 x 473 measured + 15 %): the frame edge is drawn (the 1 px border differs from the pixel 3 px inside it) on the four sides
+            QCOMPARE(fr.size(), QSize(981, 690));
+            // 981 x 690 logical (the user's capture): the frame edge is drawn (the 1 px border differs from the pixel 3 px inside it) on the four sides
             const auto px = [&](int x, int y) { return QColor::fromRgba(img.pixel(qBound(0, qRound(x * dpr), img.width() - 1), qBound(0, qRound(y * dpr), img.height() - 1))); };
             QCOMPARE(px(fr.x() + 300, fr.y() + 15).alpha(), 255);   // title strip
             // the crisp 1 device-pixel border sits on the LAST device pixel of each side: it differs from the pixel 3 logical px inside
@@ -1059,7 +1059,7 @@ private Q_SLOTS:
             QVERIFY(dev(left, midY) != dev(left + inset, midY));
             QVERIFY(dev(right, midY) != dev(right - inset, midY));
             QVERIFY(dev(midX, bottom) != dev(midX, bottom - inset));
-            QCOMPARE(dev(right + 1, midY).alpha() < 255 || right + 1 >= img.width(), true);   // nothing painted outside the 812 px
+            QCOMPARE(dev(right + 1, midY).alpha() < 255 || right + 1 >= img.width(), true);   // nothing painted outside the 981 px
             QVERIFY(top < bottom);
             dlg.hide();
         }

@@ -469,11 +469,11 @@ private Q_SLOTS:
     }
 
 
-    // ---- the window grows with the nav pane: the LIST keeps the measured width in every language (FD-10) ---------------------------------------------------
-    // The measured Windows dialog is 706 px wide (812 here: +15 % on request) with a 154 px pane; a language whose pane labels need more (pt-BR "Área de Trabalho" pinned,
-    // "Este Computador") makes the pane wider, and the opening width and the minimum grow by the SAME amount, so the list stays 650 px (544 measured + the 106 px of the 15 %; Nome grows,
-    // Data 144 / Tipo 120). At 100 % of the font no label of the pane and no Date / Type cell is elided; at a bigger font the elision that remains is declared.
-    void theListKeepsTheMeasuredWidthInEveryLanguage() {
+    // ---- the window opens at the user's size in every language; the pane takes its room from the list (FD-10, changed by the 981x690 request) ---------------------
+    // The measured Windows dialog has a 154 px pane; a language whose pane labels need more (pt-BR "Área de Trabalho" pinned, "Este Computador") makes the pane wider and
+    // raises the MINIMUM by the same amount, but the opening frame stays 981x690 (the size of the user's capture), so the list is the rest (981 - pane - 8) and still shows
+    // all four columns. At 100 % of the font no label of the pane and no Date / Type cell is elided; at a bigger font the elision that remains is declared.
+    void theWindowOpensAtTheUsersSizeInEveryLanguage() {
         struct Lang { const char* name; const char* qm; };
         const Lang langs[] = {{"en", "pcmanfm-qt_en"}, {"pt_BR", "pcmanfm-qt_pt_BR"}, {"de", "pcmanfm-qt_de"}};
         QStringList problems;
@@ -497,10 +497,9 @@ private Q_SLOTS:
                 const QSize vis = d->visibleSize();
                 const QSize minVis = d->minimumSize() - (d->size() - d->visibleSize());
                 if(fontScale() == 1.0) {
-                    if(vis.width() != 812 + extra) problems << u"%1: opens %2 px wide, expected 812 + %3 (pane %4)"_s.arg(tag).arg(vis.width()).arg(extra).arg(navW);
+                    if(vis != QSize(981, 690)) problems << u"%1: opens %2x%3, expected 981x690 whatever the pane (%4 px)"_s.arg(tag).arg(vis.width()).arg(vis.height()).arg(navW);
                     if(minVis.width() < 611 + extra) problems << u"%1: minimum %2 px, expected >= 611 + %3"_s.arg(tag).arg(minVis.width()).arg(extra);
-                    if(d->parts()->view()->width() != 650) problems << u"%1: list %2 px, expected 650 (544 measured + the 15 % the user asked for)"_s.arg(tag).arg(d->parts()->view()->width());
-                    if(extra == 0 && vis != QSize(812, 544)) problems << u"%1: %2x%3 instead of 812x544 (706x473 measured + 15 %)"_s.arg(tag).arg(vis.width()).arg(vis.height());
+                    if(d->parts()->view()->width() != 981 - navW - 8) problems << u"%1: list %2 px, expected %3 (981 - pane %4 - 8)"_s.arg(tag).arg(d->parts()->view()->width()).arg(981 - navW - 8).arg(navW);
                 }
                 // nothing elided at 100 %: the pane's rows (tooltip only on an elided label) and every Date / Type cell (tooltip only on a cut cell)
                 QStringList cut;
@@ -547,24 +546,24 @@ private Q_SLOTS:
         for(const Mode& m : modes()) {
             std::unique_ptr<ExplorerFileDialog> d(m.make(&owner));
             QVERIFY(showAndWait(d.get()));
-            QCOMPARE(d->visibleSize(), QSize(812, 544));   // 706x473 measured on Windows, 15 % bigger on request (the minimum below is NOT scaled)
-            QCOMPARE(d->minimumSize(), QSize(d->visibleSize().width() - 812 + d->minimumSize().width(), d->minimumSize().height()));   // outer = visible + the frame
+            QCOMPARE(d->visibleSize(), QSize(981, 690));   // the size of the user's capture (706x473 measured on Windows; the minimum below is NOT scaled)
+            QCOMPARE(d->minimumSize(), QSize(d->visibleSize().width() - 981 + d->minimumSize().width(), d->minimumSize().height()));   // outer = visible + the frame
             const QSize minVis = d->minimumSize() - (d->size() - d->visibleSize());
             QCOMPARE(minVis, QSize(611, 299));
             QCOMPARE(d->footer()->height(), ExplorerFdFooter::heightFor(d->fileMode() == QFileDialog::Directory ? ExplorerFd::FileMode::Directory : ExplorerFd::FileMode::AnyFile,
                                                                         d->acceptMode() == QFileDialog::AcceptSave ? ExplorerFd::AcceptMode::AcceptSave : ExplorerFd::AcceptMode::AcceptOpen));
         }
     }
-    // ---- the opening size is the measured 706x473 + 15 % (the user's request): 812x544, in every mode, theme and language --------------------------------
+    // ---- the opening size is the one of the user's capture, 981x690, in every mode, theme and language ----------------------------------------------------
     // The extra goes to the LIST (the nav pane keeps its measured 154 px + the room of long labels); rows, header, buttons, footer and the minimum are not scaled.
-    void theDialogOpensFifteenPercentBiggerThanTheMeasuredFrame_data() {
+    void theDialogOpensAtTheSizeOfTheUsersCapture_data() {
         QTest::addColumn<QString>("qm"); QTest::addColumn<bool>("dark"); QTest::addColumn<QString>("mode");
         for(const char* l : {"en", "pt_BR"})
             for(bool dark : {false, true})
                 for(const char* m : {"open", "save", "folder"})
                     QTest::newRow(qPrintable(u"%1 %2 %3"_s.arg(QString::fromLatin1(l), dark ? u"dark"_s : u"light"_s, QString::fromLatin1(m)))) << QString::fromLatin1(l) << dark << QString::fromLatin1(m);
     }
-    void theDialogOpensFifteenPercentBiggerThanTheMeasuredFrame() {
+    void theDialogOpensAtTheSizeOfTheUsersCapture() {
         if(fontScale() != 1.0) QSKIP("the opening size is the one of the measured font; a bigger font grows the minimum (theMinimumGrowsWithTheFont)");
         QFETCH(QString, qm); QFETCH(bool, dark); QFETCH(QString, mode);
         QTranslator tr;
@@ -578,16 +577,16 @@ private Q_SLOTS:
             if(m.name != mode) continue;
             std::unique_ptr<ExplorerFileDialog> d(m.make(&owner));
             QVERIFY(showAndWait(d.get()));
-            QTest::qWait(250);   // the places fill in and the pane settles (a pt-BR pane is wider than the measured 154 px: the window grows by the same amount)
+            QTest::qWait(250);   // the places fill in and the pane settles (a pt-BR pane is wider than the measured 154 px: the minimum grows, the window does not)
             const int extra = d->parts()->navPane()->width() - 154;
             QVERIFY2(extra >= 0, qPrintable(QString::number(extra)));
             if(qm == u"en"_s) QCOMPARE(extra, 0);
-            QCOMPARE(d->visibleSize(), QSize(812 + extra, 544));
+            QCOMPARE(d->visibleSize(), QSize(981, 690));
             const QSize minVis = d->minimumSize() - (d->size() - d->visibleSize());
             QCOMPARE(minVis, QSize(611 + extra, 299));                       // the minimum is the measured one: NOT scaled
             QCOMPARE(d->footer()->height(), ExplorerFdFooter::heightFor(d->fileMode() == QFileDialog::Directory ? ExplorerFd::FileMode::Directory : ExplorerFd::FileMode::AnyFile,
                                                                          d->acceptMode() == QFileDialog::AcceptSave ? ExplorerFd::AcceptMode::AcceptSave : ExplorerFd::AcceptMode::AcceptOpen));   // 81 / 156: not scaled
-            QCOMPARE(d->parts()->view()->width(), 650);                      // 544 measured + the 106 px of the 15 %; the pane kept its width
+            QCOMPARE(d->parts()->view()->width(), 981 - 154 - extra - 8);   // the list is what the pane leaves
             QCOMPARE(d->parts()->navPane()->width(), 154 + extra);
             QCOMPARE(d->parts()->view()->childView()->height() > 0, true);
             d->hide();
@@ -623,11 +622,11 @@ private Q_SLOTS:
         // the row pitch is the measured one
         if(tree->model() && tree->model()->rowCount() > 1) QCOMPARE(tree->visualRect(tree->model()->index(1, 0)).y() - tree->visualRect(tree->model()->index(0, 0)).y(), int(ExplorerFdView::kRowHeight));
         // narrower than the measured width: Nome stays 272 (the Size column is reached by scrolling, as on Windows)
-        d.resize(d.size() - QSize(120, 0));
+        d.resize(d.size() - QSize(981 - 700, 0));   // a 700 px frame: the list is narrower than the four measured columns
         QTest::qWait(150);
         QCOMPARE(h->sectionSize(h->logicalIndex(0)), int(ExplorerFdView::kColName));
     }
-    void hidingTheFoldersGivesTheMeasuredShortWindowPlusTheSameFifteenPercentAndComesBack() {
+    void hidingTheFoldersGivesTheMeasuredShortWindowTimesTheOpeningHeightFactorAndComesBack() {
         if(fontScale() != 1.0) QSKIP("measured at 100 % of the font");
         QTranslator en;
         QVERIFY(en.load(u"pcmanfm-qt_en"_s, QStringLiteral(EXPLORER_QM_DIR)));
@@ -638,23 +637,24 @@ private Q_SLOTS:
         d.setAcceptMode(QFileDialog::AcceptSave);
         QVERIFY(showAndWait(&d));
         d.activateWindow();
-        QCOMPARE(d.visibleSize(), QSize(812, 544));
+        QCOMPARE(d.visibleSize(), QSize(981, 690));
         d.footer()->foldersLink()->click();
         QTRY_VERIFY(d.parts()->browserHidden());
         const int minH = d.minimumSize().height() - (d.size().height() - d.visibleSize().height());
-        QCOMPARE(d.visibleSize().width(), 812);
-        QCOMPARE(d.visibleSize().height(), int(minH * 1.15 + 0.5));          // the short window of the measured design, + 15 %
-        QVERIFY(d.visibleSize().height() < 544 - 100);
+        QCOMPARE(d.visibleSize().width(), 981);
+        QCOMPARE(d.visibleSize().height(), std::max(minH, int(minH * (690.0 / 473.0) + 0.5)));   // the short window of the measured design, times the height factor of the opening size
+        QVERIFY(d.visibleSize().height() > minH);                           // the factor really applies (not the minimum itself)
+        QVERIFY(d.visibleSize().height() < 690 - 100);
         d.footer()->foldersLink()->click();
         QTRY_VERIFY(!d.parts()->browserHidden());
-        QCOMPARE(d.visibleSize(), QSize(812, 544));                         // and back
+        QCOMPARE(d.visibleSize(), QSize(981, 690));                         // and back
     }
     // A window that does not fit the screen is limited by the available area (never bigger than the screen), but never under the minimum.
     void aSmallScreenLimitsTheOpeningSize() {
         if(fontScale() != 1.0) QSKIP("measured at 100 % of the font");
         QScreen* screen = QGuiApplication::primaryScreen();
         const QRect avail = screen->availableGeometry();
-        if(avail.width() >= 812 + 60 || avail.height() >= 544 + 60) QSKIP("run with the small offscreen screen (CTest entry filedialog-smallscreen)");
+        if(avail.width() >= 981 + 60 || avail.height() >= 690 + 60) QSKIP("run with the small offscreen screen (CTest entry filedialog-smallscreen)");
         QTranslator en;
         QVERIFY(en.load(u"pcmanfm-qt_en"_s, QStringLiteral(EXPLORER_QM_DIR)));
         QVERIFY(QCoreApplication::installTranslator(&en));
@@ -667,7 +667,7 @@ private Q_SLOTS:
         const QSize minVis = d.minimumSize() - (d.size() - d.visibleSize());
         QVERIFY2(vis.width() <= std::max(avail.width(), minVis.width()) && vis.height() <= std::max(avail.height(), minVis.height()), qPrintable(u"%1x%2 on %3x%4"_s.arg(vis.width()).arg(vis.height()).arg(avail.width()).arg(avail.height())));
         QVERIFY(vis.width() >= minVis.width() && vis.height() >= minVis.height());
-        QVERIFY(vis.width() < 812 || vis.height() < 544);                   // the screen decided, not the request
+        QVERIFY(vis.width() < 981 || vis.height() < 690);                   // the screen decided, not the request
         QVERIFY(avail.contains(d.visibleFrameGlobal()) || d.visibleFrameGlobal().width() > avail.width() || d.visibleFrameGlobal().height() > avail.height());
     }
     void theMinimumGrowsWithTheFont() {
@@ -679,7 +679,7 @@ private Q_SLOTS:
             const QSize minVis = d->minimumSize() - (d->size() - d->visibleSize());
             QVERIFY2(minVis.width() >= 611 && minVis.height() >= 299, qPrintable(u"%1: %2x%3"_s.arg(m.name).arg(minVis.width()).arg(minVis.height())));
             QVERIFY2(d->visibleSize().width() >= minVis.width() && d->visibleSize().height() >= minVis.height(), qPrintable(m.name));
-            QVERIFY2(d->visibleSize().width() >= 812 && d->visibleSize().height() >= 544, qPrintable(m.name));
+            QVERIFY2(d->visibleSize().width() >= 981 && d->visibleSize().height() >= 690, qPrintable(m.name));
         }
     }
 };

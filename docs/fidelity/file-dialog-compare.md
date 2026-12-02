@@ -16,29 +16,41 @@ Capturas finais completas (não commitadas): `.state/w31-shots/` do worktree.
 
 ## 1. MEDIDO × IMPLEMENTADO (números)
 
-### 1.1 Tamanho padrão +15 % (pedido do usuário, 2026-12-01)
+### 1.1 Tamanho padrão 981x690 (pedido do usuário, 2026-12-01, medido numa captura dele)
 
-O Windows mede **706x473** (mínimo 611x299). O usuário pediu a janela **15 % maior**; o tamanho PADRÃO de abertura (quando não há tamanho lembrado para a chave)
-passou a ser `round(706 x 1,15) x round(473 x 1,15)` = **812x544** em TODOS os modos (Abrir, Salvar, Pasta; `ExplorerFileDialogSize` em `explorerfiledialog.h`, com
-`static_assert`). Regras:
+O Windows mede **706x473** (mínimo 611x299). O usuário pediu primeiro uma janela 15 % maior (812x544) e depois mandou uma captura do diálogo que o portal abriu para o
+Chrome dizendo "é esse o tamanho de tela que quero". O tamanho PADRÃO de abertura (quando não há tamanho lembrado para a chave) passou a ser o dessa captura:
+**981x690** em TODOS os modos, idiomas e temas (Abrir, Salvar, Pasta; `ExplorerFileDialogSize` em `explorerfiledialog.h`, com `static_assert`).
+
+**Como a medida foi tirada** (captura `dashboard_..._image_9a1184.png`, 982x692 px, escuro, perfil visual-preview, ícones Hayden): a imagem NÃO é só a moldura. Ela traz
+3 px de sombra à esquerda (colunas 0..2 em #0C0C0C/#0B0B0B/#0D0D0D) e 2 px embaixo (linhas 690..691 em #0E0E0E), nenhuma em cima (a borda #3D3D3D de 1 px está na linha 0)
+e o recorte cortou a borda direita. A borda esquerda está na coluna 3 e a de baixo na linha 689; a direita fica fora da imagem, mas o arco do canto superior direito
+(colunas 976..981, linhas 0..3) é o espelho exato do canto esquerdo (colunas 3..10), o que a põe na coluna 983. Moldura = colunas 3..983 = **981** de largura,
+linhas 0..689 = **690** de altura (a moldura conta de borda a borda, como os 706x473 do Windows e como `visibleSize()`). A mesma contagem em 982x692 daria 1 px e 2 px de
+sombra a mais: foi descartada porque os pixels de sombra estão na imagem.
+
+Regras:
 
 * **Só a janela cresce.** As demais medidas NÃO escalam: linhas 28 px, cabeçalho 25 px (29 com os 4 px antes da 1ª linha), botões 88x26, rodapé 81/156 px, painel de
-  navegação 154 px (+ o extra dos rótulos longos, `navExtraWidth`), barra de comandos 31 px, e o **mínimo 611x299 continua o medido**.
-* **O extra vai para a lista** (544 -> 650 px de largura): barra de endereço estica (já era `largura - ...`, como o Windows redimensionado), pesquisa mantém 202x34;
+  navegação 154 px (+ o extra dos rótulos longos, `navExtraWidth`), barra de comandos 31 px, e o **mínimo 611x299 continua o medido** (o extra do painel só sobe o mínimo).
+* **A largura de abertura é o total, em qualquer idioma**: o painel de rótulos longos (pt-BR, +20..47 px) toma o espaço da lista, a janela não cresce com ele (antes crescia, porque
+  a base era o 706 medido). Assim o usuário vê o que mandou na captura. Na captura o painel tem ~201 px e uma barra de rolagem: não há prova de que seja o padrão
+  (154 + extra) ou uma largura que ele arrastou, então o padrão do painel NÃO mudou.
+* **O espaço a mais vai para a lista** (544 -> 819 px de largura em inglês): a barra de endereço estica, a pesquisa mantém 202x34;
   Data 144 / Tipo 120 / Tamanho 80 mantêm as larguras medidas e só **Nome** cresce (`ExplorerFdView::fitColumns`: Nome = max(272, viewport - Data - Tipo - Tamanho); no
   Windows redimensionado, round2/H, "Nome é a que cresce"). Na largura medida (ou menos) Nome fica 272 e o Tamanho é alcançado rolando, como no Windows.
-* **"Ocultar pastas"** (Salvar): a janela encolhida é a medida (linha do endereço + rodapé) vezes o mesmo fator, nunca abaixo do mínimo; mostrar as pastas volta ao tamanho de antes.
-* **Tamanho lembrado por chave** (`file-dialog-windows.json`) continua valendo e NÃO é reescrito: quem já redimensionou mantém o seu; o fator vale na primeira abertura
-  de cada chave. O CLI (`explorerqt --file-dialog`, o que os outros aplicativos abrem) não guarda nada: abre sempre em 812x544.
+* **"Ocultar pastas"** (Salvar): a janela encolhida é a medida (linha do endereço + rodapé) vezes o fator da ALTURA de abertura (690/473 = 1,459), nunca abaixo do mínimo;
+  mostrar as pastas volta ao tamanho de antes.
+* **Tamanho lembrado por chave** (`file-dialog-windows.json`) vence o padrão: o padrão vale na primeira abertura de cada chave (§1.2: o CLI também lembra, por aplicativo).
 * **Tela pequena**: o tamanho é limitado pela área disponível (como antes), nunca abaixo do mínimo (CTest `filedialog-smallscreen`, tela de 700x500).
 * O `QFileDialog` do caminho de volta (`EXPLORER_FILE_DIALOG=qt`) e a skin usam o mesmo tamanho.
-* Testes: `tst_fdlook` (`theDialogOpensFifteenPercentBiggerThanTheMeasuredFrame`: en/pt_BR x claro/escuro x Abrir/Salvar/Pasta, em DPR 1/1,5/2;
-  `theExtraRoomGoesToTheNameColumnAndNothingElseScales`; `hidingTheFoldersGives...`; `aSmallScreenLimitsTheOpeningSize`), `tst_filedialog` (tamanho lembrado vence),
-  `tst_dialogskin`, `tests/test_fd_xephyr.py` (janela real). Mutação: fator 1,0 derruba.
+* Testes: `tst_fdlook` (`theDialogOpensAtTheSizeOfTheUsersCapture`: en/pt_BR x claro/escuro x Abrir/Salvar/Pasta, em DPR 1/1,5/2;
+  `theWindowOpensAtTheUsersSizeInEveryLanguage`; `theExtraRoomGoesToTheNameColumnAndNothingElseScales`; `hidingTheFolders...`; `aSmallScreenLimitsTheOpeningSize`),
+  `tst_filedialog` (tamanho lembrado vence; bordas da moldura), `tst_dialogskin`, `tests/test_fd_xephyr.py` (janela real). Mutação: voltar a 812x544 derruba.
 
 | Elemento | MEDIDO (Windows 11) | IMPLEMENTADO (pixels da captura) | |
 |---|---|---|---|
-| Quadro visível | 706x473 | **812x544** (janela X 812x544 em `mask`; com compositor há mais 24 px de sombra por lado): o tamanho PADRÃO de abertura é **15 % maior que o medido do Windows, POR PEDIDO DO USUÁRIO** (§1.1) | maior de propósito |
+| Quadro visível | 706x473 | **981x690** (janela X 981x690 em `mask`; com compositor há mais 24 px de sombra por lado): o tamanho PADRÃO de abertura é o **da captura do usuário, POR PEDIDO DELE** (§1.1) | maior de propósito |
 | Mínimo | 611x299 | 611x299 (`tst_filedialog`: `setMinimumSize`) | igual |
 | Barra de título | 31 px, Mica #F9F1F0 (claro) / #2C1B1A (escuro), ícone 16x16 do dono, só ×, título Segoe UI | 31 px, #F3F3F3 / #202020, ícone 16x16 do app (FD-4), só ×, título Noto Sans | só a cor difere (Mica depende do papel de parede) |
 | Barra de endereço | 341x34 em (138,41); borda 1 px #D9D9D9, cantos retos | 341x34 em (138,41) (linhas 41 e 74, colunas 138 e 478); borda #D9D9D9, cantos retos | igual |

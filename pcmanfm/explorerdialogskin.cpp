@@ -557,7 +557,7 @@ bool Skin::eventFilter(QObject* watched, QEvent* event) {
         if(underlay_) underlay_->update();
         break;
     case QEvent::Show:
-        // M-E: the common dialog's frame (Abrir / Salvar como) is 706 x 473 measured, opened 15 % bigger on request (812 x 544). QFileDialog sizes itself to its own sizeHint AFTER it is polished (in
+        // M-E: the common dialog's frame (Abrir / Salvar como) is 706 x 473 measured on Windows, opened at the size of the user's capture (981 x 690). QFileDialog sizes itself to its own sizeHint AFTER it is polished (in
         // its constructor), so the measured size goes in at the first show.
         if(resizable_ && !sizedOnce_ && isToolkitFileDialog(d)) {   // (the app's own dialog sets its size, minimum and position in ExplorerFileDialog::setVisible)
             sizedOnce_ = true;
