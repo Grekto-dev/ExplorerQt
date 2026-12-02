@@ -49,6 +49,15 @@ QString virtualRootName(const Fm::FilePath& current);
 // What a user may type for one of them (the localised name, any case, spaces around): its URI, "" for anything else.
 QString uriForTypedName(const QString& typed);
 
+// Subir (Alt+Up) out of one of those places. Windows (VM, address-bar-by-folder.md: the UIA name of the button reads `Até "Área de Trabalho"` in
+// Este Computador, Rede, Início, Galeria and Lixeira): the Área de Trabalho. `desktopUpTarget` is the user's desktop folder when `current` IS the root of
+// one of the four places (not a folder inside the Lixeira, not a folder of the file system) and the folder exists locally; invalid otherwise (then
+// Subir keeps what the folder's own parent says). `desktopUpName` is the name of that folder, for the tooltip and the accessible name.
+Fm::FilePath desktopUpTarget(const Fm::FilePath& current);
+QString desktopUpName(const Fm::FilePath& current);
+// The tooltip / accessible name of Subir for the page showing `current`: «Até "<desktop>" (Alt + Seta para Cima)» out of those places, «Uma pasta acima» elsewhere.
+QString upToolTip(const Fm::FilePath& current);
+
 QString kindName(Kind kind);    // "addressbar-home", ...
 QString resourcePath(Kind kind);
 

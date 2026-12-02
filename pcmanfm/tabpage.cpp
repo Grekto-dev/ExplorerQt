@@ -29,6 +29,7 @@
 #include "explorerfolderviews.h"
 #include "explorerproperties.h"
 #include "explorerneterrors.h"
+#include "exploreraddressicon.h"
 #include <libfm-qt6/core/bookmarks.h>
 #include "explorerstyle_nav.h"
 #include <libfm-qt6/filemenu.h>
@@ -1114,12 +1115,17 @@ void TabPage::jumpToHistory(int index) {
 
 bool TabPage::canUp() {
     auto _path = path();
-    return (_path && _path.hasParent());
+    return (_path && _path.hasParent()) || ExplorerAddressIcon::desktopUpTarget(_path).isValid();
 }
 
 void TabPage::up() {
     auto _path = path();
     if(_path) {
+        // Início, Este Computador, Lixeira, Rede: Subir goes to the Área de Trabalho (Windows, the UIA name of the button)
+        if(const auto desktop = ExplorerAddressIcon::desktopUpTarget(_path); desktop.isValid()) {
+            chdir(desktop, true);
+            return;
+        }
         auto parent = _path.parent();
         if(parent) {
             chdir(parent, true);

@@ -7646,6 +7646,10 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>See more</translation>
     </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Up to &quot;%1&quot; (Alt + Up Arrow)</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
