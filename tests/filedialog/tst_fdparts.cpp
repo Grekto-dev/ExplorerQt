@@ -973,6 +973,115 @@ private Q_SLOTS:
         QTest::mouseRelease(w, Qt::LeftButton, Qt::NoModifier, from + QPoint(dx, 0));
         QCoreApplication::processEvents();
     }
+    // ---- the widths of the columns the USER gave (W31-persist): real divider drags through the window; calculated widths are not the user's ----
+    static QPoint columnDividerPoint(ExplorerFdParts& parts, int visual) {   // the right edge of the section, in the coordinates of the top-level widget
+        QHeaderView* h = tree(parts)->header();
+        const int logical = h->logicalIndex(visual);
+        return h->viewport()->mapTo(&parts, QPoint(h->sectionViewportPosition(logical) + h->sectionSize(logical) - 1, 10));
+    }
+    static QList<int> sizes(ExplorerFdParts& parts) {
+        QHeaderView* h = tree(parts)->header();
+        QList<int> l; for(int v = 0; v < 4; ++v) l << h->sectionSize(h->logicalIndex(v));
+        return l;
+    }
+    void aColumnTheUserNeverDraggedStaysAutomaticWhateverTheLayoutDoes() {
+        Fixture fx; fx.mkdir(u"pasta"_s); touch(fx.path(u"a.txt"_s), 10);
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        load(parts, fx.path());
+        QTRY_COMPARE(tree(parts)->model()->rowCount(), 2);
+        QCOMPARE(parts.view()->userColumnWidths(), (QList<int>{0, 0, 0, 0}));
+        const int nameBefore = sizes(parts).at(0);
+        parts.resize(900, 400);                       // the layout moves the Nome column (calculated), not the user
+        QTRY_VERIFY(sizes(parts).at(0) > nameBefore);
+        QTest::qWait(500);
+        QCOMPARE(parts.view()->userColumnWidths(), (QList<int>{0, 0, 0, 0}));
+        QSignalSpy spy(parts.view(), &ExplorerFdView::userColumnsChanged);
+        QTest::qWait(600);
+        QCOMPARE(spy.count(), 0);                     // nothing to remember
+    }
+    void aDraggedDividerIsTheUsersWidthAndSurvivesFolderModeAndResize() {
+        if(qgetenv("FDPARTS_MUTATE") == "autoonly") QSKIP("mutation switch");
+        Fixture fx; fx.mkdir(u"pasta"_s); touch(fx.path(u"a.txt"_s), 10);
+        Fixture other; other.mkdir(u"x"_s);
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        if(parts.devicePixelRatioF() != 1.0) QSKIP("real mouse events are asserted at DPR 1 only");
+        parts.resize(900, 400);
+        load(parts, fx.path());
+        QTRY_COMPARE(tree(parts)->model()->rowCount(), 2);
+        QTest::qWait(150);
+        const QList<int> before = sizes(parts);
+        QSignalSpy spy(parts.view(), &ExplorerFdView::userColumnsChanged);
+        mouseDrag(&parts, columnDividerPoint(parts, 1), +30);     // Data
+        const QList<int> after = sizes(parts);
+        QVERIFY2(qAbs(after.at(1) - (before.at(1) + 30)) <= 2, qPrintable(u"Data %1 -> %2"_s.arg(before.at(1)).arg(after.at(1))));
+        const QList<int> user = parts.view()->userColumnWidths();
+        QCOMPARE(user.at(0), 0); QCOMPARE(user.at(2), 0); QCOMPARE(user.at(3), 0);   // only the column the user touched
+        QCOMPARE(user.at(1), after.at(1));
+        QTRY_COMPARE_WITH_TIMEOUT(spy.count(), 1, 2000);           // announced once, after the debounce
+        // survives a new folder, a new window width and a round trip through another mode
+        load(parts, other.path());
+        QTRY_COMPARE(tree(parts)->model()->rowCount(), 1);
+        parts.resize(1000, 400);
+        QTest::qWait(300);
+        QCOMPARE(sizes(parts).at(1), user.at(1));
+        QCOMPARE(parts.view()->userColumnWidths(), user);
+        // Nome (not touched) took the extra room of the wider window
+        QVERIFY(sizes(parts).at(0) >= before.at(0));
+        // the Nome divider: also a user width, absolute
+        mouseDrag(&parts, columnDividerPoint(parts, 0), -40);
+        QCOMPARE(parts.view()->userColumnWidths().at(0), sizes(parts).at(0));
+        const int nome = sizes(parts).at(0);
+        parts.resize(1100, 400);
+        QTest::qWait(300);
+        QCOMPARE(sizes(parts).at(0), nome);                       // no longer follows the window
+        QCOMPARE(sizes(parts).at(1), user.at(1));
+    }
+    void aDoubleClickOnTheDividerThatFitsTheContentIsTheUsersToo() {
+        Fixture fx; touch(fx.path(u"a-quite-long-file-name-that-is-wider-than-the-column-by-far-surely-yes-1234567890.txt"_s), 10);
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        if(parts.devicePixelRatioF() != 1.0) QSKIP("real mouse events are asserted at DPR 1 only");
+        parts.resize(900, 400);
+        load(parts, fx.path());
+        QTRY_COMPARE(tree(parts)->model()->rowCount(), 1);
+        QTest::qWait(150);
+        const int before = sizes(parts).at(0);
+        QWindow* w = parts.windowHandle();
+        QVERIFY(w);
+        const QPoint at = columnDividerPoint(parts, 0);
+        QTest::mouseMove(w, at);
+        QTest::mouseDClick(w, Qt::LeftButton, Qt::NoModifier, at);
+        QCoreApplication::processEvents();
+        const QList<int> user = parts.view()->userColumnWidths();
+        QVERIFY2(sizes(parts).at(0) != before, "the double click changed nothing");
+        QVERIFY2(user.at(0) > 0 && user.at(0) == sizes(parts).at(0), qPrintable(u"user %1 vs %2"_s.arg(user.at(0)).arg(sizes(parts).at(0))));
+    }
+    void restoringWidthsAppliesTheValidOnesAndIgnoresTheRest() {
+        Fixture fx; touch(fx.path(u"a.txt"_s), 10);
+        ExplorerFdParts parts;
+        showAndActivate(parts);
+        load(parts, fx.path());
+        QTRY_COMPARE(tree(parts)->model()->rowCount(), 1);
+        parts.view()->setUserColumnWidths({300, 0, 5, 99999});     // 5 and 99999 are not widths anybody dragged to: automatic
+        QCOMPARE(parts.view()->userColumnWidths(), (QList<int>{300, 0, 0, 0}));
+        QTest::qWait(100);
+        QCOMPARE(sizes(parts).at(0), 300);
+        QCOMPARE(sizes(parts).at(2), 120);
+        parts.view()->setUserColumnWidths({});                     // empty: all automatic again
+        QCOMPARE(parts.view()->userColumnWidths(), (QList<int>{0, 0, 0, 0}));
+        QTest::qWait(100);
+        QVERIFY(sizes(parts).at(0) != 300);
+        parts.view()->setUserColumnWidths({0, 200, 0, 0});          // before any folder loads in a fresh view works as well
+        ExplorerFdParts fresh;
+        fresh.view()->setUserColumnWidths({0, 200, 0, 0});
+        showAndActivate(fresh);
+        load(fresh, fx.path());
+        QTRY_COMPARE(tree(fresh)->model()->rowCount(), 1);
+        QTest::qWait(150);
+        QCOMPARE(sizes(fresh).at(1), 200);
+    }
     void draggingTheDividerResizesTheNavigationPane() {
         ExplorerFdParts parts;
         showAndActivate(parts);

@@ -644,6 +644,95 @@ private Q_SLOTS:
             dlg.reject();
         }
     }
+    // W31-persist: the widths of the columns the user dragged come back with the pane and the window under the same key, and only under it.
+    // Real presses / moves / releases through the platform window; "closing and reopening" = a new dialog object; the JSON is read back and holds no path / name.
+    void theColumnsAndThePaneTheUserDraggedComeBackUnderTheSameKeyOnly() {
+        QDir(home_.path()).mkpath(u"persist"_s);
+        const QString folder = home_.path() + u"/persist"_s, secret = u"segredo-do-usuario.txt"_s;
+        { QFile f(folder + u"/"_s + secret); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
+        const QString key = u"com.example.PersistApp"_s;
+        const auto drag = [](ExplorerFileDialog& dlg, QPoint from, int dx) {
+            QWindow* win = dlg.windowHandle();
+            QVERIFY(win);
+            QTest::mousePress(win, Qt::LeftButton, Qt::NoModifier, from);
+            for(int i = 1; i <= 8; ++i) { QTest::mouseMove(win, from + QPoint(dx * i / 8, 0)); QCoreApplication::processEvents(); }
+            QTest::mouseRelease(win, Qt::LeftButton, Qt::NoModifier, from + QPoint(dx, 0));
+            QCoreApplication::processEvents();
+        };
+        const auto cols = [](ExplorerFileDialog& dlg) {
+            auto* t = qobject_cast<QTreeView*>(dlg.parts()->view()->childView());
+            QList<int> l; for(int v = 0; v < 4; ++v) l << t->header()->sectionSize(t->header()->logicalIndex(v));
+            return l;
+        };
+        const auto open = [&](ExplorerFileDialog& dlg, const QString& k) {
+            dlg.setRememberKey(k);
+            dlg.setDirectory(folder);
+            dlg.selectFile(secret);
+            QVERIFY(showAndWait(&dlg));
+            QTRY_COMPARE_WITH_TIMEOUT(qobject_cast<QTreeView*>(dlg.parts()->view()->childView())->model()->rowCount(), 1, 5000);
+            QTest::qWait(300);
+        };
+        QList<int> chosenCols, defaultCols;
+        int chosenNav = 0, defaultNav = 0;
+        QSize chosenSize;
+        {
+            ExplorerFileDialog dlg;
+            open(dlg, key);
+            if(dlg.devicePixelRatioF() != 1.0) QSKIP("real mouse events are asserted at DPR 1 only");
+            defaultCols = cols(dlg); defaultNav = dlg.parts()->navPane()->width();
+            QCOMPARE(dlg.parts()->view()->userColumnWidths(), (QList<int>{0, 0, 0, 0}));
+            auto* t = qobject_cast<QTreeView*>(dlg.parts()->view()->childView());
+            QHeaderView* h = t->header();
+            const auto divider = [&](int visual) {   // right edge of a column, in the dialog's coordinates
+                const int logical = h->logicalIndex(visual);
+                return h->viewport()->mapTo(&dlg, QPoint(h->sectionViewportPosition(logical) + h->sectionSize(logical) - 1, 10));
+            };
+            drag(dlg, divider(1), +35);    // Data
+            drag(dlg, divider(0), -60);    // Nome
+            QWidget* nav = dlg.parts()->navPane();
+            drag(dlg, dlg.parts()->mapTo(&dlg, QPoint(nav->geometry().right() + 3, nav->geometry().center().y())), +45);
+            chosenCols = cols(dlg); chosenNav = dlg.parts()->navPane()->width(); chosenSize = dlg.visibleSize();
+            QVERIFY(qAbs(chosenCols.at(1) - (defaultCols.at(1) + 35)) <= 2);
+            QVERIFY(chosenCols.at(0) < defaultCols.at(0) - 40);
+            QVERIFY(qAbs(chosenNav - (defaultNav + 45)) <= 2);
+            QTest::qWait(600);   // the debounce of the column change
+            dlg.reject();        // Cancel remembers too
+        }
+        // what was written: numbers + the key; no folder, no file name
+        const QByteArray json = [&] { QFile f(storage_.path() + u"/file-dialog-windows.json"_s); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); }();
+        QVERIFY(json.contains(key.toUtf8()));
+        QVERIFY(json.contains("\"cols\""));
+        QVERIFY(!json.contains(secret.toUtf8()) && !json.contains("persist") && !json.contains(home_.path().toUtf8()) && !json.contains("segredo"));
+        {
+            ExplorerFileDialog dlg;   // the same key: the same widths
+            open(dlg, key);
+            QCOMPARE(dlg.visibleSize(), chosenSize);
+            QCOMPARE(dlg.parts()->navPane()->width(), chosenNav);
+            QCOMPARE(dlg.parts()->view()->userColumnWidths().at(0), chosenCols.at(0));
+            QCOMPARE(dlg.parts()->view()->userColumnWidths().at(1), chosenCols.at(1));
+            QCOMPARE(dlg.parts()->view()->userColumnWidths().at(2), 0);
+            const QList<int> back = cols(dlg);
+            QCOMPARE(back.at(0), chosenCols.at(0));
+            QCOMPARE(back.at(1), chosenCols.at(1));
+            QCOMPARE(back.at(2), chosenCols.at(2));   // the untouched ones kept their measured width
+            QCOMPARE(back.at(3), chosenCols.at(3));
+            dlg.reject();
+        }
+        {
+            ExplorerFileDialog dlg;   // another key and no key: the defaults
+            open(dlg, u"com.example.OtherApp"_s);
+            QCOMPARE(cols(dlg), defaultCols);
+            QCOMPARE(dlg.parts()->navPane()->width(), defaultNav);
+            QCOMPARE(dlg.visibleSize(), QSize(981, 690));
+            dlg.reject();
+        }
+        {
+            ExplorerFileDialog dlg;
+            open(dlg, QString());
+            QCOMPARE(cols(dlg), defaultCols);
+            dlg.reject();
+        }
+    }
     void anInvalidKeyOrNoStorageRemembersNothing() {
         const QStringList before = treeOf(storage_.path());
         const QStringList keys{u"../x"_s, u"a/b"_s, u"x y"_s, QString(81, u'k'), u"ç"_s, u"a\nb"_s};
