@@ -60,6 +60,8 @@
 #include <QShortcut>
 #include <QStyleOptionViewItem>
 #include <QTimer>
+#include <algorithm>
+#include <iterator>
 #include <QToolButton>
 #include <QToolTip>
 #include <QTreeView>
@@ -315,6 +317,9 @@ public:
     bool multi = false;
     QPointer<QAbstractItemView> filtered;   // the child the filters are installed on
     int dateW = 0, typeW = 0, sizeW = 0;    // the other columns' widths (measured, or the text's when wider); 0 = not dressed yet
+    int user[4] = {0, 0, 0, 0};             // what the user gave each column (0 = automatic): wins over the calculated width
+    QList<int> applied;                     // what fitColumns last asked for (to tell a drag from our own layout)
+    QTimer changedTimer;                    // debounce of userColumnsChanged
 };
 
 ExplorerFdView::ExplorerFdView(QWidget* parent): Fm::FolderView(Fm::FolderView::DetailedListMode, parent), d(new Private) {
@@ -325,6 +330,25 @@ ExplorerFdView::ExplorerFdView(QWidget* parent): Fm::FolderView(Fm::FolderView::
     setIconSize(Fm::FolderView::IconMode, QSize(48, 48));
     setIconSize(Fm::FolderView::ThumbnailMode, QSize(48, 48));
     setHiddenColumns({int(Fm::FolderModel::ColumnFileCrTime), int(Fm::FolderModel::ColumnFileDTime), int(Fm::FolderModel::ColumnFileOwner), int(Fm::FolderModel::ColumnFileGroup)});
+    d->changedTimer.setSingleShot(true);
+    d->changedTimer.setInterval(400);
+    connect(&d->changedTimer, &QTimer::timeout, this, [this] { Q_EMIT userColumnsChanged(); });
+    // libfm reports a divider the USER moved (a drag, or a double click that fits the content) and never its own layout; it keeps the new widths in its list
+    connect(this, &Fm::FolderView::columnResizedByUser, this, [this] {
+        const QList<int> now = getCustomColumnWidths();   // by visual column
+        bool changed = false;
+        if(now.isEmpty()) {   // "Auto-resize columns" of the header menu: everything automatic again
+            for(int& w : d->user) { if(w != 0) changed = true; w = 0; }
+        }
+        else {
+            for(int i = 0; i < 4 && i < now.size(); ++i) {
+                if(now.at(i) <= 0 || (i < d->applied.size() && now.at(i) == d->applied.at(i))) continue;   // not a change we did not make
+                const int w = std::clamp(now.at(i), kMinUserColumn, kMaxUserColumn);
+                if(d->user[i] != w) { d->user[i] = w; changed = true; }
+            }
+        }
+        if(changed) { d->applied = now.mid(0, 4); d->changedTimer.start(); }
+    });
     dress();
 }
 
@@ -424,11 +448,25 @@ void ExplorerFdView::dress() {
 
 // Windows, resized (round2/H): the columns already measured keep their widths and Nome is the one that grows. At the measured width (and under it)
 // nothing changes: Nome is 272 and the Size column is reached by scrolling, as on Windows.
+// A width the user gave a column wins over the calculated one (and the calculated Nome shrinks / grows with the others), so a resize of the window, a new
+// folder or a new mode never undoes a drag.
 void ExplorerFdView::fitColumns() {
     auto* tree = qobject_cast<QTreeView*>(childView());
     if(!tree || d->dateW <= 0) return;
-    const int name = std::max(int(kColName), tree->viewport()->width() - d->dateW - d->typeW - d->sizeW);
-    setCustomColumnWidths({name, d->dateW, d->typeW, d->sizeW, 0, 0, 0, 0});
+    const int date = d->user[1] > 0 ? d->user[1] : d->dateW, type = d->user[2] > 0 ? d->user[2] : d->typeW, size = d->user[3] > 0 ? d->user[3] : d->sizeW;
+    const int name = d->user[0] > 0 ? d->user[0] : std::max(int(kColName), tree->viewport()->width() - date - type - size);
+    d->applied = {name, date, type, size};
+    setCustomColumnWidths({name, date, type, size, 0, 0, 0, 0});
+}
+
+QList<int> ExplorerFdView::userColumnWidths() const { return QList<int>(std::begin(d->user), std::end(d->user)); }
+
+void ExplorerFdView::setUserColumnWidths(const QList<int>& widths) {
+    for(int i = 0; i < 4; ++i) {
+        const int w = widths.value(i);
+        d->user[i] = (w >= kMinUserColumn && w <= kMaxUserColumn) ? w : 0;
+    }
+    fitColumns();
 }
 
 // uniformRowHeights caches -1 when the first layout ran before the header had its sections: heal it (no hover plate / no rect otherwise).

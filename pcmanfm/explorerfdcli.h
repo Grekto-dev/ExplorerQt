@@ -4,10 +4,12 @@
 // `explorerqt --file-dialog open|open-multiple|save|folder [options]`: the CLI of the common file dialog (docs/fidelity/file-dialog-design.md 4.1).
 //
 //   --title T  --dir D  --name N  --filter "Text (*.txt *.md);;All (*)"  --selected-filter F  --default-suffix txt
-//   --no-confirm-overwrite  --hide-filter-details  --accept-label L  --parent-xid N  --print0 | --json
+//   --no-confirm-overwrite  --hide-filter-details  --accept-label L  --parent-xid N  --remember-key K  --print0 | --json
 //
 // Output: one path per line (--print0: NUL separated; --json: {"accepted":true,"files":[...],"filter":"..."}).
-// Exit code: 0 = accepted, 1 = cancelled, 2 = usage error. No side effects: no main window, no history, no primary-instance lookup.
+// Exit code: 0 = accepted, 1 = cancelled, 2 = usage error. No side effects: no main window, no history, no primary-instance lookup. The ONE thing it may
+// write is the window memory of `--remember-key K` (size, position, pane and column widths under that key: ExplorerFdMemory) into the folder of the
+// profile (`--profile NAME`, default `default`), and only when that folder already exists and is safe; without the option nothing is written at all.
 //
 // L0 SCAFFOLD (batch FD-5 fills explorerfdcli.cpp): runFileDialogCli() only reports "not implemented" and returns UsageError.
 //
@@ -34,6 +36,7 @@ enum class OutputFormat { Lines, Print0, Json };
 struct Request {
     Mode mode = Mode::Open;
     QString title, dir, name, filter, selectedFilter, defaultSuffix, acceptLabel;
+    QString rememberKey;   // --remember-key: the key of the window memory (empty = nothing is remembered)
     bool noConfirmOverwrite = false;
     bool hideFilterDetails = false;
     qulonglong parentXid = 0;
@@ -61,7 +64,8 @@ QByteArray formatResult(const Request& request, bool accepted, const QStringList
 // and filter 16384 bytes, an option twice, an unknown option, a value-less option at the end, a bare `--` or any positional word after the mode.
 // Both `--opt value` and `--opt=value` are accepted; the value of `--opt value` is ALWAYS the next argument, even when it starts with `-`.
 // Extra: `--multiple` (= open-multiple, only with open); `--help` prints usageText() and exits 0.
-// The dialog does not write anything (no profile, no history, no recent files, no D-Bus).
+// The dialog writes nothing (no history, no recent files, no D-Bus) except the window memory of --remember-key (see above). --remember-key: letters, digits and
+// "-_.{}:", 1..80 characters, not starting with '-' or '.'.
 struct Outcome {
     bool accepted = false;
     QStringList files;

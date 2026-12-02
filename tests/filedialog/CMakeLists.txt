@@ -18,6 +18,13 @@ endfunction()
 
 fd_add_test(tst_fdcore fd-core)
 fd_add_test(tst_fdcli fd-cli)   # FD-5: argv parsing / formats / exit codes of `--file-dialog` (the real process: tests/test_cli.py)
+fd_add_test(tst_fdmemory fd-memory)   # W31-persist: the window memory file (validation, merge, locking, links, permissions)
+# the mutations (WILL_FAIL): no lock / the whole file rewritten with only our key must break the slots above
+foreach(_m nolock wholefile)
+    add_test(NAME fd-memory-mutation-${_m} COMMAND tst_fdmemory)
+    set_tests_properties(fd-memory-mutation-${_m} PROPERTIES WILL_FAIL TRUE TIMEOUT 120
+        ENVIRONMENT "${_fd_env};QT_QPA_PLATFORM=offscreen;FDMEM_MUTATE=${_m}")
+endforeach()
 fd_add_test(tst_filedialog filedialog-api)
 target_compile_definitions(tst_filedialog PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")   # FD-10: the measured geometry is the English dialog
 # FD-2a: the same binary at DPR 2 (QT_SCALE_FACTOR; the 3840x2160 device screen of the textfit offscreen config is 1920x1080 logical)

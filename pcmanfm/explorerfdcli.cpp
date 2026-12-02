@@ -11,10 +11,13 @@
 #include "explorerbreadcrumb.h"
 #include "explorerdialogskin.h"
 #include "explorerfdcore.h"
+#include "explorerfdmemory.h"
+#include "explorerfdparts.h"
 #include "explorerfiledialog.h"
 #include "explorericons.h"
 #include "explorericontheme.h"
 #include "explorerwindowsicons.h"
+#include "settings.h"
 #include "explorerlanguage.h"
 #include "explorermessagebox.h"
 #include "explorersafetext.h"
@@ -32,7 +35,10 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QGuiApplication>
+#include <QHeaderView>
 #include <QLocale>
+#include <QMouseEvent>
+#include <QTreeView>
 #include <QTimer>
 #include <QTranslator>
 #include <QWindow>
@@ -60,7 +66,7 @@ struct Option {
 };
 const Option kOptions[] = {
     {"--title", true},         {"--dir", true},          {"--name", true},        {"--filter", true},    {"--selected-filter", true},
-    {"--default-suffix", true}, {"--accept-label", true}, {"--parent-xid", true}, {"--no-confirm-overwrite", false},
+    {"--default-suffix", true}, {"--accept-label", true}, {"--parent-xid", true}, {"--remember-key", true}, {"--no-confirm-overwrite", false},
     {"--hide-filter-details", false}, {"--print0", false}, {"--json", false},     {"--multiple", false}, {"--help", false},
 };
 
@@ -125,13 +131,15 @@ QString usageText() {
         "  --hide-filter-details   show \"Text\" instead of \"Text (*.txt *.md)\"\n"
         "  --accept-label L        text of the accept button\n"
         "  --parent-xid N          X11 window the dialog is transient for (decimal or 0x...)\n"
+        "  --remember-key K        remember the window size, the pane and the column widths under K (letters, digits, -_.{}:)\n"
         "  --multiple              several files (same as the mode open-multiple)\n"
         "  --print0                one path per NUL instead of per line\n"
         "  --json                  {\"accepted\":true,\"files\":[...],\"filter\":\"...\"}\n"
         "  --help                  this text\n"
         "\n"
         "Options also take the form --opt=value. Output: one path per line (--print0, --json: see above).\n"
-        "Exit code: 0 chosen, 1 cancelled, 2 usage error. Nothing is written (no profile, history or recent files).\n");
+        "Exit code: 0 chosen, 1 cancelled, 2 usage error. Nothing is written (no history or recent files); only with --remember-key the\n"
+        "window memory (no folders, no file names) goes to file-dialog-windows.json of the profile, when that profile folder exists.\n");
 }
 
 Parsed parseArguments(const QStringList& args) {
@@ -267,6 +275,12 @@ Parsed parseArguments(const QStringList& args) {
             }
             rq.parentXid = xid;
         }
+        else if(name == QLatin1String("--remember-key")) {
+            if(!ExplorerFdMemory::validCliKey(value)) {
+                return fail(QStringLiteral("--remember-key must be 1..%1 letters, digits or -_.{}: and not start with '-' or '.'").arg(ExplorerFdMemory::kMaxKey));
+            }
+            rq.rememberKey = value;
+        }
         else if(name == QLatin1String("--no-confirm-overwrite")) {
             rq.noConfirmOverwrite = true;
         }
@@ -367,12 +381,14 @@ void setDialogRunnerForTesting(DialogRunner runner) { runnerHook() = std::move(r
 namespace {
 
 // The environment of the core, filled by the process (no Application here): section 3.2 of the design.
-void installFdEnvironment() {
+// `memoryDir`: where the window memory of --remember-key goes (the profile's folder; empty = nothing is remembered).
+void installFdEnvironment(const QString& memoryDir = QString()) {
     ExplorerFd::Environment env;
     env.homeDir = QDir::homePath();
+    env.storageDir = memoryDir;
     env.safeText = [](const QString& s) { return PCManFM::explorerSafeText(s); };
     env.isRemoteMount = [](const QString& path) { return PCManFM::CrumbIO::isRemoteMountCached(QFile::encodeName(path)); };
-    env.rememberLastFolderPerCaller = false;   // decision 3 of section 9; nothing is stored by the CLI (storageDir stays empty)
+    env.rememberLastFolderPerCaller = false;   // decision 3 of section 9: the last folder is never remembered (the memory holds geometry only)
     ExplorerFd::setEnvironment(env);
 }
 
@@ -397,6 +413,7 @@ Outcome runRealDialog(const Request& rq) {
         dlg.setOption(QFileDialog::ShowDirsOnly, true);
         break;
     }
+    dlg.setRememberKey(rq.rememberKey);   // empty = nothing is remembered; the storage folder is only set when a key came
     dlg.setOption(QFileDialog::DontConfirmOverwrite, rq.noConfirmOverwrite);
     dlg.setOption(QFileDialog::HideNameFilterDetails, rq.hideFilterDetails);
     if(!rq.dir.isEmpty()) {
@@ -425,6 +442,60 @@ Outcome runRealDialog(const Request& rq) {
     }
     Outcome o;
 #ifdef EXPLORER_TEST_HOOKS
+    // Test builds only: EXPLORERQT_FD_TEST_DRAGS={"cols":[dx0,dx1,dx2,dx3],"nav":dx,"report":"<file.json>","wait_ms":N} shows the REAL dialog, writes what it
+    // opened with (size, pane, the four column widths, the widths the user gave) to the report, drags the column dividers / the pane divider by the given
+    // dx (real press / move / release events sent to the header and to the divider's catch area), reports again, and closes it like a Cancel (which remembers).
+    if(const QByteArray drags = qgetenv("EXPLORERQT_FD_TEST_DRAGS"); !drags.isEmpty()) {
+        const QJsonObject cfg = QJsonDocument::fromJson(drags).object();
+        dlg.show();
+        const auto pause = [](int ms) { QEventLoop w; QTimer::singleShot(ms, &w, &QEventLoop::quit); w.exec(); };
+        pause(cfg.value(QStringLiteral("wait_ms")).toInt(1500));
+        auto* tree = qobject_cast<QTreeView*>(dlg.parts()->view()->childView());
+        const auto snapshot = [&] {
+            QJsonObject o;
+            o.insert(QStringLiteral("w"), dlg.visibleSize().width());
+            o.insert(QStringLiteral("h"), dlg.visibleSize().height());
+            o.insert(QStringLiteral("nav"), dlg.parts()->navPane()->width());
+            QJsonArray cols, user;
+            if(tree) for(int v = 0; v < 4; ++v) cols.append(tree->header()->sectionSize(tree->header()->logicalIndex(v)));
+            for(const int w : dlg.parts()->view()->userColumnWidths()) user.append(w);
+            o.insert(QStringLiteral("cols"), cols);
+            o.insert(QStringLiteral("user"), user);
+            return o;
+        };
+        const auto drag = [&](QWidget* w, QPoint from, int dx) {
+            const auto send = [&](QEvent::Type t, QPoint at, Qt::MouseButtons buttons) {
+                QMouseEvent ev(t, QPointF(at), QPointF(w->mapToGlobal(at)), t == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton, buttons, Qt::NoModifier);
+                QCoreApplication::sendEvent(w, &ev);
+            };
+            send(QEvent::MouseButtonPress, from, Qt::LeftButton);
+            for(int i = 1; i <= 6; ++i) { send(QEvent::MouseMove, from + QPoint(dx * i / 6, 0), Qt::LeftButton); QCoreApplication::processEvents(); }
+            send(QEvent::MouseButtonRelease, from + QPoint(dx, 0), Qt::NoButton);
+            QCoreApplication::processEvents();
+        };
+        QJsonObject report;
+        report.insert(QStringLiteral("opened"), snapshot());
+        const QJsonArray cols = cfg.value(QStringLiteral("cols")).toArray();
+        for(int v = 0; tree && v < cols.size() && v < 4; ++v) {
+            const int dx = cols.at(v).toInt();
+            if(dx == 0) continue;
+            QHeaderView* h = tree->header();
+            const int logical = h->logicalIndex(v);
+            drag(h->viewport(), QPoint(h->sectionViewportPosition(logical) + h->sectionSize(logical) - 1, h->height() / 2), dx);
+        }
+        if(const int dx = cfg.value(QStringLiteral("nav")).toInt()) {
+            QWidget* grip = dlg.parts()->navGrip();
+            drag(grip, QPoint(grip->width() / 2, grip->height() / 2), dx);
+        }
+        pause(700);   // the debounce of the column change fires and the window settles
+        report.insert(QStringLiteral("final"), snapshot());
+        if(const QString path = cfg.value(QStringLiteral("report")).toString(); !path.isEmpty()) {
+            QFile f(path);
+            if(f.open(QIODevice::WriteOnly | QIODevice::Truncate)) f.write(QJsonDocument(report).toJson(QJsonDocument::Compact));
+        }
+        dlg.reject();   // a Cancel remembers too
+        return o;
+    }
     // Test builds only: EXPLORERQT_FD_TEST_GRAB=<file.png> shows the REAL dialog, waits EXPLORERQT_FD_TEST_GRAB_MS (default 1500) for the lists to fill,
     // writes a picture of it plus <file.png>.json (icon theme state in this process) and exits as if cancelled: the icon tests look at the pixels.
     if(const QByteArray grab = qgetenv("EXPLORERQT_FD_TEST_GRAB"); !grab.isEmpty()) {
@@ -657,7 +728,9 @@ int runFileDialogCli(int& argc, char** argv) {
         const bool windowsIcons = PCManFM::ExplorerIconTheme::applyForDialog(profileArgs, &iconWhy);
         Q_UNUSED(windowsIcons);
     }
-    installFdEnvironment();
+    // The window memory of --remember-key lives in the folder of the profile the dialog already reads (`--profile NAME`, default `default`). The path is only
+    // NAMED here: nothing is created (ExplorerFdMemory writes only into a folder that exists and is safe).
+    installFdEnvironment(p.request.rememberKey.isEmpty() ? QString() : PCManFM::Settings::profileDir(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs), false));
     // The parts of the dialog (Fm::FolderView / PathBar / places) need libfm-qt initialised in THIS process (the main window gets it from
     // PCManFM::Application): its icon theme, MIME data, translator and the GIO glue. Created only when a real window will be shown.
     std::unique_ptr<Fm::LibFmQt> libFmQt;

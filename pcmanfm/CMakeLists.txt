@@ -68,6 +68,8 @@ set(pcmanfm_CORE_SRCS
     explorerconflictdialog.cpp
     explorerfdcore.cpp
     explorerfdcore.h
+    explorerfdmemory.cpp
+    explorerfdmemory.h
     explorerfiledialog.cpp
     explorerfiledialog.h
     explorerfdparts.cpp

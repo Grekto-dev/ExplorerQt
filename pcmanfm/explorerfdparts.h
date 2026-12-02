@@ -39,6 +39,12 @@ public:
 
     void useModel(Fm::ProxyFolderModel* model);   // setModel + the Windows column order kept across the model resets
     void setMultiSelection(bool on);   // ExtendedSelection (ExistingFiles) / SingleSelection (default)
+    // The widths the USER gave the columns (dragged a divider or double-clicked it to fit the content), one per visible column (Nome, Data, Tipo, Tamanho);
+    // 0 = automatic (never changed by the user: it follows the window and the language, and is never remembered). setUserColumnWidths restores remembered
+    // ones: a value outside kMinUserColumn..kMaxUserColumn is "automatic"; it applies at once and survives every new folder, mode and resize.
+    static constexpr int kMinUserColumn = 40, kMaxUserColumn = 4000;
+    QList<int> userColumnWidths() const;
+    void setUserColumnWidths(const QList<int>& widths);
     // Switches the mode and re-dresses the (new) child view: style, theme, no drag, uniform rows, the measured columns.
     void setMode(Fm::FolderView::ViewMode mode);
     // Plates of the row (fill + 1 px border; an invalid colour = none) for the current theme; tests compare pixels with them.
@@ -51,6 +57,7 @@ public:
     enum class Key { Back, Forward, Up, Rename, Delete, Refresh };
 
 Q_SIGNALS:
+    void userColumnsChanged();                              // the user changed a column width (debounced: once ~400 ms after the last change)
     void itemActivated(const QString& path, bool isDir);   // double click / Enter: the view itself opens nothing
     void keyCommand(ExplorerFdView::Key key);               // Alt+Left / Alt+Right / Alt+Up|Backspace / F2 / Delete / F5 in the list
 
