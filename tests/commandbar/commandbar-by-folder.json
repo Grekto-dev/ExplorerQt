@@ -1,0 +1,6807 @@
+{
+ "capturas": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "imagem": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Definir como fundo de tela",
+    "icone": "imagem com montanha (SetAsBackground)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 194
+   },
+   {
+    "texto": "Girar para a esquerda",
+    "icone": "seta curva anti-horária (RotateLeft)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 165
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Definir como fundo de tela",
+    "icone": "imagem com montanha (SetAsBackground)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 194
+   },
+   {
+    "texto": "Girar para a esquerda",
+    "icone": "seta curva anti-horária (RotateLeft)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 165
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "comum": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "arquivo": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "pasta": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "misto": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "imagem": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Definir como fundo de tela",
+    "icone": "imagem com montanha (SetAsBackground)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 194
+   },
+   {
+    "texto": "Girar para a esquerda",
+    "icone": "seta curva anti-horária (RotateLeft)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 165
+   },
+   {
+    "texto": "Girar para a direita",
+    "icone": "seta curva horária (RotateRight)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 149
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "zip": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Extrair tudo",
+    "icone": "pasta zip com seta (ExtractAll)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 111
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "exe": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "atalho": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "mp3": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "mp4": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "desktop": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "arquivo": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "pasta": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "misto": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "imagem": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Definir como fundo de tela",
+    "icone": "imagem com montanha (SetAsBackground)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 194
+   },
+   {
+    "texto": "Girar para a esquerda",
+    "icone": "seta curva anti-horária (RotateLeft)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 165
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "atalho": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "documentos": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "arquivo": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "pasta": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "misto": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "imagem": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Definir como fundo de tela",
+    "icone": "imagem com montanha (SetAsBackground)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 194
+   },
+   {
+    "texto": "Girar para a esquerda",
+    "icone": "seta curva anti-horária (RotateLeft)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 165
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "downloads": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "arquivo": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "pasta": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "misto": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "imagem": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Definir como fundo de tela",
+    "icone": "imagem com montanha (SetAsBackground)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 194
+   },
+   {
+    "texto": "Girar para a esquerda",
+    "icone": "seta curva anti-horária (RotateLeft)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 165
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "zip": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Extrair tudo",
+    "icone": "pasta zip com seta (ExtractAll)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 111
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "exe": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "este-computador": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "unidade-C": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "unidade-CD": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "unidade-rede": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varias-unidades": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "galeria": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Coleção",
+    "icone": "retângulos (Collection)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 105
+   },
+   {
+    "texto": "Adicionar fotos do telefone",
+    "icone": "celular com + (AddPhone)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 197
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "imagem": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Coleção",
+    "icone": "retângulos (Collection)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 105,
+    "separador_depois": true
+   },
+   {
+    "texto": "Definir como fundo de tela",
+    "icone": "imagem com montanha (SetAsBackground)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 194
+   },
+   {
+    "texto": "Girar para a esquerda",
+    "icone": "seta curva anti-horária (RotateLeft)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 165
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Coleção",
+    "icone": "retângulos (Collection)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 105,
+    "separador_depois": true
+   },
+   {
+    "texto": "Definir como fundo de tela",
+    "icone": "imagem com montanha (SetAsBackground)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 194
+   },
+   {
+    "texto": "Girar para a esquerda",
+    "icone": "seta curva anti-horária (RotateLeft)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 165
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "imagens": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "arquivo": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "pasta": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "misto": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "imagem": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Definir como fundo de tela",
+    "icone": "imagem com montanha (SetAsBackground)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 194
+   },
+   {
+    "texto": "Girar para a esquerda",
+    "icone": "seta curva anti-horária (RotateLeft)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 165
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "inicio": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Filtro",
+    "icone": "funil (Filter)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 89
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "pasta": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Filtro",
+    "icone": "funil (Filter)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 89
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Filtro",
+    "icone": "funil (Filter)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 89
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "arquivo": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Filtro",
+    "icone": "funil (Filter)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 89
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "lixeira-cheia": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Esvaziar Lixeira",
+    "icone": "lixeira (RecycleBinEmpty)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 129
+   },
+   {
+    "texto": "Restaurar todos os itens",
+    "icone": "seta de desfazer sobre papel (RecycleBinRestore)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 179
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "1item": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Esvaziar Lixeira",
+    "icone": "lixeira (RecycleBinEmpty)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 129
+   },
+   {
+    "texto": "Restaurar todos os itens",
+    "icone": "seta de desfazer sobre papel (RecycleBinRestore)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 179
+   },
+   {
+    "texto": "Restaurar os itens selecionados",
+    "icone": "seta de desfazer sobre papel (RestoreSelected)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 217
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Esvaziar Lixeira",
+    "icone": "lixeira (RecycleBinEmpty)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 129
+   },
+   {
+    "texto": "Restaurar todos os itens",
+    "icone": "seta de desfazer sobre papel (RecycleBinRestore)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 179
+   },
+   {
+    "texto": "Restaurar os itens selecionados",
+    "icone": "seta de desfazer sobre papel (RestoreSelected)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 217
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "todos": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113,
+    "separador_depois": true
+   },
+   {
+    "texto": "Esvaziar Lixeira",
+    "icone": "lixeira (RecycleBinEmpty)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 129
+   },
+   {
+    "texto": "Restaurar todos os itens",
+    "icone": "seta de desfazer sobre papel (RecycleBinRestore)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 179
+   },
+   {
+    "texto": "Restaurar os itens selecionados",
+    "icone": "seta de desfazer sobre papel (RestoreSelected)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 217
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "lixeira-vazia": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "musicas": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "arquivo": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "pasta": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "misto": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "mp3": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "onedrive": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "arquivo": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "pasta": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "misto": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "unidade-C": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "pasta": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "videos": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "arquivo": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "pasta": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "varios": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "misto": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ],
+  "mp4": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ },
+ "rede": {
+  "sem_selecao": [
+   {
+    "texto": "Novo",
+    "icone": "círculo com + (Add)",
+    "menu": true,
+    "habilitado": false,
+    "largura": 91,
+    "separador_depois": true
+   },
+   {
+    "texto": "Recortar",
+    "icone": "tesoura (Cut)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Copiar",
+    "icone": "dois retângulos sobrepostos (Copy)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Colar",
+    "icone": "prancheta com folha (Paste)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Renomear",
+    "icone": "caixa de texto com cursor I (Rename)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Compartilhar",
+    "icone": "quadrado com seta p/ cima-direita (Share)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40
+   },
+   {
+    "texto": "Excluir",
+    "icone": "lixeira (Delete)",
+    "menu": false,
+    "habilitado": false,
+    "largura": 40,
+    "separador_depois": true
+   },
+   {
+    "texto": "Classificar",
+    "icone": "setas ↑↓ (Sort)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 115
+   },
+   {
+    "texto": "Visualizar",
+    "icone": "linhas (View; o glifo acompanha o modo atual)",
+    "menu": true,
+    "habilitado": true,
+    "largura": 113
+   },
+   {
+    "texto": "Mais opções",
+    "icone": "três pontos horizontais (···), sem texto",
+    "menu": true,
+    "habilitado": true,
+    "largura": 48,
+    "separador_depois": true
+   },
+   {
+    "texto": "Detalhes",
+    "icone": "painel lateral (Details pane)",
+    "menu": false,
+    "habilitado": true,
+    "largura": 96
+   }
+  ]
+ }
+}
