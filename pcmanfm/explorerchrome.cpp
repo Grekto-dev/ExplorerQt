@@ -614,9 +614,9 @@ public:
         case CommandGlyph::Eject: {   // wave 35: the triangle over its bar (own drawing; the clean set has the measured one, `eject`)
             pen(blue);
             QPainterPath up;
-            up.moveTo(9.5, 4.4); up.lineTo(15.8, 11.4); up.lineTo(3.2, 11.4); up.closeSubpath();
+            up.moveTo(9.5, 3.8); up.lineTo(16.4, 10.4); up.lineTo(2.6, 10.4); up.closeSubpath();
             p->drawPath(up);
-            line(3.2, 14.6, 15.8, 14.6);
+            line(2.6, 14.4, 16.4, 14.4);
             break;
         }
         case CommandGlyph::Details: {
