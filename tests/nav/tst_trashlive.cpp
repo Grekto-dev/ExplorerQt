@@ -10,6 +10,10 @@
 #include "mainwindow.h"
 #include "exploreranimation.h"
 #include "explorerstyle_nav.h"
+#include "tabpage.h"
+#include "view.h"
+#include <libfm-qt6/folderview.h>
+#include <QToolButton>
 #include "explorericons.h"
 #include "explorericonframe.h"
 #include "explorerwindowsicons.h"
@@ -140,6 +144,40 @@ private Q_SLOTS:
 
     void fluentBinFollowsItsContents_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
     void fluentBinFollowsItsContents() { QFETCH(bool, dark); QVERIFY(!ExplorerIcons::windowsSetActive()); walk(u"fluent"_s, dark); }
+
+    // Wave 34: the command bar on the Lixeira page follows the bin (the navigation pane's monitor, one per window): Esvaziar Lixeira + Restaurar todos os itens
+    // only while the bin holds something, Restaurar os itens selecionados only with a selection, Novo and Copiar dimmed.
+    void commandBarOfTheLixeiraFollowsTheBin() {
+        emptyPrivateBin();
+        auto w = open(false);
+        w->resize(1440, 642); QTest::qWait(200);
+        QTreeView* tree = navTree(*w);
+        QVERIFY(tree);
+        QTRY_VERIFY_WITH_TIMEOUT(rowNamed(tree, u"Lixeira"_s).isValid(), 6000);
+        QVERIFY(showsWithin(tree, false, 4000));
+        w->chdir(Fm::FilePath::fromUri("trash:///"));
+        const auto shown = [&](const char* n) { auto* b = w->findChild<QAbstractButton*>(QString::fromLatin1(n)); return b && b->isVisibleTo(w.get()); };
+        QTRY_VERIFY_WITH_TIMEOUT(w->currentPage() && w->currentPage()->path().hasUriScheme("trash"), 6000);
+        QTest::qWait(300);
+        QVERIFY(!shown("explorerEmptyTrash") && !shown("explorerRestoreAll"));       // an empty bin: those buttons do not exist
+        QVERIFY(!w->findChild<QToolButton*>(u"explorerNew"_s)->isEnabled());
+        putInTrash(u"a.txt"_s);
+        QTRY_VERIFY_WITH_TIMEOUT(shown("explorerEmptyTrash") && shown("explorerRestoreAll"), 8000);
+        QVERIFY(!shown("explorerRestoreSelected"));                                   // nothing selected
+        QVERIFY(w->findChild<QToolButton*>(u"explorerEmptyTrash"_s)->isEnabled() && w->findChild<QToolButton*>(u"explorerRestoreAll"_s)->isEnabled());
+        QVERIFY(!w->findChild<QToolButton*>(u"explorerCopy"_s)->isEnabled());
+        QVERIFY(!w->findChild<QToolButton*>(u"explorerNew"_s)->isEnabled());
+        auto* view = w->currentPage()->folderView()->childView();
+        QTRY_VERIFY_WITH_TIMEOUT(view->model()->rowCount() >= 1, 8000);
+        view->selectionModel()->select(view->model()->index(0, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTRY_VERIFY_WITH_TIMEOUT(shown("explorerRestoreSelected"), 4000);
+        QVERIFY(w->findChild<QToolButton*>(u"explorerCut"_s)->isEnabled() && w->findChild<QToolButton*>(u"explorerDelete"_s)->isEnabled());
+        QVERIFY(!w->findChild<QToolButton*>(u"explorerCopy"_s)->isEnabled());
+        view->selectionModel()->clearSelection();
+        QTRY_VERIFY_WITH_TIMEOUT(!shown("explorerRestoreSelected"), 4000);
+        takeOutOfTrash(u"a.txt"_s);                                                   // restored by another program: the buttons leave again
+        QTRY_VERIFY_WITH_TIMEOUT(!shown("explorerEmptyTrash") && !shown("explorerRestoreAll"), 8000);
+    }
 
     // The Windows theme with the (synthetic) downloaded icons: layer 1 answers (recyclebinempty.ico / recyclebinfull.ico colours differ).
     void windowsBinWithDownloadedIconsFollowsItsContents_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
