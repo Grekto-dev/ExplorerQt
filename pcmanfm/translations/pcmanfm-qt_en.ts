@@ -7646,6 +7646,22 @@ They might be useful if those folders are created again.</source>
         <source>Ver mais</source>
         <translation>See more</translation>
     </message>
+    <message>
+        <source>Definir como fundo de tela (indisponível nesta versão)</source>
+        <translation>Set as background (not available in this version)</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda (indisponível nesta versão)</source>
+        <translation>Rotate left (not available in this version)</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Extract all (no archive program installed)</translation>
+    </message>
+    <message>
+        <source>Girar para a direita (indisponível nesta versão)</source>
+        <translation>Rotate right (not available in this version)</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -9929,6 +9945,45 @@ Do you want to replace it?</translation>
     <message>
         <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
         <translation>Invalid profile name (use only letters, digits, _ and -).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Coleção</source>
+        <translation>Collection</translation>
+    </message>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Add phone photos</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Empty Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Restore all items</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Restore the selected items</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Set as background</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Rotate left</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Rotate right</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Extract all</translation>
     </message>
 </context>
 </TS>

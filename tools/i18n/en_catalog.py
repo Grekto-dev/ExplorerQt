@@ -1802,3 +1802,22 @@ add('ExplorerPortalOptIn', [
     ('O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.', 'The dialog of other applications now uses the given profile; portals.conf was not touched.'),
     ('Nome de perfil inválido (use só letras, números, _ e -).', 'Invalid profile name (use only letters, digits, _ and -).'),
 ])
+
+# Wave 34: the command bar by nature of folder and selection (explorercommandbarmodel.cpp, explorerchrome.cpp). Labels are the Windows 11 English ones.
+add('PCManFM::ExplorerCommandBar', [
+    ('Coleção', 'Collection'),
+    ('Adicionar fotos do telefone', 'Add phone photos'),
+    ('Esvaziar Lixeira', 'Empty Recycle Bin'),
+    ('Restaurar todos os itens', 'Restore all items'),
+    ('Restaurar os itens selecionados', 'Restore the selected items'),
+    ('Definir como fundo de tela', 'Set as background'),
+    ('Girar para a esquerda', 'Rotate left'),
+    ('Girar para a direita', 'Rotate right'),
+    ('Extrair tudo', 'Extract all'),
+])
+add('PCManFM::MainWindow', [
+    ('Definir como fundo de tela (indisponível nesta versão)', 'Set as background (not available in this version)'),
+    ('Girar para a esquerda (indisponível nesta versão)', 'Rotate left (not available in this version)'),
+    ('Girar para a direita (indisponível nesta versão)', 'Rotate right (not available in this version)'),
+    ('Extrair tudo (nenhum programa de arquivos compactados instalado)', 'Extract all (no archive program installed)'),
+])
