@@ -1,0 +1,276 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// The REAL command bar follows the nature of the folder and the selection (docs/fidelity/commandbar-by-folder.md): buttons shown/hidden/enabled in place
+// (never rebuilt: same objects, focus kept), the group of the selection behind its divider, what a narrow window sends to "···", no overlap, light and dark.
+#include "application.h"
+#include "mainwindow.h"
+#include "tabpage.h"
+#include "view.h"
+#include "exploreranimation.h"
+#include "explorercommandbarmodel.h"
+#include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/folderview.h>
+#include <QtTest>
+#include <QTemporaryDir>
+#include <QToolBar>
+#include <QToolButton>
+#include <QMenu>
+#include <QImage>
+#include <csignal>
+
+using namespace PCManFM;
+using namespace Qt::StringLiterals;
+
+namespace {
+QPalette paletteFor(bool dark) {
+    QPalette p;
+    p.setColor(QPalette::Window, dark ? QColor(0x20, 0x20, 0x20) : QColor(0xf0, 0xf0, 0xf0));
+    p.setColor(QPalette::WindowText, dark ? QColor(0xf0, 0xf0, 0xf0) : Qt::black);
+    p.setColor(QPalette::Base, dark ? QColor(0x2b, 0x2b, 0x2b) : Qt::white);
+    p.setColor(QPalette::Text, dark ? QColor(0xf0, 0xf0, 0xf0) : Qt::black);
+    return p;
+}
+QModelIndex fileIndex(QAbstractItemView* view, const QString& name) {
+    for(int i = 0; i < view->model()->rowCount(); ++i) {
+        auto index = view->model()->index(i, 0);
+        if(index.data().toString() == name) return index;
+    }
+    return {};
+}
+}  // namespace
+
+class CommandBarTest : public QObject {
+    Q_OBJECT
+    QTemporaryDir fx_;
+    QString shots_ = qEnvironmentVariable("COMMANDBAR_SHOTS");
+    using WinPtr = std::unique_ptr<MainWindow>;
+
+    WinPtr open(const QString& path, bool dark = false, int width = 1104) {
+        QApplication::setPalette(paletteFor(dark));
+        WinPtr w(new MainWindow(path.contains(u":///"_s) ? Fm::FilePath::fromUri(path.toUtf8().constData()) : Fm::FilePath::fromLocalPath(path.toUtf8().constData())));
+        w->resize(width, 642); w->show();
+        (void)QTest::qWaitForWindowExposed(w.get());
+        QTest::qWait(500);
+        return w;
+    }
+    static QToolButton* btn(MainWindow& w, const char* name) { return w.findChild<QToolButton*>(QString::fromLatin1(name)); }
+    static QAbstractButton* abtn(MainWindow& w, const char* name) { return w.findChild<QAbstractButton*>(QString::fromLatin1(name)); }
+    static bool shown(MainWindow& w, const char* name) { auto* b = abtn(w, name); return b && b->isVisibleTo(&w); }
+    static void select(MainWindow& w, const QStringList& names) {
+        auto* page = w.currentPage();
+        auto* view = page->folderView()->childView();
+        view->selectionModel()->clearSelection();
+        for(const QString& n : names) {
+            const QModelIndex i = fileIndex(view, n);
+            QVERIFY2(i.isValid(), qPrintable(n));
+            view->selectionModel()->select(i, QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        }
+        // FolderView announces a selection change through a short timer: wait for the page's status text, then for the bar
+        QTest::qWait(450);
+        if(qEnvironmentVariableIsSet("COMMANDBAR_DEBUG")) for(const auto& f : page->selectedFiles()) qWarning("sel %s mime=%s", f->name().c_str(), f->mimeType() ? f->mimeType()->name() : "?");
+    }
+    void shot(MainWindow& w, const QString& name) {
+        if(shots_.isEmpty()) return;
+        QDir().mkpath(shots_);
+        QToolBar* bar = w.findChild<QToolBar*>(u"explorerCommands"_s);
+        QCoreApplication::processEvents();
+        if(bar) bar->grab().save(shots_ + u"/"_s + name + u".png"_s);
+    }
+    static QList<QAbstractButton*> visibleButtons(MainWindow& w) {
+        QList<QAbstractButton*> out;
+        QToolBar* bar = w.findChild<QToolBar*>(u"explorerCommands"_s);
+        for(auto* b : bar->findChildren<QAbstractButton*>()) if(b->isVisibleTo(bar)) out << b;
+        std::sort(out.begin(), out.end(), [bar](QAbstractButton* a, QAbstractButton* b) { return a->mapTo(bar, QPoint()).x() < b->mapTo(bar, QPoint()).x(); });
+        return out;
+    }
+
+private Q_SLOTS:
+    void initTestCase() {
+        QVERIFY(fx_.isValid());
+        QDir().mkdir(fx_.filePath(u"pasta"_s));
+        QFile t(fx_.filePath(u"nota.txt"_s)); QVERIFY(t.open(QIODevice::WriteOnly)); t.write("hello"); t.close();
+        QImage im(8, 8, QImage::Format_RGB32); im.fill(Qt::red);
+        QVERIFY(im.save(fx_.filePath(u"foto.png"_s)));
+        QVERIFY(im.save(fx_.filePath(u"foto2.png"_s)));
+        QFile z(fx_.filePath(u"arq.zip"_s)); QVERIFY(z.open(QIODevice::WriteOnly));
+        z.write(QByteArray("PK\x05\x06", 4) + QByteArray(18, '\0')); z.close();   // an empty zip archive: the end-of-central-directory record
+    }
+    void cleanup() { QApplication::setPalette(paletteFor(false)); }
+
+    void aPlainFolderHasTheStandardBarAndNothingExtra() {
+        auto w = open(fx_.path());
+        for(const char* n : {"explorerNew", "explorerCut", "explorerCopy", "explorerPaste", "explorerRename", "explorerShare", "explorerDelete", "explorerSort", "explorerView",
+                             "explorerMore", "explorerDetails"})
+            QVERIFY2(shown(*w, n), n);
+        for(const char* n : {"explorerEmptyTrash", "explorerRestoreAll", "explorerRestoreSelected", "explorerSetBackground", "explorerRotateLeft", "explorerExtractAll", "explorerFilter"})
+            QVERIFY2(!shown(*w, n), n);
+        QVERIFY(!btn(*w, "explorerCut")->isEnabled() && !btn(*w, "explorerCopy")->isEnabled() && !btn(*w, "explorerRename")->isEnabled() && !btn(*w, "explorerDelete")->isEnabled());
+        QVERIFY(btn(*w, "explorerNew")->isEnabled() && btn(*w, "explorerSort")->isEnabled());
+        shot(*w, u"folder-none"_s);
+    }
+    void anImageGetsDefinirComoFundoAndGirar() {
+        for(bool dark : {false, true}) {
+            auto w = open(fx_.path(), dark, 1440);   // the extras need room (the VM shows them at 1440; they go to "···" below ~1200 px)
+            select(*w, {u"foto.png"_s});
+            QVERIFY(shown(*w, "explorerSetBackground") && shown(*w, "explorerRotateLeft"));
+            QVERIFY(!shown(*w, "explorerExtractAll"));
+            QVERIFY(!btn(*w, "explorerSetBackground")->isEnabled());   // pending (needs the user's decision): dimmed, honest tooltip
+            QVERIFY(btn(*w, "explorerSetBackground")->toolTip().contains(u"indisponível"_s));
+            QVERIFY(btn(*w, "explorerCut")->isEnabled() && btn(*w, "explorerCopy")->isEnabled() && btn(*w, "explorerDelete")->isEnabled());
+            shot(*w, dark ? u"image-dark"_s : u"image-light"_s);
+            select(*w, {u"nota.txt"_s});
+            QVERIFY(!shown(*w, "explorerSetBackground") && !shown(*w, "explorerRotateLeft"));
+            select(*w, {u"foto.png"_s, u"foto2.png"_s});
+            QVERIFY(shown(*w, "explorerSetBackground"));
+            select(*w, {u"foto.png"_s, u"nota.txt"_s});
+            QVERIFY(!shown(*w, "explorerSetBackground"));   // one picture and one text file: not all images
+        }
+    }
+    void aZipGetsExtrairTudoAndAFolderDimsCompartilhar() {
+        auto w = open(fx_.path(), false, 1440);
+        select(*w, {u"arq.zip"_s});
+        QVERIFY(shown(*w, "explorerExtractAll"));
+        QVERIFY(!shown(*w, "explorerSetBackground"));
+        select(*w, {u"pasta"_s});
+        QVERIFY(!shown(*w, "explorerExtractAll"));
+        QVERIFY(!btn(*w, "explorerShare")->isEnabled());
+        QVERIFY(btn(*w, "explorerRename")->isEnabled());
+    }
+    void homeHasFiltroAndEverythingElseDimmed() {
+        auto w = open(u"home:///"_s);
+        QVERIFY(shown(*w, "explorerFilter"));
+        for(const char* n : {"explorerNew", "explorerCut", "explorerCopy", "explorerPaste", "explorerRename", "explorerShare", "explorerDelete", "explorerSort"})
+            QVERIFY2(!btn(*w, n)->isEnabled(), n);
+        QVERIFY(btn(*w, "explorerView")->isEnabled());
+        shot(*w, u"home"_s);
+        w->chdir(Fm::FilePath::fromLocalPath(fx_.path().toUtf8().constData()));   // back to a folder: Filtro leaves, Novo and Classificar come back
+        QTRY_VERIFY(!shown(*w, "explorerFilter"));
+        QTRY_VERIFY(btn(*w, "explorerNew")->isEnabled() && btn(*w, "explorerSort")->isEnabled());
+    }
+    void thisComputerHasOnlySortViewAndMore() {
+        auto w = open(u"computer:///"_s);
+        QVERIFY(shown(*w, "explorerSort") && shown(*w, "explorerView") && shown(*w, "explorerMore"));
+        for(const char* n : {"explorerNew", "explorerCut", "explorerPaste", "explorerShare", "explorerDelete"}) QVERIFY2(!btn(*w, n)->isEnabled(), n);
+        QVERIFY(btn(*w, "explorerSort")->isEnabled());
+        for(const char* n : {"explorerEmptyTrash", "explorerFilter", "explorerSetBackground"}) QVERIFY2(!shown(*w, n), n);
+        shot(*w, u"computer"_s);
+    }
+    void theBarIsNeverRebuiltAndKeepsFocus() {
+        auto w = open(fx_.path(), false, 1440);
+        w->activateWindow();
+        QTRY_VERIFY(w->isActiveWindow());
+        const QList<QToolButton*> before = w->findChildren<QToolButton*>(QString(), Qt::FindChildrenRecursively);
+        QToolButton* copy = btn(*w, "explorerCopy");
+        QToolButton* cut = btn(*w, "explorerCut");
+        select(*w, {u"nota.txt"_s});
+        cut->setFocus(Qt::TabFocusReason);
+        QVERIFY(cut->hasFocus());
+        select(*w, {u"foto.png"_s});
+        QVERIFY(shown(*w, "explorerSetBackground"));
+        QCOMPARE(w->findChildren<QToolButton*>().size(), before.size());   // nothing was created or deleted by the new selection
+        QCOMPARE(btn(*w, "explorerCopy"), copy);
+        QVERIFY2(cut->hasFocus() || w->focusWidget() == cut, "focus stays on the button");
+        w->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTRY_VERIFY(!btn(*w, "explorerNew")->isEnabled());
+        w->chdir(Fm::FilePath::fromLocalPath(fx_.path().toUtf8().constData()));
+        QTRY_VERIFY(btn(*w, "explorerNew")->isEnabled());
+        QCOMPARE(w->findChildren<QToolButton*>().size(), before.size());
+        QCOMPARE(btn(*w, "explorerCopy"), copy);
+    }
+    void tabOrderOfTheVisibleButtonsIsTheOrderOnTheBar() {
+        auto w = open(fx_.path());
+        select(*w, {u"foto.png"_s});
+        const QList<QAbstractButton*> visible = visibleButtons(*w);
+        QVERIFY(visible.size() >= 11);
+        // walk the focus chain from the first visible button: the visible command buttons come in the order of their x
+        QList<QAbstractButton*> chain;
+        QWidget* start = visible.first();
+        QWidget* cur = start;
+        for(int i = 0; i < 400; ++i) {
+            if(auto* b = qobject_cast<QAbstractButton*>(cur); b && visible.contains(b) && !chain.contains(b)) chain << b;
+            cur = cur->nextInFocusChain();
+            if(cur == start) break;
+        }
+        QStringList want, got;
+        for(auto* b : visible) if(b->focusPolicy() != Qt::NoFocus) want << b->objectName();
+        for(auto* b : chain) if(b->focusPolicy() != Qt::NoFocus) got << b->objectName();
+        QCOMPARE(got, want);
+    }
+    void noOverlapAndEverythingInsideTheBar_data() {
+        QTest::addColumn<int>("width");
+        QTest::addColumn<bool>("dark");
+        QTest::addColumn<QStringList>("selection");
+        for(int width : {760, 900, 1104, 1440})
+            for(bool dark : {false, true}) {
+                QTest::newRow(qPrintable(u"none-%1-%2"_s.arg(width).arg(dark ? u"dark"_s : u"light"_s))) << width << dark << QStringList();
+                QTest::newRow(qPrintable(u"image-%1-%2"_s.arg(width).arg(dark ? u"dark"_s : u"light"_s))) << width << dark << QStringList{u"foto.png"_s};
+                QTest::newRow(qPrintable(u"zip-%1-%2"_s.arg(width).arg(dark ? u"dark"_s : u"light"_s))) << width << dark << QStringList{u"arq.zip"_s};
+            }
+    }
+    void noOverlapAndEverythingInsideTheBar() {
+        QFETCH(int, width);
+        QFETCH(bool, dark);
+        QFETCH(QStringList, selection);
+        auto w = open(fx_.path(), dark, width);
+        if(!selection.isEmpty()) select(*w, selection);
+        QToolBar* bar = w->findChild<QToolBar*>(u"explorerCommands"_s);
+        const QList<QAbstractButton*> visible = visibleButtons(*w);
+        QRect previous;
+        for(auto* b : visible) {
+            const QRect r(b->mapTo(bar, QPoint()), b->size());
+            QVERIFY2(bar->rect().contains(r), qPrintable(b->objectName() + u" leaves the bar"_s));
+            if(!previous.isNull()) QVERIFY2(r.left() > previous.right() - 0, qPrintable(b->objectName() + u" overlaps the previous button"_s));
+            previous = r;
+        }
+        shot(*w, u"n-"_s + QString::number(width) + (dark ? u"-dark-"_s : u"-light-"_s) + (selection.isEmpty() ? u"none"_s : selection.first()));
+    }
+    void aNarrowWindowSendsTheExtrasToTheMoreMenuInTheMeasuredOrder() {
+        auto w = open(fx_.path(), false, 760);
+        select(*w, {u"foto.png"_s});
+        QVERIFY(!shown(*w, "explorerSetBackground") && !shown(*w, "explorerRotateLeft"));   // 760 px: no room for 194 + 165 px
+        QVERIFY(shown(*w, "explorerSort") && shown(*w, "explorerView"));                    // the bar still fits Classificar and Visualizar
+        QToolButton* more = btn(*w, "explorerMore");
+        QMenu* menu = more->menu();
+        QVERIFY(menu);
+        QStringList texts;
+        QTimer::singleShot(0, [&] { QTest::qWait(10); });
+        menu->aboutToShow();   // the same signal the popup raises: the lead entries are filled
+        for(auto* a : menu->actions()) if(a->isVisible() && !a->isSeparator()) texts << a->text();
+        QVERIFY2(texts.size() >= 3, qPrintable(texts.join(u"|"_s)));
+        QVERIFY2(texts[0] == u"Definir como fundo de tela"_s, qPrintable(texts.join(u"|"_s)));
+        QCOMPARE(texts[0], u"Definir como fundo de tela"_s);
+        QCOMPARE(texts[1], u"Girar para a esquerda"_s);
+        QCOMPARE(texts[2], u"Girar para a direita"_s);
+        // and wide again: the bar takes them back, the menu lead is gone
+        w->resize(1440, 642); QTest::qWait(150);
+        QVERIFY(shown(*w, "explorerSetBackground"));
+        menu->aboutToShow();
+        texts.clear();
+        for(auto* a : menu->actions()) if(a->isVisible() && !a->isSeparator()) texts << a->text();
+        QVERIFY2(!texts.contains(u"Definir como fundo de tela"_s), qPrintable(texts.join(u"|"_s)));
+        QVERIFY(texts.contains(u"Girar para a direita"_s));   // always in the menu
+    }
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir config;
+    if(!config.isValid()) return 2;
+    qputenv("QT_QPA_PLATFORMTHEME", "");
+    qunsetenv("GTK_THEME");
+    qunsetenv("QT_STYLE_OVERRIDE");
+    qputenv("DBUS_SESSION_BUS_ADDRESS", (u"unix:path="_s + config.path() + u"/no-session-bus"_s).toUtf8());
+    qputenv("HOME", config.path().toUtf8());
+    qputenv("XDG_CONFIG_HOME", config.path().toUtf8());
+    qputenv("XDG_DATA_HOME", (config.path() + u"/data"_s).toUtf8());
+    qputenv("XDG_CACHE_HOME", (config.path() + u"/cache"_s).toUtf8());
+    qputenv("XDG_STATE_HOME", (config.path() + u"/state"_s).toUtf8());
+    PCManFM::Application app(argc, argv);
+    app.init();
+    std::signal(SIGTERM, SIG_DFL);
+    app.settings().load(u"commandbar-test"_s);
+    Fm::FolderConfig::init((config.path() + u"/folders.conf"_s).toUtf8().constData());
+    app.setQuitOnLastWindowClosed(false);
+    CommandBarTest test;
+    return QTest::qExec(&test, argc, argv);
+}
+#include "tst_commandbar.moc"

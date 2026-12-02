@@ -22,6 +22,8 @@
 
 #include "ui_main-win.h"
 #include <QPointer>
+#include <QHash>
+#include <QList>
 #include <QMainWindow>
 #include <QListView>
 #include <QSortFilterProxyModel>
@@ -37,6 +39,8 @@
 #include <libfm-qt6/core/bookmarks.h>
 
 class QActionGroup;
+class QToolButton;
+class QAbstractButton;
 
 namespace Fm {
 class PathEdit;
@@ -74,6 +78,7 @@ private:
 
 class TabPage;
 class Settings;
+namespace ExplorerCommandBarModel { struct Context; }
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -295,6 +300,23 @@ private:
     QPointer<class ExplorerHomeFilterPopup> explorerFilterPopup_;
     void syncExplorerFilter();
     void openExplorerFilterMenu();
+    // Wave 34: the command bar follows the nature of the folder and the selection (explorercommandbarmodel.*, docs/fidelity/commandbar-by-folder.md).
+    void syncExplorerCommandBar();                                  // show/hide/enable the buttons; never rebuilds them
+    bool explorerCommandAllows(int id) const { return explorerCommandEnabled_.value(id, true); }   // the model's "enabled" for a generic button (ExplorerCommandBarModel::Id)
+    ExplorerCommandBarModel::Context explorerCommandContext();
+    void fillExplorerMoreLead(QMenu* menu);                         // the entries a narrow window / the Lixeira put at the top of "···"
+    void restoreFromTrash(bool all);
+    void extractSelectedArchive();
+    QHash<int, QAbstractButton*> explorerCommandButtons_;               // ExplorerCommandBarModel::Id -> its button
+    QHash<int, QAction*> explorerCommandActions_;                   // ... -> the action that shows/hides it in the bar
+    QHash<int, bool> explorerCommandEnabled_;                       // ... -> what the model allows now
+    QList<QAction*> explorerCommandDividers_;                       // after Novo, after Excluir, before the selection group
+    QList<int> explorerOverflowIds_;                                // what the width moved into "···"
+    bool explorerSortInMore_ = false, explorerViewInMore_ = false;
+    QList<QAction*> explorerMoreLead_;
+    QString explorerCommandSignature_;
+    int explorerTrashFull_ = -1;                                    // -1 unknown; set by the navigation pane (it owns the monitor of trash:///)
+    bool explorerCommandSyncing_ = false;
     QAction* explorerDetails_ = nullptr;
     class ExplorerDetailsPane* detailsPane_ = nullptr;   // Alt+Shift+P pane (explorerdetailspane.cpp)
     // Wave 26: the width of the navigation pane persists (settings "NavPaneWidth", logical px; written 300 ms after the last drag step)

@@ -9,3 +9,17 @@ target_link_libraries(tst_commandbarmodel PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME commandbar-model COMMAND tst_commandbarmodel)
 set_tests_properties(commandbar-model PROPERTIES TIMEOUT 120
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+add_executable(tst_commandbar tst_commandbar.cpp)
+target_compile_options(tst_commandbar PRIVATE -fexceptions)
+target_include_directories(tst_commandbar PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_commandbar PRIVATE pcmanfm-core Qt6::Test)
+set(_cb_env "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;QT_FONT_DPI=96;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+add_test(NAME commandbar-window COMMAND tst_commandbar)
+set_tests_properties(commandbar-window PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=1;${_cb_env}")
+# geometry (no overlap, everything inside the bar) at a fractional and a double device pixel ratio
+foreach(_dpr 1.5 2)
+    string(REPLACE "." "" _tag "${_dpr}")
+    add_test(NAME commandbar-window-dpr${_tag} COMMAND tst_commandbar noOverlapAndEverythingInsideTheBar anImageGetsDefinirComoFundoAndGirar)
+    set_tests_properties(commandbar-window-dpr${_tag} PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};${_cb_env}")
+endforeach()

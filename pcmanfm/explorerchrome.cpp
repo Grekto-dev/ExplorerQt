@@ -63,6 +63,14 @@
 #include <climits>
 #include <QPointer>
 #include "explorerhomefilter.h"
+#include "explorercommandbarmodel.h"
+#include "explorerfileprompts.h"
+#include "explorercomputerpage.h"
+#include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/core/archiver.h>
+#include <libfm-qt6/core/folder.h>
+#include <functional>
+#include <QScopedValueRollback>
 #include "explorerhomepage.h"
 #include <cerrno>
 #include <cstdio>
@@ -512,7 +520,7 @@ private:
     QString cleanArt_;
 };
 
-enum class CommandGlyph { New, Sort, View, Details };
+enum class CommandGlyph { New, Sort, View, Details, Restore, RotateLeft, RotateRight };
 
 // Original vector drawings on the 20 logical px command grid. Keep the
 // enabled and disabled artwork separate from Qt's generated icon tint.
@@ -581,6 +589,26 @@ public:
         case CommandGlyph::View:
             for(int y : {6, 9, 12, 15}) p->fillRect(QRect(2, y, 16, 1), ink);
             break;
+        case CommandGlyph::Restore: {   // wave 34: an arc that turns back, arrow head on its start (Restaurar...)
+            QPainterPath arc;
+            arc.moveTo(4.5, 9.5);
+            arc.arcTo(QRectF(4.5, 5.0, 11.0, 9.0), 180, -250);
+            p->drawPath(arc);
+            line(4.5, 9.5, 4.5, 5.2);
+            line(4.5, 9.5, 8.8, 9.5);
+            break;
+        }
+        case CommandGlyph::RotateLeft:
+        case CommandGlyph::RotateRight: {   // wave 34: three quarters of a circle with an arrow head; the right one is the mirror image
+            if(glyph_ == CommandGlyph::RotateRight) { p->translate(20, 0); p->scale(-1, 1); }
+            QPainterPath arc;
+            arc.moveTo(4.2, 10.0);
+            arc.arcTo(QRectF(4.2, 4.5, 11.0, 11.0), 180, -270);
+            p->drawPath(arc);
+            line(4.2, 10.0, 4.2, 5.9);
+            line(4.2, 10.0, 8.3, 10.0);
+            break;
+        }
         case CommandGlyph::Details: {
             const QRectF outline(2.5, 5.5, 15, 11);
             p->save();
@@ -621,6 +649,7 @@ class CommandToolBar final : public QToolBar {
 public:
     explicit CommandToolBar(QWidget* parent) : QToolBar(parent) {}
 
+    std::function<void()> onResized;   // wave 34: the width decides what the bar keeps (explorercommandbarmodel)
     void addOperationButton(QToolButton* button) {
         operationButtons_.append(button);
         button->setFixedSize(kWidePitch, ExplorerTokens::kCommandBarHeight - 10);
@@ -635,6 +664,7 @@ private:
             if(button->minimumWidth() != pitch) button->setFixedWidth(pitch);
         }
         QToolBar::resizeEvent(event);
+        if(onResized) onResized();
     }
 
     static constexpr int kCompactBelow = 820;
@@ -1768,7 +1798,14 @@ void MainWindow::setupExplorerChrome() {
     auto* titleBar = new TitleBar(titleToolbar,tabs,ui.actionNewTab); explorerTitle_ = titleBar; explorerTitle_->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
     titleToolbar->addWidget(explorerTitle_); insertToolBar(ui.toolBar,titleToolbar); insertToolBarBreak(ui.toolBar);
     explorerCommands_->setMovable(false); explorerCommands_->setFloatable(false); explorerCommands_->setFixedHeight(ExplorerTokens::kCommandBarHeight + 1); explorerCommands_->setIconSize(QSize(20,20));
-    const auto divider = [this] { explorerCommands_->addWidget(new CommandDivider(explorerCommands_)); };
+    namespace CB = ExplorerCommandBarModel;
+    static_cast<CommandToolBar*>(commands)->onResized = [this] { syncExplorerCommandBar(); };
+    const auto divider = [this] { return explorerCommands_->addWidget(new CommandDivider(explorerCommands_)); };
+    // wave 34: every button of the bar is known by its model id, to show/hide/enable it when the folder or the selection changes
+    const auto reg = [this](CB::Id id, QAbstractButton* button, QAction* action) {
+        explorerCommandButtons_.insert(int(id), button);
+        explorerCommandActions_.insert(int(id), action);
+    };
     auto command = [commands](QAction* action,const char* name,const char* glyph,const QString& label) {
         const QString g = QString::fromLatin1(glyph);
         action->setIcon(g == QLatin1String("cut") || g == QLatin1String("copy") || g == QLatin1String("rename") || g == QLatin1String("share") ? accentIcon(glyph) : icon(glyph));
@@ -1784,28 +1821,56 @@ void MainWindow::setupExplorerChrome() {
         b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
         b->setText(label); b->setAccessibleName(label); b->setToolTip(label); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setPopupMode(QToolButton::InstantPopup);
         b->setMenu(menu); b->setMinimumWidth(width); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10);
-        if(inCommands) explorerCommands_->addWidget(b);
+        if(inCommands) b->setProperty("explorerBarAction", QVariant::fromValue(static_cast<QObject*>(explorerCommands_->addWidget(b))));
         return b;
     };
     // 96 dpi group spacing from A11; minimums leave room for wider translations.
-    menuButton(ui.menuCreateNew,"explorerNew",QIcon(new CommandIcon(CommandGlyph::New)),tr("Novo"),90); divider();
+    const auto regMenu = [&](CB::Id id, QToolButton* b) { reg(id, b, static_cast<QAction*>(b->property("explorerBarAction").value<QObject*>())); };
+    const auto regAction = [&](CB::Id id, QAction* a) { reg(id, qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(a)), a); };
+    regMenu(CB::Id::New, menuButton(ui.menuCreateNew,"explorerNew",QIcon(new CommandIcon(CommandGlyph::New)),tr("Novo"),90)); explorerCommandDividers_ << divider();
     command(ui.actionCut,"explorerCut","cut",tr("Recortar")); command(ui.actionCopy,"explorerCopy","copy",tr("Copiar")); command(ui.actionPaste,"explorerPaste","paste",tr("Colar"));
     command(ui.actionRename,"explorerRename","rename",tr("Renomear"));
+    regAction(CB::Id::Cut, ui.actionCut); regAction(CB::Id::Copy, ui.actionCopy); regAction(CB::Id::Paste, ui.actionPaste); regAction(CB::Id::Rename, ui.actionRename);
     // "Compartilhar" exists in the measured Windows bar; Linux has no share target, so it is shown disabled (not invented).
     explorerShare_ = new QAction(icon("share"),tr("Compartilhar"),this); explorerShare_->setEnabled(false);
     command(explorerShare_,"explorerShare","share",tr("Compartilhar")); explorerShare_->setToolTip(tr("Compartilhar (indisponível nesta versão)"));
     if(auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(explorerShare_))) b->setToolTip(explorerShare_->toolTip());
-    command(ui.actionDelete,"explorerDelete","delete",tr("Mover para a Lixeira")); updateExplorerDeleteLabel(); divider();
-    menuButton(ui.menuSorting,"explorerSort",QIcon(new CommandIcon(CommandGlyph::Sort)),tr("Classificar"),119); // Hidden/thumbnails live in the Exibir submenu (shared with the toolbar button); drop the duplicates from the parent View menu.
+    regAction(CB::Id::Share, explorerShare_);
+    command(ui.actionDelete,"explorerDelete","delete",tr("Mover para a Lixeira")); updateExplorerDeleteLabel(); explorerCommandDividers_ << divider();
+    regAction(CB::Id::Delete, ui.actionDelete);
+    regMenu(CB::Id::Sort, menuButton(ui.menuSorting,"explorerSort",QIcon(new CommandIcon(CommandGlyph::Sort)),tr("Classificar"),119)); // Hidden/thumbnails live in the Exibir submenu (shared with the toolbar button); drop the duplicates from the parent View menu.
     ui.menu_View_2->addAction(ui.actionShowHidden); ui.menu_View_2->addAction(ui.actionShowThumbnails);
     ui.menu_View->removeAction(ui.actionShowHidden); ui.menu_View->removeAction(ui.actionShowThumbnails);
-    menuButton(ui.menu_View_2,"explorerView",QIcon(new CommandIcon(CommandGlyph::View)),tr("Visualizar"),117);
+    regMenu(CB::Id::View, menuButton(ui.menu_View_2,"explorerView",QIcon(new CommandIcon(CommandGlyph::View)),tr("Visualizar"),117));
     // Wave 22: "Filtro", only on Início (VM: no such button on a folder). Hidden until the page asks for it (syncExplorerFilter).
     explorerFilter_ = new ExplorerHomeFilterButton(explorerCommands_);
     explorerFilterAction_ = explorerCommands_->addWidget(explorerFilter_);
     explorerFilterAction_->setVisible(false);
     connect(explorerFilter_, &QAbstractButton::clicked, this, &MainWindow::openExplorerFilterMenu);
-    divider();
+    reg(CB::Id::Filter, explorerFilter_, explorerFilterAction_);
+    // Wave 34: the buttons that belong to the selection (after a divider that shows only when one of them does). They are created hidden; syncExplorerCommandBar
+    // decides. Esvaziar Lixeira / Restaurar... call what the Lixeira already does; Definir como fundo de tela and Girar are shown dimmed (pending, see the doc).
+    explorerCommandDividers_ << divider();
+    const auto extra = [&](CB::Id id, const char* name, const QIcon& glyph, const QString& tip, const std::function<void()>& run) {
+        auto* action = new QAction(glyph, CB::sourceText(id), this);
+        action->setToolTip(tip.isEmpty() ? CB::sourceText(id) : tip);
+        explorerCommands_->addAction(action);
+        auto* b = qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(action));
+        b->setObjectName(QString::fromLatin1(name)); b->setAccessibleName(CB::sourceText(id)); b->setToolTip(action->toolTip());
+        b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setIconSize(QSize(20,20)); b->setMinimumWidth(CB::measuredWidth(id)); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10);
+        ExplorerAnimation::styleButton(b);
+        scaleCommandGlyph(b, action);
+        action->setVisible(false);
+        if(run) connect(action, &QAction::triggered, this, [run] { run(); });
+        reg(id, b, action);
+        return action;
+    };
+    extra(CB::Id::EmptyTrash, "explorerEmptyTrash", icon("delete"), QString(), [this] { ExplorerFilePrompts::emptyTrash(Fm::FilePath::fromUri("trash:///"), this); });
+    extra(CB::Id::RestoreAll, "explorerRestoreAll", QIcon(new CommandIcon(CommandGlyph::Restore)), QString(), [this] { restoreFromTrash(true); });
+    extra(CB::Id::RestoreSelected, "explorerRestoreSelected", QIcon(new CommandIcon(CommandGlyph::Restore)), QString(), [this] { restoreFromTrash(false); });
+    extra(CB::Id::SetAsBackground, "explorerSetBackground", icon("image"), tr("Definir como fundo de tela (indisponível nesta versão)"), {})->setEnabled(false);
+    extra(CB::Id::RotateLeft, "explorerRotateLeft", QIcon(new CommandIcon(CommandGlyph::RotateLeft)), tr("Girar para a esquerda (indisponível nesta versão)"), {})->setEnabled(false);
+    extra(CB::Id::ExtractAll, "explorerExtractAll", icon("archive"), QString(), [this] { extractSelectedArchive(); });
     auto* moreMenu = new ExplorerMoreMenu(explorerCommands_);
     auto* more = menuButton(moreMenu, "explorerMore", icon("more"), tr("Ver mais"), ExplorerTokens::kMoreButtonWidth, false);   // wave 19 (B): measured 40 x 36 plate, "Ver mais" like the Windows tooltip
     more->setToolButtonStyle(Qt::ToolButtonIconOnly);
@@ -1813,6 +1878,7 @@ void MainWindow::setupExplorerChrome() {
     more->setIcon(QIcon(new MoreDotsIcon));   // the measured dots at their final size: not scaled by kCommandGlyphScale (menuButton wrapped the stock icon)
     more->setFocusPolicy(Qt::StrongFocus);
     moreMenu->setAnchor(more);
+    regMenu(CB::Id::More, more);
     // Wave 19: "Menu avançado" at the top-left of the title strip, before the first tab (Chrome's tab-search position). Same menu as before (the legacy
     // application menu, styled like every plain menu); it opens below the button. It is the FIRST stop of the focus chain (explicitly: see setTabOrder below);
     // the old explicit "search -> chevron" order is gone.
@@ -1843,6 +1909,7 @@ void MainWindow::setupExplorerChrome() {
     favoriteAction->setToolTip(tr("Favoritos de arquivos ainda não estão disponíveis."));
     auto* pathAction = moreMenu->addAction(moreIcon("copy-as-path", "more-path"), tr("Copiar caminho"));
     moreMenu->setToolTipsVisible(true);
+    connect(moreMenu, &QMenu::aboutToShow, this, [this, moreMenu] { fillExplorerMoreLead(moreMenu); });
     connect(moreMenu, &QMenu::aboutToShow, this, [this, moreMenu, zipAction, pinAction, favoriteAction, pathAction] {
         auto* page = currentPage();
         const auto selected = page ? page->selectedFiles() : Fm::FileInfoList{};
@@ -1910,6 +1977,7 @@ void MainWindow::setupExplorerChrome() {
         scaleCommandGlyph(b, explorerDetails_);
         b->setObjectName(QStringLiteral("explorerDetails")); b->setProperty("plainChecked", true); b->setAccessibleName(tr("Detalhes")); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
         b->setIconSize(QSize(20,20)); b->setMinimumWidth(92); b->setFixedHeight(ExplorerTokens::kCommandBarHeight-10); ExplorerAnimation::styleButton(b);
+        reg(CB::Id::Details, b, explorerDetails_);
     }
     addToolBarBreak(Qt::TopToolBarArea); addToolBar(Qt::TopToolBarArea,explorerCommands_);
     setupExplorerDetails();
@@ -1919,5 +1987,185 @@ void MainWindow::setupExplorerChrome() {
     setupExplorerNav(ui.sidePane, ui.splitter);   // nav front: Windows-like places tree (replaces ExplorerPlacesDelegate)
     applyExplorerNavStyle(ui.sidePane, ui.statusbar, ExplorerAnimation::darkMode());
     connect(ui.sidePane, &Fm::SidePane::modeChanged, this, [this] { QTimer::singleShot(0, this, [this] { setupExplorerNav(ui.sidePane, nullptr); }); });
+}
+
+// ---- Wave 34: the command bar by nature of folder and selection ------------------------------------------------------------------------------------------------
+namespace {
+namespace CB = ExplorerCommandBarModel;
+bool isImageInfo(const Fm::FileInfo& file) {
+    const auto type = file.mimeType();
+    return type && QByteArray(type->name()).startsWith("image/");
+}
+bool isZipInfo(const Fm::FileInfo& file) {
+    const auto type = file.mimeType();
+    if(!type) return false;
+    const QByteArray name(type->name());
+    return name == "application/zip" || name == "application/x-zip-compressed" || name == "application/x-zip";
+}
+}
+
+CB::Context MainWindow::explorerCommandContext() {
+    CB::Context c;
+    c.pasteable = true;   // the app has always enabled Colar on a writable folder whatever the clipboard holds: the model only decides WHERE it may be on
+    // The width the buttons really take (icon-only ones: their pitch less the 8 px gap the model adds), so the order of retreat follows this bar and not the VM's.
+    for(auto it = explorerCommandButtons_.cbegin(); it != explorerCommandButtons_.cend(); ++it) {
+        QAbstractButton* b = it.value();
+        if(!b) continue;
+        const CB::Id id = CB::Id(it.key());
+        const bool iconOnly = id >= CB::Id::Cut && id <= CB::Id::Delete;
+        c.widths[it.key()] = iconOnly ? qMax(1, b->minimumWidth() - 8) : qMax(b->minimumWidth(), b->sizeHint().width());
+    }
+    // before the first layout the bar is as wide as its hint: no opinion about the width until the window gave it a real one
+    c.width = explorerCommands_ && explorerCommands_->width() >= 600 ? explorerCommands_->width() : 0;
+    TabPage* page = currentPage();
+    if(!page) return c;
+    const Fm::FilePath path = page->path();
+    if(page->isHomePage()) {
+        c.place = CB::Place::Home;
+        if(auto* home = page->homePage()) c.selected = home->selectedCount();
+        return c;
+    }
+    if(page->isComputerPage()) {
+        c.place = CB::Place::Computer;
+        if(auto* computer = page->computerPage()) c.selected = computer->selectedCount();
+        c.canRename = false;   // the app has no "set the label of a drive"
+        return c;
+    }
+    const auto files = page->selectedFiles();
+    c.selected = int(files.size());
+    c.allImages = !files.empty();
+    c.canRename = false;
+    for(const auto& file : files) {
+        if(file->isDir()) c.hasFolder = true;
+        if(!isImageInfo(*file)) c.allImages = false;
+        if(file->canSetName()) c.canRename = true;
+    }
+    c.singleArchive = files.size() == 1 && isZipInfo(*files.front());
+    if(path && path.hasUriScheme("trash")) {
+        c.place = CB::Place::Trash;
+        if(c.selected > 0) c.trashEmpty = false;
+        else if(explorerTrashFull_ >= 0) c.trashEmpty = explorerTrashFull_ == 0;   // the navigation pane's monitor of trash:/// (one monitor, one source)
+        else c.trashEmpty = !(page->folder() && page->folder()->isLoaded() && !page->folder()->isEmpty());
+    }
+    else if(path && path.hasUriScheme("network")) c.place = CB::Place::Network;
+    else if(path && path.isNative() && !path.parent()) c.place = CB::Place::DriveRoot;
+    else c.place = CB::Place::Folder;
+    return c;
+}
+
+void MainWindow::syncExplorerCommandBar() {
+    if(!explorerCommands_ || explorerCommandButtons_.isEmpty() || explorerCommandSyncing_) return;
+    const QScopedValueRollback<bool> guard(explorerCommandSyncing_, true);
+    const CB::Context ctx = explorerCommandContext();
+    const CB::Layout lay = CB::layout(ctx);
+    if(qEnvironmentVariableIsSet("EXPLORER_CMDBAR_DEBUG")) qWarning("cmdbar place=%d sel=%d img=%d zip=%d width=%d bar=%lld overflow=%lld", int(ctx.place), ctx.selected, ctx.allImages, ctx.singleArchive, ctx.width, qint64(lay.bar.size()), qint64(lay.overflow.size()));
+    QHash<int, CB::Button> onBar;
+    explorerCommandEnabled_.clear();
+    for(const CB::Button& b : lay.bar) {
+        onBar.insert(int(b.id), b);
+        if(lay.measured) explorerCommandEnabled_.insert(int(b.id), b.enabled);   // not measured (Rede with an item): the app keeps what it did
+    }
+    QList<int> overflow;
+    for(const CB::Button& b : lay.overflow) overflow << int(b.id);
+    explorerOverflowIds_ = overflow;
+    explorerSortInMore_ = lay.sortAsSubmenu;
+    explorerViewInMore_ = lay.viewAsSubmenu;
+
+    // Visibility: nothing is rebuilt, the actions of the bar are shown and hidden (focus, Tab order and accessible names stay with the buttons).
+    bool selectionGroup = false;
+    for(auto it = explorerCommandActions_.cbegin(); it != explorerCommandActions_.cend(); ++it) {
+        const CB::Id id = CB::Id(it.key());
+        const bool always = id == CB::Id::New || (id >= CB::Id::Cut && id <= CB::Id::Delete) || id == CB::Id::More || id == CB::Id::Details;   // never retreat in this window (min 760 px)
+        const bool visible = always || onBar.contains(it.key());
+        if(it.value() && it.value()->isVisible() != visible) it.value()->setVisible(visible);
+        if(visible && (id == CB::Id::EmptyTrash || id == CB::Id::RestoreAll || id == CB::Id::RestoreSelected || id == CB::Id::SetAsBackground
+                       || id == CB::Id::RotateLeft || id == CB::Id::ExtractAll)) selectionGroup = true;
+    }
+    // Enabled: the generic actions get the model's word through explorerCommandAllows() in updateSelectedActions(); the buttons that are not actions follow it here.
+    const auto setButton = [&](CB::Id id, bool enabled) {
+        if(QAbstractButton* b = explorerCommandButtons_.value(int(id)); b && b->isEnabled() != enabled) b->setEnabled(enabled);
+    };
+    if(onBar.contains(int(CB::Id::Sort))) setButton(CB::Id::Sort, onBar[int(CB::Id::Sort)].enabled);
+    if(onBar.contains(int(CB::Id::New))) setButton(CB::Id::New, onBar[int(CB::Id::New)].enabled && ui.menuCreateNew->isEnabled());
+    for(CB::Id id : {CB::Id::EmptyTrash, CB::Id::RestoreAll, CB::Id::RestoreSelected}) {
+        if(QAction* a = explorerCommandActions_.value(int(id)); a && a->isEnabled() != true) a->setEnabled(true);
+    }
+    if(QAction* a = explorerCommandActions_.value(int(CB::Id::ExtractAll)); a && onBar.contains(int(CB::Id::ExtractAll))) {
+        auto* archiver = Fm::Archiver::defaultArchiver();
+        const bool can = archiver && archiver->canExtractArchivesTo() && ctx.selected == 1;
+        a->setEnabled(can);
+        a->setToolTip(can ? CB::sourceText(CB::Id::ExtractAll) : tr("Extrair tudo (nenhum programa de arquivos compactados instalado)"));
+        if(QAbstractButton* b = explorerCommandButtons_.value(int(CB::Id::ExtractAll))) b->setToolTip(a->toolTip());
+    }
+    // Dividers: after Novo; after Excluir while Classificar/Visualizar follow; before the group of the selection.
+    if(explorerCommandDividers_.size() == 3) {
+        const bool second = onBar.contains(int(CB::Id::Sort)) || onBar.contains(int(CB::Id::View));
+        const bool flags[3] = {true, second, selectionGroup};
+        for(int i = 0; i < 3; ++i) if(explorerCommandDividers_[i]->isVisible() != flags[i]) explorerCommandDividers_[i]->setVisible(flags[i]);
+    }
+}
+
+void MainWindow::fillExplorerMoreLead(QMenu* menu) {
+    for(QAction* a : std::as_const(explorerMoreLead_)) { menu->removeAction(a); delete a; }
+    explorerMoreLead_.clear();
+    QAction* first = menu->actions().value(0);
+    const auto add = [&](QAction* a) { menu->insertAction(first, a); explorerMoreLead_ << a; };
+    const auto submenu = [&](CB::Id id, QMenu* sub) {
+        auto* a = new QAction(CB::sourceText(id), menu);
+        a->setMenu(sub);
+        add(a);
+    };
+    if(explorerSortInMore_) submenu(CB::Id::Sort, ui.menuSorting);
+    if(explorerViewInMore_) submenu(CB::Id::View, ui.menu_View_2);
+    for(int id : std::as_const(explorerOverflowIds_)) {
+        if(CB::Id(id) == CB::Id::RotateRight) {   // never on the bar (the VM keeps it here almost always); like Girar para a esquerda it is shown dimmed
+            auto* a = new QAction(icon("refresh"), CB::sourceText(CB::Id::RotateRight), menu);
+            a->setEnabled(false);
+            a->setToolTip(tr("Girar para a direita (indisponível nesta versão)"));
+            add(a);
+            continue;
+        }
+        QAction* bar = explorerCommandActions_.value(id);
+        if(!bar) continue;
+        auto* a = new QAction(bar->icon(), CB::sourceText(CB::Id(id)), menu);
+        a->setEnabled(bar->isEnabled());
+        a->setToolTip(bar->toolTip());
+        connect(a, &QAction::triggered, bar, &QAction::trigger);
+        add(a);
+    }
+    if(!explorerMoreLead_.isEmpty()) {
+        auto* separator = new QAction(menu);
+        separator->setSeparator(true);
+        add(separator);
+    }
+}
+
+void MainWindow::restoreFromTrash(bool all) {
+    TabPage* page = currentPage();
+    if(!page || !page->path() || !page->path().hasUriScheme("trash")) return;
+    Fm::FilePathList paths;
+    if(all) {
+        if(page->folder()) for(const auto& file : page->folder()->files()) paths.push_back(file->path());
+    }
+    else paths = page->selectedFilePaths();
+    if(!paths.empty()) Fm::FileOperation::unTrashFiles(paths, this);   // what the context menu's Restaurar calls (libfm asks about conflicts itself)
+}
+
+void MainWindow::extractSelectedArchive() {
+    // "Extrair tudo": the system archiver, into a NEW folder beside the file named after it (nothing is overwritten; a taken name gets " (n)").
+    TabPage* page = currentPage();
+    auto* archiver = Fm::Archiver::defaultArchiver();
+    if(!page || !archiver || !archiver->canExtractArchivesTo()) return;
+    const auto files = page->selectedFiles();
+    if(files.size() != 1 || !files.front()->path().isNative()) return;
+    const QFileInfo zip(QString::fromUtf8(files.front()->path().localPath().get()));
+    const QDir parent = zip.dir();
+    QString name = zip.completeBaseName().isEmpty() ? zip.fileName() : zip.completeBaseName();
+    QString dest = name;
+    for(int n = 1; QFileInfo::exists(parent.filePath(dest)) && n < 1000; ++n) dest = QStringLiteral("%1 (%2)").arg(name).arg(n);
+    if(QFileInfo::exists(parent.filePath(dest)) || !parent.mkdir(dest)) return;
+    Fm::FilePathList sources;
+    sources.push_back(files.front()->path());
+    archiver->extractArchivesTo(nullptr, sources, Fm::FilePath::fromLocalPath(parent.filePath(dest).toLocal8Bit().constData()));
 }
 }

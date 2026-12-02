@@ -1067,6 +1067,7 @@ private:
         const QModelIndex node = findRole(QStringLiteral("trash"));
         if(!node.isValid()) return;
         const QVariant now = node.data(kTrashFullKey);
+        if(window()) window()->setProperty("explorerTrashFull", full);   // wave 34: the command bar of the window reads it (one monitor of trash:/// for the window)
         if(now.isValid() && now.toBool() == full) return;
         model_->setData(node, full, kTrashFullKey);
         viewport()->update();

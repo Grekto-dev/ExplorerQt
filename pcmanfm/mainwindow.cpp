@@ -57,6 +57,7 @@
 #include "explorertransient.h"
 #include "explorerwindowshape.h"
 #include "explorerfileprompts.h"
+#include "explorercommandbarmodel.h"
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/bookmarkaction.h>
 #include <libfm-qt6/fileoperation.h>
@@ -1938,6 +1939,7 @@ void MainWindow::updateViewMenuForCurrentPage() {
 
 // Update the enabled state of File and Edit actions for selected files
 void MainWindow::updateSelectedActions() {
+    syncExplorerCommandBar();   // wave 34: the model of the bar first (what is shown, what each generic button may be)
     bool hasAccessible = false;
     bool hasDeletable = false;
     int renamable = 0;
@@ -1960,10 +1962,11 @@ void MainWindow::updateSelectedActions() {
         ui.actionFileProperties->setEnabled(files.size() > 0);
         ui.actionCopyFullPath->setEnabled(files.size() == 1);
     }
-    ui.actionCopy->setEnabled(hasAccessible);
-    ui.actionCut->setEnabled(hasDeletable);
-    ui.actionDelete->setEnabled(hasDeletable);
-    ui.actionRename->setEnabled(renamable > 0);
+    namespace CB = ExplorerCommandBarModel;
+    ui.actionCopy->setEnabled(hasAccessible && explorerCommandAllows(int(CB::Id::Copy)));
+    ui.actionCut->setEnabled(hasDeletable && explorerCommandAllows(int(CB::Id::Cut)));
+    ui.actionDelete->setEnabled(hasDeletable && explorerCommandAllows(int(CB::Id::Delete)));
+    ui.actionRename->setEnabled(renamable > 0 && explorerCommandAllows(int(CB::Id::Rename)));
     ui.actionBulkRename->setEnabled(renamable > 1);
 }
 
@@ -2022,12 +2025,13 @@ void MainWindow::updateUIForCurrentPage(bool setFocus) {
             isNative = info->isNative();
         }
     }
-    ui.actionPaste->setEnabled(isWritable);
-    ui.menuCreateNew->setEnabled(isWritable);
+    ui.actionPaste->setEnabled(isWritable && explorerCommandAllows(int(ExplorerCommandBarModel::Id::Paste)));
+    ui.menuCreateNew->setEnabled(isWritable && explorerCommandAllows(int(ExplorerCommandBarModel::Id::New)));
     // disable creation shortcuts too
     ui.actionNewFolder->setEnabled(isWritable);
     ui.actionNewBlankFile->setEnabled(isWritable);
     ui.actionCreateLauncher->setEnabled(isWritable && isNative);
+    syncExplorerCommandBar();   // Novo follows the menu's enabled state set just above
 }
 
 void MainWindow::onStackedWidgetWidgetRemoved(int index) {
@@ -2099,9 +2103,11 @@ void MainWindow::onTabPageTitleChanged() {
                         isWritable = info->isWritable();
                     }
                 }
-                ui.actionPaste->setEnabled(isWritable);
-                ui.menuCreateNew->setEnabled(isWritable);
+                syncExplorerCommandBar();   // the nature of the folder may have changed with this chdir
+                ui.actionPaste->setEnabled(isWritable && explorerCommandAllows(int(ExplorerCommandBarModel::Id::Paste)));
+                ui.menuCreateNew->setEnabled(isWritable && explorerCommandAllows(int(ExplorerCommandBarModel::Id::New)));
                 ui.actionNewFolder->setEnabled(isWritable);
+                syncExplorerCommandBar();
                 ui.actionNewBlankFile->setEnabled(isWritable);
                 ui.actionCreateLauncher->setEnabled(isWritable && isNative);
             }
@@ -2416,6 +2422,12 @@ bool MainWindow::event(QEvent* event) {
         break;
     case QEvent::WindowActivate:
         lastActive_ = this;
+        break;
+    case QEvent::DynamicPropertyChange:   // the navigation pane tells whether the Lixeira holds something (it owns the monitor): the bar follows
+        if(static_cast<QDynamicPropertyChangeEvent*>(event)->propertyName() == "explorerTrashFull") {
+            explorerTrashFull_ = property("explorerTrashFull").toBool() ? 1 : 0;
+            QTimer::singleShot(0, this, [this] { updateSelectedActions(); });
+        }
         break;
     case QEvent::Show:
     case QEvent::Hide:
