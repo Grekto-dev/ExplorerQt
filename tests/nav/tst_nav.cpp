@@ -511,7 +511,9 @@ private Q_SLOTS:
             const int top = r.bottom() + 1 - kExplorerNavItemHeight + (kExplorerNavItemHeight - kExplorerNavIconSize) / 2;
             const QRect box(36, top, kExplorerNavIconSize, kExplorerNavIconSize);
             QImage want(got.size(), QImage::Format_RGB32); want.fill(Qt::white);
-            { QPainter p(&want); ExplorerIcons::icon(role).paint(&p, box, Qt::AlignCenter, QIcon::Normal); }
+            // the Lixeira row shows the empty or the full bin (w33): the node says which (Qt::UserRole + 104), the picture is that state's
+            const QIcon wanted = role == QLatin1String("trash") ? ExplorerIcons::trashIcon(idx.data(Qt::UserRole + 104).toBool()) : ExplorerIcons::icon(role);
+            { QPainter p(&want); wanted.paint(&p, box, Qt::AlignCenter, QIcon::Normal); }
             if(got.copy(box) != want.copy(box)) { got.copy(box).save(QStringLiteral("/home/pedro/.hermes/cache/scratch/nav/got_%1.png").arg(role)); want.copy(box).save(QStringLiteral("/home/pedro/.hermes/cache/scratch/nav/want_%1.png").arg(role)); }
             QVERIFY2(got.copy(box) == want.copy(box), qPrintable(label + QStringLiteral(" box %1,%2 row %3..%4").arg(box.x()).arg(box.y()).arg(r.top()).arg(r.bottom())));
             QCOMPARE(idx.data(Qt::DecorationRole).value<QIcon>().cacheKey(), before);
