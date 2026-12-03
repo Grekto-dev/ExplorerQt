@@ -17,3 +17,31 @@ target_link_libraries(tst_foldermodelindex PRIVATE pcmanfm-core Qt6::Test Qt6::W
 add_test(NAME libfm-foldermodel-index COMMAND tst_foldermodelindex)
 set_tests_properties(libfm-foldermodel-index PROPERTIES TIMEOUT 300
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# w45 (patches/libfm-qt/0007): Fm::Folder's pending monitor events live in hash-indexed queues (same behaviour as the old vectors, no O(n^2) in a burst)
+add_executable(tst_folderevents tst_folderevents.cpp)
+target_compile_options(tst_folderevents PRIVATE -fexceptions)
+set_target_properties(tst_folderevents PROPERTIES AUTOUIC OFF)
+target_link_libraries(tst_folderevents PRIVATE pcmanfm-core Qt6::Test Qt6::Widgets)
+add_test(NAME libfm-folder-events COMMAND tst_folderevents)
+set_tests_properties(libfm-folder-events PROPERTIES TIMEOUT 300
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# w45 (patches/libfm-qt/0008): a same-filesystem copy reports its progress per block (8 MiB) and pauses / cancels in the middle of the file; ~800 MiB of
+# temporary files (deleted at the end) inside TMPDIR
+add_executable(tst_copy_progress ../transfer/tst_copy_progress.cpp)
+target_compile_options(tst_copy_progress PRIVATE -fexceptions)
+set_target_properties(tst_copy_progress PROPERTIES AUTOUIC OFF)
+target_link_libraries(tst_copy_progress PRIVATE pcmanfm-core Qt6::Test Qt6::Widgets)
+add_test(NAME libfm-copy-progress COMMAND tst_copy_progress)
+set_tests_properties(libfm-copy-progress PROPERTIES TIMEOUT 300 LABELS "transfer"
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# w45 (patches/libfm-qt/0010): the per-file query of Fm::FileInfoJob does not ask for access::can-trash (a mount-table parse per file on another filesystem)
+add_executable(tst_fileinfojob tst_fileinfojob.cpp)
+target_compile_options(tst_fileinfojob PRIVATE -fexceptions)
+set_target_properties(tst_fileinfojob PROPERTIES AUTOUIC OFF)
+target_link_libraries(tst_fileinfojob PRIVATE pcmanfm-core Qt6::Test Qt6::Widgets)
+add_test(NAME libfm-fileinfo-job COMMAND tst_fileinfojob)
+set_tests_properties(libfm-fileinfo-job PROPERTIES TIMEOUT 120
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")

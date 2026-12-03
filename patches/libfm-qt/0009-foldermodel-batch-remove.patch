@@ -1,0 +1,55 @@
+diff --git a/src/foldermodel.cpp b/src/foldermodel.cpp
+index f464787..19499c9 100644
+--- a/src/foldermodel.cpp
++++ b/src/foldermodel.cpp
+@@ -21,6 +21,9 @@
+ #include "foldermodel.h"
+ #include <iostream>
+ #include <algorithm>
++#include <string>
++#include <unordered_map>
++#include <vector>
+ #include <QtAlgorithms>
+ #include <qmimedata.h>
+ #include <QMimeData>
+@@ -129,6 +132,40 @@ void FolderModel::onFilesChanged(std::vector<Fm::FileInfoPair>& files) {
+ }
+ 
+ void FolderModel::onFilesRemoved(const Fm::FileInfoList& files) {
++    if(files.size() > 1) {
++        // A batch (another process deleting or renaming thousands of files): the one-by-one removal below looks the name up with a linear scan,
++        // erases from the middle of the list and sends one rowsRemoved per file, i.e. O(n^2) in the list size. Here the rows to take out are found in
++        // ONE pass and removed in blocks of consecutive rows, last block first (the rows before it do not move).
++        // Same result as the loop below: for every name in `files` the FIRST row that shows that name goes (a virtual folder may show two files
++        // with one name: two entries in `files` then take two rows, one entry takes one).
++        std::unordered_map<std::string, int> pending;
++        pending.reserve(files.size());
++        for(auto& info : files) {
++            ++pending[info->name()];
++        }
++        std::vector<int> rows;
++        for(int i = 0; i < items.size() && !pending.empty(); ++i) {
++            auto it = pending.find(items.at(i).info->name());
++            if(it != pending.end()) {
++                rows.push_back(i);
++                if(--it->second == 0) {
++                    pending.erase(it);
++                }
++            }
++        }
++        for(size_t end = rows.size(); end > 0;) {
++            size_t begin = end - 1;
++            while(begin > 0 && rows[begin - 1] == rows[begin] - 1) {
++                --begin;
++            }
++            beginRemoveRows(QModelIndex(), rows[begin], rows[end - 1]);
++            items.erase(items.begin() + rows[begin], items.begin() + rows[end - 1] + 1);
++            infoIndexValid_ = false;   // the rows behind the removed ones moved up: the next lookup rebuilds the index
++            endRemoveRows();
++            end = begin;
++        }
++        return;
++    }
+     for(auto& info : files) {
+         int row;
+         QList<FolderModelItem>::iterator it = findItemByName(info->name().c_str(), &row);

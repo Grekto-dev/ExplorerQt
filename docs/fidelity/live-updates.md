@@ -55,7 +55,7 @@ Latências típicas (faixa de 3-6 repetições). «=» = igual à linha da prime
 | Pasta em FUSE/sshfs/NFS/SMB (mudança feita pelo servidor) | criar / apagar | **-1 / -1** (F5 mostra em 10 ms) | 0,3-0,6 s no teste (intervalos de teste 0,3 s); em uso real 8 s → 16 s → 32 s |
 | Sistema recusa inotify (limite de instâncias: `Unable to find default local file monitor type`; ou limite de watches: o GIO cria o monitor e ele nunca dispara) | criar / apagar | **-1 / -1** (só `qDebug`, nenhum aviso) | 0,3-0,6 s no teste (os dois casos) |
 
-Continuam lacunas (§ LACUNAS): resultados de pesquisa `search://` (-1/-1) e a rajada de 10 000 arquivos.
+Continuam lacunas (§ LACUNAS): resultados de pesquisa `search://` (-1/-1). A rajada de 10 000 arquivos deixou de ser lacuna (w45, patches `0007`, `0009`, `0010` do libfm-qt: seção «Rajada»).
 
 ## Rajada (outro processo cria N arquivos de uma vez; pasta de 2 000 itens aberta em Detalhes, 1 núcleo)
 
@@ -64,13 +64,38 @@ Continuam lacunas (§ LACUNAS): resultados de pesquisa `search://` (-1/-1) e a r
 | 1 000 | 575-1 363 ms | 64-129 ms / 76-151 ms | 305-709 ms | **29-37 ms** | 2-3 |
 | 10 000 | 8 692 ms | **3 022 ms** / 3 037 ms | 5 734 ms | **4 132 ms** (a janela congela 4 s) | 3 |
 
+**Depois (w45; `tst_liveupdates burst`, mesmo roteiro; patches `0007-folder-event-queues` + `0009-foldermodel-batch-remove` + `0010-fileinfojob-no-can-trash`):**
+
+| N | todos aparecem | CPU da thread principal (até completar / +1,5 s) | CPU do processo | maior travada do laço de eventos | lotes `rowsInserted` |
+|---|---|---|---|---|---|
+| 1 000 | 981 ms | 66 ms / 90 ms | 575 / 599 ms | **19 ms** | 2 |
+| 10 000 | 4 949 ms | **289 ms** / 315 ms | 2 787 ms | **149 ms** (antes 4 132 ms) | 3 |
+
+A linha `rajada 10000|laço de eventos nao trava` saiu de `kGaps` e agora é afirmada em toda execução (a linha de 10 000 não depende mais de `LIVE_BIG=1`).
+
+Medido com o app real à parte (`.state/p8/w45/burst_cpu.py`: `explorerqt` Debug offscreen, UM núcleo, HOME/bus privados, pasta de 2 000 itens; CPU da thread principal por `schedstat`, não relógio de parede; 3 rodadas alternadas antes/depois, mesmo binário, só a `libfm-qt6.so` muda):
+
+| outro processo faz | antes (CPU thread principal) | depois (patches 0007+0009) | CPU do processo antes → depois |
+|---|---|---|---|
+| cria 1 000 | 65-98 ms | 27-55 ms | 0,55-0,87 s → 0,50-0,76 s |
+| cria 10 000 | 5,2-6,5 s | **0,20-0,24 s** | 9,9-12,6 s → 5,6-5,8 s (0010: → 2,5-2,9 s) |
+| cria 20 000 | 9,8-13,0 s | **0,56-0,66 s** | 17,9-19,5 s → 11,8-16,4 s |
+| apaga 10 000 (2 000 ficam) | 9,7-17,2 s | **0,09-0,16 s** | 9,7-17,2 s → 0,11-0,18 s |
+| renomeia 10 000 (apaga + cria) | 15,6-20,2 s | 5,5-10,3 s (o resto é pintura e o `FileInfoJob`) | 20,8-26,2 s → 10,3-17,3 s |
+| `touch` em 10 000 existentes | 1,6 s | 0,12 s | 5,9-6,4 s → 4,2-5,4 s |
+
+Correções (libfm-qt, 1 patch por assunto): **0007** troca os três `std::vector<FilePath>` de `Fm::Folder` (arquivos a adicionar/atualizar/apagar) por filas com índice hash (`Fm::PathQueue`);
+**0009** faz `FolderModel::onFilesRemoved` tirar um lote numa passada e em blocos de linhas consecutivas (uma busca linear + um `erase` no meio + um `rowsRemoved` por arquivo: O(n²));
+**0010** tira `access::can-trash` da consulta por arquivo do `FileInfoJob` (em pasta fora do sistema de arquivos da lixeira, o GIO relia a tabela de montagem a cada arquivo: ~45 % do worker). O que sobra de CPU
+do processo numa rajada de criação é o `FileInfoJob` (statx + tipo MIME de 10 000 arquivos, em worker; Release é ~10× menor).
+
 Depois da rajada de 1 000 e de 10 000: a **seleção** (um arquivo selecionado e corrente), a **rolagem** (item do topo igual, `scroll` idêntico) e o **editor de renomear aberto** sobrevivem.
 O libfm junta a rajada em 2-3 inserções de linhas (não uma por arquivo): o app NÃO precisa de temporizador de UI próprio.
 
 **Onde vão os 3 s da rajada de 10 000** (amostrador SIGPROF 1 kHz, app real, `explorerqt` Debug, pasta de 2 000 + 10 000 criados): 45,6 % das amostras estão em
 `Fm::Folder::onFileChangeEvents` → `std::find` sobre `paths_to_add/update/del` (`std::vector<FilePath>`) com `FilePath::operator==` (`g_file_equal`), **para CADA evento**:
 quadrático (64 ms para 1 000 → 3 022 ms para 10 000 = 47× para 10× mais). Outros ~39 % são o trabalho linear do `FileInfoJob` (statx de 10 000 arquivos, em worker).
-É código do libfm-qt: ver LACUNAS.
+(Era código do libfm-qt: corrigido pelo patch `0007`, ver acima.)
 
 ## Custo em repouso (app real offscreen, 1 núcleo, pasta de 50 000 arquivos + abas de 5 arquivos)
 
@@ -112,10 +137,8 @@ antes 9,8 / 11,8 / 15,2 s; depois 14,4 / 13,9 / 15,7 s. A variação entre repet
 
 ## LACUNAS restantes (por importância para o usuário)
 
-1. **Rajada de 10 000+ arquivos congela a janela ~4 s (Debug; não medido em Release)** — libfm-qt, NÃO aplicado (exige reconstruir o overlay, 20-40 min).
-   Plano: em `Fm::Folder` trocar as buscas `std::find` nos três vetores por `std::unordered_set<std::string>` (chave: `g_file_get_uri` ou o `g_file_hash`) mantido junto
-   (`eventFileAdded/Changed/Deleted`, `processPendingChanges`, `onFileInfoFinished`); novo `patches/libfm-qt/0007-folder-event-sets.patch` + os dois hashes em `build-libfm-overlay.sh`. Estimativa: 1,5-2 h (patch 40 linhas, overlay 20-40 min,
-   reconstruir o app do zero, `tst_liveupdates` com `LIVE_BIG=1` tira a linha `rajada 10000` de `kGaps`).
+1. ~~Rajada de 10 000+ arquivos congela a janela ~4 s~~ — **resolvido no w45** (patches `0007`, `0009`, `0010` do libfm-qt; medidas na seção «Rajada»): a maior travada do laço de eventos foi de 4 132 ms para 149 ms
+   e a CPU da thread principal de 3,0 s para 0,29 s (10 000 arquivos). Resta o trabalho linear do `FileInfoJob` numa thread à parte (em UM núcleo ele ainda compete com a janela).
 2. **Resultados de pesquisa (`search://`)** não ficam vivos: o resultado de `FileSearchDialog` é uma varredura única (o job de busca do libfm não tem monitor). Decisão de produto (o Windows atualiza a
    pesquisa em andamento): reexecutar a busca ao receber o aviso de qualquer pasta-raiz custaria uma varredura recursiva por evento.
 3. **Início aberto e janela ATIVA**: um arquivo apagado por outro programa só some ao voltar à janela (não há monitor por arquivo/pasta fixada: seria 1 watch por linha).
@@ -128,7 +151,7 @@ antes 9,8 / 11,8 / 15,2 s; depois 14,4 / 13,9 / 15,7 s. A variação entre repet
 
 ```
 .state/w31-build.sh tst_liveupdates explorerqt
-LIVE_MEASURE=1 LIVE_MATRIX=/tmp/m.tsv .state/live-run.sh               # mede tudo (LIVE_BIG=1 inclui a rajada de 10 000; W43_PIN=3 fixa o núcleo)
+LIVE_MEASURE=1 LIVE_MATRIX=/tmp/m.tsv .state/live-run.sh               # mede tudo (W43_PIN=3 fixa o núcleo)
 .state/w31-run.sh '^live-updates'                                       # os 3 CTest: afirma
 tests/live/idle_cost.py <explorerqt> <overlay/lib> --tabs 1,10,50 --files 50000 --cpu 3 [--burst 10000]
 ```

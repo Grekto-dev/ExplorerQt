@@ -1,0 +1,230 @@
+diff --git a/src/core/folder.cpp b/src/core/folder.cpp
+index 710a913..082f123 100644
+--- a/src/core/folder.cpp
++++ b/src/core/folder.cpp
+@@ -302,6 +302,7 @@ void Folder::processPendingChanges() {
+     FileInfoJob* info_job = nullptr;
+     if(!paths_to_update.empty() || !paths_to_add.empty()) {
+         FilePathList paths;
++        paths.reserve(paths_to_add.size() + paths_to_update.size());
+         paths.insert(paths.end(), paths_to_add.cbegin(), paths_to_add.cend());
+         paths.insert(paths.end(), paths_to_update.cbegin(), paths_to_update.cend());
+         info_job = new FileInfoJob{paths};
+@@ -338,7 +339,7 @@ void Folder::processPendingChanges() {
+         if(it != files_.end()) {
+             deleted_files.push_back(it->second);
+             files_.erase(it);
+-            path_it = paths_to_del.erase(path_it);
++            path_it = paths_to_del.erase(path_it);  // O(1): PathQueue (it was a vector erase: O(n) per file)
+         }
+         else {
+             ++path_it;
+@@ -380,18 +381,15 @@ void Folder::queueUpdate() {
+ bool Folder::eventFileAdded(const FilePath &path) {
+     bool added = true;
+     // G_LOCK(lists);
+-    if(std::find(paths_to_del.cbegin(), paths_to_del.cend(), path) != paths_to_del.cend()) {
++    // NOTE: the three queues are hash-indexed (PathQueue): every test below is O(1). They were
++    // std::vector + std::find, i.e. O(queue length) per monitor event and O(n^2) for a burst of n files.
++    if(paths_to_del.erase(path)) {
+         // if the file was going to be deleted, its addition means an update,
+         // so remove it from the deletion queue and add it to the update queue
+-        paths_to_del.erase(std::remove(paths_to_del.begin(), paths_to_del.end(), path), paths_to_del.cend());
+-        if(std::find(paths_to_update.cbegin(), paths_to_update.cend(), path) == paths_to_update.cend()) {
+-            paths_to_update.push_back(path);
+-        }
+-    }
+-    else if(std::find(paths_to_add.cbegin(), paths_to_add.cend(), path) == paths_to_add.cend()) {
+-        paths_to_add.push_back(path);
++        paths_to_update.append(path);
+     }
+-    else { // file already queued for adding, don't duplicate
++    else if(!paths_to_add.append(path)) {
++        // file already queued for adding, don't duplicate
+         added = false;
+     }
+ 
+@@ -405,9 +403,8 @@ bool Folder::eventFileAdded(const FilePath &path) {
+ bool Folder::eventFileChanged(const FilePath &path) {
+     bool added;
+     // G_LOCK(lists);
+-    if(std::find(paths_to_update.cbegin(), paths_to_update.cend(), path) == paths_to_update.cend()
+-       && std::find(paths_to_add.cbegin(), paths_to_add.cend(), path) == paths_to_add.cend()) {
+-        paths_to_update.push_back(path);
++    if(!paths_to_update.contains(path) && !paths_to_add.contains(path)) {
++        paths_to_update.append(path);
+         added = true;
+         queueUpdate();
+     }
+@@ -425,10 +422,9 @@ void Folder::eventFileDeleted(const FilePath& path) {
+     /* WARNING: If the file is in the addition queue, we should not remove it from that queue
+        and ignore its deletion because it may have been added by the directory list job, in
+        which case, ignoring an addition-deletion sequence would result in a nonexistent file. */
+-    if(std::find(paths_to_del.cbegin(), paths_to_del.cend(), path) == paths_to_del.cend()) {
+-        paths_to_del.push_back(path);
++    if(paths_to_del.append(path)) {
+         // the update queue can be cancelled for a file that is going to be deleted
+-        paths_to_update.erase(std::remove(paths_to_update.begin(), paths_to_update.end(), path), paths_to_update.cend());
++        paths_to_update.erase(path);
+     }
+     else {
+         deleted = false;
+@@ -462,8 +458,10 @@ void Folder::onDirChanged(GFileMonitorEvent evt) {
+     case G_FILE_MONITOR_EVENT_CHANGED: {
+         std::lock_guard<std::mutex> lock{mutex_};
+         pending_change_notify = true;
+-        if(std::find(paths_to_update.cbegin(), paths_to_update.cend(), dirPath_) != paths_to_update.cend()) {
+-            paths_to_update.push_back(dirPath_);
++        if(paths_to_update.contains(dirPath_)) {
++            // (upstream pushed a second copy of the folder's own path here; that can never happen, because the
++            // folder itself is not queued by onFileChangeEvents(). The queue holds a path once.)
++            paths_to_update.append(dirPath_);
+             queueUpdate();
+         }
+         /* g_debug("folder is changed"); */
+diff --git a/src/core/folder.h b/src/core/folder.h
+index 922a387..0e14cd7 100644
+--- a/src/core/folder.h
++++ b/src/core/folder.h
+@@ -36,6 +36,7 @@
+ #include "fileinfo.h"
+ #include "job.h"
+ #include "volumemanager.h"
++#include "pathqueue_p.h"
+ 
+ namespace Fm {
+ 
+@@ -164,9 +165,9 @@ private:
+     /* for file monitor */
+     bool has_idle_reload_handler;
+     bool has_idle_update_handler;
+-    FilePathList paths_to_add;
+-    FilePathList paths_to_update;
+-    FilePathList paths_to_del;
++    PathQueue paths_to_add;
++    PathQueue paths_to_update;
++    PathQueue paths_to_del;
+     // GSList* pending_jobs;
+     bool pending_change_notify;
+     bool filesystem_info_pending;
+diff --git a/src/core/pathqueue_p.h b/src/core/pathqueue_p.h
+new file mode 100644
+index 0000000..0978b8b
+--- /dev/null
++++ b/src/core/pathqueue_p.h
+@@ -0,0 +1,115 @@
++/*
++ * SPDX-License-Identifier: LGPL-2.1-or-later
++ * Copyright (C) 2026 Grekto
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
++ */
++
++// Private libfm-qt implementation detail (patch 0007); not public API.
++#ifndef FM2_PATHQUEUE_P_H
++#define FM2_PATHQUEUE_P_H
++
++#include <list>
++#include <unordered_map>
++#include "filepath.h"
++
++namespace Fm {
++
++// A FIFO of paths without duplicates: it answers contains() / append() / erase() in O(1) (hash index over the
++// list nodes) and walks in insertion order.
++//
++// Fm::Folder keeps its pending monitor events (added / changed / deleted files) in three of these. It used to keep
++// three std::vector<FilePath> and run std::find (g_file_equal) over them for EVERY event, and a std::remove over
++// them for every re-created or deleted file: a directory that receives N events in one go cost O(N^2) (10 000 new
++// files froze the window for ~4 s). The observable behaviour is the same as the vectors had: a path is queued once
++// (append() of a queued path does nothing), the order is the order of the first append(), erase() takes every copy
++// of the path out and keeps the order of the others.
++class PathQueue {
++public:
++    using List = std::list<FilePath>;
++    using const_iterator = List::const_iterator;
++    using iterator = List::iterator;
++
++    bool contains(const FilePath& path) const {
++        return index_.find(path) != index_.end();
++    }
++
++    // Queues the path at the end unless it is already queued. Returns true when it was queued now.
++    bool append(const FilePath& path) {
++        auto ins = index_.emplace(path, iterator{});
++        if(!ins.second) {
++            return false;
++        }
++        ins.first->second = list_.insert(list_.end(), path);
++        return true;
++    }
++
++    // Takes the path out; the others keep their order. Returns true when it was queued.
++    bool erase(const FilePath& path) {
++        auto it = index_.find(path);
++        if(it == index_.end()) {
++            return false;
++        }
++        list_.erase(it->second);
++        index_.erase(it);
++        return true;
++    }
++
++    // Takes out the entry at pos (obtained from this queue) and returns the next one.
++    iterator erase(iterator pos) {
++        index_.erase(*pos);
++        return list_.erase(pos);
++    }
++
++    void clear() {
++        list_.clear();
++        index_.clear();
++    }
++
++    bool empty() const {
++        return list_.empty();
++    }
++
++    std::size_t size() const {
++        return list_.size();
++    }
++
++    iterator begin() {
++        return list_.begin();
++    }
++    iterator end() {
++        return list_.end();
++    }
++    const_iterator begin() const {
++        return list_.begin();
++    }
++    const_iterator end() const {
++        return list_.end();
++    }
++    const_iterator cbegin() const {
++        return list_.cbegin();
++    }
++    const_iterator cend() const {
++        return list_.cend();
++    }
++
++private:
++    List list_;
++    std::unordered_map<FilePath, iterator, FilePathHash> index_;
++};
++
++}  // namespace Fm
++
++#endif  // FM2_PATHQUEUE_P_H
