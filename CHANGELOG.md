@@ -31,7 +31,7 @@ First public release. Forked from PCManFM-Qt 2.4.1 (see [docs/ORIGIN.md](docs/OR
 - **Light and dark themes** that follow the desktop setting live, or can be pinned in Preferences. Colors, spacing, hover states, scroll bars, focus rings and window corners were measured against a Windows 11 reference.
 - **Views**: details (resizable, sortable columns whose widths persist per folder and globally), list, tiles, and four icon sizes; inline rename; a details pane.
 - **Home page** (Quick access, Recent, Favorites, Shared) and a **This PC page** with drives and display modes.
-- **Copy, move and delete dialogs** with progress, a speed graph, pause/resume, conflict resolution and clear error messages, built on a patched libfm-qt (6 local patches, `patches/libfm-qt/`).
+- **Copy, move and delete dialogs** with progress, a speed graph, pause/resume, conflict resolution and clear error messages, built on a patched libfm-qt (10 local patches, `patches/libfm-qt/`).
 - **Properties window** (General, Details, Security) including file attributes and the "allow executing as a program" switch.
 - **Folder Options** dialog, delete-confirmation preferences and a **customizable context menu**.
 - **Drag and drop** between tabs, windows and folders with the Explorer's drop menu and animations.
