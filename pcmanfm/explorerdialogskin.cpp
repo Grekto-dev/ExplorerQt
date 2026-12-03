@@ -232,9 +232,10 @@ private:
 
 class Skin final : public QObject {
 public:
-    explicit Skin(QDialog* dialog) : QObject(dialog), dialog_(dialog) { setObjectName(QStringLiteral("explorerDialogSkin")); }
+    explicit Skin(QDialog* dialog) : QObject(dialog), dialog_(dialog), dialogObject_(dialog) { setObjectName(QStringLiteral("explorerDialogSkin")); }
 
     QPointer<QDialog> dialog_;
+    QPointer<QObject> dialogObject_;   // the same object, read WITHOUT the QDialog downcast (eventFilter runs while the dialog is being destroyed)
     ExplorerDialogChrome* chrome_ = nullptr;
     Underlay* underlay_ = nullptr;
     QString reason_;
@@ -541,13 +542,18 @@ void Skin::updateCursor(Qt::Edges edges) {
 }
 
 bool Skin::eventFilter(QObject* watched, QEvent* event) {
-    QDialog* d = dialog_;
-    if(!d || !chrome_) return false;
+    // ~QWidget / ~QObject of a dialog (and of its children) still send events through this filter after ~QDialog has run: the QPointer is not
+    // null yet, but the object is a plain QWidget and QPointer<QDialog>::data() would be a downcast of it (UBSan vptr). So: never convert
+    // dialog_ before qobject_cast (virtual metaObject(), valid at every stage of the destruction) says it still is a QDialog.
+    QObject* dialogObject = dialogObject_.data();
+    if(!dialogObject || !chrome_) return false;
     const QEvent::Type t = event->type();
-    if(watched != d) {   // a QProgressDialog's own children
+    if(watched != dialogObject) {   // a QProgressDialog's own children
         if((t == QEvent::Resize || t == QEvent::Move || t == QEvent::Show) && !inRelayout_) scheduleRelayout();
         return false;
     }
+    QDialog* d = qobject_cast<QDialog*>(watched);
+    if(!d) return false;   // the dialog is already being destroyed
     switch(t) {
     case QEvent::Resize:
         if(underlay_) underlay_->setGeometry(d->rect());
