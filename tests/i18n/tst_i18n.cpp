@@ -974,7 +974,32 @@ int main(int argc, char** argv) {
         while(!ready() && waited.elapsed() < 60000) QTest::qWait(25);
         out << "SIDEBAR " << sidebar.size() << ' ' << sidebar.join(QStringLiteral(" / ")) << '\n';
         out << "STATUS " << status << '\n';
-        if(!ready()) out << "NOTREADY after " << waited.elapsed() << " ms\n";
+        if(!ready()) {
+            // Say WHAT was missing: the sidebar rows that never came, the status line, and whether gvfsd-trash answers trash:/// at all (the
+            // "Recycle Bin" row only exists when it does: the places model asks it once, at start) and the inotify use of the user.
+            QStringList missing;
+            for(const char* row : {"Home", "Recycle Bin", "This PC"}) if(!sidebar.contains(QString::fromLatin1(row))) missing << QStringLiteral("sidebar row '%1'").arg(QLatin1String(row));
+            if(!status.contains(QStringLiteral("4 items"))) missing << QStringLiteral("status '4 items' (has '%1')").arg(status);
+            GFile* trash = g_file_new_for_uri("trash:///");
+            GError* trashError = nullptr;
+            GFileInfo* trashInfo = g_file_query_info(trash, G_FILE_ATTRIBUTE_TRASH_ITEM_COUNT, G_FILE_QUERY_INFO_NONE, nullptr, &trashError);
+            const QString trashSays = trashInfo ? QStringLiteral("gvfsd-trash answers trash:/// (the places model asked too early or never got the answer)")
+                                                : QStringLiteral("gvfsd-trash does NOT answer trash:/// (%1): the session has no working trash service").arg(QString::fromUtf8(trashError ? trashError->message : "no answer"));
+            if(trashInfo) g_object_unref(trashInfo);
+            if(trashError) g_error_free(trashError);
+            g_object_unref(trash);
+            int inotifyUsed = 0;
+            const QDir proc(QStringLiteral("/proc"));
+            for(const QString& pid : proc.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+                bool number = false; pid.toInt(&number);
+                if(!number) continue;
+                const QDir fds(QStringLiteral("/proc/") + pid + QStringLiteral("/fd"));
+                for(const QString& fd : fds.entryList(QDir::NoDotAndDotDot)) if(QFile::symLinkTarget(fds.filePath(fd)).contains(QStringLiteral("inotify"))) ++inotifyUsed;
+            }
+            QFile inotifyMax(QStringLiteral("/proc/sys/fs/inotify/max_user_instances"));
+            const QString inotifyLimit = inotifyMax.open(QIODevice::ReadOnly) ? QString::fromLatin1(inotifyMax.readAll().trimmed()) : QStringLiteral("?");
+            out << "NOTREADY after " << waited.elapsed() << " ms; missing: " << missing.join(QStringLiteral("; ")) << "; " << trashSays << "; inotify fds open in this user's processes: " << inotifyUsed << " (the limit counts instances; a forked copy counts twice here), limit " << inotifyLimit << "\n";
+        }
         QStringList visible;
         for(QWidget* w : window.findChildren<QWidget*>()) if(w->isVisible() && w->metaObject()->indexOfProperty("text") >= 0) visible << w->property("text").toString();
         out << "VISIBLE " << visible.join(QStringLiteral(" / ")) << '\n';
