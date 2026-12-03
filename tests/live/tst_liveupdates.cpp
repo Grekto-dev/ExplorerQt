@@ -55,9 +55,6 @@ const QSet<QString>& kGaps() {
         // search:// is a one-shot walk of the folders (libfm's search job): the result folder has no monitor at all
         u"resultados de pesquisa|arquivo novo que casa (criado por fora)"_s,
         u"resultados de pesquisa|resultado apagado por fora"_s,
-        // 10 000 files created at once: libfm's Folder::onFileChangeEvents (GUI thread) searches std::vector<FilePath> with
-        // FilePath::operator== (g_file_equal) for EVERY event: quadratic (needs a patch of libfm-qt: docs/fidelity/live-updates.md, LACUNA 1)
-        u"rajada 10000|laço de eventos nao trava (maior travada < 500 ms)"_s,
     };
     return gaps;
 }
@@ -367,7 +364,9 @@ private Q_SLOTS:
     void burst_data() {
         QTest::addColumn<int>("n");
         QTest::newRow("1000") << 1000;
-        if(qEnvironmentVariableIsSet("LIVE_BIG")) QTest::newRow("10000") << 10000;
+        // 10 000 files at once froze the window ~4 s (libfm's Folder::onFileChangeEvents searched std::vector<FilePath> for EVERY event: quadratic);
+        // patches/libfm-qt/0007 fixed it: the longest stall is ~150 ms, so this row is asserted in every run
+        QTest::newRow("10000") << 10000;
     }
     void burst() {
         QFETCH(int, n);
