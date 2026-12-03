@@ -7657,20 +7657,8 @@ They might be useful if those folders are created again.</translation>
         <translation>See more</translation>
     </message>
     <message>
-        <source>Definir como fundo de tela (indisponível nesta versão)</source>
-        <translation>Set as background (not available in this version)</translation>
-    </message>
-    <message>
-        <source>Girar para a esquerda (indisponível nesta versão)</source>
-        <translation>Rotate left (not available in this version)</translation>
-    </message>
-    <message>
         <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
         <translation>Extract all (no archive program installed)</translation>
-    </message>
-    <message>
-        <source>Girar para a direita (indisponível nesta versão)</source>
-        <translation>Rotate right (not available in this version)</translation>
     </message>
     <message>
         <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
@@ -7695,6 +7683,50 @@ They might be useful if those folders are created again.</translation>
     <message>
         <source>Formatar (indisponível nesta versão)</source>
         <translation>Format (not available in this version)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Set as background (select a single picture)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Set as background (local files only)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Set as background (not supported for this type of file)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Set as background (in progress)</translation>
+    </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (in progress)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (not supported for this type of file)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Rotating pictures… %1 of %2</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… and %1 more.</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Rotate pictures</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>The operation could not be started.</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Set as background</translation>
     </message>
 </context>
 <context>
@@ -10036,6 +10068,112 @@ Do you want to replace it?</translation>
     <message>
         <source>Ejetar</source>
         <translation>Eject</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>This type of file cannot be rotated.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Animated or multi-page pictures are not supported.</translation>
+    </message>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>The picture is damaged or cannot be read safely.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>The rotated picture could not be encoded.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>The rotated picture failed the check; the original was not changed.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>The photo's EXIF data is damaged; the file was not changed.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>The orientation stored in the photo is invalid; the file was not changed.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>The photo's EXIF data has no room for the orientation; the file was not changed.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>The file could not be read.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>It is a symbolic link; the file was not changed.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>It is not a regular file.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>The file is too large to rotate.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>The file is read-only.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>You do not have permission to write in this folder.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>The rotated picture could not be saved; the original was not changed.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>The rotated picture could not be saved (disk full or no permission); the original was not changed.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>The file was changed by another program during the operation; nothing was changed.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>The file could not be replaced; the original was not changed.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Setting the desktop background is not possible in this desktop environment.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>The picture file was not found.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>No Xfce screen was found to receive the picture.</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>The program that sets the desktop background could not be started.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>The program that sets the desktop background did not answer in time.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>The desktop background could not be set.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>The desktop background could not be set: %1</translation>
     </message>
 </context>
 </TS>

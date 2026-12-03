@@ -78,7 +78,7 @@ private:
 
 class TabPage;
 class Settings;
-namespace ExplorerCommandBarModel { struct Context; }
+namespace ExplorerCommandBarModel { struct Context; struct Layout; }
 class ExplorerComputerSource;
 
 class MainWindow : public QMainWindow {
@@ -315,6 +315,13 @@ private:
     QList<QString> explorerEjectIds_;                               // the drives the bar's "Ejetar" would take now (set by explorerCommandContext)
     QPointer<class ExplorerComputerSource> explorerEjectSourceOfIds_;
     void extractSelectedArchive();
+    // Wave 37: Definir como fundo de tela / Girar (explorerimageactions.cpp). "Girar para a direita" is a menu-only action: it lives here, not on the bar.
+    void syncExplorerImageActions(const ExplorerCommandBarModel::Layout& layout, const ExplorerCommandBarModel::Context& context);
+    void rotateSelectedImages(bool left);
+    void setSelectedImageAsBackground();
+    QAction* explorerRotateRight_ = nullptr;
+    int explorerRotateRunning_ = 0;                                 // runs in flight (a second one on the same files waits)
+    QPointer<QObject> explorerWallpaperJob_;
     QHash<int, QAbstractButton*> explorerCommandButtons_;               // ExplorerCommandBarModel::Id -> its button
     QHash<int, QAction*> explorerCommandActions_;                   // ... -> the action that shows/hides it in the bar
     QHash<int, bool> explorerCommandEnabled_;                       // ... -> what the model allows now

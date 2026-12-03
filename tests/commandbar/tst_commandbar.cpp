@@ -8,6 +8,7 @@
 #include "view.h"
 #include "exploreranimation.h"
 #include "explorercommandbarmodel.h"
+#include "explorerwallpaper.h"
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/folderview.h>
 #include <QtTest>
@@ -42,6 +43,7 @@ QModelIndex fileIndex(QAbstractItemView* view, const QString& name) {
 class CommandBarTest : public QObject {
     Q_OBJECT
     QTemporaryDir fx_;
+    QTemporaryDir tools_;
     QString shots_ = qEnvironmentVariable("COMMANDBAR_SHOTS");
     using WinPtr = std::unique_ptr<MainWindow>;
 
@@ -87,6 +89,12 @@ class CommandBarTest : public QObject {
 private Q_SLOTS:
     void initTestCase() {
         QVERIFY(fx_.isValid());
+        // wave 37: a fake desktop with a fake tool, so "Definir como fundo de tela" does not depend on the machine running the test (nothing is ever started)
+        QVERIFY(tools_.isValid());
+        { QFile f(tools_.filePath(u"gsettings"_s)); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("#!/bin/sh\n"); f.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner); }
+        auto& seams = ExplorerWallpaper::seams();
+        seams.programDirectory = tools_.path(); seams.environmentSet = true; seams.environment = {u"X-Cinnamon"_s, u"cinnamon"_s};
+        seams.schemasSet = true; seams.schemas = {{u"org.cinnamon.desktop.background"_s, {u"picture-uri"_s, u"picture-options"_s}}};
         QDir().mkdir(fx_.filePath(u"pasta"_s));
         QFile t(fx_.filePath(u"nota.txt"_s)); QVERIFY(t.open(QIODevice::WriteOnly)); t.write("hello"); t.close();
         QImage im(8, 8, QImage::Format_RGB32); im.fill(Qt::red);
@@ -114,14 +122,15 @@ private Q_SLOTS:
             select(*w, {u"foto.png"_s});
             QVERIFY(shown(*w, "explorerSetBackground") && shown(*w, "explorerRotateLeft"));
             QVERIFY(!shown(*w, "explorerExtractAll"));
-            QVERIFY(!btn(*w, "explorerSetBackground")->isEnabled());   // pending (needs the user's decision): dimmed, honest tooltip
-            QVERIFY(btn(*w, "explorerSetBackground")->toolTip().contains(u"indisponível"_s));
+            QVERIFY(btn(*w, "explorerSetBackground")->isEnabled() && btn(*w, "explorerRotateLeft")->isEnabled());   // wave 37: real actions (docs/fidelity/image-actions.md)
+            QVERIFY(!btn(*w, "explorerSetBackground")->toolTip().contains(u"indisponível"_s) && !btn(*w, "explorerRotateLeft")->toolTip().contains(u"indisponível"_s));
             QVERIFY(btn(*w, "explorerCut")->isEnabled() && btn(*w, "explorerCopy")->isEnabled() && btn(*w, "explorerDelete")->isEnabled());
             shot(*w, dark ? u"image-dark"_s : u"image-light"_s);
             select(*w, {u"nota.txt"_s});
             QVERIFY(!shown(*w, "explorerSetBackground") && !shown(*w, "explorerRotateLeft"));
             select(*w, {u"foto.png"_s, u"foto2.png"_s});
-            QVERIFY(shown(*w, "explorerSetBackground"));
+            QVERIFY(shown(*w, "explorerSetBackground") && shown(*w, "explorerRotateLeft"));
+            QVERIFY(!btn(*w, "explorerSetBackground")->isEnabled() && btn(*w, "explorerRotateLeft")->isEnabled());   // the matrix keeps both on for several pictures; this app sets ONE as the background
             select(*w, {u"foto.png"_s, u"nota.txt"_s});
             QVERIFY(!shown(*w, "explorerSetBackground"));   // one picture and one text file: not all images
         }
