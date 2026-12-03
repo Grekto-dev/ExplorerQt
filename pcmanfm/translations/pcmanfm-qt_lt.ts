@@ -1329,6 +1329,10 @@ Pavyzdžiai: AudioVideo, Audio, Video, Development, Education, Game, Graphics, N
         <source>Usar ícones do Windows</source>
         <translation>Naudoti „Windows“ piktogramas</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Šiame kompiuteryje nerasta terminalo emuliatoriaus. Įdiekite jį arba nurodykite terminalo komandą Nuostatose (Išplėstinės).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4226,6 +4230,18 @@ Ar vis tiek norite sujungti šį aplanką</translation>
         <source>%1 item</source>
         <translation>Elementai: %1</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Nepavyko atidaryti aplanko „%1“: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Nepavyko nukopijuoti failo „%1“: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Nepavyko nukopijuoti failo: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6383,6 +6399,10 @@ Jei pritaikysite dabar, tie pakeitimai bus prarasti.</translation>
     <message>
         <source>1 item</source>
         <translation>1 elementas</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Atsisiuntimai</translation>
     </message>
 </context>
 <context>

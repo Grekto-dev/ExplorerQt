@@ -4503,6 +4503,10 @@ lxsudo dbus-run-session -- %s</translation>
         <source>1 item</source>
         <translation>1 aferdis</translation>
     </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Isidar</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerNavMenu</name>

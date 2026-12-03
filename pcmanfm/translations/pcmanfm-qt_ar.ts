@@ -1327,6 +1327,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>استخدام أيقونات Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>لم يتم العثور على محاكي طرفية على هذا الكمبيوتر. ثبّت واحدًا، أو عيّن أمر الطرفية في التفضيلات (متقدم).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4233,6 +4237,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>%1 item</source>
         <translation>%1 عنصر</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>تعذّر فتح المجلد «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>تعذّر نسخ الملف «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>تعذّر نسخ الملف: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6390,6 +6406,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>1 item</source>
         <translation>1 عنصر</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>التنزيلات</translation>
     </message>
 </context>
 <context>

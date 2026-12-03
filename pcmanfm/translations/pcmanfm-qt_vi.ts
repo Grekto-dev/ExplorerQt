@@ -1329,6 +1329,10 @@ Ví dụ: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Dùng biểu tượng Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Không tìm thấy trình giả lập terminal nào trên máy tính này. Hãy cài đặt một trình hoặc đặt lệnh terminal trong Tùy chọn (Nâng cao).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4217,6 +4221,18 @@ Bạn vẫn muốn gộp thư mục này</translation>
         <source>%1 item</source>
         <translation>%1 mục</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Không thể mở thư mục “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Không thể sao chép tệp “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Không thể sao chép tệp: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6374,6 +6390,10 @@ Nếu bạn áp dụng bây giờ, các thay đổi đó sẽ bị mất.</trans
     <message>
         <source>1 item</source>
         <translation>1 mục</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Tải xuống</translation>
     </message>
 </context>
 <context>

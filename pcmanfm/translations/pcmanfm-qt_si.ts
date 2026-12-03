@@ -1324,6 +1324,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Windows නිරූපක භාවිතා කරන්න</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>මෙම පරිගණකයේ ටර්මිනල් අනුකාරකයක් හමු නොවීය. එකක් ස්ථාපනය කරන්න, නැතහොත් මනාප (උසස්) තුළ ටර්මිනල් විධානය සකසන්න.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4205,6 +4209,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>%1 item</source>
         <translation>අයිතම %1</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>“%1” ෆෝල්ඩරය විවෘත කළ නොහැකි විය: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>“%1” ගොනුව පිටපත් කළ නොහැකි විය: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>ගොනුව පිටපත් කළ නොහැකි විය: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6362,6 +6378,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>1 item</source>
         <translation>අයිතම 1</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>බාගැනීම්</translation>
     </message>
 </context>
 <context>

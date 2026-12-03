@@ -1331,6 +1331,10 @@ Exemples : AudioVideo, Audio, Video, Development, Education, Game, Graphics, Net
         <source>Usar ícones do Windows</source>
         <translation>Utiliser les icônes Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Aucun émulateur de terminal n’a été trouvé sur cet ordinateur. Installez-en un ou définissez la commande du terminal dans les Préférences (Avancé).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4218,6 +4222,18 @@ Voulez-vous quand même fusionner ce dossier</translation>
         <source>%1 item</source>
         <translation>%1 élément</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Impossible d’ouvrir le dossier « %1 » : %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Impossible de copier le fichier « %1 » : %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Impossible de copier le fichier : %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6375,6 +6391,10 @@ Si vous appliquez maintenant, ces modifications seront perdues.</translation>
     <message>
         <source>1 item</source>
         <translation>1 élément</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Téléchargements</translation>
     </message>
 </context>
 <context>

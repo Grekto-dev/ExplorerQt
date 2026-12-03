@@ -1331,6 +1331,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Χρήση εικονιδίων Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Δεν βρέθηκε κανένας εξομοιωτής τερματικού σε αυτόν τον υπολογιστή. Εγκαταστήστε έναν ή ορίστε την εντολή του τερματικού στις Προτιμήσεις (Για προχωρημένους).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4222,6 +4226,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>%1 item</source>
         <translation>%1 στοιχείο</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Δεν ήταν δυνατό το άνοιγμα του φακέλου «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Δεν ήταν δυνατή η αντιγραφή του αρχείου «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Δεν ήταν δυνατή η αντιγραφή του αρχείου: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6379,6 +6395,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>1 item</source>
         <translation>1 στοιχείο</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Λήψεις</translation>
     </message>
 </context>
 <context>

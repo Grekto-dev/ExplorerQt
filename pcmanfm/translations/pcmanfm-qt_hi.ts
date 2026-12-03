@@ -1329,6 +1329,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Windows आइकन का उपयोग करें</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>इस कंप्यूटर पर कोई टर्मिनल एमुलेटर नहीं मिला। कोई एक इंस्टॉल करें, या प्राथमिकताएँ (उन्नत) में टर्मिनल कमांड सेट करें।</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4216,6 +4220,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>%1 item</source>
         <translation>%1 आइटम</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>फ़ोल्डर “%1” खोला नहीं जा सका: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>फ़ाइल “%1” कॉपी नहीं की जा सकी: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>फ़ाइल कॉपी नहीं की जा सकी: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6373,6 +6389,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>1 item</source>
         <translation>1 आइटम</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>डाउनलोड</translation>
     </message>
 </context>
 <context>

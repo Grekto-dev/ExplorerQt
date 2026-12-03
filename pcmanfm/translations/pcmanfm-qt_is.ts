@@ -1313,6 +1313,10 @@ Dæmi: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Network
         <source>Usar ícones do Windows</source>
         <translation>Nota Windows-tákn</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Enginn flugstöðvarhermir fannst á þessari tölvu. Settu upp einn eða stilltu flugstöðvarskipunina í Kjörstillingum (Ítarlegt).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4193,6 +4197,18 @@ Viltu samt sameina þessa möppu</translation>
         <source>%1 item</source>
         <translation>%1 atriði</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Ekki tókst að opna möppuna „%1“: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Ekki tókst að afrita skrána „%1“: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Ekki tókst að afrita skrána: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6350,6 +6366,10 @@ Ef þú notar núna glatast þessar breytingar.</translation>
     <message>
         <source>1 item</source>
         <translation>1 atriði</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Niðurhal</translation>
     </message>
 </context>
 <context>

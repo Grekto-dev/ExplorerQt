@@ -1321,6 +1321,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Izmantot Windows ikonas</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Šajā datorā netika atrasts neviens termināļa emulators. Instalējiet kādu vai iestatiet termināļa komandu sadaļā Preferences (Papildu).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4206,6 +4210,18 @@ Vai tomēr vēlaties apvienot šo mapi</translation>
         <source>%1 item</source>
         <translation>Vienumi: %1</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Neizdevās atvērt mapi “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Neizdevās kopēt failu “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Neizdevās kopēt failu: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6363,6 +6379,10 @@ Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
     <message>
         <source>1 item</source>
         <translation>1 vienums</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Lejupielādes</translation>
     </message>
 </context>
 <context>

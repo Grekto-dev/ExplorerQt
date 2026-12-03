@@ -1310,6 +1310,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Erabili Windows-eko ikonoak</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Ez da terminal-emuladorerik aurkitu ordenagailu honetan. Instalatu bat, edo ezarri terminalaren komandoa Hobespenak (Aurreratua) atalean.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4192,6 +4196,18 @@ Nahi duzu hala ere karpeta hau bateratu</translation>
         <source>%1 item</source>
         <translation>%1 elementu</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Ezin izan da “%1” karpeta ireki: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Ezin izan da “%1” fitxategia kopiatu: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Ezin izan da fitxategia kopiatu: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6349,6 +6365,10 @@ Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
     <message>
         <source>1 item</source>
         <translation>1 elementu</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Deskargak</translation>
     </message>
 </context>
 <context>

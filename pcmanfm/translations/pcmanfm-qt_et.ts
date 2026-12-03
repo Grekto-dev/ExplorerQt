@@ -1329,6 +1329,10 @@ Näited: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netwo
         <source>Usar ícones do Windows</source>
         <translation>Kasuta Windowsi ikoone</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Sellest arvutist ei leitud terminaliemulaatorit. Paigaldage mõni või määrake terminali käsk jaotises Eelistused (Täpsemalt).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4220,6 +4224,18 @@ Kas soovite selle kausta ikkagi ühendada</translation>
         <source>%1 item</source>
         <translation>%1 üksus</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Kausta „%1” ei saanud avada: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Faili „%1” ei saanud kopeerida: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Faili ei saanud kopeerida: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6377,6 +6393,10 @@ Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
     <message>
         <source>1 item</source>
         <translation>1 üksus</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Allalaadimised</translation>
     </message>
 </context>
 <context>

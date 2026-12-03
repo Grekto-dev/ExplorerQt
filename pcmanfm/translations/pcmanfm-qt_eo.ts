@@ -1305,6 +1305,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Uzi piktogramojn de Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Neniu terminala imitilo troviĝis en ĉi tiu komputilo. Instalu unu, aŭ difinu la terminalan komandon en Agordoj (Altnivelaj).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4185,6 +4189,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>%1 item</source>
         <translation>%1 elemento</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Ne eblis malfermi la dosierujon “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Ne eblis kopii la dosieron “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Ne eblis kopii la dosieron: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6342,6 +6358,10 @@ Se vi aplikas nun, tiuj ŝanĝoj perdiĝos.</translation>
     <message>
         <source>1 item</source>
         <translation>1 elemento</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Elŝutoj</translation>
     </message>
 </context>
 <context>

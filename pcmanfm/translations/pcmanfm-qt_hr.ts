@@ -1329,6 +1329,10 @@ Primjeri: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Koristi Windows ikone</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Na ovom računalu nije pronađen nijedan emulator terminala. Instalirajte jedan ili postavite naredbu terminala u Postavkama (Napredno).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4225,6 +4229,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>%1 item</source>
         <translation>Stavki: %1</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Nije moguće otvoriti mapu „%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Nije moguće kopirati datoteku „%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Nije moguće kopirati datoteku: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6382,6 +6398,10 @@ Ako sada primijenite, te će se promjene izgubiti.</translation>
     <message>
         <source>1 item</source>
         <translation>1 stavka</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Preuzimanja</translation>
     </message>
 </context>
 <context>

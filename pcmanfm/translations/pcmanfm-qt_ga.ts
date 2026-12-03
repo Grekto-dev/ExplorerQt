@@ -1313,6 +1313,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Úsáid deilbhíní Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Níor aimsíodh aithriseoir teirminéil ar an ríomhaire seo. Suiteáil ceann, nó socraigh ordú an teirminéil sna Sainroghanna (Ardleibhéil).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4197,6 +4201,18 @@ An mian leat an fillteán seo a chumasc fós</translation>
         <source>%1 item</source>
         <translation>%1 mír</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Níorbh fhéidir an fillteán “%1” a oscailt: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Níorbh fhéidir an comhad “%1” a chóipeáil: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Níorbh fhéidir an comhad a chóipeáil: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6354,6 +6370,10 @@ Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
     <message>
         <source>1 item</source>
         <translation>1 mhír</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Íoslódálacha</translation>
     </message>
 </context>
 <context>

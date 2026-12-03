@@ -1321,6 +1321,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Gamitin ang mga icon ng Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Walang nakitang terminal emulator sa computer na ito. Mag-install ng isa, o itakda ang terminal command sa Mga Kagustuhan (Advanced).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4202,6 +4206,18 @@ Gusto mo pa rin bang pagsamahin ang folder na ito</translation>
         <source>%1 item</source>
         <translation>%1 item</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Hindi mabuksan ang folder na “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Hindi makopya ang file na “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Hindi makopya ang file: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6359,6 +6375,10 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
     <message>
         <source>1 item</source>
         <translation>1 item</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Mga Download</translation>
     </message>
 </context>
 <context>

@@ -1329,6 +1329,10 @@ Przykłady: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Ne
         <source>Usar ícones do Windows</source>
         <translation>Użyj ikon Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Na tym komputerze nie znaleziono emulatora terminala. Zainstaluj go lub ustaw polecenie terminala w Preferencjach (Zaawansowane).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4225,6 +4229,18 @@ Czy nadal chcesz scalić ten folder</translation>
         <source>%1 item</source>
         <translation>Elementy: %1</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Nie można otworzyć folderu „%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Nie można skopiować pliku „%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Nie można skopiować pliku: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6382,6 +6398,10 @@ Jeśli zastosujesz teraz, te zmiany zostaną utracone.</translation>
     <message>
         <source>1 item</source>
         <translation>1 element</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Pobrane</translation>
     </message>
 </context>
 <context>

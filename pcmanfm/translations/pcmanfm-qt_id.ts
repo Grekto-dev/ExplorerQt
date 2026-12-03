@@ -1330,6 +1330,10 @@ Contoh: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Networ
         <source>Usar ícones do Windows</source>
         <translation>Gunakan ikon Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Tidak ada emulator terminal yang ditemukan di komputer ini. Pasang satu, atau atur perintah terminal di Preferensi (Lanjutan).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4218,6 +4222,18 @@ Apakah Anda tetap ingin menggabungkan folder ini</translation>
         <source>%1 item</source>
         <translation>%1 item</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Tidak dapat membuka folder “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Tidak dapat menyalin berkas “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Tidak dapat menyalin berkas: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6375,6 +6391,10 @@ Jika Anda menerapkan sekarang, perubahan tersebut akan hilang.</translation>
     <message>
         <source>1 item</source>
         <translation>1 item</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Unduhan</translation>
     </message>
 </context>
 <context>

@@ -1871,6 +1871,18 @@ Do you still want to merge this folder</translation>
         <source>Tempo restante: Cerca de %1</source>
         <translation>Time remaining: About %1</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Could not open the folder “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Could not copy the file: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Could not copy the file “%1”: %2</translation>
+    </message>
 </context>
 <context>
     <name>Fm::FileMenu</name>
@@ -2869,6 +2881,10 @@ Do you still want to merge this folder</translation>
         <location line="+10"/>
         <source>Usar ícones do Windows</source>
         <translation>Use Windows icons</translation>
+    </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5674,6 +5690,10 @@ If you apply now, those changes will be lost.</translation>
         <location line="+8"/>
         <source>%1 bytes</source>
         <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
     </message>
 </context>
 <context>

@@ -1293,6 +1293,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Usar icones de Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Null emulator de terminal esset trovat sur ti computator. Installa un o defini li comande del terminal in Preferenties (Avansat).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -3996,6 +4000,18 @@ Esque vu vole tamen fusionar ti folder</translation>
     <message>
         <source>%1 item</source>
         <translation>%1 element</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Ne esset possibil aperter li fólder “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Ne esset possibil copiar li file “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Ne esset possibil copiar li file: %1</translation>
     </message>
 </context>
 <context>

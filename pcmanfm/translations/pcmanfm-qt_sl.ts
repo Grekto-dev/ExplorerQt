@@ -1313,6 +1313,10 @@ Primeri: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netwo
         <source>Usar ícones do Windows</source>
         <translation>Uporabi ikone Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Na tem računalniku ni bilo najdenega nobenega emulatorja terminala. Namestite ga ali nastavite ukaz terminala v Nastavitvah (Napredno).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4201,6 +4205,18 @@ Ali želite vseeno združiti to mapo</translation>
         <source>%1 item</source>
         <translation>%1 predmet</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Mape »%1« ni bilo mogoče odpreti: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Datoteke »%1« ni bilo mogoče kopirati: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Datoteke ni bilo mogoče kopirati: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6358,6 +6374,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>1 item</source>
         <translation>1 predmet</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Prenosi</translation>
     </message>
 </context>
 <context>

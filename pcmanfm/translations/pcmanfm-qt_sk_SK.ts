@@ -1330,6 +1330,10 @@ Príklady: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Net
         <source>Usar ícones do Windows</source>
         <translation>Používať ikony Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>V tomto počítači sa nenašiel žiadny emulátor terminálu. Nainštalujte ho alebo nastavte príkaz terminálu v Nastaveniach (Rozšírené).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4225,6 +4229,18 @@ Chcete tento priečinok napriek tomu zlúčiť</translation>
         <source>%1 item</source>
         <translation>Položky: %1</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Priečinok „%1“ sa nepodarilo otvoriť: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Súbor „%1“ sa nepodarilo skopírovať: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Súbor sa nepodarilo skopírovať: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6382,6 +6398,10 @@ Ak použijete teraz, tieto zmeny sa stratia.</translation>
     <message>
         <source>1 item</source>
         <translation>1 položka</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Stiahnuté súbory</translation>
     </message>
 </context>
 <context>
