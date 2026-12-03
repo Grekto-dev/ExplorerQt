@@ -1126,8 +1126,8 @@ bool EditorFilter::commit() {
                 QList<Fm::FilePath> renamed;
                 QPointer<QWidget> guardMany(editor_);
                 const CommitResult many = commitRenameMany(view_->window(), entries, base, &renamed);
+                if(!guardMany) return true;   // the editor (and this filter, its child) went away inside the box/job: touch nothing of ours
                 busy_ = false;
-                if(!guardMany) return true;
                 if(many == CommitResult::KeepEditing) { editor_->setFocus(); return false; }
                 closeEditor();
                 if(!renamed.isEmpty()) {
@@ -1143,8 +1143,8 @@ bool EditorFilter::commit() {
     NameProblem problem = NameProblem::None;
     QPointer<QWidget> guard(editor_);
     const CommitResult result = commitRename(view_->window(), info->path(), info->isDir(), oldName, newName, &finalPath, &problem);
+    if(!guard) return true;   // the editor (and this filter, its child) went away inside the box/job: touch nothing of ours
     busy_ = false;
-    if(!guard) return true;
     switch(result) {
     case CommitResult::Unchanged:
     case CommitResult::Cancelled:
