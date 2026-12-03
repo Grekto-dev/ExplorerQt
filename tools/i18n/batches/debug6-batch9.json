@@ -1,0 +1,638 @@
+{
+ "batch": 9,
+ "what": "Debug 6: Open in Terminal fallback message, GLib error rewrites of the copy window, ExplorerNav Downloads (copied from ExplorerHome)",
+ "todo": [
+  {
+   "id": 1568,
+   "context": "PCManFM::Application",
+   "source": "No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).",
+   "en": "No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).",
+   "numerus": false,
+   "comment": null,
+   "hint": "Message box of \"Open in Terminal\" when no terminal program is installed at all. Short, plain, friendly."
+  },
+  {
+   "id": 1569,
+   "context": "ExplorerTransferFormat",
+   "source": "Não foi possível abrir a pasta “%1”: %2",
+   "en": "Could not open the folder “%1”: %2",
+   "numerus": false,
+   "comment": null,
+   "hint": "Error line of the copy/move window: %1 is a folder name, %2 is the system's reason (already translated)."
+  },
+  {
+   "id": 1570,
+   "context": "ExplorerTransferFormat",
+   "source": "Não foi possível copiar o arquivo “%1”: %2",
+   "en": "Could not copy the file “%1”: %2",
+   "numerus": false,
+   "comment": null,
+   "hint": "Error line of the copy window: %1 is a file name, %2 is the system's reason (already translated)."
+  },
+  {
+   "id": 1571,
+   "context": "ExplorerTransferFormat",
+   "source": "Não foi possível copiar o arquivo: %1",
+   "en": "Could not copy the file: %1",
+   "numerus": false,
+   "comment": null,
+   "hint": "Error line of the copy window: %1 is the system's reason (already translated)."
+  },
+  {
+   "id": 1572,
+   "context": "PCManFM::ExplorerNav",
+   "source": "Downloads",
+   "en": "Downloads",
+   "numerus": false,
+   "comment": null,
+   "hint": "Name of the Downloads folder in the navigation pane (same word as the Home page tile)."
+  }
+ ],
+ "out": {
+  "ar": {
+   "1568": "لم يتم العثور على محاكي طرفية على هذا الكمبيوتر. ثبّت واحدًا، أو عيّن أمر الطرفية في التفضيلات (متقدم).",
+   "1569": "تعذّر فتح المجلد «%1»: %2",
+   "1570": "تعذّر نسخ الملف «%1»: %2",
+   "1571": "تعذّر نسخ الملف: %1",
+   "1572": "التنزيلات"
+  },
+  "arn": {
+   "1568": "No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).",
+   "1569": "Could not open the folder “%1”: %2",
+   "1570": "Could not copy the file “%1”: %2",
+   "1571": "Could not copy the file: %1",
+   "1572": "Downloads"
+  },
+  "ast": {
+   "1568": "Nun s'alcontró nengún emulador de terminal nesti ordenador. Instala unu o define'l comandu del terminal en Preferencies (Avanzao).",
+   "1569": "Nun se pudo abrir la carpeta «%1»: %2",
+   "1570": "Nun se pudo copiar el ficheru «%1»: %2",
+   "1571": "Nun se pudo copiar el ficheru: %1",
+   "1572": "Descargues"
+  },
+  "bg": {
+   "1568": "На този компютър не е намерен емулатор на терминал. Инсталирайте такъв или задайте командата на терминала в Предпочитания (Разширени).",
+   "1569": "Папката „%1“ не може да бъде отворена: %2",
+   "1570": "Файлът „%1“ не може да бъде копиран: %2",
+   "1571": "Файлът не може да бъде копиран: %1",
+   "1572": "Изтегляния"
+  },
+  "ca": {
+   "1568": "No s’ha trobat cap emulador de terminal en aquest ordinador. Instal·leu-ne un o definiu l’ordre del terminal a Preferències (Avançat).",
+   "1569": "No s’ha pogut obrir la carpeta «%1»: %2",
+   "1570": "No s’ha pogut copiar el fitxer «%1»: %2",
+   "1571": "No s’ha pogut copiar el fitxer: %1",
+   "1572": "Baixades"
+  },
+  "cs": {
+   "1568": "V tomto počítači nebyl nalezen žádný emulátor terminálu. Nainstalujte jej nebo nastavte příkaz terminálu v Předvolbách (Pokročilé).",
+   "1569": "Složku „%1“ se nepodařilo otevřít: %2",
+   "1570": "Soubor „%1“ se nepodařilo zkopírovat: %2",
+   "1571": "Soubor se nepodařilo zkopírovat: %1",
+   "1572": "Stažené soubory"
+  },
+  "cy": {
+   "1568": "Ni chanfuwyd efelychydd terfynell ar y cyfrifiadur hwn. Gosodwch un, neu gosodwch orchymyn y derfynell yn y Dewisiadau (Uwch).",
+   "1569": "Nid oedd modd agor y ffolder “%1”: %2",
+   "1570": "Nid oedd modd copïo’r ffeil “%1”: %2",
+   "1571": "Nid oedd modd copïo’r ffeil: %1",
+   "1572": "Lawrlwythiadau"
+  },
+  "da": {
+   "1568": "Der blev ikke fundet nogen terminalemulator på denne computer. Installér en, eller angiv terminalkommandoen i Indstillinger (Avanceret).",
+   "1569": "Mappen “%1” kunne ikke åbnes: %2",
+   "1570": "Filen “%1” kunne ikke kopieres: %2",
+   "1571": "Filen kunne ikke kopieres: %1",
+   "1572": "Overførsler"
+  },
+  "de": {
+   "1568": "Auf diesem Computer wurde kein Terminalemulator gefunden. Installieren Sie einen oder legen Sie den Terminalbefehl unter Einstellungen (Erweitert) fest.",
+   "1569": "Der Ordner „%1“ konnte nicht geöffnet werden: %2",
+   "1570": "Die Datei „%1“ konnte nicht kopiert werden: %2",
+   "1571": "Die Datei konnte nicht kopiert werden: %1",
+   "1572": "Downloads"
+  },
+  "el": {
+   "1568": "Δεν βρέθηκε κανένας εξομοιωτής τερματικού σε αυτόν τον υπολογιστή. Εγκαταστήστε έναν ή ορίστε την εντολή του τερματικού στις Προτιμήσεις (Για προχωρημένους).",
+   "1569": "Δεν ήταν δυνατό το άνοιγμα του φακέλου «%1»: %2",
+   "1570": "Δεν ήταν δυνατή η αντιγραφή του αρχείου «%1»: %2",
+   "1571": "Δεν ήταν δυνατή η αντιγραφή του αρχείου: %1",
+   "1572": "Λήψεις"
+  },
+  "eo": {
+   "1568": "Neniu terminala imitilo troviĝis en ĉi tiu komputilo. Instalu unu, aŭ difinu la terminalan komandon en Agordoj (Altnivelaj).",
+   "1569": "Ne eblis malfermi la dosierujon “%1”: %2",
+   "1570": "Ne eblis kopii la dosieron “%1”: %2",
+   "1571": "Ne eblis kopii la dosieron: %1",
+   "1572": "Elŝutoj"
+  },
+  "es": {
+   "1568": "No se encontró ningún emulador de terminal en este equipo. Instale uno o defina el comando del terminal en Preferencias (Avanzado).",
+   "1569": "No se pudo abrir la carpeta «%1»: %2",
+   "1570": "No se pudo copiar el archivo «%1»: %2",
+   "1571": "No se pudo copiar el archivo: %1",
+   "1572": "Descargas"
+  },
+  "es_VE": {
+   "1568": "No se encontró ningún emulador de terminal en esta computadora. Instale uno o defina el comando del terminal en Preferencias (Avanzado).",
+   "1569": "No se pudo abrir la carpeta «%1»: %2",
+   "1570": "No se pudo copiar el archivo «%1»: %2",
+   "1571": "No se pudo copiar el archivo: %1",
+   "1572": "Descargas"
+  },
+  "et": {
+   "1568": "Sellest arvutist ei leitud terminaliemulaatorit. Paigaldage mõni või määrake terminali käsk jaotises Eelistused (Täpsemalt).",
+   "1569": "Kausta „%1” ei saanud avada: %2",
+   "1570": "Faili „%1” ei saanud kopeerida: %2",
+   "1571": "Faili ei saanud kopeerida: %1",
+   "1572": "Allalaadimised"
+  },
+  "eu": {
+   "1568": "Ez da terminal-emuladorerik aurkitu ordenagailu honetan. Instalatu bat, edo ezarri terminalaren komandoa Hobespenak (Aurreratua) atalean.",
+   "1569": "Ezin izan da “%1” karpeta ireki: %2",
+   "1570": "Ezin izan da “%1” fitxategia kopiatu: %2",
+   "1571": "Ezin izan da fitxategia kopiatu: %1",
+   "1572": "Deskargak"
+  },
+  "fi": {
+   "1568": "Tältä tietokoneelta ei löytynyt pääte-emulaattoria. Asenna sellainen tai määritä pääteohjelman komento kohdassa Asetukset (Lisäasetukset).",
+   "1569": "Kansiota ”%1” ei voitu avata: %2",
+   "1570": "Tiedostoa ”%1” ei voitu kopioida: %2",
+   "1571": "Tiedostoa ei voitu kopioida: %1",
+   "1572": "Lataukset"
+  },
+  "fil": {
+   "1568": "Walang nakitang terminal emulator sa computer na ito. Mag-install ng isa, o itakda ang terminal command sa Mga Kagustuhan (Advanced).",
+   "1569": "Hindi mabuksan ang folder na “%1”: %2",
+   "1570": "Hindi makopya ang file na “%1”: %2",
+   "1571": "Hindi makopya ang file: %1",
+   "1572": "Mga Download"
+  },
+  "fr": {
+   "1568": "Aucun émulateur de terminal n’a été trouvé sur cet ordinateur. Installez-en un ou définissez la commande du terminal dans les Préférences (Avancé).",
+   "1569": "Impossible d’ouvrir le dossier « %1 » : %2",
+   "1570": "Impossible de copier le fichier « %1 » : %2",
+   "1571": "Impossible de copier le fichier : %1",
+   "1572": "Téléchargements"
+  },
+  "ga": {
+   "1568": "Níor aimsíodh aithriseoir teirminéil ar an ríomhaire seo. Suiteáil ceann, nó socraigh ordú an teirminéil sna Sainroghanna (Ardleibhéil).",
+   "1569": "Níorbh fhéidir an fillteán “%1” a oscailt: %2",
+   "1570": "Níorbh fhéidir an comhad “%1” a chóipeáil: %2",
+   "1571": "Níorbh fhéidir an comhad a chóipeáil: %1",
+   "1572": "Íoslódálacha"
+  },
+  "gl": {
+   "1568": "Non se atopou ningún emulador de terminal neste computador. Instale un ou defina o comando do terminal en Preferencias (Avanzado).",
+   "1569": "Non foi posíbel abrir o cartafol «%1»: %2",
+   "1570": "Non foi posíbel copiar o ficheiro «%1»: %2",
+   "1571": "Non foi posíbel copiar o ficheiro: %1",
+   "1572": "Descargas"
+  },
+  "he": {
+   "1568": "לא נמצא אמולטור מסוף במחשב זה. התקינו אחד, או הגדירו את פקודת המסוף בהעדפות (מתקדם).",
+   "1569": "לא ניתן לפתוח את התיקייה “%1”: %2",
+   "1570": "לא ניתן להעתיק את הקובץ “%1”: %2",
+   "1571": "לא ניתן להעתיק את הקובץ: %1",
+   "1572": "הורדות"
+  },
+  "hi": {
+   "1568": "इस कंप्यूटर पर कोई टर्मिनल एमुलेटर नहीं मिला। कोई एक इंस्टॉल करें, या प्राथमिकताएँ (उन्नत) में टर्मिनल कमांड सेट करें।",
+   "1569": "फ़ोल्डर “%1” खोला नहीं जा सका: %2",
+   "1570": "फ़ाइल “%1” कॉपी नहीं की जा सकी: %2",
+   "1571": "फ़ाइल कॉपी नहीं की जा सकी: %1",
+   "1572": "डाउनलोड"
+  },
+  "hr": {
+   "1568": "Na ovom računalu nije pronađen nijedan emulator terminala. Instalirajte jedan ili postavite naredbu terminala u Postavkama (Napredno).",
+   "1569": "Nije moguće otvoriti mapu „%1”: %2",
+   "1570": "Nije moguće kopirati datoteku „%1”: %2",
+   "1571": "Nije moguće kopirati datoteku: %1",
+   "1572": "Preuzimanja"
+  },
+  "hu": {
+   "1568": "Nem található terminálemulátor ezen a számítógépen. Telepítsen egyet, vagy adja meg a terminálparancsot a Beállítások (Speciális) részben.",
+   "1569": "A(z) „%1” mappa nem nyitható meg: %2",
+   "1570": "A(z) „%1” fájl nem másolható: %2",
+   "1571": "A fájl nem másolható: %1",
+   "1572": "Letöltések"
+  },
+  "id": {
+   "1568": "Tidak ada emulator terminal yang ditemukan di komputer ini. Pasang satu, atau atur perintah terminal di Preferensi (Lanjutan).",
+   "1569": "Tidak dapat membuka folder “%1”: %2",
+   "1570": "Tidak dapat menyalin berkas “%1”: %2",
+   "1571": "Tidak dapat menyalin berkas: %1",
+   "1572": "Unduhan"
+  },
+  "ie": {
+   "1568": "Null emulator de terminal esset trovat sur ti computator. Installa un o defini li comande del terminal in Preferenties (Avansat).",
+   "1569": "Ne esset possibil aperter li fólder “%1”: %2",
+   "1570": "Ne esset possibil copiar li file “%1”: %2",
+   "1571": "Ne esset possibil copiar li file: %1",
+   "1572": "Downloads"
+  },
+  "is": {
+   "1568": "Enginn flugstöðvarhermir fannst á þessari tölvu. Settu upp einn eða stilltu flugstöðvarskipunina í Kjörstillingum (Ítarlegt).",
+   "1569": "Ekki tókst að opna möppuna „%1“: %2",
+   "1570": "Ekki tókst að afrita skrána „%1“: %2",
+   "1571": "Ekki tókst að afrita skrána: %1",
+   "1572": "Niðurhal"
+  },
+  "it": {
+   "1568": "Nessun emulatore di terminale trovato su questo computer. Installarne uno oppure impostare il comando del terminale in Preferenze (Avanzate).",
+   "1569": "Impossibile aprire la cartella “%1”: %2",
+   "1570": "Impossibile copiare il file “%1”: %2",
+   "1571": "Impossibile copiare il file: %1",
+   "1572": "Download"
+  },
+  "ja": {
+   "1568": "このコンピューターにターミナルエミュレーターが見つかりませんでした。インストールするか、設定（詳細）でターミナルのコマンドを指定してください。",
+   "1569": "フォルダー「%1」を開けませんでした: %2",
+   "1570": "ファイル「%1」をコピーできませんでした: %2",
+   "1571": "ファイルをコピーできませんでした: %1",
+   "1572": "ダウンロード"
+  },
+  "ka": {
+   "1568": "ამ კომპიუტერზე ტერმინალის ემულატორი ვერ მოიძებნა. დააინსტალირეთ ერთი ან მიუთითეთ ტერმინალის ბრძანება პარამეტრებში (დამატებითი).",
+   "1569": "საქაღალდის „%1“ გახსნა ვერ მოხერხდა: %2",
+   "1570": "ფაილის „%1“ კოპირება ვერ მოხერხდა: %2",
+   "1571": "ფაილის კოპირება ვერ მოხერხდა: %1",
+   "1572": "ჩამოტვირთვები"
+  },
+  "kab": {
+   "1568": "No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).",
+   "1569": "Could not open the folder “%1”: %2",
+   "1570": "Could not copy the file “%1”: %2",
+   "1571": "Could not copy the file: %1",
+   "1572": "Isidar"
+  },
+  "kk": {
+   "1568": "Бұл компьютерде терминал эмуляторы табылмады. Біреуін орнатыңыз немесе терминал пәрменін Параметрлер (Қосымша) бөлімінде көрсетіңіз.",
+   "1569": "«%1» қалтасын ашу мүмкін болмады: %2",
+   "1570": "«%1» файлын көшіру мүмкін болмады: %2",
+   "1571": "Файлды көшіру мүмкін болмады: %1",
+   "1572": "Жүктеулер"
+  },
+  "ko": {
+   "1568": "이 컴퓨터에서 터미널 에뮬레이터를 찾을 수 없습니다. 하나를 설치하거나 환경설정(고급)에서 터미널 명령을 지정하세요.",
+   "1569": "“%1” 폴더를 열 수 없습니다: %2",
+   "1570": "“%1” 파일을 복사할 수 없습니다: %2",
+   "1571": "파일을 복사할 수 없습니다: %1",
+   "1572": "다운로드"
+  },
+  "lg": {
+   "1568": "No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).",
+   "1569": "Could not open the folder “%1”: %2",
+   "1570": "Could not copy the file “%1”: %2",
+   "1571": "Could not copy the file: %1",
+   "1572": "Downloads"
+  },
+  "lt": {
+   "1568": "Šiame kompiuteryje nerasta terminalo emuliatoriaus. Įdiekite jį arba nurodykite terminalo komandą Nuostatose (Išplėstinės).",
+   "1569": "Nepavyko atidaryti aplanko „%1“: %2",
+   "1570": "Nepavyko nukopijuoti failo „%1“: %2",
+   "1571": "Nepavyko nukopijuoti failo: %1",
+   "1572": "Atsisiuntimai"
+  },
+  "lv": {
+   "1568": "Šajā datorā netika atrasts neviens termināļa emulators. Instalējiet kādu vai iestatiet termināļa komandu sadaļā Preferences (Papildu).",
+   "1569": "Neizdevās atvērt mapi “%1”: %2",
+   "1570": "Neizdevās kopēt failu “%1”: %2",
+   "1571": "Neizdevās kopēt failu: %1",
+   "1572": "Lejupielādes"
+  },
+  "nb_NO": {
+   "1568": "Fant ingen terminalemulator på denne datamaskinen. Installer en, eller angi terminalkommandoen i Innstillinger (Avansert).",
+   "1569": "Kunne ikke åpne mappen «%1»: %2",
+   "1570": "Kunne ikke kopiere filen «%1»: %2",
+   "1571": "Kunne ikke kopiere filen: %1",
+   "1572": "Nedlastinger"
+  },
+  "nl": {
+   "1568": "Er is geen terminalemulator gevonden op deze computer. Installeer er een of stel het terminalcommando in via Voorkeuren (Geavanceerd).",
+   "1569": "Kan de map “%1” niet openen: %2",
+   "1570": "Kan het bestand “%1” niet kopiëren: %2",
+   "1571": "Kan het bestand niet kopiëren: %1",
+   "1572": "Downloads"
+  },
+  "oc": {
+   "1568": "Cap d'emulador de terminal pas trobat sus aqueste ordenador. Installatz-ne un o definissètz la comanda del terminal a Preferéncias (Avançat).",
+   "1569": "Impossible de dobrir lo dossièr « %1 » : %2",
+   "1570": "Impossible de copiar lo fichièr « %1 » : %2",
+   "1571": "Impossible de copiar lo fichièr : %1",
+   "1572": "Telecargaments"
+  },
+  "pl": {
+   "1568": "Na tym komputerze nie znaleziono emulatora terminala. Zainstaluj go lub ustaw polecenie terminala w Preferencjach (Zaawansowane).",
+   "1569": "Nie można otworzyć folderu „%1”: %2",
+   "1570": "Nie można skopiować pliku „%1”: %2",
+   "1571": "Nie można skopiować pliku: %1",
+   "1572": "Pobrane"
+  },
+  "pt": {
+   "1568": "Não foi encontrado nenhum emulador de terminal neste computador. Instale um ou defina o comando do terminal nas Preferências (Avançadas).",
+   "1569": "Não foi possível abrir a pasta “%1”: %2",
+   "1570": "Não foi possível copiar o ficheiro “%1”: %2",
+   "1571": "Não foi possível copiar o ficheiro: %1",
+   "1572": "Transferências"
+  },
+  "ro": {
+   "1568": "Pe acest calculator nu a fost găsit niciun emulator de terminal. Instalați unul sau setați comanda terminalului în Preferințe (Avansat).",
+   "1569": "Nu s-a putut deschide dosarul „%1”: %2",
+   "1570": "Nu s-a putut copia fișierul „%1”: %2",
+   "1571": "Nu s-a putut copia fișierul: %1",
+   "1572": "Descărcări"
+  },
+  "ru": {
+   "1568": "На этом компьютере не найден эмулятор терминала. Установите его или укажите команду терминала в Параметрах (Дополнительно).",
+   "1569": "Не удалось открыть папку «%1»: %2",
+   "1570": "Не удалось скопировать файл «%1»: %2",
+   "1571": "Не удалось скопировать файл: %1",
+   "1572": "Загрузки"
+  },
+  "si": {
+   "1568": "මෙම පරිගණකයේ ටර්මිනල් අනුකාරකයක් හමු නොවීය. එකක් ස්ථාපනය කරන්න, නැතහොත් මනාප (උසස්) තුළ ටර්මිනල් විධානය සකසන්න.",
+   "1569": "“%1” ෆෝල්ඩරය විවෘත කළ නොහැකි විය: %2",
+   "1570": "“%1” ගොනුව පිටපත් කළ නොහැකි විය: %2",
+   "1571": "ගොනුව පිටපත් කළ නොහැකි විය: %1",
+   "1572": "බාගැනීම්"
+  },
+  "sk_SK": {
+   "1568": "V tomto počítači sa nenašiel žiadny emulátor terminálu. Nainštalujte ho alebo nastavte príkaz terminálu v Nastaveniach (Rozšírené).",
+   "1569": "Priečinok „%1“ sa nepodarilo otvoriť: %2",
+   "1570": "Súbor „%1“ sa nepodarilo skopírovať: %2",
+   "1571": "Súbor sa nepodarilo skopírovať: %1",
+   "1572": "Stiahnuté súbory"
+  },
+  "sl": {
+   "1568": "Na tem računalniku ni bilo najdenega nobenega emulatorja terminala. Namestite ga ali nastavite ukaz terminala v Nastavitvah (Napredno).",
+   "1569": "Mape »%1« ni bilo mogoče odpreti: %2",
+   "1570": "Datoteke »%1« ni bilo mogoče kopirati: %2",
+   "1571": "Datoteke ni bilo mogoče kopirati: %1",
+   "1572": "Prenosi"
+  },
+  "sv": {
+   "1568": "Ingen terminalemulator hittades på den här datorn. Installera en eller ange terminalkommandot i Inställningar (Avancerat).",
+   "1569": "Det gick inte att öppna mappen ”%1”: %2",
+   "1570": "Det gick inte att kopiera filen ”%1”: %2",
+   "1571": "Det gick inte att kopiera filen: %1",
+   "1572": "Hämtade filer"
+  },
+  "tr": {
+   "1568": "Bu bilgisayarda bir terminal öykünücüsü bulunamadı. Bir tane yükleyin veya terminal komutunu Tercihler (Gelişmiş) bölümünde ayarlayın.",
+   "1569": "“%1” klasörü açılamadı: %2",
+   "1570": "“%1” dosyası kopyalanamadı: %2",
+   "1571": "Dosya kopyalanamadı: %1",
+   "1572": "İndirilenler"
+  },
+  "ug": {
+   "1568": "بۇ كومپيۇتېردا تېرمىنال ئەمۇلاتورى تېپىلمىدى. بىرىنى ئورناتىڭ ياكى تەڭشەكلەر (ئالىي) دە تېرمىنال بۇيرۇقىنى بەلگىلەڭ.",
+   "1569": "ھۆججەت قىسقۇچ «%1» نى ئاچقىلى بولمىدى: %2",
+   "1570": "ھۆججەت «%1» نى كۆچۈرگىلى بولمىدى: %2",
+   "1571": "ھۆججەتنى كۆچۈرگىلى بولمىدى: %1",
+   "1572": "چۈشۈرۈلگەنلەر"
+  },
+  "uk": {
+   "1568": "На цьому комп’ютері не знайдено емулятора терміналу. Установіть його або вкажіть команду терміналу в Параметрах (Додатково).",
+   "1569": "Не вдалося відкрити теку «%1»: %2",
+   "1570": "Не вдалося скопіювати файл «%1»: %2",
+   "1571": "Не вдалося скопіювати файл: %1",
+   "1572": "Завантаження"
+  },
+  "vi": {
+   "1568": "Không tìm thấy trình giả lập terminal nào trên máy tính này. Hãy cài đặt một trình hoặc đặt lệnh terminal trong Tùy chọn (Nâng cao).",
+   "1569": "Không thể mở thư mục “%1”: %2",
+   "1570": "Không thể sao chép tệp “%1”: %2",
+   "1571": "Không thể sao chép tệp: %1",
+   "1572": "Tải xuống"
+  },
+  "zh_CN": {
+   "1568": "在此计算机上未找到终端模拟器。请安装一个，或在“首选项”（高级）中设置终端命令。",
+   "1569": "无法打开文件夹“%1”：%2",
+   "1570": "无法复制文件“%1”：%2",
+   "1571": "无法复制文件：%1",
+   "1572": "下载"
+  },
+  "zh_TW": {
+   "1568": "在此電腦上找不到終端機模擬器。請安裝一個，或在「偏好設定」（進階）中設定終端機指令。",
+   "1569": "無法開啟資料夾「%1」：%2",
+   "1570": "無法複製檔案「%1」：%2",
+   "1571": "無法複製檔案：%1",
+   "1572": "下載"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "arn": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "ie": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "kab": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "lg": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "debug6 batch"
+  }
+ }
+}

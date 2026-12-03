@@ -4,6 +4,8 @@
 
 #include <QCoreApplication>
 #include <QLocale>
+#include <QRegularExpression>
+#include <glib.h>
 
 #include <algorithm>
 #include <cmath>
@@ -70,6 +72,53 @@ QString count(std::uint64_t n) {
 
 QString items(std::uint64_t n) {
     return (n == 1 ? QCoreApplication::translate("ExplorerTransferFormat", "%1 item") : QCoreApplication::translate("ExplorerTransferFormat", "%1 itens")).arg(count(n));
+}
+
+namespace {
+// Matches `message` against a printf-style `format` whose only conversion is "%s" (GLib's messages); the texts of the %s come back in `args`.
+bool matchGlibFormat(const QString& message, const QString& format, QStringList* args) {
+    const QStringList pieces = format.split(QStringLiteral("%s"));
+    if(pieces.size() < 2) return false;
+    QString pattern = QStringLiteral("^");
+    for(int i = 0; i < pieces.size(); ++i) {
+        if(i > 0) pattern += QStringLiteral("(.*?)");
+        pattern += QRegularExpression::escape(pieces.at(i));
+    }
+    pattern += QStringLiteral("$");
+    const QRegularExpressionMatch m = QRegularExpression(pattern, QRegularExpression::DotMatchesEverythingOption).match(message);
+    if(!m.hasMatch()) return false;
+    args->clear();
+    for(int i = 1; i <= m.lastCapturedIndex(); ++i) args->append(m.captured(i));
+    return true;
+}
+// the English msgid and the text GLib's own catalogue gives for it in the language it runs in
+QStringList glibForms(const char* msgid) {
+    QStringList forms{QString::fromUtf8(msgid)};
+    const QString local = QString::fromUtf8(g_dgettext("glib20", msgid));
+    if(!forms.contains(local)) forms << local;
+    return forms;
+}
+}   // namespace
+
+QString glibError(const QString& message, const QString& fileName) {
+    QStringList args;
+    // g_dir_open(): straight quotes; GIO's enumerators: curly ones
+    for(const char* msgid : {"Error opening directory '%s': %s", "Error opening directory \xe2\x80\x9c%s\xe2\x80\x9d: %s"}) {
+        for(const QString& form : glibForms(msgid)) {
+            if(!matchGlibFormat(message, form, &args) || args.size() != 2) continue;
+            QString folder = args.at(0);
+            while(folder.size() > 1 && folder.endsWith(QLatin1Char('/'))) folder.chop(1);
+            const int slash = folder.lastIndexOf(QLatin1Char('/'));
+            if(slash >= 0 && slash + 1 < folder.size()) folder = folder.mid(slash + 1);
+            return QCoreApplication::translate("ExplorerTransferFormat", "Não foi possível abrir a pasta “%1”: %2").arg(folder, args.at(1));
+        }
+    }
+    for(const QString& form : glibForms("Error splicing file: %s")) {
+        if(!matchGlibFormat(message, form, &args) || args.size() != 1) continue;
+        return fileName.isEmpty() ? QCoreApplication::translate("ExplorerTransferFormat", "Não foi possível copiar o arquivo: %1").arg(args.at(0))
+                                  : QCoreApplication::translate("ExplorerTransferFormat", "Não foi possível copiar o arquivo “%1”: %2").arg(fileName, args.at(0));
+    }
+    return message;
 }
 
 QString remaining(unsigned int secondsIn) {

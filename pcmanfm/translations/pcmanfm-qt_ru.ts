@@ -1331,6 +1331,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Использовать значки Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>На этом компьютере не найден эмулятор терминала. Установите его или укажите команду терминала в Параметрах (Дополнительно).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4227,6 +4231,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>%1 item</source>
         <translation>Элементов: %1</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Не удалось открыть папку «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Не удалось скопировать файл «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Не удалось скопировать файл: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6384,6 +6400,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>1 item</source>
         <translation>1 элемент</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Загрузки</translation>
     </message>
 </context>
 <context>

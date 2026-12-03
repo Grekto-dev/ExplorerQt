@@ -1327,6 +1327,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Windows 아이콘 사용</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>이 컴퓨터에서 터미널 에뮬레이터를 찾을 수 없습니다. 하나를 설치하거나 환경설정(고급)에서 터미널 명령을 지정하세요.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4215,6 +4219,18 @@ Ainda deseja mesclar esta pasta</source>
         <source>%1 item</source>
         <translation>%1개 항목</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>“%1” 폴더를 열 수 없습니다: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>“%1” 파일을 복사할 수 없습니다: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>파일을 복사할 수 없습니다: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6372,6 +6388,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>1 item</source>
         <translation>1개 항목</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>다운로드</translation>
     </message>
 </context>
 <context>

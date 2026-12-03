@@ -1251,6 +1251,10 @@ Exemplos: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Terminal emulator is not set.</source>
         <translation>O emulador de terminal não foi definido.</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Nenhum emulador de terminal foi encontrado neste computador. Instale um ou defina o comando do terminal nas Preferências (Avançado).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>

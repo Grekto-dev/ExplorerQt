@@ -109,6 +109,8 @@ set(pcmanfm_CORE_SRCS
     explorerasyncsave.h
     explorermemtrim.cpp
     explorermemtrim.h
+    explorerterminal.cpp
+    explorerterminal.h
     explorerdatetime.h
     explorerfreespace.cpp
     startupguard.cpp

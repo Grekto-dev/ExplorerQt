@@ -1303,6 +1303,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Usar los iconos de Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Nun s'alcontró nengún emulador de terminal nesti ordenador. Instala unu o define'l comandu del terminal en Preferencies (Avanzao).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4179,6 +4183,18 @@ Entá quies combinar esta carpeta</translation>
         <source>%1 item</source>
         <translation>%1 elementu</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Nun se pudo abrir la carpeta «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Nun se pudo copiar el ficheru «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Nun se pudo copiar el ficheru: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6336,6 +6352,10 @@ Si apliques agora, esos cambeos perderánse.</translation>
     <message>
         <source>%1 bytes</source>
         <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Descargues</translation>
     </message>
 </context>
 <context>

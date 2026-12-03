@@ -1343,6 +1343,10 @@ Exemplos: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Utilizar ícones do Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Não foi encontrado nenhum emulador de terminal neste computador. Instale um ou defina o comando do terminal nas Preferências (Avançadas).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4235,6 +4239,18 @@ Ainda pretende intercalar esta pasta</translation>
         <source>%1 item</source>
         <translation>%1 item</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Não foi possível abrir a pasta “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Não foi possível copiar o ficheiro “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Não foi possível copiar o ficheiro: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6392,6 +6408,10 @@ Se aplicar agora, essas alterações serão perdidas.</translation>
     <message>
         <source>1 item</source>
         <translation>1 item</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Transferências</translation>
     </message>
 </context>
 <context>

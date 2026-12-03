@@ -1329,6 +1329,10 @@ Esimerkkejä: AudioVideo, Audio, Video, Development, Education, Game, Graphics, 
         <source>Usar ícones do Windows</source>
         <translation>Käytä Windows-kuvakkeita</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Tältä tietokoneelta ei löytynyt pääte-emulaattoria. Asenna sellainen tai määritä pääteohjelman komento kohdassa Asetukset (Lisäasetukset).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4221,6 +4225,18 @@ Haluatko silti yhdistää tämän kansion</translation>
         <source>%1 item</source>
         <translation>%1 kohde</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Kansiota ”%1” ei voitu avata: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Tiedostoa ”%1” ei voitu kopioida: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Tiedostoa ei voitu kopioida: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6378,6 +6394,10 @@ Jos otat käyttöön nyt, nuo muutokset menetetään.</translation>
     <message>
         <source>1 item</source>
         <translation>1 kohde</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Lataukset</translation>
     </message>
 </context>
 <context>

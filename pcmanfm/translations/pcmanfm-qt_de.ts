@@ -1331,6 +1331,10 @@ Beispiele: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Net
         <source>Usar ícones do Windows</source>
         <translation>Windows-Symbole verwenden</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Auf diesem Computer wurde kein Terminalemulator gefunden. Installieren Sie einen oder legen Sie den Terminalbefehl unter Einstellungen (Erweitert) fest.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -2324,7 +2328,7 @@ Wert -1 bedeutet ohne Größenbegrenzung (als Standard).</translation>
     <message>
         <location filename="../preferences.ui" line="436"/>
         <source>Disable smooth scrolling</source>
-        <translation>Smooth Scrolling deaktivieren</translation>
+        <translation>Sanftes Scrollen deaktivieren</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -4224,6 +4228,18 @@ Möchten Sie diesen Ordner trotzdem zusammenführen</translation>
     <message>
         <source>%1 item</source>
         <translation>%1 Element</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Der Ordner „%1“ konnte nicht geöffnet werden: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Die Datei „%1“ konnte nicht kopiert werden: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Die Datei konnte nicht kopiert werden: %1</translation>
     </message>
 </context>
 <context>
@@ -6382,6 +6398,10 @@ Wenn Sie jetzt übernehmen, gehen diese Änderungen verloren.</translation>
     <message>
         <source>1 item</source>
         <translation>1 Element</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
     </message>
 </context>
 <context>

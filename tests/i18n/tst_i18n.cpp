@@ -525,6 +525,34 @@ private Q_SLOTS:
             for(const auto& r : kRekeyed) QCOMPARE(T(r.ctx, r.source), QString::fromUtf8(r.en));
         }
     }
+    // Debug 6 (QA2 T5 + the new messages): the leftovers the QA found, and the texts added with the fixes, in the catalogues they must be in.
+    void debug6LeftoversAreTranslatedAndTheNewMessagesAreInEveryCatalogue() {
+        {   // de: "Smooth Scrolling deaktivieren" stayed English words in the Preferences
+            Installed de(QStringLiteral("pcmanfm-qt"), QStringLiteral("de"), appQm());
+            QVERIFY(de.ok());
+            QCOMPARE(T("PreferencesDialog", "Disable smooth scrolling"), QStringLiteral("Sanftes Scrollen deaktivieren"));
+        }
+        {   // ja: the Downloads row of the navigation pane stayed "Downloads" (no message in its context)
+            Installed ja(QStringLiteral("pcmanfm-qt"), QStringLiteral("ja"), appQm());
+            QVERIFY(ja.ok());
+            QCOMPARE(T("PCManFM::ExplorerNav", "Downloads"), QString::fromUtf8("ダウンロード"));
+        }
+        for(const char* loc : {"de", "ja", "fr", "ru", "ar", "pt", "en", "en_GB", "pt_BR"}) {
+            Installed t(QStringLiteral("pcmanfm-qt"), QString::fromLatin1(loc), appQm());
+            QVERIFY2(t.ok(), loc);
+            const QString terminal = T("PCManFM::Application", "No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).");
+            const QString open = T("ExplorerTransferFormat", "Não foi possível abrir a pasta “%1”: %2");
+            const QString copy = T("ExplorerTransferFormat", "Não foi possível copiar o arquivo “%1”: %2");
+            const QString copyNoName = T("ExplorerTransferFormat", "Não foi possível copiar o arquivo: %1");
+            const bool english = QLatin1String(loc).startsWith(QLatin1String("en"));
+            const bool portuguese = QLatin1String(loc) == QLatin1String("pt_BR");
+            if(!portuguese) QVERIFY2(!open.startsWith(QString::fromUtf8("Não foi")) || QLatin1String(loc) == QLatin1String("pt"), loc);   // translated, not the Portuguese source
+            if(english) QCOMPARE(open, QStringLiteral("Could not open the folder “%1”: %2"));
+            QVERIFY2(open.contains(QStringLiteral("%1")) && open.contains(QStringLiteral("%2")) && copy.contains(QStringLiteral("%1")) && copy.contains(QStringLiteral("%2"))
+                     && copyNoName.contains(QStringLiteral("%1")), loc);
+            if(!english) QVERIFY2(terminal != QStringLiteral("No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced)."), loc);
+        }
+    }
     void rewordedSourcesAreEnglishInEn() {
         for(const char* loc : {"en", "en_GB"}) {
             Installed t(QStringLiteral("pcmanfm-qt"), QString::fromLatin1(loc), appQm());

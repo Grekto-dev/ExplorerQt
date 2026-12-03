@@ -28,5 +28,11 @@ QString remainingLine(unsigned int seconds);
 QString count(std::uint64_t n);
 // "1 item" / "4.021 itens".
 QString items(std::uint64_t n);
+// Debug 6 (QA2 T1/T3): GLib's own error texts that reach the error page untranslated or badly translated. "Error opening directory '/x/dir': Permissão negada"
+// (a GLib text the system catalogue lacks: its English prefix stayed) becomes "Não foi possível abrir a pasta “dir”: Permissão negada"; "Erro ao unir o
+// arquivo: ..." (GLib's "Error splicing file", rendered "unir" in pt-BR, without the file) becomes "Não foi possível copiar o arquivo “a.bin”: ...".
+// Recognised in English AND in the language GLib is using (its own catalogue is asked for the same text). Any other message is returned unchanged.
+// `fileName` is the file being copied when the error came (empty: unknown); it is not sanitised here.
+QString glibError(const QString& message, const QString& fileName);
 
 }  // namespace ExplorerTransferFormat

@@ -1330,6 +1330,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Windows simgelerini kullan</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Bu bilgisayarda bir terminal öykünücüsü bulunamadı. Bir tane yükleyin veya terminal komutunu Tercihler (Gelişmiş) bölümünde ayarlayın.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4218,6 +4222,18 @@ Bu klasörü yine de birleştirmek istiyor musunuz</translation>
         <source>%1 item</source>
         <translation>%1 öğe</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>“%1” klasörü açılamadı: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>“%1” dosyası kopyalanamadı: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Dosya kopyalanamadı: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6375,6 +6391,10 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>1 item</source>
         <translation>1 öğe</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>İndirilenler</translation>
     </message>
 </context>
 <context>

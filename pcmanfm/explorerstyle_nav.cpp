@@ -1142,7 +1142,7 @@ void installItems(Fm::PlacesModel* model) {
     }
     // pinned XDG folders (only those that exist and are not the home itself), right after "Início"
     static const Pinned pins[] = {
-        {QStandardPaths::DownloadLocation, "downloads", "Downloads"}, {QStandardPaths::DocumentsLocation, "documents", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Documentos")},
+        {QStandardPaths::DownloadLocation, "downloads", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Downloads")}, {QStandardPaths::DocumentsLocation, "documents", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Documentos")},
         {QStandardPaths::PicturesLocation, "pictures", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Imagens")}, {QStandardPaths::MusicLocation, "music", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Músicas")},
         {QStandardPaths::MoviesLocation, "videos", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Vídeos")}};
     const QString home = QDir::homePath();

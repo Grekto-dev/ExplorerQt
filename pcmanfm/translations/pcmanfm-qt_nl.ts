@@ -1328,6 +1328,10 @@ Voorbeelden: AudioVideo;Audio;Video;Development;Education;Game;Graphics;Network;
         <source>Usar ícones do Windows</source>
         <translation>Windows-pictogrammen gebruiken</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Er is geen terminalemulator gevonden op deze computer. Installeer er een of stel het terminalcommando in via Voorkeuren (Geavanceerd).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4220,6 +4224,18 @@ Wilt u deze map nog steeds samenvoegen</translation>
         <source>%1 item</source>
         <translation>%1 item</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Kan de map “%1” niet openen: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Kan het bestand “%1” niet kopiëren: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Kan het bestand niet kopiëren: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6377,6 +6393,10 @@ Als u nu toepast, gaan die wijzigingen verloren.</translation>
     <message>
         <source>1 item</source>
         <translation>1 item</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
     </message>
 </context>
 <context>

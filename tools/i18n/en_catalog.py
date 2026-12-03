@@ -924,6 +924,7 @@ add("PCManFM::ExplorerTransient", [
 ])
 # Sidebar (Navigation pane) and status line (explorerstyle_nav.cpp): Windows 11 en-US names
 add("PCManFM::ExplorerNav", [
+    ("Downloads", "Downloads"),
     ("Início", "Home"),
     ("Documentos", "Documents"),
     ("Imagens", "Pictures"),
@@ -1109,6 +1110,9 @@ add("PCManFM::ExplorerProperties", [
 # Copy dialog formats (explorertransferformat.cpp) and speed graph (explorerspeedgraph.cpp). The wording of "Speed:", "Time remaining: About ...", "N items"
 # is the Windows 11 en-US copy dialog; singular and plural are separate strings (the source is Portuguese). The graph names are INFERRED.
 add("ExplorerTransferFormat", [
+    ("Não foi possível abrir a pasta “%1”: %2", "Could not open the folder “%1”: %2"),
+    ("Não foi possível copiar o arquivo “%1”: %2", "Could not copy the file “%1”: %2"),
+    ("Não foi possível copiar o arquivo: %1", "Could not copy the file: %1"),
     ("Velocidade: %1", "Speed: %1"),
     ("Velocidade: %1 item/s", "Speed: %1 item/s"),
     ("Velocidade: %1 itens/s", "Speed: %1 items/s"),

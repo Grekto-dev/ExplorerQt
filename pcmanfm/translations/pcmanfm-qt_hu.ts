@@ -1322,6 +1322,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Windows-ikonok használata</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Nem található terminálemulátor ezen a számítógépen. Telepítsen egyet, vagy adja meg a terminálparancsot a Beállítások (Speciális) részben.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4199,6 +4203,18 @@ Még mindig egyesíteni szeretné ezt a mappát</translation>
         <source>%1 item</source>
         <translation>%1 elem</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>A(z) „%1” mappa nem nyitható meg: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>A(z) „%1” fájl nem másolható: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>A fájl nem másolható: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6356,6 +6372,10 @@ Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
     <message>
         <source>1 item</source>
         <translation>1 elem</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Letöltések</translation>
     </message>
 </context>
 <context>

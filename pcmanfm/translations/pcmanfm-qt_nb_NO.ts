@@ -1329,6 +1329,10 @@ Eksempler: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Net
         <source>Usar ícones do Windows</source>
         <translation>Bruk Windows-ikoner</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Fant ingen terminalemulator på denne datamaskinen. Installer en, eller angi terminalkommandoen i Innstillinger (Avansert).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4216,6 +4220,18 @@ Vil du likevel slå sammen denne mappen</translation>
         <source>%1 item</source>
         <translation>%1 element</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Kunne ikke åpne mappen «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Kunne ikke kopiere filen «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Kunne ikke kopiere filen: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6373,6 +6389,10 @@ Hvis du bruker nå, går disse endringene tapt.</translation>
     <message>
         <source>1 item</source>
         <translation>1 element</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Nedlastinger</translation>
     </message>
 </context>
 <context>

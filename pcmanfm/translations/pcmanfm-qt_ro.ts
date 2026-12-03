@@ -1329,6 +1329,10 @@ Exemple: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netwo
         <source>Usar ícones do Windows</source>
         <translation>Utilizează pictogramele Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Pe acest calculator nu a fost găsit niciun emulator de terminal. Instalați unul sau setați comanda terminalului în Preferințe (Avansat).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4215,6 +4219,18 @@ Doriți totuși să îmbinați acest folder</translation>
         <source>%1 item</source>
         <translation>Elemente: %1</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Nu s-a putut deschide dosarul „%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Nu s-a putut copia fișierul „%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Nu s-a putut copia fișierul: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6372,6 +6388,10 @@ Dacă aplicați acum, acele modificări se vor pierde.</translation>
     <message>
         <source>1 item</source>
         <translation>1 element</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Descărcări</translation>
     </message>
 </context>
 <context>

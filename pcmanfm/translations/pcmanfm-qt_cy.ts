@@ -1303,6 +1303,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Usar ícones do Windows</source>
         <translation>Defnyddio eiconau Windows</translation>
     </message>
+    <message>
+        <source>No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).</source>
+        <translation>Ni chanfuwyd efelychydd terfynell ar y cyfrifiadur hwn. Gosodwch un, neu gosodwch orchymyn y derfynell yn y Dewisiadau (Uwch).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ConnectServerDialog</name>
@@ -4195,6 +4199,18 @@ Ydych chi dal eisiau cyfuno'r ffolder hon</translation>
         <source>%1 item</source>
         <translation>%1 eitem</translation>
     </message>
+    <message>
+        <source>Não foi possível abrir a pasta “%1”: %2</source>
+        <translation>Nid oedd modd agor y ffolder “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo “%1”: %2</source>
+        <translation>Nid oedd modd copïo’r ffeil “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Não foi possível copiar o arquivo: %1</source>
+        <translation>Nid oedd modd copïo’r ffeil: %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::BreadcrumbBehavior</name>
@@ -6352,6 +6368,10 @@ Os byddwch yn gweithredu nawr, bydd y newidiadau hynny'n cael eu colli.</transla
     <message>
         <source>1 item</source>
         <translation>1 eitem</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Lawrlwythiadau</translation>
     </message>
 </context>
 <context>

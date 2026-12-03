@@ -523,9 +523,6 @@
    <property name="text">
     <string>&amp;Crescente</string>
    </property>
-   <property name="icon">
-    <iconset theme="view-sort-ascending"/>
-   </property>
   </action>
   <action name="actionDescending">
    <property name="checkable">
@@ -533,9 +530,6 @@
    </property>
    <property name="text">
     <string>&amp;Decrescente</string>
-   </property>
-   <property name="icon">
-    <iconset theme="view-sort-descending"/>
    </property>
   </action>
   <action name="actionByFileName">
