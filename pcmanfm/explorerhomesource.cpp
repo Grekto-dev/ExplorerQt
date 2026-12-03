@@ -306,8 +306,34 @@ struct ExplorerGioHomeSource::Private {
     bool pendingRefresh = false;
     QTimer watchdog;
     QTimer debounce;
+    GFileMonitor* xbelMonitor = nullptr;   // recently-used.xbel, only while the page is shown: another program opened a file (GIO shares the process's ONE inotify instance: a Qt watcher would take one more of the user's 128)
     std::shared_ptr<Fm::Bookmarks> bookmarks;
     QList<QString> pinnedUris;   // pinned by the user (bookmarks)
+
+    // One watch on recently-used.xbel while the page is shown (GTK writes a temp file and renames it over: GIO reports it for the name); none
+    // while it is not. Costs nothing between the rare writes of that file.
+    static void onXbelEvent(GFileMonitor*, GFile*, GFile*, GFileMonitorEvent event, gpointer user) {
+        if(event == G_FILE_MONITOR_EVENT_CHANGES_DONE_HINT) return;
+        static_cast<Private*>(user)->debounce.start();
+    }
+    void dropXbelWatch() {
+        if(!xbelMonitor) return;
+        g_signal_handlers_disconnect_by_data(xbelMonitor, this);
+        g_object_unref(xbelMonitor);
+        xbelMonitor = nullptr;
+    }
+    void syncXbelWatch() {
+        const bool want = active && store_showRecent();
+        if(!want) { dropXbelWatch(); return; }
+        if(xbelMonitor) return;
+        const QByteArray path = QFile::encodeName(xbelPath());
+        if(path.isEmpty()) return;
+        GFile* file = g_file_new_for_path(path.constData());
+        xbelMonitor = g_file_monitor_file(file, G_FILE_MONITOR_NONE, nullptr, nullptr);   // null when the system refuses a watch: the window activation still re-reads
+        g_object_unref(file);
+        if(xbelMonitor) g_signal_connect(xbelMonitor, "changed", G_CALLBACK(onXbelEvent), this);
+    }
+    static bool store_showRecent() { return ExplorerHomeStore::instance()->showRecent(); }
 
     QList<ExplorerHomeFile> sharedNow() const {
         QList<ExplorerHomeFile> out;
@@ -371,11 +397,13 @@ ExplorerGioHomeSource::ExplorerGioHomeSource(QObject* parent) : ExplorerHomeSour
         if(d->pendingRefresh && d->active) refresh();
     });
     connect(d->bookmarks.get(), &Fm::Bookmarks::changed, this, [this] { d->debounce.start(); });
+    d->syncXbelWatch();
     connect(ExplorerHomeStore::instance(), &ExplorerHomeStore::changed, this, [this] { d->debounce.start(); });
     refresh();
 }
 
 ExplorerGioHomeSource::~ExplorerGioHomeSource() {
+    d->dropXbelWatch();
     delete d;   // a worker still running finds the QPointer null and drops its result
 }
 
@@ -387,6 +415,7 @@ void explorerHomeSetStatHookForTesting(std::function<void(const QString&)> hook)
 
 void ExplorerGioHomeSource::setActive(bool active) {
     d->active = active;
+    d->syncXbelWatch();
     if(active) refresh();   // the list may have changed while another page was shown (one run, whatever was asked meanwhile)
 }
 

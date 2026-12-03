@@ -60,6 +60,9 @@ public:
     virtual ExplorerHomeSnapshot snapshot() const = 0;
     virtual void refresh() = 0;                 // asks again (Atualizar); never blocks
     virtual void setActive(bool active) { Q_UNUSED(active); }
+    // The window became the active one again while Início is shown: other programs may have deleted/moved files meanwhile. One cheap, coalesced
+    // re-read (a worker stats the rows); no timer.
+    virtual void viewed() { refresh(); }
     // "Fixar no Acesso rápido" / "Desafixar" of a local folder (the same list as the sidebar's pinned folders)
     virtual bool isPinned(const QString& uri) const { Q_UNUSED(uri); return false; }
     virtual void setPinned(const QString& uri, bool pinned) { Q_UNUSED(uri); Q_UNUSED(pinned); }

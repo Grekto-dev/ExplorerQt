@@ -110,6 +110,9 @@ public:
     // The tab left the page (false) or came back (true): an inactive source listens to nothing and queries nothing; becoming active again
     // rescans and emits changed(). Never mounts anything.
     virtual void setActive(bool active) { Q_UNUSED(active); }
+    // The window is the active one again while the page is shown: other programs may have written to (or freed) the drives. Asks the capacities
+    // again (the old numbers stay on screen until the new ones arrive); at most once per couple of seconds; no timer.
+    virtual void viewed() {}
 Q_SIGNALS:
     void changed();
     // An eject / unmount / disconnect ENDED without an error: `uri` is the root of the drive that went away (empty: unknown). The command bar's "Ejetar"
@@ -131,6 +134,7 @@ public:
     void open(const QString& id, std::function<void(const QString&, const QString&)> done) override;
     void eject(const QString& id) override;
     void setActive(bool active) override;
+    void viewed() override;
     bool listening() const;   // the monitor handlers are connected AND unblocked (tests)
     void rescan();            // scans now (no debounce, keeps the cached capacities); tests
     QString nameOfEntry(const QString& id) const;
@@ -195,6 +199,7 @@ public:
     bool isActive() const { return active_; }
 
     // ---- state (also used by the tests) ----
+    void windowActivated();                                            // the window is the active one again (see ExplorerComputerSource::viewed)
     int itemCount() const { return visible_.size(); }                 // tiles after the filter
     int selectedCount() const { return selection_.size(); }
     QStringList selectedIds() const;

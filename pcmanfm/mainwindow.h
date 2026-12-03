@@ -347,6 +347,9 @@ public:
 private:
     class ExplorerFreeSpace* freeSpace_ = nullptr;       // free space of the current folder's drive (centred status text; explorerfreespace.cpp)
     void updateFreeSpaceLocation(TabPage* page);
+    class ExplorerLiveWatch* liveWatch_ = nullptr;        // folders whose monitor is blind (inotify refused, FUSE/NFS/SMB): a slow look at the directory (explorerlivewatch.cpp)
+    void syncLiveWatch(TabPage* page);
+    void syncLiveWatchActivity();                         // watched only while the window is shown, not minimised and the active one
     void syncFreeSpaceActivity();                         // active only while the option is on and the window is shown
     void setupExplorerDetails();
     QActionGroup* explorerViewModes_ = nullptr;

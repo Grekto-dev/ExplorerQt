@@ -104,6 +104,8 @@ struct ExplorerGioComputerSource::Private {
     struct InFlight { QString uri; quint64 gen; };
     QHash<QString, InFlight> inFlight;     // capacity queries running per entry: a rescan does not ask the same question twice
     QHash<QString, int> started;           // capacity queries started per entry (tests)
+    QSet<QString> stale;                   // entries whose cached capacity must be asked again (kept on screen meanwhile)
+    QElapsedTimer sinceRequery;            // the last "ask everything again" (a window re-activated in a row asks once)
 
     static void onMonitorEvent(GVolumeMonitor*, gpointer, gpointer user) {
         static_cast<Private*>(user)->debounce.start();
@@ -130,15 +132,22 @@ struct ExplorerGioComputerSource::Private {
     }
     void queryTotals(const ExplorerDriveEntry& e) {
         if(!capacities) return;
-        if(e.uri.isEmpty() || (spaceUri.value(e.id) == e.uri && space.contains(e.id))) return;
+        if(e.uri.isEmpty() || (spaceUri.value(e.id) == e.uri && space.contains(e.id) && !stale.contains(e.id))) return;
         const auto running = inFlight.constFind(e.id);
         if(running != inFlight.cend() && running->gen == generation && running->uri == e.uri) return;   // already asked, answer pending
         inFlight.insert(e.id, {e.uri, generation});
+        stale.remove(e.id);
         ++started[e.id];
         GFile* f = g_file_new_for_uri(e.uri.toUtf8().constData());
         g_file_query_filesystem_info_async(f, "filesystem::size,filesystem::free,filesystem::type", G_PRIORITY_LOW, cancel, onSpace,
                                            new Query{q, e.id, e.uri, generation});
         g_object_unref(f);
+    }
+
+    void requery() {
+        sinceRequery.restart();
+        for(const ExplorerDriveEntry& e : std::as_const(entries)) stale.insert(e.id);
+        scan();
     }
 
     void scan() {
@@ -406,7 +415,14 @@ void ExplorerGioComputerSource::setActive(bool active) {
         return;
     }
     for(gulong h : std::as_const(d->handlers)) g_signal_handler_unblock(d->monitor, h);
-    d->scan();               // what happened meanwhile (the capacities already cached are not asked again)
+    d->requery();            // what happened meanwhile, capacities included (the old numbers stay until the new ones arrive)
+    Q_EMIT changed();
+}
+
+void ExplorerGioComputerSource::viewed() {
+    if(!d->active) return;
+    if(d->sinceRequery.isValid() && !d->sinceRequery.hasExpired(2000)) return;
+    d->requery();
     Q_EMIT changed();
 }
 

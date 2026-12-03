@@ -116,6 +116,10 @@ QString ExplorerHomePage::matchText(const QString& s) const {
 
 // ------------------------------------------------------------------------------------------------------------------ data
 
+void ExplorerHomePage::windowActivated() {
+    if(source_) source_->viewed();
+}
+
 void ExplorerHomePage::reload() {
     snap_ = source_ ? source_->snapshot() : ExplorerHomeSnapshot();
     // file names and paths are attacker-controlled: sanitized once, here

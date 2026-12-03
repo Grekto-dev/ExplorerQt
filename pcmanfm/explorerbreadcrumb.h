@@ -21,6 +21,7 @@
 
 class QPainter;
 class QScrollArea;
+class QTimer;
 class QToolButton;
 class QVariantAnimation;
 namespace Fm { class PathBar; }
@@ -223,6 +224,9 @@ public:
     void adopt(QToolButton* segment);
     // Recompute which crumbs show a chevron (the last one only when its folder has sub-folders).
     void refresh();
+    // The folder of the last crumb changed (libfm told the tab): ask again, soon, whether it has sub-folders (a stat of its mtime on a worker; nothing
+    // runs while nothing changes). A burst is folded into one question.
+    static void contentChanged(Fm::PathBar* bar);
     // Paints hover/pressed/open fills, the group outline and the (possibly turned) chevron of one segment, in overlay coordinates.
     void paintSegment(QPainter& painter, QToolButton* segment, const QRect& bounds);
     Zone zoneAt(QToolButton* segment, const QPoint& local) const;
@@ -276,6 +280,9 @@ private:
     qint64 probedMtime_ = -1;
     bool probedKnown_ = false, probedHas_ = false, probedHasHidden_ = false, probeBusy_ = false;
     QElapsedTimer probedAge_;
+    QTimer* reprobe_ = nullptr;
+    bool probeStale_ = false;
+    void invalidateProbe();
 
 public:
     // Test hooks: slow the worker down so the "Carregando…" state can be observed, and lower the scan limit to exercise the declared cut.
