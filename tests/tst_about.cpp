@@ -123,7 +123,9 @@ private Q_SLOTS:
             if(!ExplorerAboutDialog::buildCommit().isEmpty()) QVERIFY2(version.contains(ExplorerAboutDialog::buildCommit()), qPrintable(version));
             else QVERIFY(!version.contains(u"commit"_s));
             const QString description = d->findChild<QLabel*>(u"aboutDescription"_s)->text();
-            for(const char* word : {"nativo", "Linux", "Windows 11", "Qt Widgets"}) QVERIFY2(description.contains(QLatin1String(word)), qPrintable(description));
+            for(const char* word : {"nativo", "Linux", "Qt Widgets"}) QVERIFY2(description.contains(QLatin1String(word)), qPrintable(description));
+            // w41: the description does not call the product by a brand (docs/fidelity/brand-text.md); the trademark notice of the first page does name it
+            QVERIFY2(!description.contains(u"Windows"_s) && !description.contains(u"Explorador"_s), qPrintable(description));
             QVERIFY(d->windowTitle().contains(u"ExplorerQt"_s));
             QVERIFY(d->hasTitleStrip());   // the Windows 11 frame of the app's small dialogs
         });

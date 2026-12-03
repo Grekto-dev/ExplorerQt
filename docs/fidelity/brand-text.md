@@ -87,10 +87,20 @@ Todos os outros textos da interface, em pt-BR (fonte), en, en_GB e nos 53 demais
 
 ## 4. Traduções
 
-Cada msgid trocado é uma mensagem nova nos catálogos. O fluxo do projeto: `lupdate` + `tools/i18n/ts_merge_new.py` para en/en_GB, `en_catalog.py` + `fill_en.py` para o inglês, `tools/i18n/ts_rekey.py` para trocar a chave nos outros 53 idiomas sem deixar a mensagem antiga, e `tools/i18n/apply_translations.py` (lote `todo8.json` + `out8/<idioma>.json`) para gravar a tradução nova, sem a palavra Windows/Microsoft. Os idiomas em que a mensagem antiga nunca foi traduzida (arn, lg e parte de kab, ie) continuam sem tradução: mostram o inglês, como o resto deles.
-Duas mensagens órfãs («Windows-style, redrawn…» e «The built-in icon theme is always used…», do `PreferencesDialog`, sem uso no código) foram removidas dos catálogos por `tools/i18n/ts_drop_messages.py`.
+Cada msgid trocado é uma mensagem nova nos catálogos (a tradução antiga deixa de casar). O fluxo usado, na ordem:
+
+1. `tools/i18n/ts_rekey.py` (25 passos novos; passou a entender as aspas e apóstrofos que o `lupdate` grava em `<source>`): troca a chave nos 53 idiomas, em en/en_GB só a chave, em pt_BR remove.
+2. `tools/i18n/en_catalog.py` + `fill_en.py`: o inglês (en e en_GB) das 25 mensagens. A extração do `lupdate` = en = en_GB (0 faltando).
+3. `tools/i18n/batches/brand-text-batch8.json` (lote 8: 25 mensagens x 51 idiomas, gerado por modelo como os demais, sem revisão nativa), desembrulhado por `tools/i18n/unpack_batch.py` e aplicado por `tools/i18n/apply_translations.py`. Nenhuma tradução nova tem Windows/Microsoft/OneDrive/Cortana; placeholders `%1`, a quebra de linha da caixa «clássicos» e as aspas de «Não»/«Sim» foram validados pela ferramenta.
+4. `tools/i18n/superseded.json` (novo): lista as 25 mensagens antigas (e as 2 órfãs abaixo); `apply_translations.py` as ignora em todos os lotes antigos e nos arquivos dos tradutores, para uma nova execução nunca gravar o texto antigo de volta.
+5. `tools/i18n/ts_drop_messages.py` (novo, só apaga, recusa o que ainda está no fonte): removeu dos catálogos as duas mensagens órfãs «Windows-style, redrawn…» e «The built-in icon theme is always used…» do `PreferencesDialog` (sem uso no código).
+
+Idiomas: os 49 «full» do projeto (incl. `pt` e `es_VE`) receberam as 25. **Baixa confiança** (como o projeto já registra em `docs/i18n-translations.md`): `ie` (21 das 25: as que já tinha), `kab` (3: bibliotecas/índice), `ug` e `si` (25, confiança «média»; ortografia e gramática não conferidas por nativos). `arn` e `lg` nunca traduziram as mensagens antigas e seguem em inglês. As notas dos tradutores no `docs/i18n-translations.md` («termos do Windows 11…») são documentação interna e não mudaram.
+
+Para integrar: copiar o lote para o diretório de lotes compartilhado com `python3 tools/i18n/unpack_batch.py tools/i18n/batches/brand-text-batch8.json .state/i18n-todo` (ids 1543-1567, depois do `todo7.json` que já existe).
 
 ## 5. Testes
 
-- `brand-text` (`tests/i18n/test_brand_text.py`): extrai o fonte pt-BR com `lupdate` e varre os 57 `.ts` (msgid e tradução); falha se achar uma marca fora da lista de permissão, se uma entrada da lista não corresponde a nenhuma mensagem, ou se um texto antigo voltar.
-- RED antes do lote (a lista de permissão só com os mantidos já falhava em 25 mensagens fonte e ~1000 do catálogo); mutação: reintroduzir «O Windows não pode localizar» no fonte derruba o teste.
+- `brand-text` (`tests/i18n/test_brand_text.py`, ctest `brand-text`): extrai o fonte pt-BR com `lupdate` e varre os 57 `.ts` (msgid e tradução, sem URLs); falha se achar uma marca fora da lista de permissão, se uma entrada da lista não corresponde a nenhuma mensagem (lista sem sobra) ou se um texto antigo voltar.
+- **RED** no commit 1: 25 mensagens do fonte e ~1000 do catálogo falhavam. **Mutação** (copia do fonte/catálogos): reintroduzir «O Windows não pode localizar» no fonte derruba 2 testes; «Windows» numa tradução `de` derruba `test_every_catalogue`; «Pesquisar com Cortana» derruba o teste do fonte; sem nenhuma entrada de permissão o teste falha nas mensagens mantidas (`test_the_detector_sees_the_allowed_messages`).
+- Testes que fixavam o texto antigo, atualizados só para o texto novo: `tst_neterrors` (título, «O sistema não pode…», «The system can't…»), `tst_home` (permissão), `tst_homefilter` (Documentos/Planilhas/Apresentações), `tst_ctxmenu` (rótulo do menu clássico), `tst_about` (descrição: «Windows 11» deixa de ser exigido e passa a ser proibido ali).

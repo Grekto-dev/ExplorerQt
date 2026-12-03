@@ -459,7 +459,7 @@ private Q_SLOTS:
         source->refresh();
         QVERIFY(page->showsEmptyState());
         QCOMPARE(page->emptyTitle(), QStringLiteral("Não é possível mostrar a atividade recente"));
-        QCOMPARE(page->emptyBody(), QStringLiteral("Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui."));
+        QCOMPARE(page->emptyBody(), QStringLiteral("O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui."));
         QCOMPARE(page->emptyLinkText(), QStringLiteral("Abrir configurações de privacidade em Opções de Pasta"));
         QVERIFY(page->emptyBodyLines().size() >= 2);
         const QRect link = page->emptyLinkRect();
