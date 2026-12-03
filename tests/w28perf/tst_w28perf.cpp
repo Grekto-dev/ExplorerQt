@@ -378,6 +378,9 @@ private Q_SLOTS:
         QVERIFY(w);
         QTRY_COMPARE(w->currentPage()->folderView()->model()->rowCount(), 1);
         QTest::qWait(900);   // (the window itself and its first folder may schedule trims: let them pass)
+        // the trim the previous test's window left pending (it was armed with the DEFAULT delay, which the 400 ms above does not shorten)
+        // must have fired before `before` is taken, or it lands while the big folder is shown (seen once in six runs under load)
+        QTRY_VERIFY_WITH_TIMEOUT(!ExplorerMemTrim::trimPendingForTests(), 5000);
         ExplorerMemTrim::trimNow();
         const double base = rssMb();
         const int before = ExplorerMemTrim::trimCountForTests();
