@@ -1,9 +1,9 @@
 # libfm-qt progress-dialog seam overlay
 
 - Upstream: libfm-qt 2.4.0, Git revision `4294f29ed314388f1f6d051ae0128320354e417a`.
-- Patch: `0001-opt-in-progress-dialog.patch`, `0002-cooperative-local-copy-pause.patch` and `0003-file-operation-data-safety.patch`, `0004-places-trash-async.patch`, `0005-runtime-data-dir.patch` and `0006-foldermodel-hash-index.patch` (unified diffs against `src/`; apply in order).
+- Patch: `0001-opt-in-progress-dialog.patch`, `0002-cooperative-local-copy-pause.patch` and `0003-file-operation-data-safety.patch`, `0004-places-trash-async.patch`, `0005-runtime-data-dir.patch`, `0006-foldermodel-hash-index.patch` and `0007-folder-event-queues.patch` (unified diffs against `src/`; apply in order).
 - License: LGPL-2.1-or-later; unmodified upstream text is `LICENSE.LGPL-2.1` (SHA-256 `b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d`). Modified upstream files retain their original copyright/license notices. See the upstream checkout for AUTHORS and remaining notices.
-- No SDK source or installed files are patched in place. `scripts/fidelity/build-libfm-overlay.sh` validates origin revision and hashes, copies to ignored `.state/overlay-source`, applies the six patches, then builds/installs under `.state/libfm-overlay-*`.
+- No SDK source or installed files are patched in place. `scripts/fidelity/build-libfm-overlay.sh` validates origin revision and hashes, copies to ignored `.state/overlay-source`, applies every patch of this folder, in name order, then builds/installs under `.state/libfm-overlay-*`.
 - Patch 0002 keeps the pause/cancel gate in a `std::shared_ptr` that `Job::requestCancellation()` retains (together with the `GCancellable`) BEFORE waking the worker, so a QThreadPool autoDelete Job destroyed mid-call is never touched afterwards. The caller must still keep the Job alive until the call is entered. Regression: `tests/transfer/tst_job_cancel_lifetime.cpp` (needs `MALLOC_PERTURB_` and `GLIBC_TUNABLES=glibc.malloc.tcache_count=0`; CTest sets both).
 - Patch 0002 adds checkpoint-based pause only for a single native regular-file COPY using `g_file_copy()` progress callbacks; it does not cover MOVE/LINK, directories, remote providers, or other job types. `LIBFM_QT_COOPERATIVE_COPY_PAUSE_API` is the compile-time capability/API marker. The overlay changes ABI: rebuild the application and any binary consumers against it; do not combine its headers with the SDK library.
 
@@ -50,4 +50,11 @@ Patch 0006 (performance, w28, docs/perf/proposals.md B1; regression: `tests/libf
 ```text
 0b01584cca6c7f1122686e8a6310d8358dc51ab7b9058f758dd77c1463e534f6  src/foldermodel.h
 561ae4dba62b09271f14e017e582b40449810ae876762ff7e2598f6c35cbdcf5  src/foldermodel.cpp
+```
+
+Patch 0007 (performance, w45, docs/fidelity/live-updates.md LACUNAS 1; regression: `tests/libfmdata/tst_folderevents.cpp`, CTest `libfm-folder-events`): `Fm::Folder` kept the monitor events it had not processed yet (files to add, to update, to delete) in three `std::vector<FilePath>` and ran `std::find` (`g_file_equal` per element) over them for EVERY event, plus a `std::remove` for every re-created or deleted file: a folder that gets N events at once cost O(N^2). Another process creating 10 000 files froze the window ~4 s (47x the CPU of 1 000 files; main thread, Debug, one core: 5.4 s). The three queues are now `Fm::PathQueue` (`core/pathqueue_p.h`, a private header like `jobpausegate_p.h`): an insertion-ordered list with a hash index over its nodes (`contains`/`append`/`erase` in O(1), the walk in insertion order). The behaviour is the one of the vectors: a path is queued once, the order is the order of the first queuing, deleting takes every copy out and keeps the order of the others, the deletion loop of `processPendingChanges()` still keeps the names the folder does not list yet. No thread, no timer, no signal changes; the class gets different private members (an ABI change like the others: rebuild the application against the overlay). Measured (real app, one core, Debug, 2000-file folder, CPU time of the main thread): 1 000 files 56-93 ms -> 27-40 ms, 10 000 files 4.7-5.4 s -> 0.17-0.19 s, 20 000 files 17.0 s -> 0.28 s.
+
+```text
+2150bf36510de4fc43ff5315ada701201c8ff21874931c58a67c7fe809581e06  src/core/folder.h
+271b55799b99cc5f0ae97e425f3578a2caba0d267370d271af1e2fa77ceda370  src/core/folder.cpp
 ```

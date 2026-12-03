@@ -17,3 +17,12 @@ target_link_libraries(tst_foldermodelindex PRIVATE pcmanfm-core Qt6::Test Qt6::W
 add_test(NAME libfm-foldermodel-index COMMAND tst_foldermodelindex)
 set_tests_properties(libfm-foldermodel-index PROPERTIES TIMEOUT 300
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# w45 (patches/libfm-qt/0007): Fm::Folder's pending monitor events live in hash-indexed queues (same behaviour as the old vectors, no O(n^2) in a burst)
+add_executable(tst_folderevents tst_folderevents.cpp)
+target_compile_options(tst_folderevents PRIVATE -fexceptions)
+set_target_properties(tst_folderevents PROPERTIES AUTOUIC OFF)
+target_link_libraries(tst_folderevents PRIVATE pcmanfm-core Qt6::Test Qt6::Widgets)
+add_test(NAME libfm-folder-events COMMAND tst_folderevents)
+set_tests_properties(libfm-folder-events PROPERTIES TIMEOUT 300
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
