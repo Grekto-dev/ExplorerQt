@@ -281,12 +281,21 @@ void PreferencesDialog::initArchivers(Settings& settings) {
     }
 }
 
+namespace {
+// "48 x 48". In a right-to-left layout the bidi algorithm reads the letter "x" as a left-to-right run between two weak digit runs and shows
+// "x 48 48" (QA2 V3): the whole size is one left-to-right ISOLATE there (U+2066 ... U+2069, no width), which keeps the digits and the x in order.
+QString iconSizeText(int size) {
+    const QString text = QStringLiteral("%1 x %1").arg(size);
+    return QGuiApplication::layoutDirection() == Qt::RightToLeft ? QString(QChar(0x2066)) + text + QString(QChar(0x2069)) : text;
+}
+}
+
 void PreferencesDialog::initDisplayPage(Settings& settings) {
     initIconThemes(settings);
     // icon sizes
     int i = 0;
     for (const auto & size : Settings::iconSizes(Settings::Big)) {
-        ui.bigIconSize->addItem(QStringLiteral("%1 x %1").arg(size), size);
+        ui.bigIconSize->addItem(iconSizeText(size), size);
         if(settings.bigIconSize() == size) {
             ui.bigIconSize->setCurrentIndex(i);
         }
@@ -294,7 +303,7 @@ void PreferencesDialog::initDisplayPage(Settings& settings) {
     }
     i = 0;
     for (const auto & size : Settings::iconSizes(Settings::Small)) {
-        QString text = QStringLiteral("%1 x %1").arg(size);
+        QString text = iconSizeText(size);
         ui.smallIconSize->addItem(text, size);
         if(settings.smallIconSize() == size) {
             ui.smallIconSize->setCurrentIndex(i);
@@ -308,7 +317,7 @@ void PreferencesDialog::initDisplayPage(Settings& settings) {
     }
     i = 0;
     for (const auto & size : Settings::iconSizes(Settings::Thumbnail)) {
-        ui.thumbnailIconSize->addItem(QStringLiteral("%1 x %1").arg(size), size);
+        ui.thumbnailIconSize->addItem(iconSizeText(size), size);
         if(settings.thumbnailIconSize() == size) {
             ui.thumbnailIconSize->setCurrentIndex(i);
         }

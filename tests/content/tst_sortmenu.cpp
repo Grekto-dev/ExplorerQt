@@ -4,6 +4,9 @@
 #include "application.h"
 #include "mainwindow.h"
 #include "tabpage.h"
+#include "preferencesdialog.h"
+#include <QComboBox>
+#include <QPainter>
 #include <libfm-qt6/core/folderconfig.h>
 #include <QtTest>
 #include <QAction>
@@ -113,6 +116,43 @@ private Q_SLOTS:
         QTRY_VERIFY(!menu->isVisible());
         QVERIFY2(grabOpen() == plain, "closing the menu hides them again");
         menu->close();
+    }
+
+    // Debug 6 (QA2 V3): in a right-to-left layout the icon-size combos read "48 x 48", not "x 48 48"
+    void theIconSizeComboOfAnRtlPreferencesWindowKeepsItsDigitsInOrder() {
+        QApplication::setLayoutDirection(Qt::RightToLeft);
+        PreferencesDialog dialog(QStringLiteral("display"));
+        auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("bigIconSize"));
+        QVERIFY(combo && combo->count() > 0);
+        const auto render = [](const QString& text, Qt::LayoutDirection direction) {
+            QImage image(200, 30, QImage::Format_RGB32);
+            image.fill(Qt::white);
+            QPainter painter(&image);
+            painter.setLayoutDirection(direction);
+            painter.setPen(Qt::black);
+            painter.drawText(QRect(0, 0, 200, 30), (direction == Qt::RightToLeft ? Qt::AlignLeft : Qt::AlignRight) | Qt::AlignVCenter, text);   // both end at the right edge (Qt mirrors the left of an RTL line)
+            // the ink only: Qt mirrors the alignment of a right-to-left line, the order of the glyphs is what is compared
+            int x0 = image.width(), x1 = -1;
+            for(int y = 0; y < image.height(); ++y)
+                for(int x = 0; x < image.width(); ++x)
+                    if(image.pixel(x, y) != qRgb(255, 255, 255)) { x0 = qMin(x0, x); x1 = qMax(x1, x); }
+            return x1 < 0 ? QImage() : image.copy(QRect(x0, 0, x1 - x0 + 1, image.height()));
+        };
+        for(int i = 0; i < combo->count(); ++i) {
+            const QString text = combo->itemText(i);
+            const int size = combo->itemData(i).toInt();
+            QVERIFY(size > 0);
+            const QImage shown = render(text, Qt::RightToLeft);
+            const QImage expected = render(QStringLiteral("%1 x %1").arg(size), Qt::LeftToRight);   // the order a reader expects
+            if(const QString dir = qEnvironmentVariable("SORTMENU_SHOTS"); !dir.isEmpty() && i == 0) { shown.save(dir + u"/rtl-size-shown.png"_s); expected.save(dir + u"/rtl-size-expected.png"_s); }
+            QVERIFY2(shown == expected, qPrintable(u"'%1' does not read as %2 x %2"_s.arg(text).arg(size)));
+        }
+        // a left-to-right session keeps the plain text
+        QApplication::setLayoutDirection(Qt::LeftToRight);
+        PreferencesDialog ltr(QStringLiteral("display"));
+        auto* plain = ltr.findChild<QComboBox*>(QStringLiteral("bigIconSize"));
+        QVERIFY(plain && plain->count() > 0);
+        QCOMPARE(plain->itemText(0), QStringLiteral("%1 x %1").arg(plain->itemData(0).toInt()));
     }
 
     void theActiveColumnAndTheActiveDirectionAreMarkedAndTheMarksMove_data() {
