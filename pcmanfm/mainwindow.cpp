@@ -19,6 +19,7 @@
 
 #include "explorerfileicon.h"
 #include "mainwindow.h"
+#include "explorerbreadcrumb.h"
 #include "explorerdetailspane.h"
 #include "explorerfreespace.h"
 #include <cmath>
@@ -2140,6 +2141,7 @@ void MainWindow::onTabPageStatusChanged(int type, QString statusText) {
             if(type == TabPage::StatusTextNormal) {   // a folder (re)loaded or its content changed: the free space may have changed too
                 updateFreeSpaceLocation(tabPage);
                 if(freeSpace_) freeSpace_->refresh();
+                for(Fm::PathBar* bar : findChildren<Fm::PathBar*>()) BreadcrumbBehavior::contentChanged(bar);   // the last crumb's chevron follows the sub-folders that appear / go (no polling: libfm told us)
             }
             break;
         }

@@ -1214,9 +1214,28 @@ void BreadcrumbBehavior::refresh() {
 
 // The last crumb's folder is probed once per (path, mtime) off the GUI thread; sync() runs on every layout pass, so a known answer is
 // only re-asked (cheaply: a worker stat()s the mtime) every few seconds.
+void BreadcrumbBehavior::contentChanged(Fm::PathBar* bar) {
+    if(!bar) return;
+    if(auto* behavior = bar->findChild<BreadcrumbBehavior*>()) behavior->invalidateProbe();
+}
+
+void BreadcrumbBehavior::invalidateProbe() {
+    if(!probedKnown_) return;   // never probed: the first layout asks
+    if(!reprobe_) {
+        reprobe_ = new QTimer(this);
+        reprobe_->setSingleShot(true);
+        reprobe_->setInterval(250);
+        connect(reprobe_, &QTimer::timeout, this, [this] { probeStale_ = true; refresh(); });
+    }
+    if(!reprobe_->isActive()) reprobe_->start();
+}
+
 void BreadcrumbBehavior::requestProbe(const QByteArray& dir) {
     const bool same = dir == probedDir_;
-    if(same && (probeBusy_ || (probedKnown_ && !probedAge_.hasExpired(3000)))) return;
+    if(same && probeBusy_) return;   // (a stale mark stays: the answer that is out may predate the change; it is asked again when it arrives)
+    const bool force = probeStale_;
+    probeStale_ = false;
+    if(same && probedKnown_ && !force && !probedAge_.hasExpired(3000)) return;
     if(!same) {
         if(probeWatch_) { probeWatch_->cancel(); probeWatch_->disconnect(this); probeWatch_->deleteLater(); probeWatch_ = nullptr; }
         probedDir_ = dir;

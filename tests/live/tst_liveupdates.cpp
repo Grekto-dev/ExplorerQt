@@ -51,8 +51,6 @@ constexpr int kTimeoutMs = 6000;
 // "superfície|mudança" que HOJE não atualiza sozinha (lacunas medidas; a lista encolhe a cada correção)
 const QSet<QString>& kGaps() {
     static const QSet<QString> gaps = {
-        u"barra de endereço|primeira subpasta criada (seta da migalha)"_s,
-        u"barra de endereço|ultima subpasta apagada (seta some)"_s,
         u"FUSE/rede (sem inotify)|criar arquivo pelo servidor"_s,
         u"FUSE/rede (sem inotify)|apagar pelo servidor"_s,
         u"inotify recusado (limite do sistema)|criar arquivo"_s,
