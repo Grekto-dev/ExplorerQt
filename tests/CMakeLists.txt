@@ -134,6 +134,14 @@ if(EXPLORER_TEST_HOOKS)
         add_test(NAME nav-trash-live COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_trashlive>)
         set_tests_properties(nav-trash-live PROPERTIES TIMEOUT 300
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+        # w45: the Lixeira's own columns (Local Original, Data de Exclusão), same private-bin wrapper
+        add_executable(tst_trashcols nav/tst_trashcols.cpp)
+        target_compile_options(tst_trashcols PRIVATE -fexceptions)
+        target_include_directories(tst_trashcols PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
+        target_link_libraries(tst_trashcols PRIVATE pcmanfm-core Qt6::Test)
+        add_test(NAME nav-trash-columns COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_trashcols>)
+        set_tests_properties(nav-trash-columns PROPERTIES TIMEOUT 400
+            ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
     endif()
 endif()
 set_tests_properties(nav-ui PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)

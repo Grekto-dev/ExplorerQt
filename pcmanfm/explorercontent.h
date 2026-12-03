@@ -12,6 +12,7 @@
 #include <string>
 #include <unordered_map>
 #include <QCollator>
+#include "explorerfolderviews.h"
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/proxyfoldermodel.h>
 
@@ -23,6 +24,8 @@ class QRegion;
 class QHelpEvent;
 
 namespace PCManFM {
+
+class ExplorerTrashOrigins;
 
 // Details-view "Tamanho": Explorer always shows KB rounded UP with the locale thousands separator;
 // folders are blank (see docs/fidelity/content.md for what was measured vs. assumed).
@@ -114,6 +117,12 @@ bool explorerApplyViewMode(TabPage* page, const char* id);
 // Wave 26: honours the tree's "explorerColumnOrder" property (logical ids in visual order, set by TabPage from the folder store) when present.
 void explorerApplyDetailsOrder(QTreeView* tree);
 QList<int> explorerDefaultDetailsOrder(int count);   // Nome, Data de modificação, Tipo, Tamanho, then the rest
+// Wave 45: the Lixeira (trash:/// itself, not a folder inside it) is not an ordinary Details folder. True for that URI only.
+bool explorerIsTrashRoot(const Fm::FilePath& path);
+// Its own columns as Explorer lays them out (measured on the VM, header dividers of the Lixeira with items, 100 %): Nome 226 | Local Original 240
+// (libfm's ColumnFileOwner carries it) | Data de Exclusão 160 (ColumnFileDTime) | Tamanho 80 | Tipo de item 120 | Data de modificação 144; the creation
+// time and the group stay hidden. Used as the base of the Lixeira's columns (the user's choices per folder / in the "trash" default set override it).
+ExplorerFolderViews::Columns explorerTrashColumns();
 void explorerKeepDetailsOrder(QTreeView* tree);
 
 // Sets the palette/stylesheet/properties of a folder child view (tree or list) for the current theme.
@@ -133,9 +142,19 @@ public:
     // Debug 6 (QA2 F1): sorting by the Type column follows the TEXT the column shows (explorerTypeTextOfName), as Explorer does, not the
     // description of the MIME type the base class compares. Folders-first / hidden-last / the name tie-break are the base class's rules.
     void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
+    // Wave 45 (Lixeira): in trash:/// (and only there) the columns that libfm keeps hidden carry what Explorer shows there: ColumnFileOwner is
+    // "Local Original" (the folder the item was deleted from, read by ExplorerTrashOrigins, one enumeration per load of the Lixeira) and
+    // ColumnFileDTime is "Data de Exclusão" (libfm's own trash::deletion-date, formatted like the other dates); the Type header reads "Tipo de item".
+    // Sorting by "Local Original" follows the text, by "Data de Exclusão" the date. The source model decides: setSourceModel() looks at its folder.
+    void setSourceModel(QAbstractItemModel* model) override;
+    bool isTrashRoot() const { return trashRoot_; }
+    ExplorerTrashOrigins* trashOrigins() const { return origins_; }
 protected:
     bool lessThan(const QModelIndex& left, const QModelIndex& right) const override;
 private:
+    void onOriginsChanged();
+    ExplorerTrashOrigins* origins_ = nullptr;
+    bool trashRoot_ = false;
     const QString& typeTextOfInfo(const Fm::FileInfo& info) const;
     bool centreThumbnails_ = false;
     // type label per file suffix (the label depends on nothing else): a 50 000-row sort asks it ~1.6 million times. Dropped by every sort().

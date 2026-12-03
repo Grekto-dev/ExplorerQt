@@ -26,6 +26,8 @@ Fonte: `.state/p8/w41-qa2/INDEX.md` (app instalado 0.2.0-a261550). Cada item foi
 
 ## Para decisão do dono — colunas da Lixeira (Local original, Data de exclusão)
 
+**Decidido e feito na onda 45** (opção (b) abaixo, sem tocar o libfm): ver `trash-columns.md`. O texto a seguir é o estudo original.
+
 O Windows mostra Nome, Local original, Data de exclusão, Tamanho, Tipo, Data de modificação. No app:
 
 * **Data de exclusão**: o libfm já lê `trash::deletion-date` (`FileInfo::dtime()`, `ColumnFileDTime`, escondida por padrão e com o cabeçalho "Deleted" do libfm). Dá para mostrá-la só na Lixeira sem tocar o libfm: exibir a coluna por padrão em `trash:///`, formatar com `explorerDateText`, cabeçalho "Data de exclusão" (texto que já existe no menu Classificar). Custo: zero fora da Lixeira.
