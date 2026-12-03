@@ -11,8 +11,11 @@
 //  2. folderFollowsRandomSequences: the REAL Fm::Folder + Fm::FolderModel, fed by the real GFileMonitor, ends equal to the directory (names, sizes) after
 //     random bursts of create / delete / rename / modify / replace (delete+create of one name) / mkdir / rmdir made by this process and by
 //     another one.
-//  3. burstCostsLittleMainThreadCpu: another process creates N files in a folder that has 2000: CPU time of the main thread (CLOCK_THREAD_CPUTIME_ID, not
-//     wall time) until the model shows them all. Debug build, library -O0, machine loaded: see the table next to the data rows for the limits.
+//  3. burstCostsLittleMainThreadCpu / deleteBurstCostsLittleMainThreadCpu: another process creates N files in a folder that has 2000: CPU time of the main thread (CLOCK_THREAD_CPUTIME_ID, not
+//     wall time) until the model shows them all (or, after the files are deleted, until it has dropped them). Debug build, library -O0, machine loaded:
+//     see the tables next to the data rows for the limits.
+//  4. batchRemovalIsTheSameAsOneByOne (patches/libfm-qt/0009-foldermodel-batch-remove.patch): FolderModel::onFilesRemoved() takes a whole batch out in
+//     one pass and in blocks of consecutive rows; the rows left (and their order) are what the one-by-one removal left, also with repeated names.
 #include <QtTest>
 #include <QApplication>
 #include <QDir>
@@ -24,6 +27,9 @@
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/core/pathqueue_p.h>
+#include <QSignalSpy>
+#include <glib.h>
+#include <gio/gio.h>
 #include <algorithm>
 #include <ctime>
 #include <memory>
@@ -150,7 +156,29 @@ std::vector<std::string> names(const Fm::PathQueue& q) {
     return out;
 }
 
-constexpr qint64 kMiB = 1 << 20;
+using Info = std::shared_ptr<const Fm::FileInfo>;
+
+Info makeInfo(const std::string& name, const std::string& dir = "/w45") {
+    Fm::GFileInfoPtr gi{g_file_info_new(), false};
+    g_file_info_set_name(gi.get(), name.c_str());
+    g_file_info_set_display_name(gi.get(), name.c_str());
+    g_file_info_set_file_type(gi.get(), G_FILE_TYPE_REGULAR);
+    g_file_info_set_size(gi.get(), 1);
+    return std::make_shared<Fm::FileInfo>(gi, Fm::FilePath::fromLocalPath((dir + "/" + name).c_str()), Fm::FilePath::fromLocalPath(dir.c_str()));
+}
+
+// the protected slots, public for the test
+class TestModel : public Fm::FolderModel {
+public:
+    using Fm::FolderModel::onFilesAdded;
+    using Fm::FolderModel::onFilesRemoved;
+};
+
+std::vector<std::string> namesOf(const Fm::FolderModel& m) {
+    std::vector<std::string> out;
+    for(int r = 0; r < m.rowCount(); ++r) out.push_back(m.fileInfoFromIndex(m.index(r, 0))->name());
+    return out;
+}
 
 }  // namespace
 
@@ -348,6 +376,113 @@ private Q_SLOTS:
         QVERIFY2(cpu < limitMs, qPrintable(u"%1 files: %2 ms of main-thread CPU (limit %3): the burst is quadratic again"_s.arg(files).arg(int(cpu)).arg(int(limitMs))));
         // and every file is there once
         QCOMPARE(modelContent(model).size(), 2000 + files);
+    }
+
+    // ---- 4. FolderModel::onFilesRemoved, a batch ----------------------------------------------------------------------------------------------------
+    // The oracle is the old loop on a plain vector: for every name in the list the FIRST row that shows it goes (a name that is not shown is ignored).
+    void batchRemovalIsTheSameAsOneByOne_data() {
+        QTest::addColumn<int>("pool");
+        QTest::addColumn<bool>("duplicateNames");
+        QTest::newRow("unique names") << 400 << false;
+        QTest::newRow("a name may be shown twice (virtual folder)") << 60 << true;
+    }
+    void batchRemovalIsTheSameAsOneByOne() {
+        QFETCH(int, pool);
+        QFETCH(bool, duplicateNames);
+        std::mt19937 rng(unsigned(pool) + 5u);
+        TestModel model;
+        std::vector<std::string> oracle;     // names, row by row
+        std::vector<std::string> replay;     // the model's rows as the rowsAboutToBeRemoved signals say they go
+        int serial = 0;
+        auto addSome = [&](int n) {
+            Fm::FileInfoList list;
+            for(int i = 0; i < n; ++i) {
+                std::string name = duplicateNames ? "d" + std::to_string(rng() % unsigned(pool)) : "u" + std::to_string(serial++);
+                list.push_back(makeInfo(name, "/w45/" + std::to_string(i % 3)));
+                oracle.push_back(name);
+                replay.push_back(name);
+            }
+            model.onFilesAdded(list);
+        };
+        QObject::connect(&model, &QAbstractItemModel::rowsAboutToBeRemoved, &model, [&](const QModelIndex&, int first, int last) {
+            QVERIFY(first >= 0 && last >= first && last < int(replay.size()));
+            replay.erase(replay.begin() + first, replay.begin() + last + 1);
+        });
+        addSome(pool);
+        for(int round = 0; round < 60; ++round) {
+            Fm::FileInfoList victims;
+            const int n = int(rng() % 120);
+            for(int i = 0; i < n; ++i) {
+                std::string name;
+                if(oracle.empty() || rng() % 10 == 0) name = "never-shown-" + std::to_string(rng() % 7);
+                else name = oracle[rng() % oracle.size()];
+                victims.push_back(makeInfo(name, "/w45/9"));
+            }
+            for(const auto& v : victims) {   // the one-by-one loop
+                auto it = std::find(oracle.begin(), oracle.end(), v->name());
+                if(it != oracle.end()) oracle.erase(it);
+            }
+            model.onFilesRemoved(victims);
+            QCOMPARE(namesOf(model), oracle);
+            QCOMPARE(replay, oracle);
+            if(round % 3 == 0) addSome(int(rng() % 80));
+        }
+    }
+    void aContiguousBatchIsOneBlock() {
+        TestModel model;
+        Fm::FileInfoList all, gone;
+        for(int i = 0; i < 3000; ++i) {
+            all.push_back(makeInfo("c" + std::to_string(i)));
+            if(i >= 1000 && i < 2500) gone.push_back(all.back());
+        }
+        model.onFilesAdded(all);
+        QSignalSpy removed(&model, &QAbstractItemModel::rowsRemoved);
+        model.onFilesRemoved(gone);
+        QCOMPARE(model.rowCount(), 1500);
+        QCOMPARE(removed.count(), 1);
+        QCOMPARE(removed.at(0).at(1).toInt(), 1000);
+        QCOMPARE(removed.at(0).at(2).toInt(), 2499);
+    }
+
+    // The same for deleting: another process removes N of the files; main-thread CPU until the model has dropped them. Debug library, loaded machine,
+    // this very test (no view), 2 runs each:   3 000 deleted     10 000 deleted
+    //   one by one (before 0009)                0.87-1.1 s        9.2-9.7 s    (a linear name search + an erase from the middle + one signal PER file)
+    //   in blocks (0009)                        20-30 ms          84-94 ms
+    // Limits: 0.2 s and 0.8 s: ~8-10x the value with the patch, ~4-11x below the value without it.
+    void deleteBurstCostsLittleMainThreadCpu_data() {
+        QTest::addColumn<int>("files");
+        QTest::addColumn<double>("limitMs");
+        QTest::newRow("3000") << 3000 << 200.0;
+        QTest::newRow("10000") << 10000 << 800.0;
+    }
+    void deleteBurstCostsLittleMainThreadCpu() {
+        QFETCH(int, files);
+        QFETCH(double, limitMs);
+        QTemporaryDir tmp(QDir::tempPath() + u"/fev-XXXXXX"_s);
+        QVERIFY(tmp.isValid());
+        const QString dir = tmp.path();
+        {
+            QProcess p;
+            p.start(u"sh"_s, {u"-c"_s, u"cd '%1' && seq -f 'f%06g.txt' 1 2000 | xargs touch && seq -f 'g%06g.txt' 1 %2 | xargs touch"_s.arg(dir).arg(files)});
+            QVERIFY(p.waitForFinished(120000));
+        }
+        auto folder = Fm::Folder::fromPath(Fm::FilePath::fromLocalPath(dir.toUtf8().constData()));
+        Fm::FolderModel model;
+        model.setFolder(folder);
+        QTRY_VERIFY_WITH_TIMEOUT(folder->isLoaded(), 60000);
+        QTRY_COMPARE_WITH_TIMEOUT(model.rowCount(), 2000 + files, 60000);
+        QTest::qWait(300);
+
+        QProcess burst;
+        const double c0 = threadCpuMs();
+        burst.start(u"sh"_s, {u"-c"_s, u"cd '%1' && seq -f 'g%06g.txt' 1 %2 | xargs rm"_s.arg(dir).arg(files)});
+        QVERIFY(burst.waitForStarted());
+        QTRY_COMPARE_WITH_TIMEOUT(model.rowCount(), 2000, 120000);
+        const double cpu = threadCpuMs() - c0;
+        qInfo().nospace() << files << " files deleted by another process: main-thread CPU " << int(cpu) << " ms (limit " << int(limitMs) << ")";
+        burst.waitForFinished(60000);
+        QVERIFY2(cpu < limitMs, qPrintable(u"%1 deleted files: %2 ms of main-thread CPU (limit %3): the removal is quadratic again"_s.arg(files).arg(int(cpu)).arg(int(limitMs))));
+        QCOMPARE(modelContent(model).size(), 2000);
     }
 };
 

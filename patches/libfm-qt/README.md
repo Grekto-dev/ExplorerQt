@@ -1,7 +1,7 @@
 # libfm-qt progress-dialog seam overlay
 
 - Upstream: libfm-qt 2.4.0, Git revision `4294f29ed314388f1f6d051ae0128320354e417a`.
-- Patch: `0001-opt-in-progress-dialog.patch`, `0002-cooperative-local-copy-pause.patch` and `0003-file-operation-data-safety.patch`, `0004-places-trash-async.patch`, `0005-runtime-data-dir.patch`, `0006-foldermodel-hash-index.patch`, `0007-folder-event-queues.patch` and `0008-copy-in-blocks.patch` (unified diffs against `src/`; apply in order).
+- Patch: `0001-opt-in-progress-dialog.patch`, `0002-cooperative-local-copy-pause.patch` and `0003-file-operation-data-safety.patch`, `0004-places-trash-async.patch`, `0005-runtime-data-dir.patch`, `0006-foldermodel-hash-index.patch`, `0007-folder-event-queues.patch`, `0008-copy-in-blocks.patch` and `0009-foldermodel-batch-remove.patch` (unified diffs against `src/`; apply in order).
 - License: LGPL-2.1-or-later; unmodified upstream text is `LICENSE.LGPL-2.1` (SHA-256 `b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d`). Modified upstream files retain their original copyright/license notices. See the upstream checkout for AUTHORS and remaining notices.
 - No SDK source or installed files are patched in place. `scripts/fidelity/build-libfm-overlay.sh` validates origin revision and hashes, copies to ignored `.state/overlay-source`, applies every patch of this folder, in name order, then builds/installs under `.state/libfm-overlay-*`.
 - Patch 0002 keeps the pause/cancel gate in a `std::shared_ptr` that `Job::requestCancellation()` retains (together with the `GCancellable`) BEFORE waking the worker, so a QThreadPool autoDelete Job destroyed mid-call is never touched afterwards. The caller must still keep the Job alive until the call is entered. Regression: `tests/transfer/tst_job_cancel_lifetime.cpp` (needs `MALLOC_PERTURB_` and `GLIBC_TUNABLES=glibc.malloc.tcache_count=0`; CTest sets both).
@@ -63,4 +63,10 @@ Patch 0008 (copy progress, w45, docs/fidelity/copy-progress-same-filesystem.md; 
 
 ```text
 (no new upstream file hashes: core/filetransferjob.h and core/filetransferjob.cpp are already listed under patch 0002)
+```
+
+Patch 0009 (performance, w45; regression: `tests/libfmdata/tst_folderevents.cpp`, CTest `libfm-folder-events`): `Fm::FolderModel::onFilesRemoved()` took the files of a batch out ONE BY ONE: a linear name search over the whole list (`findItemByName`), an erase from the middle of the `QList` (every row behind it is move-assigned, shared_ptr reference counts included) and one `rowsRemoved` per file, O(n^2) in the list size; another process deleting 10 000 files cost the main thread 9.2-9.7 s (real app, Debug, one core: 9.7 s) and a rename of 10 000 files (a delete plus a create each) 15.6 s. A batch of more than one file is now removed in one pass: the rows to take out are found with one walk over the list and a name -> count map (for every name in the batch the FIRST row that shows it goes, exactly what the one-by-one loop did, also when a virtual folder shows two files with one name), and removed in blocks of consecutive rows, last block first (the rows before it do not move), so a run of consecutive rows is ONE `beginRemoveRows/endRemoveRows`. A batch of one file keeps the old path. The rows left and their order are the ones the loop left (tested against a vector oracle with repeated names); only the number of `rowsRemoved` signals changes (one per block instead of one per file; every observer already handles ranges). Measured (real app, one core, Debug, CPU time of the main thread): 3 000 deleted 1.05 s -> 0.03 s, 10 000 deleted 9.7 s -> 0.09 s, 10 000 renamed 15.6 s -> 5.5 s (with 0007; what is left is painting and the info job).
+
+```text
+(no new upstream file hashes: core/foldermodel.cpp is already listed under patch 0006)
 ```
