@@ -90,6 +90,8 @@ set(pcmanfm_CORE_SRCS
     explorerfolderviews.cpp
     explorerhomefilter.cpp
     explorercommandbarmodel.cpp
+    explorerimagerotate.cpp
+    explorerimagerotate.h
     explorerejecttarget.cpp
     explorerlanguage.cpp
     explorertheme.cpp
