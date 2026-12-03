@@ -20,6 +20,7 @@
 
 #include "application.h"
 #include "explorerlanguage.h"
+#include "explorerterminal.h"
 #include "mainwindow.h"
 
 #include <QDBusConnection>
@@ -1104,13 +1105,21 @@ void Application::openFolders(Fm::FileInfoList files) {
 }
 
 void Application::openFolderInTerminal(Fm::FilePath path) {
-    if(!settings_.terminal().isEmpty()) {
+    // Debug 6 (QA2 F2): the configured terminal is used when it exists; "xterm", the default of a new profile, is missing on most desktops, so
+    // another installed emulator is started instead (the setting itself is never rewritten). Nothing installed: say so.
+    const QString chosen = explorerChooseTerminal(settings_.terminal());
+    if(!chosen.isEmpty()) {
         Fm::GErrorPtr err;
-        auto terminalName = settings_.terminal().toUtf8();
+        auto terminalName = chosen.toUtf8();
         if(!Fm::launchTerminal(terminalName.constData(), path, err)) {
             QScopedPointer<QMessageBox> box(makeErrorBox(nullptr, tr("Error"), err.message()));
             box->exec();
         }
+    }
+    else if(!settings_.terminal().isEmpty()) {
+        QScopedPointer<QMessageBox> box(makeErrorBox(nullptr, tr("Error"),
+            tr("No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).")));
+        box->exec();
     }
     else {
         // show an error message and ask the user to set the command

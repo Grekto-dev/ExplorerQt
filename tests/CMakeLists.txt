@@ -58,6 +58,12 @@ target_compile_options(tst_sorttype PRIVATE -fexceptions)
 target_link_libraries(tst_sorttype PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-sort-type COMMAND tst_sorttype)
 set_tests_properties(explorer-sort-type PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
+# Depuração 6 (QA2 F2): "Abrir no Terminal" com o terminal configurado ausente usa outro instalado (lista de fallback) ou avisa; PATH controlado, programas falsos.
+add_executable(tst_terminal content/tst_terminal.cpp)
+target_compile_options(tst_terminal PRIVATE -fexceptions)
+target_link_libraries(tst_terminal PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME explorer-terminal COMMAND tst_terminal)
+set_tests_properties(explorer-terminal PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 # Wave 26: the width of the navigation pane and the columns of the details view persist (per folder + default, debounced atomic store).
 add_executable(tst_widthspersist content/tst_widthspersist.cpp)
 target_compile_options(tst_widthspersist PRIVATE -fexceptions)
