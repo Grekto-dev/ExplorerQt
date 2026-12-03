@@ -36,3 +36,12 @@ target_link_libraries(tst_copy_progress PRIVATE pcmanfm-core Qt6::Test Qt6::Widg
 add_test(NAME libfm-copy-progress COMMAND tst_copy_progress)
 set_tests_properties(libfm-copy-progress PROPERTIES TIMEOUT 300 LABELS "transfer"
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# w45 (patches/libfm-qt/0010): the per-file query of Fm::FileInfoJob does not ask for access::can-trash (a mount-table parse per file on another filesystem)
+add_executable(tst_fileinfojob tst_fileinfojob.cpp)
+target_compile_options(tst_fileinfojob PRIVATE -fexceptions)
+set_target_properties(tst_fileinfojob PROPERTIES AUTOUIC OFF)
+target_link_libraries(tst_fileinfojob PRIVATE pcmanfm-core Qt6::Test Qt6::Widgets)
+add_test(NAME libfm-fileinfo-job COMMAND tst_fileinfojob)
+set_tests_properties(libfm-fileinfo-job PROPERTIES TIMEOUT 120
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")

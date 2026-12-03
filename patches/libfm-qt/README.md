@@ -1,7 +1,7 @@
 # libfm-qt progress-dialog seam overlay
 
 - Upstream: libfm-qt 2.4.0, Git revision `4294f29ed314388f1f6d051ae0128320354e417a`.
-- Patch: `0001-opt-in-progress-dialog.patch`, `0002-cooperative-local-copy-pause.patch` and `0003-file-operation-data-safety.patch`, `0004-places-trash-async.patch`, `0005-runtime-data-dir.patch`, `0006-foldermodel-hash-index.patch`, `0007-folder-event-queues.patch`, `0008-copy-in-blocks.patch` and `0009-foldermodel-batch-remove.patch` (unified diffs against `src/`; apply in order).
+- Patch: `0001-opt-in-progress-dialog.patch`, `0002-cooperative-local-copy-pause.patch` and `0003-file-operation-data-safety.patch`, `0004-places-trash-async.patch`, `0005-runtime-data-dir.patch`, `0006-foldermodel-hash-index.patch`, `0007-folder-event-queues.patch`, `0008-copy-in-blocks.patch`, `0009-foldermodel-batch-remove.patch` and `0010-fileinfojob-no-can-trash.patch` (unified diffs against `src/`; apply in order).
 - License: LGPL-2.1-or-later; unmodified upstream text is `LICENSE.LGPL-2.1` (SHA-256 `b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d`). Modified upstream files retain their original copyright/license notices. See the upstream checkout for AUTHORS and remaining notices.
 - No SDK source or installed files are patched in place. `scripts/fidelity/build-libfm-overlay.sh` validates origin revision and hashes, copies to ignored `.state/overlay-source`, applies every patch of this folder, in name order, then builds/installs under `.state/libfm-overlay-*`.
 - Patch 0002 keeps the pause/cancel gate in a `std::shared_ptr` that `Job::requestCancellation()` retains (together with the `GCancellable`) BEFORE waking the worker, so a QThreadPool autoDelete Job destroyed mid-call is never touched afterwards. The caller must still keep the Job alive until the call is entered. Regression: `tests/transfer/tst_job_cancel_lifetime.cpp` (needs `MALLOC_PERTURB_` and `GLIBC_TUNABLES=glibc.malloc.tcache_count=0`; CTest sets both).
@@ -69,4 +69,10 @@ Patch 0009 (performance, w45; regression: `tests/libfmdata/tst_folderevents.cpp`
 
 ```text
 (no new upstream file hashes: core/foldermodel.cpp is already listed under patch 0006)
+```
+
+Patch 0010 (performance, w45; regression: `tests/libfmdata/tst_fileinfojob.cpp`, CTest `libfm-fileinfo-job`): `Fm::FileInfoJob` (what `Fm::Folder` runs for every file the monitor reports as new or changed) asks GIO for the attributes of ONE file at a time, with `access::*` in the list. For a single `g_file_query_info()` GIO then looks for the Trash directory of the file's folder (`access::can-trash`) and, for a folder that is not on the filesystem of `~/.local/share/Trash` (an external disk, a tmpfs, another partition), that means `g_unix_mount_at()`: the mount table is read and parsed AGAIN for every single file (50 % of the samples of the worker during a burst of 10 000 files in `/dev/shm`). Nothing in libfm-qt or in the application reads `access::can-trash` from a `Fm::FileInfo` (the application asks GIO itself, in `ExplorerFilePrompts`), so the job's query lists the other `access::` attributes (can-read, can-write, can-execute, can-delete, can-rename) and nothing else changes: every other attribute is the same (tested attribute by attribute against the old query, for files, folders, links, a broken link and a FIFO). The folder LISTING (`DirListJob`, an enumerator that finds the Trash once per folder) keeps `defaultGFileInfoQueryAttribs`. Measured: 1 500 files in `/dev/shm`, CPU of the thread: 396-633 ms with the old query, 123-193 ms with the new one (0.3x); real app, 10 000 files created in a folder on another filesystem, CPU of the process: 4.6 s -> 2.5-2.9 s (the worker thread: 4.4 s -> 2.4 s). In a folder on the same filesystem as the Trash (`$HOME` itself) the old query was already cheap (21 us per file) and nothing changes.
+
+```text
+(core/fileinfojob.cpp upstream hash is in build-libfm-overlay.sh)
 ```

@@ -1,0 +1,37 @@
+diff --git a/src/core/fileinfojob.cpp b/src/core/fileinfojob.cpp
+index 487fc03..aa56845 100644
+--- a/src/core/fileinfojob.cpp
++++ b/src/core/fileinfojob.cpp
+@@ -3,6 +3,23 @@
+ 
+ namespace Fm {
+ 
++namespace {
++// defaultGFileInfoQueryAttribs minus access::can-trash: a per-file g_file_query_info() of GIO looks for the Trash directory of the file's folder
++// (g_unix_mount_at() -> the mount table is read and parsed again) for every single file, and nothing here reads that attribute.
++const char fileInfoJobQueryAttribs[] = "standard::*,"
++                                       "unix::*,"
++                                       "time::*,"
++                                       "access::can-read,access::can-write,access::can-execute,access::can-delete,access::can-rename,"
++                                       "trash::deletion-date,"
++                                       "id::filesystem,"
++                                       "id::file,"
++                                       "metadata::emblems,"
++                                       "mountable::can-mount,"
++                                       "mountable::can-unmount,"
++                                       "mountable::can-eject,"
++                                       "metadata::trust";
++}
++
+ FileInfoJob::FileInfoJob(FilePathList paths):
+     Job(),
+     paths_{std::move(paths)} {
+@@ -20,7 +37,7 @@ void FileInfoJob::exec() {
+             retry = false;
+             GErrorPtr err;
+             GFileInfoPtr inf{
+-                g_file_query_info(path.gfile().get(), defaultGFileInfoQueryAttribs,
++                g_file_query_info(path.gfile().get(), fileInfoJobQueryAttribs,
+                                   G_FILE_QUERY_INFO_NONE, cancellable().get(), &err),
+                 false
+             };
