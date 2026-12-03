@@ -180,7 +180,11 @@ class RedrawnLayer(unittest.TestCase):
         self.assertLessEqual({p['method'] for p in prov}, {'hand-drawn', 'user-supplied'})
         for p in prov:
             if p['method'] == 'user-supplied':
-                self.assertTrue((REPO / 'icons' / 'clean' / 'source' / 'icone-engrenagem.svg').is_file(), p['id'])
+                # the supplied file is kept byte for byte in icons/clean/source/ and the entry carries ITS hash
+                self.assertEqual(len(p['refs']), 1, p['id'])
+                source = REPO / p['refs'][0]
+                self.assertTrue(source.is_file() and source.parent == REPO / 'icons' / 'clean' / 'source', p['id'])
+                self.assertEqual(sha256(source), p['ref_sha256'], p['id'])
                 self.assertIn('usuário', p['author'])
         self.assertEqual({p['id'] for p in prov}, {p.stem for p in svgs})
 
@@ -220,6 +224,92 @@ class RedrawnLayer(unittest.TestCase):
         doc = (REPO / 'docs' / 'fidelity' / 'icon-themes.md').read_text(encoding='utf-8')
         for needle in ('Fluent', 'Windows', 'sha256', '9442e3ef014520d4337409a24be10b970a36d66b', 'Remover ícones baixados', 'na hora', 'redesenh', 'Hayden', 'três camadas'):
             self.assertIn(needle, doc)
+
+
+# w41: the system drive ("Windows (C:)") of the Windows theme is the owner's Tux-on-a-drive drawing; the downloaded icon whose picture is the
+# Windows logo is out of the manifest for good.
+LOGO_FILE = 'Icons/devices/drives/windows.ico'
+LOGO_FILE_SHA256 = 'd29bad76a0aa174d74f66dd3f937b779f0321d0566a0af5751d94ba459b0dbcc'   # kept only to prove nothing in the repository is that file
+TUX_SOURCE_SHA256 = 'ead53fb5d9cb622989470cb7c9fb4c10c07805b8d2d7bef2aaf367efe3994711'
+
+
+class SystemDriveIsTheOwnersTux(unittest.TestCase):
+    def test_the_manifest_has_forty_files_and_not_the_logo_file(self):
+        self.assertEqual(len(MANIFEST['files']), 40)
+        self.assertEqual(len({f['path'] for f in MANIFEST['files']}), 40)
+        self.assertNotIn(LOGO_FILE, {f['path'] for f in MANIFEST['files']})
+        self.assertNotIn(LOGO_FILE_SHA256, {f['sha256'] for f in MANIFEST['files']})
+        self.assertNotIn('drive-system', {r['name'] for r in MANIFEST['roles']})
+        self.assertNotIn(LOGO_FILE, {r['file'] for r in MANIFEST['roles']})
+        self.assertNotIn('drive-system', {r['name'] for r in ROLES['roles']})
+        self.assertNotIn(LOGO_FILE, {r['file'] for r in ROLES['roles']})
+        self.assertNotIn('windows.ico', MANIFEST_PATH.read_text(encoding='utf-8'))
+        self.assertNotIn('windows.ico', ROLES_PATH.read_text(encoding='utf-8'))
+
+    def test_the_limits_agree_with_the_files(self):
+        total = sum(f['size'] for f in MANIFEST['files'])
+        self.assertEqual(total, 2673814)                       # the 41-file total (2728288) minus the 54474 bytes of the retired file
+        self.assertLessEqual(total, MANIFEST['max_total_bytes'])
+        self.assertLessEqual(max(f['size'] for f in MANIFEST['files']), MANIFEST['max_file_bytes'])
+        self.assertEqual(MANIFEST['max_file_bytes'], 512 * 1024)
+        self.assertEqual(MANIFEST['max_total_bytes'], 8 * 1024 * 1024)
+
+    def test_the_retired_file_is_refused_by_the_generator_and_by_the_app(self):
+        gen = (REPO / 'tools' / 'icons' / 'build_windows_manifest.py').read_text(encoding='utf-8')
+        self.assertRegex(gen, r"RETIRED = \('" + re.escape(LOGO_FILE) + r"',\)")
+        self.assertIn('names a retired file', gen)
+        cpp = (REPO / 'pcmanfm' / 'explorerwindowsicons.cpp').read_text(encoding='utf-8')
+        self.assertIn('QStringLiteral("' + LOGO_FILE + '")', cpp)
+        self.assertIn('retiredFiles().contains(f.path)', cpp)
+        self.assertIn('removeRetiredFiles(cacheRoot())', cpp)
+
+    def test_nothing_in_the_repository_is_the_logo_file(self):
+        offenders = []
+        for n in repo_files():
+            p = REPO / n
+            if p.is_file() and p.stat().st_size <= 600 * 1024 and sha256(p) == LOGO_FILE_SHA256:
+                offenders.append(n)
+        self.assertEqual(offenders, [])
+
+    def test_the_owners_file_is_kept_byte_for_byte_and_the_shipped_art_is_its_derivation(self):
+        source = REPO / 'icons' / 'clean' / 'source' / 'tux-drive-owner.svg'
+        self.assertEqual(sha256(source), TUX_SOURCE_SHA256)
+        text = source.read_text(encoding='utf-8')
+        self.assertEqual(text.count('feGaussianBlur'), 2)      # the original keeps its two blur filters
+        r = subprocess.run([sys.executable, str(REPO / 'tools' / 'icons' / 'derive_tux_drive.py'), '--check'], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-500:])
+
+    def test_the_shipped_art_is_the_system_drive_of_the_redrawn_layer(self):
+        svg = (REPO / 'icons' / 'clean' / 'svg' / 'drive-system.svg').read_text(encoding='utf-8')
+        for token in ('<filter', 'filter=', 'feGaussianBlur'):
+            self.assertNotIn(token, svg)
+        self.assertIn('viewBox="0 0 1254 1254"', svg)
+        for token in ('url(#glow)', 'url(#led)', 'url(#gold)', 'url(#black)', 'url(#metal)'):
+            self.assertIn(token, svg)
+        self.assertFalse((REPO / 'icons' / 'clean' / 'svg' / 'drive-system@16.svg').exists())
+        self.assertFalse((REPO / 'icons' / 'clean' / 'svg' / 'drive-system.dark.svg').exists())     # the same drawing in both schemes
+        entry = {e['name']: e for e in json.loads((REPO / 'icons' / 'clean' / 'mapping.json').read_text(encoding='utf-8'))['icons']}['drive-system']
+        self.assertEqual(entry['file'], 'drive-system.svg')
+        self.assertTrue(entry['colored'])
+        self.assertNotIn('sizes', entry)
+        prov = {p['id']: p for p in json.loads((REPO / 'icons' / 'clean' / 'provenance.json').read_text(encoding='utf-8'))['icons']}
+        self.assertEqual(prov['drive-system']['method'], 'user-supplied')
+        self.assertEqual(prov['drive-system']['ref_sha256'], TUX_SOURCE_SHA256)
+        self.assertNotIn('drive-system@16', prov)
+
+    def test_the_credit_and_the_licence_are_written_down(self):
+        notices = (REPO / 'packaging' / 'THIRD_PARTY_NOTICES.md').read_text(encoding='utf-8')
+        readme = (REPO / 'icons' / 'clean' / 'source' / 'README.md').read_text(encoding='utf-8')
+        for text in (notices, readme):
+            self.assertIn('Tux', text)
+            self.assertIn('Larry Ewing', text)
+            self.assertIn('GPL-2.0-or-later', text)
+        self.assertIn(TUX_SOURCE_SHA256, readme)
+        self.assertTrue(readme.startswith('<!-- SPDX-License-Identifier: GPL-2.0-or-later -->'))
+
+    def test_the_reference_pictures_of_the_original_are_there(self):
+        ref = REPO / 'tests' / 'icons' / 'data' / 'tux-reference'
+        self.assertEqual(sorted(p.name for p in ref.glob('*.png')), sorted('tux-%d.png' % n for n in (16, 20, 24, 32, 48, 64, 256)))
 
 
 if __name__ == '__main__':

@@ -26,6 +26,15 @@ namespace PCManFM {
 namespace WindowsIcons {
 namespace {
 
+// Files of the pinned repository the app must never ask for nor draw. Icons/devices/drives/windows.ico is the picture of the Windows logo on a
+// drive: the system drive is the project's own art now (icons/clean/svg/drive-system.svg, from icons/clean/source/tux-drive-owner.svg) and the
+// manifest no longer lists the file. A manifest that names one is refused (the compiled-in one is then invalid and the theme stays off), and a
+// copy an older version of the app left in the user's cache is deleted at load. Same list in tools/icons/build_windows_manifest.py (RETIRED).
+const QStringList& retiredFiles() {
+    static const QStringList list = {QStringLiteral("Icons/devices/drives/windows.ico")};
+    return list;
+}
+
 Manifest g_testManifest;
 QString g_testRoot;
 bool g_loaded = false;
@@ -297,6 +306,7 @@ Manifest parseManifest(const QByteArray& json, QString* error) {
         f.sha256 = fo.value(QStringLiteral("sha256")).toString();
         f.size = qint64(fo.value(QStringLiteral("size")).toDouble());
         if(!safePath(f.path) || seen.contains(f.path)) return fail(QStringLiteral("unsafe or duplicate path: ") + f.path);
+        if(retiredFiles().contains(f.path)) return fail(QStringLiteral("retired file (never downloaded nor drawn): ") + f.path);
         if(!hexOf(f.sha256, 64)) return fail(QStringLiteral("bad sha256 for ") + f.path);
         if(f.size < 22 || f.size > m.maxFileBytes) return fail(QStringLiteral("bad size for ") + f.path);
         seen.insert(f.path);
@@ -491,6 +501,17 @@ bool installStagedCache(const QString& stageDir, QString* why) {
     return true;
 }
 
+// A cache made by an older version still holds the retired files next to the manifest's ones (the verification only looks at the manifest's
+// files, so such a cache stays valid and nothing is downloaded again). They are never read; this just deletes them. Plain files only, no link is
+// followed, and only inside a cache directory that passed the private-directory check.
+static void removeRetiredFiles(const QString& root) {
+    for(const QString& path : retiredFiles()) {
+        const QString file = root + QStringLiteral("/ico/") + flatName(path);
+        struct stat st;
+        if(statNoFollow(file, &st) && S_ISREG(st.st_mode)) ::unlink(QFile::encodeName(file).constData());
+    }
+}
+
 bool load(QString* why, bool deleteIfInvalid) {
     unload();
     QString reason;
@@ -500,6 +521,7 @@ bool load(QString* why, bool deleteIfInvalid) {
         if(state == CacheState::Invalid && deleteIfInvalid) removeCache();
         return false;
     }
+    removeRetiredFiles(cacheRoot());
     if(!themeIsCurrent(cacheRoot()) && !generateTheme(cacheRoot(), &reason)) {
         if(why) *why = reason;
         if(deleteIfInvalid) removeCache();

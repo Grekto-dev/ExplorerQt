@@ -54,6 +54,15 @@ if(TARGET pcmanfm-core)
         add_test(NAME icon-sizing COMMAND tst_iconsizing)
         set_tests_properties(icon-sizing PROPERTIES TIMEOUT 600
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+        # w41: the system drive of the Windows theme is the owner's Tux-on-a-drive art (manifest of 40 files, old 41-file cache, QtSvg vs the reference renderer).
+        add_executable(tst_tuxdrive tst_tuxdrive.cpp)
+        target_include_directories(tst_tuxdrive PRIVATE ${REPO_ROOT}/pcmanfm)
+        target_link_libraries(tst_tuxdrive PRIVATE pcmanfm-core Qt6::Test Qt6::Svg)
+        target_compile_definitions(tst_tuxdrive PRIVATE TUX_REFERENCE_DIR="${CMAKE_CURRENT_LIST_DIR}/data/tux-reference"
+            SHIPPED_DRIVE_SYSTEM_SVG="${REPO_ROOT}/icons/clean/svg/drive-system.svg" SHIPPED_MANIFEST_JSON="${REPO_ROOT}/pcmanfm/data/windows-icons-manifest.json")
+        add_test(NAME tux-drive COMMAND tst_tuxdrive)
+        set_tests_properties(tux-drive PROPERTIES TIMEOUT 240
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         add_test(NAME windows-icons COMMAND tst_windowsicons)
         set_tests_properties(windows-icons PROPERTIES TIMEOUT 240
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
@@ -87,6 +96,12 @@ if(Python3_Interpreter_FOUND)
     # No Windows icon in the repository, the manifest policy, the Fluent MIT attribution, the removed clean theme (docs/fidelity/icon-themes.md).
     add_test(NAME windows-icons-contract COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_windows_icons.py" -v)
     set_tests_properties(windows-icons-contract PROPERTIES TIMEOUT 120)
+    # w41: what the built executable carries (the package ships it): the Tux drive art and the 40-file manifest, byte for byte.
+    if(TARGET explorerqt)
+        add_test(NAME tux-drive-packaged COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_LIST_DIR}/test_tux_in_binary.py -v)
+        set_tests_properties(tux-drive-packaged PROPERTIES TIMEOUT 120
+            ENVIRONMENT "EXPLORER_BINARY=$<TARGET_FILE:explorerqt>;EXPLORER_REDRAWN_THEME=${CMAKE_BINARY_DIR}/redrawn-theme")
+    endif()
     add_test(NAME icon-frames-table COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_LIST_DIR}/../../tools/icons/gen_icon_frames.py --check)
     set_tests_properties(icon-frames-table PROPERTIES TIMEOUT 60)
     add_test(NAME fluent-icons-contract COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_LIST_DIR} -p "test_fluent_icons.py" -v)
