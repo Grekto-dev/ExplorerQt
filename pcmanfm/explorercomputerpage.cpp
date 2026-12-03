@@ -1028,6 +1028,10 @@ void ExplorerComputerPage::contextMenuEvent(QContextMenuEvent* event) {
 // ---------------------------------------------------------------------------------------------------------------------
 // open / menus
 
+void ExplorerComputerPage::windowActivated() {
+    if(active_ && source_) source_->viewed();
+}
+
 void ExplorerComputerPage::setActive(bool active) {
     if(active == active_) return;
     active_ = active;

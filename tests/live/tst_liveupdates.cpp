@@ -51,7 +51,6 @@ constexpr int kTimeoutMs = 6000;
 // "superfície|mudança" que HOJE não atualiza sozinha (lacunas medidas; a lista encolhe a cada correção)
 const QSet<QString>& kGaps() {
     static const QSet<QString> gaps = {
-        u"Este Computador|espaço livre ao voltar à página (re-consulta)"_s,
         u"barra de endereço|primeira subpasta criada (seta da migalha)"_s,
         u"barra de endereço|ultima subpasta apagada (seta some)"_s,
         u"FUSE/rede (sem inotify)|criar arquivo pelo servidor"_s,
@@ -562,6 +561,15 @@ private Q_SLOTS:
         const double backMs = waitFor([&] { return src.queriesStarted(u"root"_s) > before; }, 6000);
         rec(u"Este Computador"_s, u"espaço livre ao voltar à página (re-consulta)"_s, backMs, u"consultas de capacidade do disco raiz: %1 -> %2"_s.arg(before).arg(src.queriesStarted(u"root"_s)));
         QTRY_VERIFY_WITH_TIMEOUT(rootHasSpace(), 30000);
+        // the window becomes the active one again while the page is shown: asked again, but not more than once per couple of seconds
+        QTest::qWait(2100);   // the previous question is older than the rate limit (2 s)
+        const int b2 = src.queriesStarted(u"root"_s);
+        src.viewed();
+        src.viewed();
+        const double viewedMs = waitFor([&] { return src.queriesStarted(u"root"_s) > b2; }, 6000);
+        QTest::qWait(500);   // (a second question, if the rate limit were missing, would be out by now)
+        const int afterTwo = src.queriesStarted(u"root"_s);
+        rec(u"Este Computador"_s, u"espaço livre ao reativar a janela (2 ativações seguidas = 1 consulta)"_s, afterTwo == b2 + 1 ? viewedMs : -1, u"consultas: %1 -> %2"_s.arg(b2).arg(afterTwo));
     }
 
     // ---- 10. navigation pane: a bookmark written by another program; breadcrumb chevron; details pane --------------------------------------

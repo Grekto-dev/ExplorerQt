@@ -1080,6 +1080,7 @@ void TabPage::invertSelection() {
 
 void TabPage::windowActivated() {
     if(homeActive_ && homePage_) homePage_->windowActivated();
+    else if(computerActive_ && computerPage_) computerPage_->windowActivated();
 }
 
 void TabPage::reload() {
