@@ -1731,8 +1731,8 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <translation>Silme onaylarında varsayılan düğme olarak &quot;Evet&quot;i kullan</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Kapalı (güvenli varsayılan): ilk odak ve Enter tuşu &quot;Hayır&quot;dadır. Açık: Windows'taki gibi &quot;Evet&quot;tedir. Esc, X ve Alt+F4 her zaman &quot;Hayır&quot; yanıtını verir.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Kapalı (güvenli varsayılan): ilk odak ve Enter tuşu &quot;Hayır&quot;dadır. Açık: &quot;Evet&quot;tedir. Esc, X ve Alt+F4 her zaman &quot;Hayır&quot; yanıtını verir.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1785,14 +1785,6 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
     <message>
         <source>Reiniciar agora</source>
         <translation>Şimdi yeniden başlat</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Yerleşik simge teması her zaman kullanılır ve burada değiştirilemez. Windows tarzı ve Fluent simgeleri arasında Klasör Seçenekleri &gt; Genel bölümünden seçim yapın.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows tarzı, yeniden çizilmiş (yerleşik, açık/koyu düzeni izler; henüz yeniden çizilmemiş simgeler için Fluent)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3066,8 +3058,8 @@ Terminalde: %1   Bitmesini bekle: %2
         <translation>Sürüm %1 (işleme %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Windows 11 Dosya Gezgini arayüzüne sahip, Qt Widgets ile geliştirilmiş Linux için yerel bir dosya yöneticisi.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Modern bir arayüze sahip, Qt Widgets ile geliştirilmiş Linux için yerel bir dosya yöneticisi.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3467,20 +3459,20 @@ Terminalde: %1   Bitmesini bekle: %2
         <translation>Varsayılanları Geri Yükle</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Dosya Gezgini'ni şurada aç:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Dosya yöneticisini şurada aç:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Dosya Gezgini'ni şurada aç</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Dosya yöneticisini şurada aç</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Ana klasör</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windows Ana Sayfa ve Bu bilgisayar sayfaları bu uygulamada başlangıç seçeneği değildir.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Ana Sayfa ve Bu bilgisayar sayfaları bu uygulamada başlangıç seçeneği değildir.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3535,8 +3527,8 @@ Terminalde: %1   Bitmesini bekle: %2
         <translation>Hesap tabanlı önerileri göster</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive ve Microsoft hesabı önerileri kullanılamıyor.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Bulut ve çevrimiçi hesap önerileri kullanılamıyor.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3560,9 +3552,9 @@ Terminalde: %1   Bitmesini bekle: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Klasik bağlam menülerini kullan
-(Windows 10 stili)</translation>
+(eylem çubuğu olmadan)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3579,8 +3571,8 @@ Girdileri yeniden sıralayın, kendi komutlarınızla girdi ve alt girdi ekleyin
         <translation>Bağlam menüsünü özelleştir</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Sağ tıklamada Windows 11 menüsü yerine klasik menüyü doğrudan açar. Tüm açık pencereler için geçerlidir.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Sağ tıklamada eylem çubuklu menü yerine klasik menüyü doğrudan açar. Tüm açık pencereler için geçerlidir.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3607,24 +3599,24 @@ Girdileri yeniden sıralayın, kendi komutlarınızla girdi ve alt girdi ekleyin
         <translation>Şifrelenmiş veya sıkıştırılmış NTFS dosyalarını renkli göster</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Bu seçenek Windows NTFS tümleştirmesine bağlıdır.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Bu seçenek, bu uygulamanın tümleştirmediği NTFS özelliklerine bağlıdır.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Eşitleme sağlayıcısı bildirimlerini göster</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive ve diğer Windows bulut sağlayıcıları tümleşik değildir.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Bulut depolama sağlayıcıları tümleşik değildir.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Korumalı işletim sistemi dosyalarını gizle</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows sistem dosyası koruması burada yapılandırılmaz.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Sistem dosyası koruması burada yapılandırılmaz.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3655,12 +3647,12 @@ Girdileri yeniden sıralayın, kendi komutlarınızla girdi ve alt girdi ekleyin
         <translation>Uygulama oturum açmayı denetlemez; kendi sekmelerini yeniden açmak Tercihler'de bir seçenektir.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows kitaplıklarını göster</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Kitaplıkları göster</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows kitaplıkları kullanılamıyor.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Kitaplıklar kullanılamıyor.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3671,12 +3663,12 @@ Girdileri yeniden sıralayın, kendi komutlarınızla girdi ve alt girdi ekleyin
         <translation>Çubuktaki kutu yalnızca geçerli klasörde ada göre süzer. Ayrı bir arama için Dosya Bul'u (Ctrl+F) kullanın.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Windows Arama dizinini kullan</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Sistem arama dizinini kullan</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Uygulama ne Windows Arama'yı ne de Windows dizinleyicisini kullanır.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Uygulama sistemin arama dizinleyicisini kullanmaz.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3699,12 +3691,12 @@ Girdileri yeniden sıralayın, kendi komutlarınızla girdi ve alt girdi ekleyin
         <translation>Arama sıkıştırılmış dosyaların içini okumaz.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cortana ve OneDrive ile ara</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Sanal asistan ve bulut ile ara</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Arama Cortana'yı, OneDrive'ı veya bulut hesabı hizmetlerini kullanmaz.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Arama sanal asistanları veya bulut hesabı hizmetlerini kullanmaz.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4664,20 +4656,20 @@ Kalıcı olarak silmek istiyor musunuz?</translation>
         <translation>Dosya türüne göre süz</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>E-tablolar</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Sunumlar</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Belgeler</translation>
     </message>
 </context>
 <context>
@@ -4719,8 +4711,8 @@ Kalıcı olarak silmek istiyor musunuz?</translation>
         <translation>Aramanızla eşleşen öğe yok.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Dosya Gezgini'nin son kullandığınız dosyaları burada göstermek için izne ihtiyacı var.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Dosya yöneticisinin son kullandığınız dosyaları burada göstermek için izne ihtiyacı var.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6555,12 +6547,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Dosya Gezgini</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Dosya Yöneticisi</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows '%1' öğesini bulamıyor. Yazımı denetleyip yeniden deneyin.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Sistem '%1' öğesini bulamıyor. Yazımı denetleyip yeniden deneyin.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6583,8 +6575,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>Ağ Hatası</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows %1 öğesine erişemiyor</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Sistem %1 öğesine erişemiyor</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6639,8 +6631,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1 erişilebilir değil.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows '%1' öğesine erişemiyor.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Sistem '%1' öğesine erişemiyor.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

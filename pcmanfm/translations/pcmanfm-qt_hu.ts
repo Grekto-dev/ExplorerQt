@@ -1722,8 +1722,8 @@ They might be useful if those folders are created again.</source>
         <translation>Az „Igen” használata alapértelmezett gombként a törlés megerősítésekor</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Ki (a biztonságos alapérték): a kezdeti fókusz és az Enter billentyű a „Nem” gombon van. Be: az „Igen” gombon van, mint a Windowsban. Az Esc, az X és az Alt+F4 mindig „Nem” választ ad.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Ki (a biztonságos alapérték): a kezdeti fókusz és az Enter billentyű a „Nem” gombon van. Be: az „Igen” gombon van. Az Esc, az X és az Alt+F4 mindig „Nem” választ ad.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1776,14 +1776,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Újraindítás most</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>A beépített ikontéma használatos mindig, és itt nem módosítható. A Windows stílusú és a Fluent ikonok közül a Mappa beállításai &gt; Általános lapon választhat.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows stílusú, újrarajzolt (beépített, követi a világos/sötét színsémát; Fluent a még nem újrarajzolt ikonokhoz)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3047,8 +3039,8 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <translation>%1 verzió (commit: %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Natív fájlkezelő Linuxra a Windows 11 Fájlkezelő felületével, Qt Widgets használatával készítve.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Natív fájlkezelő Linuxra modern felülettel, Qt Widgets használatával készítve.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3448,20 +3440,20 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <translation>Alapértékek visszaállítása</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>A Fájlkezelő megnyitása itt:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>A fájlkezelő megnyitása itt:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>A Fájlkezelő megnyitása itt</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>A fájlkezelő megnyitása itt</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Saját mappa</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>A Windows Kezdőlap és az Ez a gép oldal ebben az alkalmazásban nem indítási lehetőség.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>A Kezdőlap és az Ez a gép oldal ebben az alkalmazásban nem indítási lehetőség.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3516,8 +3508,8 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <translation>Fiókalapú javaslatok megjelenítése</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Az OneDrive- és a Microsoft-fiók javaslatai nem érhetők el.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>A felhő- és az online fiókos javaslatok nem érhetők el.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3541,9 +3533,9 @@ Terminálban: %1   Várakozás a befejezésre: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Klasszikus helyi menük használata
-(Windows 10 stílus)</translation>
+(műveletsáv nélkül)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3560,8 +3552,8 @@ Bejegyzések átrendezése, bejegyzések és albejegyzések hozzáadása saját 
         <translation>Helyi menü testreszabása</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Jobb gombos kattintáskor közvetlenül a klasszikus menüt nyitja meg a Windows 11 menü helyett. Minden megnyitott ablakra érvényes.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Jobb gombos kattintáskor közvetlenül a klasszikus menüt nyitja meg a műveletsávos menü helyett. Minden megnyitott ablakra érvényes.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3588,24 +3580,24 @@ Bejegyzések átrendezése, bejegyzések és albejegyzések hozzáadása saját 
         <translation>Titkosított vagy tömörített NTFS-fájlok színes megjelenítése</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>A beállítás a Windows NTFS-integrációjától függ.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>A beállítás olyan NTFS-funkcióktól függ, amelyeket ez az alkalmazás nem integrál.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Szinkronizálási szolgáltatói értesítések megjelenítése</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>Az OneDrive és a többi Windows-felhőszolgáltató nincs integrálva.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>A felhőalapú tárolószolgáltatók nincsenek integrálva.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Védett operációs rendszerbeli fájlok elrejtése</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>A Windows rendszerfájlvédelme itt nincs konfigurálva.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>A rendszerfájlok védelme itt nincs konfigurálva.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3636,12 +3628,12 @@ Bejegyzések átrendezése, bejegyzések és albejegyzések hozzáadása saját 
         <translation>Az alkalmazás nem vezérli a bejelentkezést; a saját lapjainak újranyitása a Beállításokban érhető el.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows-könyvtárak megjelenítése</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Könyvtárak megjelenítése</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>A Windows-könyvtárak nem érhetők el.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>A könyvtárak nem érhetők el.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3652,12 +3644,12 @@ Bejegyzések átrendezése, bejegyzések és albejegyzések hozzáadása saját 
         <translation>A sávban lévő mező csak az aktuális mappában szűr név szerint. Külön kereséshez használja a Fájlkeresést (Ctrl+F).</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>A Windows Search indexének használata</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>A rendszer keresési indexének használata</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Az alkalmazás sem a Windows Search, sem a Windows indexelő szolgáltatását nem használja.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Az alkalmazás nem használ rendszerszintű keresési indexelőt.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3680,12 +3672,12 @@ Bejegyzések átrendezése, bejegyzések és albejegyzések hozzáadása saját 
         <translation>A keresés nem olvassa a tömörített fájlok tartalmát.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Keresés a Cortana és az OneDrive használatával</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Keresés virtuális asszisztenssel és a felhővel</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>A keresés nem használja a Cortanát, az OneDrive-ot és a felhőfiók-szolgáltatásokat.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>A keresés nem használ virtuális asszisztenseket és felhőfiók-szolgáltatásokat.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4645,20 +4637,20 @@ Szeretné véglegesen törölni?</translation>
         <translation>Szűrés fájltípus szerint</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Táblázatok</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Prezentációk</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumentumok</translation>
     </message>
 </context>
 <context>
@@ -4700,8 +4692,8 @@ Szeretné véglegesen törölni?</translation>
         <translation>Nincs a keresésnek megfelelő elem.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>A Fájlkezelőnek engedélyre van szüksége a legutóbb használt fájlok itt való megjelenítéséhez.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>A fájlkezelőnek engedélyre van szüksége a legutóbb használt fájlok itt való megjelenítéséhez.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6536,12 +6528,12 @@ Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
+        <source>Gerenciador de Arquivos</source>
         <translation>Fájlkezelő</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>A Windows nem találja a(z) „%1” elemet. Ellenőrizze a helyesírást, és próbálja újra.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>A rendszer nem találja a(z) „%1” elemet. Ellenőrizze a helyesírást, és próbálja újra.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6564,8 +6556,8 @@ Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
         <translation>Hálózati hiba</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>A Windows nem fér hozzá a következőhöz: %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>A rendszer nem fér hozzá a következőhöz: %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6620,8 +6612,8 @@ Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
         <translation>A(z) %1 nem érhető el.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>A Windows nem fér hozzá a következőhöz: „%1”.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>A rendszer nem fér hozzá a következőhöz: „%1”.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

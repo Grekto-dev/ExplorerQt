@@ -1730,8 +1730,8 @@ De kan være nyttige hvis mapperne bliver oprettet igen.</translation>
         <translation>Brug “Ja” som standardknap i sletningsbekræftelser</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Fra (den sikre standard): Det oprindelige fokus og Enter-tasten er på “Nej”. Til: De er på “Ja”, som i Windows. Esc, X og Alt+F4 svarer altid “Nej”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Fra (den sikre standard): Det oprindelige fokus og Enter-tasten er på “Nej”. Til: De er på “Ja”. Esc, X og Alt+F4 svarer altid “Nej”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ De kan være nyttige hvis mapperne bliver oprettet igen.</translation>
     <message>
         <source>Reiniciar agora</source>
         <translation>Genstart nu</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Det indbyggede ikontema bruges altid og kan ikke ændres her. Vælg mellem ikoner i Windows-stil og Fluent under Mappeindstillinger &gt; Generelt.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-stil, gentegnet (indbygget, følger det lyse/mørke farveskema; Fluent til ikoner, der endnu ikke er gentegnet)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3072,8 +3064,8 @@ I terminal: %1   Vent på afslutning: %2
         <translation>Version %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>En indbygget filhåndtering til Linux med Windows 11 Stifinder-brugerfladen, bygget med Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>En indbygget filhåndtering til Linux med en moderne brugerflade, bygget med Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3473,20 +3465,20 @@ I terminal: %1   Vent på afslutning: %2
         <translation>Gendan standarder</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Åbn Stifinder i:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Åbn filhåndteringen i:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Åbn Stifinder i</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Åbn filhåndteringen i</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Hjemmemappe</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windows-siderne Startside og Denne pc er ikke startindstillinger i dette program.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Siderne Startside og Denne pc er ikke startindstillinger i dette program.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3541,8 +3533,8 @@ I terminal: %1   Vent på afslutning: %2
         <translation>Vis kontobaserede anbefalinger</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Anbefalinger fra OneDrive og Microsoft-konto er ikke tilgængelige.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Anbefalinger fra skyen og onlinekontoen er ikke tilgængelige.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3566,9 +3558,9 @@ I terminal: %1   Vent på afslutning: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Brug klassiske genvejsmenuer
-(Windows 10-stil)</translation>
+(uden handlingslinjen)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3585,8 +3577,8 @@ Omarranger, tilføj poster og underposter med dine egne kommandoer, eksporter og
         <translation>Tilpas genvejsmenu</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Åbner den klassiske menu direkte ved højreklik i stedet for Windows 11-menuen. Gælder alle åbne vinduer.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Åbner den klassiske menu direkte ved højreklik i stedet for menuen med handlingslinjen. Gælder alle åbne vinduer.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3613,24 +3605,24 @@ Omarranger, tilføj poster og underposter med dine egne kommandoer, eksporter og
         <translation>Vis krypterede eller komprimerede NTFS-filer i farver</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Indstillingen afhænger af Windows NTFS-integration.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Indstillingen afhænger af NTFS-funktioner, som dette program ikke integrerer.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Vis meddelelser fra synkroniseringsudbyder</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive og andre Windows-skyudbydere er ikke integreret.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Skylagringsudbydere er ikke integreret.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Skjul beskyttede operativsystemfiler</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Beskyttelse af Windows-systemfiler konfigureres ikke her.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Beskyttelse af systemfiler konfigureres ikke her.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3661,12 +3653,12 @@ Omarranger, tilføj poster og underposter med dine egne kommandoer, eksporter og
         <translation>Programmet styrer ikke logon; at genåbne sine egne faner er en indstilling i Indstillinger.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Vis Windows-biblioteker</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Vis biblioteker</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows-biblioteker er ikke tilgængelige.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Biblioteker er ikke tilgængelige.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3677,12 +3669,12 @@ Omarranger, tilføj poster og underposter med dine egne kommandoer, eksporter og
         <translation>Feltet på linjen filtrerer kun efter navn i den aktuelle mappe. Brug Find filer (Ctrl+F) til en separat søgning.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Brug Windows Search-indekset</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Brug systemets søgeindeks</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Programmet bruger hverken Windows Search eller Windows-indekseringen.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Programmet bruger ikke systemets søgeindeksering.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3705,12 +3697,12 @@ Omarranger, tilføj poster og underposter med dine egne kommandoer, eksporter og
         <translation>Søgningen læser ikke inde i komprimerede filer.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Søg med Cortana og OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Søg med virtuel assistent og skyen</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Søgningen bruger ikke Cortana, OneDrive eller skykontotjenester.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Søgningen bruger hverken virtuelle assistenter eller skykontotjenester.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4670,20 +4662,20 @@ Vil du slette den permanent?</translation>
         <translation>Filtrer efter filtype</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Regneark</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Præsentationer</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumenter</translation>
     </message>
 </context>
 <context>
@@ -4725,8 +4717,8 @@ Vil du slette den permanent?</translation>
         <translation>Ingen elementer matcher din søgning.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Stifinder skal have tilladelse for at vise dine senest brugte filer her.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Filhåndteringen skal have tilladelse for at vise dine senest brugte filer her.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6561,12 +6553,12 @@ Hvis du anvender nu, går disse ændringer tabt.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Stifinder</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Filhåndtering</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows kan ikke finde “%1”. Kontroller stavningen, og prøv igen.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Systemet kan ikke finde “%1”. Kontroller stavningen, og prøv igen.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6589,8 +6581,8 @@ Hvis du anvender nu, går disse ændringer tabt.</translation>
         <translation>Netværksfejl</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows kan ikke få adgang til %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Systemet kan ikke få adgang til %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6645,8 +6637,8 @@ Hvis du anvender nu, går disse ændringer tabt.</translation>
         <translation>%1 er ikke tilgængelig.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows kan ikke få adgang til “%1”.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Systemet kan ikke få adgang til “%1”.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

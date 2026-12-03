@@ -1728,8 +1728,8 @@ They might be useful if those folders are created again.</source>
         <translation>استخدام &quot;نعم&quot; كزر افتراضي في تأكيدات الحذف</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>متوقف (الإعداد الآمن الافتراضي): يكون التركيز الأولي ومفتاح Enter على &quot;لا&quot;. مفعّل: يكونان على &quot;نعم&quot;، كما في Windows. تجيب Esc وزر X وAlt+F4 دائمًا بـ &quot;لا&quot;.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>متوقف (الإعداد الآمن الافتراضي): يكون التركيز الأولي ومفتاح Enter على &quot;لا&quot;. مفعّل: يكونان على &quot;نعم&quot;. تجيب Esc وزر X وAlt+F4 دائمًا بـ &quot;لا&quot;.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1782,14 +1782,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>إعادة التشغيل الآن</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>يتم دائمًا استخدام سمة الرموز المدمجة ولا يمكن تغييرها هنا. اختر بين رموز نمط Windows ورموز Fluent في خيارات المجلد &gt; عام.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>نمط Windows، معاد رسمه (مدمج، يتبع النمط الفاتح/الداكن؛ Fluent للرموز التي لم تتم إعادة رسمها بعد)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3081,8 +3073,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>الإصدار %1 (الإيداع %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>مدير ملفات أصلي لنظام Linux بواجهة مستكشف ملفات Windows 11، مبني باستخدام Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>مدير ملفات أصلي لنظام Linux بواجهة حديثة، مبني باستخدام Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3482,20 +3474,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>استعادة الإعدادات الافتراضية</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>فتح مستكشف الملفات على:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>فتح مدير الملفات على:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>فتح مستكشف الملفات على</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>فتح مدير الملفات على</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>المجلد الرئيسي</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>صفحتا الرئيسية في Windows وهذا الكمبيوتر ليستا من خيارات بدء التشغيل في هذا التطبيق.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>صفحتا الرئيسية وهذا الكمبيوتر ليستا من خيارات بدء التشغيل في هذا التطبيق.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3550,8 +3542,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>إظهار التوصيات المستندة إلى الحساب</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>توصيات OneDrive وحساب Microsoft غير متاحة.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>توصيات السحابة والحساب عبر الإنترنت غير متاحة.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3575,9 +3567,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>استخدام قوائم السياق الكلاسيكية
-(بنمط Windows 10)</translation>
+(بدون شريط الإجراءات)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3594,8 +3586,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>تخصيص قائمة السياق</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>يفتح القائمة الكلاسيكية مباشرة عند النقر بزر الماوس الأيمن بدل قائمة Windows 11. ينطبق على كل النوافذ المفتوحة.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>يفتح القائمة الكلاسيكية مباشرة عند النقر بزر الماوس الأيمن بدل القائمة ذات شريط الإجراءات. ينطبق على كل النوافذ المفتوحة.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3622,24 +3614,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>إظهار ملفات NTFS المشفّرة أو المضغوطة بلون</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>يعتمد هذا الخيار على تكامل NTFS في Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>يعتمد هذا الخيار على ميزات NTFS التي لا يدمجها هذا التطبيق.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>إظهار إشعارات موفّر المزامنة</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive وموفّرو السحابة الآخرون في Windows غير مدمجين.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>موفّرو التخزين السحابي غير مدمجين.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>إخفاء ملفات نظام التشغيل المحمية</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>حماية ملفات نظام Windows غير مُعدّة هنا.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>حماية ملفات النظام غير مُعدّة هنا.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3670,12 +3662,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>لا يتحكم التطبيق في تسجيل الدخول؛ وإعادة فتح علامات التبويب الخاصة به خيار في التفضيلات.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>إظهار مكتبات Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>إظهار المكتبات</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>مكتبات Windows غير متاحة.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>المكتبات غير متاحة.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3686,12 +3678,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>يصفّي المربع في الشريط حسب الاسم في المجلد الحالي فقط. استخدم «بحث عن ملفات» (Ctrl+F) لإجراء بحث منفصل.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>استخدام فهرس بحث Windows</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>استخدام فهرس بحث النظام</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>لا يستخدم التطبيق بحث Windows ولا مفهرس Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>لا يستخدم التطبيق مفهرس بحث للنظام.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3714,12 +3706,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>لا يقرأ البحث داخل الملفات المضغوطة.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>البحث باستخدام Cortana وOneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>البحث باستخدام مساعد افتراضي والسحابة</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>لا يستخدم البحث Cortana ولا OneDrive ولا خدمات الحسابات السحابية.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>لا يستخدم البحث المساعدات الافتراضية ولا خدمات الحسابات السحابية.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4679,20 +4671,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>التصفية حسب نوع الملف</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>جداول البيانات</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>العروض التقديمية</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>المستندات</translation>
     </message>
 </context>
 <context>
@@ -4734,8 +4726,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>لا توجد عناصر تطابق بحثك.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>يحتاج مستكشف الملفات إلى إذن لإظهار الملفات المستخدمة مؤخرًا هنا.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>يحتاج مدير الملفات إلى إذن لإظهار الملفات المستخدمة مؤخرًا هنا.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6570,12 +6562,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>مستكشف الملفات</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>مدير الملفات</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>لا يمكن لـ Windows العثور على '%1'. تحقق من الإملاء وحاول مرة أخرى.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>لا يمكن للنظام العثور على '%1'. تحقق من الإملاء وحاول مرة أخرى.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6598,8 +6590,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>خطأ في الشبكة</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>لا يمكن لـ Windows الوصول إلى %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>لا يمكن للنظام الوصول إلى %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6654,8 +6646,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>لا يمكن الوصول إلى %1.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>لا يمكن لـ Windows الوصول إلى '%1'.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>لا يمكن للنظام الوصول إلى '%1'.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

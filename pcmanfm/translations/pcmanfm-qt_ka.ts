@@ -1730,8 +1730,8 @@ They might be useful if those folders are created again.</source>
         <translation>„დიახ“-ის გამოყენება ნაგულისხმევ ღილაკად წაშლის დადასტურებებში</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>გამორთულია (უსაფრთხო ნაგულისხმევი): საწყისი ფოკუსი და Enter ღილაკი „არა“-ზეა. ჩართულია: ისინი „დიახ“-ზეა, როგორც Windows-ში. Esc, X და Alt+F4 ყოველთვის „არა“-ს პასუხობენ.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>გამორთულია (უსაფრთხო ნაგულისხმევი): საწყისი ფოკუსი და Enter ღილაკი „არა“-ზეა. ჩართულია: ისინი „დიახ“-ზეა. Esc, X და Alt+F4 ყოველთვის „არა“-ს პასუხობს.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>ახლავე გადატვირთვა</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>ყოველთვის გამოიყენება ჩაშენებული ხატულების თემა და მისი აქ შეცვლა შეუძლებელია. აირჩიეთ Windows-ის სტილის და Fluent ხატულებს შორის: საქაღალდის პარამეტრები &gt; ზოგადი.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-ის სტილის, თავიდან დახატული (ჩაშენებული, მიჰყვება ღია/მუქ სქემას; Fluent ჯერ თავიდან დაუხატავი ხატულებისთვის)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3069,8 +3061,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>ვერსია %1 (კომიტი %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>მშობლიური ფაილების მმართველი Linux-ისთვის Windows 11-ის ფაილების მკვლევარის ინტერფეისით, აგებული Qt Widgets-ით.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>მშობლიური ფაილების მმართველი Linux-ისთვის თანამედროვე ინტერფეისით, აგებული Qt Widgets-ით.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3470,20 +3462,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>ნაგულისხმევის აღდგენა</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>ფაილების მკვლევარის გახსნა აქ:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>ფაილების მმართველის გახსნა აქ:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>ფაილების მკვლევარის გახსნა აქ</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>ფაილების მმართველის გახსნა აქ</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>საწყისი საქაღალდე</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windows-ის „მთავარი“ და „ეს კომპიუტერი“ გვერდები ამ აპლიკაციაში გაშვების პარამეტრები არ არის.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>„მთავარი“ და „ეს კომპიუტერი“ გვერდები ამ აპლიკაციაში გაშვების პარამეტრები არ არის.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3538,8 +3530,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>ანგარიშზე დაფუძნებული რეკომენდაციების ჩვენება</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive-ისა და Microsoft-ის ანგარიშის რეკომენდაციები ხელმისაწვდომი არ არის.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>ღრუბლისა და ონლაინ ანგარიშის რეკომენდაციები ხელმისაწვდომი არ არის.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3563,9 +3555,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>კლასიკური კონტექსტური მენიუების გამოყენება
-(Windows 10-ის სტილი)</translation>
+(მოქმედებების პანელის გარეშე)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3582,8 +3574,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>კონტექსტური მენიუს მორგება</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>მარჯვენა დაწკაპუნებისას პირდაპირ კლასიკურ მენიუს ხსნის Windows 11-ის მენიუს ნაცვლად. ვრცელდება ყველა ღია ფანჯარაზე.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>მარჯვენა დაწკაპუნებისას პირდაპირ კლასიკურ მენიუს ხსნის მოქმედებების პანელიანი მენიუს ნაცვლად. ვრცელდება ყველა ღია ფანჯარაზე.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3610,24 +3602,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>დაშიფრული ან შეკუმშული NTFS ფაილების ფერადად ჩვენება</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>ეს პარამეტრი დამოკიდებულია Windows NTFS-ის ინტეგრაციაზე.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>ეს პარამეტრი დამოკიდებულია NTFS-ის შესაძლებლობებზე, რომლებსაც ეს აპლიკაცია არ აინტეგრირებს.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>სინქრონიზაციის პროვაიდერის შეტყობინებების ჩვენება</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive და Windows-ის სხვა ღრუბლოვანი პროვაიდერები ინტეგრირებული არ არის.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>ღრუბლოვანი საცავის პროვაიდერები ინტეგრირებული არ არის.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>დაცული ოპერაციული სისტემის ფაილების დამალვა</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows-ის სისტემური ფაილების დაცვა აქ კონფიგურირებული არ არის.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>სისტემური ფაილების დაცვა აქ კონფიგურირებული არ არის.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3658,12 +3650,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>აპლიკაცია სისტემაში შესვლას არ აკონტროლებს; საკუთარი ჩანართების ხელახლა გახსნა პარამეტრია პარამეტრებში.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows-ის ბიბლიოთეკების ჩვენება</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>ბიბლიოთეკების ჩვენება</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows-ის ბიბლიოთეკები ხელმისაწვდომი არ არის.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>ბიბლიოთეკები ხელმისაწვდომი არ არის.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3674,12 +3666,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>ზოლში არსებული ველი ფილტრავს მხოლოდ სახელით მიმდინარე საქაღალდეში. ცალკე ძიებისთვის გამოიყენეთ „ფაილების პოვნა“ (Ctrl+F).</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Windows Search-ის ინდექსის გამოყენება</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>სისტემის საძიებო ინდექსის გამოყენება</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>აპლიკაცია არც Windows Search-ს იყენებს და არც Windows-ის ინდექსატორს.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>აპლიკაცია სისტემის საძიებო ინდექსატორს არ იყენებს.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3702,12 +3694,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>ძიება შეკუმშული ფაილების შიგნით არ კითხულობს.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>ძიება Cortana-სა და OneDrive-ით</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>ძიება ვირტუალური ასისტენტითა და ღრუბლით</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>ძიება არ იყენებს Cortana-ს, OneDrive-ს ან ღრუბლოვანი ანგარიშის სერვისებს.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>ძიება არ იყენებს ვირტუალურ ასისტენტებს ან ღრუბლოვანი ანგარიშის სერვისებს.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4667,20 +4659,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>ფილტრი ფაილის ტიპით</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>ცხრილები</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>პრეზენტაციები</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>დოკუმენტები</translation>
     </message>
 </context>
 <context>
@@ -4722,8 +4714,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>არცერთი ელემენტი არ შეესაბამება თქვენს ძიებას.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>ფაილების მკვლევარს სჭირდება ნებართვა, რომ აქ აჩვენოს თქვენ მიერ ბოლოს გამოყენებული ფაილები.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>ფაილების მმართველს სჭირდება ნებართვა, რომ აქ აჩვენოს თქვენ მიერ ბოლოს გამოყენებული ფაილები.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6558,12 +6550,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>ფაილების მკვლევარი</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>ფაილების მმართველი</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows ვერ პოულობს „%1“-ს. შეამოწმეთ მართლწერა და სცადეთ ხელახლა.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>სისტემა ვერ პოულობს „%1“-ს. შეამოწმეთ მართლწერა და სცადეთ ხელახლა.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6586,8 +6578,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>ქსელის შეცდომა</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows-ს არ შეუძლია %1-ზე წვდომა</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>სისტემას არ შეუძლია %1-ზე წვდომა</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6642,8 +6634,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1 მიუწვდომელია.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows-ს არ შეუძლია „%1“-ზე წვდომა.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>სისტემას არ შეუძლია „%1“-ზე წვდომა.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

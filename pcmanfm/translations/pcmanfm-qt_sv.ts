@@ -1730,8 +1730,8 @@ Det kan vara bra att behålla dom om mapparna återskapas.</translation>
         <translation>Använd ”Ja” som standardknapp i borttagningsbekräftelser</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Av (det säkra standardvärdet): det första fokuset och Retur-tangenten ligger på ”Nej”. På: de ligger på ”Ja”, som i Windows. Esc, X och Alt+F4 svarar alltid ”Nej”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Av (det säkra standardvärdet): det första fokuset och Retur-tangenten ligger på ”Nej”. På: de ligger på ”Ja”. Esc, X och Alt+F4 svarar alltid ”Nej”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ Det kan vara bra att behålla dom om mapparna återskapas.</translation>
     <message>
         <source>Reiniciar agora</source>
         <translation>Starta om nu</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Det inbyggda ikontemat används alltid och kan inte ändras här. Välj mellan ikoner i Windows-stil och Fluent under Mappalternativ &gt; Allmänt.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-stil, omritat (inbyggt, följer det ljusa/mörka färgschemat; Fluent för ikoner som ännu inte ritats om)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3069,8 +3061,8 @@ I terminal: %1   Vänta på slutet: %2
         <translation>Version %1 (incheckning %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>En inbyggd filhanterare för Linux med gränssnittet från Filutforskaren i Windows 11, byggd med Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>En inbyggd filhanterare för Linux med ett modernt gränssnitt, byggd med Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3470,20 +3462,20 @@ I terminal: %1   Vänta på slutet: %2
         <translation>Återställ standardvärden</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Öppna Filutforskaren i:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Öppna filhanteraren i:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Öppna Filutforskaren i</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Öppna filhanteraren i</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Hemmapp</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Sidorna Start och Den här datorn i Windows är inte startalternativ i det här programmet.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Sidorna Start och Den här datorn är inte startalternativ i det här programmet.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3538,8 +3530,8 @@ I terminal: %1   Vänta på slutet: %2
         <translation>Visa kontobaserade rekommendationer</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Rekommendationer från OneDrive och Microsoft-konto är inte tillgängliga.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Rekommendationer från molnet och onlinekontot är inte tillgängliga.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3563,9 +3555,9 @@ I terminal: %1   Vänta på slutet: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Använd klassiska snabbmenyer
-(Windows 10-stil)</translation>
+(utan åtgärdsfältet)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3582,8 +3574,8 @@ Ordna om, lägg till poster och underposter med egna kommandon, exportera och im
         <translation>Anpassa snabbmeny</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Öppnar den klassiska menyn direkt vid högerklick, i stället för menyn från Windows 11. Gäller alla öppna fönster.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Öppnar den klassiska menyn direkt vid högerklick, i stället för menyn med åtgärdsfältet. Gäller alla öppna fönster.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3610,24 +3602,24 @@ Ordna om, lägg till poster och underposter med egna kommandon, exportera och im
         <translation>Visa krypterade eller komprimerade NTFS-filer i färg</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Alternativet beror på Windows NTFS-integrering.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Alternativet beror på NTFS-funktioner som det här programmet inte integrerar.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Visa meddelanden från synkroniseringsleverantörer</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive och andra molnleverantörer för Windows är inte integrerade.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Molnlagringsleverantörer är inte integrerade.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Dölj skyddade operativsystemsfiler</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Skyddet för Windows systemfiler konfigureras inte här.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Skyddet för systemfiler konfigureras inte här.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3658,12 +3650,12 @@ Ordna om, lägg till poster och underposter med egna kommandon, exportera och im
         <translation>Programmet styr inte inloggningen; att öppna sina egna flikar igen är ett alternativ i Inställningar.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Visa Windows-bibliotek</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Visa bibliotek</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows-bibliotek är inte tillgängliga.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Bibliotek är inte tillgängliga.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3674,12 +3666,12 @@ Ordna om, lägg till poster och underposter med egna kommandon, exportera och im
         <translation>Rutan i fältet filtrerar efter namn endast i den aktuella mappen. Använd Sök filer (Ctrl+F) för en separat sökning.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Använd Windows Search-indexet</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Använd systemets sökindex</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Programmet använder varken Windows Search eller Windows indexerare.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Programmet använder inte systemets sökindexerare.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3702,12 +3694,12 @@ Ordna om, lägg till poster och underposter med egna kommandon, exportera och im
         <translation>Sökningen läser inte inuti komprimerade filer.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Sök med Cortana och OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Sök med virtuell assistent och molnet</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Sökningen använder inte Cortana, OneDrive eller molnkontotjänster.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Sökningen använder inte virtuella assistenter eller molnkontotjänster.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4667,20 +4659,20 @@ Vill du ta bort den permanent?</translation>
         <translation>Filtrera efter filtyp</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Kalkylblad</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Presentationer</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokument</translation>
     </message>
 </context>
 <context>
@@ -4722,8 +4714,8 @@ Vill du ta bort den permanent?</translation>
         <translation>Inga objekt matchar sökningen.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Filutforskaren behöver behörighet för att visa dina senast använda filer här.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Filhanteraren behöver behörighet för att visa dina senast använda filer här.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6558,12 +6550,12 @@ Om du tillämpar nu går de ändringarna förlorade.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Filutforskaren</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Filhanteraren</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows hittar inte ”%1”. Kontrollera stavningen och försök igen.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Systemet hittar inte ”%1”. Kontrollera stavningen och försök igen.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6586,8 +6578,8 @@ Om du tillämpar nu går de ändringarna förlorade.</translation>
         <translation>Nätverksfel</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows kan inte komma åt %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Systemet kan inte komma åt %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6642,8 +6634,8 @@ Om du tillämpar nu går de ändringarna förlorade.</translation>
         <translation>%1 är inte tillgänglig.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows kan inte komma åt ”%1”.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Systemet kan inte komma åt ”%1”.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

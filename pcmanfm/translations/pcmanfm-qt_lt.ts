@@ -1730,8 +1730,8 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <translation>Naudoti „Taip“ kaip numatytąjį mygtuką naikinimo patvirtinimuose</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Išjungta (saugi numatytoji reikšmė): pradinis fokusas ir klavišas Enter yra ties „Ne“. Įjungta: jie ties „Taip“, kaip „Windows“. Esc, X ir Alt+F4 visada atsako „Ne“.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Išjungta (saugi numatytoji reikšmė): pradinis fokusas ir klavišas Enter yra ties „Ne“. Įjungta: jie ties „Taip“. Esc, X ir Alt+F4 visada atsako „Ne“.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
     <message>
         <source>Reiniciar agora</source>
         <translation>Paleisti iš naujo dabar</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Visada naudojama įtaisytoji piktogramų tema, jos čia pakeisti negalima. Rinkitės tarp Windows stiliaus ir Fluent piktogramų skiltyje Aplanko parinktys &gt; Bendra.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows stilius, perpieštos (įtaisytosios, atitinka šviesią/tamsią schemą; Fluent dar neperpieštoms piktogramoms)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3074,8 +3066,8 @@ Terminale: %1   Laukti pabaigos: %2
         <translation>Versija %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Gimtoji „Linux“ failų tvarkytuvė su „Windows 11“ failų naršyklės sąsaja, sukurta naudojant „Qt Widgets“.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Gimtoji „Linux“ failų tvarkytuvė su modernia sąsaja, sukurta naudojant „Qt Widgets“.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3475,20 +3467,20 @@ Terminale: %1   Laukti pabaigos: %2
         <translation>Atkurti numatytuosius</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Atidaryti failų naršyklę ties:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Atidaryti failų tvarkytuvę ties:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Atidaryti failų naršyklę ties</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Atidaryti failų tvarkytuvę ties</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Pagrindinis aplankas</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>„Windows“ pagrindinis puslapis ir Šis kompiuteris šioje programoje nėra paleisties parinktys.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Pagrindinis puslapis ir Šis kompiuteris šioje programoje nėra paleisties parinktys.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3543,8 +3535,8 @@ Terminale: %1   Laukti pabaigos: %2
         <translation>Rodyti rekomendacijas pagal paskyrą</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>„OneDrive“ ir „Microsoft“ paskyros rekomendacijos nepasiekiamos.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Debesijos ir internetinės paskyros rekomendacijos nepasiekiamos.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3568,9 +3560,9 @@ Terminale: %1   Laukti pabaigos: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Naudoti klasikinius kontekstinius meniu
-(„Windows 10“ stilius)</translation>
+(be veiksmų juostos)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3587,8 +3579,8 @@ Pakeiskite tvarką, pridėkite įrašų ir poįrašių su savo komandomis, ekspo
         <translation>Tinkinti kontekstinį meniu</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Dešiniuoju pelės klavišu iškart atidaro klasikinį meniu vietoje „Windows 11“ meniu. Taikoma visiems atidarytiems langams.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Dešiniuoju pelės klavišu iškart atidaro klasikinį meniu vietoje meniu su veiksmų juosta. Taikoma visiems atidarytiems langams.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3615,24 +3607,24 @@ Pakeiskite tvarką, pridėkite įrašų ir poįrašių su savo komandomis, ekspo
         <translation>Užšifruotus ar suglaudintus NTFS failus rodyti spalvotai</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Parinktis priklauso nuo „Windows“ NTFS integracijos.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Parinktis priklauso nuo NTFS funkcijų, kurių ši programa neintegruoja.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Rodyti sinchronizavimo teikėjo pranešimus</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>„OneDrive“ ir kiti „Windows“ debesijos teikėjai neintegruoti.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Debesijos saugyklos teikėjai neintegruoti.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Slėpti apsaugotus operacinės sistemos failus</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>„Windows“ sistemos failų apsauga čia nekonfigūruojama.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Sistemos failų apsauga čia nekonfigūruojama.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3663,12 +3655,12 @@ Pakeiskite tvarką, pridėkite įrašų ir poįrašių su savo komandomis, ekspo
         <translation>Programa nevaldo prisijungimo; savo skirtukų atidarymas iš naujo yra Nuostatų parinktis.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Rodyti „Windows“ bibliotekas</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Rodyti bibliotekas</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>„Windows“ bibliotekos nepasiekiamos.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Bibliotekos nepasiekiamos.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3679,12 +3671,12 @@ Pakeiskite tvarką, pridėkite įrašų ir poįrašių su savo komandomis, ekspo
         <translation>Juostos laukelis filtruoja pagal pavadinimą tik dabartiniame aplanke. Atskirai paieškai naudokite Rasti failus (Ctrl+F).</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Naudoti „Windows Search“ indeksą</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Naudoti sistemos paieškos indeksą</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Programa nenaudoja nei „Windows Search“, nei „Windows“ indeksavimo.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Programa nenaudoja sistemos paieškos indeksavimo.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3707,12 +3699,12 @@ Pakeiskite tvarką, pridėkite įrašų ir poįrašių su savo komandomis, ekspo
         <translation>Paieška neskaito suglaudintų failų turinio.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Ieškoti naudojant „Cortana“ ir „OneDrive“</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Ieškoti naudojant virtualųjį padėjėją ir debesiją</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Paieška nenaudoja „Cortana“, „OneDrive“ ar debesijos paskyrų paslaugų.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Paieška nenaudoja virtualiųjų padėjėjų ar debesijos paskyrų paslaugų.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4672,20 +4664,20 @@ Ar norite jį ištrinti visam laikui?</translation>
         <translation>Filtruoti pagal failo tipą</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Skaičiuoklės</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Pristatymai</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumentai</translation>
     </message>
 </context>
 <context>
@@ -4727,8 +4719,8 @@ Ar norite jį ištrinti visam laikui?</translation>
         <translation>Jokie elementai neatitinka paieškos.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Failų naršyklei reikia leidimo čia rodyti neseniai naudotus failus.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Failų tvarkytuvei reikia leidimo čia rodyti neseniai naudotus failus.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6563,12 +6555,12 @@ Jei pritaikysite dabar, tie pakeitimai bus prarasti.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Failų naršyklė</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Failų tvarkytuvė</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>„Windows“ negali rasti „%1“. Patikrinkite rašybą ir bandykite dar kartą.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Sistema negali rasti „%1“. Patikrinkite rašybą ir bandykite dar kartą.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6591,8 +6583,8 @@ Jei pritaikysite dabar, tie pakeitimai bus prarasti.</translation>
         <translation>Tinklo klaida</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>„Windows“ negali pasiekti %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Sistema negali pasiekti %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6647,8 +6639,8 @@ Jei pritaikysite dabar, tie pakeitimai bus prarasti.</translation>
         <translation>%1 nepasiekiamas.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>„Windows“ negali pasiekti „%1“.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Sistema negali pasiekti „%1“.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

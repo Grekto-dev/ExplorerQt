@@ -3076,20 +3076,20 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Sken kan tignitin, ur sekneɣ ara tinfaliyin</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Sken tilbaditin n Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Sken tilbaditin</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Tilbaditin n Windows ulac-itent.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Tilbaditin ulac-itent.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
         <translation>Amek ara tnadiḍ</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Seqdec amatar n Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Seqdec amatar n unadi n unagraw</translation>
     </message>
     <message>
         <source>Pesquisar também nas subpastas</source>

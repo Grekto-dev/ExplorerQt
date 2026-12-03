@@ -1703,8 +1703,8 @@ They might be useful if those folders are created again.</source>
         <translation>ئۆچۈرۈشنى جەزملەشتە «ھەئە» نى كۆڭۈلدىكى كۇنۇپكا قىلىپ ئىشلەت</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>تاقاق (بىخەتەر كۆڭۈلدىكى): دەسلەپكى فوكۇس ۋە Enter كۇنۇپكىسى «ياق» تا. ئوچۇق: ئۇلار Windows تىكىگە ئوخشاش «ھەئە» دە. Esc، X ۋە Alt+F4 ھەمىشە «ياق» دەپ جاۋاب بېرىدۇ.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>تاقاق (بىخەتەر كۆڭۈلدىكى): دەسلەپكى فوكۇس ۋە Enter كۇنۇپكىسى «ياق» تا. ئوچۇق: ئۇلار «ھەئە» دە. Esc، X ۋە Alt+F4 ھەمىشە «ياق» دەپ جاۋاب بېرىدۇ.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1757,14 +1757,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>ھازىر قايتا قوزغات</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>ئىچكى سىنبەلگە ئۇسلۇبى ھەمىشە ئىشلىتىلىدۇ، بۇ يەردە ئۆزگەرتكىلى بولمايدۇ. ھۆججەت قىسقۇچ تاللانمىلىرى &gt; ئادەتتىكى بەتتە Windows ئۇسلۇبىدىكى ۋە Fluent سىنبەلگىلىرىنى تاللاڭ.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows ئۇسلۇبى، قايتا سىزىلغان (ئىچكى، يورۇق/قاراڭغۇ ئۇسلۇبقا ئەگىشىدۇ؛ تېخى قايتا سىزىلمىغان سىنبەلگىلەر ئۈچۈن Fluent)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3027,8 +3019,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>نەشرى %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Linux ئۈچۈن Windows 11 File Explorer كۆرۈنمە يۈزىگە ئىگە، Qt Widgets بىلەن قۇرۇلغان ئەسلى ھۆججەت باشقۇرغۇچ.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Linux ئۈچۈن زامانىۋى كۆرۈنمە يۈزىگە ئىگە، Qt Widgets بىلەن قۇرۇلغان ئەسلى ھۆججەت باشقۇرغۇچ.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3428,20 +3420,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>كۆڭۈلدىكىنى ئەسلىگە كەلتۈر</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>File Explorer نى مۇنۇ يەردە ئاچ:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>ھۆججەت باشقۇرغۇچنى مۇنۇ يەردە ئاچ:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>File Explorer نى مۇنۇ يەردە ئاچ</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>ھۆججەت باشقۇرغۇچنى مۇنۇ يەردە ئاچ</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>ئائىلە قىسقۇچى</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windows باش بەت ۋە بۇ كومپيۇتېر بەتلىرى بۇ ئەپتە قوزغىتىش تاللانمىسى ئەمەس.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>باش بەت ۋە بۇ كومپيۇتېر بەتلىرى بۇ ئەپتە قوزغىتىش تاللانمىسى ئەمەس.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3496,8 +3488,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>ھېسابات ئاساسىدىكى تەۋسىيەلەرنى كۆرسەت</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive ۋە Microsoft ھېساباتى تەۋسىيەلىرىنى ئىشلەتكىلى بولمايدۇ.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>بۇلۇت ۋە توردىكى ھېسابات تەۋسىيەلىرىنى ئىشلەتكىلى بولمايدۇ.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3521,9 +3513,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>كلاسسىك مەزمۇن تىزىملىكىلەرنى ئىشلەت
-(Windows 10 ئۇسلۇبى)</translation>
+(مەشغۇلات بالدىقىسىز)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3540,8 +3532,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>مەزمۇن تىزىملىكىنى ئۆزلەشتۈرۈش</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>ئوڭ چەككەندە Windows 11 تىزىملىكىنىڭ ئورنىغا كلاسسىك تىزىملىكنى بىۋاسىتە ئاچىدۇ. بارلىق ئوچۇق كۆزنەكلەرگە ئىشلىتىلىدۇ.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>ئوڭ چەككەندە مەشغۇلات بالدىقى بار تىزىملىكنىڭ ئورنىغا كلاسسىك تىزىملىكنى بىۋاسىتە ئاچىدۇ. بارلىق ئوچۇق كۆزنەكلەرگە ئىشلىتىلىدۇ.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3568,24 +3560,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>مەخپىيلەشتۈرۈلگەن ياكى پىرىسلانغان NTFS ھۆججەتلىرىنى رەڭلىك كۆرسەت</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>بۇ تاللانما Windows NTFS بىرلەشتۈرۈلۈشىگە باغلىق.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>بۇ تاللانما بۇ ئەپ بىرلەشتۈرمەيدىغان NTFS ئىقتىدارلىرىغا باغلىق.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>ماسقەدەملەش تەمىنلىگۈچى ئۇقتۇرۇشلىرىنى كۆرسەت</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive ۋە باشقا Windows بۇلۇت تەمىنلىگۈچىلىرى بىرلەشتۈرۈلمىگەن.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>بۇلۇت ساقلاش تەمىنلىگۈچىلىرى بىرلەشتۈرۈلمىگەن.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>قوغدالغان مەشغۇلات سىستېمىسى ھۆججەتلىرىنى يوشۇر</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows سىستېما ھۆججىتىنى قوغداش بۇ يەردە سەپلەنمەيدۇ.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>سىستېما ھۆججىتىنى قوغداش بۇ يەردە سەپلەنمەيدۇ.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3616,12 +3608,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>ئەپ كىرىشنى كونترول قىلمايدۇ؛ ئۆزىنىڭ بەتكۈچلىرىنى قايتا ئېچىش تەڭشەكلەردىكى بىر تاللانما.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows ئامبارلىرىنى كۆرسەت</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>ئامبارلارنى كۆرسەت</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows ئامبارلىرىنى ئىشلەتكىلى بولمايدۇ.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>ئامبارلارنى ئىشلەتكىلى بولمايدۇ.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3632,12 +3624,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>بالداقتىكى رامكا پەقەت نۆۋەتتىكى قىسقۇچتا ئىسىم بويىچە سۈزىدۇ. ئايرىم ئىزدەش ئۈچۈن «ھۆججەت ئىزدە» (Ctrl+F) نى ئىشلىتىڭ.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Windows Search ئىندېكسىنى ئىشلەت</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>سىستېمىنىڭ ئىزدەش ئىندېكسىنى ئىشلەت</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>ئەپ Windows Search نىمۇ، Windows ئىندېكسلىغۇچىنىمۇ ئىشلەتمەيدۇ.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>ئەپ سىستېمىنىڭ ئىزدەش ئىندېكسلىغۇچىنى ئىشلەتمەيدۇ.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3660,12 +3652,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>ئىزدەش پىرىسلانغان ھۆججەتلەرنىڭ ئىچىنى ئوقۇمايدۇ.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cortana ۋە OneDrive بىلەن ئىزدە</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>ۋىرتۇئال ياردەمچى ۋە بۇلۇت بىلەن ئىزدە</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>ئىزدەش Cortana، OneDrive ياكى بۇلۇت ھېسابات مۇلازىمىتىنى ئىشلەتمەيدۇ.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>ئىزدەش ۋىرتۇئال ياردەمچىلەرنى ياكى بۇلۇت ھېسابات مۇلازىمىتىنى ئىشلەتمەيدۇ.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4625,20 +4617,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>ھۆججەت تىپى بويىچە سۈز</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>ئېلېكترونلۇق جەدۋەللەر</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>تونۇشتۇرۇشلار</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>ھۆججەتلەر</translation>
     </message>
 </context>
 <context>
@@ -4680,8 +4672,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>ئىزدىگىنىڭىزگە ماس كېلىدىغان تۈر يوق.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>File Explorer نىڭ يېقىندا ئىشلەتكەن ھۆججەتلىرىڭىزنى بۇ يەردە كۆرسىتىشى ئۈچۈن ئىجازەت كېرەك.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>ھۆججەت باشقۇرغۇچنىڭ يېقىندا ئىشلەتكەن ھۆججەتلىرىڭىزنى بۇ يەردە كۆرسىتىشى ئۈچۈن ئىجازەت كېرەك.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6516,12 +6508,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>File Explorer</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>ھۆججەت باشقۇرغۇچ</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows «%1» نى تاپالمىدى. ئىملانى تەكشۈرۈپ قايتا سىناڭ.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>سىستېما «%1» نى تاپالمىدى. ئىملانى تەكشۈرۈپ قايتا سىناڭ.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6544,8 +6536,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>تور خاتالىقى</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows %1 غا كىرەلمەيدۇ</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>سىستېما %1 غا كىرەلمەيدۇ</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6600,8 +6592,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1 غا كىرگىلى بولمايدۇ.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows «%1» غا كىرەلمەيدۇ.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>سىستېما «%1» غا كىرەلمەيدۇ.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

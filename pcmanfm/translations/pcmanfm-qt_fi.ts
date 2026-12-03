@@ -1730,8 +1730,8 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <translation>Käytä ”Kyllä”-painiketta oletuksena poistovahvistuksissa</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Pois (turvallinen oletus): alkutarkennus ja Enter-näppäin ovat valinnassa ”Ei”. Päällä: ne ovat valinnassa ”Kyllä”, kuten Windowsissa. Esc, X ja Alt+F4 vastaavat aina ”Ei”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Pois (turvallinen oletus): alkutarkennus ja Enter-näppäin ovat valinnassa ”Ei”. Päällä: ne ovat valinnassa ”Kyllä”. Esc, X ja Alt+F4 vastaavat aina ”Ei”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
     <message>
         <source>Reiniciar agora</source>
         <translation>Käynnistä uudelleen nyt</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Sisäänrakennettua kuvaketeemaa käytetään aina, eikä sitä voi vaihtaa tässä. Valitse Windows-tyylisten ja Fluent-kuvakkeiden välillä kohdassa Kansion asetukset &gt; Yleiset.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-tyylinen, piirretty uudelleen (sisäänrakennettu, noudattaa vaaleaa/tummaa teemaa; Fluent kuvakkeille, joita ei ole vielä piirretty uudelleen)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3069,8 +3061,8 @@ Päätteessä: %1   Odota valmistumista: %2
         <translation>Versio %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Natiivi tiedostonhallinta Linuxille Windows 11:n Resurssienhallinnan käyttöliittymällä, toteutettu Qt Widgetsilla.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Natiivi tiedostonhallinta Linuxille nykyaikaisella käyttöliittymällä, toteutettu Qt Widgetsilla.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3470,20 +3462,20 @@ Päätteessä: %1   Odota valmistumista: %2
         <translation>Palauta oletukset</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Avaa Resurssienhallinta kohteessa:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Avaa tiedostonhallinta kohteessa:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Avaa Resurssienhallinta kohteessa</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Avaa tiedostonhallinta kohteessa</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Kotikansio</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windowsin Koti- ja Tämä tietokone -sivut eivät ole käynnistysvaihtoehtoja tässä sovelluksessa.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Koti- ja Tämä tietokone -sivut eivät ole käynnistysvaihtoehtoja tässä sovelluksessa.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3538,8 +3530,8 @@ Päätteessä: %1   Odota valmistumista: %2
         <translation>Näytä tiliin perustuvat suositukset</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDriven ja Microsoft-tilin suositukset eivät ole saatavilla.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Pilven ja verkkotilin suositukset eivät ole saatavilla.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3563,9 +3555,9 @@ Päätteessä: %1   Odota valmistumista: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Käytä perinteisiä kontekstivalikoita
-(Windows 10 -tyyli)</translation>
+(ilman toimintopalkkia)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3582,8 +3574,8 @@ Järjestä uudelleen, lisää kohtia ja alikohtia omilla komennoillasi, vie ja t
         <translation>Mukauta kontekstivalikkoa</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Avaa perinteisen valikon suoraan hiiren kakkospainikkeella Windows 11 -valikon sijaan. Koskee kaikkia avoimia ikkunoita.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Avaa perinteisen valikon suoraan hiiren kakkospainikkeella toimintopalkilla varustetun valikon sijaan. Koskee kaikkia avoimia ikkunoita.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3610,24 +3602,24 @@ Järjestä uudelleen, lisää kohtia ja alikohtia omilla komennoillasi, vie ja t
         <translation>Näytä salatut tai pakatut NTFS-tiedostot värillisinä</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Asetus riippuu Windowsin NTFS-integraatiosta.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Asetus riippuu NTFS:n ominaisuuksista, joita tämä sovellus ei integroi.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Näytä synkronointipalvelun ilmoitukset</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive ja muut Windowsin pilvipalvelut eivät ole integroituina.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Pilvitallennuspalvelut eivät ole integroituina.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Piilota suojatut käyttöjärjestelmätiedostot</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windowsin järjestelmätiedostojen suojausta ei määritetä täällä.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Järjestelmätiedostojen suojausta ei määritetä täällä.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3658,12 +3650,12 @@ Järjestä uudelleen, lisää kohtia ja alikohtia omilla komennoillasi, vie ja t
         <translation>Sovellus ei hallitse kirjautumista; omien välilehtien avaaminen uudelleen on Asetuksissa oleva vaihtoehto.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Näytä Windowsin kirjastot</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Näytä kirjastot</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windowsin kirjastot eivät ole saatavilla.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Kirjastot eivät ole saatavilla.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3674,12 +3666,12 @@ Järjestä uudelleen, lisää kohtia ja alikohtia omilla komennoillasi, vie ja t
         <translation>Palkin kenttä suodattaa nimen mukaan vain nykyisessä kansiossa. Käytä erillisessä haussa toimintoa Etsi tiedostoja (Ctrl+F).</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Käytä Windows Search -hakemistoa</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Käytä järjestelmän hakuindeksiä</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Sovellus ei käytä Windows Searchia eikä Windowsin indeksoijaa.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Sovellus ei käytä järjestelmän hakuindeksoijaa.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3702,12 +3694,12 @@ Järjestä uudelleen, lisää kohtia ja alikohtia omilla komennoillasi, vie ja t
         <translation>Haku ei lue pakattujen tiedostojen sisältöä.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Hae Cortanalla ja OneDrivella</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Hae virtuaaliavustajalla ja pilvellä</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Haku ei käytä Cortanaa, OneDrivea tai pilvitilipalveluita.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Haku ei käytä virtuaaliavustajia tai pilvitilipalveluita.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4667,20 +4659,20 @@ Haluatko poistaa sen pysyvästi?</translation>
         <translation>Suodata tiedostotyypin mukaan</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Taulukot</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Esitykset</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Asiakirjat</translation>
     </message>
 </context>
 <context>
@@ -4722,8 +4714,8 @@ Haluatko poistaa sen pysyvästi?</translation>
         <translation>Mikään kohde ei vastaa hakuasi.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Resurssienhallinta tarvitsee luvan näyttääkseen viimeksi käyttämäsi tiedostot täällä.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Tiedostonhallinta tarvitsee luvan näyttääkseen viimeksi käyttämäsi tiedostot täällä.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6558,12 +6550,12 @@ Jos otat käyttöön nyt, nuo muutokset menetetään.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Resurssienhallinta</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Tiedostonhallinta</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows ei löydä kohdetta ”%1”. Tarkista oikeinkirjoitus ja yritä uudelleen.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Järjestelmä ei löydä kohdetta ”%1”. Tarkista oikeinkirjoitus ja yritä uudelleen.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6586,8 +6578,8 @@ Jos otat käyttöön nyt, nuo muutokset menetetään.</translation>
         <translation>Verkkovirhe</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows ei voi käyttää kohdetta %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Järjestelmä ei voi käyttää kohdetta %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6642,8 +6634,8 @@ Jos otat käyttöön nyt, nuo muutokset menetetään.</translation>
         <translation>%1 ei ole käytettävissä.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows ei voi käyttää kohdetta ”%1”.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Järjestelmä ei voi käyttää kohdetta ”%1”.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

@@ -1713,8 +1713,8 @@ They might be useful if those folders are created again.</source>
         <translation>Úsáid “Tá” mar an cnaipe réamhshocraithe i ndeimhniúcháin scriosta</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>As (an réamhshocrú sábháilte): tá an fócas tosaigh agus an eochair Enter ar “Níl”. Air: tá siad ar “Tá”, mar a bhíonn i Windows. Freagraíonn Esc, an X agus Alt+F4 “Níl” i gcónaí.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>As (an réamhshocrú sábháilte): tá an fócas tosaigh agus an eochair Enter ar “Níl”. Air: tá siad ar “Tá”. Freagraíonn Esc, an X agus Alt+F4 “Níl” i gcónaí.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1767,14 +1767,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Atosaigh anois</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Úsáidtear an téama deilbhíní ionsuite i gcónaí agus ní féidir é a athrú anseo. Roghnaigh idir deilbhíní i stíl Windows agus deilbhíní Fluent in Roghanna Fillteáin &gt; Ginearálta.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Stíl Windows, athdhearadh (ionsuite, leanann an scéim sholas/dorcha; Fluent do dheilbhíní nár athdhearadh go fóill)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3045,8 +3037,8 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <translation>Leagan %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Bainisteoir comhad dúchasach do Linux le comhéadan Taiscéalaí Comhad Windows 11, tógtha le Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Bainisteoir comhad dúchasach do Linux le comhéadan nua-aimseartha, tógtha le Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3446,20 +3438,20 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <translation>Athchuir na réamhshocruithe</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Oscail an Taiscéalaí Comhad ag:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Oscail an bainisteoir comhad ag:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Oscail an Taiscéalaí Comhad ag</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Oscail an bainisteoir comhad ag</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Fillteán baile</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Ní roghanna tosaithe sa fheidhmchlár seo iad leathanaigh “Baile” agus “An ríomhaire seo” de Windows.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Ní roghanna tosaithe sa fheidhmchlár seo iad leathanaigh “Baile” agus “An ríomhaire seo”.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3514,8 +3506,8 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <translation>Taispeáin moltaí bunaithe ar chuntas</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Níl moltaí OneDrive agus cuntas Microsoft ar fáil.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Níl moltaí scamall agus cuntas ar líne ar fáil.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3539,9 +3531,9 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Úsáid roghchláir chomhthéacs chlasaiceacha
-(stíl Windows 10)</translation>
+(gan an barra gníomhartha)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3558,8 +3550,8 @@ Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpó
         <translation>Saincheap an roghchlár comhthéacs</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Osclaíonn sé an roghchlár clasaiceach go díreach ar chlic dheas, in ionad roghchlár Windows 11. Baineann sé le gach fuinneog oscailte.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Osclaíonn sé an roghchlár clasaiceach go díreach ar chlic dheas, in ionad an roghchláir leis an mbarra gníomhartha. Baineann sé le gach fuinneog oscailte.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3586,24 +3578,24 @@ Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpó
         <translation>Taispeáin comhaid NTFS criptithe nó comhbhrúite i ndath</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Braitheann an rogha ar chomhtháthú Windows NTFS.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Braitheann an rogha ar ghnéithe NTFS nach gcomhtháthaíonn an feidhmchlár seo.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Taispeáin fógraí soláthraí sioncronaithe</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>Níl OneDrive agus soláthraithe scamall eile Windows comhtháite.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Níl soláthraithe stórála scamall comhtháite.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Folaigh comhaid chosanta an chórais oibriúcháin</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Níl cosaint chomhaid chórais Windows cumraithe anseo.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Níl cosaint comhad córais cumraithe anseo.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3634,12 +3626,12 @@ Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpó
         <translation>Ní rialaíonn an feidhmchlár logáil isteach; is rogha sna Sainroghanna é a chluaisíní féin a athoscailt.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Taispeáin leabharlanna Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Taispeáin leabharlanna</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Níl leabharlanna Windows ar fáil.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Níl leabharlanna ar fáil.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3650,12 +3642,12 @@ Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpó
         <translation>Ní scagann an bosca sa bharra ach de réir ainm sa fhillteán reatha. Úsáid Aimsigh Comhaid (Ctrl+F) le haghaidh cuardach ar leith.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Úsáid innéacs Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Úsáid innéacs cuardaigh an chórais</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Ní úsáideann an feidhmchlár Windows Search ná innéacsóir Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Ní úsáideann an feidhmchlár innéacsóir cuardaigh an chórais.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3678,12 +3670,12 @@ Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpó
         <translation>Ní léann an cuardach taobh istigh de chomhaid chomhbhrúite.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cuardaigh le Cortana agus OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Cuardaigh le cúntóir fíorúil agus an scamall</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Ní úsáideann an cuardach Cortana, OneDrive ná seirbhísí cuntais scamall.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Ní úsáideann an cuardach cúntóirí fíorúla ná seirbhísí cuntais scamall.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4643,20 +4635,20 @@ Ar mhaith leat é a scriosadh go buan?</translation>
         <translation>Scag de réir cineál comhaid</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Scarbhileoga</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Cur i Láthair</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Cáipéisí</translation>
     </message>
 </context>
 <context>
@@ -4698,8 +4690,8 @@ Ar mhaith leat é a scriosadh go buan?</translation>
         <translation>Ní hionann aon mhír agus do chuardach.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Teastaíonn cead ón Taiscéalaí Comhad chun do chomhaid a úsáideadh le déanaí a thaispeáint anseo.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Teastaíonn cead ón mbainisteoir comhad chun do chomhaid a úsáideadh le déanaí a thaispeáint anseo.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6534,12 +6526,12 @@ Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Taiscéalaí Comhad</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Bainisteoir Comhad</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Ní féidir le Windows “%1” a aimsiú. Seiceáil an litriú agus bain triail eile as.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Ní féidir leis an gcóras “%1” a aimsiú. Seiceáil an litriú agus bain triail eile as.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6562,8 +6554,8 @@ Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
         <translation>Earráid Líonra</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Ní féidir le Windows teacht ar %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Ní féidir leis an gcóras teacht ar %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6618,8 +6610,8 @@ Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
         <translation>Níl %1 inrochtana.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Ní féidir le Windows teacht ar “%1”.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Ní féidir leis an gcóras teacht ar “%1”.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

@@ -1730,8 +1730,8 @@ They might be useful if those folders are created again.</source>
         <translation>हटाने की पुष्टि में “हाँ” को डिफ़ॉल्ट बटन के रूप में उपयोग करें</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>बंद (सुरक्षित डिफ़ॉल्ट): शुरुआती फ़ोकस और Enter कुंजी “नहीं” पर होती है। चालू: वे “हाँ” पर होती हैं, जैसा Windows में है। Esc, X और Alt+F4 हमेशा “नहीं” का उत्तर देते हैं।</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>बंद (सुरक्षित डिफ़ॉल्ट): शुरुआती फ़ोकस और Enter कुंजी “नहीं” पर होती है। चालू: वे “हाँ” पर होती हैं। Esc, X और Alt+F4 हमेशा “नहीं” उत्तर देते हैं।</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>अभी पुनः आरंभ करें</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>अंतर्निहित आइकन थीम हमेशा उपयोग की जाती है और यहाँ बदली नहीं जा सकती। फ़ोल्डर विकल्प &gt; सामान्य में Windows-शैली और Fluent आइकन में से चुनें।</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-शैली, दोबारा बनाई गई (अंतर्निहित, हल्की/गहरी योजना का अनुसरण करती है; जिन आइकन को अभी दोबारा नहीं बनाया गया है उनके लिए Fluent)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3064,8 +3056,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>संस्करण %1 (कमिट %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Linux के लिए एक नेटिव फ़ाइल प्रबंधक, जिसमें Windows 11 फ़ाइल एक्सप्लोरर का इंटरफ़ेस है, Qt Widgets से बना।</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Linux के लिए एक नेटिव फ़ाइल प्रबंधक, आधुनिक इंटरफ़ेस के साथ, Qt Widgets से बना।</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3465,20 +3457,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>डिफ़ॉल्ट पुनर्स्थापित करें</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>फ़ाइल एक्सप्लोरर को इसमें खोलें:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>फ़ाइल प्रबंधक को इसमें खोलें:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>फ़ाइल एक्सप्लोरर को इसमें खोलें</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>फ़ाइल प्रबंधक को इसमें खोलें</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>होम फ़ोल्डर</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>इस एप्लिकेशन में Windows होम और यह पीसी पेज स्टार्टअप विकल्प नहीं हैं।</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>इस एप्लिकेशन में होम और यह पीसी पेज स्टार्टअप विकल्प नहीं हैं।</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3533,8 +3525,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>खाता-आधारित अनुशंसाएँ दिखाएँ</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive और Microsoft खाते की अनुशंसाएँ उपलब्ध नहीं हैं।</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>क्लाउड और ऑनलाइन खाते की अनुशंसाएँ उपलब्ध नहीं हैं।</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3558,9 +3550,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>क्लासिक संदर्भ मेनू का उपयोग करें
-(Windows 10 शैली)</translation>
+(एक्शन बार के बिना)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3577,8 +3569,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>संदर्भ मेनू कस्टमाइज़ करें</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>राइट-क्लिक पर Windows 11 मेनू की जगह सीधे क्लासिक मेनू खोलता है। सभी खुली विंडो पर लागू होता है।</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>राइट-क्लिक पर एक्शन बार वाले मेनू की जगह सीधे क्लासिक मेनू खोलता है। सभी खुली विंडो पर लागू होता है।</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3605,24 +3597,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>एन्क्रिप्टेड या संपीड़ित NTFS फ़ाइलें रंग में दिखाएँ</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>यह विकल्प Windows NTFS एकीकरण पर निर्भर है।</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>यह विकल्प NTFS की उन सुविधाओं पर निर्भर है जिन्हें यह एप्लिकेशन एकीकृत नहीं करता।</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>सिंक प्रदाता सूचनाएँ दिखाएँ</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive और अन्य Windows क्लाउड प्रदाता एकीकृत नहीं हैं।</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>क्लाउड स्टोरेज प्रदाता एकीकृत नहीं हैं।</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>संरक्षित ऑपरेटिंग सिस्टम फ़ाइलें छिपाएँ</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows सिस्टम फ़ाइल सुरक्षा यहाँ कॉन्फ़िगर नहीं की गई है।</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>सिस्टम फ़ाइल सुरक्षा यहाँ कॉन्फ़िगर नहीं की गई है।</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3653,12 +3645,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>एप्लिकेशन लॉगऑन को नियंत्रित नहीं करता; अपने टैब दोबारा खोलना प्राथमिकताएँ में एक विकल्प है।</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows लाइब्रेरी दिखाएँ</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>लाइब्रेरी दिखाएँ</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows लाइब्रेरी उपलब्ध नहीं हैं।</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>लाइब्रेरी उपलब्ध नहीं हैं।</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3669,12 +3661,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>बार में मौजूद बॉक्स केवल वर्तमान फ़ोल्डर में नाम से फ़िल्टर करता है। अलग खोज के लिए फ़ाइलें खोजें (Ctrl+F) का उपयोग करें।</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Windows Search इंडेक्स का उपयोग करें</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>सिस्टम खोज इंडेक्स का उपयोग करें</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>एप्लिकेशन न तो Windows Search और न ही Windows इंडेक्सर का उपयोग करता है।</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>एप्लिकेशन सिस्टम खोज इंडेक्सर का उपयोग नहीं करता।</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3697,12 +3689,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>खोज संपीड़ित फ़ाइलों के अंदर नहीं पढ़ती।</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cortana और OneDrive से खोजें</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>वर्चुअल असिस्टेंट और क्लाउड से खोजें</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>खोज Cortana, OneDrive या क्लाउड खाता सेवाओं का उपयोग नहीं करती।</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>खोज वर्चुअल असिस्टेंट या क्लाउड खाता सेवाओं का उपयोग नहीं करती।</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4662,20 +4654,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>फ़ाइल प्रकार के अनुसार फ़िल्टर करें</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>स्प्रेडशीट</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>प्रस्तुतियाँ</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>दस्तावेज़</translation>
     </message>
 </context>
 <context>
@@ -4717,8 +4709,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>कोई भी आइटम आपकी खोज से मेल नहीं खाता।</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>फ़ाइल एक्सप्लोरर को यहाँ आपकी हाल में उपयोग की गई फ़ाइलें दिखाने के लिए अनुमति चाहिए।</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>फ़ाइल प्रबंधक को यहाँ आपकी हाल में उपयोग की गई फ़ाइलें दिखाने के लिए अनुमति चाहिए।</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6553,12 +6545,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>फ़ाइल एक्सप्लोरर</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>फ़ाइल प्रबंधक</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows '%1' नहीं खोज पा रहा है। वर्तनी जाँचें और फिर से प्रयास करें।</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>सिस्टम '%1' नहीं खोज पा रहा है। वर्तनी जाँचें और फिर से प्रयास करें।</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6581,8 +6573,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>नेटवर्क त्रुटि</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows %1 तक नहीं पहुँच पा रहा है</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>सिस्टम %1 तक नहीं पहुँच पा रहा है</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6637,8 +6629,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1 उपलब्ध नहीं है।</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows '%1' तक नहीं पहुँच पा रहा है।</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>सिस्टम '%1' तक नहीं पहुँच पा रहा है।</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

@@ -92,6 +92,15 @@ def find_todo_dir(explicit=None):
     return None
 
 
+def load_superseded():
+    """tools/i18n/superseded.json: [[context, source], ...] of messages whose source text was reworded later (the new text is in a later batch).
+    They are dropped from every batch (and from the translators' files by id) so a re-run never writes the old text back into a catalogue."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "superseded.json")
+    if not os.path.exists(path):
+        return set()
+    return {(c, s) for c, s in json.load(open(path, encoding="utf-8"))}
+
+
 def find_batches(todo_dir, out_dir=None):
     """-> [{"name", "todo": [...], "out_dir"}]: todo.json (out/), then todo2.json (out2/), todo3.json (out3/)... in numeric order.
     --out-dir replaces the directory of the FIRST batch only."""
@@ -102,14 +111,17 @@ def find_batches(todo_dir, out_dir=None):
             found.append((int(m.group(1) or 1), name, m.group(1)))
     found.sort()
     batches, seen = [], {}
+    superseded = load_superseded()
     for n, name, suffix in found:
         todo = json.load(open(os.path.join(todo_dir, name), encoding="utf-8"))
+        dropped = {str(x["id"]) for x in todo if (x["context"], x["source"]) in superseded}
+        todo = [x for x in todo if str(x["id"]) not in dropped]
         for x in todo:
             if x["id"] in seen:
                 raise SystemExit("id %s is in %s and in %s: the ids of a batch must continue the previous one" % (x["id"], seen[x["id"]], name))
             seen[x["id"]] = name
         od = out_dir if (out_dir and not batches) else os.path.join(todo_dir, "out" + suffix)
-        batches.append({"name": name[:-5], "todo": todo, "out_dir": od})
+        batches.append({"name": name[:-5], "todo": todo, "out_dir": od, "dropped": dropped})
     return batches
 
 
@@ -274,6 +286,8 @@ def process_language(lang, batches, npl, ts_dir, write, skip_invalid):
             refused = True
             rep["per_batch"].append(0)
             continue
+        if b.get("dropped") and isinstance(data, dict):
+            data = {k: v for k, v in data.items() if k not in b["dropped"]}
         valid, errors = validate(lang, data, b["todo"], npl)
         rep["errors"].extend(prefix + e for e in errors)
         if errors and not skip_invalid:

@@ -1731,8 +1731,8 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <translation>Fes servir «Sí» com a botó predeterminat en les confirmacions de supressió</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Desactivat (valor segur per defecte): el focus inicial i la tecla Retorn són a «No». Activat: són a «Sí», com al Windows. Esc, la X i Alt+F4 sempre responen «No».</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Desactivat (valor segur per defecte): el focus inicial i la tecla Retorn són a «No». Activat: són a «Sí». Esc, la X i Alt+F4 sempre responen «No».</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1785,14 +1785,6 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
     <message>
         <source>Reiniciar agora</source>
         <translation>Reinicia ara</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>El tema d'icones integrat sempre s'utilitza i no es pot canviar aquí. Trieu entre les icones d'estil Windows i les Fluent a Opcions de carpeta &gt; General.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Estil Windows, redibuixades (integrat, segueix l'esquema clar/fosc; Fluent per a les icones que encara no s'han redibuixat)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3072,8 +3064,8 @@ Al terminal: %1   Espera el final: %2
         <translation>Versió %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Un gestor de fitxers natiu per a Linux amb la interfície de l'Explorador de fitxers del Windows 11, creat amb Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Un gestor de fitxers natiu per a Linux amb una interfície moderna, creat amb Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3473,20 +3465,20 @@ Al terminal: %1   Espera el final: %2
         <translation>Restaura els valors predeterminats</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Obre l'Explorador de fitxers a:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Obre el gestor de fitxers a:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Obre l'Explorador de fitxers a</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Obre el gestor de fitxers a</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Carpeta personal</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Les pàgines Inici i Aquest equip del Windows no són opcions d'inici en aquesta aplicació.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Les pàgines Inici i Aquest equip no són opcions d'inici en aquesta aplicació.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3541,8 +3533,8 @@ Al terminal: %1   Espera el final: %2
         <translation>Mostra les recomanacions basades en el compte</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Les recomanacions d'OneDrive i del compte Microsoft no estan disponibles.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Les recomanacions del núvol i del compte en línia no estan disponibles.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3566,9 +3558,9 @@ Al terminal: %1   Espera el final: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Fes servir els menús contextuals clàssics
-(estil Windows 10)</translation>
+(sense la barra d'accions)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3585,8 +3577,8 @@ Reordena, afegeix entrades i subentrades amb les teves pròpies ordres, exporta 
         <translation>Personalitza el menú contextual</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Obre directament el menú clàssic en fer clic dret, en lloc del menú del Windows 11. S'aplica a totes les finestres obertes.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Obre directament el menú clàssic en fer clic dret, en lloc del menú amb la barra d'accions. S'aplica a totes les finestres obertes.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3613,24 +3605,24 @@ Reordena, afegeix entrades i subentrades amb les teves pròpies ordres, exporta 
         <translation>Mostra en color els fitxers NTFS xifrats o comprimits</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>L'opció depèn de la integració NTFS del Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>L'opció depèn de funcions de l'NTFS que aquesta aplicació no integra.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Mostra les notificacions del proveïdor de sincronització</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive i altres proveïdors de núvol del Windows no estan integrats.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Els proveïdors d'emmagatzematge al núvol no estan integrats.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Amaga els fitxers protegits del sistema operatiu</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>La protecció dels fitxers de sistema del Windows no es configura aquí.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>La protecció dels fitxers de sistema no es configura aquí.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3661,12 +3653,12 @@ Reordena, afegeix entrades i subentrades amb les teves pròpies ordres, exporta 
         <translation>L'aplicació no controla l'inici de sessió; tornar a obrir les seves pròpies pestanyes és una opció a les Preferències.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Mostra les biblioteques del Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Mostra les biblioteques</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Les biblioteques del Windows no estan disponibles.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Les biblioteques no estan disponibles.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3677,12 +3669,12 @@ Reordena, afegeix entrades i subentrades amb les teves pròpies ordres, exporta 
         <translation>El quadre de la barra filtra per nom només a la carpeta actual. Feu servir Cerca fitxers (Ctrl+F) per a una cerca independent.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Fes servir l'índex del Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Fes servir l'índex de cerca del sistema</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>L'aplicació no fa servir ni el Windows Search ni l'indexador del Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>L'aplicació no fa servir cap indexador de cerca del sistema.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3705,12 +3697,12 @@ Reordena, afegeix entrades i subentrades amb les teves pròpies ordres, exporta 
         <translation>La cerca no llegeix dins dels fitxers comprimits.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cerca amb Cortana i OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Cerca amb assistent virtual i núvol</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>La cerca no fa servir Cortana, OneDrive ni serveis de compte al núvol.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>La cerca no fa servir assistents virtuals ni serveis de compte al núvol.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4670,20 +4662,20 @@ Voleu suprimir-lo definitivament?</translation>
         <translation>Filtra per tipus de fitxer</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Fulls de càlcul</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Presentacions</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Documents</translation>
     </message>
 </context>
 <context>
@@ -4725,8 +4717,8 @@ Voleu suprimir-lo definitivament?</translation>
         <translation>Cap element coincideix amb la cerca.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>L'Explorador de fitxers necessita permís per mostrar aquí els fitxers utilitzats recentment.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>El gestor de fitxers necessita permís per mostrar aquí els fitxers utilitzats recentment.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6561,12 +6553,12 @@ Si apliqueu ara, aquests canvis es perdran.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Explorador de fitxers</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Gestor de fitxers</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>El Windows no pot trobar «%1». Comproveu l'ortografia i torneu-ho a provar.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>El sistema no pot trobar «%1». Comproveu l'ortografia i torneu-ho a provar.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6589,8 +6581,8 @@ Si apliqueu ara, aquests canvis es perdran.</translation>
         <translation>Error de xarxa</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>El Windows no pot accedir a %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>El sistema no pot accedir a %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6645,8 +6637,8 @@ Si apliqueu ara, aquests canvis es perdran.</translation>
         <translation>%1 no és accessible.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>El Windows no pot accedir a «%1».</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>El sistema no pot accedir a «%1».</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

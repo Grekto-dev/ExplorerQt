@@ -1,0 +1,110 @@
+[
+ [
+  "ExplorerAboutDialog",
+  "Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets."
+ ],
+ [
+  "ExplorerFolderOptions",
+  "Abrir Explorador de Arquivos para:"
+ ],
+ [
+  "ExplorerFolderOptions",
+  "Abrir Explorador de Arquivos para"
+ ],
+ [
+  "ExplorerFolderOptions",
+  "As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo."
+ ],
+ [
+  "ExplorerFolderOptions",
+  "OneDrive e recomendações da conta Microsoft não estão disponíveis."
+ ],
+ [
+  "ExplorerFolderOptions",
+  "Usar menus de contexto clássicos\n(estilo Windows 10)"
+ ],
+ [
+  "ExplorerFolderOptions",
+  "Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas."
+ ],
+ [
+  "ExplorerFolderOptions",
+  "A opção depende da integração com NTFS do Windows."
+ ],
+ [
+  "ExplorerFolderOptions",
+  "OneDrive e outros provedores de nuvem do Windows não estão integrados."
+ ],
+ [
+  "ExplorerFolderOptions",
+  "A proteção de arquivos do sistema Windows não é configurada aqui."
+ ],
+ [
+  "ExplorerFolderOptions",
+  "Mostrar bibliotecas do Windows"
+ ],
+ [
+  "ExplorerFolderOptions",
+  "As bibliotecas do Windows não estão disponíveis."
+ ],
+ [
+  "ExplorerFolderOptions",
+  "Usar o índice do Windows Search"
+ ],
+ [
+  "ExplorerFolderOptions",
+  "O aplicativo não usa Windows Search nem o indexador do Windows."
+ ],
+ [
+  "ExplorerFolderOptions",
+  "Pesquisar com Cortana e OneDrive"
+ ],
+ [
+  "ExplorerFolderOptions",
+  "A busca não usa Cortana, OneDrive ou serviços de conta na nuvem."
+ ],
+ [
+  "PCManFM::ExplorerHomePage",
+  "Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui."
+ ],
+ [
+  "PCManFM::ExplorerNetErrors",
+  "Explorador de Arquivos"
+ ],
+ [
+  "PCManFM::ExplorerNetErrors",
+  "O Windows não pode localizar '%1'. Verifique a ortografia e tente novamente."
+ ],
+ [
+  "PCManFM::ExplorerNetErrors",
+  "O Windows não pode acessar %1"
+ ],
+ [
+  "PCManFM::ExplorerNetErrors",
+  "O Windows não pode acessar '%1'."
+ ],
+ [
+  "PCManFM::PreferencesDialog",
+  "Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em \"Não\". Ligado: ficam em \"Sim\", como no Windows. Esc, o X e Alt+F4 sempre respondem \"Não\"."
+ ],
+ [
+  "PCManFM::ExplorerHomeFilter",
+  "Word"
+ ],
+ [
+  "PCManFM::ExplorerHomeFilter",
+  "Excel"
+ ],
+ [
+  "PCManFM::ExplorerHomeFilter",
+  "PowerPoint"
+ ],
+ [
+  "PCManFM::PreferencesDialog",
+  "The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options > General."
+ ],
+ [
+  "PCManFM::PreferencesDialog",
+  "Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)"
+ ]
+]

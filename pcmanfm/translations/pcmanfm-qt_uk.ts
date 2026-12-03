@@ -1730,8 +1730,8 @@ They might be useful if those folders are created again.</source>
         <translation>Використовувати «Так» як типову кнопку в підтвердженнях видалення</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Вимкнено (безпечне типове значення): початковий фокус і клавіша Enter на «Ні». Увімкнено: вони на «Так», як у Windows. Esc, X і Alt+F4 завжди відповідають «Ні».</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Вимкнено (безпечне типове значення): початковий фокус і клавіша Enter на «Ні». Увімкнено: вони на «Так». Esc, X і Alt+F4 завжди відповідають «Ні».</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Перезапустити зараз</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Завжди використовується вбудована тема піктограм, і змінити її тут не можна. Виберіть між піктограмами у стилі Windows і Fluent у розділі «Параметри папок» &gt; «Загальні».</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>У стилі Windows, перемальовані (вбудована, відповідає світлій/темній схемі; Fluent для ще не перемальованих піктограм)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3073,8 +3065,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Версія %1 (коміт %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Рідний файловий менеджер для Linux з інтерфейсом Провідника Windows 11, створений за допомогою Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Рідний файловий менеджер для Linux із сучасним інтерфейсом, створений за допомогою Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3474,20 +3466,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Відновити типові</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Відкривати Провідник на:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Відкривати файловий менеджер на:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Відкривати Провідник на</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Відкривати файловий менеджер на</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Домашня папка</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Сторінки «Головна» та «Цей ПК» Windows не є варіантами запуску в цьому застосунку.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Сторінки «Головна» та «Цей ПК» не є варіантами запуску в цьому застосунку.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3542,8 +3534,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Показувати рекомендації на основі облікового запису</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Рекомендації OneDrive та облікового запису Microsoft недоступні.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Рекомендації хмари та онлайн-облікового запису недоступні.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3567,9 +3559,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Використовувати класичні контекстні меню
-(стиль Windows 10)</translation>
+(без панелі дій)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3586,8 +3578,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Налаштування контекстного меню</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Відкриває класичне меню одразу після клацання правою кнопкою замість меню Windows 11. Діє в усіх відкритих вікнах.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Відкриває класичне меню одразу після клацання правою кнопкою замість меню з панеллю дій. Діє в усіх відкритих вікнах.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3614,24 +3606,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Показувати зашифровані або стиснені файли NTFS кольором</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Цей параметр залежить від інтеграції з Windows NTFS.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Цей параметр залежить від можливостей NTFS, які цей застосунок не інтегрує.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Показувати сповіщення постачальника синхронізації</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive та інші хмарні постачальники Windows не інтегровані.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Постачальники хмарних сховищ не інтегровані.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Приховувати захищені системні файли</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Захист системних файлів Windows тут не налаштовується.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Захист системних файлів тут не налаштовується.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3662,12 +3654,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Застосунок не керує входом у систему; повторне відкривання власних вкладок — це параметр у налаштуваннях.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Показувати бібліотеки Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Показувати бібліотеки</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Бібліотеки Windows недоступні.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Бібліотеки недоступні.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3678,12 +3670,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Поле в рядку фільтрує лише за іменем у поточній папці. Для окремого пошуку скористайтеся «Знайти файли» (Ctrl+F).</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Використовувати індекс Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Використовувати пошуковий індекс системи</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Застосунок не використовує ні Windows Search, ні індексатор Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Застосунок не використовує пошуковий індексатор системи.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3706,12 +3698,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Пошук не читає вміст стиснених файлів.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Шукати за допомогою Cortana та OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Шукати за допомогою віртуального помічника та хмари</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Пошук не використовує Cortana, OneDrive чи служби хмарного облікового запису.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Пошук не використовує віртуальних помічників чи служби хмарного облікового запису.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4671,20 +4663,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>Фільтр за типом файлу</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Електронні таблиці</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Презентації</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Документи</translation>
     </message>
 </context>
 <context>
@@ -4726,8 +4718,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>Жоден елемент не відповідає вашому пошуку.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Провіднику потрібен дозвіл, щоб показувати тут ваші нещодавно використані файли.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Файловому менеджеру потрібен дозвіл, щоб показувати тут ваші нещодавно використані файли.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6562,12 +6554,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Провідник</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Файловий менеджер</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows не вдається знайти «%1». Перевірте правильність написання й повторіть спробу.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Системі не вдається знайти «%1». Перевірте правильність написання й повторіть спробу.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6590,8 +6582,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>Помилка мережі</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows не має доступу до %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Система не має доступу до %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6646,8 +6638,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1 недоступний.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows не має доступу до «%1».</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Система не має доступу до «%1».</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

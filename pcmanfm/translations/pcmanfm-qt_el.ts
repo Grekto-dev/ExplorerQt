@@ -1732,8 +1732,8 @@ They might be useful if those folders are created again.</source>
         <translation>Χρήση του «Ναι» ως προεπιλεγμένου κουμπιού στις επιβεβαιώσεις διαγραφής</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Ανενεργό (ασφαλής προεπιλογή): η αρχική εστίαση και το πλήκτρο Enter είναι στο «Όχι». Ενεργό: είναι στο «Ναι», όπως στα Windows. Τα Esc, X και Alt+F4 απαντούν πάντα «Όχι».</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Ανενεργό (ασφαλής προεπιλογή): η αρχική εστίαση και το πλήκτρο Enter είναι στο «Όχι». Ενεργό: είναι στο «Ναι». Τα Esc, X και Alt+F4 απαντούν πάντα «Όχι».</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1786,14 +1786,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Επανεκκίνηση τώρα</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Χρησιμοποιείται πάντα το ενσωματωμένο θέμα εικονιδίων και δεν μπορεί να αλλάξει εδώ. Επιλέξτε ανάμεσα στα εικονίδια τύπου Windows και Fluent στις Επιλογές φακέλου &gt; Γενικά.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Τύπου Windows, επανασχεδιασμένα (ενσωματωμένο, ακολουθεί το ανοιχτό/σκούρο θέμα· Fluent για εικονίδια που δεν έχουν ακόμη επανασχεδιαστεί)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3070,8 +3062,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Έκδοση %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Ένας εγγενής διαχειριστής αρχείων για Linux με τη διεπαφή της Εξερεύνησης αρχείων των Windows 11, φτιαγμένος με Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Ένας εγγενής διαχειριστής αρχείων για Linux με σύγχρονη διεπαφή, φτιαγμένος με Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3471,20 +3463,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Επαναφορά προεπιλογών</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Άνοιγμα της Εξερεύνησης αρχείων σε:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Άνοιγμα του διαχειριστή αρχείων σε:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Άνοιγμα της Εξερεύνησης αρχείων σε</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Άνοιγμα του διαχειριστή αρχείων σε</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Προσωπικός φάκελος</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Οι σελίδες «Αρχική» και «Αυτός ο υπολογιστής» των Windows δεν είναι επιλογές εκκίνησης σε αυτή την εφαρμογή.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Οι σελίδες «Αρχική» και «Αυτός ο υπολογιστής» δεν είναι επιλογές εκκίνησης σε αυτή την εφαρμογή.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3539,8 +3531,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Εμφάνιση προτάσεων βάσει λογαριασμού</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Οι προτάσεις OneDrive και λογαριασμού Microsoft δεν είναι διαθέσιμες.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Οι προτάσεις cloud και διαδικτυακού λογαριασμού δεν είναι διαθέσιμες.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3564,9 +3556,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Χρήση κλασικών μενού περιβάλλοντος
-(στιλ Windows 10)</translation>
+(χωρίς τη γραμμή ενεργειών)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3583,8 +3575,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Προσαρμογή μενού περιβάλλοντος</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Ανοίγει απευθείας το κλασικό μενού με δεξί κλικ, αντί για το μενού των Windows 11. Ισχύει για όλα τα ανοιχτά παράθυρα.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Ανοίγει απευθείας το κλασικό μενού με δεξί κλικ, αντί για το μενού με τη γραμμή ενεργειών. Ισχύει για όλα τα ανοιχτά παράθυρα.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3611,24 +3603,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Εμφάνιση κρυπτογραφημένων ή συμπιεσμένων αρχείων NTFS με χρώμα</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Η επιλογή εξαρτάται από την ενσωμάτωση Windows NTFS.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Η επιλογή εξαρτάται από δυνατότητες του NTFS που αυτή η εφαρμογή δεν ενσωματώνει.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Εμφάνιση ειδοποιήσεων παρόχου συγχρονισμού</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>Το OneDrive και άλλοι πάροχοι cloud των Windows δεν είναι ενσωματωμένοι.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Οι πάροχοι αποθήκευσης cloud δεν είναι ενσωματωμένοι.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Απόκρυψη προστατευμένων αρχείων του λειτουργικού συστήματος</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Η προστασία αρχείων συστήματος των Windows δεν ρυθμίζεται εδώ.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Η προστασία αρχείων συστήματος δεν ρυθμίζεται εδώ.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3659,12 +3651,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Η εφαρμογή δεν ελέγχει τη σύνδεση· το να ανοίγουν ξανά οι δικές της καρτέλες είναι μια επιλογή στις Προτιμήσεις.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Εμφάνιση βιβλιοθηκών Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Εμφάνιση βιβλιοθηκών</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Οι βιβλιοθήκες Windows δεν είναι διαθέσιμες.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Οι βιβλιοθήκες δεν είναι διαθέσιμες.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3675,12 +3667,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Το πλαίσιο στη γραμμή φιλτράρει μόνο κατά όνομα στον τρέχοντα φάκελο. Χρησιμοποιήστε το «Εύρεση αρχείων» (Ctrl+F) για ξεχωριστή αναζήτηση.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Χρήση του ευρετηρίου Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Χρήση του ευρετηρίου αναζήτησης του συστήματος</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Η εφαρμογή δεν χρησιμοποιεί ούτε το Windows Search ούτε το ευρετήριο των Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Η εφαρμογή δεν χρησιμοποιεί ευρετήριο αναζήτησης του συστήματος.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3703,12 +3695,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Η αναζήτηση δεν διαβάζει μέσα σε συμπιεσμένα αρχεία.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Αναζήτηση με Cortana και OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Αναζήτηση με εικονικό βοηθό και cloud</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Η αναζήτηση δεν χρησιμοποιεί Cortana, OneDrive ή υπηρεσίες λογαριασμού cloud.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Η αναζήτηση δεν χρησιμοποιεί εικονικούς βοηθούς ή υπηρεσίες λογαριασμού cloud.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4668,20 +4660,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>Φιλτράρισμα κατά τύπο αρχείου</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Υπολογιστικά φύλλα</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Παρουσιάσεις</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Έγγραφα</translation>
     </message>
 </context>
 <context>
@@ -4723,8 +4715,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>Κανένα στοιχείο δεν ταιριάζει με την αναζήτησή σας.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Η Εξερεύνηση αρχείων χρειάζεται άδεια για να εμφανίζει εδώ τα αρχεία που χρησιμοποιήσατε πρόσφατα.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Ο διαχειριστής αρχείων χρειάζεται άδεια για να εμφανίζει εδώ τα αρχεία που χρησιμοποιήσατε πρόσφατα.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6559,12 +6551,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Εξερεύνηση αρχείων</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Διαχειριστής αρχείων</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Τα Windows δεν μπορούν να βρουν το «%1». Ελέγξτε την ορθογραφία και δοκιμάστε ξανά.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Το σύστημα δεν μπορεί να βρει το «%1». Ελέγξτε την ορθογραφία και δοκιμάστε ξανά.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6587,8 +6579,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>Σφάλμα δικτύου</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Τα Windows δεν μπορούν να αποκτήσουν πρόσβαση στο %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Το σύστημα δεν μπορεί να αποκτήσει πρόσβαση στο %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6643,8 +6635,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>Το %1 δεν είναι προσβάσιμο.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Τα Windows δεν μπορούν να αποκτήσουν πρόσβαση στο «%1».</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Το σύστημα δεν μπορεί να αποκτήσει πρόσβαση στο «%1».</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

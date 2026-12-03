@@ -1730,8 +1730,8 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <translation>Folosește „Da” ca buton implicit în confirmările de ștergere</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Dezactivat (valoarea implicită sigură): focalizarea inițială și tasta Enter sunt pe „Nu”. Activat: sunt pe „Da”, ca în Windows. Esc, X și Alt+F4 răspund întotdeauna „Nu”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Dezactivat (valoarea implicită sigură): focalizarea inițială și tasta Enter sunt pe „Nu”. Activat: sunt pe „Da”. Esc, X și Alt+F4 răspund întotdeauna „Nu”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
     <message>
         <source>Reiniciar agora</source>
         <translation>Repornește acum</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Tema de pictograme încorporată este folosită întotdeauna și nu poate fi schimbată aici. Alegeți între pictogramele în stil Windows și Fluent în Opțiuni folder &gt; General.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Stil Windows, redesenat (încorporat, urmează schema deschis/întunecat; Fluent pentru pictogramele încă neredesenate)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3063,8 +3055,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Versiunea %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Un manager de fișiere nativ pentru Linux, cu interfața Explorerului de fișiere din Windows 11, construit cu Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Un manager de fișiere nativ pentru Linux, cu o interfață modernă, construit cu Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3464,20 +3456,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Restabilire valori implicite</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Deschide Explorerul de fișiere la:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Deschide managerul de fișiere la:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Deschide Explorerul de fișiere la</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Deschide managerul de fișiere la</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Folderul de acasă</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Paginile Acasă din Windows și Acest PC nu sunt opțiuni de pornire în această aplicație.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Paginile Acasă și Acest PC nu sunt opțiuni de pornire în această aplicație.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3532,8 +3524,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Afișează recomandări bazate pe cont</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Recomandările OneDrive și ale contului Microsoft nu sunt disponibile.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Recomandările din cloud și ale contului online nu sunt disponibile.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3557,9 +3549,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Utilizează meniuri contextuale clasice
-(stil Windows 10)</translation>
+(fără bara de acțiuni)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3576,8 +3568,8 @@ Reordonați, adăugați intrări și subintrări cu propriile comenzi, exportaț
         <translation>Particularizare meniu contextual</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Deschide direct meniul clasic la clic dreapta, în loc de meniul Windows 11. Se aplică tuturor ferestrelor deschise.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Deschide direct meniul clasic la clic dreapta, în loc de meniul cu bara de acțiuni. Se aplică tuturor ferestrelor deschise.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3604,24 +3596,24 @@ Reordonați, adăugați intrări și subintrări cu propriile comenzi, exportaț
         <translation>Afișează în culori fișierele NTFS criptate sau comprimate</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Opțiunea depinde de integrarea NTFS din Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Opțiunea depinde de funcții NTFS pe care această aplicație nu le integrează.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Afișează notificările furnizorului de sincronizare</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive și ceilalți furnizori cloud Windows nu sunt integrați.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Furnizorii de stocare în cloud nu sunt integrați.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Ascunde fișierele de sistem de operare protejate</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Protecția fișierelor de sistem Windows nu este configurată aici.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Protecția fișierelor de sistem nu este configurată aici.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3652,12 +3644,12 @@ Reordonați, adăugați intrări și subintrări cu propriile comenzi, exportaț
         <translation>Aplicația nu controlează conectarea; redeschiderea propriilor file este o opțiune în Preferințe.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Afișează bibliotecile Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Afișează bibliotecile</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Bibliotecile Windows nu sunt disponibile.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Bibliotecile nu sunt disponibile.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3668,12 +3660,12 @@ Reordonați, adăugați intrări și subintrări cu propriile comenzi, exportaț
         <translation>Caseta din bară filtrează după nume doar în folderul curent. Folosiți Găsire fișiere (Ctrl+F) pentru o căutare separată.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Utilizează indexul Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Utilizează indexul de căutare al sistemului</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Aplicația nu folosește nici Windows Search, nici indexatorul Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Aplicația nu folosește un indexator de căutare al sistemului.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3696,12 +3688,12 @@ Reordonați, adăugați intrări și subintrări cu propriile comenzi, exportaț
         <translation>Căutarea nu citește în interiorul fișierelor comprimate.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Caută cu Cortana și OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Caută cu un asistent virtual și cu cloud-ul</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Căutarea nu folosește Cortana, OneDrive sau servicii de conturi cloud.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Căutarea nu folosește asistenți virtuali sau servicii de conturi cloud.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4661,20 +4653,20 @@ Doriți să îl ștergeți definitiv?</translation>
         <translation>Filtrare după tipul de fișier</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Foi de calcul</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Prezentări</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Documente</translation>
     </message>
 </context>
 <context>
@@ -4716,8 +4708,8 @@ Doriți să îl ștergeți definitiv?</translation>
         <translation>Niciun element nu corespunde căutării.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Explorerul de fișiere are nevoie de permisiune pentru a afișa aici fișierele utilizate recent.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Managerul de fișiere are nevoie de permisiune pentru a afișa aici fișierele utilizate recent.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6552,12 +6544,12 @@ Dacă aplicați acum, acele modificări se vor pierde.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Explorer de fișiere</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Manager de fișiere</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows nu poate găsi „%1”. Verificați ortografia și încercați din nou.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Sistemul nu poate găsi „%1”. Verificați ortografia și încercați din nou.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6580,8 +6572,8 @@ Dacă aplicați acum, acele modificări se vor pierde.</translation>
         <translation>Eroare de rețea</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows nu poate accesa %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Sistemul nu poate accesa %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6636,8 +6628,8 @@ Dacă aplicați acum, acele modificări se vor pierde.</translation>
         <translation>%1 nu este accesibil.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows nu poate accesa „%1”.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Sistemul nu poate accesa „%1”.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

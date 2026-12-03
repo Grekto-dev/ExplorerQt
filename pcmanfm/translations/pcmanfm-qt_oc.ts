@@ -1705,8 +1705,8 @@ They might be useful if those folders are created again.</source>
         <translation>Utilizar « Òc » coma boton per defaut dins las confirmacions de supression</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Desactivat (valor segura per defaut) : lo focus inicial e la tòca Entrada son sus « Non ». Activat : son sus « Òc », coma dins Windows. Esc, la X e Alt+F4 respondon totjorn « Non ».</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Desactivat (valor segura per defaut) : lo focus inicial e la tòca Entrada son sus « Non ». Activat : son sus « Òc ». Esc, la X e Alt+F4 respondon totjorn « Non ».</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1759,14 +1759,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Reaviar ara</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Lo tèma d'icònas integrat es totjorn utilizat e se pòt pas cambiar aquí. Causissètz entre las icònas d'estil Windows e Fluent dins Opcions del dorsièr &gt; General.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Estil Windows, redessenhat (integrat, seguís l'esquèma clar/escur ; Fluent per las icònas pas encara redessenhadas)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3033,8 +3025,8 @@ Dins un terminal : %1   Esperar la fin : %2
         <translation>Version %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Un gestionari de fichièrs natiu per Linux amb l'interfàcia de l'Explorador de fichièrs de Windows 11, bastit amb Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Un gestionari de fichièrs natiu per Linux amb una interfàcia modèrna, bastit amb Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3434,20 +3426,20 @@ Dins un terminal : %1   Esperar la fin : %2
         <translation>Restablir los valors per defaut</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Dobrir l'Explorador de fichièrs a :</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Dobrir lo gestionari de fichièrs a :</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Dobrir l'Explorador de fichièrs a</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Dobrir lo gestionari de fichièrs a</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Dossièr personal</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Las paginas Acuèlh e Aqueste PC de Windows son pas d'opcions de lançament dins aquesta aplicacion.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Las paginas Acuèlh e Aqueste PC son pas d'opcions de lançament dins aquesta aplicacion.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3502,8 +3494,8 @@ Dins un terminal : %1   Esperar la fin : %2
         <translation>Mostrar las recomandacions basadas sul compte</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Las recomandacions d'OneDrive e del compte Microsoft son pas disponiblas.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Las recomandacions del nívol e del compte en linha son pas disponiblas.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3527,9 +3519,9 @@ Dins un terminal : %1   Esperar la fin : %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Utilizar los menuts contextuals classics
-(estil Windows 10)</translation>
+(sens la barra d'accions)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3546,8 +3538,8 @@ Reordenar, apondre d'entradas e de sosentradas amb vòstras pròprias comandas, 
         <translation>Personalizar lo menut contextual</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Dobrís dirèctament lo menut classic al clic drech, allòc del menut de Windows 11. S'aplica a totas las fenèstras dobèrtas.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Dobrís dirèctament lo menut classic al clic drech, allòc del menut amb la barra d'accions. S'aplica a totas las fenèstras dobèrtas.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3574,24 +3566,24 @@ Reordenar, apondre d'entradas e de sosentradas amb vòstras pròprias comandas, 
         <translation>Mostrar en color los fichièrs NTFS chifrats o compressats</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>L'opcion depend de l'integracion NTFS de Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>L'opcion depend de foncions NTFS qu'aquesta aplicacion integra pas.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Mostrar las notificacions del fornidor de sincronizacion</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive e los autres fornidors de nívol de Windows son pas integrats.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Los fornidors d'emmagazinatge dins lo nívol son pas integrats.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Amagar los fichièrs protegits del sistèma operatiu</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>La proteccion dels fichièrs sistèma de Windows es pas configurada aquí.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>La proteccion dels fichièrs sistèma es pas configurada aquí.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3622,12 +3614,12 @@ Reordenar, apondre d'entradas e de sosentradas amb vòstras pròprias comandas, 
         <translation>L'aplicacion contròla pas l'identificacion ; tornar dobrir sos pròpris onglets es una opcion de las Preferéncias.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Mostrar las bibliotècas de Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Mostrar las bibliotècas</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Las bibliotècas de Windows son pas disponiblas.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Las bibliotècas son pas disponiblas.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3638,12 +3630,12 @@ Reordenar, apondre d'entradas e de sosentradas amb vòstras pròprias comandas, 
         <translation>La boèta de la barra filtra pel nom sonque dins lo dossièr actual. Utilizatz Cercar de fichièrs (Ctrl+F) per una recèrca a part.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Utilizar l'indèx de Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Utilizar l'indèx de recèrca del sistèma</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>L'aplicacion utiliza ni Windows Search ni l'indexaire de Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>L'aplicacion utiliza pas d'indexaire de recèrca del sistèma.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3666,12 +3658,12 @@ Reordenar, apondre d'entradas e de sosentradas amb vòstras pròprias comandas, 
         <translation>La recèrca legís pas l'interior dels fichièrs compressats.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cercar amb Cortana e OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Cercar amb un assistent virtual e lo nívol</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>La recèrca utiliza pas Cortana, OneDrive ni cap de servici de compte dins lo nívol.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>La recèrca utiliza pas d'assistents virtuals ni cap de servici de compte dins lo nívol.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4631,20 +4623,20 @@ Volètz lo suprimir definitivament ?</translation>
         <translation>Filtrar per tipe de fichièr</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Fuèlhs de calcul</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Presentacions</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Documents</translation>
     </message>
 </context>
 <context>
@@ -4686,8 +4678,8 @@ Volètz lo suprimir definitivament ?</translation>
         <translation>Cap d'element correspond pas a vòstra recèrca.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>L'Explorador de fichièrs a besonh d'una permission per mostrar aquí vòstres fichièrs utilizats recentament.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Lo gestionari de fichièrs a besonh d'una permission per mostrar aquí vòstres fichièrs utilizats recentament.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6522,12 +6514,12 @@ Se aplicatz ara, aqueles cambiaments seràn perduts.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Explorador de fichièrs</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Gestionari de fichièrs</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows pòt pas trobar « %1 ». Verificatz l'ortografia e ensajatz tornamai.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Lo sistèma pòt pas trobar « %1 ». Verificatz l'ortografia e ensajatz tornamai.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6550,8 +6542,8 @@ Se aplicatz ara, aqueles cambiaments seràn perduts.</translation>
         <translation>Error de ret</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows pòt pas accedir a %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Lo sistèma pòt pas accedir a %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6606,8 +6598,8 @@ Se aplicatz ara, aqueles cambiaments seràn perduts.</translation>
         <translation>%1 es pas accessible.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows pòt pas accedir a « %1 ».</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Lo sistèma pòt pas accedir a « %1 ».</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

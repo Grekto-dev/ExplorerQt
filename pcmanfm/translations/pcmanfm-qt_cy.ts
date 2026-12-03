@@ -1703,8 +1703,8 @@ They might be useful if those folders are created again.</source>
         <translation>Defnyddio “Ie” fel y botwm rhagosodedig mewn cadarnhadau dileu</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>I ffwrdd (y rhagosodiad diogel): mae'r ffocws cychwynnol a'r allwedd Enter ar “Na”. Ymlaen: maent ar “Ie”, fel yn Windows. Mae Esc, yr X ac Alt+F4 bob amser yn ateb “Na”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>I ffwrdd (y rhagosodiad diogel): mae'r ffocws cychwynnol a'r allwedd Enter ar “Na”. Ymlaen: maent ar “Ie”. Mae Esc, yr X ac Alt+F4 bob amser yn ateb “Na”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1757,14 +1757,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Ailgychwyn nawr</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Defnyddir y thema eiconau adeiledig bob amser ac ni ellir ei newid yma. Dewiswch rhwng eiconau arddull Windows ac eiconau Fluent yn Dewisiadau Ffolder &gt; Cyffredinol.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Arddull Windows, wedi'u hailluniadu (adeiledig, yn dilyn y cynllun golau/tywyll; Fluent ar gyfer eiconau nad ydynt wedi'u hailluniadu eto)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3043,8 +3035,8 @@ Yn y derfynell: %1   Aros am y diwedd: %2
         <translation>Fersiwn %1 (comit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Rheolwr ffeiliau brodorol ar gyfer Linux gyda rhyngwyneb File Explorer Windows 11, wedi'i adeiladu gyda Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Rheolwr ffeiliau brodorol ar gyfer Linux gyda rhyngwyneb modern, wedi'i adeiladu gyda Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3444,20 +3436,20 @@ Yn y derfynell: %1   Aros am y diwedd: %2
         <translation>Adfer Rhagosodiadau</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Agor Fforiwr Ffeiliau i:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Agor y rheolwr ffeiliau i:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Agor Fforiwr Ffeiliau i</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Agor y rheolwr ffeiliau i</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Ffolder cartref</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Nid yw tudalennau Hafan a Y Cyfrifiadur Hwn Windows yn opsiynau cychwyn yn y rhaglen hon.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Nid yw tudalennau Hafan a Y Cyfrifiadur Hwn yn opsiynau cychwyn yn y rhaglen hon.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3512,8 +3504,8 @@ Yn y derfynell: %1   Aros am y diwedd: %2
         <translation>Dangos argymhellion yn seiliedig ar gyfrif</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Nid yw argymhellion OneDrive a chyfrif Microsoft ar gael.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Nid yw argymhellion cwmwl a chyfrif ar-lein ar gael.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3537,9 +3529,9 @@ Yn y derfynell: %1   Aros am y diwedd: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Defnyddio dewislenni cyd-destun clasurol
-(arddull Windows 10)</translation>
+(heb y bar gweithredoedd)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3556,8 +3548,8 @@ Aildrefnu, ychwanegu cofnodion ac is-gofnodion gyda'ch gorchmynion eich hun, all
         <translation>Addasu'r ddewislen cyd-destun</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Yn agor y ddewislen glasurol yn uniongyrchol wrth dde-glicio, yn lle dewislen Windows 11. Yn berthnasol i bob ffenestr agored.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Yn agor y ddewislen glasurol yn uniongyrchol wrth dde-glicio, yn lle'r ddewislen gyda'r bar gweithredoedd. Yn berthnasol i bob ffenestr agored.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3584,24 +3576,24 @@ Aildrefnu, ychwanegu cofnodion ac is-gofnodion gyda'ch gorchmynion eich hun, all
         <translation>Dangos ffeiliau NTFS wedi'u hamgryptio neu eu cywasgu mewn lliw</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Mae'r opsiwn yn dibynnu ar integreiddio NTFS Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Mae'r opsiwn yn dibynnu ar nodweddion NTFS nad yw'r rhaglen hon yn eu hintegreiddio.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Dangos hysbysiadau darparwr cydweddu</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>Nid yw OneDrive a darparwyr cwmwl Windows eraill wedi'u hintegreiddio.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Nid yw darparwyr storio cwmwl wedi'u hintegreiddio.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Cuddio ffeiliau system weithredu gwarchodedig</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Nid yw gwarchod ffeiliau system Windows wedi'i ffurfweddu yma.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Nid yw gwarchod ffeiliau system wedi'i ffurfweddu yma.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3632,12 +3624,12 @@ Aildrefnu, ychwanegu cofnodion ac is-gofnodion gyda'ch gorchmynion eich hun, all
         <translation>Nid yw'r rhaglen yn rheoli mewngofnodi; mae ailagor ei thabiau ei hun yn opsiwn yn y Dewisiadau.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Dangos llyfrgelloedd Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Dangos llyfrgelloedd</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Nid yw llyfrgelloedd Windows ar gael.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Nid yw llyfrgelloedd ar gael.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3648,12 +3640,12 @@ Aildrefnu, ychwanegu cofnodion ac is-gofnodion gyda'ch gorchmynion eich hun, all
         <translation>Mae'r blwch yn y bar yn hidlo yn ôl enw yn y ffolder cyfredol yn unig. Defnyddiwch Canfod Ffeiliau (Ctrl+F) am chwiliad ar wahân.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Defnyddio mynegai Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Defnyddio mynegai chwilio'r system</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Nid yw'r rhaglen yn defnyddio Windows Search na mynegeiwr Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Nid yw'r rhaglen yn defnyddio mynegeiwr chwilio'r system.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3676,12 +3668,12 @@ Aildrefnu, ychwanegu cofnodion ac is-gofnodion gyda'ch gorchmynion eich hun, all
         <translation>Nid yw'r chwiliad yn darllen y tu mewn i ffeiliau cywasgedig.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Chwilio gyda Cortana ac OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Chwilio gyda chynorthwyydd rhithwir a'r cwmwl</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Nid yw'r chwiliad yn defnyddio Cortana, OneDrive na gwasanaethau cyfrif cwmwl.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Nid yw'r chwiliad yn defnyddio cynorthwywyr rhithwir na gwasanaethau cyfrif cwmwl.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4641,20 +4633,20 @@ Ydych chi eisiau ei dileu'n barhaol?</translation>
         <translation>Hidlo yn ôl math o ffeil</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Taenlenni</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Cyflwyniadau</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dogfennau</translation>
     </message>
 </context>
 <context>
@@ -4696,8 +4688,8 @@ Ydych chi eisiau ei dileu'n barhaol?</translation>
         <translation>Nid oes unrhyw eitemau'n cyfateb i'ch chwiliad.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Mae angen caniatâd ar Fforiwr Ffeiliau i ddangos eich ffeiliau a ddefnyddiwyd yn ddiweddar yma.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Mae angen caniatâd ar y rheolwr ffeiliau i ddangos eich ffeiliau a ddefnyddiwyd yn ddiweddar yma.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6532,12 +6524,12 @@ Os byddwch yn gweithredu nawr, bydd y newidiadau hynny'n cael eu colli.</transla
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Fforiwr Ffeiliau</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Rheolwr Ffeiliau</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Ni all Windows ddod o hyd i '%1'. Gwiriwch y sillafu a rhowch gynnig arall arni.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Ni all y system ddod o hyd i '%1'. Gwiriwch y sillafu a rhowch gynnig arall arni.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6560,8 +6552,8 @@ Os byddwch yn gweithredu nawr, bydd y newidiadau hynny'n cael eu colli.</transla
         <translation>Gwall Rhwydwaith</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Ni all Windows gael mynediad i %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Ni all y system gael mynediad i %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6616,8 +6608,8 @@ Os byddwch yn gweithredu nawr, bydd y newidiadau hynny'n cael eu colli.</transla
         <translation>Nid yw %1 yn hygyrch.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Ni all Windows gael mynediad i '%1'.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Ni all y system gael mynediad i '%1'.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

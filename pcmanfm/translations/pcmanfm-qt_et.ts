@@ -1730,8 +1730,8 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <translation>Kasuta kustutamiskinnitustes vaikenupuna „Jah“</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Väljas (turvaline vaikeväärtus): algne fookus ja Enter-klahv on nupul „Ei“. Sees: need on nupul „Jah“, nagu Windowsis. Esc, X ja Alt+F4 vastavad alati „Ei“.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Väljas (turvaline vaikeväärtus): algne fookus ja Enter-klahv on nupul „Ei“. Sees: need on nupul „Jah“. Esc, X ja Alt+F4 vastavad alati „Ei“.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
     <message>
         <source>Reiniciar agora</source>
         <translation>Taaskäivita kohe</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Alati kasutatakse sisseehitatud ikoonikomplekti ja seda ei saa siin muuta. Windowsi-stiilis ja Fluent-ikoonide vahel saate valida jaotises Kausta suvandid &gt; Üldine.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windowsi stiil, uuesti joonistatud (sisseehitatud, järgib heledat/tumedat skeemi; Fluent veel uuesti joonistamata ikoonide jaoks)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3068,8 +3060,8 @@ Terminalis: %1   Oota lõpuni: %2
         <translation>Versioon %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Linuxi natiivne failihaldur Windows 11 failihalduri liidesega, ehitatud Qt Widgetsiga.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Linuxi natiivne failihaldur kaasaegse liidesega, ehitatud Qt Widgetsiga.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3469,20 +3461,20 @@ Terminalis: %1   Oota lõpuni: %2
         <translation>Taasta vaikeväärtused</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Ava Failihaldur asukohas:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Ava failihaldur asukohas:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Ava Failihaldur asukohas</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Ava failihaldur asukohas</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Kodukaust</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windowsi avalehte ja lehte See arvuti selles rakenduses käivitussuvanditena ei kasutata.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Lehed Avaleht ja See arvuti ei ole selles rakenduses käivitussuvandid.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3537,8 +3529,8 @@ Terminalis: %1   Oota lõpuni: %2
         <translation>Kuva kontopõhised soovitused</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive'i ja Microsofti konto soovitused pole saadaval.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Pilve ja veebikonto soovitused pole saadaval.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3562,9 +3554,9 @@ Terminalis: %1   Oota lõpuni: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Kasuta klassikalisi kontekstimenüüsid
-(Windows 10 stiil)</translation>
+(ilma toimingute ribata)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3581,8 +3573,8 @@ Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi j
         <translation>Kohanda kontekstimenüüd</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Avab paremklõpsuga otse klassikalise menüü Windows 11 menüü asemel. Kehtib kõigile avatud akendele.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Avab paremklõpsuga otse klassikalise menüü toimingute ribaga menüü asemel. Kehtib kõigile avatud akendele.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3609,24 +3601,24 @@ Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi j
         <translation>Kuva krüptitud või tihendatud NTFS-faile värviliselt</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Suvand sõltub Windowsi NTFS-i integratsioonist.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Suvand sõltub NTFS-i funktsioonidest, mida see rakendus ei integreeri.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Kuva sünkroonimisteenuse pakkuja teated</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive ja teised Windowsi pilveteenuse pakkujad pole integreeritud.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Pilvesalvestuse pakkujad pole integreeritud.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Peida kaitstud operatsioonisüsteemi failid</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windowsi süsteemifailide kaitset siin ei seadistata.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Süsteemifailide kaitset siin ei seadistata.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3657,12 +3649,12 @@ Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi j
         <translation>Rakendus ei juhi sisselogimist; oma vahekaartide uuesti avamine on suvand eelistustes.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Kuva Windowsi teegid</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Kuva teegid</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windowsi teegid pole saadaval.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Teegid pole saadaval.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3673,12 +3665,12 @@ Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi j
         <translation>Riba väli filtreerib nime järgi ainult praeguses kaustas. Eraldi otsinguks kasutage käsku Otsi faile (Ctrl+F).</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Kasuta Windows Searchi indeksit</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Kasuta süsteemi otsinguindeksit</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Rakendus ei kasuta ei Windows Searchi ega Windowsi indekseerijat.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Rakendus ei kasuta süsteemi otsinguindekseerijat.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3701,12 +3693,12 @@ Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi j
         <translation>Otsing ei loe tihendatud failide sisu.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Otsi Cortana ja OneDrive'iga</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Otsi virtuaalse assistendi ja pilvega</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Otsing ei kasuta Cortanat, OneDrive'i ega pilvekonto teenuseid.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Otsing ei kasuta virtuaalseid assistente ega pilvekonto teenuseid.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4666,20 +4658,20 @@ Kas soovite selle jäädavalt kustutada?</translation>
         <translation>Filtreeri failitüübi järgi</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Tabelid</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Esitlused</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumendid</translation>
     </message>
 </context>
 <context>
@@ -4721,7 +4713,7 @@ Kas soovite selle jäädavalt kustutada?</translation>
         <translation>Teie otsingule ei vasta ükski üksus.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
         <translation>Failihaldur vajab luba, et siin teie hiljuti kasutatud faile kuvada.</translation>
     </message>
     <message>
@@ -6557,12 +6549,12 @@ Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
+        <source>Gerenciador de Arquivos</source>
         <translation>Failihaldur</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows ei leia üksust „%1“. Kontrollige õigekirja ja proovige uuesti.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Süsteem ei leia üksust „%1“. Kontrollige õigekirja ja proovige uuesti.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6585,8 +6577,8 @@ Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
         <translation>Võrguviga</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows ei pääse juurde asukohale %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Süsteem ei pääse juurde asukohale %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6641,8 +6633,8 @@ Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
         <translation>%1 pole juurdepääsetav.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows ei pääse juurde asukohale „%1“.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Süsteem ei pääse juurde asukohale „%1“.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

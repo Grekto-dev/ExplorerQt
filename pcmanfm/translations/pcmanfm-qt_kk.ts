@@ -1730,8 +1730,8 @@ They might be useful if those folders are created again.</source>
         <translation>Жою растауларында әдепкі түйме ретінде «Иә» пайдалану</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Өшірулі (қауіпсіз әдепкі): бастапқы фокус пен Enter пернесі «Жоқ» түймесінде. Қосулы: олар «Иә» түймесінде, Windows сияқты. Esc, X және Alt+F4 әрдайым «Жоқ» деп жауап береді.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Өшірулі (қауіпсіз әдепкі): бастапқы фокус пен Enter пернесі «Жоқ» түймесінде. Қосулы: олар «Иә» түймесінде. Esc, X және Alt+F4 әрдайым «Жоқ» деп жауап береді.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Қазір қайта бастау</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Кірістірілген белгіше тақырыбы әрқашан қолданылады және мұнда өзгертілмейді. Windows стиліндегі және Fluent белгішелерінің арасынан «Қалта параметрлері &gt; Жалпы» ішінде таңдаңыз.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows стилі, қайта сызылған (кірістірілген, ашық/күңгірт схемаға сәйкес; әлі қайта сызылмаған белгішелер үшін Fluent)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3069,8 +3061,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Нұсқа %1 (коммит %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Qt Widgets көмегімен жасалған, Windows 11 Файл шолғышының интерфейсі бар Linux үшін жергілікті файл менеджері.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Qt Widgets көмегімен жасалған, қазіргі заманғы интерфейсі бар Linux үшін жергілікті файл менеджері.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3470,20 +3462,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Әдепкілерді қалпына келтіру</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Файл шолғышты мына жерде ашу:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Файл менеджерін мына жерде ашу:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Файл шолғышты мына жерде ашу</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Файл менеджерін мына жерде ашу</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Үй қалтасы</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windows Басты беті және Осы компьютер беттері бұл қолданбада іске қосу параметрлері болып табылмайды.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Басты бет және Осы компьютер беттері бұл қолданбада іске қосу параметрлері болып табылмайды.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3538,8 +3530,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Тіркелгіге негізделген ұсыныстарды көрсету</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive және Microsoft тіркелгісінің ұсыныстары қолжетімді емес.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Бұлттың және онлайн тіркелгінің ұсыныстары қолжетімді емес.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3563,9 +3555,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Классикалық контексттік мәзірлерді пайдалану
-(Windows 10 стилі)</translation>
+(әрекеттер тақтасынсыз)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3582,8 +3574,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Контексттік мәзірді теңшеу</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Windows 11 мәзірінің орнына классикалық мәзірді тінтуірдің оң жақ түймесін басқанда бірден ашады. Барлық ашық терезелерге қолданылады.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Әрекеттер тақтасы бар мәзірдің орнына классикалық мәзірді тінтуірдің оң жақ түймесін басқанда бірден ашады. Барлық ашық терезелерге қолданылады.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3610,24 +3602,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Шифрланған немесе сығылған NTFS файлдарын түспен көрсету</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Бұл параметр Windows NTFS интеграциясына байланысты.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Бұл параметр осы қолданба біріктірмейтін NTFS мүмкіндіктеріне байланысты.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Синхрондау провайдерінің хабарландыруларын көрсету</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive және басқа Windows бұлт провайдерлері біріктірілмеген.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Бұлттық сақтау провайдерлері біріктірілмеген.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Қорғалған операциялық жүйе файлдарын жасыру</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows жүйе файлдарын қорғау мұнда бапталмайды.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Жүйе файлдарын қорғау мұнда бапталмайды.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3658,12 +3650,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Қолданба жүйеге кіруді басқармайды; өз қойындыларын қайта ашу — Баптаулардағы параметр.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows кітапханаларын көрсету</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Кітапханаларды көрсету</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows кітапханалары қолжетімді емес.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Кітапханалар қолжетімді емес.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3674,12 +3666,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Жолақтағы өріс тек ағымдағы қалтада атау бойынша сүзеді. Бөлек іздеу үшін Файлдарды табу (Ctrl+F) пәрменін пайдаланыңыз.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Windows Search индексін пайдалану</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Жүйенің іздеу индексін пайдалану</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Қолданба Windows Search не Windows индекстеушісін пайдаланбайды.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Қолданба жүйенің іздеу индекстеушісін пайдаланбайды.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3702,12 +3694,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>Іздеу сығылған файлдардың ішін оқымайды.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cortana және OneDrive арқылы іздеу</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Виртуалды көмекші және бұлт арқылы іздеу</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Іздеу Cortana, OneDrive не бұлттық тіркелгі қызметтерін пайдаланбайды.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Іздеу виртуалды көмекшілерді не бұлттық тіркелгі қызметтерін пайдаланбайды.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4667,20 +4659,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>Файл түрі бойынша сүзу</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Электрондық кестелер</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Презентациялар</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Құжаттар</translation>
     </message>
 </context>
 <context>
@@ -4722,8 +4714,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>Іздеуге сәйкес келетін элементтер жоқ.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Файл шолғышқа жақында қолданылған файлдарыңызды осында көрсету үшін рұқсат қажет.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Файл менеджеріне жақында қолданылған файлдарыңызды осында көрсету үшін рұқсат қажет.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6558,12 +6550,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Файл шолғыш</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Файл менеджері</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows «%1» табу мүмкін емес. Жазылуын тексеріп, қайталап көріңіз.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Жүйе «%1» табу мүмкін емес. Жазылуын тексеріп, қайталап көріңіз.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6586,8 +6578,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>Желі қатесі</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows %1 орнына қатынай алмайды</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Жүйе %1 орнына қатынай алмайды</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6642,8 +6634,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1 қолжетімді емес.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows «%1» орнына қатынай алмайды.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Жүйе «%1» орнына қатынай алмайды.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

@@ -1728,8 +1728,8 @@ They might be useful if those folders are created again.</source>
         <translation>삭제 확인에서 “예”를 기본 단추로 사용</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>꺼짐(안전한 기본값): 초기 포커스와 Enter 키가 “아니요”에 있습니다. 켜짐: Windows처럼 “예”에 있습니다. Esc, X 및 Alt+F4는 항상 “아니요”로 응답합니다.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>꺼짐(안전한 기본값): 초기 포커스와 Enter 키가 “아니요”에 있습니다. 켜짐: “예”에 있습니다. Esc, X 및 Alt+F4는 항상 “아니요”로 응답합니다.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1782,14 +1782,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>지금 다시 시작</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>내장 아이콘 테마가 항상 사용되며 여기서 변경할 수 없습니다. 폴더 옵션 &gt; 일반에서 Windows 스타일 아이콘과 Fluent 아이콘 중에서 선택하세요.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows 스타일, 다시 그림(내장, 밝은/어두운 테마를 따름. 아직 다시 그리지 않은 아이콘은 Fluent)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3063,8 +3055,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>버전 %1(커밋 %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Qt Widgets로 만든, Windows 11 파일 탐색기 인터페이스를 갖춘 Linux용 네이티브 파일 관리자입니다.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Qt Widgets로 만든, 현대적인 인터페이스를 갖춘 Linux용 네이티브 파일 관리자입니다.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3464,20 +3456,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>기본값 복원</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>파일 탐색기 열기:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>파일 관리자 열기:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>파일 탐색기 열기</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>파일 관리자 열기</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>홈 폴더</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windows 홈과 내 PC 페이지는 이 응용 프로그램의 시작 옵션이 아닙니다.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>홈과 내 PC 페이지는 이 응용 프로그램의 시작 옵션이 아닙니다.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3532,8 +3524,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>계정 기반 추천 표시</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive 및 Microsoft 계정 추천은 사용할 수 없습니다.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>클라우드 및 온라인 계정 추천은 사용할 수 없습니다.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3557,9 +3549,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>클래식 상황에 맞는 메뉴 사용
-(Windows 10 스타일)</translation>
+(작업 모음 없음)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3576,8 +3568,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>상황에 맞는 메뉴 사용자 지정</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>마우스 오른쪽 단추를 클릭하면 Windows 11 메뉴 대신 클래식 메뉴를 바로 엽니다. 열려 있는 모든 창에 적용됩니다.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>마우스 오른쪽 단추를 클릭하면 작업 모음이 있는 메뉴 대신 클래식 메뉴를 바로 엽니다. 열려 있는 모든 창에 적용됩니다.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3604,24 +3596,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>암호화되거나 압축된 NTFS 파일을 색으로 표시</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>이 옵션은 Windows NTFS 통합에 따라 달라집니다.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>이 옵션은 이 응용 프로그램이 통합하지 않는 NTFS 기능에 따라 달라집니다.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>동기화 공급자 알림 표시</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive 및 기타 Windows 클라우드 공급자는 통합되어 있지 않습니다.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>클라우드 저장소 공급자는 통합되어 있지 않습니다.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>보호된 운영 체제 파일 숨기기</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows 시스템 파일 보호는 여기에서 구성되지 않습니다.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>시스템 파일 보호는 여기에서 구성되지 않습니다.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3652,12 +3644,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>응용 프로그램은 로그온을 제어하지 않습니다. 자체 탭을 다시 여는 기능은 기본 설정의 옵션입니다.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows 라이브러리 표시</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>라이브러리 표시</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows 라이브러리를 사용할 수 없습니다.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>라이브러리를 사용할 수 없습니다.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3668,12 +3660,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>표시줄의 상자는 현재 폴더에서만 이름으로 필터링합니다. 별도로 검색하려면 파일 찾기(Ctrl+F)를 사용하세요.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Windows 검색 인덱스 사용</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>시스템 검색 인덱스 사용</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>응용 프로그램은 Windows 검색이나 Windows 인덱서를 사용하지 않습니다.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>응용 프로그램은 시스템 검색 인덱서를 사용하지 않습니다.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3696,12 +3688,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>검색은 압축 파일 내부를 읽지 않습니다.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cortana 및 OneDrive로 검색</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>가상 도우미 및 클라우드로 검색</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>검색은 Cortana, OneDrive 또는 클라우드 계정 서비스를 사용하지 않습니다.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>검색은 가상 도우미나 클라우드 계정 서비스를 사용하지 않습니다.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4661,20 +4653,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>파일 형식으로 필터링</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>스프레드시트</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>프레젠테이션</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>문서</translation>
     </message>
 </context>
 <context>
@@ -4716,8 +4708,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>검색과 일치하는 항목이 없습니다.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>파일 탐색기에서 최근에 사용한 파일을 여기에 표시하려면 권한이 필요합니다.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>파일 관리자에서 최근에 사용한 파일을 여기에 표시하려면 권한이 필요합니다.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6552,12 +6544,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>파일 탐색기</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>파일 관리자</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows에서 '%1'을(를) 찾을 수 없습니다. 맞춤법을 확인하고 다시 시도하세요.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>시스템에서 '%1'을(를) 찾을 수 없습니다. 맞춤법을 확인하고 다시 시도하세요.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6580,8 +6572,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>네트워크 오류</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows에서 %1에 액세스할 수 없습니다</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>시스템에서 %1에 액세스할 수 없습니다</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6636,8 +6628,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1에 액세스할 수 없습니다.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows에서 '%1'에 액세스할 수 없습니다.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>시스템에서 '%1'에 액세스할 수 없습니다.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

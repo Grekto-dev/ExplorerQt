@@ -1730,8 +1730,8 @@ They might be useful if those folders are created again.</source>
         <translation>削除の確認で [はい] を既定のボタンにする</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>オフ (安全な既定): 最初のフォーカスと Enter キーは [いいえ] になります。オン: Windows と同様に [はい] になります。Esc、×、Alt+F4 は常に [いいえ] と答えます。</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>オフ (安全な既定): 最初のフォーカスと Enter キーは [いいえ] になります。オン: [はい] になります。Esc、×、Alt+F4 は常に [いいえ] と答えます。</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>今すぐ再起動</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>組み込みのアイコン テーマが常に使用され、ここでは変更できません。[フォルダー オプション] &gt; [全般] で Windows スタイルと Fluent のアイコンから選択してください。</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows スタイル、再描画済み (組み込み、ライト/ダーク配色に従います。未再描画のアイコンは Fluent)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3065,8 +3057,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>バージョン %1 (コミット %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Windows 11 のエクスプローラーのインターフェイスを備えた、Linux 用のネイティブ ファイル マネージャーです。Qt Widgets で構築されています。</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>モダンなインターフェイスを備えた、Linux 用のネイティブ ファイル マネージャーです。Qt Widgets で構築されています。</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3466,20 +3458,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>既定値に戻す</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>エクスプローラーで開く場所:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>ファイル マネージャーで開く場所:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>エクスプローラーで開く場所</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>ファイル マネージャーで開く場所</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>ホーム フォルダー</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windows のホームと PC のページは、このアプリケーションでは起動オプションではありません。</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>ホームとこの PC のページは、このアプリケーションでは起動オプションではありません。</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3534,8 +3526,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>アカウント ベースのおすすめを表示する</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive および Microsoft アカウントのおすすめは利用できません。</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>クラウドとオンライン アカウントのおすすめは利用できません。</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3559,9 +3551,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>クラシックなコンテキスト メニューを使う
-(Windows 10 スタイル)</translation>
+(アクション バーなし)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3578,8 +3570,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>コンテキスト メニューのカスタマイズ</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>右クリックで、Windows 11 のメニューではなくクラシック メニューを直接開きます。開いているすべてのウィンドウに適用されます。</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>右クリックで、アクション バー付きのメニューではなくクラシック メニューを直接開きます。開いているすべてのウィンドウに適用されます。</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3606,24 +3598,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>暗号化または圧縮された NTFS ファイルをカラーで表示する</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>このオプションは Windows の NTFS 統合に依存します。</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>このオプションは、このアプリケーションが統合していない NTFS の機能に依存します。</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>同期プロバイダーの通知を表示する</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive やその他の Windows クラウド プロバイダーは統合されていません。</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>クラウド ストレージ プロバイダーは統合されていません。</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>保護されたオペレーティング システム ファイルを表示しない</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows のシステム ファイルの保護は、ここでは構成されていません。</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>システム ファイルの保護は、ここでは構成されていません。</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3654,12 +3646,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>アプリケーションはログオンを制御しません。自身のタブの再オープンは設定のオプションです。</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows のライブラリを表示する</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>ライブラリを表示する</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows のライブラリは利用できません。</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>ライブラリは利用できません。</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3670,12 +3662,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>バーのボックスは、現在のフォルダー内のみを名前で絞り込みます。別途検索するには、ファイル検索 (Ctrl+F) を使用してください。</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Windows Search のインデックスを使う</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>システムの検索インデックスを使う</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>このアプリケーションは Windows Search も Windows のインデクサーも使用しません。</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>このアプリケーションはシステムの検索インデクサーを使用しません。</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3698,12 +3690,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>検索は圧縮ファイルの中を読み取りません。</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cortana と OneDrive で検索する</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>仮想アシスタントとクラウドで検索する</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>検索は Cortana、OneDrive、クラウド アカウント サービスを使用しません。</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>検索は仮想アシスタントやクラウド アカウント サービスを使用しません。</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4663,20 +4655,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>ファイルの種類で絞り込む</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>スプレッドシート</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>プレゼンテーション</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>ドキュメント</translation>
     </message>
 </context>
 <context>
@@ -4718,8 +4710,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>検索条件に一致する項目はありません。</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>最近使ったファイルをここに表示するには、エクスプローラーにアクセス許可が必要です。</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>最近使ったファイルをここに表示するには、ファイル マネージャーにアクセス許可が必要です。</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6554,12 +6546,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>エクスプローラー</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>ファイル マネージャー</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows は '%1' を見つけられません。スペルを確認して、もう一度お試しください。</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>システムは '%1' を見つけられません。スペルを確認して、もう一度お試しください。</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6582,8 +6574,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>ネットワーク エラー</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows は %1 にアクセスできません</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>システムは %1 にアクセスできません</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6638,8 +6630,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1 にアクセスできません。</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows は '%1' にアクセスできません。</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>システムは '%1' にアクセスできません。</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

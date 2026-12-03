@@ -1730,8 +1730,8 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <translation>Dùng “Có” làm nút mặc định trong các hộp xác nhận xóa</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Tắt (mặc định an toàn): tiêu điểm ban đầu và phím Enter nằm ở “Không”. Bật: chúng nằm ở “Có”, như trong Windows. Esc, nút X và Alt+F4 luôn trả lời “Không”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Tắt (mặc định an toàn): tiêu điểm ban đầu và phím Enter nằm ở “Không”. Bật: chúng nằm ở “Có”. Esc, nút X và Alt+F4 luôn trả lời “Không”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
     <message>
         <source>Reiniciar agora</source>
         <translation>Khởi động lại ngay</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Chủ đề biểu tượng tích hợp sẵn luôn được sử dụng và không thể thay đổi tại đây. Hãy chọn giữa biểu tượng kiểu Windows và biểu tượng Fluent trong Tùy chọn Thư mục &gt; Chung.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Kiểu Windows, được vẽ lại (tích hợp sẵn, theo giao diện sáng/tối; dùng Fluent cho các biểu tượng chưa được vẽ lại)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3065,8 +3057,8 @@ Trong terminal: %1   Đợi kết thúc: %2
         <translation>Phiên bản %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Một trình quản lý tệp gốc cho Linux với giao diện File Explorer của Windows 11, xây dựng bằng Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Một trình quản lý tệp gốc cho Linux với giao diện hiện đại, xây dựng bằng Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3466,20 +3458,20 @@ Trong terminal: %1   Đợi kết thúc: %2
         <translation>Khôi phục mặc định</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Mở File Explorer tại:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Mở trình quản lý tệp tại:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Mở File Explorer tại</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Mở trình quản lý tệp tại</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Thư mục chính</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Trang chủ và trang This PC của Windows không phải là tùy chọn khởi động trong ứng dụng này.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Trang chủ và trang This PC không phải là tùy chọn khởi động trong ứng dụng này.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3534,8 +3526,8 @@ Trong terminal: %1   Đợi kết thúc: %2
         <translation>Hiện các đề xuất dựa trên tài khoản</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Không có đề xuất từ OneDrive và tài khoản Microsoft.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Không có đề xuất từ đám mây và tài khoản trực tuyến.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3559,9 +3551,9 @@ Trong terminal: %1   Đợi kết thúc: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Dùng menu ngữ cảnh cổ điển
-(kiểu Windows 10)</translation>
+(không có thanh hành động)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3578,8 +3570,8 @@ Sắp xếp lại, thêm mục và mục con với lệnh của riêng bạn, xu
         <translation>Tùy chỉnh menu ngữ cảnh</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Mở trực tiếp menu cổ điển khi nhấp chuột phải, thay vì menu Windows 11. Áp dụng cho mọi cửa sổ đang mở.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Mở trực tiếp menu cổ điển khi nhấp chuột phải, thay vì menu có thanh hành động. Áp dụng cho mọi cửa sổ đang mở.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3606,24 +3598,24 @@ Sắp xếp lại, thêm mục và mục con với lệnh của riêng bạn, xu
         <translation>Hiện các tệp NTFS được mã hóa hoặc nén bằng màu</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Tùy chọn này phụ thuộc vào tích hợp NTFS của Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Tùy chọn này phụ thuộc vào các tính năng NTFS mà ứng dụng này không tích hợp.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Hiện thông báo của nhà cung cấp đồng bộ hóa</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive và các nhà cung cấp đám mây khác của Windows không được tích hợp.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Các nhà cung cấp lưu trữ đám mây không được tích hợp.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Ẩn các tệp hệ điều hành được bảo vệ</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Bảo vệ tệp hệ thống của Windows không được cấu hình ở đây.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Bảo vệ tệp hệ thống không được cấu hình ở đây.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3654,12 +3646,12 @@ Sắp xếp lại, thêm mục và mục con với lệnh của riêng bạn, xu
         <translation>Ứng dụng không điều khiển việc đăng nhập; mở lại các tab của chính nó là một tùy chọn trong Tùy chọn ứng dụng.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Hiện thư viện Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Hiện thư viện</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Thư viện Windows không khả dụng.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Thư viện không khả dụng.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3670,12 +3662,12 @@ Sắp xếp lại, thêm mục và mục con với lệnh của riêng bạn, xu
         <translation>Hộp trên thanh chỉ lọc theo tên trong thư mục hiện tại. Dùng Tìm tệp (Ctrl+F) để tìm kiếm riêng.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Dùng chỉ mục Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Dùng chỉ mục tìm kiếm của hệ thống</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Ứng dụng không dùng Windows Search lẫn trình lập chỉ mục của Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Ứng dụng không dùng trình lập chỉ mục tìm kiếm của hệ thống.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3698,12 +3690,12 @@ Sắp xếp lại, thêm mục và mục con với lệnh của riêng bạn, xu
         <translation>Tìm kiếm không đọc bên trong tệp nén.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Tìm kiếm bằng Cortana và OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Tìm kiếm bằng trợ lý ảo và đám mây</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Tìm kiếm không dùng Cortana, OneDrive hay dịch vụ tài khoản đám mây.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Tìm kiếm không dùng trợ lý ảo hay dịch vụ tài khoản đám mây.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4663,20 +4655,20 @@ Bạn có muốn xóa vĩnh viễn nó không?</translation>
         <translation>Lọc theo loại tệp</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Bảng tính</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Bản trình bày</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Tài liệu</translation>
     </message>
 </context>
 <context>
@@ -4718,8 +4710,8 @@ Bạn có muốn xóa vĩnh viễn nó không?</translation>
         <translation>Không có mục nào khớp với tìm kiếm của bạn.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>File Explorer cần quyền để hiện các tệp bạn dùng gần đây ở đây.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Trình quản lý tệp cần quyền để hiện các tệp bạn dùng gần đây ở đây.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6554,12 +6546,12 @@ Nếu bạn áp dụng bây giờ, các thay đổi đó sẽ bị mất.</trans
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>File Explorer</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Trình quản lý tệp</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows không tìm thấy '%1'. Hãy kiểm tra chính tả và thử lại.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Hệ thống không tìm thấy '%1'. Hãy kiểm tra chính tả và thử lại.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6582,8 +6574,8 @@ Nếu bạn áp dụng bây giờ, các thay đổi đó sẽ bị mất.</trans
         <translation>Lỗi mạng</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows không thể truy cập %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Hệ thống không thể truy cập %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6638,8 +6630,8 @@ Nếu bạn áp dụng bây giờ, các thay đổi đó sẽ bị mất.</trans
         <translation>Không thể truy cập %1.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows không thể truy cập '%1'.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Hệ thống không thể truy cập '%1'.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

@@ -1705,8 +1705,8 @@ They might be useful if those folders are created again.</source>
         <translation>Uzi “Jes” kiel implicitan butonon en forigaj konfirmoj</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Malŝaltita (la sekura implicito): la komenca fokuso kaj la klavo Enter estas sur “Ne”. Ŝaltita: ili estas sur “Jes”, kiel en Windows. Esc, la X kaj Alt+F4 ĉiam respondas “Ne”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Malŝaltita (la sekura implicito): la komenca fokuso kaj la klavo Enter estas sur “Ne”. Ŝaltita: ili estas sur “Jes”. Esc, la X kaj Alt+F4 ĉiam respondas “Ne”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1759,14 +1759,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Restartigi nun</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>La enkonstruita piktograma etoso ĉiam estas uzata kaj ne ŝanĝeblas ĉi tie. Elektu inter piktogramoj en Windows-stilo kaj Fluent en Dosierujaj opcioj &gt; Ĝenerale.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-stilo, redesegnita (enkonstruita, sekvas la helan/malhelan skemon; Fluent por piktogramoj ankoraŭ ne redesegnitaj)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3033,8 +3025,8 @@ En terminalo: %1   Atendi finon: %2
         <translation>Versio %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Denaska dosieradministrilo por Linukso kun la interfaco de la Dosieresplorilo de Windows 11, konstruita per Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Denaska dosieradministrilo por Linukso kun moderna interfaco, konstruita per Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3434,20 +3426,20 @@ En terminalo: %1   Atendi finon: %2
         <translation>Restarigi implicitojn</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Malfermi la Dosieresplorilon je:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Malfermi la dosieradministrilon je:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Malfermi la Dosieresplorilon je</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Malfermi la dosieradministrilon je</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Hejma dosierujo</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>La paĝoj Hejmo kaj Ĉi tiu komputilo de Windows ne estas ekfunkciigaj opcioj en ĉi tiu aplikaĵo.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>La paĝoj Hejmo kaj Ĉi tiu komputilo ne estas ekfunkciigaj opcioj en ĉi tiu aplikaĵo.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3502,8 +3494,8 @@ En terminalo: %1   Atendi finon: %2
         <translation>Montri rekomendojn bazitajn sur konto</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Rekomendoj de OneDrive kaj de Microsoft-konto ne disponeblas.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Rekomendoj de la nubo kaj de reta konto ne disponeblas.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3527,9 +3519,9 @@ En terminalo: %1   Atendi finon: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Uzi klasikajn kuntekstmenuojn
-(stilo de Windows 10)</translation>
+(sen la ago-breto)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3546,8 +3538,8 @@ Rearanĝi, aldoni erojn kaj subĉerojn per viaj propraj komandoj, eksporti kaj i
         <translation>Personecigi kuntekstmenuon</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Malfermas la klasikan menuon rekte per dekstra alklako, anstataŭ la menuo de Windows 11. Validas por ĉiuj malfermitaj fenestroj.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Malfermas la klasikan menuon rekte per dekstra alklako, anstataŭ la menuo kun la ago-breto. Validas por ĉiuj malfermitaj fenestroj.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3574,24 +3566,24 @@ Rearanĝi, aldoni erojn kaj subĉerojn per viaj propraj komandoj, eksporti kaj i
         <translation>Montri ĉifritajn aŭ densigitajn NTFS-dosierojn kolore</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>La opcio dependas de la integriĝo kun Windows NTFS.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>La opcio dependas de funkcioj de NTFS, kiujn ĉi tiu aplikaĵo ne integras.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Montri sciigojn de sinkroniga provizanto</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive kaj aliaj nubaj provizantoj de Windows ne estas integritaj.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Nubaj stokservoj ne estas integritaj.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Kaŝi protektitajn dosierojn de la operaciumo</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>La protekto de sistemaj dosieroj de Windows ne estas agordita ĉi tie.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>La protekto de sistemaj dosieroj ne estas agordita ĉi tie.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3622,12 +3614,12 @@ Rearanĝi, aldoni erojn kaj subĉerojn per viaj propraj komandoj, eksporti kaj i
         <translation>La aplikaĵo ne regas la ensaluton; remalfermi siajn proprajn langetojn estas opcio en la Agordoj.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Montri bibliotekojn de Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Montri bibliotekojn</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Bibliotekoj de Windows ne disponeblas.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Bibliotekoj ne disponeblas.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3638,12 +3630,12 @@ Rearanĝi, aldoni erojn kaj subĉerojn per viaj propraj komandoj, eksporti kaj i
         <translation>La skatolo en la breto filtras laŭ nomo nur en la nuna dosierujo. Uzu Serĉi dosierojn (Ctrl+F) por aparta serĉo.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Uzi la serĉan indekson de Windows</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Uzi la serĉan indekson de la sistemo</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>La aplikaĵo uzas nek Windows Search nek la indeksilon de Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>La aplikaĵo ne uzas serĉan indeksilon de la sistemo.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3666,12 +3658,12 @@ Rearanĝi, aldoni erojn kaj subĉerojn per viaj propraj komandoj, eksporti kaj i
         <translation>La serĉo ne legas ene de densigitaj dosieroj.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Serĉi per Cortana kaj OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Serĉi per virtuala asistanto kaj nubo</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>La serĉo uzas nek Cortana, nek OneDrive, nek servojn de nuba konto.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>La serĉo uzas nek virtualajn asistantojn nek servojn de nuba konto.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4631,20 +4623,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>Filtri laŭ dosiertipo</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Kalkultabeloj</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Prezentoj</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumentoj</translation>
     </message>
 </context>
 <context>
@@ -4686,8 +4678,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>Neniu ero kongruas kun via serĉo.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>La Dosieresplorilo bezonas permeson por montri ĉi tie viajn lastatempe uzitajn dosierojn.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>La dosieradministrilo bezonas permeson por montri ĉi tie viajn lastatempe uzitajn dosierojn.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6522,12 +6514,12 @@ Se vi aplikas nun, tiuj ŝanĝoj perdiĝos.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Dosieresplorilo</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Dosieradministrilo</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows ne povas trovi '%1'. Kontrolu la literumon kaj reprovu.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>La sistemo ne povas trovi '%1'. Kontrolu la literumon kaj reprovu.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6550,8 +6542,8 @@ Se vi aplikas nun, tiuj ŝanĝoj perdiĝos.</translation>
         <translation>Reta eraro</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows ne povas aliri %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>La sistemo ne povas aliri %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6606,8 +6598,8 @@ Se vi aplikas nun, tiuj ŝanĝoj perdiĝos.</translation>
         <translation>%1 ne estas alirebla.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows ne povas aliri '%1'.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>La sistemo ne povas aliri '%1'.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

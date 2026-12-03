@@ -1710,8 +1710,8 @@ They might be useful if those folders are created again.</source>
         <translation>Erabili “Bai” botoi lehenetsi gisa ezabatze-berrespenetan</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Desaktibatuta (lehenespen segurua): hasierako fokua eta Sartu tekla “Ez” aukeran daude. Aktibatuta: “Bai” aukeran daude, Windows-en bezala. Esc, X eta Alt+F4-k beti “Ez” erantzuten dute.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Desaktibatuta (lehenespen segurua): hasierako fokua eta Sartu tekla “Ez” aukeran daude. Aktibatuta: “Bai” aukeran daude. Esc, X eta Alt+F4-k beti “Ez” erantzuten dute.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1764,14 +1764,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Berrabiarazi orain</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Integratutako ikono-gaia erabiltzen da beti, eta ezin da hemen aldatu. Aukeratu Windows estiloko eta Fluent ikonoen artean Karpeta-aukerak &gt; Orokorra atalean.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows estiloa, berriro marraztua (integratua, kolore-eskema argia/iluna jarraitzen du; Fluent oraindik berriro marraztu gabeko ikonoetarako)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3040,8 +3032,8 @@ Terminalean: %1   Itxaron amaitu arte: %2
         <translation>%1 bertsioa (%2 commit-a)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Linux-erako jatorrizko fitxategi-kudeatzailea, Windows 11-ko Fitxategi-arakatzailearen interfazearekin, Qt Widgets-ekin eraikia.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Linux-erako jatorrizko fitxategi-kudeatzailea, interfaze modernoarekin, Qt Widgets-ekin eraikia.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3441,20 +3433,20 @@ Terminalean: %1   Itxaron amaitu arte: %2
         <translation>Berrezarri lehenespenak</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Ireki Fitxategi-arakatzailea hemen:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Ireki fitxategi-kudeatzailea hemen:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Ireki Fitxategi-arakatzailea hemen</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Ireki fitxategi-kudeatzailea hemen</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Etxeko karpeta</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windows-eko Hasiera eta Ordenagailu hau orriak ez dira abioko aukerak aplikazio honetan.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Hasiera eta Ordenagailu hau orriak ez dira abioko aukerak aplikazio honetan.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3509,8 +3501,8 @@ Terminalean: %1   Itxaron amaitu arte: %2
         <translation>Erakutsi kontuan oinarritutako gomendioak</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive eta Microsoft kontuaren gomendioak ez daude eskuragarri.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Hodeiaren eta lineako kontuaren gomendioak ez daude eskuragarri.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3534,9 +3526,9 @@ Terminalean: %1   Itxaron amaitu arte: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Erabili testuinguru-menu klasikoak
-(Windows 10 estiloa)</translation>
+(ekintza-barrarik gabe)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3553,8 +3545,8 @@ Berrantolatu, gehitu sarrerak eta azpisarrerak zure komandoekin, esportatu eta i
         <translation>Pertsonalizatu testuinguru-menua</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Eskuineko klikarekin menu klasikoa zuzenean irekitzen du, Windows 11-ko menuaren ordez. Irekitako leiho guztiei aplikatzen zaie.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Eskuineko klikarekin menu klasikoa zuzenean irekitzen du, ekintza-barra duen menuaren ordez. Irekitako leiho guztiei aplikatzen zaie.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3581,24 +3573,24 @@ Berrantolatu, gehitu sarrerak eta azpisarrerak zure komandoekin, esportatu eta i
         <translation>Erakutsi kolorez enkriptatutako edo konprimitutako NTFS fitxategiak</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Aukera Windows-en NTFS integrazioaren mende dago.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Aukera NTFS-ren eginbide batzuen mende dago, eta aplikazio honek ez ditu integratzen.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Erakutsi sinkronizazio-hornitzaileen jakinarazpenak</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive eta Windows-eko beste hodei-hornitzaile batzuk ez daude integratuta.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Hodeiko biltegiratze-hornitzaileak ez daude integratuta.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Ezkutatu sistema eragilearen babestutako fitxategiak</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows-eko sistema-fitxategien babesa ez dago hemen konfiguratuta.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Sistema-fitxategien babesa ez dago hemen konfiguratuta.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3629,12 +3621,12 @@ Berrantolatu, gehitu sarrerak eta azpisarrerak zure komandoekin, esportatu eta i
         <translation>Aplikazioak ez du saio-hasiera kontrolatzen; bere fitxak berriro irekitzea Hobespenetako aukera bat da.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Erakutsi Windows-eko liburutegiak</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Erakutsi liburutegiak</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows-eko liburutegiak ez daude eskuragarri.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Liburutegiak ez daude eskuragarri.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3645,12 +3637,12 @@ Berrantolatu, gehitu sarrerak eta azpisarrerak zure komandoekin, esportatu eta i
         <translation>Barrako koadroak uneko karpetan soilik iragazten du izenaren arabera. Erabili Bilatu fitxategiak (Ctrl+F) bilaketa bereizi baterako.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Erabili Windows Search indizea</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Erabili sistemaren bilaketa-indizea</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Aplikazioak ez du Windows Search ez Windows-en indexatzailea erabiltzen.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Aplikazioak ez du sistemaren bilaketa-indexatzailerik erabiltzen.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3673,12 +3665,12 @@ Berrantolatu, gehitu sarrerak eta azpisarrerak zure komandoekin, esportatu eta i
         <translation>Bilaketak ez ditu fitxategi konprimituen barrukoak irakurtzen.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Bilatu Cortana eta OneDrive-rekin</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Bilatu laguntzaile birtualarekin eta hodeiarekin</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Bilaketak ez ditu Cortana, OneDrive edo hodeiko kontu-zerbitzuak erabiltzen.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Bilaketak ez ditu laguntzaile birtualak edo hodeiko kontu-zerbitzuak erabiltzen.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4638,20 +4630,20 @@ Betiko ezabatu nahi duzu?</translation>
         <translation>Iragazi fitxategi motaren arabera</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Kalkulu-orriak</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Aurkezpenak</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumentuak</translation>
     </message>
 </context>
 <context>
@@ -4693,8 +4685,8 @@ Betiko ezabatu nahi duzu?</translation>
         <translation>Ez dago zure bilaketarekin bat datorren elementurik.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Fitxategi-arakatzaileak baimena behar du azkenaldian erabilitako fitxategiak hemen erakusteko.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Fitxategi-kudeatzaileak baimena behar du azkenaldian erabilitako fitxategiak hemen erakusteko.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6529,12 +6521,12 @@ Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Fitxategi-arakatzailea</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Fitxategi-kudeatzailea</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows-ek ezin du “%1” aurkitu. Egiaztatu ortografia eta saiatu berriro.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Sistemak ezin du “%1” aurkitu. Egiaztatu ortografia eta saiatu berriro.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6557,8 +6549,8 @@ Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
         <translation>Sare-errorea</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows-ek ezin du %1 atzitu</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Sistemak ezin du %1 atzitu</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6613,8 +6605,8 @@ Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
         <translation>%1 ez dago eskuragarri.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows-ek ezin du “%1” atzitu.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Sistemak ezin du “%1” atzitu.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>
