@@ -19,8 +19,10 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
+#include <QLayout>
 #include <QLineEdit>
 #include <QPalette>
+#include <QPointer>
 #include <QPushButton>
 #include <QScreen>
 #include <QSignalSpy>
@@ -872,6 +874,18 @@ private Q_SLOTS:
         ExplorerFileDialog dlg;
         QVERIFY(showAndWait(&dlg));
         QVERIFY(!dlg.inputShielded());
+    }
+    void theInputShieldIsOwnedByTheDialogAndDiesWithIt() {
+        // The shield is a plain QObject (no Q_OBJECT, so its class name is "QObject") installed as a filter on the application: with no parent it
+        // outlived every dialog (LeakSanitizer: one object per opening). Contract: it hangs under the dialog and goes away with it.
+        auto* dlg = new ExplorerFileDialog;
+        QList<QPointer<QObject>> plain;
+        for(QObject* c : dlg->children()) {
+            if(!c->isWidgetType() && !qobject_cast<QLayout*>(c) && qstrcmp(c->metaObject()->className(), "QObject") == 0) plain.append(c);
+        }
+        QVERIFY2(!plain.isEmpty(), "the input shield is not a child of the dialog");
+        delete dlg;
+        for(const auto& p : plain) QVERIFY(p.isNull());
     }
 
     // ---- the chooser's focus-loss close ---------------------------------------------------------------------------------------------
