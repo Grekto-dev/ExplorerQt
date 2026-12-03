@@ -60,11 +60,9 @@ QString localPathOfUri(const QString& uri) {
 }
 
 std::atomic<int> sXbelReads{0};
-std::atomic<int> sStatCalls{0};
 std::function<void(const QString&)> sStatHook;
 QMutex sStatHookMutex;
 void noteStat(const QString& path) {
-    ++sStatCalls;
     std::function<void(const QString&)> hook;
     { QMutexLocker lock(&sStatHookMutex); hook = sStatHook; }
     if(hook) hook(path);
@@ -385,7 +383,6 @@ ExplorerHomeSnapshot ExplorerGioHomeSource::snapshot() const { return d->snap; }
 bool ExplorerGioHomeSource::loading() const { return d->loading; }
 void ExplorerGioHomeSource::setXbelPathForTesting(const QString& path) { sXbelOverride = path; }
 int explorerHomeXbelReadsForTesting() { return sXbelReads.load(); }
-int explorerHomeStatCallsForTesting() { return sStatCalls.load(); }
 void explorerHomeSetStatHookForTesting(std::function<void(const QString&)> hook) { QMutexLocker lock(&sStatHookMutex); sStatHook = std::move(hook); }
 
 void ExplorerGioHomeSource::setActive(bool active) {

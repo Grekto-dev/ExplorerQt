@@ -101,7 +101,6 @@ protected:
 
 public:
     QRect gripRect() const;                                 // where the size grip is, in footer coordinates
-    static QSize gripSize();
 private:
     class Private;
     std::unique_ptr<Private> d;

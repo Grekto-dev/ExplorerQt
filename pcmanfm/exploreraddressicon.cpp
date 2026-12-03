@@ -45,7 +45,6 @@ size_t qHash(const RasterKey& k, size_t seed = 0) noexcept {
 }
 
 std::optional<bool> g_silhouetteOverride;
-std::optional<QByteArray> g_svgOverride;
 
 QHash<RasterKey, QImage>& renderCache() {
     static QHash<RasterKey, QImage> cache;
@@ -53,7 +52,6 @@ QHash<RasterKey, QImage>& renderCache() {
 }
 
 const QByteArray& source(Kind kind) {
-    if(g_svgOverride) return *g_svgOverride;
     static QHash<int, QByteArray> sources;
     auto it = sources.find(int(kind));
     if(it == sources.end()) {
@@ -132,11 +130,6 @@ bool silhouetteActive() {
 
 void setSilhouetteInFluentOverride(std::optional<bool> value) {
     g_silhouetteOverride = value;
-}
-
-void setSvgSourceOverride(std::optional<QByteArray> svg) {
-    g_svgOverride = std::move(svg);
-    renderCache().clear();      // a replaced source must not be served from the raster cache
 }
 
 QString kindName(Kind kind) {

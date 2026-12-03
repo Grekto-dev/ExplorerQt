@@ -45,8 +45,6 @@ Q_SIGNALS:
 protected:
     void dropEvent(QDropEvent* event) override;
 public:
-    // What Qt's own indicator would be at a viewport position (2 px bands above/below a row, the rest "on" it): used by dropEvent and by tests.
-    DropIndicatorPosition indicatorAt(const QPoint& pos) const;
     // Test support: performs a whole drag-and-drop of `id` onto `pos` through the real drag events. True when a drop was requested.
     bool simulateDrop(const QString& id, const QPoint& viewportPos);
 };

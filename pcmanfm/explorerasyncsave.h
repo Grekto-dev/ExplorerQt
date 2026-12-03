@@ -34,7 +34,6 @@ void shutdown();
 
 // Tests
 void setJobDelayForTests(int ms);   // the writer sleeps this long before each job: a slow disk
-int jobsDoneForTests();
 unsigned long writerThreadIdForTests();   // pthread_self of the writer (0 before the first job)
 
 }  // namespace ExplorerAsyncSave

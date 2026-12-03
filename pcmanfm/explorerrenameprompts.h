@@ -127,7 +127,6 @@ public:
     QStringList lines() const;
     QTimer* timer() { return &timer_; }
     static void setDurationMs(int ms);   // tests
-    static int durationMs();
 protected:
     void paintEvent(QPaintEvent*) override;
     bool eventFilter(QObject* watched, QEvent* event) override;

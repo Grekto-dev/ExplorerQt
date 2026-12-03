@@ -29,10 +29,8 @@ inline constexpr bool kSilhouetteInFluent = false;
 bool silhouetteActive();
 // kSilhouetteInFluent, unless a test replaced it (so that the "false" branch of the revert point is exercised, not only promised).
 bool silhouetteInFluent();
-// Test seams (nullopt restores the production behaviour): replace kSilhouetteInFluent; replace the SVG bytes of every glyph (e.g. garbage,
-// to simulate a Qt without a working SVG image plugin: render() then returns a null image and the crumb must fall back to its previous icon).
+// Test seam (nullopt restores the production behaviour): replace kSilhouetteInFluent.
 void setSilhouetteInFluentOverride(std::optional<bool> value);
-void setSvgSourceOverride(std::optional<QByteArray> svg);
 
 // Glyph for the root of `current` (the bar's path): trash://, computer://, native folders, bibliotecas -> Computer (the monitor serves all
 // of them in the reference); the user's home folder -> Home (the Inicio page); network://, smb://, sftp://, ftp://... -> Network;

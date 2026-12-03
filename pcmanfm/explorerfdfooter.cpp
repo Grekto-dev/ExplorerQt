@@ -1296,7 +1296,6 @@ void ExplorerFdFooter::mousePressEvent(QMouseEvent* e) {
     QWidget::mousePressEvent(e);
 }
 
-QSize ExplorerFdFooter::gripSize() { return QSize(16, 16); }
 void ExplorerFdFooter::resizeEvent(QResizeEvent* e) {
     QWidget::resizeEvent(e);
     d->relayout();

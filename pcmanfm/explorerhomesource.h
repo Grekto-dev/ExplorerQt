@@ -93,7 +93,6 @@ struct ExplorerHomeInput {
 };
 // Test seams: reads of the system list (xbel) and stat() calls the builds made so far; a hook run before every stat (it may sleep).
 int explorerHomeXbelReadsForTesting();
-int explorerHomeStatCallsForTesting();
 void explorerHomeSetStatHookForTesting(std::function<void(const QString&)> hook);
 // Pure and blocking: the production source runs it on a detached thread. The check of local entries is a stat each.
 ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& input);

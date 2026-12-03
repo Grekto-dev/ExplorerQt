@@ -532,7 +532,6 @@ std::unique_ptr<ExplorerMessageBox> partialRenameBox(QWidget* parent, int rename
 // ================================================================== balloon
 static int gBalloonDurationMs = NameBalloon::kDefaultDurationMs;
 void NameBalloon::setDurationMs(int ms) { gBalloonDurationMs = ms > 0 ? ms : kDefaultDurationMs; }
-int NameBalloon::durationMs() { return gBalloonDurationMs; }
 
 NameBalloon::NameBalloon(QWidget* editor)
     : QWidget(editor, Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus | Qt::NoDropShadowWindowHint) {
