@@ -82,6 +82,8 @@ class TstCosmMenu : public QObject {
     QTemporaryDir dir_;
     QTranslator* translator_ = nullptr;
     QLocale before_;
+    bool trashed_ = false;       // did the private session accept the file for its Lixeira (initTestCase)? the Lixeira rows below need it
+    QString trashError_;
 
     void useLanguage(bool english) {
         if(translator_) { QCoreApplication::removeTranslator(translator_); delete translator_; translator_ = nullptr; }
@@ -99,7 +101,10 @@ private Q_SLOTS:
         QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); f.close();
         if(g_privateSession) {
             GFile* g = g_file_new_for_path(QFile::encodeName(dir_.filePath(QStringLiteral("a.txt"))).constData());
-            g_file_trash(g, nullptr, nullptr);
+            GError* error = nullptr;
+            trashed_ = g_file_trash(g, nullptr, &error);
+            if(!trashed_) trashError_ = QString::fromUtf8(error ? error->message : "no reason given");
+            if(error) g_error_free(error);
             g_object_unref(g);
         }
     }
@@ -137,7 +142,10 @@ private Q_SLOTS:
         MainWindow win(trash ? Fm::FilePath::fromUri("trash:///") : Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
         win.show();
         QVERIFY(QTest::qWaitForWindowExposed(&win));
-        if(trash) QTRY_VERIFY_WITH_TIMEOUT(win.currentPage()->folderView()->model()->rowCount() >= 1, 8000);
+        if(trash) {
+            QVERIFY2(trashed_, qPrintable(QStringLiteral("the session could not trash the test file in initTestCase: %1").arg(trashError_)));
+            QTRY_VERIFY2_WITH_TIMEOUT(win.currentPage()->folderView()->model()->rowCount() >= 1, "the Lixeira listed no item within 8 s although the file was trashed (gvfsd-trash slow or unreachable)", 8000);
+        }
         else QTRY_VERIFY(win.currentPage()->folderView()->folderInfo());
         QStringList all, problems;
         bool inspected = false;
