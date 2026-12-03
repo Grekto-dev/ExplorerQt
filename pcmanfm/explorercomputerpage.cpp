@@ -242,8 +242,6 @@ void ExplorerComputerPage::setGrouped(bool grouped) {
 // ---------------------------------------------------------------------------------------------------------------------
 // layout
 
-QString ExplorerComputerPage::nameLine(const ExplorerDriveEntry& e) const { return e.name; }
-
 void ExplorerComputerPage::rebuild() {
     const Tokens unusedTokens(dark());
     Q_UNUSED(unusedTokens);

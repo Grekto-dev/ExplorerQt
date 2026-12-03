@@ -595,7 +595,6 @@ QRect ExplorerFileDialog::visibleFrameGlobal() const {
 }
 ExplorerFdParts* ExplorerFileDialog::parts() const { return d->parts; }
 ExplorerFdFooter* ExplorerFileDialog::footer() const { return d->footer; }
-void ExplorerFileDialog::setFsForTesting(const ExplorerFd::Fs* fs) { d->fs = fs; d->footer->setFs(fs); }
 void ExplorerFileDialog::setInputShieldMsForTesting(int ms) { g_shieldMs = ms; }
 int ExplorerFileDialog::inputShieldMs() { return g_shieldMs; }
 bool ExplorerFileDialog::inputShielded() const { return d->shield->active(); }

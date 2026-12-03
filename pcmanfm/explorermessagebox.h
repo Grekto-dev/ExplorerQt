@@ -249,7 +249,6 @@ public:
     void setMinimumButtonWidth(int px);
     void setInstruction(bool instruction);                                  // TaskDialog look of the main text
     void setMaxTextWidth(int px);                                           // text column limit at 100 % (0 = the profile's)
-    void setLayoutOverrides(int iconX, int iconTop, int textX, int buttonHeight);   // -1 keeps the profile's
     void setProfile(Profile profile);
     void setAppearance(Appearance appearance);
     const ExplorerMessageBoxSpec& spec() const { return spec_; }
@@ -318,7 +317,6 @@ public:
     // answer, as before the boxes were dressed -- instead of Windows' MessageBox rule (Esc ignored, X disabled). Default off (the measured
     // rule); Application turns it on. A box that declares its own escape button (setEscapeButton) is never affected.
     static void setYesNoEscapeIsNo(bool on);
-    static bool yesNoEscapeIsNo();
     static void setAppearance(ExplorerMessageBoxSpec::Appearance appearance);
     // After a box has been shown: the panel dressing it (null when it was left alone) and why not.
     static ExplorerMessageBoxPanel* panelOf(const QMessageBox* box);

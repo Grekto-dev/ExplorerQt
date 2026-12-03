@@ -165,7 +165,7 @@ if(box.exec() == QMessageBox::Yes) { ... }
 | renomear (TaskDialog) | `Profile::Shell` + `setInstruction(true)` (12 pt `#003399`) + `setInformativeText` |
 | manter posição escolhida | `setKeepPosition(true)` |
 | forçar aparência | `setAppearance(Light/Dark)`; `Win32` ignora o tema (claro sempre) a menos que se peça `Dark` |
-| ajustes finos de layout | `setLayoutOverrides(iconX, iconTop, textX, buttonHeight)` |
+| ajustes finos de layout | (a API `setLayoutOverrides` saiu no lote D: ninguém a chamava; os campos do `Spec` seguem valendo) |
 | glifo num botão (escudo UAC), coluna de texto estreita | `box.setButtonIcon(id, icon)`, `box.setMaxTextWidth(px)` (lote L4; uso em `docs/fidelity/net-errors.md`) |
 | testes | `box.ensureBuilt(); box.panel()->frameRect()/iconRect()/textRect()/dataRect()/footerRect()/buttons()`; `MSGBOX_SHOTS=<dir>` grava capturas |
 

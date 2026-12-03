@@ -356,11 +356,6 @@ ExplorerFdView::~ExplorerFdView() = default;
 
 bool ExplorerFdView::dark() const { return paletteDark(); }
 int ExplorerFdView::hoverRow() const { return d->hover; }
-ExplorerFdView::Plate ExplorerFdView::selectionPlate(bool focus) const {
-    const Plates p = platesFor(dark());
-    return focus ? Plate{p.selFill, p.selBorder} : Plate{p.blurFill, p.blurBorder};
-}
-ExplorerFdView::Plate ExplorerFdView::hoverPlate() const { return Plate{platesFor(dark()).hover, QColor()}; }
 
 void ExplorerFdView::setMode(Fm::FolderView::ViewMode mode) {
     if(auto* old = childView()) {   // libfm deletes the child when the mode crosses list <-> tree: leave its events alone first
@@ -1408,7 +1403,6 @@ void ExplorerFdParts::setNavigationPaneVisible(bool on) {
     QResizeEvent ev(size(), size());
     QCoreApplication::sendEvent(this, &ev);
 }
-bool ExplorerFdParts::navigationPaneVisible() const { return d->navVisible; }
 
 // ---- what the user sees ----------------------------------------------------------------------------------------------------------------------
 

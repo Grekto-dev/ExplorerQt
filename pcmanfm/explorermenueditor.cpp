@@ -192,15 +192,6 @@ QString kindText(const Entry& e) {
 // ============================================================================================================================
 // tree
 // ============================================================================================================================
-QAbstractItemView::DropIndicatorPosition ExplorerMenuTree::indicatorAt(const QPoint& pos) const {
-    const QModelIndex idx = indexAt(pos);
-    if(!idx.isValid()) return OnViewport;
-    const QRect r = visualRect(idx);
-    if(pos.y() - r.top() < 2) return AboveItem;
-    if(r.bottom() - pos.y() < 2) return BelowItem;
-    return OnItem;
-}
-
 bool ExplorerMenuTree::dropTarget(const QPoint& pos, DropIndicatorPosition indicator, QString* parentId, int* index) const {
     QTreeWidgetItem* target = itemAt(pos);
     if(!target || indicator == OnViewport) { *parentId = QString(); *index = topLevelItemCount(); return true; }

@@ -15,7 +15,6 @@ namespace ExplorerAsyncSave {
 namespace {
 bool g_enabled = false;
 std::atomic<int> g_delayMs{0};
-std::atomic<int> g_done{0};
 std::atomic<unsigned long> g_threadId{0};
 
 // Lives in the writer thread: queued calls to it run there, one after another.
@@ -25,7 +24,6 @@ public:
         g_threadId = static_cast<unsigned long>(pthread_self());
         if(const int d = g_delayMs.load()) QThread::msleep(static_cast<unsigned long>(d));
         job();
-        ++g_done;
     }
 };
 
@@ -68,7 +66,6 @@ void adoptSettings(QSettings* settings) {
         if(const int d = g_delayMs.load()) QThread::msleep(static_cast<unsigned long>(d));
         settings->sync();
         delete settings;
-        ++g_done;
     }, Qt::QueuedConnection);
 }
 
@@ -92,7 +89,6 @@ void shutdown() {
 }
 
 void setJobDelayForTests(int ms) { g_delayMs = ms; }
-int jobsDoneForTests() { return g_done.load(); }
 unsigned long writerThreadIdForTests() { return g_threadId.load(); }
 
 }  // namespace ExplorerAsyncSave

@@ -98,7 +98,6 @@ quint64 dropClassificationsForTests();      // how many times a drop was really 
 bool isKnownGioScheme(const QString& scheme);   // the allow-list above (lower case, without the colon); "file" is not in it
 // Same as classifyDrop(), local files only: anything else (also the allow-listed schemes) sets `rejected` and returns nothing.
 QStringList localPathsOf(const QMimeData* mime, bool* rejected = nullptr);
-bool isInsideOrSame(const QString& folder, const QString& candidate);   // candidate == folder or below it (text comparison)
 
 // "Mover para %1" / "Copiar para %1" / "Criar link em %1" with the (sanitised, plain text) name; empty for Ignore.
 QString tipText(Qt::DropAction action, const QString& name);

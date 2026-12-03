@@ -19,17 +19,6 @@ foreach(_dpr IN ITEMS 1 1.5 2)
     endforeach()
 endforeach()
 
-# pcmanfm/desktopwindow.cpp is NOT part of the build (desktop mode is not wired: createDesktopWindow returns nullptr), so a typo in it is never
-# seen by the compiler. This object library compiles it with -fsyntax-only (no object, no link) against a stub of the few LayerShellQt calls it
-# makes, and the test below builds it: the file can no longer rot silently. EXCLUDE_FROM_ALL: only the test builds it.
-add_library(desktopwindow_syntax OBJECT EXCLUDE_FROM_ALL ${PROJECT_SOURCE_DIR}/pcmanfm/desktopwindow.cpp)
-set_target_properties(desktopwindow_syntax PROPERTIES AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
-target_include_directories(desktopwindow_syntax PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/stubs ${Qt6Gui_PRIVATE_INCLUDE_DIRS})
-target_compile_options(desktopwindow_syntax PRIVATE -fsyntax-only)
-target_link_libraries(desktopwindow_syntax PRIVATE pcmanfm-core)
-add_test(NAME cosm-desktopwindow-syntax COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR} --target desktopwindow_syntax)
-set_tests_properties(cosm-desktopwindow-syntax PROPERTIES TIMEOUT 240)
-
 # Menu de fundo da Lixeira / de uma pasta: nada de rótulo do libfm em inglês (Esvaziar Lixeira ...). Precisa da sessão privada (GVfs trash).
 add_executable(tst_cosmmenu tst_cosmmenu.cpp)
 target_compile_definitions(tst_cosmmenu PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")

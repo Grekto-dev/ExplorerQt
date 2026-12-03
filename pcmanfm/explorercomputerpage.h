@@ -307,7 +307,6 @@ private:
     void select(int itemIndex, Qt::KeyboardModifiers mods);
     void notifyStatus();
     void showMenuFor(int itemIndex, const QPoint& globalPos);
-    QString nameLine(const ExplorerDriveEntry& e) const;
     QFont textFont() const;
     QFont headerFont() const;
     void paintTile(QPainter& p, const Item& it, const QRect& r, const Tokens& t);

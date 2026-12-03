@@ -133,7 +133,6 @@ public:
     QRect visibleFrameGlobal() const;                // the same, in screen coordinates
     ExplorerFdParts* parts() const;                  // the composed children (address bar + pane + list + command bar) and the footer
     ExplorerFdFooter* footer() const;
-    void setFsForTesting(const ExplorerFd::Fs* fs);  // forwarded to the footer (the stat / list seam of the tests)
     static void setInputShieldMsForTesting(int ms);
     static int inputShieldMs();
     bool inputShielded() const;                      // inside the first inputShieldMs() after a show

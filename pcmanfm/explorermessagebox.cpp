@@ -952,7 +952,6 @@ void ExplorerMessageBox::setMinimumButtonWidth(int px) { EMB_SET(spec_.minButton
 void ExplorerMessageBox::setProfile(Profile p) { EMB_SET(spec_.profile = p); }
 void ExplorerMessageBox::setInstruction(bool on) { EMB_SET(spec_.instruction = on); }
 void ExplorerMessageBox::setMaxTextWidth(int px) { EMB_SET(spec_.maxTextWidth = px); }
-void ExplorerMessageBox::setLayoutOverrides(int iconX, int iconTop, int textX, int buttonHeight) { EMB_SET((spec_.iconX = iconX, spec_.iconTop = iconTop, spec_.textX = textX, spec_.buttonHeight = buttonHeight)); }
 void ExplorerMessageBox::setAppearance(Appearance a) { EMB_SET(spec_.appearance = a); }
 #undef EMB_SET
 
@@ -1214,7 +1213,6 @@ void ExplorerMessageBoxFilter::setEnabled(bool on) { g_enabled = on; }
 void ExplorerMessageBoxFilter::setProfile(Spec::Profile p) { g_profile = p; }
 Spec::Profile ExplorerMessageBoxFilter::profile() { return g_profile; }
 void ExplorerMessageBoxFilter::setYesNoEscapeIsNo(bool on) { g_yesNoEscapeIsNo = on; }
-bool ExplorerMessageBoxFilter::yesNoEscapeIsNo() { return g_yesNoEscapeIsNo; }
 void ExplorerMessageBoxFilter::setAppearance(Spec::Appearance a) { g_appearance = a; }
 
 ExplorerMessageBoxPanel* ExplorerMessageBoxFilter::panelOf(const QMessageBox* box) {

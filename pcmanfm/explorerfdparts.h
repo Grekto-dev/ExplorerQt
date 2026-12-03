@@ -47,10 +47,6 @@ public:
     void setUserColumnWidths(const QList<int>& widths);
     // Switches the mode and re-dresses the (new) child view: style, theme, no drag, uniform rows, the measured columns.
     void setMode(Fm::FolderView::ViewMode mode);
-    // Plates of the row (fill + 1 px border; an invalid colour = none) for the current theme; tests compare pixels with them.
-    struct Plate { QColor fill, border; };
-    Plate selectionPlate(bool viewHasFocus) const;
-    Plate hoverPlate() const;
     bool dark() const;
     int hoverRow() const;              // 0-based, -1 = none (follows the pointer over the list)
 
@@ -129,7 +125,6 @@ public:
     // read-only, remote, not writable or the folder does not exist. Never touches a remote path.
     QString createNewFolder();
     void setNavigationPaneVisible(bool on);
-    bool navigationPaneVisible() const;
     void setBrowserHidden(bool hidden);                     // Save as, "Ocultar pastas": hides the pane, the command bar and the list (only the address row stays)
     bool browserHidden() const;
 

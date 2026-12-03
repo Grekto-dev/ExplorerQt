@@ -72,8 +72,8 @@ fechar uma confirmação de exclusão/sobrescrever, ou jogar fora um formulário
 | Propriedades (`explorerproperties.*`), «Permissões para...» e «Confirmar Alterações de Atributo» (`ExplorerFramedDialog` com faixa de título) | B | formulários; janela autônoma (Propriedades é não modal) |
 | `ExplorerMenuEditor`, `ExplorerMenuImportDialog` e «Importação recusada» | B | editor com dados não salvos |
 | `ExplorerAboutDialog` («Sobre») | B | janela com barra de título e X; sem dado, mas é janela de verdade |
-| `PreferencesDialog`, `ExplorerFolderOptions` («Opções de Pasta»), `DesktopPreferencesDialog` (modo desktop morto) | B | formulários |
-| `ConnectServerDialog`, `AutoRunDialog`, `BulkRenameDialog`, `DesktopEntryDialog`, `HiddenShortcutsDialog`, `DownloadDialog` (ícones do Windows) | B | formulários / progresso |
+| `PreferencesDialog`, `ExplorerFolderOptions` («Opções de Pasta») | B | formulários |
+| `ConnectServerDialog`, `BulkRenameDialog`, `DesktopEntryDialog`, `HiddenShortcutsDialog`, `DownloadDialog` (ícones do Windows) | B | formulários / progresso |
 | `ExplorerFileDialog` (Abrir / Salvar / Pasta, também `--file-dialog`) | B | janela autônoma com barra de título e X |
 | `NameBalloon` (balão do renomear), `DragOverlay`, `FilterBar` | — | não são diálogos (widgets embutidos / balões que o próprio editor controla) |
 

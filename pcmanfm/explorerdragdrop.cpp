@@ -41,13 +41,6 @@ QString tr(const char* s) { return QCoreApplication::translate("PCManFM::Explore
 QString parentOf(const QString& p) { const int i = p.lastIndexOf(QLatin1Char('/')); return i <= 0 ? QStringLiteral("/") : p.left(i); }
 }  // namespace
 
-bool isInsideOrSame(const QString& folder, const QString& candidate) {
-    if(folder.isEmpty() || candidate.isEmpty()) return false;
-    if(candidate == folder) return true;
-    const QString prefix = folder.endsWith(QLatin1Char('/')) ? folder : folder + QLatin1Char('/');
-    return candidate.startsWith(prefix);
-}
-
 QByteArray cachedMountOf(const QByteArray& path) { return CrumbIO::realPlaceOfCached(path).mountPoint; }
 QString cachedCanonicalOf(const QString& path) {
     const CrumbIO::RealPlace place = CrumbIO::realPlaceOfCached(path.toUtf8());

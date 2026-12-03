@@ -134,7 +134,7 @@ Se a pasta travar justamente nesse instante a GUI espera; deixei assim por ser a
 
 ## 10. Divergências em relação à API congelada (§3.3)
 
-Só **adições** em `explorerfdparts.h` (nada mudou de assinatura): `ExplorerFdView::{setMode, useModel, setMultiSelection, selectionPlate, hoverPlate, dark, hoverRow, Key, keyCommand, itemActivated}`;
+Só **adições** em `explorerfdparts.h` (nada mudou de assinatura): `ExplorerFdView::{setMode, useModel, setMultiSelection, dark, hoverRow, Key, keyCommand, itemActivated}`;
 em `ExplorerFdParts`: constantes de medida, `canGoBack/Forward/Up`, `goBack/goForward/goUp`, `backHistory`, `createNewFolder`, `setNavigationPaneVisible`, `emptyText`, `visibleNames`, `itemCount`, `isLoading`
 e os acessadores dos filhos (`pathBar`, `backButton`…, `organizeMenu`, `viewMenu`, `navTree`). `ExplorerFdParts` segue emitindo `activated/currentPathEdited/directoryChanged/selectionChanged`.
 `activated(path, true)` **também** faz a lista entrar na pasta (o dono pode reagir ao sinal).

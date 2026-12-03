@@ -38,7 +38,6 @@ nos dois DPR). DEPOIS = este lote, DPR 1 e 2 vistos, claro e escuro.
 | **`QMessageBox` (libfm, Qt, estáticos)** — perfil Win32 | **não: claro no escuro** (medido no Windows) | 4/4 | claro | — | **segue o app** |
 | Cópia / conflito / erro (`ExplorerTransferDialog`, `ExplorerConflictDialog`) | sim (`paletteIsDark` ao criar e em `changeEvent`) | 4/4 | próprio, no tema | próprios | igual (fora da varredura: precisam de uma `Fm::FileOperation`; testes próprios `transferdlg`) |
 | «Usar ícones do Windows» (`DownloadDialog`) | sim (`QDialog` com pai: a skin veste) | 4/4 | no tema | skin | igual |
-| `AutoRunDialog`, `DesktopPreferencesDialog` (modo desktop, morto no build) | `QDialog` comum: a skin veste | — | — | — | igual (só lido no código) |
 | `Fm::FilePropsDialog`, `Fm::AppChooserDialog` do libfm | **não alcançáveis** (substituídos por Propriedades e «Abrir com» do app) | — | — | — | — |
 
 Defeitos conhecidos do pedido, todos fechados: Preferências/Conectar/Lançador/Propriedades/sub-diálogos/`QMessageBox` claros no escuro; Opções de Pasta sem cantos

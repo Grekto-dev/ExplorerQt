@@ -28,7 +28,6 @@
 #include <memory>
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/foldermodel.h>
-#include "desktopwindow.h"
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/core/thumbnailjob.h>
 #include <libfm-qt6/core/archiver.h>
@@ -221,10 +220,6 @@ public:
         return useFallbackIconTheme_;
     }
 
-    void setFallbackIconThemeName(QString iconThemeName) {
-        fallbackIconThemeName_ = iconThemeName;
-    }
-
     bool singleWindowMode() const {
         return singleWindowMode_;
     }
@@ -293,201 +288,6 @@ public:
 
     void setCloseOnUnmount(bool value) {
         closeOnUnmount_ = value;
-    }
-
-    DesktopWindow::WallpaperMode wallpaperMode() const {
-        return DesktopWindow::WallpaperMode(wallpaperMode_);
-    }
-
-    void setWallpaperMode(int wallpaperMode) {
-        wallpaperMode_ = wallpaperMode;
-    }
-
-    QString wallpaper() const {
-        return wallpaper_;
-    }
-
-    void setWallpaper(const QString& wallpaper) {
-        wallpaper_ = wallpaper;
-    }
-
-    QSize wallpaperDialogSize() const {
-        return wallpaperDialogSize_;
-    }
-
-    void setWallpaperDialogSize(const QSize& size) {
-        wallpaperDialogSize_ = size;
-    }
-
-    int wallpaperDialogSplitterPos() const {
-        return wallpaperDialogSplitterPos_;
-    }
-
-    void setWallpaperDialogSplitterPos(int pos) {
-        wallpaperDialogSplitterPos_ = pos;
-    }
-
-    QString wallpaperDir() const {
-        return wallpaperDir_;
-    }
-
-    void setLastSlide(QString wallpaper) {
-        lastSlide_ = wallpaper;
-    }
-
-    QString lastSlide() const {
-        return lastSlide_;
-    }
-
-    void setWallpaperDir(QString dir) {
-        wallpaperDir_ = dir;
-    }
-
-    int slideShowInterval() const {
-        return slideShowInterval_;
-    }
-
-    void setSlideShowInterval(int interval) {
-        slideShowInterval_ = interval;
-    }
-
-    bool wallpaperRandomize() const {
-       return wallpaperRandomize_;
-    }
-
-    void setWallpaperRandomize(bool randomize) {
-        wallpaperRandomize_ = randomize;
-    }
-
-    bool transformWallpaper() const {
-       return transformWallpaper_;
-    }
-
-    void setTransformWallpaper(bool tr) {
-        transformWallpaper_ = tr;
-    }
-
-    bool perScreenWallpaper() const {
-       return perScreenWallpaper_;
-    }
-
-    void setPerScreenWallpaper(bool tr) {
-        perScreenWallpaper_ = tr;
-    }
-
-    const QColor& desktopBgColor() const {
-        return desktopBgColor_;
-    }
-
-    void setDesktopBgColor(QColor desktopBgColor) {
-        desktopBgColor_ = desktopBgColor;
-    }
-
-    const QColor& desktopFgColor() const {
-        return desktopFgColor_;
-    }
-
-    void setDesktopFgColor(QColor desktopFgColor) {
-        desktopFgColor_ = desktopFgColor;
-    }
-
-    const QColor& desktopShadowColor() const {
-        return desktopShadowColor_;
-    }
-
-    void setDesktopShadowColor(QColor desktopShadowColor) {
-        desktopShadowColor_ = desktopShadowColor;
-    }
-
-    QFont desktopFont() const {
-        return desktopFont_;
-    }
-
-    void setDesktopFont(QFont font) {
-        desktopFont_ = font;
-    }
-
-    int desktopIconSize() const {
-        return desktopIconSize_;
-    }
-
-    void setDesktopIconSize(int desktopIconSize) {
-        desktopIconSize_ = desktopIconSize;
-    }
-
-    QStringList desktopShortcuts() const {
-        return desktopShortcuts_;
-    }
-
-    void setDesktopShortcuts(const QStringList& list) {
-        desktopShortcuts_ = list;
-    }
-
-    bool desktopShowHidden() const {
-        return desktopShowHidden_;
-    }
-
-    void setDesktopShowHidden(bool desktopShowHidden) {
-        desktopShowHidden_ = desktopShowHidden;
-    }
-
-    bool desktopHideItems(const QString& screenName = QString()) const {
-        if(screenName.isEmpty()) { // X11
-            return desktopHideItems_;
-        }
-        return desktopHideItemsOnScreens_.value(screenName, false); // Wayland
-    }
-
-    void setDesktopHideItems(bool hide, const QString& screenName = QString()) {
-        if(screenName.isEmpty()) { // X11
-            desktopHideItems_ = hide;
-        }
-        else { // Wayland
-            if(!screenNames_.contains(screenName)) {
-                screenNames_ << screenName;
-            }
-            desktopHideItemsOnScreens_.insert(screenName, hide);
-        }
-    }
-
-    Qt::SortOrder desktopSortOrder() const {
-        return desktopSortOrder_;
-    }
-
-    void setDesktopSortOrder(Qt::SortOrder desktopSortOrder) {
-        desktopSortOrder_ = desktopSortOrder;
-    }
-
-    Fm::FolderModel::ColumnId desktopSortColumn() const {
-        return desktopSortColumn_;
-    }
-
-    void setDesktopSortColumn(Fm::FolderModel::ColumnId desktopSortColumn) {
-        desktopSortColumn_ = desktopSortColumn;
-    }
-
-    bool desktopSortFolderFirst() const {
-        return desktopSortFolderFirst_;
-    }
-
-    void setDesktopSortFolderFirst(bool desktopFolderFirst) {
-        desktopSortFolderFirst_ = desktopFolderFirst;
-    }
-
-    bool desktopSortHiddenLast() const {
-        return desktopSortHiddenLast_;
-    }
-
-    void setDesktopSortHiddenLast(bool desktopHiddenLast) {
-        desktopSortHiddenLast_ = desktopHiddenLast;
-    }
-
-    bool desktopNoTooltip() const {
-        return desktopNoTooltip_;
-    }
-
-    void setDesktopNoTooltip(bool noTooltip) {
-        desktopNoTooltip_ = noTooltip;
     }
 
     bool alwaysShowTabs() const {
@@ -895,36 +695,12 @@ public:
         folderViewCellMargins_ = size;
     }
 
-    QSize desktopCellMargins() const {
-        return desktopCellMargins_;
-    }
-
-    void setDesktopCellMargins(QSize size) {
-        desktopCellMargins_ = size;
-    }
-
-    QMargins workAreaMargins() const {
-        return workAreaMargins_;
-    }
-
-    void setWorkAreaMargins(QMargins margins) {
-        workAreaMargins_ = margins;
-    }
-
     bool openWithDefaultFileManager() const {
         return openWithDefaultFileManager_;
     }
 
     void setOpenWithDefaultFileManager(bool open) {
         openWithDefaultFileManager_ = open;
-    }
-
-    bool allSticky() const {
-        return allSticky_;
-    }
-
-    void setAllSticky(bool sticky) {
-        allSticky_ = sticky;
     }
 
     bool showThumbnails() const {

@@ -4,5 +4,5 @@
   with `tools/i18n/en_catalog.py` (+ `fill_en.py`, `ts_merge_new.py`, `add_pt_entries.py`). The other 53 languages (52 with translations; `arn` has none yet) are machine translations applied by
   `tools/i18n/apply_translations.py`; see `docs/i18n-translations.md` (status, confidence per language) and `docs/fidelity/i18n-l7.md` (decisions, how to regenerate).
 * English is the default language; it is changed in Preferences > Idioma (Language) (`[UI] Language=` in settings.conf, or `EXPLORERQT_LANG` for tests and support).
-* Do not edit the `.ts` by hand: regenerate them with the tools, then `xmllint --noout` them.
+* Do not edit the `.ts` by hand: regenerate them with the tools, then `xmllint --noout` them. `tools/i18n/ts_drop_contexts.py` cuts the contexts of a class or `.ui` that left the source for good (all catalogues, byte for byte otherwise; it refuses a context the source still names).
 * `*.desktop.yaml` are the launcher's names/comments, unrelated to the interface language.
