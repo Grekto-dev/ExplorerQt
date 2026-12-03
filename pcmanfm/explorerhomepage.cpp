@@ -304,7 +304,7 @@ QString ExplorerHomePage::emptyTitle() const {
 QString ExplorerHomePage::emptyBody() const {
     if(!filter_.trimmed().isEmpty()) return tr("Nenhum item corresponde à sua pesquisa.");
     switch(pill_) {
-    case Pill::Recent: return recentsAreOff() ? tr("Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.")
+    case Pill::Recent: return recentsAreOff() ? tr("O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.")
                                               : tr("Os arquivos que você abrir aparecerão aqui para acesso rápido.");
     case Pill::Favorites: return tr("Selecione um arquivo e selecione Adicionar aos Favoritos para acessar aqui.");
     case Pill::Shared: return tr("Quando um arquivo for compartilhado com sua conta, você poderá acessar rapidamente aqui.");

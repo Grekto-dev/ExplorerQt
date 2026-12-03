@@ -219,11 +219,11 @@ private:
         layout->setSpacing(6);   // (the old 487 px page squeezed this to 1 px between the groups; wave 19 gives the rows their room back)
         const auto tighten = [](QVBoxLayout* groupLayout) { groupLayout->setSpacing(3); };
         auto* startup = new QHBoxLayout;
-        startup->addWidget(note(tr("Abrir Explorador de Arquivos para:")), 1);
+        startup->addWidget(note(tr("Abrir o gerenciador de arquivos em:")), 1);
         auto* startValue = new QComboBox;
-        startValue->setAccessibleName(tr("Abrir Explorador de Arquivos para"));
+        startValue->setAccessibleName(tr("Abrir o gerenciador de arquivos em"));
         startValue->addItem(tr("Pasta pessoal"));
-        unavailable(startValue, tr("As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo."));
+        unavailable(startValue, tr("As páginas Início e Este Computador não são opções de inicialização deste aplicativo."));
         startup->addWidget(startValue, 1);
         layout->addLayout(startup);
 
@@ -246,7 +246,7 @@ private:
         privacy->setSpacing(3);
         showRecent_ = option<QCheckBox>(privacy, tr("Mostrar arquivos usados recentemente"), QStringLiteral("showRecentFiles"));
         showFrequent_ = option<QCheckBox>(privacy, tr("Mostrar pastas usadas frequentemente"), QStringLiteral("showFrequentFolders"));
-        option<QCheckBox>(privacy, tr("Mostrar recomendações da conta"), {}, tr("OneDrive e recomendações da conta Microsoft não estão disponíveis."));
+        option<QCheckBox>(privacy, tr("Mostrar recomendações da conta"), {}, tr("Recomendações de nuvem e de conta online não estão disponíveis."));
         auto* history = new QHBoxLayout;
         history->addWidget(note(tr("Limpar arquivos e buscas recentes")), 1);
         clear_ = action(tr("Limpar"), QStringLiteral("clearAppHistory"));
@@ -379,7 +379,7 @@ private:
         delete restoreItem;
         auto* row = new QHBoxLayout;
         row->setSpacing(8);
-        classicMenu_ = option<QCheckBox>(row, tr("Usar menus de contexto clássicos\n(estilo Windows 10)"), QStringLiteral("classicContextMenu"));
+        classicMenu_ = option<QCheckBox>(row, tr("Usar menus de contexto clássicos\n(sem a barra de ações)"), QStringLiteral("classicContextMenu"));
         // "Personalizar…" (context-menu editor window) stacks above the restore button: the fixed page has no room for another row.
         auto* buttons = new QVBoxLayout;
         buttons->setSpacing(4);
@@ -391,7 +391,7 @@ private:
         buttons->addWidget(restore);
         row->addLayout(buttons);
         layout->addLayout(row);
-        classicMenu_->setToolTip(tr("Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas."));
+        classicMenu_->setToolTip(tr("Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas."));
         classicMenu_->setChecked(savedClassicMenu_);
     }
     void restoreContextMenuStyle() { if(classicMenu_) classicMenu_->setChecked(false); }
@@ -442,11 +442,11 @@ private:
         list->setSpacing(3);
         list->addWidget(new QLabel(tr("Arquivos e Pastas")));
         option<QCheckBox>(list, tr("Exibir atributos de criptografia e compactação NTFS"), {},
-                          tr("A opção depende da integração com NTFS do Windows."));
+                          tr("A opção depende de recursos do NTFS que este aplicativo não integra."));
         option<QCheckBox>(list, tr("Mostrar notificações do provedor de sincronização"), {},
-                          tr("OneDrive e outros provedores de nuvem do Windows não estão integrados."));
+                          tr("Provedores de armazenamento em nuvem não estão integrados."));
         option<QCheckBox>(list, tr("Ocultar arquivos protegidos do sistema operacional"), {},
-                          tr("A proteção de arquivos do sistema Windows não é configurada aqui."));
+                          tr("A proteção de arquivos do sistema não é configurada aqui."));
         auto* hiddenGroup = new QWidget;
         auto* hiddenItems = new QVBoxLayout(hiddenGroup);
         hiddenItems->setContentsMargins(13, 0, 0, 0);
@@ -461,7 +461,7 @@ private:
         rememberViews_->setToolTip(tr("Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo."));
         option<QCheckBox>(list, tr("Restaurar janelas de pastas anteriores no logon"), {},
                           tr("O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências."));
-        option<QCheckBox>(list, tr("Mostrar bibliotecas do Windows"), {}, tr("As bibliotecas do Windows não estão disponíveis."));
+        option<QCheckBox>(list, tr("Mostrar bibliotecas"), {}, tr("As bibliotecas não estão disponíveis."));
         list->addStretch();
         scroll->setWidget(items);
         layout->addWidget(scroll);
@@ -482,16 +482,16 @@ private:
         auto* layout = pageLayout(page);
         auto* engine = group(layout, tr("Como pesquisar"));
         engine->addWidget(note(tr("A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.")));
-        option<QCheckBox>(engine, tr("Usar o índice do Windows Search"), QStringLiteral("windowsSearchIndexer"),
-            tr("O aplicativo não usa Windows Search nem o indexador do Windows."));
+        option<QCheckBox>(engine, tr("Usar o índice de pesquisa do sistema"), QStringLiteral("windowsSearchIndexer"),
+            tr("O aplicativo não usa um indexador de pesquisa do sistema."));
 
         auto* search = group(layout, tr("Ao localizar arquivos (sem índice)"));
         recursive_ = option<QCheckBox>(search, tr("Pesquisar também nas subpastas"), QStringLiteral("searchRecursive"));
         searchHidden_ = option<QCheckBox>(search, tr("Incluir arquivos e pastas ocultos"), QStringLiteral("searchHidden"));
         option<QCheckBox>(search, tr("Pesquisar dentro de arquivos compactados (ZIP, CAB…)"), {},
             tr("A busca não lê o interior de arquivos compactados."));
-        option<QCheckBox>(search, tr("Pesquisar com Cortana e OneDrive"), {},
-            tr("A busca não usa Cortana, OneDrive ou serviços de conta na nuvem."));
+        option<QCheckBox>(search, tr("Pesquisar com assistente virtual e nuvem"), {},
+            tr("A busca não usa assistentes virtuais nem serviços de conta na nuvem."));
         restoreButton(layout, QStringLiteral("restoreSearchDefaults"), [this] {
             const auto defaults = Options::defaults();
             recursive_->setChecked(defaults.recursive);

@@ -464,8 +464,8 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location line="+3"/>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>A native file manager for Linux with the Windows 11 File Explorer interface, built with Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>A native file manager for Linux with a modern interface, built with Qt Widgets.</translation>
     </message>
     <message>
         <location line="+15"/>
@@ -910,13 +910,13 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location line="+11"/>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Open File Explorer to:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Open the file manager at:</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Open File Explorer to</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Open the file manager at</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -925,8 +925,8 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location line="+1"/>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>The Windows Home and This PC pages are not startup options in this application.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>The Home and This PC pages are not startup options in this application.</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -995,8 +995,8 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location line="+0"/>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive and Microsoft account recommendations are not available.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Cloud and online account recommendations are not available.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -1027,9 +1027,9 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     <message>
         <location line="+52"/>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Use classic context menus
-(Windows 10 style)</translation>
+(without the action bar)</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -1050,8 +1050,8 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+6"/>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Opens the classic menu directly on right-click, instead of the Windows 11 menu. Applies to all open windows.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Opens the classic menu directly on right-click, instead of the menu with the action bar. Applies to all open windows.</translation>
     </message>
     <message>
         <location line="+14"/>
@@ -1085,8 +1085,8 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+1"/>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>The option depends on Windows NTFS integration.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>The option depends on NTFS features that this application does not integrate.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1095,8 +1095,8 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+1"/>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive and other Windows cloud providers are not integrated.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Cloud storage providers are not integrated.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1105,8 +1105,8 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+1"/>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows system file protection is not configured here.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>System file protection is not configured here.</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -1145,13 +1145,13 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+1"/>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Show Windows libraries</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Show libraries</translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows libraries are not available.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Libraries are not available.</translation>
     </message>
     <message>
         <location line="+19"/>
@@ -1165,13 +1165,13 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+1"/>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Use the Windows Search index</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Use the system search index</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>The application uses neither Windows Search nor the Windows indexer.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>The application does not use a system search indexer.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -1200,13 +1200,13 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+1"/>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Search with Cortana and OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Search with a virtual assistant and the cloud</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Search does not use Cortana, OneDrive or cloud account services.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Search does not use virtual assistants or cloud account services.</translation>
     </message>
     <message>
         <location line="+78"/>
@@ -3475,18 +3475,18 @@ Do you want to permanently delete it?</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Documents</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Spreadsheets</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Presentations</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -3566,8 +3566,8 @@ Do you want to permanently delete it?</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>File Explorer needs permission to show your recently used files here.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>The file manager needs permission to show your recently used files here.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -5888,8 +5888,8 @@ If you apply now, those changes will be lost.</translation>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
         <location filename="../explorerneterrors.cpp" line="+92"/>
-        <source>Explorador de Arquivos</source>
-        <translation>File Explorer</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>File Manager</translation>
     </message>
     <message>
         <location line="+44"/>
@@ -5898,8 +5898,8 @@ If you apply now, those changes will be lost.</translation>
     </message>
     <message>
         <location line="+7"/>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows can't find '%1'. Check the spelling and try again.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>The system can't find '%1'. Check the spelling and try again.</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -5931,8 +5931,8 @@ If you apply now, those changes will be lost.</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows can't access %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>The system can't access %1</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -6002,8 +6002,8 @@ If you apply now, those changes will be lost.</translation>
     </message>
     <message>
         <location line="+9"/>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows can't access '%1'.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>The system can't access '%1'.</translation>
     </message>
     <message>
         <location line="+149"/>
@@ -7333,8 +7333,8 @@ They might be useful if those folders are created again.</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Off (the safe default): the initial focus and the Enter key are on &quot;No&quot;. On: they are on &quot;Yes&quot;, as in Windows. Esc, the X and Alt+F4 always answer &quot;No&quot;.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Off (the safe default): the initial focus and the Enter key are on &quot;No&quot;. On: they are on &quot;Yes&quot;. Esc, the X and Alt+F4 always answer &quot;No&quot;.</translation>
     </message>
     <message>
         <location line="-160"/>
