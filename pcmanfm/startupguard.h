@@ -23,7 +23,10 @@ namespace StartupGuard {
 // of the still-running stat() of each silent path is appended to it, so that the caller can open the tab as soon as the answer comes
 // (answered()) instead of losing it, and keep the path in the saved session while it has not.
 struct LateAnswer;
-QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs, std::vector<LateAnswer>* late = nullptr);
+//
+// Depuração 4: when `found` is given it receives, per path (same order), 1 if the stat() answered within the budget AND found the path, else 0
+// (also for a path that stayed silent). TabPage uses it to pick the nearest ancestor that still exists after the shown folder was removed.
+QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs, std::vector<LateAnswer>* late = nullptr, std::vector<char>* found = nullptr);
 
 // Everything a worker touches; the workers keep a shared_ptr, so the caller may return (and the answer of a late worker be dropped).
 struct SharedState {

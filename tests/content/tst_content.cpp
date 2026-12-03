@@ -1429,8 +1429,11 @@ private Q_SLOTS:
         QSignalSpy viewTriggered(group, &QActionGroup::triggered);
         QSignalSpy xlToggled(xl, &QAction::toggled);
 
+        const auto above = Fm::FilePath::fromLocalPath(QFileInfo(removed.path()).absolutePath().toUtf8().constData());
         QVERIFY(removed.remove()); // Let libfm's directory monitor drive the real fallback.
-        QTRY_VERIFY(removedTab && removedTab->path() == home);
+        // Depuração 4: the tab goes to the nearest ancestor that exists (here the folder that held the fixture), like the Windows 11 Explorer; home is
+        // only the last resort (docs/fidelity/folder-removed.md), and "CloseOnUnmount" (set false above) is about unmounting, not about this.
+        QTRY_VERIFY(removedTab && removedTab->path() == above);
         QCOMPARE(w.window->currentPage(), active);
         // Wave 22: the fallback folder has no choice of its own: it starts in the last one (XL), not in the plain default
         QCOMPARE(removedTab->viewMode(), Mode::ThumbnailMode);

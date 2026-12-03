@@ -19,6 +19,7 @@
 
 
 #include "tabpage.h"
+#include "startupguard.h"
 #include "explorercontent.h"
 #include <QHeaderView>
 #include <QTreeView>
@@ -714,22 +715,58 @@ QString TabPage::formatStatusText() {
     return QString();
 }
 
-void TabPage::onFolderRemoved() {
-    // the folder we're showing is removed, destroy the widget
-    qDebug("folder removed");
-    Settings& settings = static_cast<Application*>(qApp)->settings();
-    // NOTE: call deleteLater() directly from this GObject signal handler
-    // does not work but I don't know why.
-    // Maybe it's the problem of glib mainloop integration?
-    // Call it when idle works, though.
-    if(settings.closeOnUnmount()) {
-        QTimer::singleShot(0, this, &TabPage::deleteLater);
+namespace {
+// Depuração 4: where a tab goes when the folder it shows is gone: the nearest ancestor that still exists (the parent, else the one above it, up to the
+// root), like the Windows 11 Explorer, never "close the tab". A NATIVE ancestor is checked with a stat() off the GUI thread and bounded (a dead network
+// mount above the folder must not freeze the window: a silent ancestor counts as missing); other schemes cannot be probed cheaply, the parent is used as is.
+// Nothing at all (no native ancestor answered): the home folder.
+Fm::FilePath nearestExistingAncestor(const Fm::FilePath& gone) {
+    Fm::FilePath candidate = gone ? gone.parent() : Fm::FilePath();
+    if(!gone || !gone.isNative()) {
+        return candidate ? candidate : Fm::FilePath::homeDir();
     }
-    else {
-        chdir(Fm::FilePath::homeDir());
+    constexpr int kChunk = 8;          // ancestors asked at once: the nearest one almost always answers, a deep tree needs a few rounds
+    constexpr int kBudgetMs = 400;
+    while(candidate) {
+        std::vector<Fm::FilePath> chunk;
+        QStringList names;
+        for(Fm::FilePath p = candidate; p && int(chunk.size()) < kChunk; p = p.parent()) {
+            chunk.push_back(p);
+            names << QString::fromUtf8(p.localPath().get());
+        }
+        std::vector<char> found;
+        StartupGuard::unresponsiveNativePaths(names, kBudgetMs, nullptr, &found);
+        for(size_t i = 0; i < chunk.size(); ++i) {
+            if(found[i]) {
+                return chunk[i];
+            }
+        }
+        candidate = chunk.back().parent();
+    }
+    return Fm::FilePath::homeDir();
+}
+}  // namespace
+
+void TabPage::onFolderRemoved() {
+    // The folder we're showing was removed from outside (another program, a terminal). The Windows 11 Explorer keeps the window and goes to the
+    // nearest ancestor that still exists; it never closes the tab (with one tab that was the whole window, and with it the application): the
+    // "close the tab" choice of Preferências is for the UNMOUNT of a removable medium (onFolderUnmount), not for this. Several tabs behave alike:
+    // each goes up on its own signal.
+    qDebug("folder removed");
+    if(!folder_) {
+        return;
+    }
+    const Fm::FilePath gone = folder_->path();
+    const quint64 generation = navGeneration_;
+    // NOTE: not inside this GObject signal handler (the folder is freed by the chdir); when idle works, like the old deleteLater() did.
+    QTimer::singleShot(0, this, [this, gone, generation] {
+        if(navGeneration_ != generation) {
+            return;   // the user already went somewhere else (or the tab left the folder some other way)
+        }
+        chdir(nearestExistingAncestor(gone));
         // chdir clears the temporary view choice and applies the destination's settings.
         Q_EMIT folderRemovalFallbackFinished();
-    }
+    });
 }
 
 void TabPage::onFolderUnmount() {

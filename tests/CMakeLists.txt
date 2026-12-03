@@ -46,6 +46,12 @@ target_compile_options(tst_viewpersist PRIVATE -fexceptions)
 target_link_libraries(tst_viewpersist PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-view-persist COMMAND tst_viewpersist)
 set_tests_properties(explorer-view-persist PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
+# Depuração 4: apagar por fora a pasta aberta não fecha a janela; a aba vai para o ancestral existente (docs/fidelity/folder-removed.md).
+add_executable(tst_folderremoved content/tst_folderremoved.cpp)
+target_compile_options(tst_folderremoved PRIVATE -fexceptions)
+target_link_libraries(tst_folderremoved PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME explorer-folder-removed COMMAND tst_folderremoved)
+set_tests_properties(explorer-folder-removed PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 # Wave 26: the width of the navigation pane and the columns of the details view persist (per folder + default, debounced atomic store).
 add_executable(tst_widthspersist content/tst_widthspersist.cpp)
 target_compile_options(tst_widthspersist PRIVATE -fexceptions)

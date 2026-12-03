@@ -822,6 +822,11 @@ int MainWindow::addTabWithPage(TabPage* page, ViewFrame* viewFrame, Fm::FilePath
     connect(page, &TabPage::folderUnmounted, this, &MainWindow::onFolderUnmounted);
     connect(page, &TabPage::folderRemovalFallbackFinished, this, [this, page] {
         viewModeChanged(page); // Only the active page updates the shared view actions.
+        // The tab moved to an ancestor by itself (the folder it showed was removed): the address bar, the title and the icon follow it.
+        if(page == currentPage()) {
+            updateUIForCurrentPage(false);
+        }
+        setTabIcon(page);
     });
     // Este Computador (explorercomputerpage.*): the page asks the window to navigate / refreshes the shared view menu
     connect(page, &TabPage::computerOpenRequested, this, [this, page](const Fm::FilePath& target, int how) {

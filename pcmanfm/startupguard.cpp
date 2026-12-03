@@ -47,7 +47,10 @@ bool LateAnswer::exists() const {
     return state->exists[size_t(index)] != 0;
 }
 
-QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs, std::vector<LateAnswer>* late) {
+QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs, std::vector<LateAnswer>* late, std::vector<char>* found) {
+    if(found) {
+        found->assign(size_t(paths.size()), 0);
+    }
     if(paths.isEmpty()) {
         return {};
     }
@@ -96,6 +99,9 @@ QStringList unresponsiveNativePaths(const QStringList& paths, int budgetMs, std:
         shared->changed.wait(&shared->mutex, deadline);
     }
     for(int i = 0; i < paths.size(); ++i) {
+        if(found && shared->done[size_t(i)] && shared->exists[size_t(i)]) {
+            (*found)[size_t(i)] = 1;
+        }
         if(!shared->done[size_t(i)]) {
             silent.push_back(paths[i]);
             if(late) {
