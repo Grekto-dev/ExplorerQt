@@ -3,7 +3,7 @@
 # Wave 39 / lot B (start-up of a single old core): the system time zone is read without walking /usr/share/zoneinfo (boot-zone) and the catalogues
 # are not all opened to find out whether one language is installed (boot-language). They use the test hooks (counters), so they are built only with
 # EXPLORER_TEST_HOOKS.
-foreach(_t IN ITEMS zone)
+foreach(_t IN ITEMS zone language)
     set(_src tst_boot_${_t}.cpp)
     if(_t STREQUAL "language")
         set(_src tst_boot_lang.cpp)

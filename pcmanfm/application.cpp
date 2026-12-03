@@ -464,9 +464,12 @@ void Application::init() {
 void Application::installLanguage(const QString& choice) {
     const QString appDir = QCoreApplication::applicationDirPath();
     QString locale = ExplorerLanguage::localeName(choice);
-    const QStringList installed = ExplorerLanguage::installedCodes(translationDirs(appDir));
-    if(choice != ExplorerLanguage::systemCode() && !installed.contains(locale) && !installed.contains(locale.section(QLatin1Char('_'), 0, 0))) {
-        locale = ExplorerLanguage::englishCode();   // a language that was saved but has no catalogue (any more): English, never a half-translated mix
+    // w39: only the catalogues named for the language in use are opened (installedCodes() opened all ~56 on every start); "system" asks for none.
+    if(choice != ExplorerLanguage::systemCode()) {
+        const QStringList dirs = translationDirs(appDir);
+        if(!ExplorerLanguage::hasCatalogue(dirs, locale) && !ExplorerLanguage::hasCatalogue(dirs, locale.section(QLatin1Char('_'), 0, 0))) {
+            locale = ExplorerLanguage::englishCode();   // a language that was saved but has no catalogue (any more): English, never a half-translated mix
+        }
     }
     if(choice != ExplorerLanguage::systemCode()) {
         QLocale::setDefault(QLocale(locale));   // dates, numbers and sorting follow the chosen language, not the desktop's

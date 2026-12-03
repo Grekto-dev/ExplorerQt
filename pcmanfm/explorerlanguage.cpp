@@ -9,6 +9,7 @@
 #include <QTranslator>
 #include <QtGlobal>
 #include <algorithm>
+#include <atomic>
 
 #include "application.h"
 #include "settings.h"
@@ -31,6 +32,33 @@ const char* fallbackName(const QString& code) {
         if(code == QLatin1String(row.code)) return row.name;
     }
     return nullptr;
+}
+
+#ifdef EXPLORER_TEST_HOOKS
+std::atomic<int> g_catalogueProbes{0};
+#endif
+
+// A catalogue without a single translation (a language nobody translated: lrelease writes an empty .qm) is not a language to offer: the app would show
+// English under its name. Loading is a cheap mmap, but it is one open + mmap + parse of the header per file.
+bool catalogueHasTranslations(const QString& path) {
+#ifdef EXPLORER_TEST_HOOKS
+    ++g_catalogueProbes;
+#endif
+    QTranslator probe;
+    return probe.load(path) && !probe.isEmpty();
+}
+
+// The files of one directory that look like a catalogue of the app, as (code, path), in the order installedCodes() has always met them. Names only:
+// nothing is opened here.
+struct Candidate { QString code; QString path; };
+QList<Candidate> candidatesIn(const QString& dir) {
+    QList<Candidate> list;
+    const QStringList files = QDir(dir).entryList(QStringList{QStringLiteral("pcmanfm-qt_*.qm")}, QDir::Files);
+    for(const QString& f : files) {
+        const QString code = f.mid(11, f.size() - 11 - 3);   // pcmanfm-qt_<code>.qm
+        if(!code.isEmpty()) list.push_back({code, QDir(dir).filePath(f)});
+    }
+    return list;
 }
 
 QString upperFirst(QString s) {
@@ -111,20 +139,31 @@ QStringList installedCodes(const QStringList& dirs) {
     QStringList codes;
     codes << englishCode();   // always offered: it is also what the app falls back to
     for(const QString& dir : dirs) {
-        const QStringList files = QDir(dir).entryList(QStringList{QStringLiteral("pcmanfm-qt_*.qm")}, QDir::Files);
-        for(const QString& f : files) {
-            const QString code = f.mid(11, f.size() - 11 - 3);   // pcmanfm-qt_<code>.qm
-            if(code.isEmpty() || codes.contains(code)) continue;
-            // A catalogue without a single translation (a language nobody translated: lrelease writes an empty .qm) is not a language to offer: the
-            // app would show English under its name. Loading is a cheap mmap.
-            QTranslator probe;
-            if(!probe.load(QDir(dir).filePath(f)) || probe.isEmpty()) continue;
-            codes << code;
+        for(const Candidate& c : candidatesIn(dir)) {
+            if(codes.contains(c.code)) continue;
+            if(!catalogueHasTranslations(c.path)) continue;
+            codes << c.code;
         }
     }
     std::sort(codes.begin(), codes.end());
     return codes;
 }
+
+bool hasCatalogue(const QStringList& dirs, const QString& code) {
+    // Exactly installedCodes(dirs).contains(code), but only the files NAMED for `code` are opened (start-up asks about two codes, not all 56).
+    if(code == englishCode()) return true;
+    if(code.isEmpty()) return false;
+    for(const QString& dir : dirs) {
+        for(const Candidate& c : candidatesIn(dir)) {
+            if(c.code == code && catalogueHasTranslations(c.path)) return true;
+        }
+    }
+    return false;
+}
+
+#ifdef EXPLORER_TEST_HOOKS
+int catalogueProbesForTests() { return g_catalogueProbes.load(); }
+#endif
 
 QString nativeName(const QString& code) {
     if(code == QLatin1String("pt")) return QStringLiteral("Portugu\u00eas (Portugal)");   // QLocale("pt") is Brazil's

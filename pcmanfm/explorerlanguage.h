@@ -45,6 +45,12 @@ struct Choice {
 };
 // The codes that have a pcmanfm-qt_<code>.qm WITH translations in dirs (an empty catalogue is skipped), plus "en", sorted by code.
 QStringList installedCodes(const QStringList& dirs);
+// installedCodes(dirs).contains(code) without opening every catalogue: lists the file NAMES of dirs and opens only the ones named for `code` (w39: the
+// start-up and `--file-dialog` only need to know whether the language in use is installed, and "en" needs no file at all).
+bool hasCatalogue(const QStringList& dirs, const QString& code);
+#ifdef EXPLORER_TEST_HOOKS
+int catalogueProbesForTests();   // catalogue files opened by installedCodes()/hasCatalogue() since the process began
+#endif
 // Native name of a code (QLocale, with the territory in parentheses for codes that have one; a table for those Qt lacks).
 QString nativeName(const QString& code);
 // English first, then the others by native name (collated); "system" is not in this list.
