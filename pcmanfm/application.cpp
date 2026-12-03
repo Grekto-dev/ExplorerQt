@@ -127,7 +127,6 @@ Application::Application(int& argc, char** argv):
     desktopWindows_(),
     preferencesDialog_(),
     editBookmarksialog_(),
-    volumeMonitor_(nullptr),
     userDirsWatcher_(nullptr),
     lxqtRunning_(false),
     openingLastTabs_(false) {
@@ -225,11 +224,6 @@ Application::Application(int& argc, char** argv):
 
 Application::~Application() {
     //desktop()->removeEventFilter(this);
-
-    if(volumeMonitor_) {
-        g_signal_handlers_disconnect_by_func(volumeMonitor_, gpointer(onVolumeAdded), this);
-        g_object_unref(volumeMonitor_);
-    }
 
     // if(enableDesktopManager_)
     //   removeNativeEventFilter(this);
@@ -1256,12 +1250,6 @@ void Application::onPropJobFinished() {
     }
 }
 
-DesktopWindow* Application::createDesktopWindow(int screenNum, const QString& screenName) {
-    Q_UNUSED(screenNum);
-    Q_UNUSED(screenName);
-    return nullptr;
-}
-
 void Application::applyIconThemeAtStartup() {
     // Appearance/IconTheme (EXPLORER_ICON_SET still wins). Windows is applied only from a cache that verifies (every file against its pinned
     // sha256); anything else deletes the cache, goes back to Fluent and says so. Nothing is ever downloaded here.
@@ -1357,21 +1345,6 @@ void Application::editBookmarks() {
         editBookmarksialog_ = new Fm::EditBookmarksDialog(Fm::Bookmarks::globalInstance());
     }
     editBookmarksialog_.data()->show();
-}
-
-void Application::initVolumeManager() {
-}
-
-bool Application::autoMountVolume(GVolume* volume, bool interactive) {
-    Q_UNUSED(volume);
-    Q_UNUSED(interactive);
-    return false;
-}
-
-// static
-void Application::onVolumeAdded(GVolumeMonitor* /*monitor*/, GVolume* volume, Application* pThis) {
-    Q_UNUSED(volume);
-    Q_UNUSED(pThis);
 }
 
 #if 0
