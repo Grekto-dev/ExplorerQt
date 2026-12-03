@@ -55,7 +55,7 @@ const QSet<QString>& kGaps() {
         // search:// is a one-shot walk of the folders (libfm's search job): the result folder has no monitor at all
         u"resultados de pesquisa|arquivo novo que casa (criado por fora)"_s,
         u"resultados de pesquisa|resultado apagado por fora"_s,
-        // 10 000 files created at once: libfm's Folder::onFileChangeEvents (GUI thread) and FileInfoJob::exec (worker) search a std::vector with
+        // 10 000 files created at once: libfm's Folder::onFileChangeEvents (GUI thread) searches std::vector<FilePath> with
         // FilePath::operator== (g_file_equal) for EVERY event: quadratic (needs a patch of libfm-qt: docs/fidelity/live-updates.md, LACUNA 1)
         u"rajada 10000|laço de eventos nao trava (maior travada < 500 ms)"_s,
     };
