@@ -1731,8 +1731,8 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <translation>Gunakan &quot;Ya&quot; sebagai tombol bawaan pada konfirmasi penghapusan</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Nonaktif (bawaan yang aman): fokus awal dan tombol Enter berada pada &quot;Tidak&quot;. Aktif: berada pada &quot;Ya&quot;, seperti di Windows. Esc, tombol X, dan Alt+F4 selalu menjawab &quot;Tidak&quot;.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Nonaktif (bawaan yang aman): fokus awal dan tombol Enter berada pada &quot;Tidak&quot;. Aktif: berada pada &quot;Ya&quot;. Esc, tombol X, dan Alt+F4 selalu menjawab &quot;Tidak&quot;.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1785,14 +1785,6 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
     <message>
         <source>Reiniciar agora</source>
         <translation>Mulai ulang sekarang</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Tema ikon bawaan selalu digunakan dan tidak dapat diubah di sini. Pilih antara ikon gaya Windows dan Fluent di Opsi Folder &gt; Umum.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Gaya Windows, digambar ulang (bawaan, mengikuti skema terang/gelap; Fluent untuk ikon yang belum digambar ulang)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3066,8 +3058,8 @@ Di terminal: %1   Tunggu hingga selesai: %2
         <translation>Versi %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Pengelola berkas asli untuk Linux dengan antarmuka File Explorer Windows 11, dibuat dengan Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Pengelola berkas asli untuk Linux dengan antarmuka modern, dibuat dengan Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3467,20 +3459,20 @@ Di terminal: %1   Tunggu hingga selesai: %2
         <translation>Pulihkan Bawaan</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Buka File Explorer ke:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Buka pengelola berkas ke:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Buka File Explorer ke</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Buka pengelola berkas ke</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Folder beranda</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Halaman Beranda Windows dan PC ini bukan opsi awal di aplikasi ini.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Halaman Beranda dan PC ini bukan opsi awal di aplikasi ini.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3535,8 +3527,8 @@ Di terminal: %1   Tunggu hingga selesai: %2
         <translation>Tampilkan rekomendasi berbasis akun</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Rekomendasi OneDrive dan akun Microsoft tidak tersedia.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Rekomendasi cloud dan akun online tidak tersedia.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3560,9 +3552,9 @@ Di terminal: %1   Tunggu hingga selesai: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Gunakan menu konteks klasik
-(gaya Windows 10)</translation>
+(tanpa bilah tindakan)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3579,8 +3571,8 @@ Urutkan ulang, tambahkan entri dan subentri dengan perintah Anda sendiri, ekspor
         <translation>Kustomisasi menu konteks</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Membuka menu klasik langsung saat klik kanan, bukan menu Windows 11. Berlaku untuk semua jendela yang terbuka.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Membuka menu klasik langsung saat klik kanan, bukan menu dengan bilah tindakan. Berlaku untuk semua jendela yang terbuka.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3607,24 +3599,24 @@ Urutkan ulang, tambahkan entri dan subentri dengan perintah Anda sendiri, ekspor
         <translation>Tampilkan berkas NTFS terenkripsi atau terkompresi dengan warna</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Opsi ini bergantung pada integrasi NTFS Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Opsi ini bergantung pada fitur NTFS yang tidak diintegrasikan aplikasi ini.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Tampilkan pemberitahuan penyedia sinkronisasi</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive dan penyedia cloud Windows lainnya tidak terintegrasi.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Penyedia penyimpanan cloud tidak terintegrasi.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Sembunyikan berkas sistem operasi yang dilindungi</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Perlindungan berkas sistem Windows tidak dikonfigurasi di sini.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Perlindungan berkas sistem tidak dikonfigurasi di sini.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3655,12 +3647,12 @@ Urutkan ulang, tambahkan entri dan subentri dengan perintah Anda sendiri, ekspor
         <translation>Aplikasi tidak mengendalikan proses masuk; membuka kembali tab-nya sendiri adalah opsi di Preferensi.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Tampilkan pustaka Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Tampilkan pustaka</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Pustaka Windows tidak tersedia.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Pustaka tidak tersedia.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3671,12 +3663,12 @@ Urutkan ulang, tambahkan entri dan subentri dengan perintah Anda sendiri, ekspor
         <translation>Kotak di bilah hanya memfilter menurut nama di folder saat ini. Gunakan Cari Berkas (Ctrl+F) untuk pencarian terpisah.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Gunakan indeks Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Gunakan indeks pencarian sistem</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Aplikasi tidak menggunakan Windows Search maupun pengindeks Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Aplikasi tidak menggunakan pengindeks pencarian sistem.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3699,12 +3691,12 @@ Urutkan ulang, tambahkan entri dan subentri dengan perintah Anda sendiri, ekspor
         <translation>Pencarian tidak membaca isi berkas terkompresi.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cari dengan Cortana dan OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Cari dengan asisten virtual dan cloud</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Pencarian tidak menggunakan Cortana, OneDrive, atau layanan akun cloud.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Pencarian tidak menggunakan asisten virtual atau layanan akun cloud.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4664,20 +4656,20 @@ Apakah Anda ingin menghapusnya secara permanen?</translation>
         <translation>Filter menurut jenis berkas</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Lembar Kerja</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Presentasi</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumen</translation>
     </message>
 </context>
 <context>
@@ -4719,8 +4711,8 @@ Apakah Anda ingin menghapusnya secara permanen?</translation>
         <translation>Tidak ada item yang cocok dengan pencarian Anda.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>File Explorer memerlukan izin untuk menampilkan berkas yang baru Anda gunakan di sini.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Pengelola berkas memerlukan izin untuk menampilkan berkas yang baru Anda gunakan di sini.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6555,12 +6547,12 @@ Jika Anda menerapkan sekarang, perubahan tersebut akan hilang.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>File Explorer</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Pengelola Berkas</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows tidak dapat menemukan '%1'. Periksa ejaannya lalu coba lagi.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Sistem tidak dapat menemukan '%1'. Periksa ejaannya lalu coba lagi.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6583,8 +6575,8 @@ Jika Anda menerapkan sekarang, perubahan tersebut akan hilang.</translation>
         <translation>Kesalahan Jaringan</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows tidak dapat mengakses %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Sistem tidak dapat mengakses %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6639,8 +6631,8 @@ Jika Anda menerapkan sekarang, perubahan tersebut akan hilang.</translation>
         <translation>%1 tidak dapat diakses.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows tidak dapat mengakses '%1'.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Sistem tidak dapat mengakses '%1'.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

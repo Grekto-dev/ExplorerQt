@@ -33,3 +33,9 @@ set_tests_properties(i18n-apply-tool PROPERTIES TIMEOUT 120 LABELS "w29-language
 add_test(NAME i18n-translations-complete COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_translations_complete.py
     $<TARGET_FILE:Qt6::lrelease> ${PROJECT_SOURCE_DIR}/docs/i18n-translations.md ${PROJECT_SOURCE_DIR}/pcmanfm/translations)
 set_tests_properties(i18n-translations-complete PROPERTIES TIMEOUT 300 LABELS "w29-language" SKIP_REGULAR_EXPRESSION "SKIPPED: docs/i18n-translations.md says status: partial")
+
+# Phase 8 / w41: the interface does not call the user's system "Windows" nor cite Microsoft products as part of it (docs/fidelity/brand-text.md).
+# Source (lupdate) + every catalogue; the few names that must stay are in an explicit, commented allow-list inside the test.
+add_test(NAME brand-text COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_brand_text.py
+    $<TARGET_FILE:Qt6::lupdate> ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/pcmanfm/translations)
+set_tests_properties(brand-text PROPERTIES TIMEOUT 300 LABELS "w41-brand")

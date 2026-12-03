@@ -51,9 +51,41 @@ REKEY = [
     ("QObject", "Editar no editor de &texto", "Editar no e&ditor de texto"),
     ("QObject", "Mostrar arquivos o&cultos", "Mostrar arq&uivos ocultos"),
     ("QObject", "Selecionar &tudo", "&Selecionar tudo"),
+    # w41 (brand-text): the interface no longer calls the user's system "Windows" nor cites Microsoft products (docs/fidelity/brand-text.md). The
+    # translations of the 53 languages are replaced afterwards by apply_translations.py (batch 8); en/en_GB by fill_en.py.
+    ("ExplorerAboutDialog", "Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.", "Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets."),
+    ("ExplorerFolderOptions", "Abrir Explorador de Arquivos para:", "Abrir o gerenciador de arquivos em:"),
+    ("ExplorerFolderOptions", "Abrir Explorador de Arquivos para", "Abrir o gerenciador de arquivos em"),
+    ("ExplorerFolderOptions", "As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.", "As páginas Início e Este Computador não são opções de inicialização deste aplicativo."),
+    ("ExplorerFolderOptions", "OneDrive e recomendações da conta Microsoft não estão disponíveis.", "Recomendações de nuvem e de conta online não estão disponíveis."),
+    ("ExplorerFolderOptions", "Usar menus de contexto clássicos\n(estilo Windows 10)", "Usar menus de contexto clássicos\n(sem a barra de ações)"),
+    ("ExplorerFolderOptions", "Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.", "Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas."),
+    ("ExplorerFolderOptions", "A opção depende da integração com NTFS do Windows.", "A opção depende de recursos do NTFS que este aplicativo não integra."),
+    ("ExplorerFolderOptions", "OneDrive e outros provedores de nuvem do Windows não estão integrados.", "Provedores de armazenamento em nuvem não estão integrados."),
+    ("ExplorerFolderOptions", "A proteção de arquivos do sistema Windows não é configurada aqui.", "A proteção de arquivos do sistema não é configurada aqui."),
+    ("ExplorerFolderOptions", "Mostrar bibliotecas do Windows", "Mostrar bibliotecas"),
+    ("ExplorerFolderOptions", "As bibliotecas do Windows não estão disponíveis.", "As bibliotecas não estão disponíveis."),
+    ("ExplorerFolderOptions", "Usar o índice do Windows Search", "Usar o índice de pesquisa do sistema"),
+    ("ExplorerFolderOptions", "O aplicativo não usa Windows Search nem o indexador do Windows.", "O aplicativo não usa um indexador de pesquisa do sistema."),
+    ("ExplorerFolderOptions", "Pesquisar com Cortana e OneDrive", "Pesquisar com assistente virtual e nuvem"),
+    ("ExplorerFolderOptions", "A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.", "A busca não usa assistentes virtuais nem serviços de conta na nuvem."),
+    ("PCManFM::ExplorerHomePage", "Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.", "O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui."),
+    ("PCManFM::ExplorerNetErrors", "Explorador de Arquivos", "Gerenciador de Arquivos"),
+    ("PCManFM::ExplorerNetErrors", "O Windows não pode localizar '%1'. Verifique a ortografia e tente novamente.", "O sistema não pode localizar '%1'. Verifique a ortografia e tente novamente."),
+    ("PCManFM::ExplorerNetErrors", "O Windows não pode acessar %1", "O sistema não pode acessar %1"),
+    ("PCManFM::ExplorerNetErrors", "O Windows não pode acessar '%1'.", "O sistema não pode acessar '%1'."),
+    ("PCManFM::PreferencesDialog", "Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em \"Não\". Ligado: ficam em \"Sim\", como no Windows. Esc, o X e Alt+F4 sempre respondem \"Não\".", "Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em \"Não\". Ligado: ficam em \"Sim\". Esc, o X e Alt+F4 sempre respondem \"Não\"."),
+    ("PCManFM::ExplorerHomeFilter", "Word", "Documentos"),
+    ("PCManFM::ExplorerHomeFilter", "Excel", "Planilhas"),
+    ("PCManFM::ExplorerHomeFilter", "PowerPoint", "Apresentações"),
 ]
 
 MSG = re.compile(r"[ \t]*<message[^>]*>.*?</message>\n", re.S)
+
+
+def lupdate_escape(text):
+    """The way lupdate writes a <source>: xml escapes, plus &apos; and &quot;."""
+    return escape(text).replace("'", "&apos;").replace('"', "&quot;")
 
 
 def context_span(text, name):
@@ -72,11 +104,13 @@ def rekey(text):
         if not span:
             continue
         block = text[span[0]:span[1]]
-        eo, en = "<source>%s</source>" % escape(old), "<source>%s</source>" % escape(new)
+        eos = {"<source>%s</source>" % escape(old), "<source>%s</source>" % lupdate_escape(old)}
+        en = "<source>%s</source>" % lupdate_escape(new)
         out, pos = [], 0
         for m in MSG.finditer(block):
             msg = m.group(0)
-            if eo in msg:
+            eo = next((e for e in eos if e in msg), None)
+            if eo:
                 if lang == "pt_BR":
                     msg = ""
                 else:

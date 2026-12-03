@@ -1732,8 +1732,8 @@ Sie könnten nützlich sein, wenn diese Ordner erneut erstellt werden.</translat
         <translation>„Ja“ als Standardschaltfläche bei Löschbestätigungen verwenden</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Aus (sicherer Standard): Der anfängliche Fokus und die Eingabetaste liegen auf „Nein“. Ein: Sie liegen auf „Ja“, wie in Windows. Esc, das X und Alt+F4 antworten immer mit „Nein“.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Aus (sicherer Standard): Der anfängliche Fokus und die Eingabetaste liegen auf „Nein“. Ein: Sie liegen auf „Ja“. Esc, das X und Alt+F4 antworten immer mit „Nein“.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1786,14 +1786,6 @@ Sie könnten nützlich sein, wenn diese Ordner erneut erstellt werden.</translat
     <message>
         <source>Reiniciar agora</source>
         <translation>Jetzt neu starten</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Das integrierte Symboldesign wird immer verwendet und kann hier nicht geändert werden. Wählen Sie unter Ordneroptionen &gt; Allgemein zwischen den Symbolen im Windows-Stil und den Fluent-Symbolen.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-Stil, neu gezeichnet (integriert, folgt dem hellen/dunklen Farbschema; Fluent für noch nicht neu gezeichnete Symbole)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3073,8 +3065,8 @@ Im Terminal: %1   Auf Beendigung warten: %2
         <translation>Version %1 (Commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Ein nativer Dateimanager für Linux mit der Oberfläche des Windows 11 Datei-Explorers, gebaut mit Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Ein nativer Dateimanager für Linux mit moderner Oberfläche, gebaut mit Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3474,20 +3466,20 @@ Im Terminal: %1   Auf Beendigung warten: %2
         <translation>Standardwerte wiederherstellen</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Datei-Explorer öffnen für:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Dateimanager öffnen in:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Datei-Explorer öffnen für</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Dateimanager öffnen in</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Persönlicher Ordner</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Die Seiten „Start“ und „Dieser PC“ von Windows sind in dieser Anwendung keine Startoptionen.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Die Seiten „Start“ und „Dieser PC“ sind in dieser Anwendung keine Startoptionen.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3542,8 +3534,8 @@ Im Terminal: %1   Auf Beendigung warten: %2
         <translation>Kontobasierte Empfehlungen anzeigen</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Empfehlungen für OneDrive und Microsoft-Konten sind nicht verfügbar.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Empfehlungen für die Cloud und Online-Konten sind nicht verfügbar.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3567,9 +3559,9 @@ Im Terminal: %1   Auf Beendigung warten: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Klassische Kontextmenüs verwenden
-(Windows-10-Stil)</translation>
+(ohne die Aktionsleiste)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3586,8 +3578,8 @@ Einträge und Untereinträge mit eigenen Befehlen neu anordnen und hinzufügen, 
         <translation>Kontextmenü anpassen</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Öffnet bei einem Rechtsklick direkt das klassische Menü statt des Windows-11-Menüs. Gilt für alle geöffneten Fenster.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Öffnet bei einem Rechtsklick direkt das klassische Menü statt des Menüs mit der Aktionsleiste. Gilt für alle geöffneten Fenster.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3614,24 +3606,24 @@ Einträge und Untereinträge mit eigenen Befehlen neu anordnen und hinzufügen, 
         <translation>Verschlüsselte oder komprimierte NTFS-Dateien in Farbe anzeigen</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Die Option hängt von der Windows-NTFS-Integration ab.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Die Option hängt von NTFS-Funktionen ab, die diese Anwendung nicht integriert.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Benachrichtigungen des Synchronisierungsanbieters anzeigen</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive und andere Windows-Cloudanbieter sind nicht integriert.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Cloud-Speicheranbieter sind nicht integriert.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Geschützte Systemdateien ausblenden</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Der Windows-Systemdateischutz ist hier nicht konfiguriert.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Der Schutz von Systemdateien ist hier nicht konfiguriert.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3662,12 +3654,12 @@ Einträge und Untereinträge mit eigenen Befehlen neu anordnen und hinzufügen, 
         <translation>Die Anwendung steuert die Anmeldung nicht; das Wiederöffnen der eigenen Tabs ist eine Option in den Einstellungen.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows-Bibliotheken anzeigen</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Bibliotheken anzeigen</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows-Bibliotheken sind nicht verfügbar.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Bibliotheken sind nicht verfügbar.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3678,12 +3670,12 @@ Einträge und Untereinträge mit eigenen Befehlen neu anordnen und hinzufügen, 
         <translation>Das Feld in der Leiste filtert nur nach Name im aktuellen Ordner. Verwenden Sie „Dateien suchen“ (Strg+F) für eine separate Suche.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Windows-Suchindex verwenden</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Suchindex des Systems verwenden</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Die Anwendung verwendet weder die Windows-Suche noch den Windows-Indexer.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Die Anwendung verwendet keinen Suchindexer des Systems.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3706,12 +3698,12 @@ Einträge und Untereinträge mit eigenen Befehlen neu anordnen und hinzufügen, 
         <translation>Die Suche liest nicht in komprimierten Dateien.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Mit Cortana und OneDrive suchen</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Mit virtuellem Assistenten und Cloud suchen</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Die Suche verwendet weder Cortana noch OneDrive noch Cloud-Kontodienste.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Die Suche verwendet weder virtuelle Assistenten noch Cloud-Kontodienste.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4671,20 +4663,20 @@ Möchten Sie sie dauerhaft löschen?</translation>
         <translation>Nach Dateityp filtern</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Tabellen</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Präsentationen</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumente</translation>
     </message>
 </context>
 <context>
@@ -4726,8 +4718,8 @@ Möchten Sie sie dauerhaft löschen?</translation>
         <translation>Keine Elemente entsprechen Ihrer Suche.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Der Datei-Explorer benötigt eine Berechtigung, um Ihre zuletzt verwendeten Dateien hier anzuzeigen.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Der Dateimanager benötigt eine Berechtigung, um Ihre zuletzt verwendeten Dateien hier anzuzeigen.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6562,12 +6554,12 @@ Wenn Sie jetzt übernehmen, gehen diese Änderungen verloren.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Datei-Explorer</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Dateimanager</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows kann „%1“ nicht finden. Überprüfen Sie die Schreibweise und versuchen Sie es erneut.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Das System kann „%1“ nicht finden. Überprüfen Sie die Schreibweise und versuchen Sie es erneut.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6590,8 +6582,8 @@ Wenn Sie jetzt übernehmen, gehen diese Änderungen verloren.</translation>
         <translation>Netzwerkfehler</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows kann nicht auf %1 zugreifen</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Das System kann nicht auf %1 zugreifen</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6646,8 +6638,8 @@ Wenn Sie jetzt übernehmen, gehen diese Änderungen verloren.</translation>
         <translation>Auf %1 kann nicht zugegriffen werden.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows kann nicht auf „%1“ zugreifen.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Das System kann nicht auf „%1“ zugreifen.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

@@ -1730,8 +1730,8 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
         <translation>Použít „Ano“ jako výchozí tlačítko v potvrzeních odstranění</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Vypnuto (bezpečná výchozí hodnota): počáteční fokus a klávesa Enter jsou na „Ne“. Zapnuto: jsou na „Ano“, jako ve Windows. Esc, X a Alt+F4 vždy odpovídají „Ne“.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Vypnuto (bezpečná výchozí hodnota): počáteční fokus a klávesa Enter jsou na „Ne“. Zapnuto: jsou na „Ano“. Esc, X a Alt+F4 vždy odpovídají „Ne“.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
     <message>
         <source>Reiniciar agora</source>
         <translation>Restartovat nyní</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Vždy se používá vestavěná sada ikon a nelze ji zde změnit. Mezi ikonami ve stylu Windows a ikonami Fluent vyberete v nabídce Možnosti složky &gt; Obecné.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Ve stylu Windows, překreslené (vestavěné, řídí se světlým/tmavým schématem; Fluent pro dosud nepřekreslené ikony)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3073,8 +3065,8 @@ V terminálu: %1   Počkat na dokončení: %2
         <translation>Verze %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Nativní správce souborů pro Linux s rozhraním Průzkumníka souborů Windows 11, vytvořený pomocí Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Nativní správce souborů pro Linux s moderním rozhraním, vytvořený pomocí Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3474,20 +3466,20 @@ V terminálu: %1   Počkat na dokončení: %2
         <translation>Obnovit výchozí</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Otevřít Průzkumníka souborů v umístění:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Otevřít správce souborů v umístění:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Otevřít Průzkumníka souborů v umístění</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Otevřít správce souborů v umístění</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Domovská složka</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Stránky Domů a Tento počítač ve Windows nejsou v této aplikaci možnostmi spuštění.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Stránky Domů a Tento počítač nejsou v této aplikaci možnostmi spuštění.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3542,8 +3534,8 @@ V terminálu: %1   Počkat na dokončení: %2
         <translation>Zobrazit doporučení založená na účtu</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Doporučení OneDrive a účtu Microsoft nejsou k dispozici.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Doporučení cloudu a online účtu nejsou k dispozici.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3567,9 +3559,9 @@ V terminálu: %1   Počkat na dokončení: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Používat klasické kontextové nabídky
-(styl Windows 10)</translation>
+(bez panelu akcí)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3586,8 +3578,8 @@ Změna pořadí, přidání položek a podpoložek s vlastními příkazy, expor
         <translation>Přizpůsobení kontextové nabídky</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Otevře klasickou nabídku přímo po kliknutí pravým tlačítkem místo nabídky Windows 11. Platí pro všechna otevřená okna.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Otevře klasickou nabídku přímo po kliknutí pravým tlačítkem místo nabídky s panelem akcí. Platí pro všechna otevřená okna.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3614,24 +3606,24 @@ Změna pořadí, přidání položek a podpoložek s vlastními příkazy, expor
         <translation>Zobrazit šifrované nebo komprimované soubory NTFS barevně</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Možnost závisí na integraci NTFS ve Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Možnost závisí na funkcích NTFS, které tato aplikace neintegruje.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Zobrazit oznámení poskytovatele synchronizace</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive a další cloudoví poskytovatelé Windows nejsou integrováni.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Poskytovatelé cloudového úložiště nejsou integrováni.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Skrýt chráněné soubory operačního systému</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Ochrana systémových souborů Windows se zde nenastavuje.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Ochrana systémových souborů se zde nenastavuje.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3662,12 +3654,12 @@ Změna pořadí, přidání položek a podpoložek s vlastními příkazy, expor
         <translation>Aplikace nemá kontrolu nad přihlášením; opětovné otevření vlastních karet je možnost v Předvolbách.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Zobrazit knihovny Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Zobrazit knihovny</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Knihovny Windows nejsou k dispozici.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Knihovny nejsou k dispozici.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3678,12 +3670,12 @@ Změna pořadí, přidání položek a podpoložek s vlastními příkazy, expor
         <translation>Pole v panelu filtruje podle názvu pouze v aktuální složce. Pro samostatné hledání použijte Najít soubory (Ctrl+F).</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Použít index Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Použít vyhledávací index systému</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Aplikace nepoužívá ani Windows Search, ani indexer Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Aplikace nepoužívá indexer vyhledávání systému.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3706,12 +3698,12 @@ Změna pořadí, přidání položek a podpoložek s vlastními příkazy, expor
         <translation>Hledání nečte uvnitř komprimovaných souborů.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Hledat pomocí Cortany a OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Hledat pomocí virtuálního asistenta a cloudu</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Hledání nepoužívá Cortanu, OneDrive ani služby cloudového účtu.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Hledání nepoužívá virtuální asistenty ani služby cloudového účtu.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4671,20 +4663,20 @@ Chcete ho trvale odstranit?</translation>
         <translation>Filtrovat podle typu souboru</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Tabulky</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Prezentace</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumenty</translation>
     </message>
 </context>
 <context>
@@ -4726,8 +4718,8 @@ Chcete ho trvale odstranit?</translation>
         <translation>Vašemu hledání neodpovídají žádné položky.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Průzkumník souborů potřebuje oprávnění k zobrazení nedávno použitých souborů.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Správce souborů potřebuje oprávnění k zobrazení nedávno použitých souborů.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6562,12 +6554,12 @@ Pokud použijete nyní, tyto změny se ztratí.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Průzkumník souborů</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Správce souborů</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows nemůže najít „%1“. Zkontrolujte pravopis a zkuste to znovu.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Systém nemůže najít „%1“. Zkontrolujte pravopis a zkuste to znovu.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6590,8 +6582,8 @@ Pokud použijete nyní, tyto změny se ztratí.</translation>
         <translation>Chyba sítě</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows nemá přístup k %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Systém nemá přístup k %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6646,8 +6638,8 @@ Pokud použijete nyní, tyto změny se ztratí.</translation>
         <translation>%1 není dostupné.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows nemá přístup k „%1“.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Systém nemá přístup k „%1“.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

@@ -1729,8 +1729,8 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <translation>&quot;Ja&quot; gebruiken als standaardknop in verwijderbevestigingen</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Uit (de veilige standaard): de beginfocus en de Enter-toets staan op &quot;Nee&quot;. Aan: ze staan op &quot;Ja&quot;, zoals in Windows. Esc, de X en Alt+F4 antwoorden altijd &quot;Nee&quot;.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Uit (de veilige standaard): de beginfocus en de Enter-toets staan op &quot;Nee&quot;. Aan: ze staan op &quot;Ja&quot;. Esc, de X en Alt+F4 antwoorden altijd &quot;Nee&quot;.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1783,14 +1783,6 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
     <message>
         <source>Reiniciar agora</source>
         <translation>Nu opnieuw starten</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Het ingebouwde pictogramthema wordt altijd gebruikt en kan hier niet worden gewijzigd. Kies tussen de pictogrammen in Windows-stijl en Fluent bij Mapopties &gt; Algemeen.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-stijl, opnieuw getekend (ingebouwd, volgt het lichte/donkere kleurenschema; Fluent voor nog niet opnieuw getekende pictogrammen)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3068,8 +3060,8 @@ In terminal: %1   Wachten tot het klaar is: %2
         <translation>Versie %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Een native bestandsbeheerder voor Linux met de interface van Windows 11 Verkenner, gebouwd met Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Een native bestandsbeheerder voor Linux met een moderne interface, gebouwd met Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3469,20 +3461,20 @@ In terminal: %1   Wachten tot het klaar is: %2
         <translation>Standaardwaarden herstellen</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Verkenner openen op:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Bestandsbeheerder openen op:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Verkenner openen op</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Bestandsbeheerder openen op</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Basismap</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>De pagina's Windows Start en Deze pc zijn in deze toepassing geen opstartopties.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>De pagina's Start en Deze pc zijn in deze toepassing geen opstartopties.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3537,8 +3529,8 @@ In terminal: %1   Wachten tot het klaar is: %2
         <translation>Op accounts gebaseerde aanbevelingen weergeven</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Aanbevelingen van OneDrive en het Microsoft-account zijn niet beschikbaar.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Aanbevelingen van de cloud en het online account zijn niet beschikbaar.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3562,9 +3554,9 @@ In terminal: %1   Wachten tot het klaar is: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Klassieke contextmenu's gebruiken
-(Windows 10-stijl)</translation>
+(zonder de actiebalk)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3581,8 +3573,8 @@ Items opnieuw ordenen, items en subitems met eigen opdrachten toevoegen, exporte
         <translation>Contextmenu aanpassen</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Opent bij rechtsklikken direct het klassieke menu in plaats van het Windows 11-menu. Geldt voor alle geopende vensters.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Opent bij rechtsklikken direct het klassieke menu in plaats van het menu met de actiebalk. Geldt voor alle geopende vensters.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3609,24 +3601,24 @@ Items opnieuw ordenen, items en subitems met eigen opdrachten toevoegen, exporte
         <translation>Versleutelde of gecomprimeerde NTFS-bestanden in kleur weergeven</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Deze optie is afhankelijk van de NTFS-integratie van Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Deze optie is afhankelijk van NTFS-functies die deze toepassing niet integreert.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Meldingen van synchronisatieproviders weergeven</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive en andere cloudproviders van Windows zijn niet geïntegreerd.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Cloudopslagproviders zijn niet geïntegreerd.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Beveiligde besturingssysteembestanden verbergen</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>De beveiliging van Windows-systeembestanden wordt hier niet geconfigureerd.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>De beveiliging van systeembestanden wordt hier niet geconfigureerd.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3657,12 +3649,12 @@ Items opnieuw ordenen, items en subitems met eigen opdrachten toevoegen, exporte
         <translation>De toepassing beheert het aanmelden niet; het opnieuw openen van de eigen tabbladen is een optie in Voorkeuren.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows-bibliotheken weergeven</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Bibliotheken weergeven</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows-bibliotheken zijn niet beschikbaar.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Bibliotheken zijn niet beschikbaar.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3673,12 +3665,12 @@ Items opnieuw ordenen, items en subitems met eigen opdrachten toevoegen, exporte
         <translation>Het vak in de balk filtert alleen op naam in de huidige map. Gebruik Bestanden zoeken (Ctrl+F) voor een afzonderlijke zoekopdracht.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>De Windows Search-index gebruiken</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>De zoekindex van het systeem gebruiken</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>De toepassing gebruikt noch Windows Search noch de Windows-indexeerder.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>De toepassing gebruikt geen zoekindexeerder van het systeem.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3701,12 +3693,12 @@ Items opnieuw ordenen, items en subitems met eigen opdrachten toevoegen, exporte
         <translation>Zoeken leest niet in gecomprimeerde bestanden.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Zoeken met Cortana en OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Zoeken met een virtuele assistent en de cloud</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Zoeken gebruikt Cortana, OneDrive noch cloudaccountservices.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Zoeken gebruikt geen virtuele assistenten of cloudaccountservices.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4666,20 +4658,20 @@ Wilt u het bestand definitief verwijderen?</translation>
         <translation>Filteren op bestandstype</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Spreadsheets</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Presentaties</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Documenten</translation>
     </message>
 </context>
 <context>
@@ -4721,8 +4713,8 @@ Wilt u het bestand definitief verwijderen?</translation>
         <translation>Er zijn geen items die overeenkomen met uw zoekopdracht.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Verkenner heeft toestemming nodig om uw recent gebruikte bestanden hier weer te geven.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>De bestandsbeheerder heeft toestemming nodig om uw recent gebruikte bestanden hier weer te geven.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6557,12 +6549,12 @@ Als u nu toepast, gaan die wijzigingen verloren.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Verkenner</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Bestandsbeheerder</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows kan '%1' niet vinden. Controleer de spelling en probeer het opnieuw.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Het systeem kan '%1' niet vinden. Controleer de spelling en probeer het opnieuw.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6585,8 +6577,8 @@ Als u nu toepast, gaan die wijzigingen verloren.</translation>
         <translation>Netwerkfout</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows heeft geen toegang tot %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Het systeem heeft geen toegang tot %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6641,8 +6633,8 @@ Als u nu toepast, gaan die wijzigingen verloren.</translation>
         <translation>%1 is niet toegankelijk.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows heeft geen toegang tot '%1'.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Het systeem heeft geen toegang tot '%1'.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

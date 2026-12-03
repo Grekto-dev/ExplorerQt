@@ -1731,8 +1731,8 @@ Potrebbero essere utili se le cartelle vengono ricreate.</translation>
         <translation>Usa “Sì” come pulsante predefinito nelle conferme di eliminazione</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Disattivato (impostazione sicura): lo stato attivo iniziale e il tasto Invio sono su “No”. Attivato: sono su “Sì”, come in Windows. Esc, la X e Alt+F4 rispondono sempre “No”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Disattivato (impostazione sicura): lo stato attivo iniziale e il tasto Invio sono su “No”. Attivato: sono su “Sì”. Esc, la X e Alt+F4 rispondono sempre “No”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1785,14 +1785,6 @@ Potrebbero essere utili se le cartelle vengono ricreate.</translation>
     <message>
         <source>Reiniciar agora</source>
         <translation>Riavvia ora</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Viene sempre usato il tema di icone integrato e non può essere modificato qui. Scegli tra le icone in stile Windows e Fluent in Opzioni cartella &gt; Generale.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Stile Windows, ridisegnato (integrato, segue lo schema chiaro/scuro; Fluent per le icone non ancora ridisegnate)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3068,8 +3060,8 @@ Nel terminale: %1   Attendi la fine: %2
         <translation>Versione %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Un file manager nativo per Linux con l'interfaccia di Esplora file di Windows 11, realizzato con Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Un file manager nativo per Linux con un'interfaccia moderna, realizzato con Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3469,20 +3461,20 @@ Nel terminale: %1   Attendi la fine: %2
         <translation>Ripristina predefiniti</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Apri Esplora file in:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Apri il file manager in:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Apri Esplora file in</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Apri il file manager in</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Cartella Home</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Le pagine Home e Questo PC di Windows non sono opzioni di avvio in questa applicazione.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Le pagine Home e Questo PC non sono opzioni di avvio in questa applicazione.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3537,8 +3529,8 @@ Nel terminale: %1   Attendi la fine: %2
         <translation>Mostra suggerimenti basati sull'account</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>I suggerimenti di OneDrive e dell'account Microsoft non sono disponibili.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>I suggerimenti del cloud e dell'account online non sono disponibili.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3562,9 +3554,9 @@ Nel terminale: %1   Attendi la fine: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Usa i menu di scelta rapida classici
-(stile Windows 10)</translation>
+(senza la barra delle azioni)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3581,8 +3573,8 @@ Riordina, aggiungi voci e sottovoci con i tuoi comandi, esporta e importa.</tran
         <translation>Personalizza menu di scelta rapida</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Apre direttamente il menu classico con il clic destro, invece del menu di Windows 11. Si applica a tutte le finestre aperte.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Apre direttamente il menu classico con il clic destro, invece del menu con la barra delle azioni. Si applica a tutte le finestre aperte.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3609,24 +3601,24 @@ Riordina, aggiungi voci e sottovoci con i tuoi comandi, esporta e importa.</tran
         <translation>Mostra i file NTFS crittografati o compressi a colori</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>L'opzione dipende dall'integrazione NTFS di Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>L'opzione dipende da funzioni NTFS che questa applicazione non integra.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Mostra notifiche del provider di sincronizzazione</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive e gli altri provider cloud di Windows non sono integrati.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>I provider di archiviazione cloud non sono integrati.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Nascondi i file protetti di sistema operativo</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>La protezione dei file di sistema di Windows non è configurata qui.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>La protezione dei file di sistema non è configurata qui.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3657,12 +3649,12 @@ Riordina, aggiungi voci e sottovoci con i tuoi comandi, esporta e importa.</tran
         <translation>L'applicazione non controlla l'accesso; riaprire le proprie schede è un'opzione nelle Preferenze.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Mostra raccolte di Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Mostra raccolte</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Le raccolte di Windows non sono disponibili.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Le raccolte non sono disponibili.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3673,12 +3665,12 @@ Riordina, aggiungi voci e sottovoci con i tuoi comandi, esporta e importa.</tran
         <translation>La casella nella barra filtra per nome solo nella cartella corrente. Usa Trova file (Ctrl+F) per una ricerca separata.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Usa l'indice di Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Usa l'indice di ricerca del sistema</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>L'applicazione non usa né Windows Search né l'indicizzatore di Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>L'applicazione non usa un indicizzatore di ricerca del sistema.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3701,12 +3693,12 @@ Riordina, aggiungi voci e sottovoci con i tuoi comandi, esporta e importa.</tran
         <translation>La ricerca non legge all'interno dei file compressi.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cerca con Cortana e OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Cerca con un assistente virtuale e il cloud</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>La ricerca non usa Cortana, OneDrive né i servizi degli account cloud.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>La ricerca non usa assistenti virtuali né servizi di account cloud.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4666,20 +4658,20 @@ Vuoi eliminarlo definitivamente?</translation>
         <translation>Filtra per tipo di file</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Fogli di calcolo</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Presentazioni</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Documenti</translation>
     </message>
 </context>
 <context>
@@ -4721,8 +4713,8 @@ Vuoi eliminarlo definitivamente?</translation>
         <translation>Nessun elemento corrisponde alla ricerca.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Esplora file ha bisogno dell'autorizzazione per mostrare qui i file usati di recente.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Il file manager ha bisogno dell'autorizzazione per mostrare qui i file usati di recente.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6557,12 +6549,12 @@ Se applichi ora, quelle modifiche andranno perse.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Esplora file</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>File manager</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows non trova “%1”. Controlla l'ortografia e riprova.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Il sistema non trova “%1”. Controlla l'ortografia e riprova.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6585,8 +6577,8 @@ Se applichi ora, quelle modifiche andranno perse.</translation>
         <translation>Errore di rete</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows non riesce ad accedere a %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Il sistema non riesce ad accedere a %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6641,8 +6633,8 @@ Se applichi ora, quelle modifiche andranno perse.</translation>
         <translation>%1 non è accessibile.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows non riesce ad accedere a “%1”.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Il sistema non riesce ad accedere a “%1”.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

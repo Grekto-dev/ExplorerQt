@@ -1726,8 +1726,8 @@ They might be useful if those folders are created again.</source>
         <translation>在删除确认中将“是”用作默认按钮</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>关闭（安全的默认设置）：初始焦点和 Enter 键位于“否”。开启：位于“是”，与 Windows 中相同。Esc、X 和 Alt+F4 始终回答“否”。</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>关闭（安全的默认设置）：初始焦点和 Enter 键位于“否”。开启：位于“是”。Esc、X 和 Alt+F4 始终回答“否”。</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1780,14 +1780,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>立即重启</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>始终使用内置图标主题，无法在此处更改。请在“文件夹选项”&gt;“常规”中选择 Windows 样式图标或 Fluent 图标。</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows 样式，已重绘（内置，跟随浅色/深色方案；尚未重绘的图标使用 Fluent）</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3060,8 +3052,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>版本 %1（提交 %2）</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>适用于 Linux 的原生文件管理器，采用 Windows 11 文件资源管理器界面，使用 Qt Widgets 构建。</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>适用于 Linux 的原生文件管理器，采用现代界面，使用 Qt Widgets 构建。</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3461,20 +3453,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>还原为默认值</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>打开文件资源管理器时显示：</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>打开文件管理器时显示：</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>打开文件资源管理器时显示</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>打开文件管理器时显示</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>主文件夹</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>此应用程序中，Windows 的“主页”和“此电脑”页面不是启动选项。</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>此应用程序中，“主页”和“此电脑”页面不是启动选项。</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3529,8 +3521,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>显示基于帐户的推荐项</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive 和 Microsoft 帐户推荐项不可用。</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>云和在线帐户推荐项不可用。</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3554,9 +3546,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>使用经典右键菜单
-（Windows 10 样式）</translation>
+（无操作栏）</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3573,8 +3565,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>自定义右键菜单</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>右键单击时直接打开经典菜单，而不是 Windows 11 菜单。适用于所有已打开的窗口。</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>右键单击时直接打开经典菜单，而不是带操作栏的菜单。适用于所有已打开的窗口。</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3601,24 +3593,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>用颜色显示加密或压缩的 NTFS 文件</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>此选项依赖于 Windows NTFS 集成。</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>此选项依赖于此应用程序未集成的 NTFS 功能。</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>显示同步提供程序通知</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>未集成 OneDrive 和其他 Windows 云提供程序。</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>未集成云存储提供程序。</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>隐藏受保护的操作系统文件</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>此处未配置 Windows 系统文件保护。</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>此处未配置系统文件保护。</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3649,12 +3641,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>应用程序不控制登录；重新打开其自身的选项卡是“首选项”中的一个选项。</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>显示 Windows 库</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>显示库</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows 库不可用。</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>库不可用。</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3665,12 +3657,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>栏中的搜索框仅在当前文件夹中按名称筛选。如需单独搜索，请使用“查找文件”(Ctrl+F)。</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>使用 Windows 搜索索引</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>使用系统搜索索引</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>应用程序既不使用 Windows 搜索，也不使用 Windows 索引器。</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>应用程序不使用系统搜索索引器。</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3693,12 +3685,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>搜索不会读取压缩文件内部。</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>使用 Cortana 和 OneDrive 搜索</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>使用虚拟助手和云搜索</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>搜索不使用 Cortana、OneDrive 或云帐户服务。</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>搜索不使用虚拟助手或云帐户服务。</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4658,20 +4650,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>按文件类型筛选</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>电子表格</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>演示文稿</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>文档</translation>
     </message>
 </context>
 <context>
@@ -4713,8 +4705,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>没有与搜索条件匹配的项。</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>文件资源管理器需要获得权限，才能在此处显示您最近使用的文件。</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>文件管理器需要获得权限，才能在此处显示您最近使用的文件。</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6549,12 +6541,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>文件资源管理器</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>文件管理器</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows 找不到“%1”。请检查拼写，然后重试。</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>系统找不到“%1”。请检查拼写，然后重试。</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6577,8 +6569,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>网络错误</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows 无法访问 %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>系统无法访问 %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6633,8 +6625,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1 不可访问。</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows 无法访问“%1”。</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>系统无法访问“%1”。</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

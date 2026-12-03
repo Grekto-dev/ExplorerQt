@@ -1724,8 +1724,8 @@ They might be useful if those folders are created again.</source>
         <translation>මකා දැමීමේ තහවුරු කිරීම්වල පෙරනිමි බොත්තම ලෙස &quot;ඔව්&quot; භාවිතා කරන්න</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>අක්‍රිය (ආරක්ෂිත පෙරනිමිය): ආරම්භක අවධානය සහ Enter යතුර &quot;නැහැ&quot; මත ඇත. සක්‍රිය: ඒවා Windows හි මෙන් &quot;ඔව්&quot; මත ඇත. Esc, X සහ Alt+F4 සැමවිටම &quot;නැහැ&quot; ලෙස පිළිතුරු දෙයි.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>අක්‍රිය (ආරක්ෂිත පෙරනිමිය): ආරම්භක අවධානය සහ Enter යතුර &quot;නැහැ&quot; මත ඇත. සක්‍රිය: ඒවා &quot;ඔව්&quot; මත ඇත. Esc, X සහ Alt+F4 සැමවිටම &quot;නැහැ&quot; ලෙස පිළිතුරු දෙයි.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1778,14 +1778,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>දැන් නැවත ආරම්භ කරන්න</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>ඇතුළත් කළ නිරූපක තේමාව සැමවිටම භාවිතා වන අතර මෙහි වෙනස් කළ නොහැක. ෆෝල්ඩර විකල්ප &gt; පොදු හි Windows-ශෛලියේ සහ Fluent නිරූපක අතරින් තෝරන්න.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-ශෛලිය, යළි ඇඳ ඇත (ඇතුළත් කළ, ආලෝක/අඳුරු යෝජනා ක්‍රමය අනුගමනය කරයි; තවමත් යළි ඇඳ නැති නිරූපක සඳහා Fluent)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3053,8 +3045,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>අනුවාදය %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Windows 11 File Explorer අතුරුමුහුණත සහිත, Qt Widgets සමඟ ගොඩනගන ලද Linux සඳහා ස්වදේශීය ගොනු කළමනාකරුවෙකි.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>නවීන අතුරුමුහුණතක් සහිත, Qt Widgets සමඟ ගොඩනගන ලද Linux සඳහා ස්වදේශීය ගොනු කළමනාකරුවෙකි.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3454,20 +3446,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>පෙරනිමි යළි පිහිටුවන්න</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>File Explorer විවෘත කරන්න:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>ගොනු කළමනාකරු විවෘත කරන්න:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>File Explorer විවෘත කරන්න</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>ගොනු කළමනාකරු විවෘත කරන්න</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>නිවස ෆෝල්ඩරය</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windows මුල් පිටුව සහ මෙම පරිගණකය පිටු මෙම යෙදුමේ ආරම්භක විකල්ප නොවේ.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>මුල් පිටුව සහ මෙම පරිගණකය පිටු මෙම යෙදුමේ ආරම්භක විකල්ප නොවේ.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3522,8 +3514,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>ගිණුම් පදනම් කරගත් නිර්දේශ පෙන්වන්න</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive සහ Microsoft ගිණුම් නිර්දේශ ලබා ගත නොහැක.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>වලාකුළු සහ මාර්ගගත ගිණුම් නිර්දේශ ලබා ගත නොහැක.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3547,9 +3539,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>සම්භාව්‍ය සන්දර්භ මෙනු භාවිතා කරන්න
-(Windows 10 විලාසය)</translation>
+(ක්‍රියා තීරුව නොමැතිව)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3566,8 +3558,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>සන්දර්භ මෙනුව අභිරුචිකරණය</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>දකුණු ක්ලික් කිරීමේදී Windows 11 මෙනුව වෙනුවට සම්භාව්‍ය මෙනුව සෘජුවම විවෘත කරයි. විවෘත සියලු කවුළු සඳහා අදාළ වේ.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>දකුණු ක්ලික් කිරීමේදී ක්‍රියා තීරුව සහිත මෙනුව වෙනුවට සම්භාව්‍ය මෙනුව සෘජුවම විවෘත කරයි. විවෘත සියලු කවුළු සඳහා අදාළ වේ.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3594,24 +3586,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>සංකේතනය කළ හෝ සම්පීඩනය කළ NTFS ගොනු වර්ණයෙන් පෙන්වන්න</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>මෙම විකල්පය Windows NTFS ඒකාබද්ධතාව මත රඳා පවතී.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>මෙම විකල්පය මෙම යෙදුම ඒකාබද්ධ නොකරන NTFS විශේෂාංග මත රඳා පවතී.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>සමමුහුර්ත සපයන්නා දැනුම්දීම් පෙන්වන්න</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive සහ අනෙකුත් Windows වලාකුළු සපයන්නන් ඒකාබද්ධ කර නැත.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>වලාකුළු ගබඩා සපයන්නන් ඒකාබද්ධ කර නැත.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>ආරක්ෂිත මෙහෙයුම් පද්ධති ගොනු සඟවන්න</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows පද්ධති ගොනු ආරක්ෂාව මෙහි වින්‍යාස කර නැත.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>පද්ධති ගොනු ආරක්ෂාව මෙහි වින්‍යාස කර නැත.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3642,12 +3634,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>යෙදුම පිවිසීම පාලනය නොකරයි; තමන්ගේම ටැබ නැවත විවෘත කිරීම මනාපයන්හි විකල්පයකි.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Windows පුස්තකාල පෙන්වන්න</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>පුස්තකාල පෙන්වන්න</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows පුස්තකාල ලබා ගත නොහැක.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>පුස්තකාල ලබා ගත නොහැක.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3658,12 +3650,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>තීරුවේ ඇති කොටුව වත්මන් ෆෝල්ඩරයේ නම අනුව පමණක් පෙරහන් කරයි. වෙනම සෙවීමක් සඳහා ගොනු සොයන්න (Ctrl+F) භාවිතා කරන්න.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Windows Search දර්ශකය භාවිතා කරන්න</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>පද්ධතියේ සෙවුම් දර්ශකය භාවිතා කරන්න</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>යෙදුම Windows Search හෝ Windows දර්ශක සම්පාදකය භාවිතා නොකරයි.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>යෙදුම පද්ධතියේ සෙවුම් දර්ශක සම්පාදකයක් භාවිතා නොකරයි.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3686,12 +3678,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>සෙවීම සම්පීඩිත ගොනු තුළ නොකියවයි.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Cortana සහ OneDrive සමඟ සොයන්න</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>අථත්‍ය සහායකයා සහ වලාකුළ සමඟ සොයන්න</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>සෙවීම Cortana, OneDrive හෝ වලාකුළු ගිණුම් සේවා භාවිතා නොකරයි.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>සෙවීම අථත්‍ය සහායකයන් හෝ වලාකුළු ගිණුම් සේවා භාවිතා නොකරයි.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4651,20 +4643,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>ගොනු වර්ගය අනුව පෙරන්න</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>පැතුරුම්පත්</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>ඉදිරිපත් කිරීම්</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>ලේඛන</translation>
     </message>
 </context>
 <context>
@@ -4706,8 +4698,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>ඔබේ සෙවීමට ගැළපෙන අයිතම නැත.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>ඔබ මෑතදී භාවිතා කළ ගොනු මෙහි පෙන්වීමට File Explorer හට අවසරය අවශ්‍යයි.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>ඔබ මෑතදී භාවිතා කළ ගොනු මෙහි පෙන්වීමට ගොනු කළමනාකරුට අවසරය අවශ්‍යයි.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6542,12 +6534,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>File Explorer</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>ගොනු කළමනාකරු</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows හට '%1' සොයාගත නොහැක. අක්ෂර වින්‍යාසය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>පද්ධතියට '%1' සොයාගත නොහැක. අක්ෂර වින්‍යාසය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6570,8 +6562,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>ජාල දෝෂය</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows හට %1 වෙත ප්‍රවේශ විය නොහැක</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>පද්ධතියට %1 වෙත ප්‍රවේශ විය නොහැක</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6626,8 +6618,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1 ප්‍රවේශ විය නොහැක.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows හට '%1' වෙත ප්‍රවේශ විය නොහැක.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>පද්ධතියට '%1' වෙත ප්‍රවේශ විය නොහැක.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

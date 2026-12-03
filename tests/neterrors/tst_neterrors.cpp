@@ -274,13 +274,13 @@ private Q_SLOTS:
         in.code = G_IO_ERROR_NOT_FOUND;
         in.typedText = QStringLiteral("c:\\naoexiste");
         NE::BoxSpec b = NE::boxFor(in);   // M-D, "C:\naoexiste"
-        QCOMPARE(b.title, QStringLiteral("Explorador de Arquivos"));
-        QCOMPARE(b.text, QStringLiteral("O Windows não pode localizar 'c:\\naoexiste'. Verifique a ortografia e tente novamente."));
+        QCOMPARE(b.title, QStringLiteral("Gerenciador de Arquivos"));
+        QCOMPARE(b.text, QStringLiteral("O sistema não pode localizar 'c:\\naoexiste'. Verifique a ortografia e tente novamente."));
         QCOMPARE(b.buttons.size(), 1);
         QCOMPARE(b.buttons.first().text, QStringLiteral("OK"));
         QVERIFY(!b.inferred);
         in.typedText = QStringLiteral("a|b");
-        QCOMPARE(NE::boxFor(in).text, QStringLiteral("O Windows não pode localizar 'a|b'. Verifique a ortografia e tente novamente."));
+        QCOMPARE(NE::boxFor(in).text, QStringLiteral("O sistema não pode localizar 'a|b'. Verifique a ortografia e tente novamente."));
 
         in = NE::Input();   // w11-ref/1-pasta-sem-acesso
         in.code = G_IO_ERROR_PERMISSION_DENIED;
@@ -304,7 +304,7 @@ private Q_SLOTS:
         in.typedText = QStringLiteral("\\\\servidor-inexistente\\x");
         b = NE::boxFor(in);
         QCOMPARE(b.title, QStringLiteral("Erro de rede"));
-        QCOMPARE(b.text, QStringLiteral("O Windows não pode acessar \\\\servidor-inexistente\\x"));
+        QCOMPARE(b.text, QStringLiteral("O sistema não pode acessar \\\\servidor-inexistente\\x"));
         QCOMPARE(b.informative, QStringLiteral("Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar."));
         QCOMPARE(b.details, QStringList({QStringLiteral("Código de erro: 0x80070043"), QStringLiteral("O nome da rede não foi encontrado.")}));
         QCOMPARE(b.buttons.size(), 2);
@@ -359,15 +359,15 @@ private Q_SLOTS:
         in.code = G_IO_ERROR_NOT_FOUND;
         in.typedText = QStringLiteral("c:\\nothere");
         b = NE::boxFor(in);
-        QCOMPARE(b.title, QStringLiteral("File Explorer"));
-        QCOMPARE(b.text, QStringLiteral("Windows can't find 'c:\\nothere'. Check the spelling and try again."));
+        QCOMPARE(b.title, QStringLiteral("File Manager"));
+        QCOMPARE(b.text, QStringLiteral("The system can't find 'c:\\nothere'. Check the spelling and try again."));
         in = NE::Input();
         in.code = G_IO_ERROR_HOST_NOT_FOUND;
         in.scheme = QStringLiteral("smb");
         in.typedText = QStringLiteral("\\\\no-server\\x");
         b = NE::boxFor(in);
         QCOMPARE(b.title, QStringLiteral("Network Error"));
-        QCOMPARE(b.text, QStringLiteral("Windows can't access \\\\no-server\\x"));
+        QCOMPARE(b.text, QStringLiteral("The system can't access \\\\no-server\\x"));
         QCOMPARE(b.informative, QStringLiteral("Check the spelling of the name. Otherwise, there might be a problem with your network. To try to identify and resolve network problems, click Diagnose."));
         QCOMPARE(b.details, QStringList({QStringLiteral("Error code: 0x80070043"), QStringLiteral("The network name cannot be found.")}));
         QCOMPARE(b.buttons[0].text, QStringLiteral("Diagnose"));
@@ -529,8 +529,8 @@ private Q_SLOTS:
             QTest::keyClick(edit, Qt::Key_Return);
             QTRY_VERIFY_WITH_TIMEOUT(theBox() != nullptr, 15000);
             ExplorerMessageBox* box = theBox();
-            QCOMPARE(box->spec().title, QStringLiteral("Explorador de Arquivos"));
-            QCOMPARE(box->spec().text, QStringLiteral("O Windows não pode localizar '%1'. Verifique a ortografia e tente novamente.").arg(typed));   // the echo of what was typed
+            QCOMPARE(box->spec().title, QStringLiteral("Gerenciador de Arquivos"));
+            QCOMPARE(box->spec().text, QStringLiteral("O sistema não pode localizar '%1'. Verifique a ortografia e tente novamente.").arg(typed));   // the echo of what was typed
             QCOMPARE(buttonTexts(box), QStringList({QStringLiteral("OK")}));
             QCOMPARE(box->spec().severity, Spec::Severity::Critical);
             QTRY_VERIFY_WITH_TIMEOUT(win.page()->path() == win.root, 5000);
@@ -591,7 +591,7 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(theBox() != nullptr, 60000);
         const QString title = theBox()->spec().title;
         qInfo() << "remote navigation ended with the box" << title << theBox()->spec().text;
-        QVERIFY(title == QStringLiteral("Erro de rede") || title == QStringLiteral("Explorador de Arquivos") || title == QStringLiteral("Local não disponível"));
+        QVERIFY(title == QStringLiteral("Erro de rede") || title == QStringLiteral("Gerenciador de Arquivos") || title == QStringLiteral("Local não disponível"));
         QVERIFY(!theBox()->isModal());
         QTRY_VERIFY_WITH_TIMEOUT(win.page()->path() == win.root, 10000);
         QVERIFY(!win.page()->canBackward());

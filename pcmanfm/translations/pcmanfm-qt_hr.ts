@@ -1730,8 +1730,8 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <translation>Koristi „Da” kao zadani gumb u potvrdama brisanja</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Isključeno (sigurna zadana vrijednost): početni fokus i tipka Enter su na „Ne”. Uključeno: na „Da”, kao u sustavu Windows. Esc, X i Alt+F4 uvijek odgovaraju „Ne”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Isključeno (sigurna zadana vrijednost): početni fokus i tipka Enter su na „Ne”. Uključeno: na „Da”. Esc, X i Alt+F4 uvijek odgovaraju „Ne”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
     <message>
         <source>Reiniciar agora</source>
         <translation>Ponovno pokreni sada</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Uvijek se koristi ugrađena tema ikona i ovdje se ne može promijeniti. Odaberite između ikona u stilu sustava Windows i ikona Fluent u izborniku Mogućnosti mape &gt; Općenito.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>U stilu sustava Windows, ponovno iscrtane (ugrađeno, prati svijetlu/tamnu shemu; Fluent za ikone koje još nisu ponovno iscrtane)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3073,8 +3065,8 @@ U terminalu: %1   Čekaj završetak: %2
         <translation>Inačica %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Izvorni upravitelj datoteka za Linux sa sučeljem File Explorera iz sustava Windows 11, izrađen pomoću Qt Widgetsa.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Izvorni upravitelj datoteka za Linux s modernim sučeljem, izrađen pomoću Qt Widgetsa.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3474,20 +3466,20 @@ U terminalu: %1   Čekaj završetak: %2
         <translation>Vrati zadano</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Otvori File Explorer u:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Otvori upravitelj datoteka u:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Otvori File Explorer u</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Otvori upravitelj datoteka u</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Osobna mapa</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Stranice Windows „Početna” i „Ovo računalo” nisu mogućnosti pokretanja u ovoj aplikaciji.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Stranice „Početna” i „Ovo računalo” nisu mogućnosti pokretanja u ovoj aplikaciji.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3542,8 +3534,8 @@ U terminalu: %1   Čekaj završetak: %2
         <translation>Prikaži preporuke temeljene na računu</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Preporuke za OneDrive i Microsoftov račun nisu dostupne.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Preporuke za oblak i mrežni račun nisu dostupne.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3567,9 +3559,9 @@ U terminalu: %1   Čekaj završetak: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Koristi klasične kontekstne izbornike
-(stil sustava Windows 10)</translation>
+(bez trake s radnjama)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3586,8 +3578,8 @@ Promijenite redoslijed, dodajte unose i podunose s vlastitim naredbama, izvezite
         <translation>Prilagodi kontekstni izbornik</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Desnim klikom izravno otvara klasični izbornik umjesto izbornika sustava Windows 11. Vrijedi za sve otvorene prozore.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Desnim klikom izravno otvara klasični izbornik umjesto izbornika s trakom s radnjama. Vrijedi za sve otvorene prozore.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3614,24 +3606,24 @@ Promijenite redoslijed, dodajte unose i podunose s vlastitim naredbama, izvezite
         <translation>Prikaži šifrirane ili sažete NTFS datoteke u boji</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Mogućnost ovisi o integraciji s Windows NTFS-om.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Mogućnost ovisi o značajkama NTFS-a koje ova aplikacija ne integrira.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Prikaži obavijesti pružatelja sinkronizacije</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive i drugi Windows pružatelji oblaka nisu integrirani.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Pružatelji pohrane u oblaku nisu integrirani.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Sakrij zaštićene datoteke operacijskog sustava</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Zaštita sistemskih datoteka sustava Windows ovdje nije konfigurirana.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Zaštita sistemskih datoteka ovdje nije konfigurirana.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3662,12 +3654,12 @@ Promijenite redoslijed, dodajte unose i podunose s vlastitim naredbama, izvezite
         <translation>Aplikacija ne upravlja prijavom; ponovno otvaranje vlastitih kartica mogućnost je u Postavkama.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Prikaži Windows biblioteke</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Prikaži biblioteke</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows biblioteke nisu dostupne.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Biblioteke nisu dostupne.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3678,12 +3670,12 @@ Promijenite redoslijed, dodajte unose i podunose s vlastitim naredbama, izvezite
         <translation>Okvir na traci filtrira samo po nazivu u trenutačnoj mapi. Za zasebno pretraživanje koristite „Pronađi datoteke” (Ctrl+F).</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Koristi indeks Windows Searcha</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Koristi indeks pretraživanja sustava</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Aplikacija ne koristi ni Windows Search ni Windows indekser.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Aplikacija ne koristi indekser pretraživanja sustava.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3706,12 +3698,12 @@ Promijenite redoslijed, dodajte unose i podunose s vlastitim naredbama, izvezite
         <translation>Pretraživanje ne čita unutar sažetih datoteka.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Pretraži pomoću Cortane i OneDrivea</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Pretraži pomoću virtualnog asistenta i oblaka</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Pretraživanje ne koristi Cortanu, OneDrive ni usluge računa u oblaku.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Pretraživanje ne koristi virtualne asistente ni usluge računa u oblaku.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4671,20 +4663,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>Filtriraj prema vrsti datoteke</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Proračunske tablice</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Prezentacije</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumenti</translation>
     </message>
 </context>
 <context>
@@ -4726,8 +4718,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>Nijedna stavka ne odgovara vašem pretraživanju.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>File Exploreru je potrebno dopuštenje za prikaz vaših nedavno korištenih datoteka ovdje.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Upravitelju datoteka potrebno je dopuštenje za prikaz vaših nedavno korištenih datoteka ovdje.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6562,12 +6554,12 @@ Ako sada primijenite, te će se promjene izgubiti.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>File Explorer</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Upravitelj datoteka</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows ne može pronaći „%1”. Provjerite pravopis i pokušajte ponovo.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Sustav ne može pronaći „%1”. Provjerite pravopis i pokušajte ponovo.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6590,8 +6582,8 @@ Ako sada primijenite, te će se promjene izgubiti.</translation>
         <translation>Mrežna pogreška</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows ne može pristupiti %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Sustav ne može pristupiti %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6646,8 +6638,8 @@ Ako sada primijenite, te će se promjene izgubiti.</translation>
         <translation>%1 nije dostupan.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows ne može pristupiti „%1”.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Sustav ne može pristupiti „%1”.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

@@ -1685,8 +1685,8 @@ They might be useful if those folders are created again.</source>
         <translation>Usar “Yes” quam li standard buton in confirmationes de deletion</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Desactivat (li secur standard): li inicial focus e li clave Enter es sur “No”. Activat: les es sur “Yes”, quam in Windows. Esc, li X e Alt+F4 sempre responde “No”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Desactivat (li secur standard): li inicial focus e li clave Enter es sur “No”. Activat: les es sur “Yes”. Esc, li X e Alt+F4 sempre responde “No”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -2945,8 +2945,8 @@ In terminal: %1   Atender li fine: %2
         <translation>Icon de ExplorerQt</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Un nativ gestor de files por Linux con li interfacie del File Explorer de Windows 11, construit con Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Un nativ gestor de files por Linux con un interfacie moderne, construit con Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3282,20 +3282,20 @@ In terminal: %1   Atender li fine: %2
         <translation>Restituer standards</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Aperter File Explorer in:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Aperter li gestor de files in:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Aperter File Explorer in</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Aperter li gestor de files in</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Folder hemal</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Li págines Hem e Ti ordinator de Windows ne es optiones de comenciada in ti application.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Li págines Hem e Ti ordinator ne es optiones de comenciada in ti application.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3350,8 +3350,8 @@ In terminal: %1   Atender li fine: %2
         <translation>Monstrar recomandationes basat sur conto</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Li recomandationes de OneDrive e del conto Microsoft ne es disponibil.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Li recomandationes del nuvul e del conto in linea ne es disponibil.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3375,9 +3375,9 @@ In terminal: %1   Atender li fine: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Usar classic menús contextual
-(stil Windows 10)</translation>
+(sin li barre de actiones)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3394,8 +3394,8 @@ Riordinar, adjunter entrates e sub-entrates con vor propri comandes, exportar e 
         <translation>Personalisar li menú contextual</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Aperte directmen li classic menú per clic dextre, vice li menú de Windows 11. Valid por omni aperte fenestres.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Aperte directmen li classic menú per clic dextre, vice li menú con li barre de actiones. Valid por omni aperte fenestres.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3422,24 +3422,24 @@ Riordinar, adjunter entrates e sub-entrates con vor propri comandes, exportar e 
         <translation>Monstrar files NTFS cifrat o comprimet in colores</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Li option dependa del integration Windows NTFS.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Li option dependa de functiones de NTFS queles ti application ne integra.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Monstrar notificationes del provisor de sincronisation</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive e altri provisores de nuvul de Windows ne es integrat.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Provisores de armentation in nuvul ne es integrat.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Celar protectet files del sistema operativ</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Li protection de files de sistema de Windows ne es configurat hic.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Li protection de files de sistema ne es configurat hic.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3470,12 +3470,12 @@ Riordinar, adjunter entrates e sub-entrates con vor propri comandes, exportar e 
         <translation>Li application ne controla li inicie de session; reaperter su propri tabs es un option in Preferenties.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Monstrar bibliotecas de Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Monstrar bibliotecas</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Bibliotecas de Windows ne es disponibil.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Bibliotecas ne es disponibil.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3486,12 +3486,12 @@ Riordinar, adjunter entrates e sub-entrates con vor propri comandes, exportar e 
         <translation>Li casse in li barre filtra per nómine solmen in li actual folder. Usa Trovar files (Ctrl+F) por un separat serchada.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Usar li index de Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Usar li index de serchada del sistema</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Li application usa ni Windows Search ni li indexator de Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Li application ne usa un indexator de serchada del sistema.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3514,12 +3514,12 @@ Riordinar, adjunter entrates e sub-entrates con vor propri comandes, exportar e 
         <translation>Li serchada ne lee intra comprimet files.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Serchar con Cortana e OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Serchar con virtual assistente e nuvul</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Li serchada ne usa Cortana, OneDrive ni servicies de conto de nuvul.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Li serchada ne usa virtual assistentes ni servicies de conto de nuvul.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4422,8 +4422,8 @@ Esque vu vole deleter it permanentmen?</translation>
         <translation>Null element corresponde a vor serchada.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>File Explorer besona permission por monstrar hic vor recentmen usat files.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Li gestor de files besona permission por monstrar hic vor recentmen usat files.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6144,8 +6144,8 @@ Si vu applica nu, ti changes va esser perdit.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows ne posse trovar '%1'. Verificar li ortografie e provar denov.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Li sistema ne posse trovar '%1'. Verificar li ortografie e provar denov.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6168,8 +6168,8 @@ Si vu applica nu, ti changes va esser perdit.</translation>
         <translation>Error de reto</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows ne posse accesser %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Li sistema ne posse accesser %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6224,8 +6224,8 @@ Si vu applica nu, ti changes va esser perdit.</translation>
         <translation>%1 ne es accessibil.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows ne posse accesser '%1'.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Li sistema ne posse accesser '%1'.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

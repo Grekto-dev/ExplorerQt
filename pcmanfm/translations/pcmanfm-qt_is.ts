@@ -1713,8 +1713,8 @@ They might be useful if those folders are created again.</source>
         <translation>Nota „Já“ sem sjálfgefinn hnapp í staðfestingum á eyðingu</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Slökkt (öruggt sjálfgildi): upphafsfókusinn og Enter-lykillinn eru á „Nei“. Kveikt: þau eru á „Já“, eins og í Windows. Esc, X og Alt+F4 svara alltaf „Nei“.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Slökkt (öruggt sjálfgildi): upphafsfókusinn og Enter-lykillinn eru á „Nei“. Kveikt: þau eru á „Já“. Esc, X og Alt+F4 svara alltaf „Nei“.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1767,14 +1767,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Endurræsa núna</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Innbyggða táknþemað er alltaf notað og ekki er hægt að breyta því hér. Veldu á milli tákna í Windows-stíl og Fluent undir Möppuvalkostir &gt; Almennt.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-stíll, endurteiknað (innbyggt, fylgir ljósu/dökku litasniði; Fluent fyrir tákn sem hafa ekki enn verið endurteiknuð)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3041,8 +3033,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Útgáfa %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Innbyggður skráastjóri fyrir Linux með viðmóti Windows 11 Skráarkönnuðar, smíðaður með Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Innbyggður skráastjóri fyrir Linux með nútímalegu viðmóti, smíðaður með Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3442,20 +3434,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Endurheimta sjálfgildi</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Opna Skráarkönnuð á:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Opna skráastjórann á:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Opna Skráarkönnuð á</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Opna skráastjórann á</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Heimamappa</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Síðurnar Heim og Þessi tölva í Windows eru ekki ræsivalkostir í þessu forriti.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Síðurnar Heim og Þessi tölva eru ekki ræsivalkostir í þessu forriti.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3510,8 +3502,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>Sýna tillögur byggðar á reikningi</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Tillögur OneDrive og Microsoft-reiknings eru ekki tiltækar.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Tillögur skýsins og netreiknings eru ekki tiltækar.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3535,9 +3527,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Nota klassískar samhengisvalmyndir
-(Windows 10 stíll)</translation>
+(án aðgerðastikunnar)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3554,8 +3546,8 @@ Endurraða, bæta við færslum og undirfærslum með eigin skipunum, flytja út
         <translation>Sérsníða samhengisvalmynd</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Opnar klassísku valmyndina beint við hægri smell, í stað Windows 11 valmyndarinnar. Gildir um alla opna glugga.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Opnar klassísku valmyndina beint við hægri smell, í stað valmyndarinnar með aðgerðastikunni. Gildir um alla opna glugga.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3582,24 +3574,24 @@ Endurraða, bæta við færslum og undirfærslum með eigin skipunum, flytja út
         <translation>Sýna dulkóðaðar eða þjappaðar NTFS-skrár í lit</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Valkosturinn byggist á samþættingu Windows NTFS.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Valkosturinn byggist á NTFS-eiginleikum sem þetta forrit samþættir ekki.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Sýna tilkynningar frá samstillingarveitu</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive og aðrar skýjaveitur Windows eru ekki samþættar.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Skýjageymsluveitur eru ekki samþættar.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Fela varðar stýrikerfisskrár</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Vernd Windows-kerfisskráa er ekki stillt hér.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Vernd kerfisskráa er ekki stillt hér.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3630,12 +3622,12 @@ Endurraða, bæta við færslum og undirfærslum með eigin skipunum, flytja út
         <translation>Forritið stjórnar ekki innskráningu; að opna eigin flipa aftur er valkostur í Stillingum.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Sýna Windows-söfn</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Sýna söfn</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows-söfn eru ekki tiltæk.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Söfn eru ekki tiltæk.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3646,12 +3638,12 @@ Endurraða, bæta við færslum og undirfærslum með eigin skipunum, flytja út
         <translation>Reiturinn á stikunni síar eftir nafni í núverandi möppu eingöngu. Notaðu Leita að skrám (Ctrl+F) fyrir sérstaka leit.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Nota Windows Search-vísi</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Nota leitarvísi kerfisins</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Forritið notar hvorki Windows Search né Windows-vísi.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Forritið notar ekki leitarvísi kerfisins.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3674,12 +3666,12 @@ Endurraða, bæta við færslum og undirfærslum með eigin skipunum, flytja út
         <translation>Leitin les ekki inn í þjappaðar skrár.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Leita með Cortana og OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Leita með sýndaraðstoðarmanni og skýinu</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Leitin notar hvorki Cortana, OneDrive né skýjareikningsþjónustur.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Leitin notar hvorki sýndaraðstoðarmenn né skýjareikningsþjónustur.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4639,20 +4631,20 @@ Viltu eyða henni varanlega?</translation>
         <translation>Sía eftir skráargerð</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Töflureiknar</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Kynningar</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Skjöl</translation>
     </message>
 </context>
 <context>
@@ -4694,8 +4686,8 @@ Viltu eyða henni varanlega?</translation>
         <translation>Engin atriði passa við leitina þína.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Skráarkönnuður þarf heimild til að sýna nýlega notaðar skrár hér.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Skráastjórinn þarf heimild til að sýna nýlega notaðar skrár hér.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6530,12 +6522,12 @@ Ef þú notar núna glatast þessar breytingar.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Skráarkönnuður</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Skráastjóri</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows finnur ekki „%1“. Athugaðu stafsetninguna og reyndu aftur.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Kerfið finnur ekki „%1“. Athugaðu stafsetninguna og reyndu aftur.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6558,8 +6550,8 @@ Ef þú notar núna glatast þessar breytingar.</translation>
         <translation>Netvilla</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows hefur ekki aðgang að %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Kerfið hefur ekki aðgang að %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6614,8 +6606,8 @@ Ef þú notar núna glatast þessar breytingar.</translation>
         <translation>%1 er ekki aðgengilegt.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows hefur ekki aðgang að „%1“.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Kerfið hefur ekki aðgang að „%1“.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

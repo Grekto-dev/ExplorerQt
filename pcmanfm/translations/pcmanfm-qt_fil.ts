@@ -1721,8 +1721,8 @@ They might be useful if those folders are created again.</source>
         <translation>Gamitin ang “Oo” bilang default na button sa mga kumpirmasyon ng pagtanggal</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Naka-off (ang ligtas na default): ang unang focus at ang Enter key ay nasa “Hindi”. Naka-on: nasa “Oo” ang mga ito, tulad sa Windows. Palaging sumasagot ng “Hindi” ang Esc, ang X at Alt+F4.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Naka-off (ang ligtas na default): ang unang focus at ang Enter key ay nasa “Hindi”. Naka-on: nasa “Oo” ang mga ito. Palaging sumasagot ng “Hindi” ang Esc, ang X at Alt+F4.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1771,14 +1771,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>I-restart ngayon</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Palaging ginagamit ang built-in na icon theme at hindi ito mapapalitan dito. Pumili sa pagitan ng mga icon na Windows-style at Fluent sa Mga Opsyon sa Folder &gt; General.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows-style, iginuhit muli (built-in, sumusunod sa light/dark na scheme; Fluent para sa mga icon na hindi pa iginuguhit muli)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3042,8 +3034,8 @@ Sa terminal: %1   Hintaying matapos: %2
         <translation>Bersyon %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Isang native na file manager para sa Linux na may interface ng File Explorer ng Windows 11, binuo gamit ang Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Isang native na file manager para sa Linux na may modernong interface, binuo gamit ang Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3451,16 +3443,16 @@ Sa terminal: %1   Hintaying matapos: %2
         <translation>Ibalik ang mga Default</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Buksan ang File Explorer sa:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Buksan ang file manager sa:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Buksan ang File Explorer sa</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Buksan ang file manager sa</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Ang mga pahinang Home at This PC ng Windows ay hindi mga opsyon sa pagsisimula sa application na ito.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Ang mga pahinang Home at This PC ay hindi mga opsyon sa pagsisimula sa application na ito.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3511,8 +3503,8 @@ Sa terminal: %1   Hintaying matapos: %2
         <translation>Ipakita ang mga rekomendasyong nakabatay sa account</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Hindi available ang mga rekomendasyon ng OneDrive at ng Microsoft account.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Hindi available ang mga rekomendasyon ng cloud at ng online na account.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3536,9 +3528,9 @@ Sa terminal: %1   Hintaying matapos: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Gumamit ng mga klasikong context menu
-(istilong Windows 10)</translation>
+(walang action bar)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3555,8 +3547,8 @@ Muling ayusin, magdagdag ng mga entry at subentry gamit ang sarili mong mga comm
         <translation>I-customize ang context menu</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Direktang binubuksan ang klasikong menu kapag nag-right-click, sa halip na ang menu ng Windows 11. Nalalapat sa lahat ng bukas na window.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Direktang binubuksan ang klasikong menu kapag nag-right-click, sa halip na ang menu na may action bar. Nalalapat sa lahat ng bukas na window.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3583,24 +3575,24 @@ Muling ayusin, magdagdag ng mga entry at subentry gamit ang sarili mong mga comm
         <translation>Ipakita nang may kulay ang mga naka-encrypt o naka-compress na NTFS file</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Nakadepende ang opsyon sa integrasyon ng Windows NTFS.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Nakadepende ang opsyon sa mga feature ng NTFS na hindi isinasama ng application na ito.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Ipakita ang mga notification ng sync provider</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>Hindi isinama ang OneDrive at iba pang cloud provider ng Windows.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Hindi isinama ang mga cloud storage provider.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Itago ang mga protektadong file ng operating system</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Hindi kino-configure dito ang proteksyon ng mga system file ng Windows.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Hindi kino-configure dito ang proteksyon ng mga system file.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3631,12 +3623,12 @@ Muling ayusin, magdagdag ng mga entry at subentry gamit ang sarili mong mga comm
         <translation>Hindi kinokontrol ng application ang logon; ang muling pagbubukas ng sarili nitong mga tab ay isang opsyon sa Mga Kagustuhan.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Ipakita ang mga library ng Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Ipakita ang mga library</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Hindi available ang mga library ng Windows.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Hindi available ang mga library.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3647,12 +3639,12 @@ Muling ayusin, magdagdag ng mga entry at subentry gamit ang sarili mong mga comm
         <translation>Ang kahon sa bar ay nagsasala ayon sa pangalan sa kasalukuyang folder lang. Gamitin ang Maghanap ng mga File (Ctrl+F) para sa hiwalay na paghahanap.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Gamitin ang index ng Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Gamitin ang search index ng system</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Hindi ginagamit ng application ang Windows Search o ang indexer ng Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Hindi gumagamit ang application ng search indexer ng system.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3675,12 +3667,12 @@ Muling ayusin, magdagdag ng mga entry at subentry gamit ang sarili mong mga comm
         <translation>Hindi binabasa ng paghahanap ang loob ng mga naka-compress na file.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Maghanap gamit ang Cortana at OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Maghanap gamit ang virtual assistant at cloud</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Hindi ginagamit ng paghahanap ang Cortana, OneDrive o mga serbisyo ng cloud account.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Hindi ginagamit ng paghahanap ang mga virtual assistant o mga serbisyo ng cloud account.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4648,20 +4640,20 @@ Gusto mo ba itong permanenteng tanggalin?</translation>
         <translation>Filter</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Mga Spreadsheet</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Mga Presentasyon</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Mga Dokumento</translation>
     </message>
 </context>
 <context>
@@ -4699,8 +4691,8 @@ Gusto mo ba itong permanenteng tanggalin?</translation>
         <translation>Walang item na tumutugma sa iyong paghahanap.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>Kailangan ng File Explorer ng pahintulot para maipakita rito ang iyong mga kamakailang ginamit na file.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Kailangan ng file manager ng pahintulot para maipakita rito ang iyong mga kamakailang ginamit na file.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6539,8 +6531,8 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Hindi mahanap ng Windows ang '%1'. Tingnan ang baybay at subukang muli.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Hindi mahanap ng system ang '%1'. Tingnan ang baybay at subukang muli.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6563,8 +6555,8 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
         <translation>Error sa Network</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Hindi ma-access ng Windows ang %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Hindi ma-access ng system ang %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6615,8 +6607,8 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
         <translation>Hindi ma-access ang %1.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Hindi ma-access ng Windows ang '%1'.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Hindi ma-access ng system ang '%1'.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>
@@ -6627,8 +6619,8 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
         <translation>Itago ang mga detalye</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>File Explorer</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>File Manager</translation>
     </message>
     <message>
         <source>Código de erro: %1</source>

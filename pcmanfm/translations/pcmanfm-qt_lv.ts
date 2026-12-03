@@ -1721,8 +1721,8 @@ They might be useful if those folders are created again.</source>
         <translation>Izmantot «Jā» kā noklusējuma pogu dzēšanas apstiprinājumos</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Izslēgts (drošais noklusējums): sākotnējais fokuss un taustiņš Enter ir uz «Nē». Ieslēgts: tie ir uz «Jā», kā Windows. Esc, X un Alt+F4 vienmēr atbild «Nē».</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Izslēgts (drošais noklusējums): sākotnējais fokuss un taustiņš Enter ir uz «Nē». Ieslēgts: tie ir uz «Jā». Esc, X un Alt+F4 vienmēr atbild «Nē».</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1775,14 +1775,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Pārstartēt tūlīt</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>Vienmēr tiek izmantota iebūvētā ikonu tēma, un to šeit nevar mainīt. Izvēlieties starp Windows stila un Fluent ikonām sadaļā Mapes opcijas &gt; Vispārīgi.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Windows stila, pārzīmētas (iebūvēta, seko gaišajai/tumšajai shēmai; Fluent ikonām, kas vēl nav pārzīmētas)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3054,8 +3046,8 @@ Terminālī: %1   Gaidīt beigas: %2
         <translation>Versija %1 (komits %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Vietējs failu pārvaldnieks Linux sistēmai ar Windows 11 File Explorer saskarni, veidots ar Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Vietējs failu pārvaldnieks Linux sistēmai ar modernu saskarni, veidots ar Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3455,20 +3447,20 @@ Terminālī: %1   Gaidīt beigas: %2
         <translation>Atjaunot noklusējumus</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Atvērt File Explorer sadaļā:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Atvērt failu pārvaldnieku sadaļā:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Atvērt File Explorer sadaļā</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Atvērt failu pārvaldnieku sadaļā</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Sākuma mape</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Windows lapas «Sākums» un «Šis dators» šajā lietojumprogrammā nav startēšanas opcijas.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Lapas «Sākums» un «Šis dators» šajā lietojumprogrammā nav startēšanas opcijas.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3523,8 +3515,8 @@ Terminālī: %1   Gaidīt beigas: %2
         <translation>Rādīt ieteikumus, pamatojoties uz kontu</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>OneDrive un Microsoft konta ieteikumi nav pieejami.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Mākoņa un tiešsaistes konta ieteikumi nav pieejami.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3548,9 +3540,9 @@ Terminālī: %1   Gaidīt beigas: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Izmantot klasiskās konteksta izvēlnes
-(Windows 10 stils)</translation>
+(bez darbību joslas)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3567,8 +3559,8 @@ Pārkārtojiet, pievienojiet ierakstus un apakšierakstus ar savām komandām, e
         <translation>Pielāgot konteksta izvēlni</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Ar labo peles pogu uzreiz atver klasisko izvēlni Windows 11 izvēlnes vietā. Attiecas uz visiem atvērtajiem logiem.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Ar labo peles pogu uzreiz atver klasisko izvēlni izvēlnes ar darbību joslu vietā. Attiecas uz visiem atvērtajiem logiem.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3595,24 +3587,24 @@ Pārkārtojiet, pievienojiet ierakstus un apakšierakstus ar savām komandām, e
         <translation>Rādīt šifrētos vai saspiestos NTFS failus ar krāsu</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>Opcija ir atkarīga no Windows NTFS integrācijas.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>Opcija ir atkarīga no NTFS funkcijām, kuras šī lietojumprogramma neintegrē.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Rādīt sinhronizācijas nodrošinātāja paziņojumus</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive un citi Windows mākoņa nodrošinātāji nav integrēti.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Mākoņkrātuves nodrošinātāji nav integrēti.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Paslēpt aizsargātos operētājsistēmas failus</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>Windows sistēmas failu aizsardzība šeit nav konfigurēta.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>Sistēmas failu aizsardzība šeit nav konfigurēta.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3643,12 +3635,12 @@ Pārkārtojiet, pievienojiet ierakstus un apakšierakstus ar savām komandām, e
         <translation>Lietojumprogramma nevada pieteikšanos; savu cilņu atkārtota atvēršana ir opcija sadaļā Preferences.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Rādīt Windows bibliotēkas</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Rādīt bibliotēkas</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Windows bibliotēkas nav pieejamas.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Bibliotēkas nav pieejamas.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3659,12 +3651,12 @@ Pārkārtojiet, pievienojiet ierakstus un apakšierakstus ar savām komandām, e
         <translation>Lodziņš joslā filtrē tikai pēc nosaukuma pašreizējā mapē. Atsevišķai meklēšanai izmantojiet «Atrast failus» (Ctrl+F).</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Izmantot Windows Search indeksu</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Izmantot sistēmas meklēšanas indeksu</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>Lietojumprogramma neizmanto ne Windows Search, ne Windows indeksētāju.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>Lietojumprogramma neizmanto sistēmas meklēšanas indeksētāju.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3687,12 +3679,12 @@ Pārkārtojiet, pievienojiet ierakstus un apakšierakstus ar savām komandām, e
         <translation>Meklēšana nelasa saspiestu failu saturu.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Meklēt ar Cortana un OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Meklēt ar virtuālo asistentu un mākoni</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>Meklēšana neizmanto Cortana, OneDrive vai mākoņa konta pakalpojumus.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>Meklēšana neizmanto virtuālos asistentus vai mākoņa konta pakalpojumus.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4652,20 +4644,20 @@ Vai vēlaties to neatgriezeniski izdzēst?</translation>
         <translation>Filtrēt pēc faila tipa</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Izklājlapas</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Prezentācijas</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Dokumenti</translation>
     </message>
 </context>
 <context>
@@ -4707,8 +4699,8 @@ Vai vēlaties to neatgriezeniski izdzēst?</translation>
         <translation>Neviens vienums neatbilst jūsu meklēšanai.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>File Explorer ir nepieciešama atļauja, lai šeit rādītu nesen izmantotos failus.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>Failu pārvaldniekam ir nepieciešama atļauja, lai šeit rādītu nesen izmantotos failus.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6543,12 +6535,12 @@ Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>File Explorer</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Failu pārvaldnieks</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows nevar atrast «%1». Pārbaudiet pareizrakstību un mēģiniet vēlreiz.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>Sistēma nevar atrast «%1». Pārbaudiet pareizrakstību un mēģiniet vēlreiz.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6571,8 +6563,8 @@ Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
         <translation>Tīkla kļūda</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows nevar piekļūt %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>Sistēma nevar piekļūt %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6627,8 +6619,8 @@ Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
         <translation>%1 nav pieejams.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows nevar piekļūt «%1».</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>Sistēma nevar piekļūt «%1».</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

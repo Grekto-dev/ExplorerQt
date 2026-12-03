@@ -1112,7 +1112,7 @@ private Q_SLOTS:
         QVERIFY(dialog);
         auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
         QVERIFY2(box, "Geral must carry the context-menu style checkbox");
-        QCOMPARE(QString(box->text()).replace(QLatin1Char('\n'), QLatin1Char(' ')), QStringLiteral("Usar menus de contexto clássicos (estilo Windows 10)"));   // wrapped on two lines to share the restore button's row
+        QCOMPARE(QString(box->text()).replace(QLatin1Char('\n'), QLatin1Char(' ')), QStringLiteral("Usar menus de contexto clássicos (sem a barra de ações)"));   // wrapped on two lines to share the restore button's row
         QVERIFY(!box->isChecked());
         QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
         auto* tabs = dialog->findChild<QTabWidget*>();

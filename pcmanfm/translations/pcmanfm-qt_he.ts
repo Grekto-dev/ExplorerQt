@@ -1730,8 +1730,8 @@ They might be useful if those folders are created again.</source>
         <translation>השתמש ב“כן” ככפתור ברירת המחדל באישורי מחיקה</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>כבוי (ברירת המחדל הבטוחה): המיקוד ההתחלתי ומקש Enter נמצאים על “לא”. פועל: הם על “כן”, כמו ב-Windows. Esc, ה-X ו-Alt+F4 תמיד עונים “לא”.</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>כבוי (ברירת המחדל הבטוחה): המיקוד ההתחלתי ומקש Enter נמצאים על “לא”. פועל: הם על “כן”. Esc, ה-X ו-Alt+F4 תמיד עונים “לא”.</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1784,14 +1784,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>הפעל מחדש כעת</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>ערכת הסמלים המובנית תמיד בשימוש ואי אפשר לשנות אותה כאן. בחר בין סמלי סגנון Windows לסמלי Fluent ב&quot;אפשרויות תיקיה&quot; &gt; &quot;כללי&quot;.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>בסגנון Windows, מצויר מחדש (מובנה, תואם לערכת הצבעים בהירה/כהה; Fluent עבור סמלים שעדיין לא צוירו מחדש)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3071,8 +3063,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>גרסה %1 (קומיט %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>מנהל קבצים מקורי ל-Linux עם ממשק סייר הקבצים של Windows 11, שנבנה באמצעות Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>מנהל קבצים מקורי ל-Linux עם ממשק מודרני, שנבנה באמצעות Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3472,20 +3464,20 @@ Em terminal: %1   Esperar o fim: %2
         <translation>שחזר ברירות מחדל</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>פתח את סייר הקבצים ב:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>פתח את מנהל הקבצים ב:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>פתח את סייר הקבצים ב</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>פתח את מנהל הקבצים ב</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>תיקיית הבית</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>הדפים בית ומחשב זה של Windows אינם אפשרויות הפעלה ביישום זה.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>הדפים בית ומחשב זה אינם אפשרויות הפעלה ביישום זה.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3540,8 +3532,8 @@ Em terminal: %1   Esperar o fim: %2
         <translation>הצג המלצות מבוססות חשבון</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>המלצות OneDrive וחשבון Microsoft אינן זמינות.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>המלצות ענן וחשבון מקוון אינן זמינות.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3565,9 +3557,9 @@ Em terminal: %1   Esperar o fim: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>השתמש בתפריטי הקשר קלאסיים
-(בסגנון Windows 10)</translation>
+(ללא סרגל הפעולות)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3584,8 +3576,8 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>התאמה אישית של תפריט ההקשר</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>פותח את התפריט הקלאסי ישירות בלחיצה ימנית, במקום תפריט Windows 11. חל על כל החלונות הפתוחים.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>פותח את התפריט הקלאסי ישירות בלחיצה ימנית, במקום התפריט עם סרגל הפעולות. חל על כל החלונות הפתוחים.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3612,24 +3604,24 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>הצג קובצי NTFS מוצפנים או דחוסים בצבע</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>האפשרות תלויה באינטגרציה של Windows NTFS.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>האפשרות תלויה ביכולות NTFS שיישום זה אינו משלב.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>הצג הודעות של ספק סנכרון</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive וספקי ענן אחרים של Windows אינם משולבים.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>ספקי אחסון בענן אינם משולבים.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>הסתר קובצי מערכת הפעלה מוגנים</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>הגנת קובצי המערכת של Windows אינה מוגדרת כאן.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>הגנת קובצי המערכת אינה מוגדרת כאן.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3660,12 +3652,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>היישום אינו שולט בכניסה; פתיחה מחדש של הכרטיסיות שלו היא אפשרות בהעדפות.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>הצג ספריות Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>הצג ספריות</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>ספריות Windows אינן זמינות.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>הספריות אינן זמינות.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3676,12 +3668,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>התיבה בשורה מסננת לפי שם בתיקיה הנוכחית בלבד. השתמש במצא קבצים (Ctrl+F) לחיפוש נפרד.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>השתמש באינדקס החיפוש של Windows</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>השתמש באינדקס החיפוש של המערכת</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>היישום אינו משתמש ב-Windows Search או במאנדקס של Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>היישום אינו משתמש במאנדקס חיפוש של המערכת.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3704,12 +3696,12 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <translation>החיפוש אינו קורא בתוך קבצים דחוסים.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>חיפוש באמצעות Cortana ו-OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>חיפוש באמצעות עוזר וירטואלי וענן</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>החיפוש אינו משתמש ב-Cortana, ב-OneDrive או בשירותי חשבון ענן.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>החיפוש אינו משתמש בעוזרים וירטואליים או בשירותי חשבון ענן.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4669,20 +4661,20 @@ Deseja excluí-lo permanentemente?</source>
         <translation>סנן לפי סוג קובץ</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>גיליונות אלקטרוניים</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>מצגות</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>מסמכים</translation>
     </message>
 </context>
 <context>
@@ -4724,8 +4716,8 @@ Deseja excluí-lo permanentemente?</source>
         <translation>אין פריטים התואמים לחיפוש שלך.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>סייר הקבצים זקוק להרשאה כדי להציג כאן את הקבצים שנעשה בהם שימוש לאחרונה.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>מנהל הקבצים זקוק להרשאה כדי להציג כאן את הקבצים שנעשה בהם שימוש לאחרונה.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6560,12 +6552,12 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>סייר הקבצים</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>מנהל הקבצים</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows אינו מוצא את '%1'. בדוק את האיות ונסה שוב.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>המערכת אינה מוצאת את '%1'. בדוק את האיות ונסה שוב.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6588,8 +6580,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>שגיאת רשת</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows אינו יכול לגשת אל %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>המערכת אינה יכולה לגשת אל %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6644,8 +6636,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>%1 אינו נגיש.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows אינו יכול לגשת אל '%1'.</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>המערכת אינה יכולה לגשת אל '%1'.</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

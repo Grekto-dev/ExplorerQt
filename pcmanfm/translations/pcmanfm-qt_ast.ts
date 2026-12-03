@@ -1703,8 +1703,8 @@ They might be useful if those folders are created again.</source>
         <translation>Usar «Sí» como botón predeterminau nes confirmaciones de desaniciu</translation>
     </message>
     <message>
-        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;, como no Windows. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
-        <translation>Desactivao (valor seguru predeterminau): el focu inicial y la tecla Intro tán en «Non». Activao: tán en «Sí», como en Windows. Esc, la X y Alt+F4 siempres respuenden «Non».</translation>
+        <source>Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em &quot;Não&quot;. Ligado: ficam em &quot;Sim&quot;. Esc, o X e Alt+F4 sempre respondem &quot;Não&quot;.</source>
+        <translation>Desactivao (valor seguru predeterminau): el focu inicial y la tecla Intro tán en «Non». Activao: tán en «Sí». Esc, la X y Alt+F4 siempres respuenden «Non».</translation>
     </message>
     <message>
         <source>Tema de ícones:</source>
@@ -1757,14 +1757,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Reiniciar agora</source>
         <translation>Reaniciar agora</translation>
-    </message>
-    <message>
-        <source>The built-in icon theme is always used and cannot be changed here. Choose between the Windows-style and the Fluent icons in Folder Options &gt; General.</source>
-        <translation>El tema d'iconos integráu úsase siempre y equí nun se pue camudar. Escueya ente los iconos d'estilu Windows y los Fluent en Opciones de carpeta &gt; Xeneral.</translation>
-    </message>
-    <message>
-        <source>Windows-style, redrawn (built-in, follows the light/dark scheme; Fluent for icons not redrawn yet)</source>
-        <translation>Estilu Windows, redibuxaos (integráu, sigue l'esquema claru/escuru; Fluent pa los iconos que entá nun se redibuxaron)</translation>
     </message>
     <message>
         <source>Outros aplicativos</source>
@@ -3027,8 +3019,8 @@ Na terminal: %1   Esperar al final: %2
         <translation>Versión %1 (commit %2)</translation>
     </message>
     <message>
-        <source>Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets.</source>
-        <translation>Un xestor de ficheros nativu pa Linux cola interfaz del Esplorador de ficheros de Windows 11, fechu con Qt Widgets.</translation>
+        <source>Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets.</source>
+        <translation>Un xestor de ficheros nativu pa Linux con una interfaz moderna, fechu con Qt Widgets.</translation>
     </message>
     <message>
         <source>Sobre</source>
@@ -3428,20 +3420,20 @@ Na terminal: %1   Esperar al final: %2
         <translation>Restaurar los valores predeterminaos</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para:</source>
-        <translation>Abrir l'Esplorador de ficheros en:</translation>
+        <source>Abrir o gerenciador de arquivos em:</source>
+        <translation>Abrir el xestor de ficheros en:</translation>
     </message>
     <message>
-        <source>Abrir Explorador de Arquivos para</source>
-        <translation>Abrir l'Esplorador de ficheros en</translation>
+        <source>Abrir o gerenciador de arquivos em</source>
+        <translation>Abrir el xestor de ficheros en</translation>
     </message>
     <message>
         <source>Pasta pessoal</source>
         <translation>Carpeta personal</translation>
     </message>
     <message>
-        <source>As páginas Início e Meu Computador do Windows não são opções de inicialização deste aplicativo.</source>
-        <translation>Les páxines Aniciu y Esti equipu de Windows nun son opciones d'aniciu nesta aplicación.</translation>
+        <source>As páginas Início e Este Computador não são opções de inicialização deste aplicativo.</source>
+        <translation>Les páxines Aniciu y Esti equipu nun son opciones d'aniciu nesta aplicación.</translation>
     </message>
     <message>
         <source>Navegar nas pastas</source>
@@ -3496,8 +3488,8 @@ Na terminal: %1   Esperar al final: %2
         <translation>Amosar les recomendaciones basaes na cuenta</translation>
     </message>
     <message>
-        <source>OneDrive e recomendações da conta Microsoft não estão disponíveis.</source>
-        <translation>Les recomendaciones d'OneDrive y de la cuenta de Microsoft nun tán disponibles.</translation>
+        <source>Recomendações de nuvem e de conta online não estão disponíveis.</source>
+        <translation>Les recomendaciones de la nube y de la cuenta en llinia nun tán disponibles.</translation>
     </message>
     <message>
         <source>Limpar arquivos e buscas recentes</source>
@@ -3521,9 +3513,9 @@ Na terminal: %1   Esperar al final: %2
     </message>
     <message>
         <source>Usar menus de contexto clássicos
-(estilo Windows 10)</source>
+(sem a barra de ações)</source>
         <translation>Usar los menús contestuales clásicos
-(estilu Windows 10)</translation>
+(ensin la barra d'aiciones)</translation>
     </message>
     <message>
         <source>Personalizar…</source>
@@ -3540,8 +3532,8 @@ Reordena, amiesta entraes y subentraes colos tos propios comandos, esporta y imp
         <translation>Personalizar el menú contestual</translation>
     </message>
     <message>
-        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu do Windows 11. Vale para todas as janelas abertas.</source>
-        <translation>Abre direutamente'l menú clásicu al facer clic drechu, en cuantes del menú de Windows 11. Aplícase a toles ventanes abiertes.</translation>
+        <source>Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.</source>
+        <translation>Abre direutamente'l menú clásicu al facer clic drechu, en cuantes del menú cola barra d'aiciones. Aplícase a toles ventanes abiertes.</translation>
     </message>
     <message>
         <source>Modos de exibição de pasta</source>
@@ -3568,24 +3560,24 @@ Reordena, amiesta entraes y subentraes colos tos propios comandos, esporta y imp
         <translation>Amosar en color los ficheros NTFS cifraos o comprimíos</translation>
     </message>
     <message>
-        <source>A opção depende da integração com NTFS do Windows.</source>
-        <translation>La opción depende de la integración NTFS de Windows.</translation>
+        <source>A opção depende de recursos do NTFS que este aplicativo não integra.</source>
+        <translation>La opción depende de carauterístiques de NTFS que esta aplicación nun intégra.</translation>
     </message>
     <message>
         <source>Mostrar notificações do provedor de sincronização</source>
         <translation>Amosar les notificaciones del furniador de sincronización</translation>
     </message>
     <message>
-        <source>OneDrive e outros provedores de nuvem do Windows não estão integrados.</source>
-        <translation>OneDrive y otros furniadores de nube de Windows nun tán integraos.</translation>
+        <source>Provedores de armazenamento em nuvem não estão integrados.</source>
+        <translation>Los furniadores d'almacenamientu na nube nun tán integraos.</translation>
     </message>
     <message>
         <source>Ocultar arquivos protegidos do sistema operacional</source>
         <translation>Anubrir los ficheros protexíos del sistema operativu</translation>
     </message>
     <message>
-        <source>A proteção de arquivos do sistema Windows não é configurada aqui.</source>
-        <translation>La protección de los ficheros de sistema de Windows nun se configura equí.</translation>
+        <source>A proteção de arquivos do sistema não é configurada aqui.</source>
+        <translation>La protección de los ficheros del sistema nun se configura equí.</translation>
     </message>
     <message>
         <source>Pastas e arquivos ocultos</source>
@@ -3616,12 +3608,12 @@ Reordena, amiesta entraes y subentraes colos tos propios comandos, esporta y imp
         <translation>L'aplicación nun controla l'aniciu de sesión; reabrir les sos propies llingüetes ye una opción nes Preferencies.</translation>
     </message>
     <message>
-        <source>Mostrar bibliotecas do Windows</source>
-        <translation>Amosar les biblioteques de Windows</translation>
+        <source>Mostrar bibliotecas</source>
+        <translation>Amosar les biblioteques</translation>
     </message>
     <message>
-        <source>As bibliotecas do Windows não estão disponíveis.</source>
-        <translation>Les biblioteques de Windows nun tán disponibles.</translation>
+        <source>As bibliotecas não estão disponíveis.</source>
+        <translation>Les biblioteques nun tán disponibles.</translation>
     </message>
     <message>
         <source>Como pesquisar</source>
@@ -3632,12 +3624,12 @@ Reordena, amiesta entraes y subentraes colos tos propios comandos, esporta y imp
         <translation>La caxa de la barra filtra por nome namái na carpeta actual. Usa Guetar ficheros (Ctrl+F) pa una gueta independiente.</translation>
     </message>
     <message>
-        <source>Usar o índice do Windows Search</source>
-        <translation>Usar l'índiz de Windows Search</translation>
+        <source>Usar o índice de pesquisa do sistema</source>
+        <translation>Usar l'índiz de gueta del sistema</translation>
     </message>
     <message>
-        <source>O aplicativo não usa Windows Search nem o indexador do Windows.</source>
-        <translation>L'aplicación nun usa nin Windows Search nin l'indexador de Windows.</translation>
+        <source>O aplicativo não usa um indexador de pesquisa do sistema.</source>
+        <translation>L'aplicación nun usa un indexador de gueta del sistema.</translation>
     </message>
     <message>
         <source>Ao localizar arquivos (sem índice)</source>
@@ -3660,12 +3652,12 @@ Reordena, amiesta entraes y subentraes colos tos propios comandos, esporta y imp
         <translation>La gueta nun lleza dientro de los ficheros comprimíos.</translation>
     </message>
     <message>
-        <source>Pesquisar com Cortana e OneDrive</source>
-        <translation>Guetar con Cortana y OneDrive</translation>
+        <source>Pesquisar com assistente virtual e nuvem</source>
+        <translation>Guetar con asistente virtual y nube</translation>
     </message>
     <message>
-        <source>A busca não usa Cortana, OneDrive ou serviços de conta na nuvem.</source>
-        <translation>La gueta nun usa Cortana, OneDrive nin servicios de cuenta na nube.</translation>
+        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
+        <translation>La gueta nun usa asistentes virtuales nin servicios de cuenta na nube.</translation>
     </message>
     <message>
         <source>Pendente</source>
@@ -4625,20 +4617,20 @@ Quies desanicialu permanentemente?</translation>
         <translation>Filtrar por tipu de ficheru</translation>
     </message>
     <message>
-        <source>Excel</source>
-        <translation>Excel</translation>
+        <source>Planilhas</source>
+        <translation>Fueyes de cálculu</translation>
     </message>
     <message>
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <source>PowerPoint</source>
-        <translation>PowerPoint</translation>
+        <source>Apresentações</source>
+        <translation>Presentaciones</translation>
     </message>
     <message>
-        <source>Word</source>
-        <translation>Word</translation>
+        <source>Documentos</source>
+        <translation>Documentos</translation>
     </message>
 </context>
 <context>
@@ -4680,8 +4672,8 @@ Quies desanicialu permanentemente?</translation>
         <translation>Nengún elementu concasa cola to gueta.</translation>
     </message>
     <message>
-        <source>Explorador de Arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
-        <translation>L'Esplorador de ficheros necesita permisu pa amosar equí los ficheros usaos recientemente.</translation>
+        <source>O gerenciador de arquivos precisa de permissão para mostrar seus arquivos usados recentemente aqui.</source>
+        <translation>El xestor de ficheros necesita permisu pa amosar equí los ficheros usaos recientemente.</translation>
     </message>
     <message>
         <source>Os arquivos que você abrir aparecerão aqui para acesso rápido.</source>
@@ -6516,12 +6508,12 @@ Si apliques agora, esos cambeos perderánse.</translation>
 <context>
     <name>PCManFM::ExplorerNetErrors</name>
     <message>
-        <source>Explorador de Arquivos</source>
-        <translation>Esplorador de ficheros</translation>
+        <source>Gerenciador de Arquivos</source>
+        <translation>Xestor de ficheros</translation>
     </message>
     <message>
-        <source>O Windows não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
-        <translation>Windows nun pue alcontrar «%1». Comprueba la ortografía y volvi intentalo.</translation>
+        <source>O sistema não pode localizar &apos;%1&apos;. Verifique a ortografia e tente novamente.</source>
+        <translation>El sistema nun pue alcontrar «%1». Comprueba la ortografía y volvi intentalo.</translation>
     </message>
     <message>
         <source>No momento, você não tem permissão para acessar esta pasta.</source>
@@ -6544,8 +6536,8 @@ Si apliques agora, esos cambeos perderánse.</translation>
         <translation>Error de rede</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar %1</source>
-        <translation>Windows nun pue acceder a %1</translation>
+        <source>O sistema não pode acessar %1</source>
+        <translation>El sistema nun pue acceder a %1</translation>
     </message>
     <message>
         <source>Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.</source>
@@ -6600,8 +6592,8 @@ Si apliques agora, esos cambeos perderánse.</translation>
         <translation>%1 nun ye accesible.</translation>
     </message>
     <message>
-        <source>O Windows não pode acessar &apos;%1&apos;.</source>
-        <translation>Windows nun pue acceder a «%1».</translation>
+        <source>O sistema não pode acessar &apos;%1&apos;.</source>
+        <translation>El sistema nun pue acceder a «%1».</translation>
     </message>
     <message>
         <source>Ver detalhes</source>

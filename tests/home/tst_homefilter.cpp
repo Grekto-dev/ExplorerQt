@@ -82,7 +82,7 @@ private Q_SLOTS:
     // the seven items, exactly, in order; only the types of the family and only by extension
     void theItemsAndTheTypeMatching() {
         using F = HomeTypeFilter;
-        const QStringList items{u"Todos os Tipos de Arquivo"_s, u"Word"_s, u"Excel"_s, u"PowerPoint"_s, u"Imagens"_s, u"Vídeos"_s, u"PDF"_s};
+        const QStringList items{u"Todos os Tipos de Arquivo"_s, u"Documentos"_s, u"Planilhas"_s, u"Apresentações"_s, u"Imagens"_s, u"Vídeos"_s, u"PDF"_s};
         for(int i = 0; i < ExplorerHomeFilter::kCount; ++i) QCOMPARE(ExplorerHomeFilter::itemText(F(i)), items.at(i));
         QCOMPARE(ExplorerHomeFilter::buttonText(F::All), u"Filtro"_s);
         QCOMPARE(ExplorerHomeFilter::buttonText(F::Pdf), u"PDF"_s);

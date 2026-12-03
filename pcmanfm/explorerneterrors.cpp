@@ -89,7 +89,7 @@ QString shownName(const Input& in) {
     return in.location.isEmpty() ? in.name : in.location;
 }
 
-QString baseTitle() { return QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Explorador de Arquivos"); }
+QString baseTitle() { return QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Gerenciador de Arquivos"); }
 }  // namespace
 
 bool isRemoteScheme(const QString& scheme) {
@@ -140,7 +140,7 @@ BoxSpec boxFor(const Input& raw) {
         b.failsNavigation = true;
         b.severity = Spec::Severity::Critical;
         b.title = baseTitle();
-        b.text = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "O Windows não pode localizar '%1'. Verifique a ortografia e tente novamente.").arg(shown);
+        b.text = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "O sistema não pode localizar '%1'. Verifique a ortografia e tente novamente.").arg(shown);
         b.maxTextWidth = 600;   // Windows keeps it on ONE line (527 px frame); Selawik is ~8 % wider than Segoe UI, so the column is wider than the profile's 480
         b.buttons = {okButton()};
         // Not measured: GIO codes other than NOT_FOUND that stand for "that is not a folder I can open" (not a directory, invalid name) reuse it.
@@ -164,7 +164,7 @@ BoxSpec boxFor(const Input& raw) {
         b.failsNavigation = true;
         b.instruction = true;
         b.title = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Erro de rede");
-        b.text = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "O Windows não pode acessar %1").arg(shown);
+        b.text = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "O sistema não pode acessar %1").arg(shown);
         b.informative = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Verifique a ortografia do nome. Caso contrário, pode ocorrer um problema na rede. Para tentar identificar e resolver problemas de rede, clique em Diagnosticar.");
         b.windowsCode = QString::fromLatin1(v.windowsCode);
         b.detailsCollapsed = true;
@@ -219,7 +219,7 @@ BoxSpec boxFor(const Input& raw) {
         b.inferred = true;
         b.severity = Spec::Severity::Critical;
         b.title = baseTitle();
-        b.text = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "O Windows não pode acessar '%1'.").arg(shown);
+        b.text = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "O sistema não pode acessar '%1'.").arg(shown);
         b.informative = in.message;
         b.buttons = {okButton()};
         break;

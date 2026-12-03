@@ -20,9 +20,9 @@ namespace ExplorerHomeFilter {
 QString itemText(HomeTypeFilter type) {
     switch(type) {
     case HomeTypeFilter::All: return QCoreApplication::translate("PCManFM::ExplorerHomeFilter", "Todos os Tipos de Arquivo");
-    case HomeTypeFilter::Word: return QCoreApplication::translate("PCManFM::ExplorerHomeFilter", "Word");
-    case HomeTypeFilter::Excel: return QCoreApplication::translate("PCManFM::ExplorerHomeFilter", "Excel");
-    case HomeTypeFilter::PowerPoint: return QCoreApplication::translate("PCManFM::ExplorerHomeFilter", "PowerPoint");
+    case HomeTypeFilter::Word: return QCoreApplication::translate("PCManFM::ExplorerHomeFilter", "Documentos");
+    case HomeTypeFilter::Excel: return QCoreApplication::translate("PCManFM::ExplorerHomeFilter", "Planilhas");
+    case HomeTypeFilter::PowerPoint: return QCoreApplication::translate("PCManFM::ExplorerHomeFilter", "Apresentações");
     case HomeTypeFilter::Images: return QCoreApplication::translate("PCManFM::ExplorerHomeFilter", "Imagens");
     case HomeTypeFilter::Videos: return QCoreApplication::translate("PCManFM::ExplorerHomeFilter", "Vídeos");
     case HomeTypeFilter::Pdf: return QCoreApplication::translate("PCManFM::ExplorerHomeFilter", "PDF");
@@ -35,12 +35,16 @@ QString buttonText(HomeTypeFilter type) {
 }
 
 QStringList extensions(HomeTypeFilter type) {
-    // docx / xlsx / pptx / png / mp4 / pdf are MEASURED; the other members of each family are INFERRED (RESUMO §3)
+    // docx / xlsx / pptx / png / mp4 / pdf are MEASURED; the other members of each family are INFERRED (RESUMO §3). The labels are neutral
+    // (Documentos / Planilhas / Apresentações, w41), so the open formats of each kind (odt, ods, odp) are listed with the Office ones.
     switch(type) {
     case HomeTypeFilter::All: return {};
-    case HomeTypeFilter::Word: return {QStringLiteral("doc"), QStringLiteral("docx"), QStringLiteral("docm"), QStringLiteral("dot"), QStringLiteral("dotx"), QStringLiteral("dotm")};
-    case HomeTypeFilter::Excel: return {QStringLiteral("xls"), QStringLiteral("xlsx"), QStringLiteral("xlsm"), QStringLiteral("xlsb"), QStringLiteral("xlt"), QStringLiteral("xltx")};
-    case HomeTypeFilter::PowerPoint: return {QStringLiteral("ppt"), QStringLiteral("pptx"), QStringLiteral("pptm"), QStringLiteral("pps"), QStringLiteral("ppsx"), QStringLiteral("pot"), QStringLiteral("potx")};
+    case HomeTypeFilter::Word: return {QStringLiteral("doc"), QStringLiteral("docx"), QStringLiteral("docm"), QStringLiteral("dot"), QStringLiteral("dotx"), QStringLiteral("dotm"),
+                                        QStringLiteral("odt"), QStringLiteral("ott")};
+    case HomeTypeFilter::Excel: return {QStringLiteral("xls"), QStringLiteral("xlsx"), QStringLiteral("xlsm"), QStringLiteral("xlsb"), QStringLiteral("xlt"), QStringLiteral("xltx"),
+                                       QStringLiteral("ods"), QStringLiteral("ots")};
+    case HomeTypeFilter::PowerPoint: return {QStringLiteral("ppt"), QStringLiteral("pptx"), QStringLiteral("pptm"), QStringLiteral("pps"), QStringLiteral("ppsx"), QStringLiteral("pot"), QStringLiteral("potx"),
+                                             QStringLiteral("odp"), QStringLiteral("otp")};
     case HomeTypeFilter::Images: return {QStringLiteral("png"), QStringLiteral("jpg"), QStringLiteral("jpeg"), QStringLiteral("jpe"), QStringLiteral("gif"), QStringLiteral("bmp"),
                                          QStringLiteral("tif"), QStringLiteral("tiff"), QStringLiteral("webp"), QStringLiteral("heic"), QStringLiteral("ico")};
     case HomeTypeFilter::Videos: return {QStringLiteral("mp4"), QStringLiteral("m4v"), QStringLiteral("mkv"), QStringLiteral("avi"), QStringLiteral("mov"), QStringLiteral("wmv"),

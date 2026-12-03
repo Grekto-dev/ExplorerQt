@@ -192,7 +192,7 @@ ExplorerAboutDialog::ExplorerAboutDialog(QWidget* parent)
                                                          : tr("Versão %1 (commit %2)").arg(QCoreApplication::applicationVersion(), buildCommit()), client());
     version->setObjectName(QStringLiteral("aboutVersion"));
     version->setTextInteractionFlags(Qt::TextSelectableByMouse);
-    auto* description = new QLabel(tr("Gerenciador de arquivos nativo para Linux com a interface do Explorador de Arquivos do Windows 11, construído em Qt Widgets."), client());
+    auto* description = new QLabel(tr("Gerenciador de arquivos nativo para Linux, com interface moderna, construído em Qt Widgets."), client());
     description->setObjectName(QStringLiteral("aboutDescription"));
     description->setWordWrap(true);
     names->addWidget(name);

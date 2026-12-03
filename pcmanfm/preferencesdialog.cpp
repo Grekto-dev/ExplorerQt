@@ -390,7 +390,7 @@ void PreferencesDialog::initBehaviorPage(Settings& settings) {
     ui.confirmTrash->setChecked(settings.confirmTrash());
     // text set here (Portuguese source, tr()) so the catalogue carries the English; off by default = "Não" is the default button
     ui.confirmYesDefault->setText(tr("Usar \"Sim\" como botão padrão nas confirmações de exclusão"));
-    ui.confirmYesDefault->setToolTip(tr("Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em \"Não\". Ligado: ficam em \"Sim\", como no Windows. Esc, o X e Alt+F4 sempre respondem \"Não\"."));
+    ui.confirmYesDefault->setToolTip(tr("Desligado (padrão seguro): o foco inicial e a tecla Enter ficam em \"Não\". Ligado: ficam em \"Sim\". Esc, o X e Alt+F4 sempre respondem \"Não\"."));
     ui.confirmYesDefault->setChecked(settings.confirmDeleteYesDefault());
     ui.quickExec->setChecked(settings.quickExec());
     ui.selectNewFiles->setChecked(settings.selectNewFiles());
