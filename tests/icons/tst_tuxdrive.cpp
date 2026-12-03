@@ -329,6 +329,8 @@ private Q_SLOTS:
                 for(int s : kSizes) {
                     const QImage tux = pix(sys, s, dpr);
                     const QString what = u"%1 px dpr %2 %3"_s.arg(s).arg(dpr).arg(dark ? u"dark"_s : u"light"_s);
+                    if(qEnvironmentVariableIsSet("TUX_SHOTS"))   // captures for the report: what the Este Computador page draws (physical pixels)
+                        tux.save(qEnvironmentVariable("TUX_SHOTS") + u"/thispc-%1-%2px-dpr%3.png"_s.arg(dark ? u"dark"_s : u"light"_s).arg(s).arg(dpr), "PNG");
                     QVERIFY2(tux == expectedFramed(dark, qRound(s * dpr)), qPrintable(what));
                     const Counts c = countsOf(overBackground(tux, dark ? QColor(0x20, 0x20, 0x20) : QColor(Qt::white)));
                     QVERIFY2(c.green >= 1 && c.yellow >= 2 && c.fakeLogo == 0, qPrintable(what));
