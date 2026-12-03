@@ -18,6 +18,7 @@
 #include <QTranslator>
 #include <QToolButton>
 #include <cmath>
+#include <memory>
 
 using namespace PCManFM;
 using namespace Qt::StringLiterals;
@@ -101,7 +102,8 @@ private Q_SLOTS:
 
     // effect on the page: rows by type in every pill, "Acesso rápido" gone, pills up at y 21, status counts the rows, All brings everything back
     void theFilterHidesQuickAccessAndFiltersEveryPill() {
-        auto* source = new FakeSource;
+        const std::unique_ptr<FakeSource> keepSource(new FakeSource);   // the page only watches its source (QPointer): the test owns it
+        FakeSource* source = keepSource.get();
         source->snap = vmFixture();
         ExplorerHomePage page(source);
         page.resize(1280, 684);
@@ -143,7 +145,8 @@ private Q_SLOTS:
 
     // a row that the filter drops loses its selection; the name filter ("Pesquisar em Início") still combines with the type
     void selectionAndSearchCombineWithTheType() {
-        auto* source = new FakeSource;
+        const std::unique_ptr<FakeSource> keepSource(new FakeSource);   // the page only watches its source (QPointer): the test owns it
+        FakeSource* source = keepSource.get();
         source->snap = vmFixture();
         ExplorerHomePage page(source);
         page.resize(1280, 684);
