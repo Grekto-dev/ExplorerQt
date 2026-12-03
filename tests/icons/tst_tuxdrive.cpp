@@ -8,6 +8,7 @@
 //   * QtSvg draws the shipped art like the reference renderer (rsvg of the ORIGINAL with its two blur filters, tests/icons/data/tux-reference):
 //     mean difference per channel, and a tighter one over the LED halo and the shadow, which a flat disc / hard ellipse would fail.
 // The "logo" file of the old cache is SYNTHETIC here (a solid colour): no Windows icon is used by any test.
+#include "explorercomputerpage.h"
 #include "explorericonframe.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
@@ -303,6 +304,56 @@ private Q_SLOTS:
         f.close();
         QCOMPARE(WindowsIcons::cacheState(), WindowsIcons::CacheState::Valid);
         checkEngine("41 files (file put back)");
+    }
+
+    // ---- the places that ask for it ---------------------------------------------------------------------------------------------
+    // "Este Computador" (every view and the details pane share iconForEntry): the system volume gets the Tux in the Windows theme, the other
+    // fixed drives keep their own icon, OneDrive is still the downloaded one; the Fluent theme has no Tux and no logo (the generic drive).
+    void thisComputerShowsTheTuxForTheSystemVolumeOnlyAndFluentIsUntouched() {
+        QVERIFY(installCache(true));
+        QVERIFY(WindowsIcons::load());
+        ExplorerDriveEntry sys, data, usb;
+        sys.system = true; sys.kind = ExplorerDriveEntry::Fixed;
+        data.kind = ExplorerDriveEntry::Fixed;
+        usb.kind = ExplorerDriveEntry::Removable;
+        const auto pix = [](const ExplorerDriveEntry& e, int s, qreal dpr) {
+            QImage im = ExplorerComputerPage::iconForEntry(e).pixmap(QSize(s, s), dpr).toImage().convertToFormat(QImage::Format_ARGB32);
+            im.setDevicePixelRatio(1);
+            return im;
+        };
+        for(bool dark : {false, true}) {
+            QApplication::setPalette(palette(dark));
+            ExplorerIcons::setWindowsSetPreferred(true);
+            ExplorerIcons::installTheme();
+            for(qreal dpr : {1.0, 1.5, 2.0})
+                for(int s : kSizes) {
+                    const QImage tux = pix(sys, s, dpr);
+                    const QString what = u"%1 px dpr %2 %3"_s.arg(s).arg(dpr).arg(dark ? u"dark"_s : u"light"_s);
+                    QVERIFY2(tux == expectedFramed(dark, qRound(s * dpr)), qPrintable(what));
+                    const Counts c = countsOf(overBackground(tux, dark ? QColor(0x20, 0x20, 0x20) : QColor(Qt::white)));
+                    QVERIFY2(c.green >= 1 && c.yellow >= 2 && c.fakeLogo == 0, qPrintable(what));
+                    QVERIFY2(pix(data, s, dpr) != tux, qPrintable(what + u": a data drive must not be the Tux"_s));
+                    QVERIFY2(pix(usb, s, dpr) != tux, qPrintable(what));
+                }
+            // OneDrive: still the downloaded file (the synthetic one: a solid colour that is a function of its path)
+            const QColor one = QColor::fromHsv(int(qHash(u"Icons/folders/onedrive.ico"_s, 7u) % 360), 220, 210);
+            const QImage od = ExplorerIcons::icon(u"onedrive"_s).pixmap(32, 32).toImage().convertToFormat(QImage::Format_ARGB32);
+            const QRgb c = od.pixel(16, 16);
+            QVERIFY2(qAbs(qRed(c) - one.red()) <= 3 && qAbs(qGreen(c) - one.green()) <= 3 && qAbs(qBlue(c) - one.blue()) <= 3, "the OneDrive icon changed");
+        }
+        // Fluent: no downloaded set, no redrawn layer: drive-system is not an icon and the page falls back to the generic drive, no Tux
+        ExplorerIcons::setWindowsSetPreferred(false);
+        QApplication::setPalette(palette(false));
+        ExplorerIcons::installTheme();
+        QVERIFY(!ExplorerIcons::windowsSetActive());
+        QVERIFY(ExplorerIcons::icon(u"drive-system"_s).isNull());
+        for(int s : kSizes) {
+            const QImage fluent = pix(sys, s, 1.0);
+            QVERIFY(!fluent.isNull());
+            QVERIFY2(fluent == pix(data, s, 1.0), "Fluent: the system drive is the same generic drive");
+            const Counts c = countsOf(overBackground(fluent, Qt::white));
+            QVERIFY2(c.yellow == 0 && c.fakeLogo == 0, "Fluent shows no Tux");
+        }
     }
 
     // ---- QtSvg against the reference renderer -----------------------------------------------------------------------------------
