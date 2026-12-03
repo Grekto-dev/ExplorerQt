@@ -111,6 +111,8 @@ set(pcmanfm_CORE_SRCS
     explorermemtrim.h
     explorerdatetime.h
     explorerfreespace.cpp
+    explorerlivewatch.cpp
+    explorerlivewatch.h
     startupguard.cpp
     startupguard.h
     xdgdir.cpp

@@ -25,6 +25,7 @@
 #include "explorerhomepage.h"
 #include "explorerdetailspane.h"
 #include "explorerfiledialog.h"
+#include "explorerlivewatch.h"
 #include <libfm-qt6/proxyfoldermodel.h>
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/folder.h>
@@ -51,11 +52,6 @@ constexpr int kTimeoutMs = 6000;
 // "superfície|mudança" que HOJE não atualiza sozinha (lacunas medidas; a lista encolhe a cada correção)
 const QSet<QString>& kGaps() {
     static const QSet<QString> gaps = {
-        u"FUSE/rede (sem inotify)|criar arquivo pelo servidor"_s,
-        u"FUSE/rede (sem inotify)|apagar pelo servidor"_s,
-        u"inotify recusado (limite do sistema)|criar arquivo"_s,
-        u"inotify recusado (limite do sistema)|apagar"_s,
-        // (lots of w43-live fix these one by one: docs/fidelity/live-updates.md)
         // search:// is a one-shot walk of the folders (libfm's search job): the result folder has no monitor at all
         u"resultados de pesquisa|arquivo novo que casa (criado por fora)"_s,
         u"resultados de pesquisa|resultado apagado por fora"_s,
@@ -721,6 +717,26 @@ private Q_SLOTS:
         rec(u"inotify recusado (limite do sistema)"_s, u"Atualizar (F5) mostra tudo"_s, waitFor([&] { return s.has(u"new.txt"_s) && !s.has(u"b.txt"_s); }, 12000));
     }
 
+    // ---- 14. a LOCAL folder (inotify works): the slow look never runs. The idle cost of this feature is ZERO there --------------------------------
+    void localFolderCostsNothing() {
+        const QString dir = make(u"d"_s);
+        QVERIFY(outside(dir, u": > a.txt"_s));
+        auto w = open(dir);
+        QTRY_VERIFY(loaded(w));
+        Seen s(w->currentPage());
+        QTRY_VERIFY(s.has(u"a.txt"_s));
+        auto* watch = w->findChild<ExplorerLiveWatch*>();
+        QVERIFY(watch);
+        QTRY_VERIFY_WITH_TIMEOUT(watch->looksTaken() == 1, 5000);   // the one look that classified the file system
+        QTRY_VERIFY(!watch->blind());
+        QTest::qWait(1200);   // (the test intervals are 0.3 s: a blind folder would have been looked at several times by now)
+        QVERIFY(outside(dir, u": > b.txt; : > c.txt; rm a.txt"_s));
+        QTRY_VERIFY(s.has(u"c.txt"_s) && !s.has(u"a.txt"_s));
+        QTest::qWait(800);
+        QCOMPARE(watch->looksTaken(), quint64(1));
+        QVERIFY(!watch->polling());
+    }
+
     // ---- 15. thumbnails: a picture rewritten by another program shows the new picture -------------------------------------------------------
     void thumbnail() {
         const QString dir = make(u"d"_s);
@@ -765,6 +781,7 @@ int main(int argc, char** argv) {
     }
     PCManFM::Application app(argc, argv);
     app.init();
+    PCManFM::ExplorerLiveWatch::setIntervalsForTests(300, 1200, 0);   // the real ones are 8 s .. 32 s
     app.settings().load(u"live-updates-test"_s);
     Fm::FolderConfig::init((config.path() + u"/folders.conf"_s).toUtf8().constData());
     app.setQuitOnLastWindowClosed(false);

@@ -19,6 +19,7 @@
 
 #include "explorerfileicon.h"
 #include "mainwindow.h"
+#include "explorerlivewatch.h"
 #include "explorerbreadcrumb.h"
 #include "explorerdetailspane.h"
 #include "explorerfreespace.h"
@@ -246,6 +247,8 @@ MainWindow::MainWindow(Fm::FilePath path):
     });
     ui.statusbar->setCenteredInfo(settings.centeredStatusInfo());
     syncFreeSpaceActivity();
+    liveWatch_ = new ExplorerLiveWatch(this);
+    syncLiveWatchActivity();
 
     // setup the splitter
     ui.splitter->setStretchFactor(1, 1); // only the right pane can be stretched
@@ -1798,6 +1801,7 @@ void MainWindow::updateStatusBarForCurrentPage() {
     ui.statusbar->setStatus(tabPage->statusText(TabPage::StatusTextNormal), tabPage->statusText(TabPage::StatusTextSelectedFiles));
     ui.statusbar->setFsInfo(tabPage->statusText(TabPage::StatusTextFSInfo));
     updateFreeSpaceLocation(tabPage);
+    syncLiveWatch(tabPage);
 }
 
 // The drive whose free space the centred status text shows: the folder of the page; nothing for the virtual pages (Este Computador, search...).
@@ -1808,6 +1812,14 @@ void MainWindow::syncFreeSpaceActivity() {
     if(want == freeSpace_->active()) return;
     freeSpace_->setActive(want);
     if(want) updateFreeSpaceLocation(currentPage());
+}
+
+void MainWindow::syncLiveWatch(TabPage* tabPage) {
+    if(liveWatch_ && tabPage == currentPage()) liveWatch_->setPage(tabPage);
+}
+
+void MainWindow::syncLiveWatchActivity() {
+    if(liveWatch_) liveWatch_->setActive(isVisible() && !isMinimized() && isActiveWindow());
 }
 
 void MainWindow::updateFreeSpaceLocation(TabPage* tabPage) {
@@ -2141,6 +2153,7 @@ void MainWindow::onTabPageStatusChanged(int type, QString statusText) {
             if(type == TabPage::StatusTextNormal) {   // a folder (re)loaded or its content changed: the free space may have changed too
                 updateFreeSpaceLocation(tabPage);
                 if(freeSpace_) freeSpace_->refresh();
+                syncLiveWatch(tabPage);
                 for(Fm::PathBar* bar : findChildren<Fm::PathBar*>()) BreadcrumbBehavior::contentChanged(bar);   // the last crumb's chevron follows the sub-folders that appear / go (no polling: libfm told us)
             }
             break;
@@ -2436,7 +2449,12 @@ bool MainWindow::event(QEvent* event) {
         break;
     case QEvent::WindowActivate:
         lastActive_ = this;
+        syncLiveWatchActivity();
+        if(liveWatch_) liveWatch_->kick();
         if(TabPage* page = currentPage()) page->windowActivated();   // Início / Este Computador show what other programs did meanwhile
+        break;
+    case QEvent::WindowDeactivate:
+        syncLiveWatchActivity();
         break;
     case QEvent::DynamicPropertyChange:   // the navigation pane tells whether the Lixeira holds something (it owns the monitor): the bar follows
         if(static_cast<QDynamicPropertyChangeEvent*>(event)->propertyName() == "explorerTrashFull") {
@@ -2447,7 +2465,7 @@ bool MainWindow::event(QEvent* event) {
     case QEvent::Show:
     case QEvent::Hide:
     case QEvent::WindowStateChange:
-        QTimer::singleShot(0, this, [this] { syncFreeSpaceActivity(); });   // after the new visibility/state is in force
+        QTimer::singleShot(0, this, [this] { syncFreeSpaceActivity(); syncLiveWatchActivity(); });   // after the new visibility/state is in force
         break;
     default:
         break;
