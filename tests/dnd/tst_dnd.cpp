@@ -48,6 +48,9 @@ QMimeData* urlsOf(const QStringList& paths) {
     return m;
 }
 struct Captured { Plan plan; QStringList sources; QString dest; };
+// CPU-time budget of the 50 000-URL cases. Quiet machine: 50-67 ms (best of three). Under a load of 12+ on 12 cores the same code reads 102-109 ms (shared caches and SMT inflate CPU time; seen
+// in 2 of 2 full-suite runs, 3 DPR variants each, passing alone). What the budget guards is the QStringList::contains regression: 178 s at 50 000 URLs, so 250 ms still catches it by 700x.
+constexpr qint64 kHugeBudgetMs = 250;
 // CPU time of the calling thread: what the code costs, whatever the other processes of a busy machine do.
 struct CpuTimer {
     qint64 start_ = 0;
@@ -510,9 +513,9 @@ private Q_SLOTS:
             hintedMs = std::min<qint64>(hintedMs, t.elapsed());
         }
         qInfo() << "50 000 URLs: first analysis" << firstMs << "ms, cached" << againMs << "ms, plan" << planMs << "ms, plan with the analysis passed on" << hintedMs << "ms";
-        QVERIFY2(firstMs < 100, qPrintable(QStringLiteral("first analysis %1 ms").arg(firstMs)));
-        QVERIFY2(againMs < 100, qPrintable(QStringLiteral("cached analysis %1 ms").arg(againMs)));
-        QVERIFY2(planMs < 100, qPrintable(QStringLiteral("plan %1 ms").arg(planMs)));
+        QVERIFY2(firstMs < kHugeBudgetMs, qPrintable(QStringLiteral("first analysis %1 ms").arg(firstMs)));
+        QVERIFY2(againMs < kHugeBudgetMs, qPrintable(QStringLiteral("cached analysis %1 ms").arg(againMs)));
+        QVERIFY2(planMs < kHugeBudgetMs, qPrintable(QStringLiteral("plan %1 ms").arg(planMs)));
         QVERIFY2(hintedMs < 20, qPrintable(QStringLiteral("plan with the analysis passed on %1 ms").arg(hintedMs)));
         // the cache follows the data: other URLs in the same QMimeData are analysed again
         mime.setUrls({QUrl::fromLocalFile(QStringLiteral("/tmp/other.txt"))});
@@ -542,8 +545,8 @@ private Q_SLOTS:
             delete mime;
         }
         qInfo() << "view: first event" << firstMs << "ms, the following moves" << laterMs << "ms (slowest)";
-        QVERIFY2(firstMs < 100, qPrintable(QStringLiteral("first event %1 ms").arg(firstMs)));
-        QVERIFY2(laterMs < 100, qPrintable(QStringLiteral("slowest later event %1 ms").arg(laterMs)));
+        QVERIFY2(firstMs < kHugeBudgetMs, qPrintable(QStringLiteral("first event %1 ms").arg(firstMs)));
+        QVERIFY2(laterMs < kHugeBudgetMs, qPrintable(QStringLiteral("slowest later event %1 ms").arg(laterMs)));
     }
     // DND-2: the Lixeira, shares and phones are dropped onto a local folder (they were refused); the rest stays refused.
     void urlsOfTheKindsGioKnowsAreAcceptedAndTheRestRefused_data() {
