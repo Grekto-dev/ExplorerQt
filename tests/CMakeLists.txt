@@ -358,6 +358,7 @@ add_subdirectory(w27int)
 # uses the Windows-icon test hooks (EXPLORER_TEST_HOOKS): not built in a distributable (Release) configuration
 if(EXPLORER_TEST_HOOKS)
     add_subdirectory(w28perf)
+    add_subdirectory(boot)   # w39: start-up reads (zoneinfo walk, catalogue opens)
 endif()
 
 add_subdirectory(legacy)
