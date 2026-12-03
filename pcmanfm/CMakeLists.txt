@@ -115,6 +115,8 @@ set(pcmanfm_CORE_SRCS
     explorerfreespace.cpp
     explorertrashorigins.cpp
     explorertrashorigins.h
+    explorermenudot.cpp
+    explorermenudot.h
     explorerlivewatch.cpp
     explorerlivewatch.h
     startupguard.cpp

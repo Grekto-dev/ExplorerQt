@@ -19,6 +19,7 @@
 
 #include "explorerfileicon.h"
 #include "mainwindow.h"
+#include "explorermenudot.h"
 #include "explorerlivewatch.h"
 #include "explorerbreadcrumb.h"
 #include "explorerdetailspane.h"
@@ -290,11 +291,15 @@ MainWindow::MainWindow(Fm::FilePath path):
     group->addAction(ui.actionByFileType);
     group->addAction(ui.actionByOwner);
     group->addAction(ui.actionByGroup);
+    // w45: the checked column and the checked direction are marked with the Windows dot (a QSS menu draws a checkable action's icon where the check
+    // mark would be; this icon paints only in its On state). The three non-exclusive rows below keep their check marks.
+    for(QAction* a : group->actions()) a->setIcon(explorerMenuDotIcon());
 
     group = new QActionGroup(ui.menuSorting);
     group->setExclusive(true);
     group->addAction(ui.actionAscending);
     group->addAction(ui.actionDescending);
+    for(QAction* a : group->actions()) a->setIcon(explorerMenuDotIcon());
 
     group = new QActionGroup(ui.menuPathBarStyle);
     group->setExclusive(true);
