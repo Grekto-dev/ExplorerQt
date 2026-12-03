@@ -28,7 +28,6 @@
 #include <memory>
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/foldermodel.h>
-#include "desktopwindow.h"
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/core/thumbnailjob.h>
 #include <libfm-qt6/core/archiver.h>
@@ -293,10 +292,6 @@ public:
 
     void setCloseOnUnmount(bool value) {
         closeOnUnmount_ = value;
-    }
-
-    DesktopWindow::WallpaperMode wallpaperMode() const {
-        return DesktopWindow::WallpaperMode(wallpaperMode_);
     }
 
     void setWallpaperMode(int wallpaperMode) {
