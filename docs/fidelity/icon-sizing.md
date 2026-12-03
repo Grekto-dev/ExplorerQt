@@ -119,7 +119,7 @@ O `file-ps1` a 106 px: 101×105 → 90×93 (a ilustração de 1,0 da caixa passo
 
 ## O cache real e o cache de imagens enquadradas
 
-`W25_REAL_ICONS=<dir do icons-windows> tst_iconsizing theWindowsThemeFitsEveryFileRoleToItsFrame` roda a mesma verificação com os 41 `.ico` reais baixados (a cópia verificada
+`W25_REAL_ICONS=<dir do icons-windows> tst_iconsizing theWindowsThemeFitsEveryFileRoleToItsFrame` roda a mesma verificação com os 40 `.ico` reais baixados (41 até a onda 40: o do disco do sistema saiu, ver icon-themes.md) (a cópia verificada
 do cache do perfil `visual-preview`): 8/8 (claro/escuro × DPR 1, 1,5, 2). Um processo a mais de cache: `ExplorerIcons::icon()` cria um motor por chamada, por isso as imagens
 enquadradas ficam num cache do processo (chave: papel, caixa, esquema, camada, estado, época do tema). Sem ele a página de Preferências levava ~280 s no teste
 `windows-theme` (cada ícone refeito a cada pintura); com ele o teste inteiro leva ~55 s.

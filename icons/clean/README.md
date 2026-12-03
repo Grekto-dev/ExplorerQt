@@ -9,4 +9,7 @@ automático, nenhum arquivo do Windows; regras em `docs/fidelity/icon-cleanroom-
   (`Inherits=win11-fluent[-dark]`) mais `redrawn-names.json` e `redrawn-aliases.json`; o recurso Qt `redrawn_icons` os embute **sempre**
   (`pcmanfm/CMakeLists.txt`). Ele só é consultado quando o tema de ícones **Windows** está ativo; o tema Fluent não o usa.
 - Ordem no tema Windows: ícone do Hayden (baixado pelo usuário) > este redesenho > Fluent. Papel → fonte: `docs/fidelity/icon-themes.md`.
+- `source/`: arte entregue pelo dono do projeto, **byte a byte** (a engrenagem de `settings` e, desde a onda 41, o Tux sobre um disco rígido que é a unidade do sistema,
+  `drive-system`: no lugar do ícone baixado cujo desenho era o logotipo do Windows); o que mudou na cópia de `svg/`, o sha256 e o crédito cortesia
+  do Tux estão em `source/README.md`; `tools/icons/derive_tux_drive.py --check` confere a derivação.
 - Verificação: `python3 tools/icons/cleanroom_check.py` e `python3 tools/icons/build_clean_theme.py --check` (o CTest `windows-icons-contract` roda os dois).
