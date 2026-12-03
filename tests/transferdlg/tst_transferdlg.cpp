@@ -30,6 +30,7 @@
 #include <fcntl.h>
 #include <functional>
 #include <gio/gio.h>
+#include <clocale>
 #include <memory>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -1349,6 +1350,74 @@ private Q_SLOTS:
             QCOMPARE(got, Fm::Job::ErrorAction::CONTINUE);                           // the copy goes on (never an abort of the whole job)
             g_error_free(e);
         }
+    }
+
+    // ---- Debug 6 (QA2 T1/T3): GLib's own texts reach the error page in the app's words -------------------------------------------------
+    void glibErrorTextsAreRewrittenButOtherMessagesAreNot() {
+        using F = QString;
+        const auto tr = [](const char* s) { return QString::fromUtf8(s); };
+        // GLib's English text, with the full path of the folder: only the folder's name is shown
+        QCOMPARE(ExplorerTransferFormat::glibError(F(QStringLiteral("Error opening directory '/tmp/x/dirx': Permissão negada")), F()),
+                 tr("Não foi possível abrir a pasta “dirx”: Permissão negada"));
+        QCOMPARE(ExplorerTransferFormat::glibError(F(QStringLiteral("Error opening directory “/tmp/x/dir y/”: Permission denied")), F()),
+                 tr("Não foi possível abrir a pasta “dir y”: Permission denied"));
+        // splicing: the file being copied is named when known
+        QCOMPARE(ExplorerTransferFormat::glibError(F(QStringLiteral("Error splicing file: No space left on device")), F(QStringLiteral("grande.bin"))),
+                 tr("Não foi possível copiar o arquivo “grande.bin”: No space left on device"));
+        QCOMPARE(ExplorerTransferFormat::glibError(F(QStringLiteral("Error splicing file: No space left on device")), F()),
+                 tr("Não foi possível copiar o arquivo: No space left on device"));
+        // the same text in the language GLib runs in: the pt-BR rendering "Erro ao unir o arquivo" is recognised through GLib's own catalogue
+        const char* previous = ::setlocale(LC_MESSAGES, nullptr);
+        const QByteArray saved = previous ? QByteArray(previous) : QByteArray("C");
+        if(::setlocale(LC_MESSAGES, "pt_BR.UTF-8")) {
+            const QString localized = QString::fromUtf8(g_dgettext("glib20", "Error splicing file: %s"));
+            if(localized != QStringLiteral("Error splicing file: %s")) {
+                QCOMPARE(ExplorerTransferFormat::glibError(QString(localized).replace(QStringLiteral("%s"), QStringLiteral("Não há espaço disponível no dispositivo")), F(QStringLiteral("a.bin"))),
+                         tr("Não foi possível copiar o arquivo “a.bin”: Não há espaço disponível no dispositivo"));
+            }
+            ::setlocale(LC_MESSAGES, saved.constData());
+        }
+        // everything else is untouched
+        for(const QString& other : {F(QStringLiteral("Cannot copy a directory into itself!")), F(QStringLiteral("Permissão negada")), F(QStringLiteral("Error splicing files in bulk")), F()})
+            QCOMPARE(ExplorerTransferFormat::glibError(other, F(QStringLiteral("x"))), other);
+    }
+    void theErrorPageShowsTheRewrittenText() {
+        for(const auto& c : {std::pair{QStringLiteral("Error opening directory '/tmp/q/dirx': Permissão negada"), QStringLiteral("Não foi possível abrir a pasta “dirx”: Permissão negada")},
+                             std::pair{QStringLiteral("Error splicing file: Não há espaço disponível no dispositivo"), QStringLiteral("Não há espaço disponível no dispositivo")}}) {
+            DialogFixture fx;
+            QString shown;
+            drivePage([&](ExplorerConflictDialog* d) { shown = d->headline(); d->skipButton()->click(); });
+            GError* e = g_error_new_literal(G_IO_ERROR, G_IO_ERROR_FAILED, c.first.toUtf8().constData());
+            fx.dialog->error(e, Fm::Job::ErrorSeverity::MODERATE);
+            g_error_free(e);
+            QVERIFY2(shown.contains(c.second), qPrintable(QStringLiteral("page: '") + shown + QStringLiteral("'")));
+            QVERIFY2(!shown.contains(QStringLiteral("Error ")) && !shown.contains(QStringLiteral("unir")), qPrintable(shown));
+            if(c.first.contains(QStringLiteral("splicing"))) QVERIFY2(shown.startsWith(QStringLiteral("Não foi possível copiar o arquivo “")), qPrintable(shown));   // names the file being copied
+        }
+    }
+
+    // ---- Debug 6 (QA2 T2): restoring from the Lixeira names the bin, not "trash:" / "/" ---------------------------------------------------
+    void restoringFromTheLixeiraNamesTheBinInTheSummaryAndTheComparison() {
+        Fm::FilePathList sources;
+        sources.push_back(Fm::FilePath::fromUri("trash:///u2.txt"));
+        Fm::FileOperation operation(Fm::FileOperation::UnTrash, sources);
+        std::unique_ptr<ExplorerTransferDialog> dialog(qobject_cast<ExplorerTransferDialog*>(createExplorerTransferDialog(&operation)));
+        QVERIFY(dialog);
+        dialog->setSourceFiles(sources);
+        dialog->setPrepared();
+        auto* summary = dialog->findChild<QLabel*>(QStringLiteral("transferSummary"));
+        QVERIFY(summary);
+        const QString text = summary->text();
+        QVERIFY2(text.contains(QStringLiteral("Lixeira")) && !text.contains(QStringLiteral("trash:")), qPrintable(text));
+        // the folder of the item in the comparison list
+        GFileInfo* gi = g_file_info_new();
+        g_file_info_set_name(gi, "u2.txt");
+        g_file_info_set_display_name(gi, "u2.txt");
+        const Fm::FilePath item = Fm::FilePath::fromUri("trash:///u2.txt");
+        const Fm::FileInfo trashed(Fm::GFileInfoPtr{gi, false}, item, item.parent());
+        QCOMPARE(ExplorerTransferDialog::conflictFolderName(trashed), QStringLiteral("Lixeira"));
+        ConflictFixture fx({QStringLiteral("a.txt")}, {QStringLiteral("a.txt")}, {QStringLiteral("a.txt")});
+        QCOMPARE(ExplorerTransferDialog::conflictFolderName(fx.info(QStringLiteral("dst1/a.txt"))), QStringLiteral("dst1"));   // a normal folder keeps its name
     }
 
     void moderateErrorOffersRetryIgnoreAndCancelWithTheRightActions_data() {

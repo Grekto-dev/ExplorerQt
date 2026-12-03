@@ -32,6 +32,9 @@ public:
     explicit ExplorerTransferDialog(Fm::FileOperation* operation);
     ~ExplorerTransferDialog() override;
     void setSourceFiles(const Fm::FilePathList& files) override;
+    // The folder a conflict page / the comparison list names for `file` ("Arquivos de <folder>"): the folder's name, and "Lixeira" for an item of the bin
+    // (whose folder, trash:///, has no name of its own). Public so a test can ask it of a synthetic item.
+    static QString conflictFolderName(const Fm::FileInfo& file);
     void setDestPath(const Fm::FilePath& destination) override;
     void setPrepared() override;
     void setCurFile(QString file) override;

@@ -414,10 +414,20 @@ void ExplorerTransferDialog::setDetailsExpanded(bool expanded, bool remember) {
     detailsButton_->update();
 }
 
+QString ExplorerTransferDialog::conflictFolderName(const Fm::FileInfo& file) {
+    // a trashed item's folder is trash:/// (named "/"): it is "Lixeira" (QA2 T2, "Arquivos de /")
+    if(file.path().hasUriScheme("trash")) return QCoreApplication::translate("PCManFM::ExplorerNav", "Lixeira");
+    return file.dirPath().isValid() ? QString::fromUtf8(file.dirPath().baseName().get()) : QString();
+}
+
 void ExplorerTransferDialog::setSourceFiles(const Fm::FilePathList& files) {
     sourcePaths_ = files;
     sourceCount_ = std::max<std::size_t>(files.size(), 1);
-    if(!files.empty()) {
+    if(!files.empty() && files.front().hasUriScheme("trash")) {
+        // Debug 6 (QA2 T2): restoring from the Lixeira read "Restaurando 1 item: trash:" (the folder of "trash:///x" is "trash:")
+        sourceName_ = safeName(QCoreApplication::translate("PCManFM::ExplorerNav", "Lixeira"));
+    }
+    else if(!files.empty()) {
         const QString path = QString::fromUtf8(files.front().toString().get());
         sourceName_ = QFileInfo(QFileInfo(path).absolutePath()).fileName();
         if(sourceName_.isEmpty()) sourceName_ = QFileInfo(path).fileName();
@@ -960,8 +970,7 @@ Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::askRename(const F
     const auto facts = [](const Fm::FileInfo& f) {
         ExplorerConflictDialog::FileFacts x;
         x.name = safeName(f.displayName());
-        const QString parent = f.dirPath().isValid() ? QString::fromUtf8(f.dirPath().baseName().get()) : QString();
-        x.folder = safeName(parent);
+        x.folder = safeName(conflictFolderName(f));
         x.size = f.size();
         x.modified = QDateTime::fromSecsSinceEpoch(qint64(f.mtime()));
         return x;
@@ -1059,7 +1068,7 @@ Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSe
         }
         return Fm::Job::ErrorAction::CONTINUE;      // the trash job goes on with the next item; this one stays unless the user said Sim
     }
-    const QString detail = err && err->message ? safeName(QString::fromUtf8(err->message)) : QString();
+    const QString detail = err && err->message ? safeName(ExplorerTransferFormat::glibError(QString::fromUtf8(err->message), currentFileName_)) : QString();
     QString title = tr("Erro");
     QString message = detail.isEmpty() ? tr("A operação não pôde ser concluída.") : detail;
     if(err && err->domain == G_IO_ERROR && err->code == G_IO_ERROR_BUSY) {
