@@ -738,7 +738,7 @@ private Q_SLOTS:
             QCursor::setPos(onItem);                         // down to an item of the popup
             QTest::qWait(30);
             menu->close();
-            QTimer::singleShot(0, w.get(), [&] {             // the item's action: a modal dialog opens where the pointer is
+            QTimer::singleShot(0, w.get(), [&, onItem] {     // the item's action: a modal dialog opens where the pointer is (onItem BY VALUE: this runs after the timer's lambda returned)
                 QDialog dlg(w.get());
                 dlg.setModal(true);
                 dlg.setGeometry(QRect(onItem - QPoint(100, 60), QSize(300, 200)));
