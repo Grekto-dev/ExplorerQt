@@ -202,7 +202,6 @@ protected Q_SLOTS:
 
     void onLastWindowClosed();
     void onSaveStateRequest(QSessionManager& manager);
-    void initVolumeManager();
 
     void onVirtualGeometryChanged(const QRect& rect);
     void onAvailableGeometryChanged(const QRect& rect);
@@ -217,10 +216,6 @@ protected Q_SLOTS:
 protected:
     //virtual bool eventFilter(QObject* watched, QEvent* event);
     bool parseCommandLineArgs();
-    DesktopWindow* createDesktopWindow(int screenNum, const QString& screenName = QString());
-    bool autoMountVolume(GVolume* volume, bool interactive = true);
-
-    static void onVolumeAdded(GVolumeMonitor* monitor, GVolume* volume, Application* pThis);
 
 private Q_SLOTS:
     void onUserDirsChanged();
@@ -258,7 +253,6 @@ private:
     QTranslator translator;
     QTranslator fallbackTranslator;   // pcmanfm-qt_en under the locale's own catalogue (see init())
     QTranslator qtTranslator;
-    GVolumeMonitor* volumeMonitor_;
 
     QFileSystemWatcher* userDirsWatcher_;
     QString userDirsFile_;

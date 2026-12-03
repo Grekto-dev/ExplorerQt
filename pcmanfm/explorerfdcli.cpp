@@ -673,8 +673,8 @@ int runFileDialogCli(int& argc, char** argv) {
 #ifdef EXPLORER_TEST_HOOKS
     if(const QByteArray qmDir = qgetenv("EXPLORERQT_FD_TEST_QMDIR"); !qmDir.isEmpty()) dirs.prepend(QFile::decodeName(qmDir));   // a build tree has no share/explorerqt/translations
 #endif
-    const QStringList installed = PCManFM::ExplorerLanguage::installedCodes(dirs);
-    if(locale.isEmpty() || (!installed.contains(locale) && !installed.contains(locale.section(QLatin1Char('_'), 0, 0)))) {
+    // w39: only the catalogues named for the language in use are opened (not all ~56 of them)
+    if(locale.isEmpty() || (!PCManFM::ExplorerLanguage::hasCatalogue(dirs, locale) && !PCManFM::ExplorerLanguage::hasCatalogue(dirs, locale.section(QLatin1Char('_'), 0, 0)))) {
         locale = PCManFM::ExplorerLanguage::englishCode();
     }
     QLocale::setDefault(QLocale(locale));   // dates and numbers follow the chosen language, as in the main window

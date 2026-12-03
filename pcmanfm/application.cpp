@@ -127,7 +127,6 @@ Application::Application(int& argc, char** argv):
     desktopWindows_(),
     preferencesDialog_(),
     editBookmarksialog_(),
-    volumeMonitor_(nullptr),
     userDirsWatcher_(nullptr),
     lxqtRunning_(false),
     openingLastTabs_(false) {
@@ -225,11 +224,6 @@ Application::Application(int& argc, char** argv):
 
 Application::~Application() {
     //desktop()->removeEventFilter(this);
-
-    if(volumeMonitor_) {
-        g_signal_handlers_disconnect_by_func(volumeMonitor_, gpointer(onVolumeAdded), this);
-        g_object_unref(volumeMonitor_);
-    }
 
     // if(enableDesktopManager_)
     //   removeNativeEventFilter(this);
@@ -464,9 +458,12 @@ void Application::init() {
 void Application::installLanguage(const QString& choice) {
     const QString appDir = QCoreApplication::applicationDirPath();
     QString locale = ExplorerLanguage::localeName(choice);
-    const QStringList installed = ExplorerLanguage::installedCodes(translationDirs(appDir));
-    if(choice != ExplorerLanguage::systemCode() && !installed.contains(locale) && !installed.contains(locale.section(QLatin1Char('_'), 0, 0))) {
-        locale = ExplorerLanguage::englishCode();   // a language that was saved but has no catalogue (any more): English, never a half-translated mix
+    // w39: only the catalogues named for the language in use are opened (installedCodes() opened all ~56 on every start); "system" asks for none.
+    if(choice != ExplorerLanguage::systemCode()) {
+        const QStringList dirs = translationDirs(appDir);
+        if(!ExplorerLanguage::hasCatalogue(dirs, locale) && !ExplorerLanguage::hasCatalogue(dirs, locale.section(QLatin1Char('_'), 0, 0))) {
+            locale = ExplorerLanguage::englishCode();   // a language that was saved but has no catalogue (any more): English, never a half-translated mix
+        }
     }
     if(choice != ExplorerLanguage::systemCode()) {
         QLocale::setDefault(QLocale(locale));   // dates, numbers and sorting follow the chosen language, not the desktop's
@@ -1253,12 +1250,6 @@ void Application::onPropJobFinished() {
     }
 }
 
-DesktopWindow* Application::createDesktopWindow(int screenNum, const QString& screenName) {
-    Q_UNUSED(screenNum);
-    Q_UNUSED(screenName);
-    return nullptr;
-}
-
 void Application::applyIconThemeAtStartup() {
     // Appearance/IconTheme (EXPLORER_ICON_SET still wins). Windows is applied only from a cache that verifies (every file against its pinned
     // sha256); anything else deletes the cache, goes back to Fluent and says so. Nothing is ever downloaded here.
@@ -1354,21 +1345,6 @@ void Application::editBookmarks() {
         editBookmarksialog_ = new Fm::EditBookmarksDialog(Fm::Bookmarks::globalInstance());
     }
     editBookmarksialog_.data()->show();
-}
-
-void Application::initVolumeManager() {
-}
-
-bool Application::autoMountVolume(GVolume* volume, bool interactive) {
-    Q_UNUSED(volume);
-    Q_UNUSED(interactive);
-    return false;
-}
-
-// static
-void Application::onVolumeAdded(GVolumeMonitor* /*monitor*/, GVolume* volume, Application* pThis) {
-    Q_UNUSED(volume);
-    Q_UNUSED(pThis);
 }
 
 #if 0

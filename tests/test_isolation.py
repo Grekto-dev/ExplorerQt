@@ -50,6 +50,12 @@ class IsolationContracts(unittest.TestCase):
         settings = text("pcmanfm/settings.cpp")
         self.assertNotIn("QTimer::singleShot(3000, this, &Application::initVolumeManager)", app)
         self.assertNotIn('g_signal_connect(volumeMonitor_, "volume-added"', app)
+        # w39: the empty stubs of the old volume manager / desktop window chain are gone (nothing called them: nm of the binary had them only
+        # because the Q_SLOT table and the class listed them), so a volume monitor cannot come back through a forgotten slot
+        header = text("pcmanfm/application.h")
+        for name in ("initVolumeManager", "onVolumeAdded", "autoMountVolume", "createDesktopWindow", "volumeMonitor_"):
+            self.assertNotIn(name, app, name)
+            self.assertNotIn(name, header, name)
         self.assertRegex(settings, r"mountOnStartup_\(false\)")
         self.assertRegex(settings, r"mountRemovable_\(false\)")
         self.assertRegex(settings, r"autoRun_\(false\)")
