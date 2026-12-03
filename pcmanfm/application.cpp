@@ -34,6 +34,7 @@
 #include <QProcess>
 #include <QLibraryInfo>
 #include <QFile>
+#include <QMenu>
 #include <QMessageBox>
 #include <QPointer>
 #include <QCommandLineParser>
@@ -92,9 +93,38 @@ namespace PCManFM {
 static const char* serviceName = "org.grekto.ExplorerQt";
 static const char* ifaceName = "org.grekto.ExplorerQt.Application";
 
+#ifdef KeyPress
+#undef KeyPress   // X11's macro of the same name (pulled in by a Qt header) would swallow QEvent::KeyPress
+#endif
+namespace {
+// Debug 6 (QA2 V4): Windows draws the access-key underline of a menu item only once the keyboard drives the menu. The menus of the app (all of
+// them, not only the "classic" context menus, which have their own MnemonicStyle) hide it until a key is pressed in the popup; the property is
+// dropped again when the popup closes. The mnemonics themselves always work.
+class MenuMnemonicFilter final : public QObject {
+public:
+    explicit MenuMnemonicFilter(QObject* parent) : QObject(parent) {}
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        const QEvent::Type type = event->type();
+        if(type != QEvent::KeyPress && type != QEvent::Hide) return false;
+        auto* menu = qobject_cast<QMenu*>(watched);
+        if(!menu) return false;
+        const bool show = type == QEvent::KeyPress;
+        if(menu->property("explorerShowMnemonics").toBool() != show) {
+            menu->setProperty("explorerShowMnemonics", show);
+            if(show) menu->update();
+        }
+        return false;
+    }
+};
+}   // namespace
+
 int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget, QStyleHintReturn* returnData) const {
     // w28 (UBSan F4): the style is also used under a plain QApplication (tests): qApp is not always an Application
     Application* app = qobject_cast<Application*>(qApp);
+    if(hint == QStyle::SH_UnderlineShortcut && qobject_cast<const QMenu*>(widget) && !widget->property("explorerShowMnemonics").toBool()) {
+        return 0;   // see MenuMnemonicFilter
+    }
     if(hint == QStyle::SH_ItemView_ActivateItemOnSingleClick) {
         if (app && app->settings().singleClick()) {
             return true;
@@ -150,6 +180,7 @@ Application::Application(int& argc, char** argv):
     // Every QMessageBox of the app (ours, libfm's, Qt's static helpers) is shown with the Windows 11 frame and content; opt-in switch:
     // ExplorerMessageBoxFilter::kEnabledByDefault / setEnabled() / EXPLORER_MSGBOX_SKIN=0|1.
     ExplorerMessageBoxFilter::install(this);
+    installEventFilter(new MenuMnemonicFilter(this));   // V4: access-key underlines of menus only after a key press
     ExplorerTransient::install(this);   // L7: libfm's drop menu, tooltips of the command bar, suggestion popup of the address bar
     ExplorerDialogSkin::install(this);   // generic QDialogs (About, Preferences, Open/Save, colour, font ...): same frame + controls; EXPLORER_DIALOG_SKIN=0 off
     ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);   // existing Yes / No questions (libfm's delete / trash prompts too): Esc = No, never a destructive answer

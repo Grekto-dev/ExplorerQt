@@ -78,6 +78,43 @@ private Q_SLOTS:
     void initTestCase() { QVERIFY(fixture_.isValid()); QFile f(fixture_.path() + u"/a.txt"_s); QVERIFY(f.open(QIODevice::WriteOnly)); }
     void cleanup() { QApplication::setLayoutDirection(Qt::LeftToRight); QApplication::setPalette(paletteFor(false)); }
 
+    // Debug 6 (QA2 V4): no access-key underline in a menu until a key is pressed in it (Windows draws it only once the keyboard drives the menu)
+    void menusShowNoMnemonicUnderlineUntilAKeyIsPressed() {
+        WinPtr w(new MainWindow(Fm::FilePath::fromLocalPath(fixture_.path().toUtf8().constData())));
+        w->resize(1104, 642);
+        w->show();
+        QTest::qWaitForWindowExposed(w.get());
+        QTest::qWait(400);
+        auto* button = w->findChild<QToolButton*>(u"explorerSort"_s);
+        QVERIFY(button && button->menu());
+        QMenu* menu = button->menu();
+        QStringList original;
+        for(QAction* a : menu->actions()) original << a->text();
+        QVERIFY2(std::any_of(original.begin(), original.end(), [](const QString& t) { return t.contains(u'&'); }), "the menu has mnemonics to hide");
+        const auto grabOpen = [&]() -> QImage {
+            menu->popup(button->mapToGlobal(QPoint(0, button->height())));
+            QTest::qWaitFor([&] { return menu->isVisible(); }, 5000);
+            menu->setActiveAction(nullptr);
+            QTest::qWait(150);
+            return menu->grab().toImage();
+        };
+        // the reference: the same menu with the ampersands removed (nothing to underline)
+        for(QAction* a : menu->actions()) { QString t = a->text(); t.remove(u'&'); a->setText(t); }
+        const QImage plain = grabOpen();
+        menu->close();
+        for(int i = 0; i < menu->actions().size(); ++i) menu->actions().at(i)->setText(original.at(i));
+        QTRY_VERIFY(!menu->isVisible());
+        const QImage fresh = grabOpen();
+        QVERIFY2(fresh == plain, "a freshly opened menu draws no underline");
+        QTest::keyClick(menu, Qt::Key_Down);
+        QTest::qWait(150);
+        QVERIFY2(menu->grab().toImage() != plain, "after a key press the access keys are underlined");
+        menu->close();
+        QTRY_VERIFY(!menu->isVisible());
+        QVERIFY2(grabOpen() == plain, "closing the menu hides them again");
+        menu->close();
+    }
+
     void theActiveColumnAndTheActiveDirectionAreMarkedAndTheMarksMove_data() {
         QTest::addColumn<bool>("dark");
         QTest::addColumn<bool>("rtl");
