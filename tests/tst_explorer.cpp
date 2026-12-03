@@ -1076,7 +1076,7 @@ private Q_SLOTS:
     // ---- ui-quick: atalhos, traduções e menus ----
     void ptBrShortcutTranslationsStayPortableAndValid() {
         const auto messages = readPtBrTs();
-        QVERIFY2(messages.size() > 470, "pt_BR .ts not read");
+        QVERIFY2(messages.size() > 390, "pt_BR .ts not read");   // 417 live messages; 497 before the desktop dialogs (lote D) left the catalogue
         int checked = 0; QStringList bad;
         for(const auto& m : messages) {
             if(!looksLikeShortcutSource(m.source) || m.translation.isEmpty()) continue;
@@ -1213,8 +1213,7 @@ private Q_SLOTS:
                                   QStringLiteral("&By File Name"), QStringLiteral("Show &Hidden"), QStringLiteral("&Ascending"),
                                   QStringLiteral("&Descending"), QStringLiteral("Open &Terminal"), QStringLiteral("Show Thumbnails")};
         const QHash<QString,QString> expected{
-            {QStringLiteral("&Move to Trash"), QStringLiteral("&Mover para a Lixeira")},
-            {QStringLiteral("Empty Trash"), QStringLiteral("Esvaziar Lixeira")}};
+            {QStringLiteral("&Move to Trash"), QStringLiteral("&Mover para a Lixeira")}};   // ("Empty Trash" was the removed desktop window's own entry)
         QStringList bad; QSet<QString> found;
         for(const auto& m : messages) {
             if(retired.contains(m.source)) bad << QStringLiteral("stale key ") + m.source;
