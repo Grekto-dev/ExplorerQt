@@ -25,6 +25,7 @@
 #include <QPainter>
 #include <QTreeView>
 #include <QTemporaryDir>
+#include <gio/gio.h>
 #include <pwd.h>
 #include <unistd.h>
 
@@ -41,12 +42,58 @@ QPalette paletteFor(bool dark) {
     return p;
 }
 QString trashRoot() { return QString::fromLocal8Bit(qgetenv("XDG_DATA_HOME")) + u"/Trash"_s; }
+
+// What gvfsd-trash ITSELF reports for trash:/// (a plain GIO query, nothing of the app): the number of items, or -1 with the reason. This is the line
+// between the two kinds of failure of this test: when the daemon does not see the files the test wrote (its file monitor / inotify instance is
+// missing, the daemon is slow to start, or it is wedged), nothing the app does can show them: that is the session, not the pane.
+int daemonItemCount(QString* error) {
+    if(qEnvironmentVariableIsSet("TRASHLIVE_SELFTEST_BLIND")) { if(error) *error = u"(selftest: the daemon is made blind)"_s; return -1; }   // proves the skip path
+    GFile* gf = g_file_new_for_uri("trash:///");
+    GError* err = nullptr;
+    GFileInfo* info = g_file_query_info(gf, G_FILE_ATTRIBUTE_TRASH_ITEM_COUNT, G_FILE_QUERY_INFO_NONE, nullptr, &err);
+    int count = -1;
+    if(info) { count = int(g_file_info_get_attribute_uint32(info, G_FILE_ATTRIBUTE_TRASH_ITEM_COUNT)); g_object_unref(info); }
+    else if(error) *error = QString::fromUtf8(err ? err->message : "no answer");
+    if(err) g_error_free(err);
+    g_object_unref(gf);
+    return count;
+}
+// inotify instances in use by this user (every process) against the per-user limit: gvfsd-trash needs one for its monitor.
+QString inotifyUse() {
+    int used = 0;
+    const QDir proc(u"/proc"_s);
+    for(const QString& pid : proc.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+        bool number = false; pid.toInt(&number);
+        if(!number) continue;
+        const QDir fds(u"/proc/"_s + pid + u"/fd"_s);
+        for(const QString& fd : fds.entryList(QDir::NoDotAndDotDot)) if(QFile::symLinkTarget(fds.filePath(fd)).contains(u"inotify"_s)) ++used;
+    }
+    QFile limit(u"/proc/sys/fs/inotify/max_user_instances"_s);
+    const QString max = limit.open(QIODevice::ReadOnly) ? QString::fromLatin1(limit.readAll().trimmed()) : u"?"_s;
+    return u"inotify fds open in this user's processes: %1 (the limit counts instances; a forked copy counts twice here), limit %2"_s.arg(used).arg(max);
+}
 }   // namespace
+
+// A failed wait of the pane: the daemon is asked (paneShows); blind = skip with the reason, otherwise the failure is already recorded.
+#define PANE_SHOWS(tree_, full_, items_, what_, ...) do { if(!paneShows(tree_, full_, items_, what_, ##__VA_ARGS__)) { if(!blind_.isEmpty()) QSKIP(qPrintable(blind_)); return; } } while(false)
 
 class TrashLiveTest : public QObject {
     Q_OBJECT
     QTemporaryDir fx_;
     using WinPtr = std::unique_ptr<MainWindow>;
+    QString blind_;   // set when gvfsd-trash itself did not see what the test wrote: the slot is skipped with this text (never a silent pass)
+
+    // The pane must show `full` within the budget. When it does not: ask the daemon directly. If the DAEMON does not report `items` either, the session
+    // is at fault (skip, with what it said and the inotify use); if it does, the pane really missed an update (a failure, with what the daemon said).
+    bool paneShows(QTreeView* v, bool full, int items, const QString& what, int ms = 6000) {
+        if(showsWithin(v, full, ms)) return true;
+        QString error;
+        const int says = daemonItemCount(&error);
+        const QString facts = u"gvfsd-trash says item-count=%1%2; %3"_s.arg(says).arg(error.isEmpty() ? QString() : u" (%1)"_s.arg(error), inotifyUse());
+        if(says != items) blind_ = u"environment, not the pane: %1 -- but gvfsd-trash reports %2 item(s) for the private bin, not %3 (%4): its file monitor does not see the files written to <XDG_DATA_HOME>/Trash in this session"_s.arg(what).arg(says).arg(items).arg(facts);
+        else QTest::qFail(qPrintable(u"%1 -- gvfsd-trash DOES report %2 item(s) (%3) but the pane never changed"_s.arg(what, QString::number(items), facts)), __FILE__, __LINE__);
+        return false;
+    }
 
     static void putInTrash(const QString& name) {
         QVERIFY2(QDir().mkpath(trashRoot() + u"/files"_s) && QDir().mkpath(trashRoot() + u"/info"_s), "private Trash folders");
@@ -90,6 +137,9 @@ class TrashLiveTest : public QObject {
     static bool same(const QImage& a, const QImage& b) { return a.size() == b.size() && a.convertToFormat(QImage::Format_ARGB32) == b.convertToFormat(QImage::Format_ARGB32); }
     // `what`: the state the pane must show now; waits up to 2 s (libfm debounces 250 ms and asks the count asynchronously)
     static bool showsWithin(QTreeView* v, bool full, int ms = 6000) {
+        // test of the test: a pane that never shows the full bin (with TRASHLIVE_SELFTEST_BLIND the daemon is also made blind -> skip; without it the
+        // daemon answers truthfully -> a failure that says so)
+        if(full && (qEnvironmentVariableIsSet("TRASHLIVE_SELFTEST_BLIND") || qEnvironmentVariableIsSet("TRASHLIVE_SELFTEST_DEAFPANE"))) return false;
         QElapsedTimer t; t.start();
         do {
             QRgb bg = 0;
@@ -119,23 +169,31 @@ class TrashLiveTest : public QObject {
         QVERIFY(tree);
         QElapsedTimer rowWait; rowWait.start();
         while(!rowNamed(tree, u"Lixeira"_s).isValid() && rowWait.elapsed() < 6000) QTest::qWait(50);   // PlacesModel asks gvfsd-trash first
-        if(!rowNamed(tree, u"Lixeira"_s).isValid()) QSKIP("this session has no trash:/// (GVfs missing)");
-        QVERIFY2(showsWithin(tree, false, 4000), qPrintable(tag + u": an empty bin must show the empty glyph"_s));
+        if(!rowNamed(tree, u"Lixeira"_s).isValid()) {
+            // No row after 6 s. Ask the daemon itself: no answer = this session has no (working) trash:/// -> skip, saying why; it answers = the
+            // pane had the information and never showed the row: that one is a failure and the message says so.
+            QString error;
+            const int says = daemonItemCount(&error);
+            const QString facts = u"%1; %2"_s.arg(error.isEmpty() ? u"item-count=%1"_s.arg(says) : error, inotifyUse());
+            if(says < 0) QSKIP(qPrintable(u"environment, not the pane: no Lixeira row after 6 s and gvfsd-trash does not answer trash:/// either (%1)"_s.arg(facts)));
+            QFAIL(qPrintable(u"no Lixeira row after 6 s although gvfsd-trash answers trash:/// (%1): the places model asked once, too early, and never again"_s.arg(facts)));
+        }
+        PANE_SHOWS(tree, false, 0, tag + u": an empty bin must show the empty glyph"_s, 4000);
         // the two states are different pictures in this theme (else the test proves nothing)
         QRgb bg = 0; (void)painted(tree, rowNamed(tree, u"Lixeira"_s), &bg);
         QVERIFY2(!same(expected(true, bg, 1.0), expected(false, bg, 1.0)), qPrintable(tag + u": empty and full glyph are identical"_s));
         putInTrash(u"a.txt"_s);                                    // another program trashes a file
-        QVERIFY2(showsWithin(tree, true), qPrintable(tag + u": a file in the bin must show the full glyph within 2 s"_s));
+        PANE_SHOWS(tree, true, 1, tag + u": a file in the bin must show the full glyph within 2 s"_s);
         putInTrash(u"b.txt"_s);
         takeOutOfTrash(u"a.txt"_s);                                // one restored, one left: still full
         QTest::qWait(700);
-        QVERIFY2(showsWithin(tree, true), qPrintable(tag + u": still something in it"_s));
+        PANE_SHOWS(tree, true, 1, tag + u": still something in it"_s);
         takeOutOfTrash(u"b.txt"_s);                                // the last one restored / the bin emptied
-        QVERIFY2(showsWithin(tree, false), qPrintable(tag + u": the emptied bin must show the empty glyph within 2 s"_s));
+        PANE_SHOWS(tree, false, 0, tag + u": the emptied bin must show the empty glyph within 2 s"_s);
         putInTrash(u"c.txt"_s);
-        QVERIFY2(showsWithin(tree, true), qPrintable(tag + u": filled again"_s));
+        PANE_SHOWS(tree, true, 1, tag + u": filled again"_s);
         emptyPrivateBin();
-        QVERIFY2(showsWithin(tree, false), qPrintable(tag + u": emptied again"_s));
+        PANE_SHOWS(tree, false, 0, tag + u": emptied again"_s);
     }
 
 private Q_SLOTS:
@@ -154,7 +212,7 @@ private Q_SLOTS:
         QTreeView* tree = navTree(*w);
         QVERIFY(tree);
         QTRY_VERIFY_WITH_TIMEOUT(rowNamed(tree, u"Lixeira"_s).isValid(), 6000);
-        QVERIFY(showsWithin(tree, false, 4000));
+        PANE_SHOWS(tree, false, 0, u"the empty bin must show the empty glyph"_s, 4000);
         w->chdir(Fm::FilePath::fromUri("trash:///"));
         const auto shown = [&](const char* n) { auto* b = w->findChild<QAbstractButton*>(QString::fromLatin1(n)); return b && b->isVisibleTo(w.get()); };
         QTRY_VERIFY_WITH_TIMEOUT(w->currentPage() && w->currentPage()->path().hasUriScheme("trash"), 6000);
@@ -195,17 +253,18 @@ private Q_SLOTS:
         const QColor empty = SyntheticWindows::colorFor(WindowsIcons::manifest().fileFor(u"recycle-bin-empty"_s));
         QVERIFY(full != empty);
         walk(u"windows"_s, dark);
+        if(QTest::currentTestResolved()) return;
         emptyPrivateBin();
         auto w = open(dark);
         QTreeView* tree = navTree(*w); QVERIFY(tree);
         QTRY_VERIFY_WITH_TIMEOUT(rowNamed(tree, u"Lixeira"_s).isValid(), 6000);
-        QVERIFY(showsWithin(tree, false, 4000));
+        PANE_SHOWS(tree, false, 0, u"the empty bin must show the empty glyph"_s, 4000);
         QImage e = painted(tree, rowNamed(tree, u"Lixeira"_s), nullptr);
         int nearEmpty = 0, nearFull = 0;
         for(int y = 0; y < e.height(); ++y) for(int x = 0; x < e.width(); ++x) { const QColor c = e.pixelColor(x, y); if(qAbs(c.hue() - empty.hue()) < 4 && c.saturation() > 150) ++nearEmpty; if(qAbs(c.hue() - full.hue()) < 4 && c.saturation() > 150) ++nearFull; }
         QVERIFY2(nearEmpty > 40 && nearFull == 0, "the empty bin row is the empty .ico");
         putInTrash(u"a.txt"_s);
-        QVERIFY(showsWithin(tree, true));
+        PANE_SHOWS(tree, true, 1, u"a file in the bin must show the full glyph"_s);
         e = painted(tree, rowNamed(tree, u"Lixeira"_s), nullptr);
         nearEmpty = nearFull = 0;
         for(int y = 0; y < e.height(); ++y) for(int x = 0; x < e.width(); ++x) { const QColor c = e.pixelColor(x, y); if(qAbs(c.hue() - empty.hue()) < 4 && c.saturation() > 150) ++nearEmpty; if(qAbs(c.hue() - full.hue()) < 4 && c.saturation() > 150) ++nearFull; }
@@ -243,6 +302,7 @@ private Q_SLOTS:
         QVERIFY(!ExplorerIcons::hasWindowsArt(u"recycle-bin-full"_s) && !ExplorerIcons::hasWindowsArt(u"recycle-bin-empty"_s));
         QVERIFY(ExplorerIcons::hasRedrawnArt(u"recycle-bin-full"_s) && ExplorerIcons::hasRedrawnArt(u"recycle-bin-empty"_s));
         walk(u"redrawn"_s, dark);
+        if(QTest::currentTestResolved()) return;
     }
 };
 

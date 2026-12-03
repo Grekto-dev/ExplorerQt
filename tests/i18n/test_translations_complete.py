@@ -23,7 +23,11 @@ class Complete(unittest.TestCase):
         text = open(DOC, encoding="utf-8").read() if os.path.exists(DOC) else ""
         m = re.search(r"^status: (\w+)$", text, re.M)
         if not m or m.group(1) != "complete":
-            print("SKIPPED: docs/i18n-translations.md says status: %s (the tool writes 'complete' when 53/53 languages are applied)" % (m.group(1) if m else "missing"))
+            # "partial" is not about how many languages were processed (53/53 already are): the tool writes 'complete' only when no language still lacks
+            # a message of any delivered batch, and the doc says how many do ("languages still missing messages: 52 (364 messages ...)").
+            behind = re.search(r"^languages still missing messages: (.+)$", text, re.M)
+            print("SKIPPED: docs/i18n-translations.md says status: %s (the tool writes 'complete' only when every language has every message; the doc says: languages still missing messages: %s)"
+                  % (m.group(1) if m else "missing", behind.group(1) if behind else "not stated"))
             self.skipTest("status partial")
         rows = []
         for line in text.splitlines():
