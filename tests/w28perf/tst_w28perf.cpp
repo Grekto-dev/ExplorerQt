@@ -28,6 +28,7 @@
 #include <QActionGroup>
 #include <QDialog>
 #include <QElapsedTimer>
+#include <QMimeData>
 #include <QRegularExpression>
 #include <QLabel>
 #include <QListView>
@@ -90,6 +91,17 @@ double rssMb() {
     if(!f.open(QIODevice::ReadOnly)) return -1;
     const QList<QByteArray> parts = f.readAll().split(' ');
     return parts.size() > 1 ? parts[1].toDouble() * double(sysconf(_SC_PAGESIZE)) / (1024.0 * 1024.0) : -1;
+}
+constexpr int kBigCount = 20000;
+constexpr int kBigFolders = 10;
+// Debug build, 20 000 rows, thread CPU of the whole switch: 4.5-5.3 s before the fix, 0.05-0.11 s after (3 DPRs, light/dark). The limit is ~4x the
+// "after" and under 1/10 of the "before": a regression of the order (flag after the style) is 40x over it, load on the machine does not count.
+constexpr double kSwitchCpuLimitMs = 400.0;
+// CPU time of THIS thread (the GUI thread): load on the machine and sleeping in qWait do not count
+double threadCpuMs() {
+    struct timespec ts {};
+    ::clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
+    return double(ts.tv_sec) * 1000.0 + double(ts.tv_nsec) / 1e6;
 }
 bool writeFile(const QString& path, const QByteArray& data = QByteArray("x")) {
     QFile f(path);
@@ -525,6 +537,99 @@ private Q_SLOTS:
         both("sorted");
         tree->sortByColumn(Fm::FolderModel::ColumnFileSize, Qt::AscendingOrder);
         both("by size");
+    }
+
+    // ---- w39 (lote A, achado #1): Icons -> Details in a big folder -------------------------------------------------------------------
+    // A tree that libfm creates for a mode switch already holds the model (20 000 rows). Every style/palette/sheet it gets while it is
+    // dressed (View::applyRubberBandStyle) re-lays the rows out, and without the uniform flag set BEFORE them Qt asks the delegate and the style
+    // for the size of EVERY row (3.5 s of CPU in Release for 20 000 rows, 9.4 s for 50 000; with the flag first: 0.04 s, same pixels). The flag
+    // set early must not bring back the A4 trap (a first layout without sections leaves the uniform height at -1: rows with an empty rect).
+    void switchingABigFolderToDetailsCostsLittleCpuAndEveryRowStaysHittable_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void switchingABigFolderToDetailsCostsLittleCpuAndEveryRowStaysHittable() {
+        QFETCH(bool, dark);
+        const QString d = mk(dark ? u"big-dark"_s : u"big-light"_s);
+        for(int i = 0; i < kBigCount; ++i) {
+            const QByteArray name = QFile::encodeName(i < kBigFolders ? QStringLiteral("%1/pasta-%2").arg(d).arg(i)
+                                                                     : QStringLiteral("%1/arquivo-%2%3").arg(d).arg(i, 5, 10, QLatin1Char('0')).arg(i % 3 == 0 ? u".txt"_s : i % 3 == 1 ? u".zip"_s : u""_s));
+            if(i < kBigFolders) QVERIFY(::mkdir(name.constData(), 0700) == 0);
+            else { const int fd = ::open(name.constData(), O_WRONLY | O_CREAT | O_EXCL, 0600); QVERIFY(fd >= 0); ::close(fd); }
+        }
+        const QString outside = mk(u"big-outside"_s) + u"/origem.txt"_s;
+        QVERIFY(writeFile(outside));
+        QPalette p = QApplication::palette();
+        p.setColor(QPalette::Window, dark ? QColor(32, 32, 32) : QColor(243, 243, 243)); p.setColor(QPalette::WindowText, dark ? QColor(240, 240, 240) : QColor(26, 26, 26));
+        p.setColor(QPalette::Base, dark ? QColor(32, 32, 32) : QColor(255, 255, 255)); p.setColor(QPalette::Text, dark ? QColor(240, 240, 240) : QColor(26, 26, 26));
+        const QPalette oldPalette = QApplication::palette();
+        auto restore = qScopeGuard([oldPalette] { QApplication::setPalette(oldPalette); });
+        QApplication::setPalette(p);
+        auto w = open(d);
+        QVERIFY(w);
+        auto* page = w->currentPage();
+        page->setViewMode(Fm::FolderView::IconMode);
+        QTRY_COMPARE_WITH_TIMEOUT(page->folderView()->model()->rowCount(), kBigCount, 60000);
+        QTest::qWait(300);   // the listing settles (queued layouts, the empty-label update)
+        QCoreApplication::processEvents();
+
+        // the switch: thread CPU of everything it runs, the queued work included (a few turns of the event loop, no sleeping counted)
+        const double before = threadCpuMs();
+        page->setViewMode(Fm::FolderView::DetailedListMode);
+        for(int i = 0; i < 6; ++i) { QCoreApplication::processEvents(); QTest::qWait(20); }
+        const double spent = threadCpuMs() - before;
+        qInfo("w28 Icons -> Details, %d rows, %s: %.0f ms of thread CPU (limit %.0f)", kBigCount, dark ? "dark" : "light", spent, kSwitchCpuLimitMs);
+        auto* tree = qobject_cast<QTreeView*>(page->folderView()->childView());
+        QVERIFY(tree);
+        QVERIFY2(spent < kSwitchCpuLimitMs, qPrintable(QStringLiteral("%1 ms of CPU for the switch (limit %2)").arg(spent).arg(kSwitchCpuLimitMs)));
+        QVERIFY(tree->uniformRowHeights());
+        QCOMPARE(tree->model()->rowCount(), kBigCount);
+
+        // every row has a rect: first, last and the middle (A4 trap: height -1 = no hover plate, no drop row, no auto-scroll)
+        const int rowH = tree->sizeHintForRow(0);
+        QVERIFY(rowH > 0);
+        QVERIFY2(tree->visualRect(tree->model()->index(0, 0)).height() > 0, "row 0 has no height");
+        QCOMPARE(tree->visualRect(tree->model()->index(0, 0)).height(), rowH);
+        const auto probe = [&](int row, const char* where) {
+            const QModelIndex ix = tree->model()->index(row, 0);
+            tree->scrollTo(ix, QAbstractItemView::PositionAtCenter);
+            QCoreApplication::processEvents();
+            const QRect r = tree->visualRect(ix);
+            const QByteArray what = QByteArray(where) + " row " + QByteArray::number(row);
+            QVERIFY2(r.height() == rowH, what.constData());
+            QVERIFY2(tree->viewport()->rect().intersects(r), what.constData());
+            QVERIFY2(r.width() > 0, what.constData());
+            for(int c = 0; c < tree->model()->columnCount(); ++c) if(!tree->isColumnHidden(c) && tree->columnWidth(c) > 0) QVERIFY2(tree->visualRect(tree->model()->index(row, c)).height() == rowH, what.constData());
+            // hover: the row under the pointer is found from the rect (explorerHoverRowAt = what View::syncHoverRow keeps)
+            QCOMPARE(explorerHoverRowAt(tree, r.center()), row + 1);
+            QCOMPARE(tree->indexAt(r.center()).row(), row);
+        };
+        for(int row : {0, 1, kBigCount / 2, kBigCount - 2, kBigCount - 1}) { probe(row, "scrolled"); if(QTest::currentTestFailed()) return; }
+        // drop: a folder row anywhere in the list lights its own row and nothing else (the drag handler uses indexAt of the position)
+        tree->scrollToTop();
+        QCoreApplication::processEvents();
+        for(int row : {0, 4, kBigFolders - 1}) {
+            QMimeData mime;
+            mime.setUrls({QUrl::fromLocalFile(outside)});
+            const QPoint at = tree->visualRect(tree->model()->index(row, 0)).center();
+            QDragEnterEvent enter(at, Qt::CopyAction | Qt::MoveAction, &mime, Qt::LeftButton, Qt::NoModifier);
+            QCoreApplication::sendEvent(tree->viewport(), &enter);
+            QDragMoveEvent move(at, Qt::CopyAction | Qt::MoveAction, &mime, Qt::LeftButton, Qt::NoModifier);
+            QCoreApplication::sendEvent(tree->viewport(), &move);
+            QVERIFY2(move.isAccepted(), qPrintable(QStringLiteral("drag over row %1 refused").arg(row)));
+            QCOMPARE(tree->property("explorerDropRow").toInt(), row + 1);
+            QDragLeaveEvent leave;
+            QCoreApplication::sendEvent(tree->viewport(), &leave);
+            QCOMPARE(tree->property("explorerDropRow").toInt(), 0);
+        }
+        // hover paints on the real row: the plate row keeps the hover colour after a repaint (explorerHoverRow is what the delegate reads)
+        tree->setProperty("explorerHoverRow", 3);
+        tree->viewport()->update();
+        QCoreApplication::processEvents();
+        QCOMPARE(tree->property("explorerHoverRow").toInt(), 3);
+        // and the rows follow a sort (the cached height must not depend on which row is first)
+        tree->sortByColumn(Fm::FolderModel::ColumnFileName, Qt::DescendingOrder);
+        QCoreApplication::processEvents();
+        probe(0, "sorted");
+        if(QTest::currentTestFailed()) return;
+        probe(kBigCount - 1, "sorted");
     }
 
     // ---- B5: the Windows-theme verification stamp ---------------------------------------------------------------------------------------
