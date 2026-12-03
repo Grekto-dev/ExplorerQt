@@ -10,6 +10,8 @@
 #include <QSize>
 #include <QVector>
 #include <string>
+#include <unordered_map>
+#include <QCollator>
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/proxyfoldermodel.h>
 
@@ -31,6 +33,8 @@ QString explorerDateText(qint64 secsSinceEpoch);
 QString explorerTypeText(const QString& fileName, bool isDir);
 // The same label from the UTF-8 name libfm keeps (what the Details model has at hand): no QString of the whole name, no QFileInfo per cell.
 QString explorerTypeTextOfName(const std::string& utf8Name, bool isDir);
+// The label of a file whose suffix (the bytes after the last '.', UTF-8, "" = none) is given: what explorerTypeTextOfName builds for it.
+QString explorerTypeTextOfSuffix(const std::string& utf8Suffix);
 // The natural order of the names an infotip lists (digit runs by value, letters case-insensitively): exposed so a test can pit it against a reference.
 bool explorerTipNameLess(const QString& a, const QString& b);
 
@@ -126,8 +130,20 @@ public:
     // OWN size, centred in the (bigger) icon box. libfm's own path (QIcon of a QPixmap) stretches the picture to the box at device pixel ratios above 1.
     void setCentreThumbnails(bool on);
     bool centreThumbnails() const { return centreThumbnails_; }
+    // Debug 6 (QA2 F1): sorting by the Type column follows the TEXT the column shows (explorerTypeTextOfName), as Explorer does, not the
+    // description of the MIME type the base class compares. Folders-first / hidden-last / the name tie-break are the base class's rules.
+    void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
+protected:
+    bool lessThan(const QModelIndex& left, const QModelIndex& right) const override;
 private:
+    const QString& typeTextOfInfo(const Fm::FileInfo& info) const;
     bool centreThumbnails_ = false;
+    // type label per file suffix (the label depends on nothing else): a 50 000-row sort asks it ~1.6 million times. Dropped by every sort().
+    mutable std::unordered_map<std::string, QString> typeTexts_;
+    mutable QString folderTypeText_;
+    mutable QCollator collator_;
+    mutable bool collatorReady_ = false;
+    mutable Qt::CaseSensitivity collatorCase_ = Qt::CaseInsensitive;
 };
 
 // Local style of a folder child view: Explorer rows (28 px, 2 px inset pill over all columns), header,

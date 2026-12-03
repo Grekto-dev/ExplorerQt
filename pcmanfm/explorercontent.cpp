@@ -167,6 +167,10 @@ QString explorerTypeTextOfName(const std::string& utf8Name, bool isDir) {
     return typeTextOfSuffix(QString::fromUtf8(name.data() + dot + 1, qsizetype(name.size() - dot - 1)));
 }
 
+QString explorerTypeTextOfSuffix(const std::string& utf8Suffix) {
+    return typeTextOfSuffix(QString::fromUtf8(utf8Suffix.data(), qsizetype(utf8Suffix.size())));
+}
+
 ExplorerContentTokens explorerContentTokens(bool dark) {
     ExplorerContentTokens t;
     if(!dark) {
@@ -314,6 +318,48 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
         return QVariant::fromValue(QIcon(new CentredPixmapIconEngine(QPixmap::fromImage(qvariant_cast<QImage>(base)))));
     }
     return base;
+}
+
+const QString& ExplorerFolderProxy::typeTextOfInfo(const Fm::FileInfo& info) const {
+    if(info.isDir()) {
+        if(folderTypeText_.isEmpty()) folderTypeText_ = explorerTypeTextOfName(std::string(), true);
+        return folderTypeText_;
+    }
+    const std::string& name = info.name();
+    const auto slash = name.rfind('/');
+    const auto dot = name.rfind('.');
+    const std::string suffix = (dot == std::string::npos || (slash != std::string::npos && dot < slash)) ? std::string() : name.substr(dot + 1);
+    auto it = typeTexts_.find(suffix);
+    if(it == typeTexts_.end()) it = typeTexts_.emplace(suffix, explorerTypeTextOfSuffix(suffix)).first;
+    return it->second;
+}
+
+void ExplorerFolderProxy::sort(int column, Qt::SortOrder order) {
+    typeTexts_.clear();   // the labels follow the language: a translator installed since the last sort must be seen
+    folderTypeText_.clear();
+    Fm::ProxyFolderModel::sort(column, order);
+}
+
+bool ExplorerFolderProxy::lessThan(const QModelIndex& left, const QModelIndex& right) const {
+    auto* source = static_cast<Fm::FolderModel*>(sourceModel());
+    if(sortColumn() != Fm::FolderModel::ColumnFileType || !source) return Fm::ProxyFolderModel::lessThan(left, right);
+    const auto leftInfo = source->fileInfoFromIndex(left);
+    const auto rightInfo = source->fileInfoFromIndex(right);
+    if(!leftInfo || !rightInfo) return Fm::ProxyFolderModel::lessThan(left, right);
+    auto* self = const_cast<ExplorerFolderProxy*>(this);   // the base getters are not const
+    const bool ascending = sortOrder() == Qt::AscendingOrder;
+    // the same two rules, in the same order, as Fm::ProxyFolderModel::lessThan (they stay in force when the order is reversed)
+    if(self->folderFirst() && leftInfo->isDir() != rightInfo->isDir()) return ascending ? leftInfo->isDir() : rightInfo->isDir();
+    if(self->hiddenLast() && leftInfo->isHidden() != rightInfo->isHidden()) return ascending ? rightInfo->isHidden() : leftInfo->isHidden();
+    if(!collatorReady_ || collatorCase_ != sortCaseSensitivity()) {   // what the base class sorts names with
+        collatorCase_ = sortCaseSensitivity();
+        collator_.setCaseSensitivity(collatorCase_);
+        collator_.setNumericMode(true);
+        collatorReady_ = true;
+    }
+    const int comp = collator_.compare(typeTextOfInfo(*leftInfo), typeTextOfInfo(*rightInfo));
+    if(comp != 0) return comp < 0;
+    return collator_.compare(leftInfo->displayName(), rightInfo->displayName()) < 0;   // same type text: by name, like every other column
 }
 
 void ExplorerFolderProxy::setCentreThumbnails(bool on) {
