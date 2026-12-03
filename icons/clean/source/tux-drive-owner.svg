@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254">
+<defs>
+<linearGradient id="metal" x2=".25" y2="1"><stop stop-color="#f0f1f3"/><stop offset=".12" stop-color="#a9abb1"/><stop offset=".65" stop-color="#d5d6da"/><stop offset="1" stop-color="#a2a4aa"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#e9eaed"/><stop offset=".18" stop-color="#aeb0b5"/><stop offset=".85" stop-color="#a4a6ab"/><stop offset="1" stop-color="#777980"/></linearGradient>
+<linearGradient id="panel" x2=".2" y2="1"><stop stop-color="#202124"/><stop offset="1" stop-color="#45464a"/></linearGradient>
+<radialGradient id="black" cx=".35" cy=".2" r=".8"><stop stop-color="#55565a"/><stop offset=".3" stop-color="#18191b"/><stop offset="1" stop-color="#050505"/></radialGradient>
+<radialGradient id="white" cx=".35" cy=".25" r=".9"><stop stop-color="white"/><stop offset="1" stop-color="#d9d9dc"/></radialGradient>
+<radialGradient id="gold" cx=".4" cy=".25" r=".85"><stop stop-color="#ffe13b"/><stop offset=".55" stop-color="#ffc400"/><stop offset="1" stop-color="#d68b00"/></radialGradient>
+<radialGradient id="led" cx=".35" cy=".2" r=".85"><stop stop-color="#eaffd5"/><stop offset=".4" stop-color="#75ff28"/><stop offset="1" stop-color="#32d900"/></radialGradient>
+<filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="15"/></filter>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<path d="M235 430 H966 Q1014 430 1038 477 L1222 844 Q1231 863 1231 904 V1110 Q1231 1178 1163 1178 H86 Q17 1178 17 1110 V897 Q17 862 35 828 L193 477 Q212 430 235 430Z" fill="url(#metal)" stroke="#777980" stroke-width="4"/>
+<path d="M239 438 H966 Q1008 438 1030 482 L1205 828 H43 L201 482 Q220 438 239 438Z" fill="url(#metal)" stroke="#e5e6e9" stroke-width="5"/>
+<rect x="19" y="832" width="1210" height="345" rx="72" fill="url(#rim)" stroke="#e5e6e9" stroke-width="5"/>
+<rect x="61" y="872" width="1123" height="260" rx="49" fill="url(#panel)" stroke="#85878b" stroke-width="7"/>
+<rect x="67" y="878" width="1111" height="248" rx="43" fill="none" stroke="#222326" stroke-width="4"/>
+<circle cx="178" cy="1010" r="48" fill="#45ff00" opacity=".5" filter="url(#glow)"/><circle cx="178" cy="1010" r="38" fill="url(#led)" stroke="#173b0b" stroke-width="6"/>
+<ellipse cx="294" cy="606" rx="229" ry="48" fill="#151515" opacity=".38" filter="url(#shadow)"/>
+<path d="M204 230 C198 191 193 126 221 91 C242 63 271 50 307 50 C376 50 407 100 407 166 L405 227 C405 269 447 304 478 361 C511 419 513 465 487 493 C472 510 440 508 417 494 C420 555 401 610 351 620 C306 602 268 602 226 621 C185 613 164 566 171 505 C134 508 105 485 108 447 C111 391 145 344 178 301 C196 277 207 256 204 230Z" fill="url(#black)" stroke="#101010" stroke-width="3"/>
+<path d="M242 237 C235 282 213 320 191 367 C161 432 178 485 214 530 C241 565 260 570 292 570 C346 570 377 538 399 487 C430 415 406 370 379 319 L345 240Z" fill="url(#white)"/>
+<ellipse cx="248" cy="179" rx="25" ry="40" transform="rotate(-10 248 179)" fill="url(#white)"/><ellipse cx="330" cy="179" rx="31" ry="41" transform="rotate(8 330 179)" fill="url(#white)"/>
+<ellipse cx="251" cy="188" rx="12" ry="24" transform="rotate(-8 251 188)" fill="#111"/><ellipse cx="328" cy="188" rx="16" ry="25" fill="#111"/>
+<path d="M220 230 C219 215 246 209 263 199 Q285 184 309 200 L348 214 Q370 224 354 246 C335 259 309 284 285 283 C259 283 237 257 224 243Z" fill="url(#gold)"/><path d="M229 233 Q280 285 345 232" fill="none" stroke="#b67a00" stroke-width="4" stroke-linecap="round"/>
+<path d="M111 472 C126 458 128 435 151 436 C179 434 193 465 207 501 C220 531 249 555 248 589 C247 629 221 649 190 640 C160 631 130 615 90 610 C55 606 39 594 49 568 C59 543 54 526 56 509 C59 483 82 476 111 472Z" fill="url(#gold)" stroke="#171717" stroke-width="5"/>
+<path d="M351 579 C362 552 366 525 369 494 C371 469 383 453 401 453 C418 453 422 478 441 482 C458 487 476 468 490 476 C510 486 501 510 517 528 C537 548 537 568 515 581 C487 596 464 606 438 625 C408 649 382 653 360 634 C344 620 341 600 351 579Z" fill="url(#gold)" stroke="#171717" stroke-width="5"/>
+</svg>

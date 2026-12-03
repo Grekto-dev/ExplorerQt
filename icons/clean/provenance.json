@@ -1365,28 +1365,14 @@
   {
    "id": "drive-system",
    "family": "F3",
-   "ref_sha256": "2ae8ae2071e502862343278bdcea40d7c6101684d602ce6af1757e7d245b40b2",
+   "ref_sha256": "ead53fb5d9cb622989470cb7c9fb4c10c07805b8d2d7bef2aaf367efe3994711",
    "refs": [
-    "shell/thispc/windows-(c-)@256",
-    "shell/thispc/windows-(c-)@96",
-    "shell/thispc/windows-(c-)@48"
+    "icons/clean/source/tux-drive-owner.svg"
    ],
-   "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"geometry\": \"body 224x69 px at 256 (outer r~7, inner panel r~8), face trapezoid 127 px wide at top slope 1:1, LED centre (50,144) r 9.5; viewBox 256 with ink centred\", \"measured_colours\": {\"bg_dark_crop\": \"#191919\", \"face\": \"#E1E3E6 (flat, measured at 256 px)\", \"face_bevel\": \"~#CBCDD0 along the slanted sides\", \"led\": \"#00FF00 ring / #00B300 core / #AAFFAA specular\", \"outer_highlight\": \"#C6C6C6 1 px\", \"panel_gradient\": \"#2C2C2C -> #393939 (30%) -> #666666 vertical\", \"rim_gradient\": \"#5C5C5C (top) .. #A1A1A1 .. #B3B3B3 (bottom) vertical\"}, \"same_art_theme\": \"dark and light crops are identical to <1 LSB except antialias; no .dark.svg\", \"trademark_omitted\": \"Windows logo (four blue tiles) over the C: drive is NOT drawn; the generic disk art is used. drive == drive-system.\", \"usage_bar\": \"not part of the icon (Explorer draws it as a separate progress control: UI/d4)\"}"
-  },
-  {
-   "id": "drive-system@16",
-   "family": "F3",
-   "ref_sha256": "99e563a61613a41828b3848c8e90d6ba8bda314d2938ff966bb6c5fad2dbcbaf",
-   "refs": [
-    "shell/thispc/windows-(c-)@16"
-   ],
-   "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"geometry\": \"pixel grid 14x7 (face 3 rows 8/10/12 px wide + 4 body rows), measured from the 16 px small view; logo area excluded\", \"measured_colours\": {\"body_rows\": \"#333333,#454545,#5A5A5A,#A8A8A8\", \"face\": \"#E1E3E6\", \"led\": \"#45F645\"}, \"trademark_omitted\": \"Windows logo (four blue tiles) over the C: drive is NOT drawn; the generic disk art is used. drive == drive-system.\"}"
+   "method": "user-supplied",
+   "author": "fornecido pelo usuário (dono do projeto; desenho dele: o mascote Tux sentado sobre um HD)",
+   "date": "2026-12-03",
+   "notes": "{\"derivation\": \"tools/icons/derive_tux_drive.py (reproducible; --check no teste): only the two feGaussianBlur filters (shadow sigma 15, glow sigma 13) became plain shapes and stop-color white became #ffffff; same paths, gradients, colours and order\", \"kind\": \"colored, same art in both schemes\", \"replaces\": \"the redrawn art measured from the C: drive of the Windows captures and the downloaded Windows system-drive icon (whose picture carries the Windows logo)\", \"source\": \"icons/clean/source/tux-drive-owner.svg (anexo da onda 41, 4.1 KB, viewBox 0 0 1254 1254; copia byte a byte, sha256 ead53fb5d9cb622989470cb7c9fb4c10c07805b8d2d7bef2aaf367efe3994711)\", \"variant_16\": \"none: the same drawing is legible at 16 px (Tux and the green LED are visible), see docs/fidelity/icon-themes.md\", \"viewBox\": \"0 0 1254 1254 (as supplied)\"}"
   },
   {
    "id": "drive@16",
