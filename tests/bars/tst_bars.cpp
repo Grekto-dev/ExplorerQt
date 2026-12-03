@@ -605,7 +605,7 @@ private:
             const int y0 = qRound((row.row.top() + 4) * r), y1 = qRound((row.row.bottom() - 3) * r), x0 = qRound((row.row.left() + 3) * r);   // the plate itself starts 2 px inside actionGeometry (item margin)
             int first = -1;
             for(int x = x0; x < x0 + qRound(37 * r) && first < 0; ++x) if(inkAt(im, x, y0, y1, bg)) first = x;
-            if(first >= 0 && !a->icon().isNull()) {
+            if(first >= 0 && !a->icon().isNull() && !a->property("explorerMenuMark").toBool()) {   // the dot of the Classificar rows is a mark (docs/fidelity/menu-dot.md), not an icon
                 const QImage art = a->icon().pixmap(QSize(16, 16), r).toImage().convertToFormat(QImage::Format_ARGB32);
                 int artLeft = -1;
                 for(int x = 0; x < art.width() && artLeft < 0; ++x) for(int y = 0; y < art.height(); ++y) if(qAlpha(art.pixel(x, y)) > 60) { artLeft = x; break; }

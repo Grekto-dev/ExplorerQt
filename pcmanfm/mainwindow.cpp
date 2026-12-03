@@ -291,15 +291,19 @@ MainWindow::MainWindow(Fm::FilePath path):
     group->addAction(ui.actionByFileType);
     group->addAction(ui.actionByOwner);
     group->addAction(ui.actionByGroup);
+    const auto markWithDot = [](QAction* a) {
+        a->setIcon(explorerMenuDotIcon());
+        a->setProperty("explorerMenuMark", true);   // an option MARK drawn through the icon slot, not a command icon (the icon-position tests skip it)
+    };
     // w45: the checked column and the checked direction are marked with the Windows dot (a QSS menu draws a checkable action's icon where the check
     // mark would be; this icon paints only in its On state). The three non-exclusive rows below keep their check marks.
-    for(QAction* a : group->actions()) a->setIcon(explorerMenuDotIcon());
+    for(QAction* a : group->actions()) markWithDot(a);
 
     group = new QActionGroup(ui.menuSorting);
     group->setExclusive(true);
     group->addAction(ui.actionAscending);
     group->addAction(ui.actionDescending);
-    for(QAction* a : group->actions()) a->setIcon(explorerMenuDotIcon());
+    for(QAction* a : group->actions()) markWithDot(a);
 
     group = new QActionGroup(ui.menuPathBarStyle);
     group->setExclusive(true);
