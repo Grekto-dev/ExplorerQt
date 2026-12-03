@@ -636,7 +636,10 @@ private Q_SLOTS:
         QList<QPair<int, QString>> got;
         QObject::connect(paneOf(w), &Fm::SidePane::chdirRequested, paneOf(w), [&](int type, const Fm::FilePath& path) { got << qMakePair(type, QString::fromUtf8(path.localPath().get())); });
         tree->setCurrentIndex(findRow(tree, QStringLiteral("Imagens")));      // the current folder is neither of the clicked ones
-        const QModelIndex keep = tree->currentIndex();
+        // The text, never the QModelIndex: the tree's nodes are recreated by every rebuild, and the Lixeira row of the PlacesModel (a late answer of gvfsd-trash:
+        // the model waits only 300 ms for it) arrives in the middle of this test on a loaded machine; an index kept across the right clicks then dangles
+        // (a wrong text, or a SIGSEGV in QStandardItem::child at the comparison below).
+        const QString keep = tree->currentIndex().data().toString();
         const QList<QPair<QString, QString>> rows{{QStringLiteral("Documentos"), QStringLiteral("Documents")}, {QStringLiteral("Downloads"), QStringLiteral("Downloads")},
                                                   {QStringLiteral("Vídeos"), QStringLiteral("Videos")}};
         for(const auto& [label, dir] : rows) {
@@ -646,7 +649,7 @@ private Q_SLOTS:
             QVERIFY2((menu->geometry().topLeft() - lastMenuPos_).manhattanLength() <= 6, qPrintable(QStringLiteral("menu at %1,%2 for click %3,%4").arg(menu->x()).arg(menu->y()).arg(lastMenuPos_.x()).arg(lastMenuPos_.y())));
             QAction* tab = menuAction(menu, QStringLiteral("Abrir em nova guia")); QAction* win = menuAction(menu, QStringLiteral("Abrir em nova janela"));
             QVERIFY2(tab && win, qPrintable(menuLines(menu).join(QLatin1Char('|'))));
-            QCOMPARE(tree->currentIndex().data().toString(), keep.data().toString());   // the right click does not move the highlight
+            QCOMPARE(tree->currentIndex().data().toString(), keep);   // the right click does not move the highlight
             tab->trigger();
             QCOMPARE(got.size(), 1);
             QCOMPARE(got[0].first, 1);                                       // 1 = new tab
