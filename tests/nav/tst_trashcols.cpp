@@ -424,6 +424,8 @@ int main(int argc, char** argv) {
     PCManFM::Application app(argc, argv);
     app.init();
     app.settings().load(u"trashcols-test"_s);
+    // The app sorts by the chosen language's collation; under the C locale (what a bare CTest session has) QCollator has no numeric mode at all: pin one.
+    QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
     const QByteArray folderConfig = QByteArray(iso) + "/folders.conf";
     Fm::FolderConfig::init(folderConfig.constData());
     app.setQuitOnLastWindowClosed(false);
