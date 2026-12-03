@@ -3425,6 +3425,14 @@ En terminal: %1   Esperar al final: %2
         <source>%1 bytes</source>
         <translation>%1 bytes</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Ubicación original</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Fecha de eliminación</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

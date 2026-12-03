@@ -3431,6 +3431,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>Тип</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Початкове розташування</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Дата видалення</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

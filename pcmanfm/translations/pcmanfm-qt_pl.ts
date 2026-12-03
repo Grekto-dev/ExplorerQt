@@ -3431,6 +3431,14 @@ W terminalu: %1   Czekaj na zakończenie: %2
         <source>Type</source>
         <translation>Typ</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Oryginalna lokalizacja</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Data usunięcia</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

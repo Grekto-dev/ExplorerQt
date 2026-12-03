@@ -3403,6 +3403,14 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <source>Type</source>
         <translation>Cineál</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Suíomh bunaidh</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Dáta scriosta</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

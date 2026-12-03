@@ -3431,6 +3431,14 @@ Im Terminal: %1   Auf Beendigung warten: %2
         <source>Name</source>
         <translation>Name</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Ursprünglicher Ort</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Löschdatum</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

@@ -3412,6 +3412,14 @@ Terminālī: %1   Gaidīt beigas: %2
         <source>Type</source>
         <translation>Tips</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Sākotnējā atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Dzēšanas datums</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

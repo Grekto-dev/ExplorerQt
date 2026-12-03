@@ -3399,6 +3399,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>Gerð</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Upprunaleg staðsetning</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Dagsetning eyðingar</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

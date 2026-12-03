@@ -1868,3 +1868,8 @@ add('PCManFM::ExplorerWallpaper', [
     ('Não foi possível definir o fundo de tela.', 'The desktop background could not be set.'),
     ('Não foi possível definir o fundo de tela: %1', 'The desktop background could not be set: %1'),
 ])
+# Wave 45: Lixeira column headers (Windows' own English wording)
+add('ExplorerContent', [
+    ('Local Original', 'Original Location'),
+    ('Data de Exclusão', 'Date Deleted'),
+])

@@ -3432,6 +3432,14 @@ Terminale: %1   Laukti pabaigos: %2
         <source>Type</source>
         <translation>Tipas</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Pradinė vieta</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Ištrynimo data</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

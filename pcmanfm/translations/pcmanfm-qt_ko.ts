@@ -3421,6 +3421,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>유형</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>원래 위치</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>삭제된 날짜</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

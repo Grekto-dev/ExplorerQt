@@ -3385,6 +3385,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>تىپى</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>ئەسلى ئورنى</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>ئۆچۈرۈلگەن چېسلا</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

@@ -856,6 +856,14 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Arquivos: %1</source>
         <translation>Files: %1</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Original Location</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Date Deleted</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

@@ -3422,6 +3422,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>प्रकार</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>मूल स्थान</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>हटाने की तिथि</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

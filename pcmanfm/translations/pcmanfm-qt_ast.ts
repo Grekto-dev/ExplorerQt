@@ -3385,6 +3385,14 @@ Na terminal: %1   Esperar al final: %2
         <source>%1 bytes</source>
         <translation>%1 bytes</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Allugamientu orixinal</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Data de desaniciu</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

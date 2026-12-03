@@ -3430,6 +3430,14 @@ Al terminal: %1   Espera el final: %2
         <source>%1 bytes</source>
         <translation>%1 bytes</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Ubicació original</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Data de supressió</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

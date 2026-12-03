@@ -3431,6 +3431,14 @@ V terminálu: %1   Počkat na dokončení: %2
         <source>Type</source>
         <translation>Typ</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Původní umístění</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Datum odstranění</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

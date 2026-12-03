@@ -3428,6 +3428,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>Τύπος</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Αρχική θέση</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Ημερομηνία διαγραφής</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

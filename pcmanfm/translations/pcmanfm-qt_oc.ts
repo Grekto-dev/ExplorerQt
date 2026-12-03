@@ -3391,6 +3391,14 @@ Dins un terminal : %1   Esperar la fin : %2
         <source>Type</source>
         <translation>Tipe</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Emplaçament d’origina</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Data de supression</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
