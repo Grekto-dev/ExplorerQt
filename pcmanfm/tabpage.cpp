@@ -1078,6 +1078,10 @@ void TabPage::invertSelection() {
     folderView_->invertSelection();
 }
 
+void TabPage::windowActivated() {
+    if(homeActive_ && homePage_) homePage_->windowActivated();
+}
+
 void TabPage::reload() {
     if(homeActive_) {
         homePage_->refresh();   // reads the lists again (on a worker); never mounts anything

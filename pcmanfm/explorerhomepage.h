@@ -89,6 +89,7 @@ public:
     void setActive(bool active);
     bool isActive() const { return active_; }
     ExplorerHomeSource* source() const { return source_; }
+    void windowActivated();   // the window is the active one again (see ExplorerHomeSource::viewed)
 
     Pill pill() const { return pill_; }
     void setPill(Pill pill);

@@ -247,6 +247,8 @@ public:
     void invertSelection();
 
     void reload();
+    // The window became the active one again: Início and Este Computador re-read what other programs changed meanwhile (no polling, no timer).
+    void windowActivated();
 
     QString title() const {
         return title_;

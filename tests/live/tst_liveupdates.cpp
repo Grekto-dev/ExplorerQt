@@ -51,9 +51,6 @@ constexpr int kTimeoutMs = 6000;
 // "superfície|mudança" que HOJE não atualiza sozinha (lacunas medidas; a lista encolhe a cada correção)
 const QSet<QString>& kGaps() {
     static const QSet<QString> gaps = {
-        u"Início|arquivo recente apagado por fora (ao voltar à janela)"_s,
-        u"Início|arquivo aberto em outro programa (recentes do sistema)"_s,
-        u"Início|pasta do Acesso rápido apagada por fora (ao voltar à janela)"_s,
         u"Este Computador|espaço livre ao voltar à página (re-consulta)"_s,
         u"barra de endereço|primeira subpasta criada (seta da migalha)"_s,
         u"barra de endereço|ultima subpasta apagada (seta some)"_s,

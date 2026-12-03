@@ -2434,6 +2434,7 @@ bool MainWindow::event(QEvent* event) {
         break;
     case QEvent::WindowActivate:
         lastActive_ = this;
+        if(TabPage* page = currentPage()) page->windowActivated();   // Início / Este Computador show what other programs did meanwhile
         break;
     case QEvent::DynamicPropertyChange:   // the navigation pane tells whether the Lixeira holds something (it owns the monitor): the bar follows
         if(static_cast<QDynamicPropertyChangeEvent*>(event)->propertyName() == "explorerTrashFull") {
