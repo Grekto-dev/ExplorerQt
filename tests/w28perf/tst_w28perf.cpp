@@ -97,6 +97,53 @@ constexpr int kBigFolders = 10;
 // Debug build, 20 000 rows, thread CPU of the whole switch: 4.5-5.3 s before the fix, 0.05-0.11 s after (3 DPRs, light/dark). The limit is ~4x the
 // "after" and under 1/10 of the "before": a regression of the order (flag after the style) is 40x over it, load on the machine does not count.
 constexpr double kSwitchCpuLimitMs = 400.0;
+// ---- w39: the reference implementations the optimised functions must answer like (the code as it was before, copied) ---------------------
+QString oldTypeText(const QString& fileName, bool isDir) {
+    const auto ctr = [](const char* source) { return QCoreApplication::translate("ExplorerContent", source); };
+    if(isDir) return ctr("File folder");
+    const QString ext = QFileInfo(fileName).suffix();
+    if(ext.isEmpty()) return ctr("File");
+    const QString lower = ext.toLower();
+    if(lower == QLatin1String("zip")) return ctr("Compressed folder");
+    if(lower == QLatin1String("txt")) return ctr("Text Document");
+    return ctr("%1 File").arg(ext.toUpper());
+}
+bool oldTipNameLess(const QString& a, const QString& b) {
+    int i = 0, j = 0;
+    while(i < a.size() && j < b.size()) {
+        if(a.at(i).isDigit() && b.at(j).isDigit()) {
+            int ie = i, je = j;
+            while(ie < a.size() && a.at(ie).isDigit()) ++ie;
+            while(je < b.size() && b.at(je).isDigit()) ++je;
+            const QString da = a.mid(i, ie - i).remove(QRegularExpression(QStringLiteral("^0+"))), db = b.mid(j, je - j).remove(QRegularExpression(QStringLiteral("^0+")));
+            if(da.size() != db.size()) return da.size() < db.size();
+            if(const int c = da.compare(db)) return c < 0;
+            i = ie; j = je;
+            continue;
+        }
+        const QChar ca = a.at(i).toCaseFolded(), cb = b.at(j).toCaseFolded();
+        if(ca != cb) return ca < cb;
+        ++i; ++j;
+    }
+    return (a.size() - i) < (b.size() - j);
+}
+// names with digit runs (leading zeros, equal values, Unicode digits), accents, capitals, dots, slashes, dotless/dotted i, the Kelvin sign, a surrogate pair, repeated names
+QStringList namesForEquivalence(int count, quint32 seed) {
+    static const QStringList pieces = {u"a"_s, u"B"_s, u"arquivo"_s, u"Arquivo"_s, u"é"_s, u"É"_s, u"ç"_s, u"Ç"_s, u"ß"_s, u"İ"_s, u"ı"_s, u"\u212a"_s, u"\U0001F600"_s, u"٣"_s, u"٠"_s, u"0"_s, u"00"_s, u"000"_s, u"1"_s,
+                                       u"2"_s, u"10"_s, u"007"_s, u"42"_s, u"9"_s, u"123456789012345678901234567890"_s, u"."_s, u".."_s, u"/"_s, u" "_s, u"-"_s, u"_"_s, u"txt"_s, u"TXT"_s, u"Zip"_s, u"zip"_s, u"zİp"_s, u"tar"_s, u"gz"_s, u"~"_s};
+    QRandomGenerator rng(seed);
+    QStringList names;
+    names.reserve(count);
+    while(names.size() < count) {
+        if(names.size() > 20 && rng.bounded(12) == 0) { names << names.at(rng.bounded(names.size())); continue; }   // equal names
+        QString n;
+        for(int k = 1 + int(rng.bounded(6)); k > 0; --k) n += pieces.at(int(rng.bounded(pieces.size())));
+        if(rng.bounded(4) == 0) n += u".ext"_s + QString::number(rng.bounded(3));
+        names << n;
+    }
+    return names;
+}
+int sign(int v) { return v < 0 ? -1 : v > 0 ? 1 : 0; }
 // CPU time of THIS thread (the GUI thread): load on the machine and sleeping in qWait do not count
 double threadCpuMs() {
     struct timespec ts {};
@@ -630,6 +677,65 @@ private Q_SLOTS:
         probe(0, "sorted");
         if(QTest::currentTestFailed()) return;
         probe(kBigCount - 1, "sorted");
+    }
+
+    // ---- w39 (lote A): the per-row text helpers answer exactly as before and cost less ---------------------------------------------------
+    void theTypeTextOfEveryNameEqualsTheQFileInfoOne() {
+        const QStringList names = namesForEquivalence(6000, 7);
+        QStringList problems;
+        QSet<QString> seen;
+        for(const QString& n : names) {
+            for(bool dir : {false, true}) {
+                const QString want = oldTypeText(n, dir);
+                seen.insert(want);
+                if(explorerTypeText(n, dir) != want) problems << QStringLiteral("QString %1 dir=%2: '%3' != '%4'").arg(n).arg(dir).arg(explorerTypeText(n, dir), want);
+                // the UTF-8 route data() takes: what libfm keeps is the UTF-8 text of the same name
+                if(explorerTypeTextOfName(n.toStdString(), dir) != want) problems << QStringLiteral("UTF-8 %1 dir=%2: '%3' != '%4'").arg(n).arg(dir).arg(explorerTypeTextOfName(n.toStdString(), dir), want);
+            }
+        }
+        // bytes that are not UTF-8 (a file name is any byte string): the same text as the old fromStdString + QFileInfo
+        QRandomGenerator rng(11);
+        for(int k = 0; k < 4000; ++k) {
+            std::string raw;
+            for(int c = 1 + int(rng.bounded(9)); c > 0; --c) { static const char alphabet[] = {'a', 'Z', '.', '/', '\xc3', '\xa9', '\xff', '\xe2', '\x82', 't', 'x', '1'}; raw.push_back(alphabet[rng.bounded(int(sizeof(alphabet)))]); }
+            const QString want = oldTypeText(QString::fromStdString(raw), false);
+            if(explorerTypeTextOfName(raw, false) != want) problems << QStringLiteral("bytes %1: '%2' != '%3'").arg(QString::fromLatin1(QByteArray::fromStdString(raw).toHex()), explorerTypeTextOfName(raw, false), want);
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.mid(0, 8).join(u'\n')));
+        QVERIFY2(seen.size() >= 6, "the generated names cover the folder / file / zip / txt / 'X File' labels");
+        for(const QString& n : {u"a.TXT"_s, u"b.Zip"_s, u".bashrc"_s, u"x.tar.gz"_s, u"sem-extensao"_s, u"fim."_s, u"a.b/c"_s, u"a/b.c"_s, u""_s}) QCOMPARE(explorerTypeText(n, false), oldTypeText(n, false));
+    }
+    void theTypeTextDoesNotBuildAQFileInfoPerRow() {
+        const QStringList names = namesForEquivalence(2000, 3);
+        std::vector<std::string> utf8;
+        for(const QString& n : names) utf8.push_back(n.toStdString());
+        const auto best = [&](const auto& body) { double b = 1e18; for(int rep = 0; rep < 3; ++rep) { const double t0 = threadCpuMs(); body(); b = qMin(b, threadCpuMs() - t0); } return b; };
+        qsizetype sink = 0;
+        const double oldMs = best([&] { for(int rep = 0; rep < 10; ++rep) for(const std::string& n : utf8) sink += oldTypeText(QString::fromStdString(n), false).size(); });
+        const double newMs = best([&] { for(int rep = 0; rep < 10; ++rep) for(const std::string& n : utf8) sink += explorerTypeTextOfName(n, false).size(); });
+        qInfo("w39 type text, 20000 cells: %.1f ms before, %.1f ms now (%lld)", oldMs, newMs, qlonglong(sink));
+        QVERIFY2(newMs < oldMs, qPrintable(QStringLiteral("%1 ms now, %2 ms before").arg(newMs).arg(oldMs)));
+    }
+    void theInfoTipNamesAreOrderedAsBeforeForEveryPair() {
+        const QStringList names = namesForEquivalence(2000, 5);
+        QStringList problems;
+        qint64 pairs = 0;
+        for(const QString& a : names) {
+            for(const QString& b : names) {
+                ++pairs;
+                const bool want = oldTipNameLess(a, b), got = explorerTipNameLess(a, b);
+                if(want != got && problems.size() < 8) problems << QStringLiteral("'%1' < '%2': %3 before, %4 now").arg(a, b).arg(want).arg(got);
+            }
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(u'\n')));
+        QCOMPARE(pairs, qint64(names.size()) * names.size());
+        // the natural order the tip shows
+        QStringList list = {u"arquivo10"_s, u"arquivo2"_s, u"Arquivo1"_s, u"arquivo001"_s, u"b"_s, u"A"_s};
+        std::sort(list.begin(), list.end(), explorerTipNameLess);
+        QStringList ref = list;
+        std::sort(ref.begin(), ref.end(), oldTipNameLess);
+        QCOMPARE(list, ref);
+        QCOMPARE(list.first(), u"A"_s);
     }
 
     // ---- B5: the Windows-theme verification stamp ---------------------------------------------------------------------------------------

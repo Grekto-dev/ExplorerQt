@@ -9,6 +9,7 @@
 #include <QProxyStyle>
 #include <QSize>
 #include <QVector>
+#include <string>
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/proxyfoldermodel.h>
 
@@ -28,6 +29,10 @@ QString explorerSizeText(quint64 bytes, const QLocale& locale = QLocale());
 QString explorerDateText(qint64 secsSinceEpoch);
 // Windows pt-BR type labels derived from folder-ness/extension (own table; see explorercontent.cpp).
 QString explorerTypeText(const QString& fileName, bool isDir);
+// The same label from the UTF-8 name libfm keeps (what the Details model has at hand): no QString of the whole name, no QFileInfo per cell.
+QString explorerTypeTextOfName(const std::string& utf8Name, bool isDir);
+// The natural order of the names an infotip lists (digit runs by value, letters case-insensitively): exposed so a test can pit it against a reference.
+bool explorerTipNameLess(const QString& a, const QString& b);
 
 // Colours per theme. Light values are measured (phase5 light reference); dark ones are UNMEASURED
 // counterparts chosen for contrast.

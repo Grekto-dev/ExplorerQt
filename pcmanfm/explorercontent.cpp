@@ -131,16 +131,40 @@ QString explorerDateText(qint64 secs) {
     return explorerDateTextCached(secs);   // w28 (A5): cached per instant, dropped when the language or the time zone changes
 }
 
-QString explorerTypeText(const QString& fileName, bool isDir) {
+namespace {
+// What QFileInfo(name).suffix() answers for a bare name (the text after the last '.' of the part after the last '/'), without building a
+// QFileInfo: Details asks it for every visible row of the "Tipo" column on every paint of a 50 000-entry folder.
+template <class Text> Text suffixOfName(Text name) {
+    const auto slash = name.lastIndexOf(u'/');
+    const auto dot = name.lastIndexOf(u'.');
+    return dot < 0 || dot < slash ? Text() : name.mid(dot + 1);
+}
+// The label of a file whose suffix is `ext` (own table; the suffix keeps the case the file has)
+QString typeTextOfSuffix(const QString& ext) {
     // Own table. Labels copied from what was observed in the reference (pt-BR): folder, zip, txt and the
     // generic "Arquivo <EXT>" form (pptx, csv, jpg, mp3, xlsx, docx, py, mp4).
-    if(isDir) return ctr("File folder");
-    const QString ext = QFileInfo(fileName).suffix();
     if(ext.isEmpty()) return ctr("File");
-    const QString lower = ext.toLower();
-    if(lower == QLatin1String("zip")) return ctr("Compressed folder");
-    if(lower == QLatin1String("txt")) return ctr("Text Document");
+    if(ext.size() == 3) {   // zip / txt in any case, no lowered copy of the suffix
+        if(ext.compare(QLatin1String("zip"), Qt::CaseInsensitive) == 0 && ext.toLower() == QLatin1String("zip")) return ctr("Compressed folder");
+        if(ext.compare(QLatin1String("txt"), Qt::CaseInsensitive) == 0 && ext.toLower() == QLatin1String("txt")) return ctr("Text Document");
+    }
     return ctr("%1 File").arg(ext.toUpper());
+}
+}
+
+QString explorerTypeText(const QString& fileName, bool isDir) {
+    if(isDir) return ctr("File folder");
+    return typeTextOfSuffix(suffixOfName(QStringView(fileName)).toString());
+}
+
+QString explorerTypeTextOfName(const std::string& utf8Name, bool isDir) {
+    if(isDir) return ctr("File folder");
+    // '.' and '/' are ASCII: the byte positions cut the UTF-8 name exactly where the decoded text would be cut (no QString of the whole name)
+    const std::string_view name(utf8Name);
+    const auto slash = name.rfind('/');
+    const auto dot = name.rfind('.');
+    if(dot == std::string_view::npos || (slash != std::string_view::npos && dot < slash)) return ctr("File");
+    return typeTextOfSuffix(QString::fromUtf8(name.data() + dot + 1, qsizetype(name.size() - dot - 1)));
 }
 
 ExplorerContentTokens explorerContentTokens(bool dark) {
@@ -268,7 +292,7 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
             if(auto info = fileInfoFromIndex(index)) {
                 switch(col) {
                 case Fm::FolderModel::ColumnFileType:
-                    return explorerTypeText(QString::fromStdString(info->name()), info->isDir());
+                    return explorerTypeTextOfName(info->name(), info->isDir());
                 case Fm::FolderModel::ColumnFileSize:
                     return info->isDir() ? QString() : explorerSizeText(info->size());
                 default:
@@ -757,7 +781,11 @@ bool tipNameLess(const QString& a, const QString& b) {
             int ie = i, je = j;
             while(ie < a.size() && a.at(ie).isDigit()) ++ie;
             while(je < b.size() && b.at(je).isDigit()) ++je;
-            const QString da = a.mid(i, ie - i).remove(QRegularExpression(QStringLiteral("^0+"))), db = b.mid(j, je - j).remove(QRegularExpression(QStringLiteral("^0+")));
+            // the digit runs without their leading ASCII zeros, compared as views (no copy, no regular expression built per comparison)
+            int ia = i, ib = j;
+            while(ia < ie && a.at(ia) == QLatin1Char('0')) ++ia;
+            while(ib < je && b.at(ib) == QLatin1Char('0')) ++ib;
+            const QStringView da = QStringView(a).mid(ia, ie - ia), db = QStringView(b).mid(ib, je - ib);
             if(da.size() != db.size()) return da.size() < db.size();
             if(const int c = da.compare(db)) return c < 0;
             i = ie; j = je;
@@ -769,7 +797,6 @@ bool tipNameLess(const QString& a, const QString& b) {
     }
     return (a.size() - i) < (b.size() - j);
 }
-
 void sortedHead(QStringList& names, bool& more) {
     std::sort(names.begin(), names.end(), tipNameLess);
     more = names.size() > kMaxTipNames;
@@ -888,6 +915,8 @@ std::shared_ptr<ProbeJob> probe(const QString& localPath, bool folder) {
     return (job->finished && job->ok) ? job : nullptr;
 }
 }
+
+bool explorerTipNameLess(const QString& a, const QString& b) { return tipNameLess(a, b); }
 
 QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath) {
     // Measured on the VM (dark-tip-type-*.png, pt-BR). Folder: creation date (+ "Pasta vazia" for an empty one; the listing of a
