@@ -1381,7 +1381,8 @@ void ExplorerFdParts::Private::tryPendingEdit() {
     pendingEdit.clear();
     QAbstractItemView* c = view->childView();
     c->setFocus(Qt::OtherFocusReason);
-    c->selectionModel()->setCurrentIndex(idx, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+    // whole rows only in Details: the other views show column 0, and Fm::FolderView::selectedFiles() returns a file once per selected column there
+    c->selectionModel()->setCurrentIndex(idx, QItemSelectionModel::ClearAndSelect | (view->viewMode() == Fm::FolderView::DetailedListMode ? QItemSelectionModel::Rows : QItemSelectionModel::NoUpdate));
     c->scrollTo(idx);
     c->edit(idx);
 }

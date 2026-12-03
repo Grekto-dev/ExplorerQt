@@ -874,6 +874,12 @@ CommitResult commitRenameMany(QWidget* dialogParent, const QList<BatchEntry>& en
 
 // ================================================================== editor filter
 namespace {
+// "The whole row" is only for the Details view, which shows the columns. The icon, compact and thumbnail views show column 0 only, and a selected row of
+// the 8-column model makes Fm::FolderView::selectedFiles() (it reads selectedIndexes() outside Details) return the file once per column: the status
+// bar said "8 itens selecionados" for the one item just created and "24" for three renamed ones, and Copy/Delete/Rotate got every file 8 times.
+QItemSelectionModel::SelectionFlags rowsOnlyIn(const Fm::FolderView* view) {
+    return view && view->viewMode() == Fm::FolderView::DetailedListMode ? QItemSelectionModel::Rows : QItemSelectionModel::NoUpdate;
+}
 class ListWatcher : public QObject {
 public:
     ListWatcher(Fm::FolderView* view, const Fm::FilePath& path, bool edit) : QObject(view), view_(view), edit_(edit) {
@@ -900,7 +906,7 @@ private:
             const auto info = idx.data(Fm::FolderModel::FileInfoRole).value<std::shared_ptr<const Fm::FileInfo>>();
             if(!info || info->name() != name_) continue;
             deleteLater();
-            cv->selectionModel()->setCurrentIndex(idx, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+            cv->selectionModel()->setCurrentIndex(idx, QItemSelectionModel::ClearAndSelect | rowsOnlyIn(view_));
             cv->scrollTo(idx);
             if(edit_) {
                 cv->setFocus();
@@ -959,7 +965,7 @@ private:
         deleteLater();
         QAbstractItemView* cv = view_->childView();
         cv->selectionModel()->clearSelection();
-        for(const QModelIndex& i : found) cv->selectionModel()->select(i, QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        for(const QModelIndex& i : found) cv->selectionModel()->select(i, QItemSelectionModel::Select | rowsOnlyIn(view_));
         if(focus.isValid()) { cv->selectionModel()->setCurrentIndex(focus, QItemSelectionModel::NoUpdate); cv->scrollTo(focus); }
     }
     QPointer<Fm::FolderView> view_;
