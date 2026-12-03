@@ -3427,6 +3427,14 @@ I terminal: %1   Vänta på slutet: %2
         <source>Type</source>
         <translation>Typ</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Ursprunglig plats</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Borttagningsdatum</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

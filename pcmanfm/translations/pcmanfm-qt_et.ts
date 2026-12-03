@@ -3426,6 +3426,14 @@ Terminalis: %1   Oota lõpuni: %2
         <source>Type</source>
         <translation>Tüüp</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Algne asukoht</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Kustutamise kuupäev</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

@@ -3391,6 +3391,14 @@ En terminalo: %1   Atendi finon: %2
         <source>Type</source>
         <translation>Tipo</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Originala loko</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Dato de forigo</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

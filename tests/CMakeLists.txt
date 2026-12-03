@@ -58,7 +58,7 @@ target_compile_options(tst_sorttype PRIVATE -fexceptions)
 target_link_libraries(tst_sorttype PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-sort-type COMMAND tst_sorttype)
 set_tests_properties(explorer-sort-type PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
-# Depuração 6 (QA2 V1): o menu Classificar marca a coluna ativa e a direção ativa com a mesma marca (claro/escuro, LTR/RTL, DPR 1/1,5/2).
+# Depuração 6 (QA2 V1) + w45: o menu Classificar marca a coluna ativa e a direção ativa com o ponto do Windows (claro/escuro, LTR/RTL, DPR 1/1,5/2; nos DPR altos a tela é grande: o menu não quebra em duas colunas).
 add_executable(tst_sortmenu content/tst_sortmenu.cpp)
 target_compile_options(tst_sortmenu PRIVATE -fexceptions)
 target_link_libraries(tst_sortmenu PRIVATE pcmanfm-core Qt6::Test)
@@ -66,7 +66,7 @@ add_test(NAME explorer-sort-menu COMMAND tst_sortmenu)
 set_tests_properties(explorer-sort-menu PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 foreach(_dpr IN ITEMS 1.5 2)
     add_test(NAME explorer-sort-menu-dpr-${_dpr} COMMAND tst_sortmenu)
-    set_tests_properties(explorer-sort-menu-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
+    set_tests_properties(explorer-sort-menu-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 endforeach()
 # Depuração 6 (QA2 F2): "Abrir no Terminal" com o terminal configurado ausente usa outro instalado (lista de fallback) ou avisa; PATH controlado, programas falsos.
 add_executable(tst_terminal content/tst_terminal.cpp)
@@ -134,6 +134,14 @@ if(EXPLORER_TEST_HOOKS)
         add_test(NAME nav-trash-live COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_trashlive>)
         set_tests_properties(nav-trash-live PROPERTIES TIMEOUT 300
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+        # w45: the Lixeira's own columns (Local Original, Data de Exclusão), same private-bin wrapper
+        add_executable(tst_trashcols nav/tst_trashcols.cpp)
+        target_compile_options(tst_trashcols PRIVATE -fexceptions)
+        target_include_directories(tst_trashcols PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
+        target_link_libraries(tst_trashcols PRIVATE pcmanfm-core Qt6::Test)
+        add_test(NAME nav-trash-columns COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_trashcols>)
+        set_tests_properties(nav-trash-columns PROPERTIES TIMEOUT 400
+            ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
     endif()
 endif()
 set_tests_properties(nav-ui PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)

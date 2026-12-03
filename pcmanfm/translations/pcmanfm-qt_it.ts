@@ -3426,6 +3426,14 @@ Nel terminale: %1   Attendi la fine: %2
         <source>File</source>
         <translation>File</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Percorso originale</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Data eliminazione</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

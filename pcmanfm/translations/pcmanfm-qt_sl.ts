@@ -3407,6 +3407,14 @@ V terminalu: %1   Počakaj na konec: %2
         <source>Type</source>
         <translation>Vrsta</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Izvirna lokacija</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Datum izbrisa</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

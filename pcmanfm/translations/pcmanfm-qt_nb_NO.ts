@@ -3422,6 +3422,14 @@ I terminal: %1   Vent til slutt: %2
         <source>Type</source>
         <translation>Type</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Opprinnelig plassering</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Slettedato</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

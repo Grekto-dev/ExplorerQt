@@ -3423,6 +3423,14 @@ Trong terminal: %1   Đợi kết thúc: %2
         <source>Type</source>
         <translation>Loại</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Vị trí ban đầu</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Ngày xóa</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

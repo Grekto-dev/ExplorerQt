@@ -3424,6 +3424,14 @@ Di terminal: %1   Tunggu hingga selesai: %2
         <source>File</source>
         <translation>File</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Lokasi asli</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Tanggal dihapus</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

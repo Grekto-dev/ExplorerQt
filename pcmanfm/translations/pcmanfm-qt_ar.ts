@@ -3439,6 +3439,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>النوع</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>الموقع الأصلي</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>تاريخ الحذف</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

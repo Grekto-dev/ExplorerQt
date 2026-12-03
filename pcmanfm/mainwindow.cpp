@@ -19,6 +19,7 @@
 
 #include "explorerfileicon.h"
 #include "mainwindow.h"
+#include "explorermenudot.h"
 #include "explorerlivewatch.h"
 #include "explorerbreadcrumb.h"
 #include "explorerdetailspane.h"
@@ -290,11 +291,19 @@ MainWindow::MainWindow(Fm::FilePath path):
     group->addAction(ui.actionByFileType);
     group->addAction(ui.actionByOwner);
     group->addAction(ui.actionByGroup);
+    const auto markWithDot = [](QAction* a) {
+        a->setIcon(explorerMenuDotIcon());
+        a->setProperty("explorerMenuMark", true);   // an option MARK drawn through the icon slot, not a command icon (the icon-position tests skip it)
+    };
+    // w45: the checked column and the checked direction are marked with the Windows dot (a QSS menu draws a checkable action's icon where the check
+    // mark would be; this icon paints only in its On state). The three non-exclusive rows below keep their check marks.
+    for(QAction* a : group->actions()) markWithDot(a);
 
     group = new QActionGroup(ui.menuSorting);
     group->setExclusive(true);
     group->addAction(ui.actionAscending);
     group->addAction(ui.actionDescending);
+    for(QAction* a : group->actions()) markWithDot(a);
 
     group = new QActionGroup(ui.menuPathBarStyle);
     group->setExclusive(true);
@@ -1939,7 +1948,11 @@ void MainWindow::updateViewMenuForCurrentPage() {
         }
 
         if(auto path = tabPage->path()) {
-            ui.actionByDTime->setVisible(strcmp(path.toString().get(), "trash:///") == 0);
+            const bool trash = strcmp(path.toString().get(), "trash:///") == 0;
+            ui.actionByDTime->setVisible(trash);
+            // Wave 45: the Lixeira's Classificar menu names the columns it shows there (Local Original = libfm's owner column)
+            ui.actionByDTime->setText(trash ? QCoreApplication::translate("ExplorerContent", "Data de Exclusão") : QCoreApplication::translate("MainWindow", "Hora da e&xclusão"));
+            ui.actionByOwner->setText(trash ? QCoreApplication::translate("ExplorerContent", "Local Original") : QCoreApplication::translate("MainWindow", "&Proprietário"));
         }
         updateExplorerDeleteLabel(); // "Excluir" inside trash:///, where deleting is permanent
 

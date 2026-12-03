@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Debug 6 (QA2 V1): the Classificar menu marks the active column AND the active direction (Crescente / Decrescente) with the same mark, and the
-// marks move when the user clicks. Pixels of the real popup, light and dark, left-to-right and right-to-left, at DPR 1 / 1.5 / 2 (QT_SCALE_FACTOR).
+// Debug 6 (QA2 V1) + w45: the Classificar menu marks the active column AND the active direction (Crescente / Decrescente) with the same mark, a DOT as
+// on the Windows 11 VM (measured on the dark Classificar menu of the Lixeira, 100 %: a 6 x 6 px box holding a circle of diameter 5, its left edge 18 px
+// inside the menu's inner left edge = 19 px from the outer edge, vertically centred on the row, colour = the secondary text colour: white 77.2 % in dark,
+// black 62 % in light), and the marks move when the user clicks. Pixels of the real popup, light and dark, left-to-right (dot on the left) and
+// right-to-left (mirrored), at DPR 1 / 1.5 / 2 (QT_SCALE_FACTOR). The non-exclusive rows of the menu (Pastas primeiro ...) are not touched.
 #include "application.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -60,6 +63,50 @@ class SortMenuTest : public QObject {
                 if(qAbs(c.red() - ref.red()) > 40 || qAbs(c.green() - ref.green()) > 40 || qAbs(c.blue() - ref.blue()) > 40) { bx0 = qMin(bx0, x); by0 = qMin(by0, y); bx1 = qMax(bx1, x); by1 = qMax(by1, y); }
             }
         return bx1 < 0 ? QRect() : QRect(QPoint(bx0, by0), QPoint(bx1, by1));
+    }
+    // The dot of a row against the Windows one. "" = it is there and it is that dot; otherwise what is wrong. `expectMark` false: the row has none.
+    QString dotProblems(QMenu* menu, const QImage& img, QAction* a, bool dark, bool rtl, bool expectMark) {
+        const QRect box = markBox(menu, img, a);
+        if(!expectMark) return box.isEmpty() ? QString() : u"a mark where none is expected (%1x%2 at %3,%4)"_s.arg(box.width()).arg(box.height()).arg(box.x()).arg(box.y());
+        if(box.isEmpty()) return u"no mark"_s;
+        const double d = dpr();
+        const QRect row = menu->actionGeometry(a);
+        const auto near = [&](double got, double want, double tol) { return qAbs(got - want) <= tol; };
+        // 6 x 6 logical px (5 of ink + the anti-aliased rim): at DPR 1 exactly 6 x 6, at 1.5 / 2 within a device pixel of 6 * dpr
+        // (the circle itself is 5 logical px: at 100 % it straddles pixel boundaries and the box is 6 x 6, at 200 % it can sit on them and be 10 x 10)
+        const bool sizeOk = d == 1 ? (box.width() == 6 && box.height() == 6)
+                                   : (box.width() >= qFloor(5 * d) && box.width() <= qCeil(6 * d) && box.height() >= qFloor(5 * d) && box.height() <= qCeil(6 * d));
+        if(!sizeOk) return u"the mark is %1x%2 device px, the Windows dot is 6 x 6 logical px (5 of ink)"_s.arg(box.width()).arg(box.height());
+        // 18 px inside the inner edge + the 1 px frame = 19 logical px from the outer edge of the popup (mirrored in right-to-left)
+        const double edge = rtl ? img.width() - (box.right() + 1) : box.left();
+        if(!near(edge, 19 * d, d > 1 ? 1.5 : 0)) return u"the dot sits %1 device px from the popup's %2 edge, the Windows one %3"_s.arg(edge).arg(rtl ? u"right"_s : u"left"_s).arg(19 * d);
+        const double centreY = box.top() + box.height() / 2.0, rowY = (row.top() + row.height() / 2.0) * d;
+        if(!near(centreY, rowY, d > 1 ? 1.5 : 1.0)) return u"the dot is centred at y=%1, its row at y=%2"_s.arg(centreY).arg(rowY);
+        // the picture: a circle of diameter 5 logical px centred in the box, filled with the text colour at 77.2 % / 62 %
+        const QColor ink = dark ? QColor(255, 255, 255) : QColor(0, 0, 0);
+        const double alpha = dark ? 0.772 : 0.62;
+        const int x0 = rtl ? qRound((row.right() - 26) * d) : qRound((row.left() + 3) * d), y0 = qRound((row.top() + 3) * d);
+        const QColor bg = img.pixelColor(x0, y0);
+        const double cx = box.left() + box.width() / 2.0, cy = box.top() + box.height() / 2.0, r = 2.5 * d;
+        const int tol = d > 1 ? 26 : qRound(0.04 * qAbs(ink.red() - bg.red()));   // the rim pixels: the style's coverage vs 8 x 8 supersampling, <= 4 % of the colour span at 100 %
+        int worst = 0;
+        QPoint worstAt;
+        for(int y = box.top() - 1; y <= box.bottom() + 1; ++y)
+            for(int x = box.left() - 1; x <= box.right() + 1; ++x) {
+                int in = 0;
+                for(int sy = 0; sy < 8; ++sy) for(int sx = 0; sx < 8; ++sx) { const double px = x + (sx + 0.5) / 8 - cx, py = y + (sy + 0.5) / 8 - cy; in += px * px + py * py <= r * r; }
+                const double cov = in / 64.0 * alpha;
+                const QColor got = img.pixelColor(x, y);
+                const int dr = qAbs(got.red() - qRound(bg.red() + (ink.red() - bg.red()) * cov)), dg = qAbs(got.green() - qRound(bg.green() + (ink.green() - bg.green()) * cov)),
+                          db = qAbs(got.blue() - qRound(bg.blue() + (ink.blue() - bg.blue()) * cov));
+                if(qMax(dr, qMax(dg, db)) > worst) { worst = qMax(dr, qMax(dg, db)); worstAt = QPoint(x, y); }
+            }
+        if(worst > tol) return u"the dot's pixels differ from a circle of diameter 5 in the text colour at %1 %: worst %2 at %3,%4 (tolerance %5)"_s.arg(alpha * 100).arg(worst).arg(worstAt.x()).arg(worstAt.y()).arg(tol);
+        // the middle of the dot is the Windows colour (dark: 207 on 44; light: 95 on 249)
+        const QColor mid = img.pixelColor(qRound(cx), qRound(cy));
+        const int want = qRound(bg.red() + (ink.red() - bg.red()) * alpha);
+        if(qAbs(mid.red() - want) > (d > 1 ? 10 : 4)) return u"the middle of the dot is %1, the Windows colour %2"_s.arg(mid.red()).arg(want);
+        return QString();
     }
     // opens the Classificar popup of `w`, hands the grabbed image to `body`, closes it
     template <class F> void withSortMenu(MainWindow* w, F body) {
@@ -188,6 +235,11 @@ private Q_SLOTS:
             QVERIFY2(!ascMark.isEmpty(), "the active direction (Crescente) has a mark");
             QVERIFY2(markBox(menu, img, byDate).isEmpty(), "an inactive column has none");
             QVERIFY2(markBox(menu, img, desc).isEmpty(), "the inactive direction (Decrescente) has none");
+            // and the mark is the Windows dot
+            QVERIFY2(dotProblems(menu, img, byName, dark, rtl, true).isEmpty(), qPrintable(u"column: "_s + dotProblems(menu, img, byName, dark, rtl, true)));
+            QVERIFY2(dotProblems(menu, img, asc, dark, rtl, true).isEmpty(), qPrintable(u"direction: "_s + dotProblems(menu, img, asc, dark, rtl, true)));
+            QVERIFY2(dotProblems(menu, img, byDate, dark, rtl, false).isEmpty(), "an inactive column row has nothing");
+            QVERIFY2(dotProblems(menu, img, desc, dark, rtl, false).isEmpty(), "an inactive direction row has nothing");
             // the same mark: same size, and drawn in the same column of the row
             QVERIFY2(qAbs(nameMark.width() - ascMark.width()) <= 1 && qAbs(nameMark.height() - ascMark.height()) <= 1,
                      qPrintable(u"column mark %1x%2, direction mark %3x%4"_s.arg(nameMark.width()).arg(nameMark.height()).arg(ascMark.width()).arg(ascMark.height())));
@@ -199,7 +251,7 @@ private Q_SLOTS:
         desc->trigger();
         QTRY_COMPARE(page->sortOrder(), Qt::DescendingOrder);
         withSortMenu(w.get(), [&](QMenu* menu, const QImage& img) {
-            QVERIFY2(!markBox(menu, img, desc).isEmpty(), "Decrescente is marked after the click");
+            QVERIFY2(dotProblems(menu, img, desc, dark, rtl, true).isEmpty(), qPrintable(u"Decrescente after the click: "_s + dotProblems(menu, img, desc, dark, rtl, true)));
             QVERIFY2(markBox(menu, img, asc).isEmpty(), "Crescente is not");
             QVERIFY2(!markBox(menu, img, byName).isEmpty(), "the column mark stays");
         });
@@ -209,7 +261,7 @@ private Q_SLOTS:
         byDate->trigger();
         QTRY_COMPARE(int(page->sortColumn()), int(Fm::FolderModel::ColumnFileMTime));
         withSortMenu(w.get(), [&](QMenu* menu, const QImage& img) {
-            QVERIFY2(!markBox(menu, img, byDate).isEmpty(), "the new column is marked");
+            QVERIFY2(dotProblems(menu, img, byDate, dark, rtl, true).isEmpty(), qPrintable(u"the new column: "_s + dotProblems(menu, img, byDate, dark, rtl, true)));
             QVERIFY2(markBox(menu, img, byName).isEmpty(), "the old column is not");
             QVERIFY2(!markBox(menu, img, desc).isEmpty(), "the direction is kept");
         });

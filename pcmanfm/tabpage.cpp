@@ -1296,6 +1296,11 @@ QTreeView* TabPage::detailsTree() const {
     return folderView_->viewMode() == Fm::FolderView::DetailedListMode ? qobject_cast<QTreeView*>(folderView_->childView()) : nullptr;
 }
 
+// the default set a folder's column changes are also remembered under ("details" for every folder, "trash" for the Lixeira only)
+static QString detailsDefaultSet(bool trash) {
+    return trash ? QStringLiteral("trash") : QStringLiteral("details");
+}
+
 QString TabPage::columnsKey() const {
     return viewKey(path());
 }
@@ -1307,12 +1312,14 @@ void TabPage::applyDetailsColumns() {
     auto* store = ExplorerFolderViews::instance();
     ExplorerFolderViews::Columns folder;
     if(settings.rememberFolderViews()) folder = store->columnsFor(columnsKey()).value_or(ExplorerFolderViews::Columns());
-    const ExplorerFolderViews::Columns def = store->defaultColumns(QStringLiteral("details"));
+    // Wave 45: the Lixeira has its own default set ("trash") and base: its order / hidden columns must never become the default of the other folders
+    const bool trash = explorerIsTrashRoot(path());
+    const ExplorerFolderViews::Columns def = store->defaultColumns(detailsDefaultSet(trash));
     // field by field: this folder > the default set > Settings
-    ExplorerFolderViews::Columns eff = baseColumns_;
+    ExplorerFolderViews::Columns eff = trash ? explorerTrashColumns() : baseColumns_;
     for(auto it = def.widths.constBegin(); it != def.widths.constEnd(); ++it) eff.widths.insert(it.key(), it.value());
     for(auto it = folder.widths.constBegin(); it != folder.widths.constEnd(); ++it) eff.widths.insert(it.key(), it.value());
-    eff.order = !folder.order.isEmpty() ? folder.order : def.order;
+    eff.order = !folder.order.isEmpty() ? folder.order : !def.order.isEmpty() ? def.order : eff.order;
     if(folder.hiddenChosen) { eff.hidden = folder.hidden; eff.hiddenChosen = true; }
     else if(def.hiddenChosen) { eff.hidden = def.hidden; eff.hiddenChosen = true; }
     applyingColumns_ = true;
@@ -1392,7 +1399,7 @@ void TabPage::onDetailsColumnHidden(int visualIndex, bool hidden) {
     else hiddenLogical_.removeAll(logical);
     hiddenTouched_ = true;
     folderView_->setHiddenColumns(hiddenLogical_);
-    static_cast<Application*>(qApp)->settings().setHiddenColumns(hiddenLogical_);
+    if(!explorerIsTrashRoot(path())) static_cast<Application*>(qApp)->settings().setHiddenColumns(hiddenLogical_);   // the Lixeira's hidden columns are not the global ones
     recordDetailsColumns();
 }
 
@@ -1405,7 +1412,8 @@ void TabPage::recordDetailsColumns() {
     ExplorerFolderViews::Columns c;
     // widths the user can see; a hidden column keeps what was remembered
     ExplorerFolderViews::Columns previous = settings.rememberFolderViews() ? store->columnsFor(columnsKey()).value_or(ExplorerFolderViews::Columns()) : ExplorerFolderViews::Columns();
-    const ExplorerFolderViews::Columns def = store->defaultColumns(QStringLiteral("details"));
+    const bool trash = explorerIsTrashRoot(path());
+    const ExplorerFolderViews::Columns def = store->defaultColumns(detailsDefaultSet(trash));
     for(int logical = 0; logical < h->count(); ++logical) {
         if(h->isSectionHidden(logical) || hiddenLogical_.contains(logical)) {
             const int old = previous.widths.value(logical, def.widths.value(logical, 0));
@@ -1418,7 +1426,7 @@ void TabPage::recordDetailsColumns() {
     c.hidden = hiddenLogical_;
     c.hiddenChosen = hiddenTouched_ || previous.hiddenChosen || def.hiddenChosen || !hiddenLogical_.isEmpty();
     if(settings.rememberFolderViews()) store->rememberColumns(columnsKey(), c);
-    store->rememberDefaultColumns(QStringLiteral("details"), c);
+    store->rememberDefaultColumns(detailsDefaultSet(trash), c);
 }
 
 void TabPage::setLegacyViewMode(Fm::FolderView::ViewMode mode, bool remember) {

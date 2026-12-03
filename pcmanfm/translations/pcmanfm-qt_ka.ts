@@ -3427,6 +3427,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>ტიპი</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>თავდაპირველი მდებარეობა</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>წაშლის თარიღი</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

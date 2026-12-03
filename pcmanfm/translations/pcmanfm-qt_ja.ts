@@ -3423,6 +3423,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>種類</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>元の場所</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>削除日</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

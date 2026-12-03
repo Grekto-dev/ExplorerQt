@@ -3429,6 +3429,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>סוג</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>מיקום מקורי</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>תאריך מחיקה</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

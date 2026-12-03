@@ -3431,6 +3431,14 @@ U terminalu: %1   Čekaj završetak: %2
         <source>Type</source>
         <translation>Vrsta</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Izvorna lokacija</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Datum brisanja</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

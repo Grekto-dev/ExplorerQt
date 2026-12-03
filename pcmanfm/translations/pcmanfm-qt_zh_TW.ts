@@ -3424,6 +3424,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>類型</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>原始位置</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>刪除日期</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

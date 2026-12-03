@@ -3426,6 +3426,14 @@ In terminal: %1   Wachten tot het klaar is: %2
         <source>Type</source>
         <translation>Type</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Oorspronkelijke locatie</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Datum verwijderd</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

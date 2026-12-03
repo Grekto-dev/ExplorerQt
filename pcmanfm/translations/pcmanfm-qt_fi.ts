@@ -3427,6 +3427,14 @@ Päätteessä: %1   Odota valmistumista: %2
         <source>Type</source>
         <translation>Tyyppi</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Alkuperäinen sijainti</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Poistopäivä</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

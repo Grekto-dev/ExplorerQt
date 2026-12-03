@@ -3424,6 +3424,14 @@ Terminalde: %1   Bitmesini bekle: %2
         <source>Type</source>
         <translation>Tür</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Özgün Konum</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Silinme Tarihi</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

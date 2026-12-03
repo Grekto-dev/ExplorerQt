@@ -3401,6 +3401,14 @@ Yn y derfynell: %1   Aros am y diwedd: %2
         <source>Type</source>
         <translation>Math</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Lleoliad gwreiddiol</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Dyddiad dileu</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

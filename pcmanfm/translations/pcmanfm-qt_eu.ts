@@ -3398,6 +3398,14 @@ Terminalean: %1   Itxaron amaitu arte: %2
         <source>Type</source>
         <translation>Mota</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Jatorrizko kokalekua</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Ezabatze-data</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

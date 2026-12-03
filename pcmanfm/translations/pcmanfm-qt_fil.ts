@@ -3408,6 +3408,14 @@ Sa terminal: %1   Hintaying matapos: %2
         <source>File folder</source>
         <translation>File folder</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Orihinal na Lokasyon</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Petsa ng Pagbura</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

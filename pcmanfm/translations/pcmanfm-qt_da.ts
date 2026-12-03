@@ -3430,6 +3430,14 @@ I terminal: %1   Vent på afslutning: %2
         <source>Type</source>
         <translation>Type</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Oprindelig placering</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Dato for sletning</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

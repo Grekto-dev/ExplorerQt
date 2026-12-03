@@ -3414,6 +3414,14 @@ No terminal: %1   Agardar ao final: %2
         <source>%1 bytes</source>
         <translation>%1 bytes</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Localización orixinal</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Data de eliminación</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

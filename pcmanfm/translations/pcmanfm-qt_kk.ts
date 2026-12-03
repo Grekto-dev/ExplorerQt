@@ -3427,6 +3427,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Type</source>
         <translation>Түрі</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Бастапқы орны</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Жойылған күні</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

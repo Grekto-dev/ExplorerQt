@@ -3424,6 +3424,14 @@ Dans le terminal : %1   Attendre la fin : %2
         <source>Type</source>
         <translation>Type</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Emplacement d’origine</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Date de suppression</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

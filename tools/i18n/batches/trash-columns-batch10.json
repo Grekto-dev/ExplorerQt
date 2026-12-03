@@ -1,0 +1,452 @@
+{
+ "batch": 10,
+ "what": "w45: Lixeira columns Local Original / Data de Exclusão (Windows wording)",
+ "todo": [
+  {
+   "id": 1573,
+   "context": "ExplorerContent",
+   "source": "Local Original",
+   "en": "Original Location",
+   "numerus": false,
+   "comment": null,
+   "hint": "Column header of the Lixeira (the bin), where the item was deleted from; also the Classificar menu entry in the Lixeira. Windows' own wording: 'Original Location'."
+  },
+  {
+   "id": 1574,
+   "context": "ExplorerContent",
+   "source": "Data de Exclusão",
+   "en": "Date Deleted",
+   "numerus": false,
+   "comment": null,
+   "hint": "Column header of the Lixeira (the bin), when the item was deleted; also the Classificar menu entry in the Lixeira. Windows' own wording: 'Date Deleted'."
+  }
+ ],
+ "out": {
+  "ar": {
+   "1573": "الموقع الأصلي",
+   "1574": "تاريخ الحذف"
+  },
+  "arn": {
+   "1573": "Original Location",
+   "1574": "Date Deleted"
+  },
+  "ast": {
+   "1573": "Allugamientu orixinal",
+   "1574": "Data de desaniciu"
+  },
+  "bg": {
+   "1573": "Първоначално местоположение",
+   "1574": "Дата на изтриване"
+  },
+  "ca": {
+   "1573": "Ubicació original",
+   "1574": "Data de supressió"
+  },
+  "cs": {
+   "1573": "Původní umístění",
+   "1574": "Datum odstranění"
+  },
+  "cy": {
+   "1573": "Lleoliad gwreiddiol",
+   "1574": "Dyddiad dileu"
+  },
+  "da": {
+   "1573": "Oprindelig placering",
+   "1574": "Dato for sletning"
+  },
+  "de": {
+   "1573": "Ursprünglicher Ort",
+   "1574": "Löschdatum"
+  },
+  "el": {
+   "1573": "Αρχική θέση",
+   "1574": "Ημερομηνία διαγραφής"
+  },
+  "eo": {
+   "1573": "Originala loko",
+   "1574": "Dato de forigo"
+  },
+  "es": {
+   "1573": "Ubicación original",
+   "1574": "Fecha de eliminación"
+  },
+  "es_VE": {
+   "1573": "Ubicación original",
+   "1574": "Fecha de eliminación"
+  },
+  "et": {
+   "1573": "Algne asukoht",
+   "1574": "Kustutamise kuupäev"
+  },
+  "eu": {
+   "1573": "Jatorrizko kokalekua",
+   "1574": "Ezabatze-data"
+  },
+  "fi": {
+   "1573": "Alkuperäinen sijainti",
+   "1574": "Poistopäivä"
+  },
+  "fil": {
+   "1573": "Orihinal na Lokasyon",
+   "1574": "Petsa ng Pagbura"
+  },
+  "fr": {
+   "1573": "Emplacement d’origine",
+   "1574": "Date de suppression"
+  },
+  "ga": {
+   "1573": "Suíomh bunaidh",
+   "1574": "Dáta scriosta"
+  },
+  "gl": {
+   "1573": "Localización orixinal",
+   "1574": "Data de eliminación"
+  },
+  "he": {
+   "1573": "מיקום מקורי",
+   "1574": "תאריך מחיקה"
+  },
+  "hi": {
+   "1573": "मूल स्थान",
+   "1574": "हटाने की तिथि"
+  },
+  "hr": {
+   "1573": "Izvorna lokacija",
+   "1574": "Datum brisanja"
+  },
+  "hu": {
+   "1573": "Eredeti hely",
+   "1574": "Törlés dátuma"
+  },
+  "id": {
+   "1573": "Lokasi asli",
+   "1574": "Tanggal dihapus"
+  },
+  "ie": {
+   "1573": "Original Location",
+   "1574": "Date Deleted"
+  },
+  "is": {
+   "1573": "Upprunaleg staðsetning",
+   "1574": "Dagsetning eyðingar"
+  },
+  "it": {
+   "1573": "Percorso originale",
+   "1574": "Data eliminazione"
+  },
+  "ja": {
+   "1573": "元の場所",
+   "1574": "削除日"
+  },
+  "ka": {
+   "1573": "თავდაპირველი მდებარეობა",
+   "1574": "წაშლის თარიღი"
+  },
+  "kab": {
+   "1573": "Original Location",
+   "1574": "Date Deleted"
+  },
+  "kk": {
+   "1573": "Бастапқы орны",
+   "1574": "Жойылған күні"
+  },
+  "ko": {
+   "1573": "원래 위치",
+   "1574": "삭제된 날짜"
+  },
+  "lg": {
+   "1573": "Original Location",
+   "1574": "Date Deleted"
+  },
+  "lt": {
+   "1573": "Pradinė vieta",
+   "1574": "Ištrynimo data"
+  },
+  "lv": {
+   "1573": "Sākotnējā atrašanās vieta",
+   "1574": "Dzēšanas datums"
+  },
+  "nb_NO": {
+   "1573": "Opprinnelig plassering",
+   "1574": "Slettedato"
+  },
+  "nl": {
+   "1573": "Oorspronkelijke locatie",
+   "1574": "Datum verwijderd"
+  },
+  "oc": {
+   "1573": "Emplaçament d’origina",
+   "1574": "Data de supression"
+  },
+  "pl": {
+   "1573": "Oryginalna lokalizacja",
+   "1574": "Data usunięcia"
+  },
+  "pt": {
+   "1573": "Localização original",
+   "1574": "Data de eliminação"
+  },
+  "ro": {
+   "1573": "Locație inițială",
+   "1574": "Data ștergerii"
+  },
+  "ru": {
+   "1573": "Исходное расположение",
+   "1574": "Дата удаления"
+  },
+  "si": {
+   "1573": "මුල් ස්ථානය",
+   "1574": "මැකූ දිනය"
+  },
+  "sk_SK": {
+   "1573": "Pôvodné umiestnenie",
+   "1574": "Dátum odstránenia"
+  },
+  "sl": {
+   "1573": "Izvirna lokacija",
+   "1574": "Datum izbrisa"
+  },
+  "sv": {
+   "1573": "Ursprunglig plats",
+   "1574": "Borttagningsdatum"
+  },
+  "tr": {
+   "1573": "Özgün Konum",
+   "1574": "Silinme Tarihi"
+  },
+  "ug": {
+   "1573": "ئەسلى ئورنى",
+   "1574": "ئۆچۈرۈلگەن چېسلا"
+  },
+  "uk": {
+   "1573": "Початкове розташування",
+   "1574": "Дата видалення"
+  },
+  "vi": {
+   "1573": "Vị trí ban đầu",
+   "1574": "Ngày xóa"
+  },
+  "zh_CN": {
+   "1573": "原位置",
+   "1574": "删除日期"
+  },
+  "zh_TW": {
+   "1573": "原始位置",
+   "1574": "刪除日期"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "arn": {
+   "confidence": "machine",
+   "notes": "w45 trash columns (kept in English: no reliable wording)"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "ie": {
+   "confidence": "machine",
+   "notes": "w45 trash columns (kept in English: no reliable wording)"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "kab": {
+   "confidence": "machine",
+   "notes": "w45 trash columns (kept in English: no reliable wording)"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "lg": {
+   "confidence": "machine",
+   "notes": "w45 trash columns (kept in English: no reliable wording)"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "w45 trash columns"
+  }
+ }
+}

@@ -3405,6 +3405,14 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <source>Type</source>
         <translation>Típus</translation>
     </message>
+    <message>
+        <source>Local Original</source>
+        <translation>Eredeti hely</translation>
+    </message>
+    <message>
+        <source>Data de Exclusão</source>
+        <translation>Törlés dátuma</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

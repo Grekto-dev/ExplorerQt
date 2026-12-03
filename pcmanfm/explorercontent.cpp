@@ -7,6 +7,7 @@
 #include "explorercontent.h"
 #include "explorersafetext.h"
 #include "explorerdatetime.h"
+#include "explorertrashorigins.h"
 #include "application.h"
 #include "exploreranimation.h"
 #include "explorericons.h"
@@ -30,6 +31,7 @@
 #include <QMutex>
 #include <QWaitCondition>
 #include <atomic>
+#include <cstring>
 #include <memory>
 #include <dirent.h>
 #include <fcntl.h>
@@ -291,6 +293,16 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
         if(role == Qt::TextAlignmentRole) {
             if(col == Fm::FolderModel::ColumnFileSize) return int(Qt::AlignRight | Qt::AlignVCenter);
         }
+        else if(trashRoot_ && (col == Fm::FolderModel::ColumnFileOwner || col == Fm::FolderModel::ColumnFileDTime)) {
+            if(auto info = fileInfoFromIndex(index)) {
+                if(col == Fm::FolderModel::ColumnFileDTime) return info->dtime() ? QVariant(explorerDateText(qint64(info->dtime()))) : QVariant(QString());
+                if(origins_) {
+                    if(!origins_->isKnown(info->name())) origins_->noteMiss(info->name());
+                    return origins_->textOf(info->name());
+                }
+                return QString();
+            }
+        }
         else if(col == Fm::FolderModel::ColumnFileType || col == Fm::FolderModel::ColumnFileSize
                 || col == Fm::FolderModel::ColumnFileMTime) {
             if(auto info = fileInfoFromIndex(index)) {
@@ -342,7 +354,9 @@ void ExplorerFolderProxy::sort(int column, Qt::SortOrder order) {
 
 bool ExplorerFolderProxy::lessThan(const QModelIndex& left, const QModelIndex& right) const {
     auto* source = static_cast<Fm::FolderModel*>(sourceModel());
-    if(sortColumn() != Fm::FolderModel::ColumnFileType || !source) return Fm::ProxyFolderModel::lessThan(left, right);
+    const bool byType = sortColumn() == Fm::FolderModel::ColumnFileType;
+    const bool byOrigin = trashRoot_ && origins_ && sortColumn() == Fm::FolderModel::ColumnFileOwner;   // "Local Original": the text of the folder
+    if(!(byType || byOrigin) || !source) return Fm::ProxyFolderModel::lessThan(left, right);
     const auto leftInfo = source->fileInfoFromIndex(left);
     const auto rightInfo = source->fileInfoFromIndex(right);
     if(!leftInfo || !rightInfo) return Fm::ProxyFolderModel::lessThan(left, right);
@@ -351,15 +365,53 @@ bool ExplorerFolderProxy::lessThan(const QModelIndex& left, const QModelIndex& r
     // the same two rules, in the same order, as Fm::ProxyFolderModel::lessThan (they stay in force when the order is reversed)
     if(self->folderFirst() && leftInfo->isDir() != rightInfo->isDir()) return ascending ? leftInfo->isDir() : rightInfo->isDir();
     if(self->hiddenLast() && leftInfo->isHidden() != rightInfo->isHidden()) return ascending ? rightInfo->isHidden() : leftInfo->isHidden();
+    if(byOrigin) {
+        const int l = origins_->rankOf(leftInfo->name()), r = origins_->rankOf(rightInfo->name());
+        if(l < 0) origins_->noteMiss(leftInfo->name());
+        if(r < 0) origins_->noteMiss(rightInfo->name());
+        if(l != r) return l < r;   // the distinct folders were ranked once; unknown items (-1) go first until the answer arrives
+    }
     if(!collatorReady_ || collatorCase_ != sortCaseSensitivity()) {   // what the base class sorts names with
         collatorCase_ = sortCaseSensitivity();
         collator_.setCaseSensitivity(collatorCase_);
         collator_.setNumericMode(true);
         collatorReady_ = true;
     }
-    const int comp = collator_.compare(typeTextOfInfo(*leftInfo), typeTextOfInfo(*rightInfo));
-    if(comp != 0) return comp < 0;
+    if(byType) {
+        const int comp = collator_.compare(typeTextOfInfo(*leftInfo), typeTextOfInfo(*rightInfo));
+        if(comp != 0) return comp < 0;
+    }
     return collator_.compare(leftInfo->displayName(), rightInfo->displayName()) < 0;   // same type text: by name, like every other column
+}
+
+void ExplorerFolderProxy::setSourceModel(QAbstractItemModel* model) {
+    Fm::ProxyFolderModel::setSourceModel(model);
+    bool trash = false;
+    if(auto* folderModel = qobject_cast<Fm::FolderModel*>(model)) {
+        trash = explorerIsTrashRoot(folderModel->path());   // the root only: a folder inside has no original paths
+    }
+    if(trash == trashRoot_ && (trash == (origins_ != nullptr))) {
+        if(trash) origins_->start();   // the same Lixeira loaded again: one more answer for this load
+        return;
+    }
+    trashRoot_ = trash;
+    if(trash) {
+        origins_ = new ExplorerTrashOrigins(this);
+        connect(origins_, &ExplorerTrashOrigins::changed, this, [this] { onOriginsChanged(); });
+        origins_->start();
+    }
+    else {
+        delete origins_;
+        origins_ = nullptr;
+    }
+    if(model && rowCount() > 0) Q_EMIT headerDataChanged(Qt::Horizontal, 0, columnCount() - 1);
+}
+
+void ExplorerFolderProxy::onOriginsChanged() {
+    const int rows = rowCount();
+    if(rows <= 0) return;
+    Q_EMIT dataChanged(index(0, Fm::FolderModel::ColumnFileOwner), index(rows - 1, Fm::FolderModel::ColumnFileOwner), {Qt::DisplayRole});
+    if(sortColumn() == Fm::FolderModel::ColumnFileOwner) invalidate();   // the order depends on the answer
 }
 
 void ExplorerFolderProxy::setCentreThumbnails(bool on) {
@@ -370,6 +422,14 @@ void ExplorerFolderProxy::setCentreThumbnails(bool on) {
 
 QVariant ExplorerFolderProxy::headerData(int section, Qt::Orientation orientation, int role) const {
     if(orientation == Qt::Horizontal && role == Qt::DisplayRole) {
+        if(trashRoot_) {   // the Lixeira's own names, as Explorer writes them there
+            switch(section) {
+            case Fm::FolderModel::ColumnFileOwner: return QCoreApplication::translate("ExplorerContent", "Local Original");
+            case Fm::FolderModel::ColumnFileDTime: return QCoreApplication::translate("ExplorerContent", "Data de Exclusão");
+            case Fm::FolderModel::ColumnFileType: return QCoreApplication::translate("PCManFM::ExplorerProperties", "Tipo de item");
+            default: break;
+            }
+        }
         switch(section) {
         case Fm::FolderModel::ColumnFileName: return ctr("Name");
         case Fm::FolderModel::ColumnFileMTime: return ctr("Date modified");
@@ -1086,6 +1146,21 @@ QList<int> explorerDefaultDetailsOrder(int count) {
     QList<int> want{Fm::FolderModel::ColumnFileName, Fm::FolderModel::ColumnFileMTime, Fm::FolderModel::ColumnFileType, Fm::FolderModel::ColumnFileSize};
     for(int l = 0; l < count; ++l) if(!want.contains(l)) want << l;
     return want;
+}
+
+bool explorerIsTrashRoot(const Fm::FilePath& path) {
+    return path && path.hasUriScheme("trash") && std::strcmp(path.toString().get(), "trash:///") == 0;
+}
+
+ExplorerFolderViews::Columns explorerTrashColumns() {
+    using C = Fm::FolderModel;
+    ExplorerFolderViews::Columns c;
+    c.order = {C::ColumnFileName, C::ColumnFileOwner, C::ColumnFileDTime, C::ColumnFileSize, C::ColumnFileType, C::ColumnFileMTime, C::ColumnFileCrTime, C::ColumnFileGroup};
+    c.widths = {{C::ColumnFileName, 226}, {C::ColumnFileOwner, 240}, {C::ColumnFileDTime, 160}, {C::ColumnFileSize, 80}, {C::ColumnFileType, 120},
+                {C::ColumnFileMTime, 144}, {C::ColumnFileCrTime, 144}, {C::ColumnFileGroup, 100}};
+    c.hidden = {C::ColumnFileCrTime, C::ColumnFileGroup};
+    c.hiddenChosen = true;
+    return c;
 }
 
 void explorerApplyDetailsOrder(QTreeView* tree) {
