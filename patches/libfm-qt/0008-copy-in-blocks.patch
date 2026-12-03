@@ -1,0 +1,236 @@
+diff --git a/src/core/filetransferjob.cpp b/src/core/filetransferjob.cpp
+index d1cd920..43de1a7 100644
+--- a/src/core/filetransferjob.cpp
++++ b/src/core/filetransferjob.cpp
+@@ -6,6 +6,15 @@
+ #include <QString>
+ #include <glib/gstdio.h>
+ #include <sys/stat.h>
++#include <sys/ioctl.h>
++#include <fcntl.h>
++#include <unistd.h>
++#include <cerrno>
++#include <algorithm>
++#include <vector>
++#if defined(__linux__)
++#include <linux/fs.h>
++#endif
+ 
+ namespace Fm {
+ 
+@@ -132,6 +141,177 @@ void FileTransferJob::gfileCopyProgressCallback(goffset current_num_bytes, goffs
+     _this->setCurrentFileProgress(total_num_bytes, current_num_bytes);
+ }
+ 
++// Same-filesystem copy of a regular file in blocks (patch 0008, docs/fidelity/copy-progress-same-filesystem.md).
++// GIO 2.80 copies a local file on the SAME filesystem with ONE copy_file_range(2) of the whole file and calls the progress
++// callback once, at the end: the bar stayed at 0 % and Pause / Cancel acted only when the file was done. Here the content goes
++// in blocks of kCopyBlock bytes, the progress is set after each block and the pause gate / cancellation are looked at before it.
++// Everything GIO did around the content stays with GIO: a failure to create the destination is reported by the g_file_copy()
++// that runs when this returns 0 (nothing was created), the attributes (mode, times, xattrs...) are copied with
++// g_file_copy_attributes() using the same flags and errors there are ignored as in file_copy_fallback() of GIO,
++// and the whole-file reflink (FICLONE, what GIO's btrfs step does) is still tried first.
++namespace {
++constexpr size_t kCopyBlock = 8u << 20;      // one copy_file_range per block: pause/cancel reaction and progress step
++constexpr size_t kFallbackBlock = 1u << 20;  // read/write fallback (filesystems without copy_file_range)
++
++// `what` is one of GIO's own (translated) messages, e.g. g_dgettext("glib20", "Error writing to file: %s")
++#pragma GCC diagnostic push
++#pragma GCC diagnostic ignored "-Wformat-nonliteral"
++GError* errnoError(int err, const char* what) {
++    return g_error_new(G_IO_ERROR, g_io_error_from_errno(err), what, g_strerror(err));
++}
++#pragma GCC diagnostic pop
++}
++
++int FileTransferJob::copyLocalFileInBlocks(const FilePath& srcPath, const FilePath& destPath, int flags, GErrorPtr& err) {
++#if defined(__linux__)
++    if((flags & G_FILE_COPY_OVERWRITE) || !srcPath.isNative() || !destPath.isNative() || isCancelled()) {
++        return 0;
++    }
++    const CStrPtr srcName = srcPath.localPath();
++    const CStrPtr destName = destPath.localPath();
++    const FilePath destParent = destPath.parent();
++    const CStrPtr parentName = destParent.isValid() ? destParent.localPath() : CStrPtr{};
++    if(!srcName || !destName || !parentName) {
++        return 0;
++    }
++    // O_NONBLOCK: a source swapped for a FIFO since the query must not block the job (it is refused right below).
++    const int fdIn = ::open(srcName.get(), O_RDONLY | O_CLOEXEC | O_NONBLOCK | ((flags & G_FILE_COPY_NOFOLLOW_SYMLINKS) ? O_NOFOLLOW : 0));
++    if(fdIn < 0) {
++        return 0;
++    }
++    struct stat sst;
++    struct stat pst;
++    // Only a regular file with content (size 0 may be a /proc file: GIO has its own read loop for those), and only when the
++    // destination folder is on the same filesystem; other filesystems keep the GIO path (1 MiB blocks, progress per block).
++    if(::fstat(fdIn, &sst) != 0 || !S_ISREG(sst.st_mode) || sst.st_size <= 0 || ::stat(parentName.get(), &pst) != 0 ||
++       !S_ISDIR(pst.st_mode) || pst.st_dev != sst.st_dev) {
++        ::close(fdIn);
++        return 0;
++    }
++    // Exclusive create (never opens an existing file or follows a link), with the source's permissions like GIO does; the
++    // final mode comes from the attribute copy below. Any failure here is left to g_file_copy(), which reports it.
++    const mode_t createMode = (flags & G_FILE_COPY_TARGET_DEFAULT_PERMS) ? 0666 : (sst.st_mode & 0777);
++    const int fdOut = ::open(destName.get(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, createMode);
++    if(fdOut < 0) {
++        ::close(fdIn);
++        return 0;
++    }
++    struct stat ost;
++    const bool haveOut = ::fstat(fdOut, &ost) == 0;
++
++    const uint64_t total = uint64_t(sst.st_size);
++    uint64_t done = 0;
++    bool cancelled = false;
++    GError* failure = nullptr;
++    bool cloned = false;
++#ifdef FICLONE
++    // Whole-file reflink: instant on btrfs/xfs; EOPNOTSUPP/EINVAL/EXDEV elsewhere (any failure goes on to the block loop).
++    if(::ioctl(fdOut, FICLONE, fdIn) == 0) {
++        cloned = true;
++        done = total;
++    }
++#endif
++    bool useCopyFileRange = true;
++    loff_t offIn = 0;
++    loff_t offOut = 0;
++    std::vector<char> buffer;
++    while(!cloned && done < total) {
++        if(!waitWhilePaused() || isCancelled()) {
++            cancelled = true;
++            break;
++        }
++        const size_t want = size_t(std::min<uint64_t>(total - done, kCopyBlock));
++        ssize_t n;
++        if(useCopyFileRange) {
++            n = ::copy_file_range(fdIn, &offIn, fdOut, &offOut, want, 0);
++            if(n < 0) {
++                const int e = errno;
++                if(e == EINTR) {
++                    continue;
++                }
++                if(e == EXDEV || e == ENOSYS || e == EINVAL || e == EOPNOTSUPP || e == EBADF || e == EPERM) {
++                    useCopyFileRange = false;  // GIO does the same (then splice / read-write): go on with read/write
++                    continue;
++                }
++                failure = errnoError(e, e == ENOSPC || e == EDQUOT || e == EFBIG || e == EIO ? g_dgettext("glib20", "Error writing to file: %s") : g_dgettext("glib20", "Error splicing file: %s"));
++                break;
++            }
++        }
++        else {
++            buffer.resize(kFallbackBlock);
++            const size_t chunk = std::min(want, buffer.size());
++            n = ::pread(fdIn, buffer.data(), chunk, offIn);
++            if(n < 0) {
++                const int e = errno;
++                if(e == EINTR) {
++                    continue;
++                }
++                failure = errnoError(e, g_dgettext("glib20", "Error reading from file: %s"));
++                break;
++            }
++            for(ssize_t off = 0; off < n;) {
++                const ssize_t w = ::pwrite(fdOut, buffer.data() + off, size_t(n - off), offOut + off);
++                if(w < 0) {
++                    if(errno == EINTR) {
++                        continue;
++                    }
++                    failure = errnoError(errno, g_dgettext("glib20", "Error writing to file: %s"));
++                    break;
++                }
++                off += w;
++            }
++            if(failure) {
++                break;
++            }
++            offIn += n;
++            offOut += n;
++        }
++        if(n == 0) {
++            break;  // the source is shorter than when it was opened: what it had is copied
++        }
++        done += uint64_t(n);
++        setCurrentFileProgress(total, done);
++    }
++    setCurrentFileProgress(total, done);
++    if(!failure && !cancelled && ::close(fdOut) != 0) {
++        failure = errnoError(errno, g_dgettext("glib20", "Error writing to file: %s"));
++    }
++    else if(failure || cancelled) {
++        ::close(fdOut);
++    }
++    ::close(fdIn);
++    if(failure || cancelled) {
++        // The partial file is ours (exclusive create): take it out unless the name no longer is that very file.
++        struct stat now;
++        if(haveOut && ::lstat(destName.get(), &now) == 0 && now.st_ino == ost.st_ino && now.st_dev == ost.st_dev) {
++            ::unlink(destName.get());
++        }
++        if(failure) {
++            err = GErrorPtr{std::move(failure)};
++        }
++        else {
++            err = GErrorPtr{G_IO_ERROR, G_IO_ERROR_CANCELLED, g_dgettext("glib20", "Operation was cancelled")};
++        }
++        return -1;
++    }
++    // mode, times, xattrs, ...: failure to copy metadata is not a hard error (as in GIO)
++    g_file_copy_attributes(srcPath.gfile().get(), destPath.gfile().get(), GFileCopyFlags(flags), cancellable().get(), nullptr);
++    return 1;
++#else
++    (void)srcPath; (void)destPath; (void)flags; (void)err;
++    return 0;
++#endif
++}
++
++bool FileTransferJob::copyFileData(const FilePath& srcPath, const FilePath& destPath, int flags, GErrorPtr& err) {
++    const int done = copyLocalFileInBlocks(srcPath, destPath, flags, err);
++    if(done != 0) {
++        return done > 0;
++    }
++    return g_file_copy(srcPath.gfile().get(), destPath.gfile().get(), GFileCopyFlags(flags), cancellable().get(),
++                       (GFileProgressCallback)&gfileCopyProgressCallback, this, &err);
++}
++
+ bool FileTransferJob::supportsCooperativePause() const {
+     if(mode_ != Mode::COPY || srcPaths_.size() != 1 || destPaths_.size() != 1 ||
+        !srcPaths_.front().isNative() || !destPaths_.front().isNative()) return false;
+@@ -223,9 +403,7 @@ bool FileTransferJob::copyRegularFile(const FilePath& srcPath, const GFileInfoPt
+                 copyErr.reset();
+                 // No OVERWRITE flag: the create is exclusive, so a name collision fails with EXISTS
+                 // (not ours: try another name) and anything else that exists is never touched.
+-                copied = g_file_copy(srcPath.gfile().get(), tempPath.gfile().get(),
+-                                     GFileCopyFlags(flags & ~G_FILE_COPY_OVERWRITE), cancellable().get(),
+-                                     (GFileProgressCallback)&gfileCopyProgressCallback, this, &copyErr);
++                copied = copyFileData(srcPath, tempPath, flags & ~G_FILE_COPY_OVERWRITE, copyErr);
+                 tempCreatedByUs = copied || !(copyErr.domain() == G_IO_ERROR && copyErr.code() == G_IO_ERROR_EXISTS);
+                 if(copied || tempCreatedByUs) {
+                     break;
+@@ -266,8 +444,7 @@ bool FileTransferJob::copyRegularFile(const FilePath& srcPath, const GFileInfoPt
+             }
+         }
+         if(!done) {
+-            ok = g_file_copy(srcPath.gfile().get(), destPath.gfile().get(), GFileCopyFlags(flags), cancellable().get(),
+-                             (GFileProgressCallback)&gfileCopyProgressCallback, this, &err);
++            ok = copyFileData(srcPath, destPath, flags, err);
+             if(!ok && !overwrite && destPresence == Presence::Absent && err.domain() == G_IO_ERROR && err.code() != G_IO_ERROR_EXISTS &&
+                err.code() != G_IO_ERROR_INVALID_FILENAME && err.code() != G_IO_ERROR_FILENAME_TOO_LONG) {
+                 // NOT_FOUND was explicit and the create was exclusive (no OVERWRITE), so we created the file: drop the partial content.
+diff --git a/src/core/filetransferjob.h b/src/core/filetransferjob.h
+index 486c3d9..9174b5c 100644
+--- a/src/core/filetransferjob.h
++++ b/src/core/filetransferjob.h
+@@ -48,6 +48,12 @@ private:
+ 
+     static void gfileCopyProgressCallback(goffset current_num_bytes, goffset total_num_bytes, FileTransferJob* _this);
+ 
++    // Content of ONE regular file. Same-filesystem local copies are done here in blocks (progress per block, pause and
++    // cancel between blocks); everything else (other filesystems, remote providers, OVERWRITE, special cases) is plain g_file_copy().
++    bool copyFileData(const FilePath& srcPath, const FilePath& destPath, int flags, GErrorPtr& err);
++    // 1 = copied, -1 = failed (err set, the partial file is gone), 0 = not handled here (nothing was created)
++    int copyLocalFileInBlocks(const FilePath& srcPath, const FilePath& destPath, int flags, GErrorPtr& err);
++
+ private:
+     FilePathList srcPaths_;
+     FilePathList destPaths_;

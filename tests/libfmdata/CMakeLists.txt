@@ -26,3 +26,13 @@ target_link_libraries(tst_folderevents PRIVATE pcmanfm-core Qt6::Test Qt6::Widge
 add_test(NAME libfm-folder-events COMMAND tst_folderevents)
 set_tests_properties(libfm-folder-events PROPERTIES TIMEOUT 300
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# w45 (patches/libfm-qt/0008): a same-filesystem copy reports its progress per block (8 MiB) and pauses / cancels in the middle of the file; ~800 MiB of
+# temporary files (deleted at the end) inside TMPDIR
+add_executable(tst_copy_progress ../transfer/tst_copy_progress.cpp)
+target_compile_options(tst_copy_progress PRIVATE -fexceptions)
+set_target_properties(tst_copy_progress PROPERTIES AUTOUIC OFF)
+target_link_libraries(tst_copy_progress PRIVATE pcmanfm-core Qt6::Test Qt6::Widgets)
+add_test(NAME libfm-copy-progress COMMAND tst_copy_progress)
+set_tests_properties(libfm-copy-progress PROPERTIES TIMEOUT 300 LABELS "transfer"
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
