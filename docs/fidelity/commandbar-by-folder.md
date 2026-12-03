@@ -19,7 +19,7 @@ byte a byte para `tests/commandbar/commandbar-by-folder.json` (sha256 `72f77dde�
 | Natureza | Botões à direita de Visualizar | Esmaecidos |
 |---|---|---|
 | Pasta comum / Imagens / Músicas / Vídeos / Downloads / Documentos / Área de Trabalho / OneDrive-like | nada | sem seleção: Recortar..Excluir; pasta ou pasta+arquivo: Compartilhar |
-| Pasta com **imagens** selecionadas (todas) | Definir como fundo de tela, Girar para a esquerda (Girar para a direita só no «···») | os dois (ver pendências) |
+| Pasta com **imagens** selecionadas (todas) | Definir como fundo de tela, Girar para a esquerda (Girar para a direita só no «···») | ligados quando a ação existe (onda 37, `image-actions.md`): Definir só com UMA imagem local e um ambiente que saiba aplicá-la; Girar se ao menos uma imagem é de tipo que o app grava |
 | Pasta com **um .zip** selecionado | Extrair tudo | — |
 | Raiz de unidade | nada | pasta selecionada: Renomear e Compartilhar |
 | **Início** | Filtro ▾ | Novo, Recortar..Excluir, Classificar |
@@ -52,14 +52,12 @@ abaixo vão para o «···». A 760 px (mínimo da janela) a barra padrão cabe
 | Restaurar todos os itens / os selecionados | `Fm::FileOperation::unTrashFiles` (o que o menu de contexto chama; o libfm pergunta dos conflitos) | funcional |
 | Extrair tudo | o arquivador do sistema (`Fm::Archiver::extractArchivesTo`) para uma pasta NOVA ao lado do arquivo (nome do arquivo; «(n)» se já existe: nada é sobrescrito) | funcional; esmaecido com dica se não houver arquivador |
 | Filtro (Início) | o popup da onda 22 | já existia |
-| Definir como fundo de tela, Girar para a esquerda/direita | — | **esmaecidos** («… (indisponível nesta versão)») |
+| Definir como fundo de tela | `ExplorerWallpaper::Job` (gsettings / plasma / xfconf…, assíncrono, sem shell) | funcional (onda 37) |
+| Girar para a esquerda / direita | `ExplorerImageRotate::rotateFile` (JPEG sem perda pela etiqueta EXIF; PNG/BMP por pixel; escrita atômica) em thread | funcional (onda 37) |
 
 ## Pendências / NÃO MEDIDO / decisões para o usuário
 
-* **Definir como fundo de tela**: depende do ambiente (GNOME/Cinnamon: `gsettings`; KDE/outros: outro mecanismo) e muda a configuração do usuário. Proposta: só
-  no Cinnamon/GNOME via `org.*.desktop.background picture-uri`, com confirmação. Decisão do usuário.
-* **Girar**: reescreve o arquivo (JPEG sem perda exige EXIF/ferramenta própria; PNG regrava). Proposta: «Girar» com confirmação e cópia, ou só para PNG/JPEG via Qt
-  preservando EXIF. Decisão do usuário.
+* **Definir como fundo de tela** e **Girar**: implementados na onda 37 (`docs/fidelity/image-actions.md`). Diferença medida: a matriz habilita «Definir» também para várias imagens (apresentação de slides); o app define UMA e esmaece com várias.
 * **Galeria** (Coleção, Adicionar fotos do telefone): o app NÃO tem a página Galeria (`gallery://` só tem o glifo); a regra está no modelo e testada, mas
   nenhum botão correspondente existe na barra real. **Adicionar fotos do telefone** não tem funcionalidade (sem MTP/telefone no app).
 * **Menu «···»**: as ações de máquina de Este Computador (Limpeza, Otimizar, Formatar, Conectar a um servidor de mídia, Adicionar um local de rede, Mapear/Desconectar

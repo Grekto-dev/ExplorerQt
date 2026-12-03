@@ -66,6 +66,7 @@
 #include <QPointer>
 #include "explorerhomefilter.h"
 #include "explorercommandbarmodel.h"
+#include "explorerimageactions.h"
 #include "explorerfileprompts.h"
 #include "explorercomputerpage.h"
 #include <libfm-qt6/fileoperation.h>
@@ -1878,7 +1879,7 @@ void MainWindow::setupExplorerChrome() {
     connect(explorerFilter_, &QAbstractButton::clicked, this, &MainWindow::openExplorerFilterMenu);
     reg(CB::Id::Filter, explorerFilter_, explorerFilterAction_);
     // Wave 34: the buttons that belong to the selection (after a divider that shows only when one of them does). They are created hidden; syncExplorerCommandBar
-    // decides. Esvaziar Lixeira / Restaurar... call what the Lixeira already does; Definir como fundo de tela and Girar are shown dimmed (pending, see the doc).
+    // decides. Esvaziar Lixeira / Restaurar... call what the Lixeira already does; Definir como fundo de tela and Girar are the wave 37 actions.
     explorerCommandDividers_ << divider();
     const auto extra = [&](CB::Id id, const char* name, const QIcon& glyph, const QString& tip, const std::function<void()>& run) {
         auto* action = new QAction(glyph, CB::sourceText(id), this);
@@ -1897,8 +1898,13 @@ void MainWindow::setupExplorerChrome() {
     extra(CB::Id::EmptyTrash, "explorerEmptyTrash", icon("delete"), QString(), [this] { ExplorerFilePrompts::emptyTrash(Fm::FilePath::fromUri("trash:///"), this); });
     extra(CB::Id::RestoreAll, "explorerRestoreAll", QIcon(new CommandIcon(CommandGlyph::Restore)), QString(), [this] { restoreFromTrash(true); });
     extra(CB::Id::RestoreSelected, "explorerRestoreSelected", QIcon(new CommandIcon(CommandGlyph::Restore)), QString(), [this] { restoreFromTrash(false); });
-    extra(CB::Id::SetAsBackground, "explorerSetBackground", icon("image"), tr("Definir como fundo de tela (indisponível nesta versão)"), {})->setEnabled(false);
-    extra(CB::Id::RotateLeft, "explorerRotateLeft", QIcon(new CommandIcon(CommandGlyph::RotateLeft)), tr("Girar para a esquerda (indisponível nesta versão)"), {})->setEnabled(false);
+    extra(CB::Id::SetAsBackground, "explorerSetBackground", icon("image"), QString(), [this] { setSelectedImageAsBackground(); });   // wave 37: real (explorerimageactions.cpp); syncExplorerImageActions decides when it is on
+    extra(CB::Id::RotateLeft, "explorerRotateLeft", QIcon(new CommandIcon(CommandGlyph::RotateLeft)), QString(), [this] { rotateSelectedImages(true); });
+    // "Girar para a direita" never sits on the bar: it is the entry of "···" that fillExplorerMoreLead copies from this action (no widget, so it is not in explorerCommandButtons_)
+    explorerRotateRight_ = new QAction(icon("refresh"), CB::sourceText(CB::Id::RotateRight), this);
+    explorerRotateRight_->setToolTip(CB::sourceText(CB::Id::RotateRight));
+    connect(explorerRotateRight_, &QAction::triggered, this, [this] { rotateSelectedImages(false); });
+    explorerCommandActions_.insert(int(CB::Id::RotateRight), explorerRotateRight_);
     extra(CB::Id::ExtractAll, "explorerExtractAll", icon("archive"), QString(), [this] { extractSelectedArchive(); });
     extra(CB::Id::Eject, "explorerEject", seamIcon("eject", QIcon(new CommandIcon(CommandGlyph::Eject))), tr("Ejetar ou remover a unidade ou dispositivo selecionado."), [this] { ejectFromCommandBar(); });   // the Windows tooltip
     divider();   // before "···": the VM has it in every folder (the matrix' own divider flags only mark the wider gaps), after the selection group as well
@@ -2151,6 +2157,7 @@ void MainWindow::syncExplorerCommandBar() {
     bool selectionGroup = false;
     for(auto it = explorerCommandActions_.cbegin(); it != explorerCommandActions_.cend(); ++it) {
         const CB::Id id = CB::Id(it.key());
+        if(id == CB::Id::RotateRight) continue;   // no widget on the bar; an invisible QAction would also ignore setEnabled(true) (it only feeds the "···" entry)
         const bool always = id == CB::Id::New || (id >= CB::Id::Cut && id <= CB::Id::Delete) || id == CB::Id::More || id == CB::Id::Details;   // never retreat in this window (min 760 px)
         const bool visible = always || onBar.contains(it.key());
         if(it.value() && it.value()->isVisible() != visible) it.value()->setVisible(visible);
@@ -2173,6 +2180,7 @@ void MainWindow::syncExplorerCommandBar() {
         a->setToolTip(can ? CB::sourceText(CB::Id::ExtractAll) : tr("Extrair tudo (nenhum programa de arquivos compactados instalado)"));
         if(QAbstractButton* b = explorerCommandButtons_.value(int(CB::Id::ExtractAll))) b->setToolTip(a->toolTip());
     }
+    syncExplorerImageActions(lay, ctx);   // wave 37: Definir como fundo de tela / Girar (enabled by what can really be done with the selection)
     // Dividers: after Novo; after Excluir while Classificar/Visualizar follow; before the group of the selection.
     if(explorerCommandDividers_.size() == 3) {
         const bool second = onBar.contains(int(CB::Id::Sort)) || onBar.contains(int(CB::Id::View));
@@ -2194,13 +2202,6 @@ void MainWindow::fillExplorerMoreLead(QMenu* menu) {
     if(explorerSortInMore_) submenu(CB::Id::Sort, ui.menuSorting);
     if(explorerViewInMore_) submenu(CB::Id::View, ui.menu_View_2);
     for(int id : std::as_const(explorerOverflowIds_)) {
-        if(CB::Id(id) == CB::Id::RotateRight) {   // never on the bar (the VM keeps it here almost always); like Girar para a esquerda it is shown dimmed
-            auto* a = new QAction(icon("refresh"), CB::sourceText(CB::Id::RotateRight), menu);
-            a->setEnabled(false);
-            a->setToolTip(tr("Girar para a direita (indisponível nesta versão)"));
-            add(a);
-            continue;
-        }
         QAction* bar = explorerCommandActions_.value(id);
         if(!bar) continue;
         auto* a = new QAction(bar->icon(), CB::sourceText(CB::Id(id)), menu);
