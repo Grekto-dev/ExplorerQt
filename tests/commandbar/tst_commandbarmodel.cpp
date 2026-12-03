@@ -316,7 +316,9 @@ private Q_SLOTS:
         QStringList gotDividers; QList<int> gotWidths;
         for(const Button& b : lay.bar) { gotDividers << (b.dividerAfter ? u"┃"_s : QString()); gotWidths << b.width; }
         QCOMPARE(textsOf(lay.bar), texts);                 // the order, Ejetar between Visualizar and ···
-        QCOMPARE(gotWidths, widths);                       // Ejetar is 79 wide
+        // Ejetar is 79 wide in the VM; the user asked for 14 px more on its left (kEjectPaddingLeftAskedByUser): the ONE difference from the measured JSON, kept out of the fixture.
+        for(int i = 0; i < lay.bar.size() && i < widths.size(); ++i) if(lay.bar[i].id == Id::Eject) { QCOMPARE(widths[i], kEjectMeasuredWidth); widths[i] += kEjectPaddingLeftAskedByUser; }
+        QCOMPARE(gotWidths, widths);
         if(want) QVERIFY(find(lay.bar, Id::Eject)->enabled);   // always enabled when it exists
         // the dividers: after Novo, after Excluir, after Visualizar and after Ejetar (the one before "···" without it is a separate always-there divider)
         for(int i = 0; i < lay.bar.size(); ++i) {
@@ -366,7 +368,12 @@ private Q_SLOTS:
             }
         }
         Context ctx; QVERIFY(ejectContext(u"pc/usb"_s, &ctx));
-        ctx.width = 925; QVERIFY(has(layout(ctx).bar, Id::Eject));
+        // The VM keeps Ejetar at a 925 px window and drops it at 900 (the JSON: 1100 yes, 900 no). The model sat at 913 px of bar with the VM's 79 px button; the 14 px of left padding the
+        // user asked for make the button 93 wide, so it now leaves 14 px higher: present from 927, gone at 926 (2 px above the VM's 925 point, still far from 1100 and from 900).
+        ctx.width = 1100; QVERIFY(has(layout(ctx).bar, Id::Eject));
+        ctx.width = 927; QVERIFY(has(layout(ctx).bar, Id::Eject));
+        ctx.width = 926; QVERIFY(!has(layout(ctx).bar, Id::Eject));
+        ctx.width = 913; QVERIFY(!has(layout(ctx).bar, Id::Eject));   // where it left before the request
         ctx.width = 900; QVERIFY(!has(layout(ctx).bar, Id::Eject));
         const Layout lay = layout(ctx);
         QCOMPARE(int(lay.overflow.value(0).id), int(Id::Eject));   // the first entry of "···"
@@ -404,7 +411,7 @@ private Q_SLOTS:
     }
     void ejetarTextAndTooltipSource() {
         QCOMPARE(sourceText(Id::Eject), u"Ejetar"_s);
-        QCOMPARE(measuredWidth(Id::Eject), 79);
+        QCOMPARE(measuredWidth(Id::Eject), 79 + 14);   // the VM's 79 + the 14 px of left padding the user asked for (not read from the constant: this pins the request)
         QVERIFY(!hasMenu(Id::Eject));                // Invoke only: no arrow
     }
 };

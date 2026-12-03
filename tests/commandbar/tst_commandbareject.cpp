@@ -65,6 +65,43 @@ ExplorerDriveEntry drive(const QString& id, const QString& name, ExplorerDriveEn
     return e;
 }
 Fm::FilePath fp(const QString& dir) { return Fm::FilePath::fromLocalPath(dir.toUtf8().constData()); }
+// Pixel scan of a grab of the bar (physical pixels): where the divider before and after Ejetar, the icon, the label and the dots of "···" are.
+struct EjectInk {
+    int d1 = -1, d2 = -1, iconLeft = -1, textRight = -1, dotsLeft = -1;
+    int groups = 0;     // inked groups between the dividers: icon + label = 2
+};
+bool differs(const QImage& img, int x, int y, const QColor& bg, int limit) {
+    const QColor c = img.pixelColor(x, y);
+    return qAbs(c.red() - bg.red()) + qAbs(c.green() - bg.green()) + qAbs(c.blue() - bg.blue()) > limit;
+}
+// A divider is a column where most of the rows differ a little from the bar (1 px, 33 px tall at DPR 1).
+int dividerIn(const QImage& img, int from, int to, const QColor& bg) {
+    for(int x = qMax(0, from); x <= qMin(to, img.width() - 1); ++x) {
+        int rows = 0;
+        for(int y = 0; y < img.height() - 3; ++y) if(differs(img, x, y, bg, 5)) ++rows;
+        if(rows * 2 > img.height() * 3 / 4) return x;
+    }
+    return -1;
+}
+EjectInk scanEject(const QImage& img, double dpr, int ejectLeft, int ejectRight, int moreRight) {
+    EjectInk r;
+    const QColor bg = img.pixelColor(img.width() - int(300 * dpr), img.height() / 2);
+    const int top = int(8 * dpr), bottom = img.height() - int(4 * dpr);   // away from the plate edge and the bar's bottom border
+    const auto inkAt = [&](int x) { for(int y = top; y < bottom; ++y) if(differs(img, x, y, bg, 60)) return true; return false; };
+    r.d1 = dividerIn(img, ejectLeft - int(14 * dpr), ejectLeft, bg);
+    r.d2 = dividerIn(img, ejectRight - int(2 * dpr), ejectRight + int(14 * dpr), bg);
+    if(r.d1 < 0 || r.d2 < 0) return r;
+    const int gap = int(5 * dpr);   // the icon -> label gap is 8 px, the gaps between letters are 3 or less
+    int last = -1000;
+    for(int x = r.d1 + int(2 * dpr); x < r.d2 - int(2 * dpr); ++x) {
+        if(!inkAt(x)) continue;
+        if(x - last >= gap) { ++r.groups; if(r.groups == 1) r.iconLeft = x; }
+        last = x;
+    }
+    r.textRight = last;
+    for(int x = r.d2 + int(2 * dpr); x < moreRight; ++x) if(inkAt(x)) { r.dotsLeft = x; break; }
+    return r;
+}
 }  // namespace
 
 class CommandBarEjectTest : public QObject {
@@ -318,6 +355,46 @@ private Q_SLOTS:
         QVERIFY(presenter->box());
         presenter->closeBox();
         QCOMPARE(world.ejected.size(), 1);
+    }
+    // The user's before/after captures of `Visualizar | Ejetar | ···` (251x65, dark): before, the icon sat 11 px after the divider and the label ended 24 px before the next one;
+    // wanted: icon 25 px after the divider (+14 of padding on the LEFT of the button), the label end 24 px before the second divider and the dots 14 px after it (these two unchanged).
+    // Measured from the pixels of the bar's grab, light and dark, at the DPR the entry runs at (tolerance 1 px = ceil(dpr) device pixels).
+    void ejetarHasTheLeftPaddingTheUserAskedFor_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::addColumn<bool>("inThisComputer");
+        QTest::newRow("usb-root-light") << false << false;
+        QTest::newRow("usb-root-dark") << true << false;
+        QTest::newRow("this-computer-dark") << true << true;
+    }
+    void ejetarHasTheLeftPaddingTheUserAskedFor() {
+        QFETCH(bool, dark);
+        QFETCH(bool, inThisComputer);
+        QApplication::setPalette(paletteFor(dark));
+        auto w = open(inThisComputer ? u"computer:///"_s : dir("usb"));
+        if(inThisComputer) { w->currentPage()->computerPage()->setCurrentId(u"vol:usb"_s); QTest::qWait(300); }
+        QVERIFY(shown(*w));
+        auto* bar = w->findChild<QToolBar*>(u"explorerCommands"_s);
+        auto* more = w->findChild<QToolButton*>(u"explorerMore"_s);
+        auto* view = w->findChild<QToolButton*>(u"explorerView"_s);
+        QTest::mouseMove(w->windowHandle(), QPoint(2, 2));   // no hover plate on the bar
+        QTest::qWait(100);
+        const QImage img = bar->grab().toImage();
+        const double scale = img.width() / double(bar->width());   // device pixels per logical pixel actually in the image
+        const int left = int(eject(*w)->mapTo(bar, QPoint()).x() * scale), right = left + int(eject(*w)->width() * scale);
+        const int moreRight = int((more->mapTo(bar, QPoint()).x() + more->width()) * scale);
+        const EjectInk ink = scanEject(img, scale, left, right, moreRight);
+        const QString dump = QStringLiteral("d1=%1 icon=%2 textEnd=%3 d2=%4 dots=%5 groups=%6 (scale %7)").arg(ink.d1).arg(ink.iconLeft).arg(ink.textRight).arg(ink.d2).arg(ink.dotsLeft).arg(ink.groups).arg(scale);
+        qInfo().noquote() << dump;
+        QVERIFY2(ink.d1 >= 0 && ink.d2 >= 0, qPrintable(dump));
+        QCOMPARE(ink.groups, 2);   // the icon and the label, nothing else between the dividers
+        const int tol = qCeil(scale);
+        const auto near = [&](int got, double want) { return qAbs(got - int(qRound(want))) <= tol; };
+        QVERIFY2(near(ink.iconLeft, ink.d1 + 25 * scale), qPrintable(u"icon should be 25 px after the first divider: "_s + dump));
+        QVERIFY2(near(ink.d2, ink.textRight + 24 * scale), qPrintable(u"the second divider should be 24 px after the label end: "_s + dump));
+        QVERIFY2(near(ink.dotsLeft, ink.d2 + 14 * scale), qPrintable(u"the dots should be 14 px after the second divider: "_s + dump));
+        // what must not change: height, and the other buttons' distances (the divider after Visualizar is where it was: 3 px after the button, 11 px gap)
+        QCOMPARE(eject(*w)->height(), view->height());
+        QCOMPARE(eject(*w)->width(), 93);   // the 79 px of the Windows button + the 14 px asked for
     }
     // EJECT_SHOTS=<dir>: captures of the bar (light/dark) with a FAKE removable drive: selected in Este Computador, and inside its root; the Windows ones are in
     // .state/p8/w33-ref/full/cb-*-pc-usb.png and cb-*-usb-root-none.png

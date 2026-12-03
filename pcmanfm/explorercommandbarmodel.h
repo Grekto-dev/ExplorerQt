@@ -74,6 +74,12 @@ struct Layout {
     bool measured = true;           // false: this place + selection was not measured; the app keeps what it did before for the enabled state
 };
 
+// Ejetar: the user asked for 14 px more room on the LEFT of the button (their before/after captures of `Visualizar | Ejetar | ···`: icon 25 px after the divider, label
+// end 24 px before the next one). The Windows VM has the button 79 px wide with the icon 13 px inside it (eject-commandbar.json); this is the ONE difference, kept apart from
+// the measured number so the fixture still compares equal: measuredWidth(Eject) = the JSON's 79 + this, the stylesheet pads the left of the button by the same amount.
+constexpr int kEjectPaddingLeftAskedByUser = 14;
+constexpr int kEjectMeasuredWidth = 79;   // VM: Ejetar x=650 w=79 (eject-commandbar.json)
+
 int measuredWidth(Id id);
 QString sourceText(Id id);          // the pt-BR text of a button, as the VM shows it (translated when a translator is installed)
 bool hasMenu(Id id);

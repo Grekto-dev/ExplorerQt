@@ -31,3 +31,11 @@ target_include_directories(tst_commandbareject PRIVATE ${PROJECT_SOURCE_DIR}/pcm
 target_link_libraries(tst_commandbareject PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME commandbar-eject COMMAND tst_commandbareject)
 set_tests_properties(commandbar-eject PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=1;${_cb_env}")
+
+# The user's request for Ejetar (14 px more padding on the left): pixel scan of the bar at the three device pixel ratios.
+foreach(_dpr 1 1.5 2)
+    string(REPLACE "." "" _tag "${_dpr}")
+    add_test(NAME commandbar-eject-padding-dpr${_tag} COMMAND tst_commandbareject ejetarHasTheLeftPaddingTheUserAskedFor)
+    set_tests_properties(commandbar-eject-padding-dpr${_tag} PROPERTIES TIMEOUT 300
+        ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};${_cb_env}")
+endforeach()

@@ -33,7 +33,7 @@ int measuredWidth(Id id) {
     case Id::RotateLeft: return 165;
     case Id::RotateRight: return 149;
     case Id::ExtractAll: return 111;
-    case Id::Eject: return 79;   // VM: Ejetar x=650 w=79 (eject-commandbar.json)
+    case Id::Eject: return kEjectMeasuredWidth + kEjectPaddingLeftAskedByUser;   // VM 79 (eject-commandbar.json) + the 14 px of left padding the user asked for
     case Id::More: return 48;
     case Id::Details: return 96;
     }

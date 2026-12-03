@@ -1589,6 +1589,7 @@ QString applyTokens(QString css, const ExplorerTokens::Chrome& c, bool dark) {
     css.replace(QStringLiteral("@chevronBox@"), cleanChevron ? QString::number(qRound(16 * kCleanChevronScale)) : QStringLiteral("8"));
     css.replace(QStringLiteral("@chevronRight@"), cleanChevron ? QString::number(14 + 4 - qRound(8 * kCleanChevronScale)) : QStringLiteral("14"));
     css.replace(QStringLiteral("@chevronRightNew@"), cleanChevron ? QString::number(13 + 4 - qRound(8 * kCleanChevronScale)) : QStringLiteral("13"));
+    css.replace(QStringLiteral("@ejectPaddingLeft@"), QString::number(5 + ExplorerCommandBarModel::kEjectPaddingLeftAskedByUser));   // the bar's 5 px padding + the request
     css.replace(QStringLiteral("@tabClose@"), ExplorerIcons::resourcePath(QStringLiteral("tab-close"), dark));
     css.replace(QStringLiteral("@searchIcon@"), ExplorerIcons::resourcePath(QStringLiteral("search"), dark));
     return css;
@@ -1619,6 +1620,7 @@ QToolBar#explorerCommands QToolButton#explorerNew::menu-indicator { right:@chevr
 QToolBar#explorerCommands QToolButton#explorerSort { padding-left:11px; }
 QToolBar#explorerCommands QToolButton#explorerView { padding-left:12px; }
 QToolBar#explorerCommands QToolButton#explorerDetails { padding-left:7px; padding-right:0; }
+QToolBar#explorerCommands QToolButton#explorerEject { padding-left:@ejectPaddingLeft@px; }   /* user request: 14 px more on the left than the other buttons' 5 (docs/fidelity/eject-commandbar.md, section on the user request) */
 QToolBar#explorerCommands QToolButton#explorerMore { padding-right:5px; }
 QToolBar#explorerCommands QToolButton#explorerMore::menu-indicator { image:none; width:0; height:0; }
 QToolBar#explorerNavigation QToolButton#explorerAdvanced { padding:0; }
