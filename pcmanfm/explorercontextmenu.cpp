@@ -461,7 +461,7 @@ private:
 
 class ShadowController final : public QObject {
 public:
-    explicit ShadowController(QMenu* menu) : QObject(menu), menu_(menu) {
+    explicit ShadowController(QMenu* menu) : QObject(menu), menu_(menu), menuObject_(menu) {
         menu->installEventFilter(this);
         // aboutToShow runs inside popup(), before the popup window is mapped: mapping the shadow first stacks it underneath.
         connect(menu, &QMenu::aboutToShow, this, [this] {
@@ -474,9 +474,16 @@ public:
     ~ShadowController() override { delete shadow_; }
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override {
-        if(watched == menu_ && shadow_) {
+        // Compared as QObject*: ~QWidget sends Hide through this filter after ~QMenu has run, when QPointer<QMenu> -> QMenu* would be a downcast of
+        // a plain QWidget (UBSan vptr). Only Show/Move/Resize (a live menu) need the QMenu.
+        if(watched == menuObject_.data() && shadow_) {
             switch(event->type()) {
-            case QEvent::Show: case QEvent::Move: case QEvent::Resize: shadow_->follow(); if(!shadow_->isVisible() && menu_->isVisible()) shadow_->show(); break;
+            case QEvent::Show: case QEvent::Move: case QEvent::Resize: {
+                shadow_->follow();
+                auto* live = qobject_cast<QMenu*>(watched);
+                if(live && !shadow_->isVisible() && live->isVisible()) shadow_->show();
+                break;
+            }
             case QEvent::Hide: case QEvent::Close: shadow_->hide(); break;
             default: break;
             }
@@ -485,6 +492,7 @@ protected:
     }
 private:
     QPointer<QMenu> menu_;
+    QPointer<QObject> menuObject_;
     QPointer<MenuShadow> shadow_;
 };
 

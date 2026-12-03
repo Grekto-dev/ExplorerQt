@@ -112,7 +112,7 @@ QPoint visibleTopLeftOf(QWidget* owner) {
 // window that opened it must not press a button here). Printable keys and Esc pass: Esc only cancels, and typing a name right away must work.
 class ExplorerFileDialog::Shield final : public QObject {
 public:
-    explicit Shield(ExplorerFileDialog* dialog): dialog_(dialog) {}
+    explicit Shield(ExplorerFileDialog* dialog): QObject(dialog), dialog_(dialog) {}   // a child of the dialog: it dies with it (it used to have no parent and leaked once per opening)
     void restart() { clock_.start(); running_ = true; }
     bool active() const { return running_ && g_shieldMs > 0 && !clock_.hasExpired(g_shieldMs); }
     bool eventFilter(QObject* watched, QEvent* event) override {

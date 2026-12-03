@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# LeakSanitizer suppressions for the ExplorerQt ASan round: ONLY leaks proven to originate in third-party
+# libraries (libfm-qt, GLib/GIO, gvfs) or in the sanitizer runtime itself. Each entry carries the allocation
+# stack that justifies it; nothing in pcmanfm/, portal/ or tests/ is suppressed. A `leak:` pattern matches
+# any frame of the stack (function name or module), so the patterns are kept as narrow as the proof allows.
+# See docs/fidelity/asan-round.md.
+
+# libfm-qt placesmodelitem.cpp:177: PlacesModelMountItem::update() g_strdup()s the mount's identifier text for every mount
+# and never g_free()s it (stack: g_strdup <- PlacesModelMountItem::update <- PlacesModelMountItem::PlacesModelMountItem <-
+# PlacesModel::PlacesModel <- PlacesModel::globalInstance <- PlacesView::PlacesView). Upstream libfm-qt code.
+leak:Fm::PlacesModelMountItem::update
+
+# libfm-qt utilities.cpp:162 Fm::changeFileName(): the GFile display-name request (g_object_new <- gio) is not released
+# (stack: g_object_new <- libgio <- Fm::changeFileName <- Fm::renameFile).
+leak:Fm::changeFileName
+
+# libfm-qt pathedit.cpp:37 PathEditJob::runJob(): g_set_error() on a GError the job never clears
+# (stack: g_slice_alloc0 <- g_error_new_valist <- g_set_error <- Fm::PathEditJob::runJob).
+leak:Fm::PathEditJob::runJob
+
+# libfm-qt vfs/vfs-search-vfile: _fm_search_vfile_new() g_object_new() never released
+# (stack: g_object_new <- _fm_search_vfile_new).
+leak:_fm_search_vfile_new
+
+# libfm-qt dirtreemodel.cpp:34 `DirTreeModel::~DirTreeModel() {}` is EMPTY: the root items created by DirTreeModel::addRoot()
+# (dirtreemodel.cpp:186) are never deleted, so every DirTreeModelItem below them (insertFiles dirtreemodelitem.cpp:176/193,
+# addPlaceHolderChild :81/:85) leaks with the model (stack: Fm::DirTreeModelItem::insertFiles <- loadFolder <-
+# Fm::DirTreeView::expandPendingPath <- onRowLoaded). Upstream libfm-qt code; the app only owns the side pane that owns the model.
+leak:Fm::DirTreeModel::addRoot
+leak:Fm::DirTreeModelItem
+
+# libfm FileInfo::setFromGFileInfo(): g_file_info_get_deletion_date() returns a NEW GDateTime (transfer full) that libfm does not
+# unref, once per trashed item listed (stack: g_date_time_new <- g_date_time_new_from_iso8601 <- g_file_info_get_deletion_date
+# <- Fm::FileInfo::setFromGFileInfo <- Fm::DirListJob::exec).
+leak:g_file_info_get_deletion_date
+
+# gvfs client modules (libgvfsdbus.so / libgvfscommon.so): GDBus proxies and volume-monitor objects built inside GLib signal
+# handlers and by g_vfs_get_default() (stacks: g_object_new <- libgvfsdbus.so <- libgvfscommon.so <- g_closure_invoke <-
+# g_signal_emitv; and g_initable_new <- gvfs_dbus_daemon_proxy_new_sync <- Fm::DirListJob::exec / FileInfoJob::exec /
+# FileSystemInfoJob::exec / TotalSizeJob::exec). The application only calls g_file_* / g_vfs_get_default.
+leak:libgvfsdbus.so
+leak:libgvfscommon.so
+
+# Sanitizer runtime: UBSan's own report renderer keeps a demangled name (stack: realloc <- __cxa_demangle <-
+# __sanitizer::Symbolizer::Demangle <- __ubsan::Diag::~Diag). Not the program's memory.
+leak:__sanitizer::Symbolizer::Demangle
