@@ -709,9 +709,18 @@ public:
                  dark ? QStringLiteral("#3d3d3d") : QStringLiteral("#ededed")));
     }
 
+    // The popup is placed (right edge on the button's, under the bar) BEFORE it becomes visible, from the size Qt gave it in popup(). It used to be moved
+    // from showEvent(): at that point the widget is already "visible" but its native window still has the size it was CREATED with (the QMenu's
+    // never-shown 190 x 30), so Qt handed the window system the final position with that stale size, then the final size: two geometries for one
+    // opening, only on the first one. The first opening of "···" could end up as that 190 x 30 box showing nothing but its first row. Moved while hidden,
+    // the window is configured once, with its final geometry, like every other dropdown of the bars.
+    void setVisible(bool visible) override {
+        if(visible && !isVisible()) place();
+        QMenu::setVisible(visible);
+    }
+
 private:
-    void showEvent(QShowEvent* event) override {
-        QMenu::showEvent(event);
+    void place() {
         if(!anchor_) return;
         const QPoint buttonEnd = anchor_->mapToGlobal(anchor_->rect().bottomRight());
         const auto bounds = anchor_->screen()->availableGeometry();

@@ -1,9 +1,9 @@
-# Dropdown da barra cortado na primeira abertura (investigação, NÃO reproduzido)
+# Dropdown da barra cortado na primeira abertura (3ª rodada: causa provável encontrada e removida; o defeito visual em si segue sem reprodução)
 
 Pedido do usuário: «corrija esse bug do dropdown da barra superior cortado toda vez que abro o app e clico num botão de menu da barra (fechar o dropdown e
 abrir de novo faz ele voltar ao normal)». A captura anexa não existe mais.
 
-## Estado: causa NÃO encontrada em dois ângulos, nenhuma correção feita
+## Estado das duas primeiras rodadas: causa NÃO encontrada, nenhuma correção feita (a 3ª rodada, abaixo, achou a configuração intermediária)
 
 Em todas as condições abaixo a 1ª abertura de cada dropdown foi IGUAL à 2ª (geometria do popup, sizeHint e pixels, diferença 0) e o popup ficou completo.
 Nenhum código de produção foi alterado.
@@ -73,6 +73,42 @@ e o resultado de `xprop -root _NET_WORKAREA`; isso separa «popup menor que o co
 
 Os drivers (Xephyr + muffin/cinnamon + barramento privado + XTEST + captura rápida) ficam em `.state/fd2/` do worktree (não versionado): `up.py :N muffin|none`,
 `drv2.py`, `one.sh`, `mon.py`.
+
+## Terceira rodada: a foto do usuário
+
+A foto do celular (`.state/p8/w45/dropdown-foto-celular.jpg`, dentro do repositório principal) mostra o menu «···» com **nada selecionado** (na barra só «Colar»
+está aceso; Renomear, Compartilhar e Excluir estão apagados; as duas rodadas anteriores testaram exatamente este estado). O popup tem **190 x ~30 px lógicos**
+(a razão popup/texto «Fixar no Acesso rápido» na foto é a mesma de 190/119 do app, não de 224/119 nem de uma linha cheia de 42 px) e mostra só a primeira
+linha («Fixar no Acesso rápido»; sem seleção o «Compactar para arquivo ZIP» fica oculto). 190 x 30 é o tamanho do `QMenu` **antes de ser mostrado pela
+primeira vez** (100 x 30 de widget filho, levado a 190 pela largura mínima): o popup da foto está no tamanho da janela nativa recém-criada, com a posição final
+(borda direita no botão) e com o conteúdo já preenchido pelo `aboutToShow`. O menu completo desse estado mede 190 x 220.
+
+Causa (medida; Qt 6.8.3, monitor `SubstructureNotify` da raiz, app Debug do HEAD): «···» é o único dropdown que o app mexe no `showEvent` (`move()` para
+alinhar à direita do botão). Nesse instante o widget já é «visível» mas a janela nativa ainda tem o tamanho de criação; `QWidgetPrivate::setGeometry_sys`
+(widget visível, só posição) chama `QWindow::setPosition`, que envia ao X a posição final **com o tamanho velho**. Sequência X da 1ª abertura:
+
+| abertura | eventos X da janela do popup |
+|---|---|
+| ··· antes da correção, 1ª | `Create 190x30` -> `Configure 488,138 190x30` (tamanho VELHO) -> `Configure 488,138 190x220` -> `Map` |
+| ··· 2ª | `Create 488,138 190x220` -> `Map` |
+| Novo / Classificar / Visualizar, 1ª | `Create 100x30` -> `Configure final` -> `Map` (uma só configuração) |
+| ··· depois da correção, 1ª | `Create 190x30` -> `Configure 488,138 190x220` -> `Map` |
+
+Ou seja, só a 1ª abertura de «···» entregava ao compositor/Qt uma geometria intermediária de 190 x 30, que é exatamente o que aparece na foto. O Qt tem
+compressão de `ConfigureNotify` consecutivos (`QXcbConnection::compressEvent`) e `processGeometryChangeEvent` aplica o último evento lido; um compositor/GPU
+mais lento que o Xephyr deste ambiente pode ler a geometria velha isolada (corrida de leitura), por isso nenhuma das reproduções locais (metacity, muffin,
+Cinnamon, software GL) mostrou o corte. **Não foi reproduzido o corte visual**; o que foi provado é a configuração intermediária errada e que ela some.
+
+Correção: `ExplorerMoreMenu::place()` roda em `setVisible(true)`, com o widget ainda escondido (o `QWidget::move` só marca a posição pendente e o `show_sys`
+envia UMA configuração com a geometria final). Mesma posição e mesmo tamanho de antes (largura, margens, estilo e alinhamento à direita do botão não mudam).
+
+Teste: `moreMenuFirstOpeningShowsEveryRow` (em `dropdown-first-dpr1|15|2`): «···» sem seleção, com pasta, arquivo, pasta+arquivo e imagem (extras da barra no menu) em
+1104 e 760 px, claro e escuro. Exige todas as linhas esperadas, tamanho == `sizeHint`, nenhuma linha fora do popup e nenhuma sem tinta, 1ª == 2ª abertura (linhas,
+geometria, pixels), posição medida (borda direita no botão, 2 px abaixo da barra) e que o popup **não receba `Move`/`Resize` depois de ficar visível** (esta
+última é o que fica vermelha no código antigo; as demais passavam, porque offscreen o corte não aparece).
+
+Se o corte ainda aparecer depois desta correção, pedir ao usuário, de um terminal, com o dropdown aberto: `sleep 5; xwininfo -root -tree` e
+`xprop -root _NET_WORKAREA`, e o resultado de `xdpyinfo | grep -i composite` (o tamanho X da janela do popup vs o que está pintado separa «nosso» de «textura do compositor»).
 
 ## Teste
 
