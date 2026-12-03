@@ -30,11 +30,6 @@
    "size": 71048
   },
   {
-   "path": "Icons/devices/drives/windows.ico",
-   "sha256": "d29bad76a0aa174d74f66dd3f937b779f0321d0566a0af5751d94ba459b0dbcc",
-   "size": 54474
-  },
-  {
    "path": "Icons/devices/monitors/monitor.ico",
    "sha256": "5ae34ce8e88fc88742c512bb3f7be2171d7872253c5ee51e90d2f9c36e1d6844",
    "size": 79432
@@ -453,11 +448,6 @@
     "user-trash-full"
    ],
    "file": "Icons/objects/recyclebinfull.ico"
-  },
-  {
-   "name": "drive-system",
-   "aliases": [],
-   "file": "Icons/devices/drives/windows.ico"
   },
   {
    "name": "drive-network",

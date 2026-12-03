@@ -22,6 +22,9 @@ HOST = 'raw.githubusercontent.com'
 REPO = 'HaydenReeve/WindowsIcons'
 COMMIT = '9442e3ef014520d4337409a24be10b970a36d66b'
 MAX_FILE = 512 * 1024
+# Files that must never be named again: the picture of Icons/devices/drives/windows.ico is the Windows logo; the system drive is the project's own
+# Tux-on-a-drive art now (icons/clean/source/tux-drive-owner.svg). pcmanfm/explorerwindowsicons.cpp (kRetiredFiles) refuses a manifest that lists one.
+RETIRED = ('Icons/devices/drives/windows.ico',)
 MAX_TOTAL = 8 * 1024 * 1024
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -56,6 +59,8 @@ def main():
     if len(args.commit) != 40 or any(c not in '0123456789abcdef' for c in args.commit):
         sys.exit('commit must be 40 lower-case hex digits')
     roles = json.load(open(args.roles))['roles']
+    if any(r['file'] in RETIRED for r in roles):
+        sys.exit('the roles table names a retired file: ' + ', '.join(sorted({r['file'] for r in roles} & set(RETIRED))))
     os.makedirs(args.workdir, mode=0o700, exist_ok=True)
     opener = urllib.request.build_opener(NoRedirect)
     files, total = [], 0

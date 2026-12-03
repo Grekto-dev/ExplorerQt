@@ -64,6 +64,13 @@ file or glyph copied from Windows or from the Fluent icons; provenance in `icons
 the optional "Windows" icon theme (order per role: downloaded Windows icon, then these, then Fluent). The Fluent theme never uses them. The legal
 risk that a drawing very close to Microsoft's art is considered derivative is documented in `docs/fidelity/icons-clean.md` and was accepted by the project owner.
 
+The system drive of that theme (`icons/clean/svg/drive-system.svg`, shown as the drive of the system in "This PC") is a drawing **supplied by the project
+owner**: Tux sitting on a grey drive with a green LED (`icons/clean/source/tux-drive-owner.svg`, kept byte for byte, sha256
+`ead53fb5d9cb622989470cb7c9fb4c10c07805b8d2d7bef2aaf367efe3994711`; the shipped copy only replaces its two blur filters by plain shapes, see
+`icons/clean/source/README.md`). The owner states that he made this drawing; it enters the repository under the project's licence (GPL-2.0-or-later). The
+Tux mascot was created by Larry Ewing (credit as a courtesy). It replaces the downloaded icon whose picture is the Windows logo: that file is no longer
+in the manifest and the application deletes a copy that an older version left in the user's cache.
+
 ## Trademarks and independence
 
 ExplorerQt is an independent project. It is not affiliated with, sponsored by or endorsed by Microsoft Corporation. "Windows", "Explorer", "Segoe"

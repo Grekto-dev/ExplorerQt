@@ -76,7 +76,7 @@ class WindowsIconsTest : public QObject {
         fx_ = Fixture();
         fx_.files.insert(QStringLiteral("Icons/folders/folder.ico"), makeIco(red_, {16, 32, 48, 256}));
         fx_.files.insert(QStringLiteral("Icons/files/generic.ico"), makeIco(blue_, {16, 32, 48}));
-        fx_.files.insert(QStringLiteral("Icons/devices/drives/windows.ico"), makeIco(green_, {16, 32}));
+        fx_.files.insert(QStringLiteral("Icons/devices/drives/drive.ico"), makeIco(green_, {16, 32}));
         fx_.files.insert(QStringLiteral("Icons/objects/recyclebinempty.ico"), makeIco(yellow_, {16, 32, 256}));
         WindowsIcons::Manifest& m = fx_.manifest;
         m.repository = QStringLiteral("https://github.com/example/synthetic");
@@ -88,7 +88,7 @@ class WindowsIconsTest : public QObject {
         m.maxFileBytes = 512 * 1024;
         m.maxTotalBytes = 8 * 1024 * 1024;
         const QStringList order = {QStringLiteral("Icons/folders/folder.ico"), QStringLiteral("Icons/files/generic.ico"),
-                                   QStringLiteral("Icons/devices/drives/windows.ico"), QStringLiteral("Icons/objects/recyclebinempty.ico")};
+                                   QStringLiteral("Icons/devices/drives/drive.ico"), QStringLiteral("Icons/objects/recyclebinempty.ico")};
         for(const QString& p : order) m.files.append(entryOf(p, fx_.files.value(p)));
         const auto role = [&](const QString& name, const QString& file, const QStringList& aliases) {
             m.roleNames << name; m.roles.insert(name, file);
@@ -96,7 +96,7 @@ class WindowsIconsTest : public QObject {
         };
         role(QStringLiteral("folder"), order.at(0), {QStringLiteral("inode-directory")});
         role(QStringLiteral("document-generic"), order.at(1), {QStringLiteral("text-x-generic")});
-        role(QStringLiteral("drive-system"), order.at(2), {});
+        role(QStringLiteral("drive"), order.at(2), {QStringLiteral("drive-harddisk")});
         role(QStringLiteral("trash"), order.at(3), {QStringLiteral("user-trash")});
         WindowsIcons::setManifestForTest(m);
         server_->handler = [this](const QString& path) {
@@ -168,6 +168,7 @@ private Q_SLOTS:
         QCOMPARE(m.commit, QStringLiteral("9442e3ef014520d4337409a24be10b970a36d66b"));
         QCOMPARE(m.basePath, QStringLiteral("/HaydenReeve/WindowsIcons/9442e3ef014520d4337409a24be10b970a36d66b/"));
         QVERIFY2(m.files.size() >= 30 && m.files.size() <= 120, qPrintable(QString::number(m.files.size())));   // the subset the app uses, never the 521
+        QCOMPARE(m.files.size(), 40);   // w41: 41 -> 40, the system-drive file (the Windows logo) left the download
         qint64 total = 0;
         for(const auto& f : m.files) {
             QVERIFY2(f.sha256.size() == 64, qPrintable(f.path));
@@ -178,8 +179,10 @@ private Q_SLOTS:
         }
         QVERIFY2(total < 6 * 1024 * 1024, "a few MB, not the 83 MB of the repository");
         QVERIFY(WindowsIcons::endpointAllowed(m));
-        for(const char* role : {"folder", "documents", "downloads", "computer", "trash", "user-trash-full", "inode-directory", "drive-system"})
+        for(const char* role : {"folder", "documents", "downloads", "computer", "trash", "user-trash-full", "inode-directory", "drive"})
             QVERIFY2(m.roles.contains(QString::fromLatin1(role)), role);
+        QVERIFY(!m.roles.contains(QStringLiteral("drive-system")));   // the system drive is the project's own art (tst_tuxdrive), never a downloaded file
+        for(const auto& f : m.files) QVERIFY2(!f.path.endsWith(QStringLiteral("drives/windows.ico")), qPrintable(f.path));
     }
     void aManifestOutsideThePolicyIsRefused() {
         WindowsIcons::setManifestForTest(WindowsIcons::Manifest());
@@ -200,6 +203,11 @@ private Q_SLOTS:
         bad("\"path\": \"Icons/folders/folder.ico\"", "\"path\": \"/Icons/folders/folder.ico\"", "absolute path");
         bad("\"path\": \"Icons/folders/folder.ico\"", "\"path\": \"Icons/folders/folder.ico?x=1\"", "query string");
         bad("\"max_file_bytes\": 524288", "\"max_file_bytes\": 99999999", "limit out of range");
+        // w41: the file whose picture is the Windows logo may never come back into the manifest (it is refused by name, not for another reason)
+        QByteArray logo = good; logo.replace("\"path\": \"Icons/folders/folder.ico\"", "\"path\": \"Icons/devices/drives/windows.ico\"");
+        QString why;
+        QVERIFY(!WindowsIcons::parseManifest(logo, &why).valid());
+        QVERIFY2(why.contains(QStringLiteral("retired file")), qPrintable(why));
     }
     void urlsEncodePathsWithSpacesAndSubfolders() {
         WindowsIcons::Manifest m = fx_.manifest;
@@ -268,7 +276,7 @@ private Q_SLOTS:
         QVERIFY(!dir.isNull());
         QVERIFY(near(centre(dir.pixmap(32, 32).toImage()), red_));
         QVERIFY(near(centre(QIcon::fromTheme(QStringLiteral("text-x-generic")).pixmap(48, 48).toImage()), blue_));
-        QVERIFY(near(centre(QIcon::fromTheme(QStringLiteral("drive-system")).pixmap(16, 16).toImage()), green_));
+        QVERIFY(near(centre(QIcon::fromTheme(QStringLiteral("drive")).pixmap(16, 16).toImage()), green_));
     }
     void aSecondDownloadReplacesTheCacheAtomically() {
         QCOMPARE(download().result, Result::Ok);
@@ -373,8 +381,8 @@ private Q_SLOTS:
     }
     void aFileWithoutAnIcoHeaderIsRefusedEvenWithAMatchingHash() {
         const QByteArray junk = QByteArray("MZ\x90\x00 this is not an icon at all, it only has the right hash") + QByteArray(64, 'j');
-        fx_.files[QStringLiteral("Icons/devices/drives/windows.ico")] = junk;
-        for(auto& f : fx_.manifest.files) if(f.path == QStringLiteral("Icons/devices/drives/windows.ico")) f = entryOf(f.path, junk);   // the hash MATCHES
+        fx_.files[QStringLiteral("Icons/devices/drives/drive.ico")] = junk;
+        for(auto& f : fx_.manifest.files) if(f.path == QStringLiteral("Icons/devices/drives/drive.ico")) f = entryOf(f.path, junk);   // the hash MATCHES
         WindowsIcons::setManifestForTest(fx_.manifest);
         const Outcome o = download();
         QCOMPARE(o.result, Result::BadFormat);
@@ -393,11 +401,11 @@ private Q_SLOTS:
     }
     void aMissingFileOnTheArchivedRepositoryFailsClearly() {
         const auto original = server_->handler;
-        server_->handler = [original](const QString& path) { return path.endsWith(QStringLiteral("windows.ico")) ? FakeReply{FakeReply::Normal, 404, {}, {}, {}} : original(path); };
+        server_->handler = [original](const QString& path) { return path.endsWith(QStringLiteral("drives/drive.ico")) ? FakeReply{FakeReply::Normal, 404, {}, {}, {}} : original(path); };
         const Outcome o = download();
         QCOMPARE(o.result, Result::NotFound);
-        QVERIFY(o.path.endsWith(QStringLiteral("windows.ico")));
-        QVERIFY(WindowsIconDownloader::messageFor(o.result, o.path).contains(QStringLiteral("windows.ico")));
+        QVERIFY(o.path.endsWith(QStringLiteral("drives/drive.ico")));
+        QVERIFY(WindowsIconDownloader::messageFor(o.result, o.path).contains(QStringLiteral("drive.ico")));
         verifyNothingAppliedAndNothingLeft("404");
     }
     void aServerErrorIsReportedWithItsStatus() {
@@ -513,7 +521,7 @@ private Q_SLOTS:
         const QImage fluentUsb = ExplorerIcons::icon(QStringLiteral("usb")).pixmap(32, 32).toImage();
         QVERIFY(!fluentFolder.isNull() && !fluentPdf.isNull() && !fluentUsb.isNull());
         QVERIFY(!near(centre(fluentFolder), red_));
-        QVERIFY(ExplorerIcons::icon(QStringLiteral("drive-system")).isNull());          // a Windows-only role is no icon in Fluent
+        QVERIFY(ExplorerIcons::icon(QStringLiteral("drive-system")).isNull());          // a role only the Windows set knows is no icon in Fluent
         QVERIFY(!ExplorerIcons::windowsSetActive());
         QCOMPARE(ExplorerIcons::iconSetName(), QStringLiteral("fluent"));
 
@@ -525,8 +533,10 @@ private Q_SLOTS:
         QCOMPARE(ExplorerIcons::iconSetName(), QStringLiteral("windows"));
         QVERIFY(near(centre(live.pixmap(32, 32).toImage()), red_));
         QVERIFY(near(centre(ExplorerIcons::icon(QStringLiteral("inode-directory")).pixmap(24, 24).toImage()), red_));   // aliases too
+        QVERIFY(near(centre(ExplorerIcons::icon(QStringLiteral("drive")).pixmap(16, 16).toImage()), green_));   // a role of the downloaded set
+        // the system drive is not in the downloaded set any more: our own art answers (the pixels are tst_tuxdrive's business)
         QVERIFY(!ExplorerIcons::icon(QStringLiteral("drive-system")).isNull());
-        QVERIFY(near(centre(ExplorerIcons::icon(QStringLiteral("drive-system")).pixmap(16, 16).toImage()), green_));
+        QVERIFY(!near(centre(ExplorerIcons::icon(QStringLiteral("drive-system")).pixmap(16, 16).toImage()), green_));
         // w16: no Hayden icon -> OUR redraw (not Fluent); only a role with neither (usb) keeps its Fluent icon, unchanged
         QVERIFY(ExplorerIcons::icon(QStringLiteral("pdf")).pixmap(32, 32).toImage() != fluentPdf);
         QCOMPARE(ExplorerIcons::icon(QStringLiteral("usb")).pixmap(32, 32).toImage(), fluentUsb);

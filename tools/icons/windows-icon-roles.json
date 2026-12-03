@@ -241,11 +241,6 @@
    ]
   },
   {
-   "name": "drive-system",
-   "file": "Icons/devices/drives/windows.ico",
-   "aliases": []
-  },
-  {
    "name": "drive-network",
    "file": "Icons/devices/drives/network.ico",
    "aliases": []
