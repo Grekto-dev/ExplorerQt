@@ -1,49 +1,51 @@
-# Controles do diálogo de cópia — referência Windows medida (2026-11-13)
+# Copy dialog controls — measured Windows reference (2026-11-13)
 
-Evidência (fora do Git, na máquina do desenvolvedor):
-`.state/fidelity/reference/phase2/controls-20261113T235224Z/` (manifesto com
-sha256 de 504 artefatos; `input_events.json` com os 18 eventos de entrada;
-473 quadros PNG) e a calibração `calib-20261113T225654Z/`. Scripts do operador
-no ramo local `reference-copy` (commit `1658b25`), ainda não integrados.
+Evidence (outside Git, on the developer's machine):
+`.state/fidelity/reference/phase2/controls-20261113T235224Z/` (manifest with
+the sha256 of 504 artifacts; `input_events.json` with the 18 input events;
+473 PNG frames) and the calibration `calib-20261113T225654Z/`. Operator scripts
+are on the local branch `reference-copy` (commit `1658b25`), not yet
+integrated.
 
-Ambiente: VM Windows (build 26300 reportado), pt-BR, 1440×900, 96 DPI, tema
-escuro, cópia de um arquivo task-owned de 3 GiB, ~245 MiB/s. Entrada enviada
-pelo Windows-MCP (SendInput), não pelo teclado QEMU. As latências abaixo são
-**limites superiores** (incluem ~0,6 s da chamada MCP).
+Environment: Windows VM (build 26300 reported), pt-BR, 1440×900, 96 DPI, dark
+theme, copy of a task-owned 3 GiB file, ~245 MiB/s. Input sent through
+Windows-MCP (SendInput), not through the QEMU keyboard. The latencies below are
+**upper bounds** (they include ~0.6 s of the MCP call).
 
-## Identidade do diálogo
-- Classe `OperationStatusWindow`, hospedada pelo Explorer do **shell**
-  (sem `/factory`), nunca pelo processo da pasta aberta. O HWND é permanente
-  e fica oculto entre operações (o título pode ficar velho).
-- Durante a cópia o título da janela é o progresso: `NN% concluído`,
-  `Pausado - NN% concluído`, `Cancelando - NN% concluído`.
-- Tamanho visível (DWM): recolhido 449×165; expandido 449×287. `GetWindowRect`
-  é maior em 7/0/7/7 px (L/T/R/B).
+## Dialog identity
+- Class `OperationStatusWindow`, hosted by the **shell** Explorer (no
+  `/factory`), never by the process of the open folder. The HWND is permanent
+  and stays hidden between operations (the title can go stale).
+- During the copy the window title is the progress: `NN% concluído` (NN%
+  complete), `Pausado - NN% concluído` (Paused - NN% complete),
+  `Cancelando - NN% concluído` (Canceling - NN% complete).
+- Visible size (DWM): collapsed 449×165; expanded 449×287. `GetWindowRect` is
+  larger by 7/0/7/7 px (L/T/R/B).
 
-## Estados observados
-| Ação | Observado |
+## Observed states
+| Action | Observed |
 |---|---|
-| Em andamento | barra azul-clara, glifo ⏸ à esquerda do ✕; corpo "Copiando 1 item de src para dst1" |
-| Pausar (clique no ⏸) | título `Pausado - 32% concluído`, barra amarela, glifo ▶; percentual estagnado por 45,6 s (cópia B) e 15,4 s (C); ACK ≤ ~610 ms |
-| Mais detalhes (pausado) | expande para 449×287: gráfico de velocidade (área amarela quando pausado), `Nome`, `Tempo restante: Calculando…`, `Itens restantes: 1 (2,03 GB)`; o botão vira "Menos detalhes" |
-| Menos detalhes | volta ao tamanho recolhido |
-| Retomar (▶) | título `39% concluído`, barra azul, glifo ⏸; ≤ ~427 ms; progresso até 100%; sha256 destino = fonte |
-| Cancelar (✕) estando pausado | título `Cancelando - 53% concluído`, glifo ▶ esmaecido; **sem diálogo de confirmação**; janela some ~1,4 s depois; o destino parcial foi removido pelo Explorer (pasta vazia) |
+| In progress | light-blue bar, ⏸ glyph to the left of the ✕; body "Copiando 1 item de src para dst1" (Copying 1 item from src to dst1) |
+| Pause (click on ⏸) | title `Pausado - 32% concluído`, yellow bar, ▶ glyph; percentage stalled for 45.6 s (copy B) and 15.4 s (C); ACK ≤ ~610 ms |
+| More details (paused) | expands to 449×287: speed graph (yellow area when paused), `Nome`, `Tempo restante: Calculando…`, `Itens restantes: 1 (2,03 GB)`; the button becomes "Menos detalhes" (Fewer details) |
+| Fewer details | back to the collapsed size |
+| Resume (▶) | title `39% concluído`, blue bar, ⏸ glyph; ≤ ~427 ms; progress up to 100%; sha256 destination = source |
+| Cancel (✕) while paused | title `Cancelando - 53% concluído`, dimmed ▶ glyph; **no confirmation dialog**; window disappears ~1.4 s later; the partial destination was removed by Explorer (empty folder) |
 
-Os controles de pausa/✕ não mudam de posição ao expandir (centros a ~(862,224)
-e (909,224) em coordenadas de tela na janela medida).
+The pause/✕ controls do not change position on expansion (centers at about
+(862,224) and (909,224) in screen coordinates in the measured window).
 
-## Não verificado
-- Cancelar sem pausar; velocidade em texto com a cópia ativa e detalhes
-  expandidos; ícone do diálogo; por que o percentual passou de 50% para 53%
-  entre pausa e cancelamento; comportamento com taxa de atualização real
-  (capturas ~5–8 fps); outras versões/temas do Windows.
-- A cor da barra em andamento nesta captura é azul-clara; a referência de
-  2026-10-31 descrevia barra verde. Não foi investigado o motivo.
+## Not verified
+- Cancel without pausing; speed as text with the copy active and details
+  expanded; dialog icon; why the percentage went from 50% to 53% between pause
+  and cancel; behavior at the real update rate (captures ~5–8 fps); other
+  Windows versions/themes.
+- The color of the in-progress bar in this capture is light blue; the
+  2026-10-31 reference described a green bar. The reason was not investigated.
 
-## Lacunas conhecidas do `ExplorerTransferDialog` (Linux), a tratar
-Ainda não comparado quadro a quadro. Pontos a verificar contra a tabela:
-título `Pausado - N% concluído` e `Cancelando - N% concluído`; barra amarela
-quando pausado; botão de pausa inline ao lado do ✕ com glifos ⏸/▶; gráfico de
-velocidade e as três linhas de detalhes; ausência de confirmação ao cancelar;
-dimensões 449×165/449×287; "Cancelando" sem fechar antes do job terminar.
+## Known gaps in `ExplorerTransferDialog` (Linux), to be addressed
+Not yet compared frame by frame. Points to check against the table: title
+`Pausado - N% concluído` and `Cancelando - N% concluído`; yellow bar when
+paused; inline pause button next to the ✕ with ⏸/▶ glyphs; speed graph and the
+three detail lines; no confirmation on cancel; dimensions 449×165/449×287;
+"Cancelando" without closing before the job ends.

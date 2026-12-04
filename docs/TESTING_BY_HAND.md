@@ -1,65 +1,69 @@
-# Teste manual do ExplorerQt
+# Hand-testing ExplorerQt
 
-Este guia leva você a abrir o app e conferir à mão o que os testes automáticos
-cobrem. Nada aqui altera o Cinnamon, o gerenciador padrão de pastas ou
-associações MIME. O app usa identidade e configuração próprias.
+This guide walks you through opening the app and checking by hand what the
+automated tests cover. Nothing here changes Cinnamon, the default folder
+handler or MIME associations. The app uses its own identity and configuration.
 
-## 1. Abrir a versão certa
+## 1. Open the right build
 
-O atalho `explorerqt` em `~/.local/bin` aponta para o checkout raiz, que
-**ainda não foi recompilado** com a fase 3. Para ver o diálogo novo, rode da
-worktree compilada (ou da raiz depois de compilar):
+The `explorerqt` shortcut in `~/.local/bin` points to the root checkout, which
+**has not yet been rebuilt** with phase 3. To see the new dialog, run from the
+built worktree (or from the root after building):
 
 ```bash
 cd /home/pedro/win11-explorer-qt/.state/worktrees/transfer-dialog
 ./scripts/run.sh /tmp/explorer-teste
 ```
 
-`run.sh` confere antes se a biblioteca libfm-qt privada é a do build. Se faltar
-o build: `./scripts/build.sh Debug` (≈ 5 min).
+`run.sh` first checks that the private libfm-qt library is the one from the
+build. If the build is missing: `./scripts/build.sh Debug` (about 5 min).
 
-## 2. Preparar arquivos de teste (só em /tmp, apagáveis)
+## 2. Prepare test files (only under /tmp, disposable)
 
 ```bash
 mkdir -p /tmp/explorer-teste/origem /tmp/explorer-teste/destino
-# um arquivo grande para dar tempo de usar os controles (3 GiB; precisa de ≥ 7 GiB livres)
+# a large file, so there is time to use the controls (3 GiB; needs >= 7 GiB free)
 dd if=/dev/urandom of=/tmp/explorer-teste/origem/grande.bin bs=1M count=3072 status=progress
-# um arquivo com nome estranho, para o teste de nomes
+# a file with an odd name, for the names test
 touch "/tmp/explorer-teste/origem/x<b>negrito</b>&amp;.txt"
 ```
 
-## 3. Roteiro (anote o que vir; "ok" ou o que diverge)
+## 3. Script (note what you see; "ok" or what differs)
 
-**Cópia e controles do diálogo**
-1. Copie `grande.bin` (Ctrl+C) e cole em `destino` (Ctrl+V). O diálogo deve
-   mostrar título `N% concluído`, barra azul-clara, ⏸ ao lado do ✕.
-2. Clique ⏸. O botão fica desabilitado em "Pausando…" até o backend confirmar.
-   **Limitação conhecida:** a confirmação só vem quando o glib termina um bloco
-   de até 2 GiB, então pode demorar vários segundos (no Windows foi < 1 s).
-3. Pausado: título `Pausado - N% concluído`, barra amarela, ▶. Clique em
-   "Mais detalhes": o diálogo cresce; veja gráfico, Nome, Tempo restante
-   ("Calculando…"), Itens restantes.
-4. Clique ▶ e confirme que o progresso volta a andar até 100%.
-5. Repita, pause e cancele com ✕: deve aparecer `Cancelando - N%` **sem**
-   pedir confirmação, e a janela some quando o job termina; o arquivo parcial
-   no destino é removido.
-6. Tente Tab/Enter/Esc com o diálogo em foco: Tab mostra um anel de foco nos
-   botões, Enter não aciona o ✕, Esc cancela uma vez.
+**Copy and dialog controls**
+1. Copy `grande.bin` (Ctrl+C) and paste it into `destino` (Ctrl+V). The dialog
+   should show the title `N% concluído` (N% complete), a light-blue bar, and ⏸
+   next to the ✕.
+2. Click ⏸. The button stays disabled on "Pausando…" (Pausing…) until the
+   backend confirms.
+   **Known limitation:** the confirmation only arrives when glib finishes a
+   block of up to 2 GiB, so it can take several seconds (on Windows it was
+   < 1 s).
+3. Paused: title `Pausado - N% concluído` (Paused - N% complete), yellow bar, ▶.
+   Click "Mais detalhes" (More details): the dialog grows; check the graph,
+   Nome (Name), Tempo restante (Time remaining; "Calculando…", Calculating…),
+   Itens restantes (Items remaining).
+4. Click ▶ and confirm that progress moves again up to 100%.
+5. Repeat, pause and cancel with ✕: `Cancelando - N%` (Canceling - N%) should
+   appear **without** asking for confirmation, and the window goes away when
+   the job ends; the partial file at the destination is removed.
+6. Try Tab/Enter/Esc with the dialog focused: Tab shows a focus ring on the
+   buttons, Enter does not trigger the ✕, Esc cancels once.
 
-**Nomes hostis:** copie o arquivo `x<b>negrito</b>&amp;.txt` e passe o mouse
-sobre o resumo do diálogo: o texto deve aparecer literal, sem negrito.
+**Hostile names:** copy the file `x<b>negrito</b>&amp;.txt` and hover over the
+dialog summary: the text must appear literally, without bold.
 
-**Seleção e arrastar:** em uma pasta com vários itens, teste clicar, Ctrl+clique,
-Shift+clique, retângulo de seleção e arrastar para outra pasta/aba.
+**Selection and drag:** in a folder with several items, test click, Ctrl+click,
+Shift+click, rubber-band selection and dragging to another folder/tab.
 
-## 4. O que me reportar
-- Prints (o diálogo nos 4 estados vale mais que descrição) e divergências do
-  Explorer real do Windows.
-- Qualquer travamento, janela que não fecha, ou arquivo parcial deixado.
-- A demora do ACK da pausa em arquivos de tamanhos diferentes (256 MiB, 1 GiB,
-  3 GiB), com cronômetro.
+## 4. What to report back
+- Screenshots (the dialog in the 4 states is worth more than a description) and
+  differences from the real Windows Explorer.
+- Any hang, window that does not close, or partial file left behind.
+- The pause ACK delay on files of different sizes (256 MiB, 1 GiB, 3 GiB), with
+  a stopwatch.
 
-## 5. Limpeza
+## 5. Cleanup
 ```bash
 rm -rf /tmp/explorer-teste
 ```
