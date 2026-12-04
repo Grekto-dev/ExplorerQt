@@ -32,6 +32,7 @@
 #include <QHelpEvent>
 #include <QWindow>
 #include <QtTest>
+#include <QRegularExpression>
 #include <memory>
 
 using namespace PCManFM;
@@ -53,6 +54,11 @@ QPalette lightPalette() {
 qreal envDpr() { return qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("1")).toDouble(); }
 
 // Occupies every thread of a pool until released: what is queued behind it cannot start (how the tests make "a job still pending" deterministic).
+namespace {
+// The Tipo row may end with the name of the machine's own default application of the type (w49: "Arquivo XYZ (Text Editor)"): these tests are about the label.
+QString withoutApplication(QString type) { return type.remove(QRegularExpression(QStringLiteral(" \\([^()]*\\)$"))); }
+}
+
 class PoolHold {
 public:
     explicit PoolHold(QThreadPool* pool) : pool_(pool), n_(pool->maxThreadCount()) {
@@ -401,10 +407,10 @@ private Q_SLOTS:
         QCOMPARE(value(p->content(), QStringLiteral("Tamanho")), QStringLiteral("1 bytes"));
         selectNames(w.get(), {QStringLiteral("dados.xyz")});
         QTRY_COMPARE(p->content().title, QStringLiteral("dados.xyz"));
-        QCOMPARE(value(p->content(), QStringLiteral("Tipo")), QStringLiteral("Arquivo XYZ"));
+        QCOMPARE(withoutApplication(value(p->content(), QStringLiteral("Tipo"))), QStringLiteral("Arquivo XYZ"));
         selectNames(w.get(), {QStringLiteral("sem_extensao")});
         QTRY_COMPARE(p->content().title, QStringLiteral("sem_extensao"));
-        QCOMPARE(value(p->content(), QStringLiteral("Tipo")), QStringLiteral("Arquivo"));
+        QCOMPARE(withoutApplication(value(p->content(), QStringLiteral("Tipo"))), QStringLiteral("Arquivo"));
     }
     void severalItemsShowOnlyTheCount() {
         auto w = open(lightPalette());
