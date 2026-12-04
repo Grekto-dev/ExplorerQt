@@ -221,7 +221,6 @@ QJsonObject toJson(const Record& r) {
 
 bool saveRecord(const Environment& env, const Record& r) {
     QDir().mkpath(env.stateDir);
-    QFile::setPermissions(env.stateDir, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
     QSaveFile f(recordPath(env));
     f.setDirectWriteFallback(false);
     if(!f.open(QIODevice::WriteOnly)) return false;
@@ -462,6 +461,7 @@ Result setAsDefault(const Environment& env) {
     }
     const bool stateDirExisted = QFileInfo(env.stateDir).isDir();
     QDir().mkpath(env.stateDir);
+    if(!stateDirExisted) QFile::setPermissions(env.stateDir, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);   // a folder we made is private; one that was there is left alone
     TidyStateDir tidy{stateDirExisted ? QString() : env.stateDir};
     QLockFile lock(env.stateDir + QLatin1Char('/') + kLockName);
     lock.setStaleLockTime(30000);

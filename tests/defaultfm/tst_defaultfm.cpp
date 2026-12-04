@@ -488,6 +488,19 @@ private Q_SLOTS:
         QVERIFY2(diffOf(before, snapshot()).isEmpty(), qPrintable(diffOf(before, snapshot())));
         QCOMPARE(eff(), u"autofm.desktop"_s);
     }
+    void ifTheRecordCannotBeKeptNothingIsChanged() {
+        QVERIFY(writeAll(mimeapps(), kPlain));
+        settle(u"autofm.desktop"_s);
+        QVERIFY(QDir().mkpath(recordPath()));   // a folder where the record file must go: it cannot be written, the lock can
+        const auto before = snapshot();
+        const Dfm::Result r = Dfm::setAsDefault(env());
+        QCOMPARE(r.outcome, Dfm::Outcome::Error);
+        QCOMPARE(r.code, u"backup-failed"_s);
+        QCOMPARE(current(), kPlain);   // the system file was never touched
+        QCOMPARE(eff(), u"autofm.desktop"_s);
+        QVERIFY2(diffOf(before, snapshot()).isEmpty(), qPrintable(diffOf(before, snapshot())));
+        QVERIFY(QDir().rmdir(recordPath()));
+    }
     void aReadOnlyFileAfterwardsKeepsTheRecordForAnotherTry() {
         QVERIFY(writeAll(mimeapps(), kPlain));
         settle(u"autofm.desktop"_s);
