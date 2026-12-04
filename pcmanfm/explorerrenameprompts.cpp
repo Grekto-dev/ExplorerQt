@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerrenameprompts.h"
+#include "explorerlanguage.h"
 #include "explorerdatetime.h"
 
 #include "explorermessagebox.h"
@@ -312,7 +313,7 @@ FileFacts factsOf(const Fm::FilePath& path) {
     f.size = f.isDir ? -1 : qint64(g_file_info_get_size(info));
     if(const char* ct = g_file_info_get_content_type(info)) {
         char* desc = g_content_type_get_description(ct);
-        f.type = f.isDir ? Tx::tr("Pasta de arquivos") : QString::fromUtf8(desc);
+        f.type = f.isDir ? Tx::tr("Pasta de arquivos") : PCManFM::ExplorerLanguage::mimeDescription(QString::fromUtf8(ct), QString::fromUtf8(desc));
         g_free(desc);
     }
     auto when = [&](const char* attr) {

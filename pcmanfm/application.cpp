@@ -502,6 +502,7 @@ void Application::installLanguage(const QString& choice) {
     if(choice != ExplorerLanguage::systemCode()) {
         QLocale::setDefault(QLocale(locale));   // dates, numbers and sorting follow the chosen language, not the desktop's
     }
+    ExplorerLanguage::applyMessagesLocale(choice, locale);   // GIO / libc messages: the app's language, not the desktop's (English by default)
     // Layout direction coherent with the language (Arabic, Hebrew, Uyghur: right to left), set explicitly so no catalogue flips it later.
     QGuiApplication::setLayoutDirection(ExplorerLanguage::isRightToLeft(locale) ? Qt::RightToLeft : Qt::LeftToRight);
 

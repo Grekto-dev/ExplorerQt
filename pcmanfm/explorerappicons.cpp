@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerappicons.h"
+#include "explorerlanguage.h"
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/mimetype.h>
 #include <QByteArrayList>
@@ -470,7 +471,7 @@ Spec resolveOne(const char* mimeName, const QVector<Theme>& chain, QHash<QString
     if(!app) return spec;
     const char* id = g_app_info_get_id(app);
     spec.desktopId = id ? QString::fromUtf8(id) : QStringLiteral("?");
-    if(const char* name = g_app_info_get_name(app)) spec.appName = QString::fromUtf8(name).trimmed();
+    spec.appName = ExplorerLanguage::appName(app);
     if(GIcon* icon = g_app_info_get_icon(app)) {   // owned by `app`
         if(G_IS_THEMED_ICON(icon)) {
             const gchar* const* names = g_themed_icon_get_names(G_THEMED_ICON(icon));

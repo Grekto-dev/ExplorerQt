@@ -43,6 +43,7 @@
 #include <QTranslator>
 #include <QWindow>
 
+#include <cerrno>
 #include <cstdio>
 #include <cstring>
 #include <time.h>
@@ -678,6 +679,7 @@ int runFileDialogCli(int& argc, char** argv) {
         locale = PCManFM::ExplorerLanguage::englishCode();
     }
     QLocale::setDefault(QLocale(locale));   // dates and numbers follow the chosen language, as in the main window
+    PCManFM::ExplorerLanguage::applyMessagesLocale(choice, locale);   // GIO / libc messages too
     QGuiApplication::setLayoutDirection(PCManFM::ExplorerLanguage::isRightToLeft(locale) ? Qt::RightToLeft : Qt::LeftToRight);
     // Every locale that is neither Portuguese nor English gets the English catalogue as the base (the dialog's own strings are pt-BR in the source), the
     // locale's own entries win where they exist: the same safety net as the main window (Application::installLanguage).
@@ -701,6 +703,9 @@ int runFileDialogCli(int& argc, char** argv) {
         o.insert(QStringLiteral("choice"), choice);
         o.insert(QStringLiteral("locale"), locale);
         o.insert(QStringLiteral("qlocale"), QLocale().name());
+        o.insert(QStringLiteral("messages"), PCManFM::ExplorerLanguage::messagesLocale());
+        o.insert(QStringLiteral("glibMessage"), QString::fromUtf8(g_dgettext("glib20", "Error opening directory '%s': %s")));   // GIO's own catalogue
+        o.insert(QStringLiteral("libcMessage"), QString::fromLocal8Bit(std::strerror(EACCES)));                                  // libc's
         o.insert(QStringLiteral("title"), probe.windowTitle());
         o.insert(QStringLiteral("videos"), QCoreApplication::translate("PCManFM::ExplorerNav", "Vídeos"));
         QFile f(QFile::decodeName(dump));

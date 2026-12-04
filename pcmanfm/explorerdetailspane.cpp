@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 // Windows 11 "Painel de detalhes": see explorerdetailspane.h and docs/fidelity/details-pane.md.
 #include "explorerfileicon.h"
+#include "explorerlanguage.h"
 #include "explorerappicons.h"
 #include "explorerdetailspane.h"
 #include "explorercontent.h"
@@ -130,7 +131,7 @@ QString typeName(const Fm::FileInfo& fi) {
     if(fi.isDesktopEntry()) return QObject::tr("Atalho");
     const auto& mime = fi.mimeType();
     const QString name = mime ? QString::fromUtf8(mime->name()) : QString();
-    const QString desc = mime ? QString::fromUtf8(mime->desc()) : QString();
+    const QString desc = mime ? ExplorerLanguage::mimeDescription(name, QString::fromUtf8(mime->desc())) : QString();
     if(!desc.isEmpty() && !fi.isUnknownType() && name != QLatin1String("application/octet-stream") && name != QLatin1String("application/x-zerosize")) return desc;
     // an empty file has no content to sniff: the name decides, as in Windows ("t0-vazio.txt" is still a text document)
     const QMimeType byName = QMimeDatabase().mimeTypeForFile(fi.displayName(), QMimeDatabase::MatchExtension);
