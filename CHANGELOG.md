@@ -6,24 +6,62 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-11-30
+## [0.2.0] - 2026-12-04
 
-Second release: a Windows 11 style Open / Save dialog, usable by other programs.
+Second release. The headline is a Windows 11 style Open / Save dialog that other programs can use; the release also adds automatic folder updates, a six-column Recycle Bin, file icons that follow the default application, an opt-in default file manager button, a measured speed-up of the Details view in big folders, four more libfm-qt patches and a long list of fixes. The numbers below come from the documents linked next to them; the [release notes](docs/RELEASE_NOTES_0.2.0.md) list what is known not to work.
 
 ### Added
 
-- **Open / Save / Select folder dialog in the Windows 11 style** (phase 1, `ExplorerFileDialog`, a `QFileDialog`-compatible class). Navigation bar with breadcrumbs and an address box, search box, navigation pane, details list, "File name" / "Type" footer with the Open/Save and Cancel buttons, an overwrite confirmation whose default answer is No, light and dark themes, and layouts checked with larger text, 1.5x/2x screen scaling and long translations. ExplorerQt uses it for its own file pickers. It does not browse remote locations (sftp/smb), keep a recent list or remember the last folder in this phase.
-- **`explorerqt --file-dialog open|open-multiple|save|folder [options]`**: shows the dialog on its own, without opening a file manager window, for scripts and other programs (`--title`, `--dir`, `--name`, `--filter`, `--default-suffix`, `--multiple`, `--print0`, `--json`, ...; `--help` lists them). Exit code 0 = chosen (paths on stdout), 1 = cancelled, 2 = usage error. Nothing is written to the profile. The language is the application's: `EXPLORERQT_LANG`, else the language saved in the profile (Preferences > Language), else the desktop's.
-- **Optional file chooser portal** (`explorerqt-portal`, off by default): lets Flatpak apps, GTK apps with `GTK_USE_PORTAL=1` and Qt apps using the portal theme show this dialog. It is opt-in and reversible: Preferences > "Outros aplicativos" (or `explorerqt-portal --enable`/`--disable`) edits only `~/.config/xdg-desktop-portal/portals.conf`. It needs **two data files under `/usr/share`** (`xdg-desktop-portal/portals/explorerqt.portal` and `dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service`): the `.deb` installs them, a per-user prefix needs one `sudo` from you (the program prints the command and never runs `sudo`). **Restart your session** (or `systemctl --user restart xdg-desktop-portal`) afterwards, because the portal reads its configuration at start only. If the dialog cannot be shown, the request is handed to the GTK backend. See [docs/INSTALL.md](docs/INSTALL.md).
-- **164 new interface strings** (the dialog, its messages and the "Outros aplicativos" page) translated by AI into 50 languages. **Nobody has reviewed these translations**, like the rest of the machine-generated ones (see the 0.1.0 notes); English (`en`, `en_GB`) is written by the project. A language whose translation is partial still shows English for what is missing; Mapudungun (`arn`) still has none.
+- **Open / Save / Select folder dialog in the Windows 11 style** (`ExplorerFileDialog`, a `QFileDialog`-compatible class). Navigation bar with breadcrumbs and an address box, search box, resizable navigation pane, details list, "File name" / "Type" footer with the Open/Save and Cancel buttons, an overwrite confirmation whose default answer is No, light and dark themes, and layouts checked with larger text, 1.5x/2x screen scaling and long translations. It opens at 981x690 and remembers its size, pane and column widths per caller. ExplorerQt uses it for its own file pickers. It does not browse remote locations (sftp/smb) or keep a recent list. Design and measurements: [file-dialog-design.md](docs/fidelity/file-dialog-design.md), [file-dialog-compare.md](docs/fidelity/file-dialog-compare.md).
+- **`explorerqt --file-dialog open|open-multiple|save|folder [options]`**: shows the dialog on its own, without opening a file manager window, for scripts and other programs (`--title`, `--dir`, `--name`, `--filter`, `--default-suffix`, `--multiple`, `--print0`, `--json`, `--remember-key`, ...; `--help` lists them). Exit code 0 = chosen (paths on stdout), 1 = cancelled, 2 = usage error. Nothing is written to the profile. It follows the application's language (`EXPLORERQT_LANG`, else the language saved in Preferences, else the desktop's), icon theme and light/dark choice, reading them only.
+- **Optional file chooser portal** (`explorerqt-portal`, off by default): lets Flatpak apps, GTK apps with `GTK_USE_PORTAL=1` and Qt apps using the portal theme show this dialog, with the profile of the user's ExplorerQt (icons, dark mode, language). It is opt-in and reversible: Preferences > Other apps (or `explorerqt-portal --enable`/`--disable`) edits only `~/.config/xdg-desktop-portal/portals.conf`. It needs two data files under `/usr/share` that the `.deb` installs (inert until you opt in); with a per-user prefix the same page has an *Install system files* button that asks for your password in the system's polkit window (a fixed script run by `pkexec`, nothing read from your home folder, never `sudo`). If the dialog cannot be shown, the request is handed to the GTK backend. See [docs/INSTALL.md](docs/INSTALL.md) and [file-dialog-portal.md](docs/fidelity/file-dialog-portal.md).
+- **Folders update by themselves** when another program creates, deletes, renames, changes or links files, with no polling on local folders (libfm-qt's inotify monitor; the delay measured from the end of the other command to the screen is 2-16 ms in the test suite). Also live: the Home page (recent files, opened files, deleted Quick access folders), the free space of This PC, the arrow after the last breadcrumb, the Recycle Bin and bookmarks. Folders on FUSE/NFS/SMB, or on a system that refuses inotify, are looked at slowly (8 s, then 16 s, then 32 s) and only while visible. [live-updates.md](docs/fidelity/live-updates.md).
+- **Recycle Bin with the six columns of the Windows one**: Name, Original Location, Date Deleted, Size, Item type and Date modified, with their own default widths and order, only in `trash:///`. The sidebar row shows the empty or full bin and follows it live. [trash-columns.md](docs/fidelity/trash-columns.md).
+- **File icons and the Type column follow the default application** of each file type, as the Windows File Explorer does (measured on a Windows 11 reference): the icon is the one of the application that opens the type; the Type column reads "<type> (<application>)"; a video keeps its thumbnail, with the application icon as a stamp in the corner. Folders, shortcuts, programs and files without a default application keep the theme icon. Changes to `mimeapps.list` or to `.desktop` files show up in about half a second. [app-file-icons.md](docs/fidelity/app-file-icons.md).
+- **Default file manager button** (Preferences > Other apps > *Default file manager*): sets ExplorerQt as the application for folders (`inode/directory`) in your `mimeapps.list`, and puts the previous state back, byte for byte when the file was not changed in between. Opt-in (nothing is written before you confirm; Cancel is the default answer), user level only (no root), and it refuses, with the reason, when it cannot do it safely. It does **not** implement `org.freedesktop.FileManager1`: "Show in folder" of other programs does not open ExplorerQt. [default-file-manager.md](docs/fidelity/default-file-manager.md).
+- **Command bar that follows the folder and the selection**, by a rule tested against a matrix measured on the Windows 11 reference; an **Eject** button for removable drives; **Rotate left/right** (JPEG by its EXIF orientation, PNG/BMP by pixels, atomic write) and **Set as desktop background** (through the desktop's own tool; no shell, asynchronous, nothing copied) for pictures. [commandbar-by-folder.md](docs/fidelity/commandbar-by-folder.md), [image-actions.md](docs/fidelity/image-actions.md).
+- **Language page of Preferences** written in the language in use; changing the language asks "restart now / later" (Esc = later).
+- **The Sort menu marks the sorted column and direction** with the Windows-style dot (6x6 px).
+- **Translations**: the catalogue grew from 1,312 messages per language in 0.1.0 to 1,571 (the dialog and the portal page, the default file manager box, the Recycle Bin columns, the reworded texts, the QA fixes), machine-translated into the shipped languages; **nobody has reviewed these translations**. 49 languages are complete, Interlingue, Kabyle and Luganda are partial, Mapudungun has none ([docs/i18n-translations.md](docs/i18n-translations.md)). English (`en`, `en_GB`) and Portuguese (Brazil) are written by hand.
+- **Test suite**: 363 CTest entries (310 in a Release configuration, which does not compile the test hooks), against 241 in 0.1.0.
+
+### Changed
+
+- **Neutral interface texts.** 25 interface messages no longer call the user's system "Windows" or mention Microsoft products (OneDrive, Cortana, "Microsoft account"); the About description no longer cites Windows 11. The trademark notice, the credits and the name of the optional "Windows" icon theme stay. [brand-text.md](docs/fidelity/brand-text.md).
+- **The application is called "ExplorerQt" in every language**: the desktop entry no longer carries a translated name.
+- **Windows icon theme:** the system drive icon is now a Tux drawing supplied by the project owner, and the Windows logo file left the download list (41 to 40 files). [icon-themes.md](docs/fidelity/icon-themes.md).
+- **libfm-qt patches: 6 to 10** (`patches/libfm-qt/`): 0007 hash-indexed event queues in `Fm::Folder`, 0008 same-filesystem copy in 8 MiB blocks, 0009 batch removal in `FolderModel`, 0010 no `access::can-trash` query per file in `FileInfoJob`.
+- **Sort by Type** orders by the text the column shows.
+- **Look**: *Home* sits 7 px lower in the navigation pane (user request); the address bar hover plates are 32x32 with radius 4; the first breadcrumb item is at the same x in every folder; *Eject* has 14 px more left padding.
+- **The PCManFM-Qt desktop-manager mode**, which ExplorerQt never compiled, was removed together with 52 unused settings accessors, 14 never-called functions and 80 translation messages of the removed dialogs. The origin statistics were measured again: [docs/ORIGIN.md](docs/ORIGIN.md).
+- **Start-up** no longer walks `/usr/share/zoneinfo` to read the time zone and opens only the translation of the language in use.
+
+### Fixed
+
+- **Copy progress stuck at 0 % inside one filesystem**, and Pause/Cancel acting only at the end of a file there: the copy now runs in 8 MiB blocks (libfm-qt patch 0008). Measured on a 256 MiB file: 25 progress samples between 10 % and 90 % (none before); Cancel at about 15 % stops in 8 ms and leaves nothing behind; throughput unchanged (2,766 and 2,819 MiB/s, Debug). [copy-progress-same-filesystem.md](docs/fidelity/copy-progress-same-filesystem.md).
+- **An open folder deleted by another program closed the window and quit the application** when it was the only tab: each tab now goes to the nearest existing parent. [folder-removed.md](docs/fidelity/folder-removed.md).
+- **A newly created or renamed item was selected once per column** outside the Details view.
+- **AddressSanitizer + UBSan round: 6 findings fixed** (a heap use-after-free when a rename editor was freed inside its own box, an input shield leaked at every file dialog opening, two undefined-behaviour downcasts of widgets being destroyed, and two defects in tests). [asan-round.md](docs/fidelity/asan-round.md).
+- **QA fixes**: Sort > Type; *Open in Terminal* falls back to another installed terminal emulator; menu mnemonic underlines appear only after a key press; GLib error texts and the Recycle Bin restore box speak the application's language; Arabic size combos read "48 x 48"; a German and a Japanese string; clicking outside the "Open with" chooser closes it. [debug6-qa2.md](docs/fidelity/debug6-qa2.md).
+- **The empty area of the column header** to the right of the last column has the colour of the sections in the dark theme. [header-empty-area.md](docs/fidelity/header-empty-area.md).
+- **The `···` menu** is placed before it is shown, so X receives one geometry (the cut-off menu seen on first opening was never reproduced; see the known limitations). [dropdown-first-open.md](docs/fidelity/dropdown-first-open.md).
+- The application-icon watchers no longer sit on a directory that does not exist (GIO polled it every 4 s).
+
+### Performance
+
+All figures are from [docs/perf/release-0.2.0-bench.md](docs/perf/release-0.2.0-bench.md) (Release build, one core, CPU time, median of 5) unless another source is named.
+
+- **Switching to the Details view in a folder of 50,000 files: 9.41 s to 0.05 s of CPU** (10,000 files: 1.78 s to 0.02 s). Opening, sorting and leaving such a folder were not changed.
+- **A burst of 10,000 new files** created by another program: main-thread CPU 3,022 ms to 289 ms and the longest event-loop stall 4,132 ms to 149 ms (libfm-qt patches 0007, 0009 and 0010; Debug build, test suite; [live-updates.md](docs/fidelity/live-updates.md)). **Deleting 10,000 files**: 9.7 s to 0.09 s (patch 0009).
+- The idle cost stays at 0.00 ms of CPU per second with the live updates and the application-icon watcher on.
 
 ### Known limitations
 
-See [docs/RELEASE_NOTES_0.2.0.md](docs/RELEASE_NOTES_0.2.0.md).
+See [docs/RELEASE_NOTES_0.2.0.md](docs/RELEASE_NOTES_0.2.0.md#known-limitations).
 
 ## [0.1.0] - 2026-11-29
 
-First public release. Forked from PCManFM-Qt 2.4.1 (see [docs/ORIGIN.md](docs/ORIGIN.md) for how much of the code is original and how much is new).
+First release. Forked from PCManFM-Qt 2.4.1 (see [docs/ORIGIN.md](docs/ORIGIN.md) for how much of the code is original and how much is new).
 
 ### Added
 
@@ -31,7 +69,7 @@ First public release. Forked from PCManFM-Qt 2.4.1 (see [docs/ORIGIN.md](docs/OR
 - **Light and dark themes** that follow the desktop setting live, or can be pinned in Preferences. Colors, spacing, hover states, scroll bars, focus rings and window corners were measured against a Windows 11 reference.
 - **Views**: details (resizable, sortable columns whose widths persist per folder and globally), list, tiles, and four icon sizes; inline rename; a details pane.
 - **Home page** (Quick access, Recent, Favorites, Shared) and a **This PC page** with drives and display modes.
-- **Copy, move and delete dialogs** with progress, a speed graph, pause/resume, conflict resolution and clear error messages, built on a patched libfm-qt (10 local patches, `patches/libfm-qt/`).
+- **Copy, move and delete dialogs** with progress, a speed graph, pause/resume, conflict resolution and clear error messages, built on a patched libfm-qt (6 local patches, `patches/libfm-qt/`).
 - **Properties window** (General, Details, Security) including file attributes and the "allow executing as a program" switch.
 - **Folder Options** dialog, delete-confirmation preferences and a **customizable context menu**.
 - **Drag and drop** between tabs, windows and folders with the Explorer's drop menu and animations.

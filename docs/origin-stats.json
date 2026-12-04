@@ -5,259 +5,259 @@
       "pcmanfm/desktopwindow.cpp",
       2491,
       0,
-      "removido"
+      "removed"
     ],
     [
       "pcmanfm/desktop-preferences.ui",
       729,
       0,
-      "removido"
+      "removed"
     ],
     [
       "pcmanfm/application.cpp",
       1134,
       747,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/desktoppreferencesdialog.cpp",
       371,
       0,
-      "removido"
+      "removed"
     ],
     [
       "pcmanfm/settings.h",
       1217,
       988,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/desktopwindow.h",
       216,
       0,
-      "removido"
+      "removed"
     ],
     [
       "pcmanfm/about.ui",
       193,
       0,
-      "removido"
+      "removed"
     ],
     [
       "pcmanfm/autorundialog.cpp",
       144,
       0,
-      "removido"
+      "removed"
     ],
     [
       "pcmanfm/mainwindow.cpp",
       2428,
       2302,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/autorun.ui",
       96,
       0,
-      "removido"
+      "removed"
     ],
     [
       "pcmanfm/tabpage.cpp",
       1157,
       1079,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/preferencesdialog.cpp",
       554,
       480,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/desktoppreferencesdialog.h",
       68,
       0,
-      "removido"
+      "removed"
     ],
     [
       "pcmanfm/desktop-folder.ui",
       60,
       0,
-      "removido"
+      "removed"
     ],
     [
       "pcmanfm/autorundialog.h",
       54,
       0,
-      "removido"
+      "removed"
     ],
     [
       "pcmanfm/settings.cpp",
       1023,
       971,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/main-win.ui",
       1028,
       997,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/application.h",
       174,
       166,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/view.cpp",
       250,
       245,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/desktopentrydialog.cpp",
       173,
       169,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/tabpage.h",
       352,
       348,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/mainwindow.h",
       291,
       289,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/launcher.cpp",
       115,
       114,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/tabbar.cpp",
       186,
       185,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/bulk-rename.ui",
       190,
       190,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/bulkrename.cpp",
       329,
       329,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/bulkrename.h",
       107,
       107,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/connect.ui",
       143,
       143,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/connectserverdialog.cpp",
       86,
       86,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/connectserverdialog.h",
       38,
       38,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/desktopentrydialog.h",
       35,
       35,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/desktopentrydialog.ui",
       252,
       252,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/launcher.h",
       63,
       63,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/pcmanfm.cpp",
       13,
       13,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/preferences.ui",
       1104,
       1104,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/preferencesdialog.h",
       81,
       81,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/shortcuts.ui",
       186,
       186,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/statusbar.cpp",
       97,
       97,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/statusbar.h",
       63,
       63,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/tabbar.h",
       69,
       69,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/view.h",
       71,
       71,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/xdgdir.cpp",
       78,
       78,
-      "presente"
+      "present"
     ],
     [
       "pcmanfm/xdgdir.h",
       33,
       33,
-      "presente"
+      "present"
     ]
   ],
   "base_files": 43,
@@ -265,42 +265,42 @@
   "base_lines_in_removed_files": 4422,
   "base_nonblank": 15729,
   "base_tag": "2.4.1",
-  "built_files": 134,
-  "built_lines": 61521,
+  "built_files": 140,
+  "built_lines": 63569,
   "built_original_lines": 9942,
-  "ctest_entries": 348,
-  "diff_deletions": 34947,
-  "diff_insertions": 392680,
+  "ctest_entries": 363,
+  "diff_deletions": 34955,
+  "diff_insertions": 401448,
   "files_modified": 27,
-  "files_new": 152,
+  "files_new": 158,
   "files_removed": 10,
   "files_renamed": 0,
   "files_rewritten": 6,
   "files_unchanged": 6,
   "first_own_commit": "243767085e02343263b60190d71ff19c187c304e",
-  "head_files": 185,
-  "head_lines": 68711,
-  "head_nonblank": 63505,
-  "measured_at": "9e57d333266a2502c301ae79d503079836b68196",
+  "head_files": 191,
+  "head_lines": 70784,
+  "head_nonblank": 65394,
+  "measured_at": "f24c61c4f4bc6b07163363c5b93a7eee5de6b3a3",
   "method": "git blame -w -M -C over tracked pcmanfm/*.{cpp,h,ui}; original = lines attributed to commits up to the base",
-  "new_lines": 56584,
-  "new_nonblank": 52737,
+  "new_lines": 58657,
+  "new_nonblank": 54626,
   "original_lines": 12127,
   "original_nonblank": 10768,
-  "own_commits": 984,
+  "own_commits": 1021,
   "patch_added": 1029,
   "patch_removed": 84,
   "patches": 10,
   "pct_base_in_removed_files": 25.2,
   "pct_base_surviving": 69.1,
-  "pct_new_built": 83.8,
-  "pct_new_lines": 82.4,
-  "pct_new_nonblank": 83.0,
-  "pct_original_nonblank_of_head": 17.0,
-  "pct_original_of_head": 17.6,
-  "test_files": 174,
-  "test_lines": 85670,
-  "test_slots": 2365,
+  "pct_new_built": 84.4,
+  "pct_new_lines": 82.9,
+  "pct_new_nonblank": 83.5,
+  "pct_original_nonblank_of_head": 16.5,
+  "pct_original_of_head": 17.1,
+  "test_files": 178,
+  "test_lines": 87990,
+  "test_slots": 2426,
   "upstream_author_names": 175,
   "upstream_authors": [
     "Hong Jen Yee (PCMan)",
