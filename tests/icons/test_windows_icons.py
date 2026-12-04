@@ -222,7 +222,7 @@ class RedrawnLayer(unittest.TestCase):
 
     def test_the_docs_describe_the_three_layers(self):
         doc = (REPO / 'docs' / 'fidelity' / 'icon-themes.md').read_text(encoding='utf-8')
-        for needle in ('Fluent', 'Windows', 'sha256', '9442e3ef014520d4337409a24be10b970a36d66b', 'Remover ícones baixados', 'na hora', 'redesenh', 'Hayden', 'três camadas'):
+        for needle in ('Fluent', 'Windows', 'sha256', '9442e3ef014520d4337409a24be10b970a36d66b', 'Remover ícones baixados', 'immediately', 'redraw', 'Hayden', 'three layers'):
             self.assertIn(needle, doc)
 
 
