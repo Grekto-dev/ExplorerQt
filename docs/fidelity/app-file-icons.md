@@ -89,3 +89,54 @@ ao Media Player, pasta `Program Files\VideoLAN` removida); associações do usu�
 `.txt .log .ini` → Bloco de Notas, `.png` → Fotos; `.json .md .csv .py` e um `.mdc` criado por engano sem escolha); classes/`OpenWithList` criados pelo Windows para
 o Notepad++ removidos; pasta de teste, instaladores e tarefa agendada removidos. Prova: os 128 quadros 16/32/48/256 do estado restaurado são iguais aos de fábrica
 (diferença máxima 1).
+
+---
+
+# Parte 2: o desenho no app (Linux)
+
+## Decisão
+
+O ícone de um arquivo passa a ser o do **aplicativo padrão do seu tipo MIME**, no lugar do ícone do tipo, como o Explorador mede (Parte 1, itens 2-3): **não** é «folha + selo».
+Sem aplicativo padrão (ou aplicativo cujo ícone não se encontra), o ícone é o genérico do tema de ícones do app (Fluent, Windows/Hayden), exatamente como antes.
+Não há opção nas Preferências: o Windows não tem (o ícone é consequência da associação do usuário). Textos novos: nenhum (nada em i18n).
+
+| Item | Regra |
+|---|---|
+| Quem recebe | arquivos regulares cujo tipo tem aplicativo padrão (`g_app_info_get_default_for_type`, que lê `~/.config/mimeapps.list` e os `.desktop`) |
+| Quem **não** recebe | pastas, unidades, atalhos (`.lnk`, links), `.desktop`, programas e scripts (`application/x-executable` e subtipos, como o `.exe`/`.bat` do Windows), tipos sem aplicativo |
+| Origem do ícone | `Icon=` do `.desktop` resolvido no **tema de ícones do sistema** (o do desktop do usuário, lido antes de o app instalar o seu: `QIcon::themeName()` em `Application::init`) e nos temas dos quais ele herda, depois `hicolor` e `/usr/share/pixmaps`; `Icon=/caminho/absoluto` vale como arquivo. **Nada é copiado para o repositório nem para o pacote** |
+| Tamanho | o arquivo do diretório do tema mais próximo do tamanho em **pixels de dispositivo** (regra da especificação: Fixed/Scalable/Threshold; fonte menor que o pedido custa o dobro); SVG vetorial no tamanho exato; cache por (tamanho, DPR, modo) dentro do ícone |
+| Miniaturas | imagem: a miniatura, sem nada (medido: o Notepad++ como padrão do `.png` não muda a miniatura). **Vídeo**: o quadro continua e o ícone do aplicativo vira o **carimbo no canto inferior direito**: 16 px até 64 px de miniatura (Médios), 24 até 128 (Grandes), 48 acima (Extra grandes) — os quadros medidos |
+| Temas do app | Fluent, Windows/Hayden e redesenho: o ícone do aplicativo é o mesmo nos três e nos dois esquemas (o do Windows também é); o **genérico** de quem não tem aplicativo segue o tema e o esquema (teste `theAppIconDoesNotDependOnTheIconTheme`) |
+| Onde aparece | a mesma `ExplorerFolderProxy::data(DecorationRole)`: Detalhes/Lista/Blocos/Ícones, a Lixeira, o diálogo Abrir/Salvar (`FdProxy` herda) e o painel de detalhes (`fileIcon`) |
+| Coluna «Tipo» | **fora do escopo** (o Windows também muda o texto pelo `FriendlyTypeName`; fica para o dono decidir) |
+
+## Custo (as regras de desempenho)
+
+* **Uma resolução por tipo MIME, nunca por arquivo**: `explorerappicons.cpp` guarda um `Entry` por `Fm::MimeType*`; `forFile` é um `QHash` por ponteiro (sem alocar, sem contagem atômica: a `shared_ptr` do tipo é lida por referência). Pasta de 50 000 arquivos de 30 extensões: **27 resoluções em 3-5 lotes** (medido pelo gancho `resolutionCountForTests`, que o teste limita a 30); a 2ª e a 3ª varredura resolvem 0.
+* **Nada bloqueia a GUI**: os tipos novos entram numa fila e **um lote** (`pthread` destacado, sem exceções no núcleo) resolve todos e acha os arquivos de ícone (a árvore de cada tema é lida **uma vez**: `index.theme`, diretórios `Applications`). O painter da GUI desenha o genérico até o lote voltar (sinal `Notifier::changed` → `dataChanged(DecorationRole)` só nos modelos abertos; as views repintam só as linhas visíveis). Medido: `g_app_info_get_default_for_type` custa ~65 µs por tipo (25 tipos: 1,4 ms depois do primeiro lote de 3,3 ms).
+* **Atualização sozinha, sem F5, sem polling**: um conjunto único de `GFileMonitor` (o inotify compartilhado do GIO; **0 instância nova**, testado contando `anon_inode:inotify` com 3 janelas) em `mimeapps.list` do usuário, `<XDG_DATA_HOME>/applications`, `<dir>/applications` de cada `XDG_DATA_DIRS` e os `mimeapps.list` do sistema (≈ 7-9 watches); a escrita por *rename* (todo gravador) é seguida pelo nome. Eventos de `*.desktop`, `mimeinfo.cache`, `mimeapps.list`, `defaults.list` armam um temporizador de **400 ms** (rajada de 8 gravações em 240 ms = 1 lote) que re-resolve **só os tipos já vistos** e repinta só se algo mudou. Latência medida: ~430-590 ms do `rename` até o ícone novo. Remover o `.desktop` volta ao genérico; instalar de novo traz o ícone de volta.
+* **Repouso**: nenhum temporizador ativo, fila vazia; teste `restStaysIdle`: 3,3 ms de CPU de processo em 2 s (= o piso do processo sem a função).
+
+## Bench (pasta de 50 000, `bench/` do w38; binário de depuração, o MESMO binário ligando/desligando por `EXPLORER_APPICONS_OFF=1`, 2 execuções × 2 repetições, CPU de processo, núcleo fixo)
+
+| passo | desligado (CPU s / mallocs k) | ligado (CPU s / mallocs k) |
+|---|---|---|
+| abrir Detalhes 50k | 3,09 / 9015 e 3,08 / 9014 | 3,05 / 9014 e 3,12 / 9014 |
+| ordenar tamanho / data / nome | 0,31 / 0,30 / 0,97 | 0,30 / 0,29 / 1,02 e 0,31 / 0,30 / 0,97 |
+| ícones, rolar, voltar a Detalhes, selecionar tudo | 0,10 / 0,09-0,12 / 0,06 / 0,23-0,25 | 0,09-0,11 / 0,10-0,11 / 0,06 / 0,24 |
+| ocioso (10 s) | **0,00 ms/s** | **0,00 ms/s** (wakeups/s 1,3-2,1 vs 1,3-1,7: ruído do ambiente) |
+| RSS depois de abrir | 276-277 MB | 279 MB (+2-3 MB: os 9 watches, a tabela de tipos e o QtSvg carregado) |
+
+Diferença de CPU do «abrir 50k»: dentro do ruído entre execuções (−1,3 % e +1,0 %); mallocs idênticos (±1 k); o custo do ícone por linha pintada é ~110-120 ns (teste `fiftyThousandFilesResolveOncePerType`: `QHash` por tipo; a view pinta ~50 linhas, nunca 50 000). A referência de ~2,6 s/9,0 M do w38 era de binário otimizado; aqui o mesmo cenário em depuração dá 3,1 s e as mesmas 9,0 M alocações.
+
+## Testes (`tests/appicons`, ctest `appicons`, `-dpr-1.5`, `-dpr-2`)
+
+Árvore XDG **privada** (HOME, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_DATA_DIRS` = só a pasta privada com `.desktop` falsos `fake-notepad`/`fake-player`/`fake-viewer`, um tema de ícones falso com herança e `mimeapps.list` privado; nada é lançado). RED→GREEN: com a função desligada (mesmo binário) o ícone de `a.txt` é o genérico; ligada, é o do aplicativo falso **pixel a pixel** em 16/24/32/48/96/256 e em DPR 1,5/2; tipo sem aplicativo = genérico; pastas/scripts/atalhos não recebem (mesmo com `inode/directory` e `x-shellscript` mapeados no `mimeapps.list`); `mimeapps.list` trocado por fora → ícone muda (3 vezes seguidas, prova do re-watch); `.desktop` removido/recriado; cache (50 mil arquivos × 30 extensões ≤ 30 resoluções; CPU do laço ≤ 5 % ou ≤ 250 ns/linha); miniatura de vídeo com carimbo 16/24/48 e imagem sem carimbo; mesmo ícone em Fluent/Windows × claro/escuro; painel de detalhes; 0 instância de inotify nova e ≤ 12 watches; ocioso. Mutações (cada uma derruba os testes citados): sem cache (9 falhas), sem watch do `mimeapps.list` (6), sem watch das aplicações (1), selo em pasta/script (`whichTypes…`, `foldersAndScripts…`), carimbo em imagem, sem coalescência (`aBurstOfChangesIsOneRefresh`).
+O `explorer-large-icons*` mede o conjunto de ícones do tema (tinta a 96/106 px): com o ícone de um aplicativo real do sistema (sombra suave) a tinta mede diferente; o teste desliga a função (`setEnabledForTests(false)`) em vez de depender da máquina.
+
+## Limites conhecidos
+
+* O ícone do aplicativo vem do tema do **sistema** na hora em que o app inicia; trocar o tema do sistema com o app aberto não refaz os ícones até o próximo evento de associação/instalação (não há watcher do tema, de propósito).
+* `Icon=` sem arquivo no tema (só nome): usa `QIcon::fromTheme` (tema do app); se também não houver, o ícone genérico.
+* Sem miniatura de vídeo ainda carregada, o ícone do aplicativo aparece no lugar até o quadro chegar (como o Explorador).
