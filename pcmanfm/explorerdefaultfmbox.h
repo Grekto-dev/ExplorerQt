@@ -40,6 +40,9 @@ private:
     bool confirm(const QString& text, const QString& info, const QString& acceptText);
     void tell(const ExplorerDefaultFm::Result& result);
     void applyStatus(const ExplorerDefaultFm::Status& status);
+    static QString previousText(const ExplorerDefaultFm::Status& status);
+    static QString notInstalledHint(const ExplorerDefaultFm::Status& status);
+    ExplorerDefaultFm::Status currentStatus() const { return status_; }
 
     QLabel* currentValue_ = nullptr;
     QLabel* previousLabel_ = nullptr;

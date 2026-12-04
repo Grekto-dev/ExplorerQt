@@ -7,12 +7,14 @@
 #include "explorersafetext.h"
 
 #include <QCoreApplication>
+#include <QFontMetricsF>
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
 #include <QVBoxLayout>
 
+#include <cmath>
 #include <memory>
 
 namespace PCManFM {
@@ -49,13 +51,15 @@ ExplorerDefaultFm::Environment ExplorerDefaultFmBox::currentEnvironment() {
 ExplorerDefaultFmBox::ExplorerDefaultFmBox(QWidget* parent) : QGroupBox(tr("Gerenciador de arquivos padrão"), parent) {
     setObjectName(QStringLiteral("defaultFmGroup"));
     auto* layout = new QVBoxLayout(this);
-    layout->addWidget(makeLabel(tr("Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas, por exemplo quando outro programa pede para abrir uma pasta. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado enquanto você não clicar no botão."), this, "defaultFmIntro"));
+    layout->addWidget(makeLabel(tr("Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão."), this, "defaultFmIntro"));
 
     auto* form = new QFormLayout();
     auto* currentLabel = new QLabel(tr("Padrão agora:"), this);
+    currentLabel->setObjectName(QStringLiteral("defaultFmCurrentLabel"));
     currentLabel->setWordWrap(true);
     currentValue_ = makeLabel(QString(), this, "defaultFmCurrent");
     previousLabel_ = new QLabel(tr("Antes deste botão:"), this);
+    previousLabel_->setObjectName(QStringLiteral("defaultFmPreviousLabel"));
     previousLabel_->setWordWrap(true);
     previousValue_ = makeLabel(QString(), this, "defaultFmPrevious");
     form->addRow(currentLabel, currentValue_);
@@ -92,6 +96,16 @@ void ExplorerDefaultFmBox::refresh() {
     applyStatus(ExplorerDefaultFm::status(currentEnvironment()));
 }
 
+// Who the default was before this button set it, as a sentence fragment (name read from its .desktop now).
+QString ExplorerDefaultFmBox::previousText(const ExplorerDefaultFm::Status& st) {
+    if(st.previous.installed) {
+        const QString name = safe(st.previous.name.isEmpty() ? st.previous.id : st.previous.name);
+        return st.previousExplicit ? name : tr("%1 (escolha automática do sistema)").arg(name);
+    }
+    if(st.previous.valid()) return tr("%1 (não está mais instalado)").arg(safe(st.previous.id));
+    return tr("Nenhum (o sistema não tinha um padrão)");
+}
+
 void ExplorerDefaultFmBox::applyStatus(const ExplorerDefaultFm::Status& st) {
     using ExplorerDefaultFm::State;
     status_ = st;
@@ -105,20 +119,8 @@ void ExplorerDefaultFmBox::applyStatus(const ExplorerDefaultFm::Status& st) {
     const bool haveRecord = st.state == State::DefaultSetHere;
     previousLabel_->setVisible(haveRecord);
     previousValue_->setVisible(haveRecord);
-    if(haveRecord) {
-        QString before;
-        if(st.previous.installed) {
-            before = safe(st.previous.name.isEmpty() ? st.previous.id : st.previous.name);
-            if(!st.previousExplicit) before = tr("%1 (escolha automática do sistema)").arg(before);
-        } else if(st.previous.valid()) {
-            before = tr("%1 (não está mais instalado)").arg(safe(st.previous.id));
-        } else {
-            before = tr("Nenhum (o sistema não tinha um padrão)");
-        }
-        previousValue_->setText(before);
-    } else {
-        previousValue_->clear();
-    }
+    if(haveRecord) previousValue_->setText(previousText(st));
+    else previousValue_->clear();
 
     QString hint;
     bool enabled = true;
@@ -126,10 +128,7 @@ void ExplorerDefaultFmBox::applyStatus(const ExplorerDefaultFm::Status& st) {
     switch(st.state) {
     case State::NotInstalled:
         enabled = false;
-        if(st.problem == QLatin1String("exec-missing"))
-            hint = tr("O atalho do ExplorerQt aponta para um programa que não existe: %1. Reinstale o ExplorerQt para poder defini-lo como padrão.").arg(safe(st.detail));
-        else
-            hint = tr("Esta cópia do ExplorerQt não está instalada como aplicativo (o sistema não tem o atalho %1), então não dá para registrá-la como padrão. Instale o ExplorerQt e abra-o de lá.").arg(safe(st.detail));
+        hint = notInstalledHint(st);
         break;
     case State::NotDefault:
         if(st.staleRecord) hint = tr("Outro programa mudou o padrão depois que você usou este botão.");
@@ -144,10 +143,19 @@ void ExplorerDefaultFmBox::applyStatus(const ExplorerDefaultFm::Status& st) {
         break;
     }
     button_->setText(text);
+    // A script whose glyphs come from a fallback font taller than the main one (Devanagari at 150 % of the font) draws taller than the line the
+    // button's size hint counts: the button is at least as tall as its own text plus the 2 x (2 padding + 1 border) of the dialog skin.
+    const QFontMetricsF metrics(button_->font(), button_);
+    const qreal textHeight = qMax(metrics.height(), metrics.boundingRect(QRectF(0, 0, 100000, 100000), Qt::TextSingleLine, text).height());
+    button_->setMinimumHeight(qMax(button_->sizeHint().height(), int(std::ceil(textHeight)) + 6));
     button_->setEnabled(enabled && !busy_);
     button_->setToolTip(enabled ? QString() : hint);
     hint_->setText(hint);
     hint_->setVisible(!hint.isEmpty());
+}
+
+QString ExplorerDefaultFmBox::notInstalledHint(const ExplorerDefaultFm::Status& st) {
+    return tr("Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.").arg(safe(st.self.id));
 }
 
 bool ExplorerDefaultFmBox::confirm(const QString& text, const QString& info, const QString& acceptText) {
@@ -159,7 +167,7 @@ bool ExplorerDefaultFmBox::confirm(const QString& text, const QString& info, con
     box.setText(text);
     box.setInformativeText(info);
     const int yes = box.addButton(acceptText, ExplorerMessageBox::Role::Accept);
-    const int no = box.addButton(tr("Cancelar"), ExplorerMessageBox::Role::Reject);
+    const int no = box.addButton(QCoreApplication::translate("PCManFM::ExplorerPortalPage", "Cancelar"), ExplorerMessageBox::Role::Reject);
     box.setDefaultButton(no);    // Cancelar is the default: Enter never changes the system
     box.setEscapeButton(no);
     return box.exec() == yes;
@@ -176,15 +184,14 @@ void ExplorerDefaultFmBox::clicked() {
     const ExplorerDefaultFm::Status st = ExplorerDefaultFm::status(env);
     status_ = st;
     if(st.state == State::NotDefault) {
-        const QString now = st.current.valid() ? safe(st.current.name.isEmpty() ? st.current.id : st.current.name) : tr("nenhum");
+        const QString now = st.current.valid() ? safe(st.current.name.isEmpty() ? st.current.id : st.current.name) : tr("Nenhum aplicativo definido");
         const bool ok = confirm(tr("Definir o ExplorerQt como gerenciador de arquivos padrão?"),
-                                tr("O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para você reverter. Nada é desinstalado.\n\nO botão \"Mostrar na pasta\" de alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua abrindo o que abre hoje.")
+                                tr("O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.\n\n\"Mostrar na pasta\" em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.")
                                     .arg(safe(env.mimeappsPath), now),
                                 tr("Definir como padrão"));
         if(ok) tell(ExplorerDefaultFm::setAsDefault(env));
     } else if(st.state == State::DefaultSetHere) {
-        const QString before = st.previous.installed ? safe(st.previous.name.isEmpty() ? st.previous.id : st.previous.name) : tr("o que o sistema escolher");
-        const bool ok = confirm(tr("Voltar ao gerenciador de arquivos anterior (%1)?").arg(before),
+        const bool ok = confirm(tr("Voltar ao gerenciador de arquivos anterior (%1)?").arg(previousText(st)),
                                 tr("O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.").arg(safe(env.mimeappsPath)),
                                 tr("Reverter"));
         if(ok) tell(ExplorerDefaultFm::revert(env));
@@ -197,7 +204,7 @@ void ExplorerDefaultFmBox::tell(const ExplorerDefaultFm::Result& r) {
     using ExplorerDefaultFm::Outcome;
     const QString code = r.code;
     const QString path = safe(currentEnvironment().mimeappsPath);
-    const QString previousName = status_.previous.installed ? safe(status_.previous.name.isEmpty() ? status_.previous.id : status_.previous.name) : QString();
+    const QString previousName = previousText(status_);
 
     QString text, info;
     if(r.outcome == Outcome::Done && code == QLatin1String("set")) {
@@ -206,8 +213,7 @@ void ExplorerDefaultFmBox::tell(const ExplorerDefaultFm::Result& r) {
         return;
     }
     if(r.outcome == Outcome::Done && code == QLatin1String("reverted")) {
-        result_->setText(previousName.isEmpty() ? tr("Pronto: o sistema voltou a escolher sozinho o aplicativo que abre as pastas.")
-                                                : tr("Pronto: o gerenciador de arquivos padrão voltou a ser %1.").arg(previousName));
+        result_->setText(tr("Pronto: o gerenciador de arquivos padrão voltou a ser %1.").arg(previousName));
         result_->show();
         return;
     }
@@ -216,23 +222,19 @@ void ExplorerDefaultFmBox::tell(const ExplorerDefaultFm::Result& r) {
     if(code == QLatin1String("reverted-partly") || code == QLatin1String("changed-by-others")) {
         text = tr("Outro programa já mudou o gerenciador de arquivos padrão.");
         info = tr("O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.")
-                   .arg(safe(r.detail.isEmpty() ? tr("outro aplicativo") : r.detail));
+                   .arg(safe(r.detail.isEmpty() ? tr("Nenhum aplicativo definido") : r.detail));
     } else if(code == QLatin1String("mimeapps-readonly")) {
         text = tr("O arquivo %1 é somente leitura. Nada foi alterado.").arg(path);
     } else if(code == QLatin1String("mimeapps-symlink")) {
         text = tr("O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.").arg(path);
-    } else if(code == QLatin1String("mimeapps-not-file") || code == QLatin1String("mimeapps-too-large")) {
-        text = tr("O arquivo %1 não tem a forma esperada. Nada foi alterado.").arg(path);
-    } else if(code == QLatin1String("config-dir-unwritable")) {
-        text = tr("Sem permissão para gravar na pasta do arquivo %1. Nada foi alterado.").arg(path);
+    } else if(code == QLatin1String("mimeapps-not-file") || code == QLatin1String("mimeapps-too-large") || code == QLatin1String("config-dir-unwritable")) {
+        text = tr("Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.").arg(path);
     } else if(code == QLatin1String("not-installed")) {
-        text = tr("O ExplorerQt não está instalado como aplicativo. Nada foi alterado.");
+        text = notInstalledHint(currentStatus());
     } else if(code == QLatin1String("busy")) {
         text = tr("Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.");
-    } else if(code == QLatin1String("record-unreadable")) {
-        text = tr("O registro do padrão anterior não pôde ser lido (%1). Nada foi alterado.").arg(safe(r.detail));
-    } else if(code == QLatin1String("backup-failed")) {
-        text = tr("Não foi possível guardar o padrão atual antes de mudar (%1). Nada foi alterado.").arg(safe(r.detail));
+    } else if(code == QLatin1String("record-unreadable") || code == QLatin1String("backup-failed")) {
+        text = tr("Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.").arg(safe(r.detail));
     } else if(code == QLatin1String("overridden")) {
         text = tr("Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.").arg(safe(r.detail));
     } else if(code == QLatin1String("gio-failed")) {
