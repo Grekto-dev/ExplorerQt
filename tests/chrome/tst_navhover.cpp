@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Hover / pressed plates of the address row (Voltar, Avançar, Subir, Atualizar and the breadcrumb parts) and the end of the address bar of the
+// Hover / pressed plates of the address row (Back, Forward, Up, Refresh and the breadcrumb parts) and the end of the address bar of the
 // places that are not folders, against the Windows 11 VM measurements of .state/p8/w32-ref/hover-plates.md and address-bar-by-folder.md
 // (docs/fidelity/address-hover.md). The pointer is the REAL one: QTest::mouseMove/mousePress on the QWindow go through the platform event path
 // (enter/leave, :hover, :pressed); the widget overloads of QTest deliver synthetic events and would not light a QSS plate.
@@ -103,7 +103,7 @@ class NavHoverTest : public QObject {
         return out;
     }
     static QRect segRect(PCManFM::MainWindow* w, QToolButton* seg) { return rectIn(w, seg); }
-    // a window with Voltar AND Avançar enabled: c -> b -> a (Subir twice), then Voltar once
+    // a window with Back AND Forward enabled: c -> b -> a (Up twice), then Back once
     void enableBackAndForward(PCManFM::MainWindow* w) {
         auto* up = button(w, "explorerUp"); QVERIFY(up);
         up->click(); QTest::qWait(500); up->click(); QTest::qWait(500);
@@ -276,7 +276,7 @@ private Q_SLOTS:
         QVERIFY2(worst(at(hov, in.x(), in.y()), expected(at(rest, in.x(), in.y()), dark, false)) <= 2, "the chevron plate colour");
     }
 
-    // ---- the chevron after the last crumb: absent in Lixeira and Rede (and Início), present in Este Computador and the folders ----
+    // ---- the chevron after the last crumb: absent in Recycle Bin and Network (and Home), present in This PC and the folders ----
     void theFinalChevronFollowsTheMeasuredTable_data() {
         QTest::addColumn<QString>("where"); QTest::addColumn<bool>("chevron"); QTest::addColumn<bool>("dark");
         for(const bool dark : {false, true}) {
@@ -304,7 +304,7 @@ private Q_SLOTS:
         // (without the chevron the name itself reaches the end of the control: only the property says that nothing follows it)
     }
 
-    // ---- Subir out of the places that are not folders goes to the Área de Trabalho (UIA: «Até "Área de Trabalho"») ----
+    // ---- Up out of the places that are not folders goes to the Desktop (UIA: «Até "Área de Trabalho"») ----
     void upFromAVirtualPlaceGoesToTheDesktop_data() {
         QTest::addColumn<QString>("where");
         for(const char* p : {"trash:///", "network:///", "home:///", "computer:///"}) QTest::newRow(p) << QString::fromLatin1(p);

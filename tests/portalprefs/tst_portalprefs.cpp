@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Lote FD-9: a página «Usar este diálogo em outros aplicativos» das Preferências (opt-in do portal de arquivos). Tudo roda com HOME/XDG privados e com os
-// diretórios do módulo ExplorerPortalOptIn apontados para um sandbox; o teste compara a árvore inteira antes/depois de cada ação para provar que nada é
-// gravado fora do que o módulo grava (o portals.conf privado e o registro), que nada é gravado antes de «Ativar» e que o programa nunca toca nos
-// «arquivos do sistema» (que ele só mostra como comando).
-//   PORTALPREFS_SHOTS=<dir>  grava uma captura de cada estado (claro/escuro) para olhar com os próprios olhos.
+// Batch FD-9: the page «Usar este diálogo em outros aplicativos» (Use this dialog in other apps) of Preferences (opt-in of the file portal). Everything runs with a private HOME/XDG and with the
+// directories of the ExplorerPortalOptIn module pointed at a sandbox; the test compares the whole tree before/after each action to prove that nothing is
+// written outside what the module writes (the private portals.conf and the registry), that nothing is written before «Ativar» (Turn on) and that the program never touches the
+// «arquivos do sistema» (system files; it only shows them as a command).
+//   PORTALPREFS_SHOTS=<dir>  writes a capture of each state (light/dark) so you can look at them yourself.
 #include "application.h"
 #include "explorermessagebox.h"
 #include "explorerportalelevate.h"
@@ -1043,7 +1043,7 @@ private Q_SLOTS:
         const BoxSeen seen = withButton([&] { QTest::mouseClick(button("portalInstallSystem"), Qt::LeftButton); }, u"Instalar"_s);
         QVERIFY(seen.seen);
         // the confirmation: plain text, lists exactly the two files, says they are inert, says what the password window shows and that it does not
-        // prove who asked, says the files are for every user of the machine and where they point, Cancelar is the default
+        // prove who asked, says the files are for every user of the machine and where they point, Cancel is the default
         QVERIFY2(seen.formats.size() == 2 && seen.formats.at(0) == int(Qt::PlainText) && seen.formats.at(1) == int(Qt::PlainText), "plain text");
         QVERIFY2(seen.info.contains(u"/usr/share/xdg-desktop-portal/portals/explorerqt.portal"_s) && seen.info.contains(u"/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s), qPrintable(seen.info));
         QCOMPARE(seen.info.count(u"/usr/share/"_s), 2);
@@ -1107,7 +1107,7 @@ private Q_SLOTS:
         QCOMPARE(rig.stub.calls(), 1);
     }
 
-    // (c) Cancelar in the confirmation: pkexec is never called, nothing is left behind
+    // (c) Cancel in the confirmation: pkexec is never called, nothing is left behind
     void cancellingTheConfirmationNeverCallsPkexec() {
         Rig rig;
         const auto rootBefore = snapshot(rig.sb.root);
@@ -1136,7 +1136,7 @@ private Q_SLOTS:
         QCOMPARE(rig.stub.calls(), 0);
     }
 
-    // (d) double click: one call; buttons off while it runs; Cancelar of the request; no process left
+    // (d) double click: one call; buttons off while it runs; Cancel of the request; no process left
     void aDoubleClickCallsPkexecOnceAndTheButtonsAreOffWhileItRuns() {
         Rig rig(false, u"sleep"_s);
         auto* d = open(rig.env());
@@ -1711,7 +1711,7 @@ private Q_SLOTS:
         QTRY_VERIFY(toggle->hasFocus());
         QTest::keyClick(d, Qt::Key_Tab);
         QCOMPARE(d->focusWidget(), static_cast<QWidget*>(button("portalRemoveSystem")));
-        // Space on it opens the confirmation (Cancelar by default): from the keyboard, still nothing happens without a second decision
+        // Space on it opens the confirmation (Cancel by default): from the keyboard, still nothing happens without a second decision
         const BoxSeen seen = withButton([&] { QTest::keyClick(button("portalRemoveSystem"), Qt::Key_Space); }, u"Cancelar"_s);
         QVERIFY(seen.seen);
         QCOMPARE(rig.stub.calls(), 0);

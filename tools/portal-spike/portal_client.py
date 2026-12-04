@@ -1,11 +1,11 @@
 #!/usr/bin/python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Grekto
-"""Cliente de teste do FileChooser do portal (frontend org.freedesktop.portal.FileChooser).
-Uso: portal_client.py [--method OpenFile|SaveFile|SaveFiles] [--parent ""] [--title T]
+"""Test client of the portal FileChooser (frontend org.freedesktop.portal.FileChooser).
+Usage: portal_client.py [--method OpenFile|SaveFile|SaveFiles] [--parent ""] [--title T]
                       [--options 'GVARIANT-TEXT a{sv}'] [--timeout S]
-Imprime uma linha 'RESULT response=N results=... elapsed=S' ou 'TIMEOUT elapsed=S' ou 'DBUSERR ...'.
-O sinal Response chega em /org/freedesktop/portal/desktop/request/SENDER/TOKEN.
+Prints a line 'RESULT response=N results=... elapsed=S' or 'TIMEOUT elapsed=S' or 'DBUSERR ...'.
+The Response signal arrives on /org/freedesktop/portal/desktop/request/SENDER/TOKEN.
 """
 import argparse, sys, time
 import gi

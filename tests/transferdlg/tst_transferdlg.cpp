@@ -1396,7 +1396,7 @@ private Q_SLOTS:
         }
     }
 
-    // ---- Debug 6 (QA2 T2): restoring from the Lixeira names the bin, not "trash:" / "/" ---------------------------------------------------
+    // ---- Debug 6 (QA2 T2): restoring from the Recycle Bin names the bin, not "trash:" / "/" ---------------------------------------------------
     void restoringFromTheLixeiraNamesTheBinInTheSummaryAndTheComparison() {
         Fm::FilePathList sources;
         sources.push_back(Fm::FilePath::fromUri("trash:///u2.txt"));
@@ -1689,11 +1689,11 @@ private Q_SLOTS:
         QCOMPARE(d->sourceHeaderState(), Qt::Unchecked);
         QCOMPARE(d->destinationHeaderState(), Qt::Unchecked);
         for(const auto& x : d->decisions()) QCOMPARE(int(x.result), int(R::Skip));
-        pressList(d.get(), Qt::Key_Space);                                          // a bare Space presses the focused button: Cancelar
+        pressList(d.get(), Qt::Key_Space);                                          // a bare Space presses the focused button: Cancel
         QCOMPARE(d->outcome(), O::Cancel);
         for(const auto& x : d->decisions()) QCOMPARE(int(x.result), int(R::Skip));
         auto e = listDialog(vmFixture());
-        pressList(e.get(), Qt::Key_Return);                                         // a bare Enter: Cancelar too (never Continuar, never a box)
+        pressList(e.get(), Qt::Key_Return);                                         // a bare Enter: Cancel too (never Continuar, never a box)
         QCOMPARE(e->outcome(), O::Cancel);
         auto f = listDialog(vmFixture());
         QCOMPARE(f->continueButton()->isDefault(), false);                          // no default button: Enter is never routed to Continuar
@@ -2196,7 +2196,7 @@ private Q_SLOTS:
     }
 
     void closingTheWindowOrCancelOverwritesNothing() {
-        for(const int how : {0, 1, 2}) {   // 0: close/Esc on the choice page, 1: Cancelar on the list, 2: the list never returns decisions
+        for(const int how : {0, 1, 2}) {   // 0: close/Esc on the choice page, 1: Cancel on the list, 2: the list never returns decisions
             EngineRun run;
             ExplorerConflictDialog::Script script;
             script.choicePage = [&](ExplorerConflictDialog::Kind) { return how == 0 ? R::Cancel : R::DecideEach; };

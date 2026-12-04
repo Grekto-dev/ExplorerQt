@@ -5,7 +5,7 @@
 //   * w26-widths made the width of the navigation pane and the columns of each folder persistent (folder-views.json v2);
 //   * w26-dnd    drags and drops onto folders of the list and of the navigation pane (card, label, highlight, spring-load, auto-scroll);
 //   * w26-perf   only tools and documents.
-// Here they work together. main() plants a profile of the FORMER name (settings, per-folder modes and columns, Início store with mode 0600, the
+// Here they work together. main() plants a profile of the FORMER name (settings, per-folder modes and columns, Home store with mode 0600, the
 // Windows-icon cache) in a private HOME BEFORE the application starts, so the migration of the new name really runs; then: the stores read the
 // new folder, the window opens with the restored pane width and columns, a drop finds its target on them, the debounces of the widths and the
 // timers of the drag do not fight, and a live theme change repaints the drag pieces and the About.
@@ -216,7 +216,7 @@ private Q_SLOTS:
                  QFileInfo(profile() + u"/folder-views.json"_s).absoluteFilePath());
         QVERIFY2(profile().startsWith(configRoot() + u"/explorerqt/"_s), qPrintable(profile()));
         QVERIFY(!profile().contains(u"win11"_s));
-        // the Início store reads the migrated home.conf (Favourites + privacy switch come back)
+        // the Home store reads the migrated home.conf (Favourites + privacy switch come back)
         auto* home = ExplorerHomeStore::instance();
         QVERIFY(home->favorites().contains(u"file:///w27/favourite"_s));
         QVERIFY(!home->showRecent());

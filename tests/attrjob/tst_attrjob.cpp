@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// M8 (review w12): the recursive "Somente leitura" of Propriedades runs on a worker thread, with a progress box, cancellation and a report,
+// M8 (review w12): the recursive "Somente leitura" of Properties runs on a worker thread, with a progress box, cancellation and a report,
 // never follows a symlink, never crosses a mount point, and may outlive the window that started it. docs/fidelity/properties-attributes-job.md.
 //  * the core walk (explorerattrjob): links, loops, mount points (a real second filesystem: the test re-executes itself in a private mount
 //    namespace and bind-mounts /dev/shm into the tree), depth limit, failures with their reason, cancellation;
 //  * the real window: a 20 000 file folder does not stop the event loop (QTimer heartbeat), the box shows the count, "Cancelar" stops fast and
-//    declares the partial state, the report lists failures, closing Propriedades mid-run is safe;
+//    declares the partial state, the report lists failures, closing Properties mid-run is safe;
 //  * legibility MEASURED ON PIXELS (WCAG >= 4.5:1) with the application's REAL style sheet on the owner in both themes, and the text-fit audit.
 #include "application.h"
 #include "explorerattrdialog.h"
@@ -182,7 +182,7 @@ class AttrJobTest : public QObject {
         if(shotDir_.isEmpty()) return;
         pm.save(QStringLiteral("%1/%2-dpr%3.png").arg(shotDir_, name).arg(QGuiApplication::primaryScreen()->devicePixelRatio()));
     }
-    // Properties on `dir`, "Somente leitura" ticked, the framed question answered "esta pasta, subpastas e arquivos"; clicks Aplicar.
+    // Properties on `dir`, "Somente leitura" ticked, the framed question answered "esta pasta, subpastas e arquivos"; clicks Apply.
     QDialog* applyRecursive(const QString& dir) {
         prompts().recursiveChoice = [](QWidget*, bool) { return 2; };
         auto* d = openProps({dir});
@@ -412,7 +412,7 @@ private Q_SLOTS:
         save(box->grab(), QStringLiteral("report-ok"));
         QTest::mouseClick(in<QPushButton>(box, "attrReportOk"), Qt::LeftButton);
         QTRY_VERIFY(findBox() == nullptr);
-        QVERIFY(guard);                                           // Aplicar keeps the window
+        QVERIFY(guard);                                           // Apply keeps the window
         QVERIFY(readOnlyNow(tree) && readOnlyNow(tree + QStringLiteral("/d7/f7")) && readOnlyNow(tree + QStringLiteral("/d99/f19999")));
         QVERIFY(guard->findChild<QCheckBox*>(QStringLiteral("propsReadOnly"))->checkState() == Qt::Checked);
         delete d;
@@ -525,7 +525,7 @@ private Q_SLOTS:
         save(box->grab(), QStringLiteral("report-failures"));
         QTest::mouseClick(in<QPushButton>(box, "attrReportOk"), Qt::LeftButton);
         QTRY_VERIFY(findBox() == nullptr);
-        QVERIFY(guard);   // a failed run keeps Propriedades open and the pending change pending
+        QVERIFY(guard);   // a failed run keeps Properties open and the pending change pending
         delete d;
     }
     void closingPropriedadesInTheMiddleIsSafeAndTheReportStillAppears() {

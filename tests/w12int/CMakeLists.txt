@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Integration of wave 12 (docs/fidelity/integration.md, "Onda 12"): the boxes of L2 (delete / empty the Lixeira), L3 (rename / create) and L4
+# Integration of wave 12 (docs/fidelity/integration.md, "Onda 12"): the boxes of L2 (delete / empty the Recycle Bin), L3 (rename / create) and L4
 # (navigation / network errors) are ExplorerMessageBox (engine L1) and must NOT get a second frame from the generic-dialog filter of L5
 # (ExplorerDialogSkin), nor a frame from L8's own ExplorerFramedDialog; contrast >= 4.5:1 measured on pixels with the REAL style sheet of the
 # app (light and dark) in the new boxes, with the filters of L1 + L5 + L7 installed as in the application.

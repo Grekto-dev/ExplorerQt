@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Integration of wave 22 (live theme preference, Início > Filtro) with wave 23 (gear of the "···" menu = the user's SVG, new start of the address
+// Integration of wave 22 (live theme preference, Home > Filter) with wave 23 (gear of the "···" menu = the user's SVG, new start of the address
 // bar): everything the theme dropdown has to repaint, checked on REAL windows. The reference of a live switch is ALWAYS a window opened fresh in
 // the target scheme: the live window must be pixel-equal to it (so a colour cached at construction, a stale QSvgRenderer, a pixmap cache keyed
 // without the scheme show up as a diff). docs/fidelity/integration-w24.md.
@@ -150,7 +150,7 @@ private Q_SLOTS:
     void cleanupTestCase() { ExplorerTheme::apply(ThemePreference::System); }
     void init() { st().setThemePreference(ThemePreference::System); ExplorerTheme::apply(ThemePreference::System); QApplication::setPalette(QPalette()); QTest::qWait(30); }
 
-    // (i) the real dropdown of Preferências flips an OPEN window's "···" gear light <-> dark <-> system without a restart
+    // (i) the real dropdown of Preferences flips an OPEN window's "···" gear light <-> dark <-> system without a restart
     void theDropdownRepaintsTheGearOfTheOpenMenu() {
         auto w = openAt(folder_.path());
         QVERIFY(!ExplorerAnimation::darkMode());
@@ -175,7 +175,7 @@ private Q_SLOTS:
         prefs->close();
     }
 
-    // (ii) the new start of the address bar on Início: a live switch gives the pixels of a window opened in the target scheme (rest, both hovers, flyout)
+    // (ii) the new start of the address bar on Home: a live switch gives the pixels of a window opened in the target scheme (rest, both hovers, flyout)
     void theAddressStartOnInicioFollowsTheLiveScheme_data() {
         QTest::addColumn<bool>("toDark");
         QTest::newRow("light-to-dark") << true;
@@ -280,7 +280,7 @@ private Q_SLOTS:
         QVERIFY2(maxDiff(a, b, &mean) <= 4, qPrintable(u"folder bar %1: live differs from a fresh one (max %2, mean %3)"_s.arg(dir).arg(maxDiff(a, b)).arg(mean)));
     }
 
-    // (iii) Início with the active Filtro: a live switch keeps the filter (state, button label, page) and repaints the button like a fresh window; the
+    // (iii) Home with the active Filter: a live switch keeps the filter (state, button label, page) and repaints the button like a fresh window; the
     // address bar start is not touched by the filter
     void theFilterAndTheAddressStartCoexistThroughALiveSwitch() {
         setScheme(ThemePreference::Light);
@@ -315,7 +315,7 @@ private Q_SLOTS:
             QTest::qWait(80);
             double mean = 0;
             QVERIFY2(maxDiff(live, rgb(freshButton->grab()), &mean) <= 4, qPrintable(u"Filtro button, %1: live differs from a fresh one (mean %2)"_s.arg(dark ? u"dark"_s : u"light"_s).arg(mean)));
-            // the folder strips the button and the bar back to the plain crumbs, and Início brings the lead start back with the filter reset
+            // the folder strips the button and the bar back to the plain crumbs, and Home brings the lead start back with the filter reset
             w->chdir(Fm::FilePath::fromLocalPath(folder_.path().toUtf8().constData()));
             QTest::qWait(400);
             QVERIFY(!button->isVisible());

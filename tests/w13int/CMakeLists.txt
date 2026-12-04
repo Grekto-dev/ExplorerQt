@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Integration of wave 13 (docs/fidelity/integration-w13.md): w13-del (delete / Lixeira boxes) and w13-ren (rename / chooser / net-error boxes) both
+# Integration of wave 13 (docs/fidelity/integration-w13.md): w13-del (delete / Recycle Bin boxes) and w13-ren (rename / chooser / net-error boxes) both
 # sanitise file names. They now share ONE explorersafetext.{h,cpp}: the names both sides call give the same answer, nothing else defines the
 # rule, and the rename box fed a link-over-folder case shows the sanitised name of the unified function (A1 + M4).
 add_executable(tst_w13int tst_w13int.cpp)

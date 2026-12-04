@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// The Lixeira row of the navigation pane shows the EMPTY or the FULL bin and follows trash:/// live (docs/fidelity/trash-live.md): a file sent to the
+// The Recycle Bin row of the navigation pane shows the EMPTY or the FULL bin and follows trash:/// live (docs/fidelity/trash-live.md): a file sent to the
 // bin, restored, or the bin emptied by ANOTHER program (here: the test writes the freedesktop trash folders directly) flips the glyph in <= 2 s.
 // The bin is a private one: tests/nav/run-trashlive.sh makes HOME/XDG_DATA_HOME BEFORE the private D-Bus session starts, so gvfsd-trash serves
 // <XDG_DATA_HOME>/Trash. The test refuses to run anywhere else (the real bin is never touched).
@@ -203,8 +203,8 @@ private Q_SLOTS:
     void fluentBinFollowsItsContents_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
     void fluentBinFollowsItsContents() { QFETCH(bool, dark); QVERIFY(!ExplorerIcons::windowsSetActive()); walk(u"fluent"_s, dark); }
 
-    // Wave 34: the command bar on the Lixeira page follows the bin (the navigation pane's monitor, one per window): Esvaziar Lixeira + Restaurar todos os itens
-    // only while the bin holds something, Restaurar os itens selecionados only with a selection, Novo and Copiar dimmed.
+    // Wave 34: the command bar on the Recycle Bin page follows the bin (the navigation pane's monitor, one per window): Esvaziar Recycle Bin + Restaurar todos os itens
+    // only while the bin holds something, Restaurar os itens selecionados only with a selection, New and Copy dimmed.
     void commandBarOfTheLixeiraFollowsTheBin() {
         emptyPrivateBin();
         auto w = open(false);

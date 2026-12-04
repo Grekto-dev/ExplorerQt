@@ -125,7 +125,7 @@ private Q_SLOTS:
         QCOMPARE(page.statusText(), u"1 item"_s);
         page.setTypeFilter(HomeTypeFilter::Videos);
         QCOMPARE(page.rowUris(), QStringList({u"file:///fx/video.mp4"_s}));   // the mp3 stays out
-        // Favoritos follow the same filter and keep it when the pill changes
+        // Favorites follow the same filter and keep it when the pill changes
         page.setPill(ExplorerHomePage::Pill::Favorites);
         QCOMPARE(page.typeFilter(), HomeTypeFilter::Videos);
         QCOMPARE(page.rowCount(), 0);
@@ -316,7 +316,7 @@ private Q_SLOTS:
         QCOMPARE(chosen.size(), 2);
     }
 
-    // The real window: the button is there on Início only, between Visualizar and the divider; the popup filters the real page; coming back resets
+    // The real window: the button is there on Home only, between View and the divider; the popup filters the real page; coming back resets
     void theCommandBarOfTheWindow() {
         setScheme(true);
         MainWindow window(Fm::FilePath::fromUri("home:///"));
@@ -329,7 +329,7 @@ private Q_SLOTS:
         QVERIFY(button->isVisible());
         QCOMPARE(button->type(), HomeTypeFilter::All);
         auto* view = window.findChild<QToolButton*>(u"explorerView"_s);
-        QVERIFY(view && view->geometry().right() < button->mapTo(button->parentWidget(), QPoint(0, 0)).x() + 6);   // right after Visualizar
+        QVERIFY(view && view->geometry().right() < button->mapTo(button->parentWidget(), QPoint(0, 0)).x() + 6);   // right after View
         QCOMPARE(button->parentWidget(), view->parentWidget());
         QVERIFY(button->geometry().left() > view->geometry().right());
         save(window.grab().toImage(), u"window-%1-home"_s.arg(u"dark"_s));
@@ -357,7 +357,7 @@ private Q_SLOTS:
         window.currentPage()->chdir(Fm::FilePath::fromLocalPath(dir.path().toUtf8().constData()));
         QTest::qWait(400);
         QVERIFY(!button->isVisible());
-        // back to Início: no filter, "Filtro"
+        // back to Home: no filter, "Filtro"
         window.currentPage()->chdir(Fm::FilePath::fromUri("home:///"));
         QTest::qWait(400);
         QVERIFY(button->isVisible());

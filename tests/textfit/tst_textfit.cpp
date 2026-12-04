@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Item 9 (phase 8): no text may be cut in any dialog the app can reach. Every text-bearing widget of Propriedades (file, folder,
-// several items, Segurança/Detalhes, Permissões, Abrir com), Opções de Pasta, Sobre and the standard prompts is measured against
+// Item 9 (phase 8): no text may be cut in any dialog the app can reach. Every text-bearing widget of Properties (file, folder,
+// several items, Security/Details, Permissions, Open with), Folder Options, About and the standard prompts is measured against
 // the geometry it really has (tests/textfit/textfit.h) for 7 locales x light/dark; the process-wide DPR (QT_SCALE_FACTOR) and
 // font scale (TEXTFIT_FONT_SCALE) come from CTest, so the same binary runs the DPR 1/1.5/2 x font 100/120/150 % matrix.
 #include "application.h"
@@ -462,7 +462,7 @@ private Q_SLOTS:
         QVERIFY2(screen.width() >= 1366 && screen.height() >= 700, qPrintable(QStringLiteral("a tela virtual da varredura é %1x%2").arg(screen.width()).arg(screen.height())));
     }
 
-    // ---- Diálogo de copiar/mover (Menos/Mais detalhes, nomes longos, muitos itens, conflito e erro), claro e escuro
+    // ---- Copy/move dialog (Fewer/More details, long names, many items, conflict and error), light and dark
     void transferDialog_data() { data(); }
     void transferDialog() {
         QFETCH(int, condition);
@@ -559,7 +559,7 @@ private Q_SLOTS:
         verify(problems, count);
     }
 
-    // ---- Propriedades
+    // ---- Properties
     void propertiesFile_data() { data(); }
     void propertiesFile() {
         QFETCH(int, condition);
@@ -576,7 +576,7 @@ private Q_SLOTS:
         }
         verify(problems, count);
     }
-    // The "Local" value of Propriedades is middle-elided to its column. Qt lays the two halves of a middle elision out apart, so for ~1 name in
+    // The "Local" value of Properties is middle-elided to its column. Qt lays the two halves of a middle elision out apart, so for ~1 name in
     // 10000 (and a fractional DPR) the joined text came out up to 5 px wider than asked, and the sweep above failed depending on the RANDOM name
     // of its temporary directory (a flake that vanished on rerun). This one is deterministic: a seeded sweep of temp-dir-like names (random
     // scratch + random leaf, the shape that exposed it) x widths, through the real label of the real dialog; every shown text must fit by the
@@ -643,7 +643,7 @@ private Q_SLOTS:
         const QStringList problems = audit(d, QStringLiteral("Propriedades(vários)"), &count);
         verify(problems, count);
     }
-    // Wave 5 / item A: the "Executar" group of Segurança (file, folder = disabled, several items = tri-state): the audit above measures the
+    // Wave 5 / item A: the "Executar" group of Security (file, folder = disabled, several items = tri-state): the audit above measures the
     // texts; this one also proves the wrapped check box has the room of ALL its lines and lies inside the page, in every condition.
     void propertiesExecuteGroup_data() { data(); }
     void propertiesExecuteGroup() {
@@ -703,7 +703,7 @@ private Q_SLOTS:
         d->show();
         QStringList problems;
         int count = 0;
-        // Permissões (Editar…) lives on the Segurança tab
+        // Permissions (Editar…) lives on the Security tab
         auto* strip = d->findChild<QWidget*>(QStringLiteral("propsTabs"));
         auto* provider = dynamic_cast<TextFitProvider*>(strip);
         QVERIFY(provider);
@@ -711,7 +711,7 @@ private Q_SLOTS:
         auto* edit = d->findChild<QPushButton*>(QStringLiteral("propsEditPermissions"));
         QVERIFY(edit && edit->isEnabled());
         withModal([&](QWidget* m) { problems += audit(m, QStringLiteral("Permissões"), &count); }, [&] { edit->click(); });
-        // Abrir com → Alterar… (General tab)
+        // Open with → Alterar… (General tab)
         QTest::mouseClick(strip, Qt::LeftButton, {}, provider->textFitCells().at(0).rect.center().toPoint());
         auto* change = d->findChild<QPushButton*>(QStringLiteral("propsChange"));
         QVERIFY(change);
@@ -721,7 +721,7 @@ private Q_SLOTS:
         verify(problems, count);
     }
 
-    // ---- Opções de Pasta
+    // ---- Folder Options
     void folderOptions_data() { data(); }
     void folderOptions() {
         QFETCH(int, condition);
@@ -737,7 +737,7 @@ private Q_SLOTS:
         verify(problems, count);
     }
 
-    // ---- Personalizar menu de contexto (janela dedicada + confirmação de importação)
+    // ---- Customize context menu (dedicated window + import confirmation)
     void menuEditor_data() { data(); }
     void menuEditor() {
         QFETCH(int, condition);
@@ -799,7 +799,7 @@ private Q_SLOTS:
     }
 
 
-    // ---- diálogos herdados que o app ainda alcança: Preferências (menu ⌄), Conectar ao servidor, atalhos ocultos
+    // ---- inherited dialogs the app still reaches: Preferences (⌄ menu), Connect to server, hidden shortcuts
     void upstreamDialogs_data() { data(); }
     void upstreamDialogs() {
         QFETCH(int, condition);
@@ -830,7 +830,7 @@ private Q_SLOTS:
         verify(problems, count);
     }
 
-    // ---- avisos padrão (confirmar, escolha recursiva, erro) do Propriedades
+    // ---- standard notices (confirm, recursive choice, error) of Properties
     void standardPrompts_data() { data(); }
     void standardPrompts() {
         QFETCH(int, condition);
@@ -858,7 +858,7 @@ int main(int argc, char** argv) {
         qputenv(k, d.toUtf8());
     }
     QFile::setPermissions(isolated.filePath(QStringLiteral("runtime")), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
-    // A text/plain handler so Propriedades → Abrir com → Alterar… has something to list (GIO reads mimeinfo.cache).
+    // A text/plain handler so Properties → Open with → Alterar… has something to list (GIO reads mimeinfo.cache).
     const QString apps = isolated.filePath(QStringLiteral("data/applications"));
     QDir().mkpath(apps);
     touch(apps + QStringLiteral("/textfit-fake.desktop"),

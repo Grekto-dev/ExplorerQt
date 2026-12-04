@@ -418,7 +418,7 @@ private Q_SLOTS:
         if(m) for(QAction* a : m->actions()) t << (a->isSeparator() ? QStringLiteral("-") : a->text().remove(QLatin1Char('&')));
         return t;
     }
-    void knownFolderMenuUnpinsOnThePage() {   // frame 20 minus what this app cannot do (Defender, Conceder acesso, versões anteriores, Iniciar, Enviar para, Terminal)
+    void knownFolderMenuUnpinsOnThePage() {   // frame 20 minus what this app cannot do (Defender, Give access to, previous versions, Start, Send to, Terminal)
         const QString key = ExplorerHomePage::tileKey(page->tileUris().at(1));
         const QStringList t = menuTexts(key);
         QCOMPARE(t.first(), QStringLiteral("Abrir"));
@@ -447,7 +447,7 @@ private Q_SLOTS:
         QStringList t;
         for(QAction* a : m->actions()) t << (a->isSeparator() ? QStringLiteral("-") : a->text().remove(QLatin1Char('&')));
         QCOMPARE(t, (QStringList{QStringLiteral("Exibir"), QStringLiteral("Classificar por"), QStringLiteral("Agrupar por"), QStringLiteral("Atualizar"), QStringLiteral("-"), QStringLiteral("Colar")}));
-        QVERIFY(!m->actions().at(1)->isEnabled() && !m->actions().at(2)->isEnabled());   // Classificar por / Agrupar por are grey on Início
+        QVERIFY(!m->actions().at(1)->isEnabled() && !m->actions().at(2)->isEnabled());   // Sort by / Group by are grey on Home
         QVERIFY(!m->actions().last()->isEnabled());
         const int before = source->refreshCalls;
         for(QAction* a : m->actions()) if(a->objectName() == QLatin1String("explorerHomeRefresh")) a->trigger();
@@ -1234,7 +1234,7 @@ private Q_SLOTS:
         QCOMPARE(tabBarOf(w)->count(), 2);
     }
 
-    // w20 (H6): the choice "Abrir novas abas em: Esta pasta" (Behavior/NewTabOpensHome); Início stays the default and Alt+Home always opens Início
+    // w20 (H6): the choice "Abrir novas abas em: Esta pasta" (Behavior/NewTabOpensHome); Home stays the default and Alt+Home always opens Home
     void newTabOpensTheCurrentFolderWhenChosen() {
         auto& settings = static_cast<Application*>(qApp)->settings();
         QVERIFY(settings.newTabOpensHome());                    // the default is the measured Windows behaviour
@@ -1249,7 +1249,7 @@ private Q_SLOTS:
         QVERIFY(!w.currentPage()->isHomePage());
         QCOMPARE(w.currentPage()->path(), first->path());
         QCOMPARE(tabBarOf(w)->count(), 2);
-        w.findChild<QAction*>(QStringLiteral("actionHome"))->trigger();   // Alt+Home: Início, whatever the choice
+        w.findChild<QAction*>(QStringLiteral("actionHome"))->trigger();   // Alt+Home: Home, whatever the choice
         QTRY_VERIFY(w.currentPage()->isHomePage());
         settings.setNewTabOpensHome(true);
     }

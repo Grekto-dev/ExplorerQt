@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // The FIRST ITEM of the address bar (icon + its chevron + the start of the first crumb's text) must sit at the same x in every kind of folder:
-// the virtual places (Lixeira, Rede, Início, Este Computador) and the folders of the file system (home, a sub-folder, /mnt, the root, a remote
+// the virtual places (Recycle Bin, Network, Home, This PC) and the folders of the file system (home, a sub-folder, /mnt, the root, a remote
 // host, a long collapsed path, a few and many crumbs). Windows (VM, address-bar-by-folder.md, address-bar-start.md): the geometry is the SAME in every
 // folder, only the glyph changes: `FirstCrumbStackPanel` = icon 16x16 at +13, chevron plate 26x24 at +38 (ink 5x8 at +51), label at +64.
 // docs/fidelity/address-first-crumb.md. FIRSTCRUMB_TABLE=<file> appends one row per measurement (the table of the doc).

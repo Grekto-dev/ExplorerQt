@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Wave 22 (user): "a mudança do modo de visualização seja persistente". The mode picked in Visualizar (every Explorer id) and the sort chosen in a
+// Wave 22 (user): "a mudança do modo de visualização seja persistente". The mode picked in View (every Explorer id) and the sort chosen in a
 // folder survive closing the window / the app, per folder, with the last choice as the default of folders that have none; the store file is
 // written at once and atomically. Real offscreen windows, the production path (explorerApplyViewMode = the menu's), the store re-read from disk
 // between "sessions". W22_MUTATE_NOWRITE=1 switches the file writing off (the RED mutation).
@@ -84,7 +84,7 @@ private Q_SLOTS:
         QVERIFY2(checked, "the Visualizar row of the remembered mode is not checked");
     }
 
-    // folder A in Grandes and B in Detalhes come back so, and a third folder's choice does not leak into them
+    // folder A in Grandes and B in Details come back so, and a third folder's choice does not leak into them
     void eachFolderKeepsItsOwnMode() {
         auto w = open(dir(0));
         QVERIFY(explorerApplyViewMode(w->currentPage(), "l"));
@@ -161,14 +161,14 @@ private Q_SLOTS:
         QVERIFY(!ExplorerFolderViews::instance()->lookup(QString::fromUtf8(fp(dir(2)).toString().get())).has_value());
     }
 
-    // Este Computador keeps its own mode too
+    // This PC keeps its own mode too
     void esteComputadorKeepsItsMode() {
         auto w = open(dir(0));
         w->currentPage()->chdir(Fm::FilePath::fromUri("computer:///"));
         QTest::qWait(300);
         QVERIFY(explorerApplyViewMode(w->currentPage(), "details"));
         restart(w);
-        TabPage::forgetSessionStateForTesting();   // the session-wide Este Computador mode is gone with the process
+        TabPage::forgetSessionStateForTesting();   // the session-wide This PC mode is gone with the process
         w = open(dir(0));
         w->currentPage()->chdir(Fm::FilePath::fromUri("computer:///"));
         QTest::qWait(300);

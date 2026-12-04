@@ -201,7 +201,7 @@ class ContentTest : public QObject {
     }
 
 private Q_SLOTS:
-    // Wave 22: the choice made in Visualizar persists (per folder + as the default of the others): every test starts without any of it.
+    // Wave 22: the choice made in View persists (per folder + as the default of the others): every test starts without any of it.
     void init() {
         ExplorerFolderViews::instance()->clear();
         auto& st = static_cast<Application*>(qApp)->settings();
@@ -501,7 +501,7 @@ private Q_SLOTS:
         QCOMPARE(hex(img2.pixelColor(x, t3 + 12)), QStringLiteral("#ffffff"));
     }
 
-    // Wave 6, item 2: Detalhes keeps Nome | Data de modificação | Tipo | Tamanho (Windows order) with the measured widths 258/144/120/80 after
+    // Wave 6, item 2: Details keeps Name | Date modified | Type | Size (Windows order) with the measured widths 258/144/120/80 after
     // navigating in the SAME tab (chdir, back, forward, up), in a new tab and in a new window, and no header title is cut. The model reset of
     // the navigation made QHeaderView forget the moved section, so the widths (stored per visual column) landed on the wrong columns and
     // "Data de modificação" got 80 px ("Tama..." / truncated date). Light/dark; the CTest matrix runs it at DPR 1 / 1.5 / 2.
@@ -844,7 +844,7 @@ private Q_SLOTS:
     }
 
     // Review fix: the black "current" border follows the CURRENT ROW and the view focus, not the column-0 cell's HasFocus
-    // (QTreeView only sets HasFocus on the cell of currentIndex(): clicking Data/Tipo/Tamanho turned the border blue).
+    // (QTreeView only sets HasFocus on the cell of currentIndex(): clicking Data/Type/Size turned the border blue).
     void currentRowBorderStaysBlackWhenTheCurrentCellIsInAnotherColumn() {
         auto w = open(fixture_.path());
         QTRY_COMPARE(w.view->model()->rowCount(), 7);
@@ -1432,7 +1432,7 @@ private Q_SLOTS:
 
         const auto above = Fm::FilePath::fromLocalPath(QFileInfo(removed.path()).absolutePath().toUtf8().constData());
         QVERIFY(removed.remove()); // Let libfm's directory monitor drive the real fallback.
-        // Depuração 4: the tab goes to the nearest ancestor that exists (here the folder that held the fixture), like the Windows 11 Explorer; home is
+        // Debugging 4: the tab goes to the nearest ancestor that exists (here the folder that held the fixture), like the Windows 11 Explorer; home is
         // only the last resort (docs/fidelity/folder-removed.md), and "CloseOnUnmount" (set false above) is about unmounting, not about this.
         QTRY_VERIFY(removedTab && removedTab->path() == above);
         QCOMPARE(w.window->currentPage(), active);
@@ -1509,7 +1509,7 @@ private Q_SLOTS:
         const auto next = Fm::FilePath::fromLocalPath(target.path().toUtf8().constData());
         w.window->chdir(next);
         QTRY_VERIFY(tab->path() == next);
-        // Wave 22: the last choice (XL) is the default of a folder without one; the size slot of Preferências no longer decides
+        // Wave 22: the last choice (XL) is the default of a folder without one; the size slot of Preferences no longer decides
         QCOMPARE(tab->viewMode(), Mode::ThumbnailMode);
         QCOMPARE(w.view->childView()->iconSize(), QSize(256, 256));
         withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 0); });
@@ -1790,7 +1790,7 @@ private Q_SLOTS:
     }
 
     // Review 2 (1): the A09 switch must be EQUIVALENT to MainWindow::on_action*_triggered (page->setViewMode + the setTabIcon
-    // layout step): after details -> icons -> details the recreated tree is Nome|Data|Tipo|Tamanho without zebra, the checkable
+    // layout step): after details -> icons -> details the recreated tree is Name|Data|Type|Size without zebra, the checkable
     // view actions follow, and the production action path yields the same layout.
     void roundTripThroughIconsKeepsTheDetailsLayoutAndMenu() {
         auto w = open(fixture_.path());

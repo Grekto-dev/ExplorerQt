@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Painel de detalhes (Alt+Shift+P) e botão "Detalhes" (itens 10 e 12 da fase 8): conteúdo por tipo/seleção, geometria do botão,
-// atalho, estado, largura, persistência, tema, DPR e texto sem corte. As medidas vêm de .state/p8/details-ref (VM, px físicos).
+// Details pane (Alt+Shift+P) and the "Details" button (items 10 and 12 of phase 8): content by type/selection, button geometry,
+// shortcut, state, width, persistence, theme, DPR and text without clipping. The measurements come from .state/p8/details-ref (VM, physical px).
 #include "application.h"
 #include "exploreranimation.h"
 #include "explorerdetailspane.h"
@@ -55,7 +55,7 @@ qreal envDpr() { return qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("
 
 // Occupies every thread of a pool until released: what is queued behind it cannot start (how the tests make "a job still pending" deterministic).
 namespace {
-// The Tipo row may end with the name of the machine's own default application of the type (w49: "Arquivo XYZ (Text Editor)"): these tests are about the label.
+// The Type row may end with the name of the machine's own default application of the type (w49: "Arquivo XYZ (Text Editor)"): these tests are about the label.
 QString withoutApplication(QString type) { return type.remove(QRegularExpression(QStringLiteral(" \\([^()]*\\)$"))); }
 }
 
@@ -243,7 +243,7 @@ private Q_SLOTS:
         QVERIFY(c.kind == Content::Kind::Location && !c.icon.isNull() && !c.info.isEmpty());
     }
 
-    // w33: the pane of an open Lixeira shows the empty bin with nothing in it and the full bin with something
+    // w33: the pane of an open Recycle Bin shows the empty bin with nothing in it and the full bin with something
     void theLixeiraLocationShowsTheEmptyOrTheFullBin() {
         const QLocale pt(QLocale::Portuguese, QLocale::Brazil);
         const auto pixels = [&](int n) { return describe({}, Fm::FilePath::fromUri("trash:///"), n, pt).icon.pixmap(32, 32).toImage(); };
@@ -753,7 +753,7 @@ private Q_SLOTS:
         page.resize(900, 400);
         const QLocale pt(QLocale::Portuguese, QLocale::Brazil);
         const auto describeId = [&](const QString& id) { page.clearSelection(); page.setCurrentId(id, true); return describeComputerPage(page, pt); };
-        // Windows (C:): Tipo / Espaço usado / Espaço livre / Tamanho total / Sistema de arquivos (BitLocker has no Linux counterpart)
+        // Windows (C:): Type / Used space / Free space / Total size / File system (BitLocker has no Linux counterpart)
         Content c = describeId(QStringLiteral("c"));
         QVERIFY(c.kind == Content::Kind::Drive);
         QCOMPARE(c.title, QStringLiteral("Windows (C:)"));
@@ -764,7 +764,7 @@ private Q_SLOTS:
         QCOMPARE(value(c, QStringLiteral("Tamanho total")), QStringLiteral("62,8 GB"));
         QCOMPARE(value(c, QStringLiteral("Sistema de arquivos")), QStringLiteral("NTFS"));
         QVERIFY(c.properties && !c.share);
-        // the CD: no "Espaço usado" (VM: Unidade de CD, Espaço livre 0 bytes, Tamanho total 836 MB, CDFS)
+        // the CD: no "Espaço usado" (VM: Unidade de CD, Free space 0 bytes, Size total 836 MB, CDFS)
         c = describeId(QStringLiteral("d"));
         QCOMPARE(rowLabels(c), (QStringList{QStringLiteral("Tipo"), QStringLiteral("Espaço livre"), QStringLiteral("Tamanho total"), QStringLiteral("Sistema de arquivos")}));
         QCOMPARE(value(c, QStringLiteral("Espaço livre")), QStringLiteral("0 bytes"));

@@ -173,7 +173,7 @@ class P8IntTest : public QObject {
         QVERIFY2(tree, qPrintable(what));
         const QModelIndex start = findRow(tree, QStringLiteral("Início")), dl = findRow(tree, QStringLiteral("Downloads"));
         QVERIFY2(start.isValid() && dl.isValid(), qPrintable(what));
-        // 13 px above Início since wave 47 (the owner's request, .state/p8/w47/inicio-{hoje,quero}.png; it was REPORT §5's 6)
+        // 13 px above Home since wave 47 (the owner's request, .state/p8/w47/inicio-{hoje,quero}.png; it was REPORT §5's 6)
         QVERIFY2(tree->visualRect(start).top() == 0 && tree->visualRect(start).height() == kExplorerNavItemHeight + 13, qPrintable(what + QStringLiteral(": Início rect")));
         QVERIFY2(tree->visualRect(dl).top() - tree->visualRect(start).top() == kExplorerNavItemHeight + 13, qPrintable(what + QStringLiteral(": row pitch")));
     }
@@ -205,7 +205,7 @@ private Q_SLOTS:
         QTest::qWait(30);
     }
 
-    // (a) details (6/4/12 button) x sidebar (13 px above Início) x Este Computador page
+    // (a) details (6/4/12 button) x sidebar (13 px above Home) x This PC page
     void detailsButtonAndSidebarMarginHoldOnFolderAndComputerPages_data() {
         QTest::addColumn<bool>("dark");
         QTest::newRow("claro") << false;
@@ -240,7 +240,7 @@ private Q_SLOTS:
         checkButtonGeometry(w.get(), QStringLiteral("pasta + painel"));
     }
 
-    // (b) classic menu with the new width: computer page (tile + background) and sidebar (pinned folder, Este Computador, drive)
+    // (b) classic menu with the new width: computer page (tile + background) and sidebar (pinned folder, This PC, drive)
     void classicMenuWidthIsTheSameFormulaOnComputerPageAndSidebar() {
         static_cast<Application*>(qApp)->settings().setClassicContextMenu(true);
         auto w = openComputer();
@@ -297,7 +297,7 @@ private Q_SLOTS:
         menuAction(m, QStringLiteral("Abrir em nova guia"))->trigger();
         m->close();
         QTRY_COMPARE(w->findChildren<TabPage*>().size(), before + 1);
-        QTRY_VERIFY(w->currentPage()->isComputerPage());   // the new tab is another Este Computador page, not an empty libfm view
+        QTRY_VERIFY(w->currentPage()->isComputerPage());   // the new tab is another This PC page, not an empty libfm view
         QVERIFY(w->currentPage()->computerPage()->isVisible());
     }
 
@@ -338,7 +338,7 @@ private Q_SLOTS:
         QTRY_COMPARE(search->placeholderText(), QStringLiteral("Pesquisar em Este Computador"));
     }
 
-    // (d) details pane x Este Computador page: a selected drive tile shows the drive rows
+    // (d) details pane x This PC page: a selected drive tile shows the drive rows
     void detailsPaneDescribesTheSelectedDriveOfTheComputerPage() {
         auto w = openComputer();
         TabPage* tab = w->currentPage();

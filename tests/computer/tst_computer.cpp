@@ -527,7 +527,7 @@ private Q_SLOTS:
         page->setActive(true);
         QCOMPARE(source->activeCalls, (QList<bool>{false, true}));
     }
-    // review B/(vi): a mounted entry whose capacity is unknown (total 0 / free -1) shows NO "0 bytes" in the Detalhes mode
+    // review B/(vi): a mounted entry whose capacity is unknown (total 0 / free -1) shows NO "0 bytes" in the Details mode
     void detailsModeShowsSizesOnlyForARealCapacity() {
         ExplorerDriveEntry empty = make(QStringLiteral("e0"), QStringLiteral("Vazio"), ExplorerDriveEntry::Fixed, 0, 0);
         empty.total = 0; empty.free = 0;
@@ -696,7 +696,7 @@ private Q_SLOTS:
         QCOMPARE(page->visibleIds().first(), QStringLiteral("a"));
     }
 
-    // W7R-09: one access key per row in the menus of Este Computador (drive, unmounted/network drive, empty area), in pt-BR and in English.
+    // W7R-09: one access key per row in the menus of This PC (drive, unmounted/network drive, empty area), in pt-BR and in English.
     // "Abrir em nova jan&ela" and "&Ejetar", "&Abrir" and "Fixar no &Acesso rápido", "&Desafixar" and "&Desconectar-se" shared a letter.
     static void keyClashes(QMenu* m, const QString& where, QStringList& report, int& menus) {
         ++menus;
@@ -770,18 +770,18 @@ private Q_SLOTS:
                                                 QStringLiteral("Atualizar"), QStringLiteral("-"), QStringLiteral("Colar"), QStringLiteral("-"),
                                                 QStringLiteral("Adicionar um local de rede")}));
             QVERIFY(m->actions().at(0)->menu() && m->actions().at(1)->menu() && m->actions().at(2)->menu());
-            QVERIFY(!m->actions().at(5)->isEnabled());                          // Colar is disabled in the reference
+            QVERIFY(!m->actions().at(5)->isEnabled());                          // Paste is disabled in the reference
             bool added = false;
             page->addNetworkLocation = [&] { added = true; };
             m->actions().last()->trigger();
             QVERIFY(added);
-            m->actions().at(3)->trigger();                                      // Atualizar
+            m->actions().at(3)->trigger();                                      // Refresh
             QCOMPARE(source->refreshCalls, 1);
-            // Exibir lists the eight modes of the Visualizar menu with the current one checked
+            // View lists the eight modes of the View menu with the current one checked
             const auto view = m->actions().at(0)->menu()->actions();
             QCOMPARE(view.size(), 8);
             QVERIFY(view.at(6)->isChecked());                                   // Blocos
-            view.at(5)->trigger();                                              // Detalhes
+            view.at(5)->trigger();                                              // Details
             QCOMPARE(page->mode(), ExplorerComputerPage::Mode::Details);
             delete m;
         }
@@ -816,7 +816,7 @@ private Q_SLOTS:
         show(true);
         page->setModeId("details");
         const QImage img = grab();
-        // column header y136..160 (25 px) over the page; titles Nome | Tipo | Tamanho Total | Espaço livre, dividers at content x 159, 359, 487, 615
+        // column header y136..160 (25 px) over the page; titles Name | Type | Total Size | Free space, dividers at content x 159, 359, 487, 615
         const QRect header = inkBox(img, QRect(0, 0, 800, 25), QColor(25, 25, 25), 30);
         QVERIFY(header.isValid());
         QVERIFY(header.width() > 400);
@@ -997,7 +997,7 @@ private Q_SLOTS:
         QTRY_VERIFY(!tab->isComputerPage());
         tab->backward();
         QTRY_VERIFY(tab->isComputerPage());
-        // refresh (F5 / Atualizar button) rescans the volumes only
+        // refresh (F5 / Refresh button) rescans the volumes only
         const int before = last->refreshCalls;
         tab->reload();
         QCOMPARE(last->refreshCalls, before + 1);
@@ -1075,7 +1075,7 @@ private Q_SLOTS:
         QCOMPARE(tab->computerPage()->mode(), ExplorerComputerPage::Mode::Content);
         tiles->trigger();
         QCOMPARE(tab->computerPage()->mode(), ExplorerComputerPage::Mode::Tiles);
-        // on a normal folder Blocos/Conteúdo stay unavailable (no libfm layout)
+        // on a normal folder Blocos/Content stay unavailable (no libfm layout)
         tab->chdir(Fm::FilePath::fromLocalPath(qPrintable(fixture.path())), true);
         QTRY_VERIFY(!tab->isComputerPage());
         w.viewModeChanged(tab);   // what MainWindow::chdir does through updateUIForCurrentPage

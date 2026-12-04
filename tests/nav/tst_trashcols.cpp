@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Wave 45: the Lixeira shows Explorer's six columns: Nome | Local Original | Data de Exclusão | Tamanho | Tipo de item | Data de modificação
+// Wave 45: the Recycle Bin shows Explorer's six columns: Name | Original Location | Date Deleted | Size | Item type | Date modified
 // (docs/fidelity/trash-columns.md). Real offscreen windows over a PRIVATE bin that ANOTHER process-like writer fills (the test writes the freedesktop
 // Trash/files + Trash/info folders directly, like another program would); tests/nav/run-trashlive.sh makes HOME/XDG_DATA_HOME before the private D-Bus
 // session starts, so gvfsd-trash serves that bin and never the user's. The test refuses to run anywhere else.
@@ -77,7 +77,7 @@ class TrashColumnsTest : public QObject {
         QTest::qWait(250);
         return w;
     }
-    // the window on the Lixeira in Detalhes; the folder has rows once the model holds `rows`
+    // the window on the Recycle Bin in Details; the folder has rows once the model holds `rows`
     WinPtr openTrash(int rows) {
         WinPtr w = open(fx_.path());
         w->chdir(Fm::FilePath::fromUri("trash:///"));
@@ -135,7 +135,7 @@ private Q_SLOTS:
     void init() { emptyPrivateBin(); ExplorerFolderViews::instance()->clear(); }
     void cleanup() { emptyPrivateBin(); }
 
-    // the six columns, in Explorer's order, with Explorer's widths (VM: header dividers of the Lixeira) and names
+    // the six columns, in Explorer's order, with Explorer's widths (VM: header dividers of the Recycle Bin) and names
     void theHeaderHasTheSixColumnsOfTheLixeira() {
         putInTrash(u"a.txt"_s, "/home/u/Docs/a.txt");
         putInTrash(u"b.txt"_s, "/home/u/b.txt");
@@ -213,7 +213,7 @@ private Q_SLOTS:
         w->currentPage()->sort(C::ColumnFileOwner, Qt::DescendingOrder);
         const auto stored = ExplorerFolderViews::instance()->lookup(u"trash:///"_s);
         QVERIFY(stored && stored->sortColumn == C::ColumnFileOwner && stored->sortOrder == int(Qt::DescendingOrder));
-        // the Classificar menu of the Lixeira names them as Explorer does; an ordinary folder keeps the libfm ones
+        // the Sort menu of the Recycle Bin names them as Explorer does; an ordinary folder keeps the libfm ones
         QTest::qWait(300);
         QAction* owner = w->findChild<QAction*>(u"actionByOwner"_s);
         QAction* dtime = w->findChild<QAction*>(u"actionByDTime"_s);
@@ -228,7 +228,7 @@ private Q_SLOTS:
         QVERIFY2(owner->text() != u"Local Original"_s, "an ordinary folder is sorted by Proprietário, not by Local Original");
     }
 
-    // another program trashes a file while the Lixeira is open: the new row shows its folder within a moment, and sits where the sort puts it
+    // another program trashes a file while the Recycle Bin is open: the new row shows its folder within a moment, and sits where the sort puts it
     void anItemThatArrivesLaterGetsItsLocation() {
         putInTrash(u"first.txt"_s, "/home/u/m/first.txt");
         auto w = openTrash(1);
@@ -250,7 +250,7 @@ private Q_SLOTS:
         QVERIFY2(m->trashOrigins()->runsStarted() - before <= 6, qPrintable(u"%1 enumerations for a burst of 30"_s.arg(m->trashOrigins()->runsStarted() - before)));
     }
 
-    // an empty Lixeira: the header is there, nothing is listed, the enumeration ends, nothing is asked again and again
+    // an empty Recycle Bin: the header is there, nothing is listed, the enumeration ends, nothing is asked again and again
     void anEmptyLixeiraStillHasItsHeader() {
         auto w = openTrash(0);
         QTreeView* t = treeOf(*w);
@@ -280,7 +280,7 @@ private Q_SLOTS:
         // and the real "Restaurar" path of the app: Fm::FileOperation is out of this test (it asks libfm), the folders above are what it changes
     }
 
-    // widths, order and hidden columns of the Lixeira are remembered per folder, in a default set of their own, and never leak into the other folders
+    // widths, order and hidden columns of the Recycle Bin are remembered per folder, in a default set of their own, and never leak into the other folders
     void theLixeiraColumnsAreRememberedAndDoNotChangeTheOtherFolders() {
         putInTrash(u"a.txt"_s, "/home/u/a.txt");
         putInTrash(u"b.txt"_s, "/home/u/b.txt");
@@ -307,13 +307,13 @@ private Q_SLOTS:
         t = treeOf(*w);
         QCOMPARE(visibleColumns(t).mid(0, 3), (QList<int>{C::ColumnFileName, C::ColumnFileDTime, C::ColumnFileOwner}));
         QVERIFY2(qAbs(t->header()->sectionSize(C::ColumnFileOwner) - ownerNow) <= 2, qPrintable(u"restored %1, saved %2"_s.arg(t->header()->sectionSize(C::ColumnFileOwner)).arg(ownerNow)));
-        // an ordinary folder opened after that has the Windows order and none of the Lixeira's
+        // an ordinary folder opened after that has the Windows order and none of the Recycle Bin's
         w->chdir(Fm::FilePath::fromLocalPath(fx_.path().toUtf8().constData()));
         QTRY_VERIFY_WITH_TIMEOUT(!explorerIsTrashRoot(w->currentPage()->path()) && treeOf(*w) && modelOf(*w)->rowCount() == 1, 6000);
         explorerApplyViewMode(w->currentPage(), "details");
         QTest::qWait(300);
         QCOMPARE(visibleColumns(treeOf(*w)), (QList<int>{C::ColumnFileName, C::ColumnFileMTime, C::ColumnFileType, C::ColumnFileSize}));
-        // hiding a Lixeira column hides it there only
+        // hiding a Recycle Bin column hides it there only
         w->chdir(Fm::FilePath::fromUri("trash:///"));
         QTRY_VERIFY_WITH_TIMEOUT(explorerIsTrashRoot(w->currentPage()->path()) && ours(modelOf(*w)) == 2, 6000);
         explorerApplyViewMode(w->currentPage(), "details");

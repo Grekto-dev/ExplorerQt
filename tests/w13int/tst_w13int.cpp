@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Integration of wave 13: w13-del and w13-ren each wrote an explorersafetext.{h,cpp}. Unified: PCManFM::explorerSafeText (delete / Lixeira boxes,
+// Integration of wave 13: w13-del and w13-ren each wrote an explorersafetext.{h,cpp}. Unified: PCManFM::explorerSafeText (delete / Recycle Bin boxes,
 // copy dialog) and ExplorerSafeText::safeName (rename / chooser / network errors) are the same function, defined once.
 #include "application.h"
 #include "explorerfileprompts.h"
@@ -110,7 +110,7 @@ private Q_SLOTS:
         QCOMPARE(res, R::CommitResult::KeepEditing);
         QCOMPARE(title, QStringLiteral("Renomear Arquivo"));                     // not "Confirmar substituição de pasta"
         QVERIFY2(!hasBidiOrControl(text) && text.contains(explorerSafeText(hostileDir)), qPrintable(text));
-        QCOMPARE(snapshot(d.path()), before);                                    // Não: nothing moved; both folders and the link are as they were
+        QCOMPARE(snapshot(d.path()), before);                                    // No: nothing moved; both folders and the link are as they were
         QVERIFY(QFileInfo(d.filePath(QStringLiteral("lnk"))).isSymLink());
     }
     // The delete box (w13-del) names an item through the same function: no bidi / control reaches its lines.

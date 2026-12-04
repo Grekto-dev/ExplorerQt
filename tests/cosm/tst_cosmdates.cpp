@@ -47,7 +47,7 @@ private Q_SLOTS:
         RestoreLocale restore{QLocale()};
         QLocale::setDefault(locale);
         QCOMPARE(explorerShortDateTime(when), text);                                  // the shared helper
-        QCOMPARE(explorerDateText(when.toSecsSinceEpoch()), text);                    // Data de modificação column + prompts
+        QCOMPARE(explorerDateText(when.toSecsSinceEpoch()), text);                    // Date modified column + prompts
         QCOMPARE(ExplorerDetails::formatDate(when, explorerAppLocale()), text);       // details pane
         QCOMPARE(ExplorerConflictListDialog::dateText(when), text);                   // conflict dialog
         const QString tip = explorerInfoTipText(QStringLiteral("notas.txt"), false, 602, when.toSecsSinceEpoch(), when.toSecsSinceEpoch(), QString());

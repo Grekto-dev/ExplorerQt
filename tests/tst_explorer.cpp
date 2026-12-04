@@ -1073,7 +1073,7 @@ private Q_SLOTS:
         QTRY_COMPARE(model->rowCount(), 2);
     }
 
-    // ---- ui-quick: atalhos, traduções e menus ----
+    // ---- ui-quick: shortcuts, translations and menus ----
     void ptBrShortcutTranslationsStayPortableAndValid() {
         const auto messages = readPtBrTs();
         QVERIFY2(messages.size() > 390, "pt_BR .ts not read");   // 417 live messages; 497 before the desktop dialogs (lote D) left the catalogue
@@ -1182,7 +1182,7 @@ private Q_SLOTS:
         QVERIFY(!prefs->text().isEmpty());
         QCOMPARE(prefs->shortcut(), QKeySequence(Qt::CTRL | Qt::Key_Comma));
     }
-    // Wave 6 (item 4): the Classificar and Mostrar entries of main-win.ui are Portuguese in the SOURCE (Windows wording: Crescente/Decrescente),
+    // Wave 6 (item 4): the Sort and Mostrar entries of main-win.ui are Portuguese in the SOURCE (Windows wording: Crescente/Decrescente),
     // so that they do not show in English when the pt_BR catalogue is not installed or the locale is not pt. Run without any translator.
     void sortAndShowMenusAreInPortugueseWithoutACatalogue() {
         QTemporaryDir folder; QVERIFY(folder.isValid());
@@ -1207,7 +1207,7 @@ private Q_SLOTS:
     }
     void ptBrTermsAreConsistent() {
         const auto messages = readPtBrTs();
-        // The Classificar/Mostrar terms are the SOURCE now (wave 6; L6 removed their old English-keyed entries from this catalogue): the
+        // The Sort/Mostrar terms are the SOURCE now (wave 6; L6 removed their old English-keyed entries from this catalogue): the
         // English keys must be gone, otherwise a stale translation could contradict the source (e.g. "Pela Data de Modificação").
         const QStringList retired{QStringLiteral("&Hidden Last"), QStringLiteral("By File &Size"), QStringLiteral("By File &Type"),
                                   QStringLiteral("&By File Name"), QStringLiteral("Show &Hidden"), QStringLiteral("&Ascending"),
@@ -2785,8 +2785,8 @@ private Q_SLOTS:
             QVERIFY(consumed(Qt::LeftButton, mods, Qt::CopyAction | Qt::MoveAction, {localUrl}));
         QVERIFY(consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction, {localUrl}));
         QVERIFY(!consumed(Qt::LeftButton, Qt::NoModifier, Qt::CopyAction | Qt::MoveAction, {}));
-        // What GIO knows how to read (the Lixeira, shares, phones: trash:///, smb://, sftp://, mtp://...) IS taken by the view (a plain left drag onto a
-        // local folder copies it, or moves it out of the Lixeira): claimed AND accepted. Review of wave 26: it had been refused.
+        // What GIO knows how to read (the Recycle Bin, shares, phones: trash:///, smb://, sftp://, mtp://...) IS taken by the view (a plain left drag onto a
+        // local folder copies it, or moves it out of the Recycle Bin): claimed AND accepted. Review of wave 26: it had been refused.
         for(const char* known : {"sftp://invalid.example/owned-test", "smb://invalid.example/share/a.txt", "trash:///owned-test.txt", "mtp://Phone_X/Internal/a.jpg"}) {
             mime.setUrls({QUrl(QString::fromLatin1(known))});
             QDragMoveEvent event(QPoint(500,400), Qt::CopyAction | Qt::MoveAction, &mime, Qt::LeftButton, Qt::NoModifier);

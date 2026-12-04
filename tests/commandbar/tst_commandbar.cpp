@@ -152,7 +152,7 @@ private Q_SLOTS:
             QVERIFY2(!btn(*w, n)->isEnabled(), n);
         QVERIFY(btn(*w, "explorerView")->isEnabled());
         shot(*w, u"home"_s);
-        w->chdir(Fm::FilePath::fromLocalPath(fx_.path().toUtf8().constData()));   // back to a folder: Filtro leaves, Novo and Classificar come back
+        w->chdir(Fm::FilePath::fromLocalPath(fx_.path().toUtf8().constData()));   // back to a folder: Filter leaves, New and Sort come back
         QTRY_VERIFY(!shown(*w, "explorerFilter"));
         QTRY_VERIFY(btn(*w, "explorerNew")->isEnabled() && btn(*w, "explorerSort")->isEnabled());
     }
@@ -237,7 +237,7 @@ private Q_SLOTS:
         auto w = open(fx_.path(), false, 760);
         select(*w, {u"foto.png"_s});
         QVERIFY(!shown(*w, "explorerSetBackground") && !shown(*w, "explorerRotateLeft"));   // 760 px: no room for 194 + 165 px
-        QVERIFY(shown(*w, "explorerSort") && shown(*w, "explorerView"));                    // the bar still fits Classificar and Visualizar
+        QVERIFY(shown(*w, "explorerSort") && shown(*w, "explorerView"));                    // the bar still fits Sort and View
         QToolButton* more = btn(*w, "explorerMore");
         QMenu* menu = more->menu();
         QVERIFY(menu);

@@ -199,7 +199,7 @@ class RenameTest : public QObject {
         });
     }
 
-    // Opens the editor of `name` with F2 / the Renomear action.
+    // Opens the editor of `name` with F2 / the Rename action.
     QWidget* beginRename(Win& w, const QString& name) {
         const QModelIndex idx = indexOf(w, name);
         if(!idx.isValid()) return nullptr;
@@ -429,7 +429,7 @@ private Q_SLOTS:
         QVERIFY(QFile::exists(ro + QStringLiteral("/f.txt")));
     }
 
-    // ======================================================================== Novo > Pasta / Documento de Texto
+    // ======================================================================== New > Folder / Text Document
     void newFolderCreatesAtOnceWithoutDialogAndEditsInline_data() { newFolder_data(); }
     static void newFolder_data() {
         QTest::addColumn<int>("mode");
@@ -699,7 +699,7 @@ private Q_SLOTS:
         QVERIFY(e);
         QTRY_COMPARE(selectedOf(e), QStringLiteral("aadoc"));          // F2: the name without the extension
         setTextOf(e, typed);
-        // Não: nothing happens, the editor stays open (M-C)
+        // No: nothing happens, the editor stays open (M-C)
         Seen no;
         answerNext(QMessageBox::No, &no);
         QTest::keyClick(e, Qt::Key_Return);
@@ -713,7 +713,7 @@ private Q_SLOTS:
         QVERIFY(!QFile::exists(d.filePath(typed)));
         QVERIFY(editorOf(w) == e);
         QCOMPARE(textOf(e), typed);
-        // Sim: renamed
+        // Yes: renamed
         Seen yes;
         answerNext(QMessageBox::Yes, &yes);
         QTest::keyClick(e, Qt::Key_Return);
@@ -777,7 +777,7 @@ private Q_SLOTS:
         QCOMPARE(no.defaultId, int(QMessageBox::Yes));
         QCOMPARE(readAll(d.filePath(QStringLiteral("Novo(a) Documento de Texto.txt"))), QByteArray("first"));
         QCOMPARE(readAll(d.filePath(QStringLiteral("Novo(a) Documento de Texto (2).txt"))), QByteArray("second"));
-        QVERIFY(editorOf(w) == e);                               // Não: back to the editor
+        QVERIFY(editorOf(w) == e);                               // No: back to the editor
         Seen yes;
         answerNext(QMessageBox::Yes, &yes);
         QTest::keyClick(e, Qt::Key_Return);
@@ -816,7 +816,7 @@ private Q_SLOTS:
         QVERIFY(no.info.startsWith(QStringLiteral("Se houver arquivos com os mesmos nomes, você será indagado se deseja substituí-los.")));
         QVERIFY(no.info.endsWith(QStringLiteral("Ainda deseja mesclar esta pasta")));
         QVERIFY(no.dataLines.contains(QStringLiteral("por este?")));
-        QVERIFY(QFile::exists(d.filePath(QStringLiteral("origem/novo.txt"))));     // Não: nothing moved
+        QVERIFY(QFile::exists(d.filePath(QStringLiteral("origem/novo.txt"))));     // No: nothing moved
         QVERIFY(QFile::exists(d.filePath(QStringLiteral("alvo/dono.txt"))));
         QVERIFY(editorOf(w) == e);
         QTest::keyClick(e, Qt::Key_Escape);
@@ -861,7 +861,7 @@ private Q_SLOTS:
         QVERIFY(no.shown);
         QCOMPARE(no.title, QStringLiteral("Renomear Arquivo"));                       // the taken-name box, not the folder merge
         QCOMPARE(no.info, QStringLiteral("Já há uma pasta com o mesmo nome neste local."));
-        QCOMPARE(snapshot(d.path()), before);                                          // Não: nothing moved, the link is still there
+        QCOMPARE(snapshot(d.path()), before);                                          // No: nothing moved, the link is still there
         QVERIFY(QFileInfo(d.filePath(QStringLiteral("lnk"))).isSymLink());
         QVERIFY(editorOf(w) == e);
         Seen yes;
@@ -871,7 +871,7 @@ private Q_SLOTS:
         QCOMPARE(yes.title, QStringLiteral("Renomear Arquivo"));
         QTRY_VERIFY(!editorOf(w));
         QTest::qWait(300);                                                             // a (wrong) merge runs through the transfer engine, later
-        // Sim renames to the suggestion: the link, nothing else, and the content of the folder it points at is the same
+        // Yes renames to the suggestion: the link, nothing else, and the content of the folder it points at is the same
         QVERIFY(QFileInfo(d.filePath(QStringLiteral("existente (2)"))).isSymLink());
         QCOMPARE(QFileInfo(d.filePath(QStringLiteral("existente (2)"))).symLinkTarget(), d.filePath(QStringLiteral("dir")));
         QVERIFY(!QFileInfo::exists(d.filePath(QStringLiteral("lnk"))));
@@ -1127,7 +1127,7 @@ private Q_SLOTS:
         QVERIFY(cancel.dataLines.value(1).startsWith(QStringLiteral("Tipo: ")));
         QCOMPARE(cancel.dataLines.value(2), QStringLiteral("Tamanho: 3 bytes"));
         QVERIFY(cancel.dataLines.value(3).startsWith(QStringLiteral("Data de modificação: ")));
-        QVERIFY(editorOf(w) == e);                                       // Cancelar: the editor stays open (M-C)
+        QVERIFY(editorOf(w) == e);                                       // Cancel: the editor stays open (M-C)
         QVERIFY(QFile::exists(d.filePath(QStringLiteral("ablock.txt"))));
         // Tentar novamente: asks the file system again; the second time it works
         Seen retry;
@@ -1157,7 +1157,7 @@ private Q_SLOTS:
         qInfo() << "in-use box" << s;
         QCOMPARE(s.width(), 482);                                         // M-C: 482 x 227
         QVERIFY2(qAbs(s.height() - 227) <= 30, qPrintable(QStringLiteral("%1x%2").arg(s.width()).arg(s.height())));
-        QCOMPARE(box->spec().resolvedEscapeId(), kCancelId);              // Esc = Cancelar (measured)
+        QCOMPARE(box->spec().resolvedEscapeId(), kCancelId);              // Esc = Cancel (measured)
     }
     void aProcessHoldingTheItemIsNamed() {
         QTemporaryDir d;
@@ -1303,7 +1303,7 @@ private Q_SLOTS:
         QCOMPARE(plan({f(u"a.txt"_s), f(u"b.png"_s)}, novo), (QStringList{u"novo.txt"_s, u"novo.png"_s}));
         // P: a name that exists outside the selection gets u"(2)"_s, no question
         QCOMPARE(plan({f(u"b.log"_s), f(u"a.txt"_s)}, novo, {u"novo.txt"_s}), (QStringList{u"novo.log"_s, u"novo (2).txt"_s}));
-        // (INFERIDO) the item's own current name is not in its way; a name held by ANOTHER selected item is skipped, never replaced
+        // (INFERRED) the item's own current name is not in its way; a name held by ANOTHER selected item is skipped, never replaced
         QCOMPARE(plan({f(u"novo (1).txt"_s), f(u"b.txt"_s)}, novo, {u"novo (1).txt"_s, u"b.txt"_s}), (QStringList{u"novo (1).txt"_s, u"novo (2).txt"_s}));
         QCOMPARE(plan({f(u"a.txt"_s), f(u"b.txt"_s), f(u"novo (2).txt"_s)}, novo, {u"a.txt"_s, u"b.txt"_s, u"novo (2).txt"_s}), (QStringList{u"novo (1).txt"_s, u"novo (3).txt"_s, u"novo (4).txt"_s}));
         // the same name is never handed out twice (even without an existing file in the way)
@@ -1450,7 +1450,7 @@ private Q_SLOTS:
             QCOMPARE(got, want);
         }
     }
-    void anExtensionTypedInTheEditorRenamesOnlyTheFocusedItemWithTheUsualQuestion() {      // INFERIDO
+    void anExtensionTypedInTheEditorRenamesOnlyTheFocusedItemWithTheUsualQuestion() {      // INFERRED
         Group g; g.make({u"a.txt"_s, u"b.txt"_s, u"c.txt"_s});
         auto w = open(g.dir.path());
         QWidget* e = f2OnSelection(w, g.names, QStringLiteral("a.txt"));

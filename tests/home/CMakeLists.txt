@@ -17,7 +17,7 @@ foreach(_dpr 1.5 2)
         fewerColumnsOnANarrowViewAndNoHorizontalScroll everyItemFitsAtLargeFontAndDprWithoutOverlap rowsShowNameLocationAndDate)
     set_tests_properties(explorer-home-dpr${_tag} PROPERTIES TIMEOUT 180 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};${_home_env}")
 endforeach()
-# Wave 22: the "Filtro" button / popup / page filter of Início (measured on the VM), DPR 1 / 1.5 / 2.
+# Wave 22: the "Filtro" button / popup / page filter of Home (measured on the VM), DPR 1 / 1.5 / 2.
 add_executable(tst_homefilter tst_homefilter.cpp)
 target_compile_options(tst_homefilter PRIVATE -fexceptions)
 target_include_directories(tst_homefilter PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)

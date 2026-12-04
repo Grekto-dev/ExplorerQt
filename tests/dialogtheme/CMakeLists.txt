@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Wave 19: every dialog follows the application's light/dark scheme (Preferências, Opções de Pasta, the Qt/libfm ones included): rounded frame,
+# Wave 19: every dialog follows the application's light/dark scheme (Preferences, Folder Options, the Qt/libfm ones included): rounded frame,
 # X in the theme, Windows' button order, legibility on pixels, live theme change, DPR 1 / 1.5 / 2 and the text-fit sweep (DPR x font scale).
 add_executable(tst_dialogtheme tst_dialogtheme.cpp)
 target_compile_options(tst_dialogtheme PRIVATE -fexceptions)

@@ -1010,7 +1010,7 @@ private Q_SLOTS:
                 touchFile(u"troca2.txt"_s, "dois, outro arquivo");
                 clickBoxButton(b, u"Sim"_s);
             } else {
-                enterOn(b);   // default = Não
+                enterOn(b);   // default = No
             }
         });
         f->nameCombo()->lineEdit()->setText(u"troca2.txt"_s);

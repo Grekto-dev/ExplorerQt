@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Painel de detalhes (Alt+Shift+P) + botão "Detalhes" (fase 8, itens 10 e 12). Janela real offscreen em DPR 1, 1,5 e 2;
-# Fluent forçado. _chrome_test_env vem de tests/CMakeLists.txt.
+# Details pane (Alt+Shift+P) + "Details" button (phase 8, items 10 and 12). Real offscreen window at DPR 1, 1.5 and 2;
+# Fluent forced. _chrome_test_env comes from tests/CMakeLists.txt.
 add_executable(tst_explorerdetails tst_explorerdetails.cpp)
 target_include_directories(tst_explorerdetails PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/textfit)
 target_link_libraries(tst_explorerdetails PRIVATE pcmanfm-core Qt6::Test)

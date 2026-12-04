@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Wave 19 integration (trash x home x chrome x dialogs): the privacy switches of Opções de Pasta are wired to the Início page's store, the page
+# Wave 19 integration (trash x home x chrome x dialogs): the privacy switches of Folder Options are wired to the Home page's store, the page
 # lives with the new corner button / '···' / themed dialogs, the dark hover colours of the command bar are the measured ones.
 add_executable(tst_w19int tst_w19int.cpp)
 target_compile_options(tst_w19int PRIVATE -fexceptions)

@@ -492,12 +492,12 @@ private Q_SLOTS:
             QCOMPARE(c->currentIndex(), 0);                                           // Fluent by default
         }
         QCOMPARE(prefsNote->text(), QStringLiteral("Os ícones do Windows são baixados após sua confirmação."));
-        // Opções de Pasta is a fixed 487 px page with no room for another line: the same note is the tooltip / description there
+        // Folder Options is a fixed 487 px page with no room for another line: the same note is the tooltip / description there
         QCOMPARE(optionsCombo->toolTip(), prefsNote->text());
         QCOMPARE(optionsCombo->accessibleDescription(), prefsNote->text());
         QVERIFY(optionsRemove->toolTip().contains(prefsNote->text()));
         QVERIFY(!prefsRemove->isEnabled() && !optionsRemove->isEnabled());           // nothing downloaded yet
-        // picking Windows in Preferências opens the popup; Cancelar puts both combos back on Fluent
+        // picking Windows in Preferences opens the popup; Cancel puts both combos back on Fluent
         Seen seen;
         QTimer::singleShot(0, [&] { prefsCombo->setCurrentIndex(1); Q_EMIT prefsCombo->activated(1); });
         QTimer poll; poll.setInterval(15);
@@ -512,7 +512,7 @@ private Q_SLOTS:
         QCOMPARE(optionsCombo->currentIndex(), 0);
         QVERIFY(!ExplorerIcons::windowsSetActive());
         poll.stop();
-        // the same through Opções de Pasta, this time accepting: both pages follow, the remove buttons light up
+        // the same through Folder Options, this time accepting: both pages follow, the remove buttons light up
         QTimer::singleShot(0, [&] { optionsCombo->setCurrentIndex(1); Q_EMIT optionsCombo->activated(1); });
         QTimer accept; accept.setInterval(15);
         connect(&accept, &QTimer::timeout, &accept, [&] {
@@ -525,7 +525,7 @@ private Q_SLOTS:
         QCOMPARE(prefsCombo->currentIndex(), 1);
         QCOMPARE(optionsCombo->currentIndex(), 1);
         QVERIFY(prefsRemove->isEnabled() && optionsRemove->isEnabled());
-        // Remover (Preferências): back to Fluent, cache gone, both pages follow
+        // Remover (Preferences): back to Fluent, cache gone, both pages follow
         QTest::mouseClick(prefsRemove, Qt::LeftButton);
         QVERIFY(!ExplorerIcons::windowsSetActive());
         QCOMPARE(prefsCombo->currentIndex(), 0);
@@ -710,7 +710,7 @@ private Q_SLOTS:
             for(const QString& role : *list) {
                 QVERIFY2(!ExplorerIcons::hasRedrawnArt(role) && !ExplorerIcons::hasWindowsArt(role), qPrintable(role));
                 QVERIFY2(!ExplorerIcons::resourcePath(role, dark).contains(QLatin1String("redrawn")), qPrintable(role));
-                // w33: the two states of the Lixeira exist in Fluent too (the outline / the filled Delete glyph), framed as the role they stand for
+                // w33: the two states of the Recycle Bin exist in Fluent too (the outline / the filled Delete glyph), framed as the role they stand for
                 if(role.startsWith(QLatin1String("recycle-bin"))) {
                     const QString stand = role == QLatin1String("recycle-bin-full") ? QStringLiteral("trash") : QStringLiteral("delete");
                     const QString file = fromNames(QStringLiteral(":/icons/names.json"), stand);

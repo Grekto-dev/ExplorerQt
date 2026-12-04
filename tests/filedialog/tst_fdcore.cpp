@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // FD-1 (logic core, no GUI): the table of the decisions of pcmanfm/explorerfdcore.cpp. Written BEFORE the bodies (RED: the L0 stubs return
-// empty / "not implemented"); every row says WHY it expects what it expects: MEDIDO (the Windows 11 VM, .state/p8/w31-ref), ESCOLHA (Linux rule
-// decided here, docs/fidelity/file-dialog-core.md), INFERIDO or SEGURANÇA (docs/fidelity/file-dialog-design.md section 6).
+// empty / "not implemented"); every row says WHY it expects what it expects: MEASURED (the Windows 11 VM, .state/p8/w31-ref), CHOICE (Linux rule
+// decided here, docs/fidelity/file-dialog-core.md), INFERRED or SECURITY (docs/fidelity/file-dialog-design.md section 6).
 #include "explorerfdcore.h"
 
 #include <QDir>
@@ -119,10 +119,10 @@ QString repeated(const QString& unit, int n) {
     return s;
 }
 
-const QString kNotFoundFile = u"Arquivo não encontrado.\nVerifique o nome do arquivo e tente novamente."_s;           // MEDIDO (round2/C)
-const QString kNotFoundPath = u"O caminho não existe.\nVerifique o caminho e tente novamente."_s;                    // MEDIDO
-const QString kInvalidName = u"O nome do arquivo não é válido."_s;                                                    // MEDIDO
-const QString kBadSyntax = u"A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta."_s;   // MEDIDO
+const QString kNotFoundFile = u"Arquivo não encontrado.\nVerifique o nome do arquivo e tente novamente."_s;           // MEASURED (round2/C)
+const QString kNotFoundPath = u"O caminho não existe.\nVerifique o caminho e tente novamente."_s;                    // MEASURED
+const QString kInvalidName = u"O nome do arquivo não é válido."_s;                                                    // MEASURED
+const QString kBadSyntax = u"A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta."_s;   // MEASURED
 
 }  // namespace
 
@@ -166,7 +166,7 @@ private Q_SLOTS:
         QCOMPARE(f[0].patterns, QStringList({u"*.png"_s, u"*.xpm"_s, u"*.svg"_s, u"*.svgz"_s}));
     }
     void filtersSemicolonSeparatesPatternsToo() {
-        // MEDIDO: the Windows combo shows "Imagens (*.png;*.jpg)"
+        // MEASURED: the Windows combo shows "Imagens (*.png;*.jpg)"
         const auto f = parseNameFilters({u"Imagens (*.png;*.jpg)"_s}, false);
         QCOMPARE(f[0].patterns, QStringList({u"*.png"_s, u"*.jpg"_s}));
         const auto g = parseNameFilters({u"X (*.a; *.b ;*.c  *.d)"_s}, false);
@@ -193,7 +193,7 @@ private Q_SLOTS:
         QCOMPARE(parseNameFilters(QStringList(), true)[0].display, u"Todos os arquivos"_s);
     }
     void filtersStarDotStarMeansEverythingLikeWindows() {
-        // ESCOLHA: "Todos os arquivos (*.*)" is the Windows label (MEDIDO in extras); there it lists files without extension too.
+        // CHOICE: "Todos os arquivos (*.*)" is the Windows label (MEASURED in extras); there it lists files without extension too.
         const auto f = parseNameFilters({u"Todos os arquivos (*.*)"_s}, false);
         QCOMPARE(f[0].patterns, QStringList({u"*"_s}));
         QVERIFY(matches(f[0], u"sem-extensao"_s));
@@ -298,21 +298,21 @@ private Q_SLOTS:
             QVERIFY2(ok, qPrintable(joinTypedNames(names)));
             QCOMPARE(back, names);
         }
-        // MEDIDO (extras): the focused item first, the others in list order, every name quoted
+        // MEASURED (extras): the focused item first, the others in list order, every name quoted
         const QStringList list = {u"a.txt"_s, u"açúcar e café.txt"_s, u"apresentacao.pptx"_s};
         QCOMPARE(selectionFieldText(list, 2), u"\"apresentacao.pptx\" \"a.txt\" \"açúcar e café.txt\""_s);
         QCOMPARE(selectionFieldText(list, 0), u"\"a.txt\" \"açúcar e café.txt\" \"apresentacao.pptx\""_s);
-        QCOMPARE(selectionFieldText({u"só.txt"_s}, 0), u"só.txt"_s);   // one item: no quotes (MEDIDO: the Pasta field shows the bare name)
+        QCOMPARE(selectionFieldText({u"só.txt"_s}, 0), u"só.txt"_s);   // one item: no quotes (MEASURED: the Pasta field shows the bare name)
         QCOMPARE(selectionFieldText(list, 7), selectionFieldText(list, 0));   // a focus out of range = no focus item
         QCOMPARE(selectionFieldText({}, 0), QString());
     }
     void typedNamesForModeTakesTheWholeTextAsOneNameExceptInMultiOpen() {
-        // MEDIDO (C-mensagens-salvar2): `"a.txt" "b.txt"` in a dialog WITHOUT multi-selection is ONE name (the whole text)
+        // MEASURED (C-mensagens-salvar2): `"a.txt" "b.txt"` in a dialog WITHOUT multi-selection is ONE name (the whole text)
         QCOMPARE(typedNamesForMode(u"\"a.txt\" \"b.txt\""_s, kOne), QStringList({u"\"a.txt\" \"b.txt\""_s}));
         QCOMPARE(typedNamesForMode(u"\"a.txt\" \"b.txt\""_s, kAny), QStringList({u"\"a.txt\" \"b.txt\""_s}));
         QCOMPARE(typedNamesForMode(u"\"a.txt\" \"b.txt\""_s, kMany), QStringList({u"a.txt"_s, u"b.txt"_s}));
         QCOMPARE(typedNamesForMode(u"a b.txt"_s, kMany), QStringList({u"a b.txt"_s}));
-        QCOMPARE(typedNamesForMode(u"\"a.txt\""_s, kOne), QStringList({u"a.txt"_s}));   // one quoted name: the quotes go (ESCOLHA)
+        QCOMPARE(typedNamesForMode(u"\"a.txt\""_s, kOne), QStringList({u"a.txt"_s}));   // one quoted name: the quotes go (CHOICE)
         QCOMPARE(typedNamesForMode(u"  "_s, kMany), QStringList());
         QCOMPARE(typedNamesForMode(u"\"a"_s, kMany), QStringList({u"\"a"_s}));   // unbalanced: the text as it is (resolveTyped decides)
     }
@@ -353,7 +353,7 @@ private Q_SLOTS:
         QScopedPointer<FakeFs> fs(makeTree());
         const Policy p;
         QCOMPARE(resolveTyped(QString(), kCwd, kOne, kOpen, *fs, p).kind, Typed::Empty);
-        QCOMPARE(resolveTyped(u"   "_s, kCwd, kOne, kOpen, *fs, p).kind, Typed::Empty);   // MEDIDO: nothing happens
+        QCOMPARE(resolveTyped(u"   "_s, kCwd, kOne, kOpen, *fs, p).kind, Typed::Empty);   // MEASURED: nothing happens
         auto r = resolveTyped(u"a.txt"_s, kCwd, kOne, kOpen, *fs, p);
         QCOMPARE(r.kind, Typed::File);
         QCOMPARE(r.path, u"/home/u/docs/a.txt"_s);   // relative to the current folder
@@ -381,7 +381,7 @@ private Q_SLOTS:
     void resolveFolderNavigatesInOpenAndSave() {
         QScopedPointer<FakeFs> fs(makeTree());
         const Policy p;
-        for(AcceptMode am : {kOpen, kSave}) {   // MEDIDO: `Documentos` typed + Enter navigates in Open and in Save
+        for(AcceptMode am : {kOpen, kSave}) {   // MEASURED: `Documentos` typed + Enter navigates in Open and in Save
             const FileMode fm = am == kOpen ? kOne : kAny;
             auto r = resolveTyped(u"sub"_s, kCwd, fm, am, *fs, p);
             QCOMPARE(r.kind, Typed::ExistingFolder);
@@ -413,7 +413,7 @@ private Q_SLOTS:
         QCOMPARE(r.path, kCwd);
         r = resolveTyped(u"/home//u///docs/a.txt"_s, kCwd, kOne, kOpen, *fs, p);
         QCOMPARE(r.path, u"/home/u/docs/a.txt"_s);
-        // ESCOLHA: `..` is LEXICAL (what the breadcrumb shows): link-dir/.. is the parent of the LINK, not of its target
+        // CHOICE: `..` is LEXICAL (what the breadcrumb shows): link-dir/.. is the parent of the LINK, not of its target
         r = resolveTyped(u"link-dir/../a.txt"_s, kCwd, kOne, kOpen, *fs, p);
         QCOMPARE(r.path, u"/home/u/docs/a.txt"_s);
     }
@@ -484,12 +484,12 @@ private Q_SLOTS:
             QCOMPARE(r.kind, Typed::Wildcard);
             QCOMPARE(r.filterToApply, u"*.txt"_s);
             QCOMPARE(r.path, kCwd);   // the folder the filter applies to
-            r = resolveTyped(u"a?c"_s, kCwd, fm, am, *fs, p);   // MEDIDO: `a?b` and `a*b` filter the list, no message
+            r = resolveTyped(u"a?c"_s, kCwd, fm, am, *fs, p);   // MEASURED: `a?b` and `a*b` filter the list, no message
             QCOMPARE(r.kind, Typed::Wildcard);
         }
         auto r = resolveTyped(u"/home/u/*.md"_s, kCwd, kOne, kOpen, *fs, p);
         QCOMPARE(r.kind, Typed::Wildcard);
-        QCOMPARE(r.path, u"/home/u"_s);   // ESCOLHA: typing a folder + wildcard navigates there and filters
+        QCOMPARE(r.path, u"/home/u"_s);   // CHOICE: typing a folder + wildcard navigates there and filters
         QCOMPARE(r.filterToApply, u"*.md"_s);
         r = resolveTyped(u"sub/*.txt"_s, kCwd, kOne, kOpen, *fs, p);
         QCOMPARE(r.path, u"/home/u/docs/sub"_s);
@@ -498,7 +498,7 @@ private Q_SLOTS:
         r = resolveTyped(u"*/x.txt"_s, kCwd, kOne, kOpen, *fs, p);
         QCOMPARE(r.kind, Typed::InvalidName);   // a wildcard in a FOLDER part
         r = resolveTyped(u"*.txt"_s, kCwd, kDir, kOpen, *fs, p);
-        QCOMPARE(r.kind, Typed::NotAllowedHere);   // ESCOLHA: the folder chooser has nothing to filter
+        QCOMPARE(r.kind, Typed::NotAllowedHere);   // CHOICE: the folder chooser has nothing to filter
         r = resolveTyped(u"*"_s, kCwd, kOne, kOpen, *fs, p);
         QCOMPARE(r.kind, Typed::Wildcard);
         Policy off;
@@ -511,14 +511,14 @@ private Q_SLOTS:
         QScopedPointer<FakeFs> fs(makeTree());
         const Policy p;
         auto r = resolveTyped(u"naoexiste.txt"_s, kCwd, kOne, kOpen, *fs, p);
-        QCOMPARE(r.kind, Typed::MissingFile);   // MEDIDO: parent exists, file does not
+        QCOMPARE(r.kind, Typed::MissingFile);   // MEASURED: parent exists, file does not
         QCOMPARE(r.path, u"/home/u/docs/naoexiste.txt"_s);
         QCOMPARE(r.reason, kNotFoundFile);
         r = resolveTyped(u"naoexiste/sub"_s, kCwd, kOne, kOpen, *fs, p);
-        QCOMPARE(r.kind, Typed::MissingFolder);   // MEDIDO: the parent does not exist
+        QCOMPARE(r.kind, Typed::MissingFolder);   // MEASURED: the parent does not exist
         QCOMPARE(r.reason, kNotFoundPath);
         r = resolveTyped(u"naoexiste/sub.txt"_s, kCwd, kAny, kSave, *fs, p);
-        QCOMPARE(r.kind, Typed::MissingFolder);   // MEDIDO (`x\y.txt` in Save)
+        QCOMPARE(r.kind, Typed::MissingFolder);   // MEASURED (`x\y.txt` in Save)
         QCOMPARE(r.reason, kNotFoundPath);
         r = resolveTyped(u"a.txt/x"_s, kCwd, kOne, kOpen, *fs, p);   // a FILE used as a folder
         QCOMPARE(r.kind, Typed::MissingFolder);
@@ -549,7 +549,7 @@ private Q_SLOTS:
         QCOMPARE(r.path, u"/home/u/docs/relatorio.txt"_s);
     }
     void resolveLinuxNamesThatWindowsRefusesAreValidHere() {
-        // ESCOLHA (docs/fidelity/file-dialog-core.md): the Windows messages for these names do not apply to Linux file names.
+        // CHOICE (docs/fidelity/file-dialog-core.md): the Windows messages for these names do not apply to Linux file names.
         QScopedPointer<FakeFs> fs(makeTree());
         const Policy p;
         for(const QString& n : {u"a<b"_s, u"a>b"_s, u"a\"b"_s, u"a|b"_s, u"a:b"_s, u"CON"_s, u"prn"_s, u"..."_s, u"nome."_s, u"a\\b.txt"_s, u"x y"_s}) {
@@ -568,13 +568,13 @@ private Q_SLOTS:
             QVERIFY2(r.kind == Typed::InvalidName, qPrintable(QString::number(int(r.kind))));
             QCOMPARE(r.reason, kInvalidName);
         }
-        QVERIFY2(fs->calls.isEmpty(), qPrintable(fs->calls.join(u',')));   // SEGURANÇA: rejected before any system call
+        QVERIFY2(fs->calls.isEmpty(), qPrintable(fs->calls.join(u',')));   // SECURITY: rejected before any system call
     }
     void resolveTooLongNeverTouchesTheFileSystem() {
         QScopedPointer<FakeFs> fs(makeTree());
         const Policy p;
         auto r = resolveTyped(repeated(u"a"_s, 256) + u".txt"_s, kCwd, kAny, kSave, *fs, p);
-        QCOMPARE(r.kind, Typed::TooLong);   // MEDIDO: 256 x a + .txt
+        QCOMPARE(r.kind, Typed::TooLong);   // MEASURED: 256 x a + .txt
         QCOMPARE(r.reason, kBadSyntax);
         r = resolveTyped(repeated(u"é"_s, 128), kCwd, kAny, kSave, *fs, p);   // 256 BYTES, 128 characters
         QCOMPARE(r.kind, Typed::TooLong);
@@ -601,7 +601,7 @@ private Q_SLOTS:
         const Policy p;
         auto r = resolveTyped(u"link-dir"_s, kCwd, kOne, kOpen, *fs, p);
         QCOMPARE(r.kind, Typed::ExistingFolder);   // a link to a folder is a folder (the view draws it so)
-        QCOMPARE(r.path, u"/home/u/docs/link-dir"_s);   // SEGURANÇA: the last component is NEVER resolved
+        QCOMPARE(r.path, u"/home/u/docs/link-dir"_s);   // SECURITY: the last component is NEVER resolved
         r = resolveTyped(u"link-file"_s, kCwd, kOne, kOpen, *fs, p);
         QCOMPARE(r.kind, Typed::File);
         QCOMPARE(r.path, u"/home/u/docs/link-file"_s);
@@ -644,7 +644,7 @@ private Q_SLOTS:
             QVERIFY2(r.kind == Typed::Remote, qPrintable(n));
             QVERIFY2(!r.reason.isEmpty(), qPrintable(n));
         }
-        QVERIFY2(fs->calls.isEmpty(), qPrintable(fs->calls.join(u',')));   // SEGURANÇA: nothing remote is probed from the GUI thread
+        QVERIFY2(fs->calls.isEmpty(), qPrintable(fs->calls.join(u',')));   // SECURITY: nothing remote is probed from the GUI thread
         // file:// with an empty host or localhost is a LOCAL path, percent-decoded
         auto r = resolveTyped(u"file:///home/u/docs/a.txt"_s, kCwd, kOne, kOpen, *fs, p);
         QCOMPARE(r.kind, Typed::File);
@@ -705,9 +705,9 @@ private Q_SLOTS:
         const Policy p;
         auto r = resolveTypedWithSuffix(u"novo-sem-ext"_s, kCwd, kAny, kSave, u"txt"_s, nullptr, *fs, p);
         QCOMPARE(r.kind, Typed::File);
-        QCOMPARE(r.path, u"/home/u/docs/novo-sem-ext.txt"_s);   // MEDIDO (save-light)
+        QCOMPARE(r.path, u"/home/u/docs/novo-sem-ext.txt"_s);   // MEASURED (save-light)
         r = resolveTypedWithSuffix(u"sub"_s, kCwd, kAny, kSave, u"txt"_s, nullptr, *fs, p);
-        QCOMPARE(r.kind, Typed::ExistingFolder);   // MEDIDO: `Documentos` navigates, it does not become Documentos.txt
+        QCOMPARE(r.kind, Typed::ExistingFolder);   // MEASURED: `Documentos` navigates, it does not become Documentos.txt
         QCOMPARE(r.path, u"/home/u/docs/sub"_s);
         r = resolveTypedWithSuffix(u"relatorio"_s, kCwd, kAny, kSave, u"txt"_s, nullptr, *fs, p);
         QCOMPARE(r.path, u"/home/u/docs/relatorio.txt"_s);   // the file that EXISTS after the suffix: the footer will confirm it
@@ -775,10 +775,10 @@ private Q_SLOTS:
         QCOMPARE(overwritePolicy(none, true), Overwrite::No);   // nothing there
         QCOMPARE(overwritePolicy(none, false), Overwrite::No);
         FileFacts f = FakeFs::present(FileType::Regular);
-        QCOMPARE(overwritePolicy(f, true), Overwrite::AskUser);   // MEDIDO: `X já existe. Deseja substituí-lo?`
+        QCOMPARE(overwritePolicy(f, true), Overwrite::AskUser);   // MEASURED: `X já existe. Deseja substituí-lo?`
         QCOMPARE(overwritePolicy(f, false), Overwrite::No);   // DontConfirmOverwrite
         f.writable = false;
-        QCOMPARE(overwritePolicy(f, true), Overwrite::AskUser);   // MEDIDO: read-only file asks the same question, no extra warning
+        QCOMPARE(overwritePolicy(f, true), Overwrite::AskUser);   // MEASURED: read-only file asks the same question, no extra warning
         for(FileType t : {FileType::Directory, FileType::Fifo, FileType::Socket, FileType::CharDevice, FileType::BlockDevice, FileType::Other}) {
             FileFacts s = FakeFs::present(t);
             QCOMPARE(overwritePolicy(s, true), Overwrite::Refuse);
@@ -800,14 +800,14 @@ private Q_SLOTS:
         QCOMPARE(overwritePolicy(toFifo, true), Overwrite::Refuse);
         FileFacts dangling = FakeFs::present(FileType::Symlink);
         dangling.danglingLink = true;
-        QCOMPARE(overwritePolicy(dangling, true), Overwrite::Refuse);   // SEGURANÇA: writing through it would create the target elsewhere
+        QCOMPARE(overwritePolicy(dangling, true), Overwrite::Refuse);   // SECURITY: writing through it would create the target elsewhere
         QCOMPARE(overwritePolicy(dangling, false), Overwrite::Refuse);
         FileFacts unknown = FakeFs::present(FileType::Regular);
         unknown.inconclusive = true;
         QCOMPARE(overwritePolicy(unknown, false), Overwrite::Refuse);   // nothing was decided: never "go ahead"
     }
     void overwriteCaseDifferenceIsAnotherFileOnLinux() {
-        // MEDIDO on Windows: RELATORIO.TXT asks about relatorio.txt. ESCOLHA on Linux: another file, no question.
+        // MEASURED on Windows: RELATORIO.TXT asks about relatorio.txt. CHOICE on Linux: another file, no question.
         QScopedPointer<FakeFs> fs(makeTree());
         const auto r = resolveTyped(u"RELATORIO.TXT"_s, kCwd, kAny, kSave, *fs, Policy());
         QCOMPARE(r.kind, Typed::File);
@@ -871,7 +871,7 @@ private Q_SLOTS:
         QCOMPARE(r.status, Result::Status::Accepted);
     }
     void commitRechecksTheIdentityAfterTheQuestion() {
-        // SEGURANÇA (TOCTOU, section 6.2): the user said Yes to the file as it was; anything that changed it since asks again.
+        // SECURITY (TOCTOU, section 6.2): the user said Yes to the file as it was; anything that changed it since asks again.
         struct Change { const char* what; std::function<void(FakeFs&, const QString&)> mutate; Result::Status want; };
         const QList<Change> changes = {
             {"replaced by another file (inode)", [](FakeFs& f, const QString& p) { f.lst[p].ino += 1; }, Result::Status::Changed},
@@ -1118,7 +1118,7 @@ private Q_SLOTS:
         QThread::msleep(1600);   // let the detached workers end before the next slot
     }
     void realFsDoesNotPileUpThreadsOnAHungFolder() {
-        // SEGURANÇA: Enter held down on a dead mount = many calls whose system call never returns: the number of workers is capped
+        // SECURITY: Enter held down on a dead mount = many calls whose system call never returns: the number of workers is capped
         setEnvironment(Environment());
         setRealFsTimeoutMs(20);
         std::atomic<int> probes{0};

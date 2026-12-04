@@ -305,7 +305,7 @@ private Q_SLOTS:
         QTest::keyClick(&menu, Qt::Key_Escape);
         QTRY_VERIFY(!menu.isVisible());
         QCOMPARE(spy.count(), 0);
-        // modal flavour: Esc -> IgnoreAction, Cancelar -> IgnoreAction, the rows -> their action
+        // modal flavour: Esc -> IgnoreAction, Cancel -> IgnoreAction, the rows -> their action
         for(const auto& tc : std::vector<std::pair<int, Qt::DropAction>>{{-1, Qt::IgnoreAction}, {1, Qt::CopyAction}, {2, Qt::MoveAction}, {3, Qt::LinkAction}, {4, Qt::IgnoreAction}}) {
             QTimer::singleShot(150, [tc] {
                 QMenu* m = nullptr;
@@ -394,7 +394,7 @@ private Q_SLOTS:
             auto three2 = ET::buildTabMenu(w, 3, 2);
             QVERIFY(three2.closeOthers->isEnabled() && !three2.closeRight->isEnabled());      // nothing to the right of the last tab (INFERRED)
             QVERIFY(!one.close->icon().isNull() && !one.duplicate->icon().isNull());
-            QVERIFY(one.closeOthers->icon().isNull() && one.closeRight->icon().isNull());     // measured: only Fechar guia and Duplicar guia have icons
+            QVERIFY(one.closeOthers->icon().isNull() && one.closeRight->icon().isNull());     // measured: only Close tab and Duplicate tab have icons
             QCOMPARE(one.menu->actions().size(), 4);                                           // no separator, nothing else
             delete one.menu; delete three0.menu; delete three2.menu;
         }
@@ -437,7 +437,7 @@ private Q_SLOTS:
                 auto* m = qobject_cast<QMenu*>(t);
                 if(!m || !m->isVisible() || m->objectName() != QLatin1String("explorerTabMenu")) continue;
                 poll.stop();
-                QAction* act = m->actions().value(others ? 1 : 2);   // Fechar outras guias / Fechar guias à direita
+                QAction* act = m->actions().value(others ? 1 : 2);   // Close other tabs / Close tabs to the right
                 used = act && act->isEnabled();
                 if(used) act->trigger();
                 m->close();
@@ -476,7 +476,7 @@ private Q_SLOTS:
                     auto* m = qobject_cast<QMenu*>(t);
                     if(!m || !m->isVisible() || m->objectName() != QLatin1String("explorerTabMenu")) continue;
                     poll.stop();
-                    if(QAction* act = m->actions().value(2)) act->trigger();   // Fechar guias à direita of tab 0
+                    if(QAction* act = m->actions().value(2)) act->trigger();   // Close tabs to the right of tab 0
                     m->close();
                     return;
                 }
@@ -586,11 +586,11 @@ private Q_SLOTS:
         };
         drive(1, [](QMenu* m) { QTest::keyClick(m, Qt::Key_Escape); });
         QCOMPARE(tabBar->count(), 3);                                      // Esc: nothing changed
-        drive(1, [](QMenu* m) { QTest::keyClick(m, Qt::Key_Up); QTest::keyClick(m, Qt::Key_Return); });   // Duplicar guia
+        drive(1, [](QMenu* m) { QTest::keyClick(m, Qt::Key_Up); QTest::keyClick(m, Qt::Key_Return); });   // Duplicate tab
         QTRY_COMPARE(tabBar->count(), 4);
-        drive(1, [](QMenu* m) { QTest::keyClick(m, Qt::Key_Down); QTest::keyClick(m, Qt::Key_Return); }); // Fechar guia
+        drive(1, [](QMenu* m) { QTest::keyClick(m, Qt::Key_Down); QTest::keyClick(m, Qt::Key_Return); }); // Close tab
         QTRY_COMPARE(tabBar->count(), 3);
-        drive(0, [](QMenu* m) { QTest::keyClick(m, Qt::Key_Down); QTest::keyClick(m, Qt::Key_Down); QTest::keyClick(m, Qt::Key_Down); QTest::keyClick(m, Qt::Key_Return); });   // à direita
+        drive(0, [](QMenu* m) { QTest::keyClick(m, Qt::Key_Down); QTest::keyClick(m, Qt::Key_Down); QTest::keyClick(m, Qt::Key_Down); QTest::keyClick(m, Qt::Key_Return); });   // to the right
         QTRY_COMPARE(tabBar->count(), 1);
         drive(0, [](QMenu* m) { QVERIFY(!m->actions().at(1)->isEnabled()); QTest::keyClick(m, Qt::Key_Escape); });   // one tab: the middle rows are disabled
     }

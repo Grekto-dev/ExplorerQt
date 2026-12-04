@@ -9,7 +9,7 @@ if(EXPLORER_TEST_HOOKS)
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endif()
 
-# Process lifetime with Propriedades open: needs the real event loop and Qt's default quit-on-last-window (the QtTest suites turn it off).
+# Process lifetime with Properties open: needs the real event loop and Qt's default quit-on-last-window (the QtTest suites turn it off).
 add_executable(tst_props_lifetime tst_props_lifetime.cpp)
 target_link_libraries(tst_props_lifetime PRIVATE pcmanfm-core Qt6::Core Qt6::Widgets)
 foreach(_mode with control)

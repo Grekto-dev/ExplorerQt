@@ -690,7 +690,7 @@ private Q_SLOTS:
                 return h->viewport()->mapTo(&dlg, QPoint(h->sectionViewportPosition(logical) + h->sectionSize(logical) - 1, 10));
             };
             drag(dlg, divider(1), +35);    // Data
-            drag(dlg, divider(0), -60);    // Nome
+            drag(dlg, divider(0), -60);    // Name
             QWidget* nav = dlg.parts()->navPane();
             drag(dlg, dlg.parts()->mapTo(&dlg, QPoint(nav->geometry().right() + 3, nav->geometry().center().y())), +45);
             chosenCols = cols(dlg); chosenNav = dlg.parts()->navPane()->width(); chosenSize = dlg.visibleSize();
@@ -946,8 +946,8 @@ private Q_SLOTS:
         QTRY_VERIFY(dlg.parts()->navTree() != nullptr);   // the navigation pane is built one event-loop turn after the show
         QTest::qWait(150);
         dlg.footer()->nameCombo()->setFocus(Qt::OtherFocusReason);
-        // measured (round2/F, real focus by GetGUIThreadInfo): Nome -> Tipo -> Abrir -> Cancelar -> Subir -> address crumbs -> search -> commands ->
-        // navigation pane -> list, then back to Nome. The REAL Tab key walks it (Qt's own focus chain jumped from Cancelar to the list).
+        // measured (round2/F, real focus by GetGUIThreadInfo): Name -> Type -> Open -> Cancel -> Up -> address crumbs -> search -> commands ->
+        // navigation pane -> list, then back to Name. The REAL Tab key walks it (Qt's own focus chain jumped from Cancel to the list).
         const auto where = [&](QWidget* fw) -> QString {
             const auto& f = *dlg.footer();
             if(!fw) return u"none"_s;

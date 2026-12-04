@@ -596,7 +596,7 @@ private Q_SLOTS:
             d->hide();
         }
     }
-    // The measured rows / header stay: only the window and the room of the list grow; Nome takes the extra, the other columns keep 144 / 120 / 80.
+    // The measured rows / header stay: only the window and the room of the list grow; Name takes the extra, the other columns keep 144 / 120 / 80.
     void theExtraRoomGoesToTheNameColumnAndNothingElseScales() {
         if(fontScale() != 1.0) QSKIP("measured at 100 % of the font");
         QTranslator en;
@@ -617,15 +617,15 @@ private Q_SLOTS:
         QList<int> widths;
         for(int v = 0; v < h->count(); ++v) if(!h->isSectionHidden(h->logicalIndex(v)) && h->sectionSize(h->logicalIndex(v)) > 0) widths << h->sectionSize(h->logicalIndex(v));
         QVERIFY2(widths.size() >= 4, qPrintable(QString::number(widths.size())));
-        QVERIFY2(widths.at(0) > ExplorerFdView::kColName, qPrintable(QString::number(widths.at(0))));   // Nome grew ...
-        QCOMPARE(widths.at(1), int(ExplorerFdView::kColDate));              // ... Data 144, Tipo 120, Tamanho 80 did not
+        QVERIFY2(widths.at(0) > ExplorerFdView::kColName, qPrintable(QString::number(widths.at(0))));   // Name grew ...
+        QCOMPARE(widths.at(1), int(ExplorerFdView::kColDate));              // ... Data 144, Type 120, Size 80 did not
         QCOMPARE(widths.at(2), int(ExplorerFdView::kColType));
         QCOMPARE(widths.at(3), int(ExplorerFdView::kColSize));
         QCOMPARE(widths.at(0) + widths.at(1) + widths.at(2) + widths.at(3), viewport);   // no empty strip to the right, no horizontal scroll bar
         QVERIFY(!tree->horizontalScrollBar()->isVisible());
         // the row pitch is the measured one
         if(tree->model() && tree->model()->rowCount() > 1) QCOMPARE(tree->visualRect(tree->model()->index(1, 0)).y() - tree->visualRect(tree->model()->index(0, 0)).y(), int(ExplorerFdView::kRowHeight));
-        // narrower than the measured width: Nome stays 272 (the Size column is reached by scrolling, as on Windows)
+        // narrower than the measured width: Name stays 272 (the Size column is reached by scrolling, as on Windows)
         d.resize(d.size() - QSize(981 - 700, 0));   // a 700 px frame: the list is narrower than the four measured columns
         QTest::qWait(150);
         QCOMPARE(h->sectionSize(h->logicalIndex(0)), int(ExplorerFdView::kColName));

@@ -332,7 +332,7 @@ private Q_SLOTS:
         }
         m->close();
         delete m;
-        // a bin with something in it: Esvaziar Lixeira is live and keeps its icon; Expandir of a parent is the bold default
+        // a bin with something in it: Esvaziar Recycle Bin is live and keeps its icon; Expandir of a parent is the bold default
         NM::Context trash = ctxOf(K::Trash); trash.trashEmpty = false; trash.hasChildren = true;
         m = NM::buildMenu(trash, hooks, nullptr);
         QVERIFY(m->actions().first()->font().bold() && m->actions().first()->isEnabled());
@@ -352,7 +352,7 @@ private Q_SLOTS:
         for(QAction* a : m->actions()) if(a->menu() && NM::plain(a->text()) == QLatin1String("Novo")) { QCOMPARE(a->menu()->actions().size(), 1); a->menu()->actions().first()->trigger(); }
         QCOMPARE(got, QList<C>{C::NewFolder});
         delete m;
-        // no real Enviar para target: the row (and its separators) disappear
+        // no real Send to target: the row (and its separators) disappear
         hooks.sendTo = [](QMenu*) -> QMenu* { return nullptr; };
         m = NM::buildMenu(ctx, hooks, nullptr);
         QStringList t; for(QAction* a : m->actions()) t << (a->isSeparator() ? QStringLiteral("-") : NM::plain(a->text()));

@@ -1,10 +1,10 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Grekto
-# Sessão PRIVADA para o spike do portal. Nada toca ~/.config, ~/.local, nem o barramento real.
-#   session.sh start [SCRATCH]   cria scratch, Xephyr privado, dbus-daemon privado (arquivos .pid em $S/log)
-#   session.sh stop  [SCRATCH]   mata SÓ os PIDs gravados em $S/log/*.pid (por PID, nunca pkill)
-#   . session.sh env SCRATCH     (via `source`) exporta o ambiente privado
+# PRIVATE session for the portal spike. Nothing touches ~/.config, ~/.local, nor the real bus.
+#   session.sh start [SCRATCH]   creates the scratch dir, a private Xephyr, a private dbus-daemon (.pid files in $S/log)
+#   session.sh stop  [SCRATCH]   kills ONLY the PIDs recorded in $S/log/*.pid (by PID, never pkill)
+#   . session.sh env SCRATCH     (via `source`) exports the private environment
 set -u
 cmd=${1:-}; S=${2:-${S:-}}
 priv_env() {
@@ -12,7 +12,7 @@ priv_env() {
          XDG_RUNTIME_DIR=$S/rt TMPDIR=$S/tmp XDG_STATE_HOME=$S/state
   export XDG_DATA_DIRS=/usr/local/share:/usr/share XDG_CONFIG_DIRS=/etc/xdg
   export DBUS_SESSION_BUS_ADDRESS=unix:path=$S/rt/bus
-  export DBUS_SYSTEM_BUS_ADDRESS=unix:path=$S/rt/nonexistent-system-bus   # nunca o barramento de sistema real
+  export DBUS_SYSTEM_BUS_ADDRESS=unix:path=$S/rt/nonexistent-system-bus   # never the real system bus
   export XDG_CURRENT_DESKTOP=${PORTAL_SPIKE_DESKTOP:-X-Cinnamon}
   unset XDG_SESSION_ID XDG_SESSION_DESKTOP XDG_SESSION_CLASS DBUS_STARTER_ADDRESS DBUS_STARTER_BUS_TYPE \
         XAUTHORITY WAYLAND_DISPLAY GTK_MODULES
@@ -22,7 +22,7 @@ case $cmd in
   env) priv_env ;;
   start)
     mkdir -p "$S"/{home,cfg,data,cache,rt,tmp,state,log,bin}; chmod 700 "$S/rt"
-    # Xephyr aninhado: DISPLAY=:0/XAUTHORITY só no env do Xephyr; os clientes usam o DISPLAY novo.
+    # nested Xephyr: DISPLAY=:0/XAUTHORITY only in the Xephyr's env; the clients use the new DISPLAY.
     rm -f "$S/log/display"
     DISPLAY=:0 XAUTHORITY=$HOME/.Xauthority setsid Xephyr "${PORTAL_SPIKE_DISPLAY:-:77}" -screen 640x480 -no-host-grab >"$S/log/xephyr.out" 2>&1 &
     echo $! > "$S/log/xephyr.pid"

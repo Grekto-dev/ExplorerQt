@@ -331,7 +331,7 @@ private Q_SLOTS:
         QCOMPARE(h->visualIndex(type), 2);
         dragDivider(t, type, +30);
         const int typeW = sz(*w, type), dateW = sz(*w, date);
-        // drag the Tipo header over the Data header (a real header drag)
+        // drag the Type header over the Data header (a real header drag)
         const QPoint from(h->sectionViewportPosition(type) + typeW / 2, h->height() / 2);
         const QPoint to(h->sectionViewportPosition(date) + dateW / 4, h->height() / 2);
         drag(h->viewport(), from, to, 10);
@@ -415,7 +415,7 @@ private Q_SLOTS:
         QVERIFY(sz(*w, c) != original);
         QTest::qWait(400);
         QVERIFY(ExplorerFolderViews::instance()->columnsFor(dirs_.at(0)));
-        ExplorerFolderViews::instance()->clear();   // what Opções de Pasta > Redefinir Pastas calls
+        ExplorerFolderViews::instance()->clear();   // what Folder Options > Reset Folders calls
         QVERIFY(!ExplorerFolderViews::instance()->columnsFor(dirs_.at(0)));
         QVERIFY(ExplorerFolderViews::instance()->defaultColumns(u"details"_s).isEmpty());
         QFile f(storeFile()); QVERIFY(f.open(QIODevice::ReadOnly));
@@ -432,7 +432,7 @@ private Q_SLOTS:
         dragDivider(treeOf(*w), c, +60);
         QVERIFY(sz(*w, c) > factory + 50);
         QTest::qWait(400);
-        // what Opções de Pasta > Redefinir Pastas does (explorerfolderoptions.cpp apply())
+        // what Folder Options > Reset Folders does (explorerfolderoptions.cpp apply())
         ExplorerFolderViews::instance()->clear();
         st().setCustomColumnWidths(Settings::defaultColumnWidths());
         st().setHiddenColumns({});
@@ -475,7 +475,7 @@ private Q_SLOTS:
         ExplorerTheme::apply(ThemePreference::System);
     }
 
-    // ---- Início (Recentes) and Este Computador (Detalhes) draw their own columns ----------------------------------------------------------------
+    // ---- Home (Recent) and This PC (Details) draw their own columns ----------------------------------------------------------------
     void theRecentesColumnsAreResizableAndPersist() {
         auto w = open(u"home:///"_s, 1500);
         TabPage* tab = w->currentPage();
@@ -520,7 +520,7 @@ private Q_SLOTS:
         QTest::qWait(150);
         const QMap<int, int> before = page->columnWidths();
         QCOMPARE(before.value(1), 200);
-        const QPoint d(14 + before.value(0) + before.value(1) - 0, 10);   // the right edge of Tipo
+        const QPoint d(14 + before.value(0) + before.value(1) - 0, 10);   // the right edge of Type
         drag(page->viewport(), d, d + QPoint(55, 0));
         const QMap<int, int> after = page->columnWidths();
         QVERIFY2(qAbs(after.value(1) - (before.value(1) + 55)) <= 1, qPrintable(u"%1 -> %2"_s.arg(before.value(1)).arg(after.value(1))));

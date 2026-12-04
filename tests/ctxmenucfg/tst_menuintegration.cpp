@@ -309,7 +309,7 @@ private Q_SLOTS:
             for(const QString& item : baseline) if(item != S("-")) QVERIFY2(t.contains(item), qPrintable(item));
         });
         QVERIFY(ExplorerMenuStore::currentFileCorrupt());
-        // a VALID document with a user order (everything reversed: Propriedades first) and one custom entry customises the real menu
+        // a VALID document with a user order (everything reversed: Properties first) and one custom entry customises the real menu
         EMC::Config reversed = EMC::defaultConfig();
         std::reverse(reversed.item.begin(), reversed.item.end());
         reversed.item.push_back(custom(S("custom.x"), S("Meu"), S("true")));

@@ -485,7 +485,7 @@ private Q_SLOTS:
         QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
     }
 
-    void everyDialogFollowsADarkApplication() {   // w19: Preferências, Conectar and the launcher were light-only
+    void everyDialogFollowsADarkApplication() {   // w19: Preferences, Connect and the launcher were light-only
         QApplication::setPalette(appPalette(true));
         for(const char* name : {"connect", "preferences", "launcher"}) {
             QWidget owner;
