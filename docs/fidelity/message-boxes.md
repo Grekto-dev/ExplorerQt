@@ -116,7 +116,7 @@ x = 12; `setCloseOnly(bool)` still exists and selects `ListClose`). The shadow m
 
 ## 5. Severity icons (hand-drawn, inline SVG)
 
-No Microsoft assets: four drawings of our own in a 32×32 `viewBox`, colours adjusted **by eye** against `M-A/icons/*-32px.png` (measured) — circle `#EA6322→#D94106` with a thin white X (Error); triangle `#FFE000→#FFBC00` with outline `#DC9506` and "!" `#1B1B1B` (Warning); disc `#1798E1→#047DD5` with a white "i" / "?" (Information / Question). Rasterised at the monitor's DPR (sharp at 1/1.5/2). Differences seen by eye (2× sheet): the VM's "!" and "i" are slightly thinner and the VM's triangle has a lower base; the rest matches in shape and colour.
+Without Microsoft assets: four drawings of our own in a 32×32 `viewBox`, colours adjusted **by eye** against `M-A/icons/*-32px.png` (measured) — circle `#EA6322→#D94106` with a thin white X (Error); triangle `#FFE000→#FFBC00` with outline `#DC9506` and "!" `#1B1B1B` (Warning); disc `#1798E1→#047DD5` with a white "i" / "?" (Information / Question). Rasterised at the monitor's DPR (sharp at 1/1.5/2). Differences seen by eye (2× sheet): the VM's "!" and "i" are slightly thinner and the VM's triangle has a lower base; the rest matches in shape and colour.
 
 ## 6. Frame (`ExplorerDialogChrome`)
 
@@ -180,7 +180,7 @@ if(box.exec() == QMessageBox::Yes) { ... }
 1. **Font.** The app uses Selawik 9 pt (Noto Sans in Xephyr without embedded fonts); Windows uses Segoe UI. The text is ≈ 7–10% wider: the one-button box comes out 159 px (offscreen, Selawik) / 164 px (X11) wide instead of 154; with 2 and 3 buttons the width comes from the buttons and matches (202, 286).
 2. **Title strip and border.** The VM has Mica tinted by the wallpaper (`#F9F0F1`) and a translucent border; the app uses the neutral `#F3F3F3` / `#202020` and an opaque border (`#ADADAD` / `#3D3D3D`). Neutral Mica colour: NOT MEASURED.
 3. The app's **X glyph** is a little darker/thicker than the VM's; the disabled state matches.
-4. **Icons**: "!" and "i" marginally thicker than the VM's (adjusted by eye; no Microsoft assets).
+4. **Icons**: "!" and "i" marginally thicker than the VM's (adjusted by eye; without Microsoft assets).
 5. ~~Trash/sheet icon with an orange X~~ — drawn in batch L2 (§11).
 6. The `Confirm` **focus ring** always appears (in Windows only if opened by keyboard).
 7. **Monitor centre** without discounting the taskbar (≤ 24 px vertical difference relative to the VM).
