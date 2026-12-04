@@ -28,7 +28,7 @@ namespace {
 int g_perFileMs = 30000, g_totalMs = 180000;
 bool g_busy = false;
 
-// The 400 ms input shield of the delete boxes: a key that reaches the box in its first 400 ms (Esc excepted: it answers Cancelar, the safe
+// The 400 ms input shield of the delete boxes: a key that reaches the box in its first 400 ms (Esc excepted: it answers Cancel, the safe
 // answer) is dropped, together with the shortcuts, so a stray Enter / Space cannot start a download.
 class DisclaimerShield final : public QObject {
 public:

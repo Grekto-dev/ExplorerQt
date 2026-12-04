@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// "Início" page (home:///): own Qt widget that replaces the Fm::FolderView for that location, like the Este Computador page.
+// "Início" page (home:///): own Qt widget that replaces the Fm::FolderView for that location, like the This PC page.
 // Sections as measured in the Windows 11 reference (docs/fidelity/home-page.md, .state/p8/w19-ref/home/{a0.uia.txt,*.png}):
-//   "Acesso rápido" (collapsible tiles: known folders, pinned and frequent folders) and, below it, a collapsible list with three pills:
-//   Recentes (Nome / Data de acesso / Atividade), Favoritos, Compartilhado.
+//   "Quick access" (collapsible tiles: known folders, pinned and frequent folders) and, below it, a collapsible list with three pills:
+//   Recent (Name / Date accessed / Activity), Favorites, Shared.
 // Data comes from an ExplorerHomeSource (replaceable); nothing here touches the disk or the network on the GUI thread.
 #ifndef EXPLORERHOMEPAGE_H
 #define EXPLORERHOMEPAGE_H
@@ -43,7 +43,7 @@ inline constexpr int kPlateInset = 3;          // the visible plate: 264x58
 inline constexpr int kTileIconX = 79, kTileIconY = 8, kTileIcon = 48;
 inline constexpr int kTileTextX = 139, kTileNameY = 8, kTileSubY = 24, kTileLineH = 16;
 inline constexpr int kTilePinX = 148, kTilePinY = 48;       // centre of the pin glyph
-inline constexpr int kTileTextMaxPinned = 106, kTileTextMax = 114;   // INFERIDO: the frames elide "Armazenado local..." at 106 px and "Windows (C:\\Usuár..." at 114 px of Segoe UI ink; Selawik is ~8 % wider
+inline constexpr int kTileTextMaxPinned = 106, kTileTextMax = 114;   // INFERRED: the frames elide "Armazenado local..." at 106 px and "Windows (C:\\Usuár..." at 114 px of Segoe UI ink; Selawik is ~8 % wider
 inline constexpr int kQuickBottomPad = 4;      // the group is rows*60+4 high
 inline constexpr int kGapExpanded = 5, kGapCollapsed = 6;     // quick group bottom -> pill group
 inline constexpr int kPillGroupChevronDY = 6;
@@ -80,7 +80,7 @@ public:
     bool dark() const;
     void setFilter(const QString& text);
     // Wave 22: the "Filtro" button of the command bar (by file type). While a type is chosen "Acesso rápido" is hidden and the lists show only that type; the
-    // state belongs to the page instance (leaving Início and coming back, or a new tab, starts with "Todos os Tipos de Arquivo").
+    // state belongs to the page instance (leaving Home and coming back, or a new tab, starts with "Todos os Tipos de Arquivo").
     HomeTypeFilter typeFilter() const { return typeFilter_; }
     void setTypeFilter(HomeTypeFilter type);
     bool quickHidden() const { return typeFilter_ != HomeTypeFilter::All; }
@@ -101,7 +101,7 @@ public:
     // ---- state (also used by the tests) ----
     int tileCount() const { return tiles_.size(); }
     int rowCount() const { return rows_.size(); }
-    int itemCount() const { return tiles_.size() + rows_.size(); }     // "N itens" (INFERIDO: the Windows counter is 9 tiles + 20 rows in the frames)
+    int itemCount() const { return tiles_.size() + rows_.size(); }     // "N itens" (INFERRED: the Windows counter is 9 tiles + 20 rows in the frames)
     QStringList tileUris() const;
     QStringList rowUris() const;
     QString tileName(int i) const { return tiles_.value(i).name; }
@@ -138,8 +138,8 @@ public:
     QString emptyTitle() const;
     QString emptyBody() const;
     QStringList emptyBodyLines() const;      // the body wrapped as it is drawn (20 px apart)
-    bool recentsAreOff() const;              // Recentes with "Mostrar arquivos usados recentemente" off: the permission state
-    QRect emptyLinkRect() const;           // "Abrir configurações de privacidade em Opções de Pasta" (Recentes off), empty otherwise
+    bool recentsAreOff() const;              // Recent with "Mostrar arquivos usados recentemente" off: the permission state
+    QRect emptyLinkRect() const;           // "Abrir configurações de privacidade em Opções de Pasta" (Recent off), empty otherwise
     QString emptyLinkText() const;
     QString tileToolTip(int i) const;
     QString rowToolTip(int i) const;
@@ -152,8 +152,8 @@ public:
     // hooks the host wires
     std::function<void(const QString& uri)> showProperties;
 
-    // Wave 26: the widths of the two resizable columns of the Recentes list, logical px: 0 = Nome (from the header's text to where the date
-    // column starts), 1 = Data de acesso (to where Atividade starts); dragged by their (invisible, like the Windows ones) dividers, double click
+    // Wave 26: the widths of the two resizable columns of the Recent list, logical px: 0 = Name (from the header's text to where the date
+    // column starts), 1 = Date accessed (to where Activity starts); dragged by their (invisible, like the Windows ones) dividers, double click
     // = fit to content. The host remembers them (folder-views.json: "home:///" + the "home" default).
     QMap<int, int> columnWidths() const;
     void setColumnWidths(const QMap<int, int>& widths);
@@ -164,7 +164,7 @@ Q_SIGNALS:
     void openFolderRequested(const QString& uri, int target);   // OpenTarget; the host navigates
     void openFileRequested(const QString& uri);                 // the host launches it
     void openLocationRequested(const QString& uri, int target); // the folder that holds the file; the host selects the file
-    void privacySettingsRequested();                            // the link of the "Recentes desativado" state: the host opens Opções de Pasta
+    void privacySettingsRequested();                            // the link of the "Recentes desativado" state: the host opens Folder Options
     void statusChanged();
     void backRequested();
     void typeFilterChanged();

@@ -16,10 +16,10 @@
 // docs/fidelity/message-boxes.md:
 //   1. Pick the profile of the box you want:
 //        Profile::Win32    Windows' MessageBox() (errors, warnings, information, "Sim/Não" questions): 75 x 23 buttons, light even in a dark app,
-//                          centred on the monitor, first button = default, Sim/Não without Cancelar cannot be closed with Esc / X.
+//                          centred on the monitor, first button = default, Yes/No without Cancel cannot be closed with Esc / X.
 //        Profile::Confirm  "Excluir Arquivo / Pasta / Vários Arquivos" (482 px wide, icon slot 37 x 39, data block with a 60 x 60 thumbnail, 89 x 26
-//                          buttons, body = strip colour, follows the dark theme, centred on the owner): Esc / X = Não.
-//        Profile::Shell    "Renomear" / "Renomear Arquivo" TaskDialogs (66 x 21 buttons, strip with a line, optional 12 pt instruction): Esc / X = Não.
+//                          buttons, body = strip colour, follows the dark theme, centred on the owner): Esc / X = No.
+//        Profile::Shell    "Renomear" / "Renomear Arquivo" TaskDialogs (66 x 21 buttons, strip with a line, optional 12 pt instruction): Esc / X = No.
 //   2. Build with the builder (ExplorerMessageBox box(parent); box.setProfile(...); setSeverity / setIconPixmap / setTitle / setText /
 //      setInformativeText / setDataLines(lines, thumbnail) / setStandardButtons or addButton(text, Role, id) / setDefaultButton(id) /
 //      setEscapeButton(id) / setInstruction(bool) / exec()) or with the QMessageBox-like statics (information / warning / critical / question /

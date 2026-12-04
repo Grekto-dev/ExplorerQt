@@ -43,7 +43,7 @@ public:
         Result result = Result::Skip;
     };
     // Shows the Windows comparison list page for `items` (a single file or all of them). Continue = "Continuar" (`decisions` is filled,
-    // one per item, in order), Cancel = Cancelar / close button, Back = Esc. Test seam: a script replaces the window.
+    // one per item, in order), Cancel = Cancel / close button, Back = Esc. Test seam: a script replaces the window.
     enum class ListOutcome { Cancel, Continue, Back };
     static ListOutcome decideEach(const QVector<ConflictItem>& items, QVector<Decision>* decisions, QWidget* parent = nullptr);
     struct Script {
@@ -56,14 +56,14 @@ public:
     static ExplorerConflictDialog* single(const QString& summaryHtml, const FileFacts& src, const FileFacts& dest, QWidget* parent = nullptr);
     // `atLeast`: the count is only a lower bound (the walk was cut short): "pelo menos N".
     static ExplorerConflictDialog* multiple(const QString& summaryHtml, int count, QWidget* parent = nullptr, bool atLeast = false);
-    // Error page (Arquivo em Uso, permission, other): `title`, `message`, optional file facts; buttons Tentar novamente / Cancelar.
+    // Error page (File In Use, permission, other): `title`, `message`, optional file facts; buttons Try again / Cancel.
     static ExplorerConflictDialog* error(const QString& title, const QString& message, const FileFacts& file, QWidget* parent = nullptr,
                                        ErrorChoices choices = ErrorChoices::RetryCancel);
 
     Result result() const { return result_; }
     Kind kind() const { return kind_; }
     // The comparison page "Conflito de Arquivo" for this one file (checkboxes of the versions to keep); returns Cancel when dismissed
-    // (Cancelar / close button), Back on Esc. Same list page as decideEach(), with a single row.
+    // (Cancel / close button), Back on Esc. Same list page as decideEach(), with a single row.
     Result compare();
     // Runs the page: exec(), or the test script's answer. The result is stored in result().
     void run();
@@ -130,7 +130,7 @@ class QScrollBar;
 
 // "Conflito de Arquivo 1" / "N Conflitos de arquivo no Total" (measured on the VM, docs/fidelity/transfer-dialog.md section 4): ONE list for
 // every conflicting file with a check box per version (source / destination) in each row, a tri-state header box per column,
-// "Ignorar N arquivos com mesma data e tamanho" (hides the identical pairs; they are skipped) and Continuar / Cancelar.
+// "Ignorar N arquivos com mesma data e tamanho" (hides the identical pairs; they are skipped) and Continuar / Cancel.
 class ExplorerConflictListDialog : public QDialog {
     Q_OBJECT
 public:

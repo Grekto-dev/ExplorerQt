@@ -6,7 +6,7 @@
 // shows what GIO answers, asks, and explains. Rules (each has a test in tests/defaultfm):
 //  * the state is read from the system (not from a setting): when the page is first shown, after each action, and whenever mimeapps.list or the
 //    applications change (the singleton watcher of ExplorerAppIcons: no new inotify instance);
-//  * nothing is written until the user confirms; Cancelar is the default of the confirmation;
+//  * nothing is written until the user confirms; Cancel is the default of the confirmation;
 //  * the button says what it will do ("Definir como gerenciador de arquivos padrão" / "Reverter ao gerenciador anterior") and the line above it
 //    says who the previous application was (name read from its .desktop now);
 //  * without a launcher of ExplorerQt (a copy run from a build) the button is disabled and the hint says why;

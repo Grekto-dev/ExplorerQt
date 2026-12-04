@@ -36,7 +36,7 @@ Q_SIGNALS:
     void changed();        // some type got another icon (or its first one): the views repaint the icon column
     void namesChanged();   // some type got another application NAME (or its first one): the Type column and the order by it follow
     // mimeapps.list or an applications directory changed (same watchers, same 400 ms coalescing window as the icon re-resolution): whoever shows
-    // the default application of a type (Preferences > Gerenciador de arquivos padrão) reads it again. Emitted even when no icon changed.
+    // the default application of a type (Preferences > Other apps > Default file manager) reads it again. Emitted even when no icon changed.
     void associationsChanged();
 };
 

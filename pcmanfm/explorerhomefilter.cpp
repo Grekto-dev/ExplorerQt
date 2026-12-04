@@ -36,7 +36,7 @@ QString buttonText(HomeTypeFilter type) {
 
 QStringList extensions(HomeTypeFilter type) {
     // docx / xlsx / pptx / png / mp4 / pdf are MEASURED; the other members of each family are INFERRED (RESUMO §3). The labels are neutral
-    // (Documentos / Planilhas / Apresentações, w41), so the open formats of each kind (odt, ods, odp) are listed with the Office ones.
+    // (Documentos / Planilhas / Presentations, w41), so the open formats of each kind (odt, ods, odp) are listed with the Office ones.
     switch(type) {
     case HomeTypeFilter::All: return {};
     case HomeTypeFilter::Word: return {QStringLiteral("doc"), QStringLiteral("docx"), QStringLiteral("docm"), QStringLiteral("dot"), QStringLiteral("dotx"), QStringLiteral("dotm"),

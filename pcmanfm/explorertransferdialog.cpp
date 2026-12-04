@@ -424,7 +424,7 @@ void ExplorerTransferDialog::setSourceFiles(const Fm::FilePathList& files) {
     sourcePaths_ = files;
     sourceCount_ = std::max<std::size_t>(files.size(), 1);
     if(!files.empty() && files.front().hasUriScheme("trash")) {
-        // Debug 6 (QA2 T2): restoring from the Lixeira read "Restaurando 1 item: trash:" (the folder of "trash:///x" is "trash:")
+        // Debug 6 (QA2 T2): restoring from the Recycle Bin read "Restaurando 1 item: trash:" (the folder of "trash:///x" is "trash:")
         sourceName_ = safeName(QCoreApplication::translate("PCManFM::ExplorerNav", "Lixeira"));
     }
     else if(!files.empty()) {
@@ -705,7 +705,7 @@ void ExplorerTransferDialog::reject() {
     // destroys the dialog when the job truly ends. Esc and the window ✕ end up here too, without confirmation
     // (QDialog behaviour inherited here; not observed on Windows).
     using State = ExplorerTransferController::State;
-    abandonTooLarge();                              // Cancelar / Esc / the X / Alt+F4: whatever the user said Sim to for the Lixeira is dropped, whatever the backend answers
+    abandonTooLarge();                              // Cancel / Esc / the X / Alt+F4: whatever the user said Yes to for the Recycle Bin is dropped, whatever the backend answers
     if(cancelRequested_) return;                    // one backend request only
     QPointer<ExplorerTransferDialog> self(this);
     bool accepted = false;
@@ -936,7 +936,7 @@ Fm::FileOperationJob::FileExistsAction ExplorerTransferDialog::engineAction(int 
     case R::KeepBoth:
         newDest = keepBothTarget(dest.path(), dest.isDir());
         return Job::RENAME;
-    default: return Job::CANCEL;   // closing the window, Esc, Cancelar: the whole operation stops and nothing is overwritten
+    default: return Job::CANCEL;   // closing the window, Esc, Cancel: the whole operation stops and nothing is overwritten
     }
 }
 
@@ -1049,9 +1049,9 @@ Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSe
     if(severity < Sev::MODERATE) return Fm::Job::ErrorAction::CONTINUE;
     showNow();     // an error page: the window comes with it
     const bool critical = severity == Sev::CRITICAL;
-    // An item that does not fit in the Lixeira: Windows asks "Este arquivo é muito grande para a Lixeira. Deseja excluí-lo permanentemente?"
+    // An item that does not fit in the Recycle Bin: Windows asks "Este arquivo é muito grande para a Lixeira. Deseja excluí-lo permanentemente?"
     // (measured, M-B). The overlay's trash job raises this only for errors other than NOT_SUPPORTED (that one it handles by itself, afterwards).
-    // Nothing is deleted here: a Sim only notes the item, which is deleted (the box said so) once the trash operation has ended; Não leaves it.
+    // Nothing is deleted here: a Yes only notes the item, which is deleted (the box said so) once the trash operation has ended; No leaves it.
     if(!critical && operation_ && operation_->type() == Fm::FileOperation::Trash && PCManFM::ExplorerFilePrompts::isTooLargeForTrash(err)) {
         Fm::FilePath item = backendJob_ ? backendJob_->currentFile() : Fm::FilePath();
         if(!item.isValid() && sourcePaths_.size() == 1) item = sourcePaths_.front();    // the job names the item it is on; a lone source is the only candidate
@@ -1066,7 +1066,7 @@ Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSe
             }
             tooLarge_->add(item, identity);
         }
-        return Fm::Job::ErrorAction::CONTINUE;      // the trash job goes on with the next item; this one stays unless the user said Sim
+        return Fm::Job::ErrorAction::CONTINUE;      // the trash job goes on with the next item; this one stays unless the user said Yes
     }
     const QString detail = err && err->message ? safeName(ExplorerTransferFormat::glibError(QString::fromUtf8(err->message), currentFileName_)) : QString();
     QString title = tr("Erro");
@@ -1093,7 +1093,7 @@ Fm::Job::ErrorAction ExplorerTransferDialog::error(GError* err, Fm::Job::ErrorSe
         if(result == R::Retry) return Fm::Job::ErrorAction::RETRY;
         if(result == R::Skip) return Fm::Job::ErrorAction::CONTINUE;
     }
-    if(deferred) deferred->cancel();      // gave up the whole operation (or a critical error ended it): nothing noted for the Lixeira is deleted
+    if(deferred) deferred->cancel();      // gave up the whole operation (or a critical error ended it): nothing noted for the Recycle Bin is deleted
     return Fm::Job::ErrorAction::ABORT;   // "Cancelar", X, Esc: the user gave up the whole operation (an explicit, labelled choice)
 }
 

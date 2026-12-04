@@ -199,7 +199,7 @@ ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
                                                            : in.mountInfoText;
         if(!text.isEmpty()) { budget.mounts = CrumbIO::MountTable::parse(text); budget.haveMounts = true; }
     }
-    // ---- Acesso rápido ----
+    // ---- Quick access ----
     QSet<QString> seen;
     for(const auto& pin : in.pins) {
         ExplorerHomeFolder f;
@@ -255,7 +255,7 @@ ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
         snap.quick.append(f);
         ++frequent;
     }
-    // ---- Recentes: the system list + the files opened through the app, one row per URI (the newest access wins) ----
+    // ---- Recent: the system list + the files opened through the app, one row per URI (the newest access wins) ----
     if(!in.xbelPath.isEmpty() || !in.opened.isEmpty()) {
         QHash<QString, ExplorerHomeFile> byUri;
         if(!in.xbelPath.isEmpty()) {
@@ -279,7 +279,7 @@ ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
             if(completeFile(f, false, &budget)) snap.recent.append(f);
         }
     }
-    // ---- Favoritos ----
+    // ---- Favorites ----
     for(const QString& uri : in.favorites) {
         ExplorerHomeFile f;
         f.uri = uri;

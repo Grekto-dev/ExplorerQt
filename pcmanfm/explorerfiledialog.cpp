@@ -278,7 +278,7 @@ public:
     }
 
     void applyTabOrder() {
-        // measured (round2/F): Nome, Tipo, Abrir, Cancelar, then the upper part (Subir ... the list last). The footer's editable combos take the
+        // measured (round2/F): Name, Type, Open, Cancel, then the upper part (Up ... the list last). The footer's editable combos take the
         // focus themselves; the parts report their own measured chain (it changes when the crumbs or the list are recreated: they re-chain themselves).
         QList<QWidget*> seq{footer->nameCombo(), footer->typeCombo(), footer->foldersLink(), footer->acceptButton(), footer->cancelButton()};
         seq << parts->tabChain();
@@ -290,8 +290,8 @@ public:
         }
     }
 
-    // The measured Tab stops in order. Qt's own chain is NOT trusted for the walk (it jumped from Cancelar straight to the list in the real
-    // dialog although nextInFocusChain() had Subir next): the dialog walks THIS list in focusNextPrevChild().
+    // The measured Tab stops in order. Qt's own chain is NOT trusted for the walk (it jumped from Cancel straight to the list in the real
+    // dialog although nextInFocusChain() had Up next): the dialog walks THIS list in focusNextPrevChild().
     QList<QWidget*> tabSequence() const {
         QList<QWidget*> seq{footer->nameCombo(), footer->typeCombo(), footer->foldersLink(), footer->acceptButton(), footer->cancelButton()};
         seq << parts->tabChain();

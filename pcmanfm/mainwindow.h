@@ -108,7 +108,7 @@ public:
 
     // Common tail for legacy actions and A09: restore the Details layout and sync the active tab's menu.
     void viewModeChanged(TabPage* page);
-    // Classic context menu "Exibir": one exclusive entry per available Visualizar mode (same actions as the toolbar menu).
+    // Classic context menu "Exibir": one exclusive entry per available View mode (same actions as the toolbar menu).
     void fillContextViewMenu(QMenu* menu);
 
     // The folder of every tab of this window (all view frames, in order): what a restart reopens (Application::restartForLanguage()).
@@ -296,7 +296,7 @@ private:
     QToolBar* explorerCommands_ = nullptr;
     QLineEdit* explorerSearch_ = nullptr;
     QAction* explorerShare_ = nullptr;
-    class ExplorerHomeFilterButton* explorerFilter_ = nullptr;   // "Filtro" of Início (explorerhomefilter.cpp); its action is visible only on that page
+    class ExplorerHomeFilterButton* explorerFilter_ = nullptr;   // "Filtro" of Home (explorerhomefilter.cpp); its action is visible only on that page
     QAction* explorerFilterAction_ = nullptr;
     QPointer<class ExplorerHomeFilterPopup> explorerFilterPopup_;
     void syncExplorerFilter();
@@ -305,17 +305,17 @@ private:
     void syncExplorerCommandBar();                                  // show/hide/enable the buttons; never rebuilds them
     bool explorerCommandAllows(int id) const { return explorerCommandEnabled_.value(id, true); }   // the model's "enabled" for a generic button (ExplorerCommandBarModel::Id)
     ExplorerCommandBarModel::Context explorerCommandContext();
-    void fillExplorerMoreLead(QMenu* menu);                         // the entries a narrow window / the Lixeira put at the top of "···"
+    void fillExplorerMoreLead(QMenu* menu);                         // the entries a narrow window / the Recycle Bin put at the top of "···"
     void restoreFromTrash(bool all);
-    // Wave 35: "Ejetar" of the bar. The drive(s) come from the computer source of the page (Este Computador) or from a window-level source (a folder on a
-    // removable drive); the action is source->eject(id), the same call the context menu of Este Computador makes (asynchronous, errors reported by the tab).
+    // Wave 35: "Ejetar" of the bar. The drive(s) come from the computer source of the page (This PC) or from a window-level source (a folder on a
+    // removable drive); the action is source->eject(id), the same call the context menu of This PC makes (asynchronous, errors reported by the tab).
     void ejectFromCommandBar();
     class ExplorerComputerSource* explorerEjectSource();
     QPointer<class ExplorerComputerSource> explorerEjectSource_;
     QList<QString> explorerEjectIds_;                               // the drives the bar's "Ejetar" would take now (set by explorerCommandContext)
     QPointer<class ExplorerComputerSource> explorerEjectSourceOfIds_;
     void extractSelectedArchive();
-    // Wave 37: Definir como fundo de tela / Girar (explorerimageactions.cpp). "Girar para a direita" is a menu-only action: it lives here, not on the bar.
+    // Wave 37: Set as desktop background / Rotate (explorerimageactions.cpp). "Girar para a direita" is a menu-only action: it lives here, not on the bar.
     void syncExplorerImageActions(const ExplorerCommandBarModel::Layout& layout, const ExplorerCommandBarModel::Context& context);
     void rotateSelectedImages(bool left);
     void setSelectedImageAsBackground();
@@ -325,7 +325,7 @@ private:
     QHash<int, QAbstractButton*> explorerCommandButtons_;               // ExplorerCommandBarModel::Id -> its button
     QHash<int, QAction*> explorerCommandActions_;                   // ... -> the action that shows/hides it in the bar
     QHash<int, bool> explorerCommandEnabled_;                       // ... -> what the model allows now
-    QList<QAction*> explorerCommandDividers_;                       // after Novo, after Excluir, before the selection group
+    QList<QAction*> explorerCommandDividers_;                       // after New, after Delete, before the selection group
     QList<int> explorerOverflowIds_;                                // what the width moved into "···"
     bool explorerSortInMore_ = false, explorerViewInMore_ = false;
     bool explorerOptimizeFormat_ = false;                           // "···" lists Otimizar / Formatar (dimmed) for a removable disk

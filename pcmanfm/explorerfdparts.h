@@ -29,7 +29,7 @@ namespace Fm { class PathBar; }
 class ExplorerFdView : public Fm::FolderView {
     Q_OBJECT
 public:
-    // MEDIDO (open-light, round2/G): row pitch 28, header 25, columns Nome 272 / Data de modificação 144 / Tipo 120 / Tamanho 80.
+    // MEASURED (open-light, round2/G): row pitch 28, header 25, columns Name 272 / Date modified 144 / Type 120 / Size 80.
     static constexpr int kRowHeight = 28;
     static constexpr int kHeaderHeight = 25;
     static constexpr int kColName = 272, kColDate = 144, kColType = 120, kColSize = 80;
@@ -39,7 +39,7 @@ public:
 
     void useModel(Fm::ProxyFolderModel* model);   // setModel + the Windows column order kept across the model resets
     void setMultiSelection(bool on);   // ExtendedSelection (ExistingFiles) / SingleSelection (default)
-    // The widths the USER gave the columns (dragged a divider or double-clicked it to fit the content), one per visible column (Nome, Data, Tipo, Tamanho);
+    // The widths the USER gave the columns (dragged a divider or double-clicked it to fit the content), one per visible column (Name, Data, Type, Size);
     // 0 = automatic (never changed by the user: it follows the window and the language, and is never remembered). setUserColumnWidths restores remembered
     // ones: a value outside kMinUserColumn..kMaxUserColumn is "automatic"; it applies at once and survives every new folder, mode and resize.
     static constexpr int kMinUserColumn = 40, kMaxUserColumn = 4000;
@@ -69,7 +69,7 @@ protected:
 private:
     void dress();
     void healRows();
-    void fitColumns();   // Nome keeps its measured 272 px and takes the room the other columns leave (a window wider than the measured one)
+    void fitColumns();   // Name keeps its measured 272 px and takes the room the other columns leave (a window wider than the measured one)
     class Private;
     std::unique_ptr<Private> d;
 };
@@ -79,7 +79,7 @@ class ExplorerFdParts : public QWidget {
 public:
     enum class ViewMode { Details, List, Icons };
 
-    // MEDIDO (open-light/RESUMO.md, 96 dpi, client area of the 706x473 frame).
+    // MEASURED (open-light/RESUMO.md, 96 dpi, client area of the 706x473 frame).
     static constexpr int kAddressRowHeight = 55;     // navigation strip
     static constexpr int kAddressBarHeight = 34;     // the address box: 341x34 at the dialog's default width
     static constexpr int kSearchWidth = 204, kSearchHeight = 36;
@@ -134,7 +134,7 @@ public:
     int itemCount() const;
     bool isLoading() const;
 
-    // The Tab stops of the whole upper part in the MEASURED order (Subir, address crumbs, search, commands, navigation pane, list last). The owner
+    // The Tab stops of the whole upper part in the MEASURED order (Up, address crumbs, search, commands, navigation pane, list last). The owner
     // chains its footer in front of it with QWidget::setTabOrder (the chain is rebuilt by the parts whenever the crumbs / the list are recreated).
     QList<QWidget*> tabChain() const;
 

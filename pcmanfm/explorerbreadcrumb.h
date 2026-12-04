@@ -203,7 +203,7 @@ private:
 class BreadcrumbBehavior : public QObject {
     Q_OBJECT
 public:
-    // Icon / Lead belong to the LEADING crumb of the Início and Este Computador pages (property explorerLead): the icon (inert: no plate, no press
+    // Icon / Lead belong to the LEADING crumb of the Home and This PC pages (property explorerLead): the icon (inert: no plate, no press
     // state, arrow cursor) and the chevron box that follows it, which is its own group (docs/fidelity/address-bar-start.md).
     enum class Zone { None, Label, Chevron, Icon, Lead };
     static constexpr int kChevronWidth = 24;    // f60: chevron box 25 video px
@@ -241,7 +241,7 @@ private:
     void updateBarHot();
     void toggleFlyout(QToolButton* segment, bool byKeyboard = false);
     void toggleLeadFlyout(QToolButton* segment);
-    static QList<QPair<QString, QByteArray>> leadPlaces();   // the places list under the leading chevron (Início, Este Computador)
+    static QList<QPair<QString, QByteArray>> leadPlaces();   // the places list under the leading chevron (Home, This PC)
     void closeFlyout();
     void onDismissed();
     void listingArrived(const QByteArray& dir, const CrumbIO::Listing& listing);

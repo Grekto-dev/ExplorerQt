@@ -65,13 +65,13 @@ public:
     void recordFileOpened(const QString& uri);
     QList<Opened> openedFiles() const { return opened_; }
 
-    // Acesso rápido: the known folders (Área de Trabalho, Downloads, ...) are pinned by default; "Desafixar do Acesso rápido" hides one of them
+    // Quick access: the known folders (Desktop, Downloads, ...) are pinned by default; "Desafixar do Acesso rápido" hides one of them
     // on the page (the navigation pane keeps its fixed list), "Fixar no Acesso rápido" brings it back.
     bool isKnownUnpinned(const QString& uri) const { return unpinnedKnown_.contains(uri); }
     QStringList unpinnedKnown() const { return unpinnedKnown_; }
     void setKnownUnpinned(const QString& uri, bool unpinned);
 
-    // "Remover da lista": the file stays out of the Recentes list until it is opened again after this moment
+    // "Remover da lista": the file stays out of the Recent list until it is opened again after this moment
     void removeRecent(const QString& uri);
     bool isRecentHidden(const QString& uri, const QDateTime& accessed) const;
     // everything the page remembers about use (frequent counts, opened files, hidden entries); everything accessed before now is hidden

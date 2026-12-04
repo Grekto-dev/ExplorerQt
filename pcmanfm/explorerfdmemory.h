@@ -7,7 +7,7 @@
 //
 //   [{"key":"com.google.Chrome","x":120,"y":80,"w":981,"h":690,"nav":201,"cols":[238,0,142,0]}, ...]
 //
-// `nav` and `cols` are optional; `cols` has one number per column (Nome, Data, Tipo, Tamanho), 0 = automatic (the user never changed that one: it keeps
+// `nav` and `cols` are optional; `cols` has one number per column (Name, Data, Type, Size), 0 = automatic (the user never changed that one: it keeps
 // following the window and the language, so a calculated width is NEVER written). Nothing else is stored: no folder, no file name, no history.
 //
 // Safety (the writer runs in the CLI a portal backend starts for another application, and in the app):
@@ -30,7 +30,7 @@ namespace ExplorerFdMemory {
 constexpr int kMaxEntries = 64;
 constexpr int kMaxKey = 80;
 constexpr qint64 kMaxFileBytes = 64 * 1024;
-constexpr int kColumnCount = 4;                       // Nome, Data de modificação, Tipo, Tamanho
+constexpr int kColumnCount = 4;                       // Name, Date modified, Type, Size
 constexpr int kMinColumn = 40, kMaxColumn = 4000;     // a width outside these is not a width somebody dragged to
 constexpr int kMaxNav = 10000;
 

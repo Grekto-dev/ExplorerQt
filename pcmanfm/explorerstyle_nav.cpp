@@ -67,7 +67,7 @@ namespace {
 
 constexpr int kRoleKey = Qt::UserRole + 100;     // semantic icon role we attach to items we create/rename
 constexpr int kPinnedKey = Qt::UserRole + 101;   // bool: show the pin glyph
-constexpr int kTrashFullKey = Qt::UserRole + 104;   // bool, on the node of the Lixeira: it holds something (libfm's own count, refreshed live)
+constexpr int kTrashFullKey = Qt::UserRole + 104;   // bool, on the node of the Recycle Bin: it holds something (libfm's own count, refreshed live)
 constexpr int kIconLeft = 36;                    // measured: icon box starts at x=37 in the crop (pane at x=1)
 constexpr int kTextLeft = 55;                    // measured: label ink starts at x~56 in the crop
 constexpr int kLabelRightPad = 4;
@@ -141,17 +141,17 @@ public:
 
     bool isRoot(const QModelIndex& i) const { return !tree_ && !i.parent().isValid(); }
     // Windows paints TWO group dividers (VM, .state/p8/polish-ref/full/nav-*-w0-default.png, same colour, same 10 px left inset, same 33 px gap):
-    // one after Início/Galeria/OneDrive (above the pinned folders) and one above Este Computador. This app has no Galeria/OneDrive, so the
-    // first one sits between Início and the first pinned folder (docs/fidelity/bars-alignment.md §3). Wave 6, item 1.
+    // one after Home/Gallery/OneDrive (above the pinned folders) and one above This PC. This app has no Gallery/OneDrive, so the
+    // first one sits between Home and the first pinned folder (docs/fidelity/bars-alignment.md §3). Wave 6, item 1.
     static bool startsPinnedGroup(const QModelIndex& i) {
         if(!i.isValid() || i.row() < 1 || !i.data(kPinnedKey).toBool()) return false;
         return i.siblingAtRow(i.row() - 1).data(kRoleKey).toString() == QLatin1String("home");
     }
     static bool startsGroup(const QModelIndex& i) { return i.data(kRoleKey).toString() == QLatin1String("computer") || startsPinnedGroup(i); }
-    // Item 11: the first top-level row owns the 13 px above its 32 px (the space between the pane edge and Início; 6 measured on Windows + the 7 the owner asked for in wave 47); like the divider
-    // gap of Este Computador it is part of the row's rectangle and painted/hit-tested apart from the 32 px content.
+    // Item 11: the first top-level row owns the 13 px above its 32 px (the space between the pane edge and Home; 6 measured on Windows + the 7 the owner asked for in wave 47); like the divider
+    // gap of This PC it is part of the row's rectangle and painted/hit-tested apart from the 32 px content.
     static bool isFirstRow(const QModelIndex& i) { return !i.parent().isValid() && i.row() == 0; }
-    // The gap above a group's first row: 33 px above Este Computador, 26 above the first pinned folder (wave 47: the other 7 px are Início's, see
+    // The gap above a group's first row: 33 px above This PC, 26 above the first pinned folder (wave 47: the other 7 px are Home's, see
     // kExplorerNavTopInset); the divider line is always kExplorerNavDividerAbove px above the row's 32 px.
     static int groupGap(const QModelIndex& i) { return startsPinnedGroup(i) ? kExplorerNavPinnedGroupExtra : (startsGroup(i) ? kExplorerNavDividerExtra : 0); }
     static int extraTop(const QModelIndex& i, bool tree) { return groupGap(i) + (tree && isFirstRow(i) ? kExplorerNavTopInset : 0); }
@@ -179,7 +179,7 @@ public:
         const bool selected = option.state & QStyle::State_Selected;
         const QWidget* w = option.widget;
         bool hover = option.state & QStyle::State_MouseOver;
-        // A row with padding above its 32 px (13 px over Início, the divider gap of Este Computador) is "hovered" by the model while the
+        // A row with padding above its 32 px (13 px over Home, the divider gap of This PC) is "hovered" by the model while the
         // pointer is in that padding too; it only lights up while the tree says the pointer is over the content (same hitIndex as the hand/click).
         if(hover && tree_ && extraTop(index, tree_) > 0 && w) hover = w->property("explorerNavHit").value<QPersistentModelIndex>() == QPersistentModelIndex(index);
         const bool focused = w && w->hasFocus() && w->window()->isActiveWindow();
@@ -208,7 +208,7 @@ public:
         }
         p->setRenderHint(QPainter::Antialiasing, false);
         const QString role = semanticRole(index);
-        // The Lixeira is the one row whose picture depends on what is inside it (Windows: empty / full bin), decided at every paint
+        // The Recycle Bin is the one row whose picture depends on what is inside it (Windows: empty / full bin), decided at every paint
         // like the theme: our tree keeps the state on the node, libfm's own view asks the item.
         const QVariant full = index.data(kTrashFullKey);
         const QIcon icon = role == QLatin1String("trash") ? ExplorerIcons::trashIcon(full.isValid() ? full.toBool() : !trashIsEmpty(placesItem(index))) : ExplorerIcons::icon(role);
@@ -293,7 +293,7 @@ private:
 
 // ---- the visible tree ------------------------------------------------------------------------------------------------
 // Mirrors the libfm places model (through the places proxy, so "hide" settings are honoured) in the Windows 11 layout:
-//   Início, pinned XDG folders, desktop, user bookmarks, Lixeira | Este Computador (personal folder + drives) | Rede (mounts).
+//   Home, pinned XDG folders, desktop, user bookmarks, Recycle Bin | This PC (personal folder + drives) | Network (mounts).
 // Every action is executed by the hidden Fm::PlacesView (open, middle-click new tab, mount-on-click, context menu with
 // new tab/window, mount/unmount/eject, hide ...): the tree only translates its own indices to the places proxy.
 constexpr int kUserKey = Qt::UserRole + 103;     // bool: the node of the personal folder (the home item under "Este Computador"), by identity
@@ -328,7 +328,7 @@ void removeBookmarks(const Fm::FilePath& path) {
     for(const auto& item : found) bookmarks->remove(item);
     if(!found.empty()) saveBookmarksNow();
 }
-// The item of a local path as FileInfo (the same object the file views hand to the Propriedades window / the rename dialog).
+// The item of a local path as FileInfo (the same object the file views hand to the Properties window / the rename dialog).
 std::shared_ptr<const Fm::FileInfo> fileInfoOf(const Fm::FilePath& path) {
     if(!path) return {};
     GError* err = nullptr;
@@ -423,8 +423,8 @@ protected:
 
     bool viewportEvent(QEvent* e) override {
         if(e->type() == QEvent::Enter || e->type() == QEvent::Leave || e->type() == QEvent::HoverEnter || e->type() == QEvent::HoverLeave) viewport()->update();
-        // Item 7: the hand of a link over a place (its 32 px row), the arrow over the background (13 px above Início, the divider gap of
-        // Este Computador, the empty area) and outside the pane. The label is never underlined: nothing here changes the font on hover.
+        // Item 7: the hand of a link over a place (its 32 px row), the arrow over the background (13 px above Home, the divider gap of
+        // This PC, the empty area) and outside the pane. The label is never underlined: nothing here changes the font on hover.
         switch(e->type()) {
         case QEvent::MouseMove: updateCursor(static_cast<QMouseEvent*>(e)->position().toPoint()); break;
         case QEvent::HoverMove: case QEvent::HoverEnter: updateCursor(static_cast<QHoverEvent*>(e)->position().toPoint()); break;
@@ -436,7 +436,7 @@ protected:
     }
     void focusInEvent(QFocusEvent* e) override { QTreeView::focusInEvent(e); viewport()->update(); }
 
-    // The padding of a row (13 px above Início, the divider gap above Este Computador) is background: no press, click, double click or
+    // The padding of a row (13 px above Home, the divider gap above This PC) is background: no press, click, double click or
     // drag starts there, exactly like the hand cursor, the hover and the context menu (all decided by hitIndex()).
     bool inRowPadding(const QPoint& pos) const { return indexAt(pos).isValid() && !hitIndex(pos).isValid(); }
     void mouseDoubleClickEvent(QMouseEvent* e) override { if(inRowPadding(e->pos())) { e->accept(); return; } QTreeView::mouseDoubleClickEvent(e); }
@@ -459,7 +459,7 @@ protected:
         }
         QTreeView::mouseReleaseEvent(e);
     }
-    // Enter: a node WITH children (Este Computador, Rede) expands/collapses and does not navigate - the same rule as the
+    // Enter: a node WITH children (This PC, Network) expands/collapses and does not navigate - the same rule as the
     // libfm PlacesView, where Enter on a group root toggles it and Enter on a child opens it. A leaf node opens its place.
     // Clicking the label of a parent still navigates (computer:///, network:///), only the keyboard follows the PlacesView.
     void keyPressEvent(QKeyEvent* e) override {
@@ -475,7 +475,7 @@ protected:
         QTreeView::keyPressEvent(e);
     }
     // The menu of the pane (item 5): one Windows table per node type, built by ExplorerNavMenu and executed here. The libfm PlacesView
-    // menu (Abrir em nova aba/janela, Ocultar, Mostrar todas as entradas, ...) is not used any more: the hidden view stays the engine for
+    // menu (Open in new tab/window, Hide, Show all entries, ...) is not used any more: the hidden view stays the engine for
     // clicks, mounting and drops only. The tree selection is NOT moved: the right click must not displace the highlight of the current folder.
     void contextMenuEvent(QContextMenuEvent* e) override {
         if(!places_) return;
@@ -508,7 +508,7 @@ protected:
         menu->popup(global);
         e->accept();
     }
-    // The 32 px of a row without the padding above it (13 px above Início, the divider gap above Este Computador).
+    // The 32 px of a row without the padding above it (13 px above Home, the divider gap above This PC).
     QRect contentRect(const QModelIndex& i) const {
         QRect r = visualRect(i);
         if(NavDelegate::extraTop(i, true) > 0) r.setTop(r.bottom() + 1 - kExplorerNavItemHeight);
@@ -532,7 +532,7 @@ protected:
     }
 
     // ---- drag and drop: same rules as Fm::PlacesView::dropEvent / PlacesModel::dropMimeData, applied to the place under the pointer ----
-    //  - files (text/uri-list) on a place: copy / move / symlink into its folder (menu "Copiar aqui / Mover aqui ..."), on the Lixeira: trash;
+    //  - files (text/uri-list) on a place: copy / move / symlink into its folder (menu "Copiar aqui / Mover aqui ..."), on the Recycle Bin: trash;
     //    not on an unmounted volume, a mount, "Este Computador", "Rede" or the applications menu;
     //  - a bookmark row (application/x-bookmark-row) on another bookmark: reorders the bookmarks (PlacesModel does it).
     // Dropping a folder BETWEEN bookmarks to create one, and the insertion line between rows, are not restored (drop on the item only).
@@ -583,7 +583,7 @@ protected:
         e->setDropAction(Qt::CopyAction); e->accept();
         QTimer::singleShot(0, this, [this, dest, sources, where] {      // the menu runs a nested loop: leave the event first
             if(strcmp(dest.toString().get(), "trash:///") == 0) {
-                if(askDropAction(Qt::MoveAction, where, viewport()) == Qt::MoveAction) ExplorerFilePrompts::trashFiles(sources, false, window());   // a medium with no Lixeira gets the app's permanent-deletion box
+                if(askDropAction(Qt::MoveAction, where, viewport()) == Qt::MoveAction) ExplorerFilePrompts::trashFiles(sources, false, window());   // a medium with no Recycle Bin gets the app's permanent-deletion box
                 return;
             }
             switch(askDropAction(Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, where, viewport())) {
@@ -610,7 +610,7 @@ private:
     ExplorerDnd::AutoScroller* scroller_ = nullptr;
     Fm::SidePane* pane() const { for(QWidget* w = parentWidget(); w; w = w->parentWidget()) if(auto* p = qobject_cast<Fm::SidePane*>(w)) return p; return nullptr; }
     Fm::PlacesModelItem* itemOf(const QModelIndex& node) const { return node.isValid() ? placesItem(proxyIndex(node)) : nullptr; }
-    // The first row (Início) opens the Início page (home:///, docs/fidelity/home-page.md); the personal folder node under Este Computador
+    // The first row (Home) opens the Home page (home:///, docs/fidelity/home-page.md); the personal folder node under This PC
     // shares the libfm "home" item and keeps opening the real folder.
     static bool isStartRow(const QModelIndex& node) { return node.isValid() && node.data(kRoleKey).toString() == QLatin1String("home") && !node.data(kUserKey).toBool(); }
     Fm::FilePath pathOf(const QModelIndex& node) const {
@@ -878,7 +878,7 @@ private:
     // then emitting chdirRequested() to the side pane that MainWindow listens to.
     void activate(const QModelIndex& node, int type) {
         if(!places_) return;
-        if(isStartRow(node)) { if(auto* sp = pane()) Q_EMIT sp->chdirRequested(type, pathOf(node)); return; }   // Início: the page, not the personal folder
+        if(isStartRow(node)) { if(auto* sp = pane()) Q_EMIT sp->chdirRequested(type, pathOf(node)); return; }   // Home: the page, not the personal folder
         const QModelIndex pidx = proxyIndex(node);
         if(!pidx.isValid()) return;
         if(type == 1) Q_EMIT places_->pressed(pidx); else Q_EMIT places_->clicked(pidx);
@@ -888,7 +888,7 @@ private:
         if(!places_ || !places_->selectionModel()) return;
         auto* proxy = qobject_cast<QSortFilterProxyModel*>(places_->model());
         if(!proxy) return;
-        // Início (home:///) is not a place of the model: it lights its own first row
+        // Home (home:///) is not a place of the model: it lights its own first row
         if(Fm::SidePane* sp = pane(); sp && sp->currentPath() && sp->currentPath().hasUriScheme("home")) {
             const QModelIndex start = findRole(QStringLiteral("home"));
             if(start.isValid()) { selectionModel()->setCurrentIndex(start, QItemSelectionModel::ClearAndSelect); return; }
@@ -897,7 +897,7 @@ private:
         if(sel.isEmpty()) { selectionModel()->clearSelection(); return; }
         const QPersistentModelIndex want(proxy->mapToSource(sel.first().sibling(sel.first().row(), 0)));
         QModelIndex node = find(QModelIndex(), want);
-        // the libfm "home" item is both rows (Início and the personal folder): browsing the real folder lights the personal folder one
+        // the libfm "home" item is both rows (Home and the personal folder): browsing the real folder lights the personal folder one
         if(isStartRow(node)) { const QModelIndex user = findUser(QModelIndex()); if(user.isValid()) node = user; }
         if(node.isValid()) {
             // a place inside a collapsed parent (a drive of "Este Computador") must be visible when it is the current one
@@ -982,7 +982,7 @@ private:
         auto* pm = proxy ? qobject_cast<Fm::PlacesModel*>(proxy->sourceModel()) : nullptr;
         if(!pm) return;
         QStandardItem* placesRoot = pm->item(0); QStandardItem* devicesRoot = pm->item(1); QStandardItem* bookmarksRoot = pm->item(2);
-        // items created after installItems() (the Lixeira of setShowTrash(true), ...) get their role/name now
+        // items created after installItems() (the Recycle Bin of setShowTrash(true), ...) get their role/name now
         for(int i = 0; placesRoot && i < placesRoot->rowCount(); ++i) {
             QStandardItem* it = placesRoot->child(i, 0);
             if(it && !it->data(kRoleKey).isValid()) { installItems(pm); break; }
@@ -1071,7 +1071,7 @@ private:
         verticalScrollBar()->setValue(qMin(scroll, verticalScrollBar()->maximum()));
         setUpdatesEnabled(true);
     }
-    // The Lixeira node shows the empty or the full bin: set from libfm's item at every rebuild (PlacesModel refreshes that item's icon when
+    // The Recycle Bin node shows the empty or the full bin: set from libfm's item at every rebuild (PlacesModel refreshes that item's icon when
     // trash:/// changes, whoever changed it) and repainted only when the state really flipped.
     void applyTrashState(bool full) {
         const QModelIndex node = findRole(QStringLiteral("trash"));

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// TabPage side of the Início page (home:///): creates the page on first use, wires it to the window and keeps the status text.
-// Kept out of tabpage.cpp so that file only gets the small branches next to the Este Computador ones.
+// TabPage side of the Home page (home:///): creates the page on first use, wires it to the window and keeps the status text.
+// Kept out of tabpage.cpp so that file only gets the small branches next to the This PC ones.
 #include "tabpage.h"
 #include "explorerhomepage.h"
 #include "explorerhomesource.h"
@@ -23,7 +23,7 @@ void TabPage::enterHome() {
     if(!homePage_) {
         homePage_ = new ExplorerHomePage(explorerCreateHomeSource(this), this);
         verticalLayout->insertWidget(0, homePage_);
-        // folders: the window navigates (same signal as the Este Computador page: 0 here, 1 new tab, 2 new window)
+        // folders: the window navigates (same signal as the This PC page: 0 here, 1 new tab, 2 new window)
         connect(homePage_, &ExplorerHomePage::openFolderRequested, this, [this](const QString& uri, int target) {
             Q_EMIT computerOpenRequested(Fm::FilePath::fromUri(uri.toUtf8().constData()), target);
         });
@@ -67,9 +67,9 @@ void TabPage::enterHome() {
     folderView_->hide();
     folderView_->childView()->setFocusProxy(homePage_);   // MainWindow focuses folderView()->childView(): the page gets it
     homePage_->setFilter(QString());
-    homePage_->setTypeFilter(HomeTypeFilter::All);   // w22 (VM): coming back to Início starts without a type filter, on Recentes
+    homePage_->setTypeFilter(HomeTypeFilter::All);   // w22 (VM): coming back to Home starts without a type filter, on Recent
     homePage_->setPill(ExplorerHomePage::Pill::Recent);
-    applyPageColumns(true);   // wave 26: the widths of the Recentes columns
+    applyPageColumns(true);   // wave 26: the widths of the Recent columns
     homePage_->show();
     homePage_->setActive(true);   // the source reads the lists again while the page is shown
     statusText_[StatusTextFSInfo].clear();

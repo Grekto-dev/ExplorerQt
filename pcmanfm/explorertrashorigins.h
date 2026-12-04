@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// "Local Original" column of the Lixeira: where each trashed item came from. libfm lists trash:/// without the attribute (`trash::orig-path` is
+// "Local Original" column of the Recycle Bin: where each trashed item came from. libfm lists trash:/// without the attribute (`trash::orig-path` is
 // not in its query), so the app asks for it itself: ONE asynchronous enumeration of trash:/// (GFileEnumerator, `standard::name,trash::orig-path`,
 // batches of kBatch items, low priority, on the GUI thread's main loop: every callback is a few hundred items of hashing, nothing waits for gvfs)
-// per load of the Lixeira, and one more whenever a row shows up that the answer did not hold (an item that arrived later: the Lixeira is live).
+// per load of the Recycle Bin, and one more whenever a row shows up that the answer did not hold (an item that arrived later: the Recycle Bin is live).
 // The answer is a table "item name -> folder text" plus a rank of each distinct folder text (sorting by the column compares two integers, not
-// two strings: a Lixeira of 20 000 items has a handful of distinct folders). Nothing here exists outside trash:/// (the owner creates it only
+// two strings: a Recycle Bin of 20 000 items has a handful of distinct folders). Nothing here exists outside trash:/// (the owner creates it only
 // for that folder), so ordinary folders pay nothing.
 #ifndef PCMANFM_EXPLORERTRASHORIGINS_H
 #define PCMANFM_EXPLORERTRASHORIGINS_H

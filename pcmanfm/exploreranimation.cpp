@@ -103,7 +103,7 @@ void ExplorerAnimation::styleMenu(QMenu* menu) {
     if(menu) menu->setStyleSheet(menuStyleSheet());
 }
 namespace {
-// Address-row button plates, measured on the Windows 11 VM (.state/p8/w32-ref/hover-plates.md, 96 dpi): Voltar/Avançar/Subir/Atualizar have a 32 x 32
+// Address-row button plates, measured on the Windows 11 VM (.state/p8/w32-ref/hover-plates.md, 96 dpi): Back/Forward/Up/Refresh have a 32 x 32
 // plate (= the UIA rectangle, radius ~4, no border) whose colour is a TRANSLUCENT overlay on the row: white 6 % (hover) / 4 % (pressed) in the dark
 // theme (#261d1a -> #322a27 / #2f2623), black 3.6 % / 2.4 % in the light one (#faf2f0 -> #f1e9e7 / #f4ecea). Alpha, not hex: the colour behind is the
 // row (Mica), which changes with the wallpaper. QSS takes the alpha as 0..255 (6 % = 15, 4 % = 10, 3.6 % = 9, 2.4 % = 6).

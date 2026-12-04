@@ -75,7 +75,7 @@ QString arrowImage(const QColor& ink) {
     return file;
 }
 
-// Option mark of Exibir: filled dot ~7x6 px (reference rows 514-519, x950-956).
+// Option mark of View: filled dot ~7x6 px (reference rows 514-519, x950-956).
 QString bulletImage(const QColor& ink) {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
     if(dir.isEmpty() || !QDir().mkpath(dir)) return {};
@@ -106,7 +106,7 @@ QAction* makeAction(QMenu* parent, const QString& text, QObject* context, std::f
     return a;
 }
 
-// `destDir` empty = next to the item (Criar atalho); otherwise the shortcut goes into destDir (Enviar para > Área de Trabalho).
+// `destDir` empty = next to the item (Create shortcut); otherwise the shortcut goes into destDir (Send to > Desktop).
 void createShortcuts(QWidget* parent, const Fm::FileInfoList& files, const QString& destDir = QString()) {
     QStringList failed;
     for(const auto& file : files) {
@@ -130,8 +130,8 @@ bool archiverCanCreate() {
     return archiver && archiver->canCreateArchive();
 }
 
-// Order and labels of the Windows "Enviar para" submenu (measured: dark-folder-hover-sendto.png): Área de Trabalho (criar atalho),
-// [Destinatário de email, Dispositivo Bluetooth: omitted], Documentos, Pasta compactada, unidades. Bookmarks (our addition) come last.
+// Order and labels of the Windows "Enviar para" submenu (measured: dark-folder-hover-sendto.png): Desktop (criar atalho),
+// [Mail recipient, Bluetooth device: omitted], Documents, Compressed folder, drives. Bookmarks (our addition) come last.
 QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files, bool* hasCompress) {
     struct Target { QString label; QString dir; bool shortcut = false; };
     QList<Target> targets;
@@ -343,7 +343,7 @@ protected:
     bool eventFilter(QObject* watched, QEvent* event) override {
         if(event->type() == QEvent::Show) {
             // Submenu placement (measured): the child box starts kSubmenuOverlap px inside the parent's right edge, and its top is
-            // 3 px above the parent row (5 px for option submenus such as Exibir, whose first row lines up with the parent row).
+            // 3 px above the parent row (5 px for option submenus such as View, whose first row lines up with the parent row).
             // The style-sheet style ignores PM_SubMenuOverlap and Qt aligns first rows, so the popup is nudged here.
             if(auto* sub = qobject_cast<QMenu*>(watched); sub && sub->isWindow() && sub->menuAction()) {
                 for(QObject* owner : sub->menuAction()->associatedObjects()) {
@@ -535,7 +535,7 @@ void adoptMenu(QMenu* root, QMenu* m) {
             m->setAttribute(Qt::WA_TranslucentBackground, true);
             if(!m->property("explorerShadow").toBool()) { m->setProperty("explorerShadow", true); new ShadowController(m); }
         }
-        // Width follows the content (see classicMenuWidth): recomputed on every popup, after libfm filled lazy submenus (Novo) in its own aboutToShow.
+        // Width follows the content (see classicMenuWidth): recomputed on every popup, after libfm filled lazy submenus (New) in its own aboutToShow.
         QPointer<QMenu> rootGuard(root);
         QObject::connect(m, &QMenu::aboutToShow, m, [m, rootGuard] {
             // Submenus created since the last popup join the style now (their own aboutToShow runs when they open).
@@ -670,7 +670,7 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
         if(!f->mimeType() || !g_content_type_is_a(name, "image/*")) allImages = false;
     }
 
-    // libfm's archiver entries, recognised by their label (source or translated): moved to the "Extrair Tudo…" slot / Enviar para.
+    // libfm's archiver entries, recognised by their label (source or translated): moved to the "Extrair Tudo…" slot / Send to.
     const QSet<QString> extractToTexts = libfmTexts("Extract to..."), extractHereTexts = libfmTexts("Extract Here"), compressTexts = libfmTexts("Compress");
     QAction* extractTo = nullptr; QAction* extractHere = nullptr; QAction* compress = nullptr;
     for(QAction* a : menu->actions()) {
@@ -782,7 +782,7 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
         }
     }
     if(compress && !compressMoved) extras << compress;   // no archiver "create" support in the submenu: keep libfm's own entry
-    else if(compress) compress->setVisible(false);       // lives in Enviar para > Pasta compactada now
+    else if(compress) compress->setVisible(false);       // lives in Send to > Compressed folder now
     QAction* shortcut = nullptr;
     if(!trash && allNative) {
         shortcut = makeAction(menu, QObject::tr("Criar atal&ho"), menu, [files, menu] { createShortcuts(menu->parentWidget(), files); });
@@ -792,7 +792,7 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
         shortcut->setEnabled(writable);
     }
 
-    // Reference order per type (docs/fidelity/context-menu-reference.md): [Abrir, nova guia, nova janela, Fixar, Editar, Terminal, (Abrir com)]
+    // Reference order per type (docs/fidelity/context-menu-reference.md): [Open, new tab, new window, Pin, Edit, Terminal, (Open with)]
     // For archives "Abrir com" moves down next to "Extrair Tudo…" (zip reference). Windows-only entries are omitted (kWindowsOnlyOmitted).
     // Mixed types (folders + files, or several MIME types): the reference shows no "Abrir com" (multi-all.png).
     QAction* openWith = sameMime ? menu->openWithMenuAction() : nullptr;
@@ -802,7 +802,7 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
     if(!archiveSlot && !allImages) top << openWith;
     QList<QList<QAction*>> groups{top};
     if(archiveSlot) groups << QList<QAction*>{extractTo, extractHere, openWith};
-    else if(allImages) groups << QList<QAction*>{openWith};   // jpg reference: Abrir com closes the [Transmitir, Defender, Abrir com] group, apart from Abrir
+    else if(allImages) groups << QList<QAction*>{openWith};   // jpg reference: Open with closes the [Transmitir, Defender, Open with] group, apart from Open
     groups << QList<QAction*>{copyPath} << extras << QList<QAction*>{sendTo, menu->createAction()}
            << QList<QAction*>{menu->cutAction(), menu->copyAction(), menu->pasteAction()}
            << QList<QAction*>{menu->unTrashAction(), shortcut, menu->deleteAction(), menu->renameAction()}
@@ -817,7 +817,7 @@ void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool t
                              {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("unTrash"), menu->unTrashAction()}, {QStringLiteral("shortcut"), shortcut},
                              {QStringLiteral("delete"), menu->deleteAction()}, {QStringLiteral("rename"), menu->renameAction()},
                              {QStringLiteral("properties"), menu->propertiesAction()}}, true);
-    applyStyle(menu);   // last: the submenus (Abrir com, Enviar para, Novo) exist now and get the same style
+    applyStyle(menu);   // last: the submenus (Open with, Send to, New) exist now and get the same style
 }
 
 void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured, const Fm::FilePath& folder) {
@@ -839,7 +839,7 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
     relabel(menu->propertiesAction(), QObject::tr("Pro&priedades"));
     for(QAction* a : extras) a->setIcon(QIcon());
 
-    // Exibir ▸ (real Visualizar modes) and Atualizar: new entries bound to the existing window actions.
+    // View ▸ (real View modes) and Refresh: new entries bound to the existing window actions.
     QAction* view = nullptr;
     if(parts.fillViewMenu) {
         auto* sub = new QMenu(menu);
@@ -857,9 +857,9 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
         refresh = makeAction(menu, QObject::tr("&Atualizar"), menu, parts.refresh);
         refresh->setObjectName(QStringLiteral("explorerClassicRefresh"));
     }
-    // Reference order: Exibir, Classificar por, [Agrupar por*], Atualizar | [Personalizar*] | Colar, Abrir no Terminal | [Conceder acesso*] |
-    // Novo | Propriedades. (*) omitted: kWindowsOnlyOmitted. Selecionar tudo / Mostrar ocultos / libfm extras keep a group of their own
-    // where "Conceder acesso a" sits in the reference, so no real function is lost.
+    // Reference order: View, Sort by, [Group by*], Refresh | [Customize*] | Paste, Open in Terminal | [Give access to*] |
+    // New | Properties. (*) omitted: kWindowsOnlyOmitted. Select all / Show hidden / libfm extras keep a group of their own
+    // where "Give access to" sits in the reference, so no real function is lost.
     arrange(menu, {
         {view, menu->sortAction(), refresh},
         {menu->pasteAction(), terminal},

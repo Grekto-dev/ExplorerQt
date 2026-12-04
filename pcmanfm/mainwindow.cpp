@@ -841,7 +841,7 @@ int MainWindow::addTabWithPage(TabPage* page, ViewFrame* viewFrame, Fm::FilePath
         }
         setTabIcon(page);
     });
-    // Este Computador (explorercomputerpage.*): the page asks the window to navigate / refreshes the shared view menu
+    // This PC (explorercomputerpage.*): the page asks the window to navigate / refreshes the shared view menu
     connect(page, &TabPage::computerOpenRequested, this, [this, page](const Fm::FilePath& target, int how) {
         if(how == 1) {
             addTab(target);
@@ -853,7 +853,7 @@ int MainWindow::addTabWithPage(TabPage* page, ViewFrame* viewFrame, Fm::FilePath
             chdir(target);
         }
     });
-    connect(page, &TabPage::titleChanged, this, &MainWindow::syncExplorerFilter);   // Início <-> a folder: the Filtro button comes and goes
+    connect(page, &TabPage::titleChanged, this, &MainWindow::syncExplorerFilter);   // Home <-> a folder: the Filter button comes and goes
     connect(page, &TabPage::computerViewChanged, this, [this, page] { viewModeChanged(page); });
     connect(page, &TabPage::computerViewMenuRequested, this, [this](QMenu* menu) { fillContextViewMenu(menu); });
     connect(page, &TabPage::computerAddNetworkRequested, this, [this] { on_actionConnectToServer_triggered(); });
@@ -1104,7 +1104,7 @@ void MainWindow::on_actionGoForward_triggered() {
 }
 
 void MainWindow::on_actionHome_triggered() {
-    chdir(Fm::FilePath::fromUri("home:///"));   // Alt+Home: the Início page (the personal folder is under Este Computador)
+    chdir(Fm::FilePath::fromUri("home:///"));   // Alt+Home: the Home page (the personal folder is under This PC)
 }
 
 void MainWindow::on_actionReload_triggered() {
@@ -1124,7 +1124,7 @@ void MainWindow::on_actionGo_triggered() {
 }
 
 void MainWindow::on_actionNewTab_triggered() {
-    // the "+" button and Ctrl+T open Início (measured on Windows 11: RESUMO §0 / frame 50) unless the user chose "Esta pasta" (Settings::newTabOpensHome)
+    // the "+" button and Ctrl+T open Home (measured on Windows 11: RESUMO §0 / frame 50) unless the user chose "Esta pasta" (Settings::newTabOpensHome)
     TabPage* page = currentPage();
     if(!static_cast<Application*>(qApp)->settings().newTabOpensHome() && page && page->path()) {
         addTab(page->path());
@@ -1488,7 +1488,7 @@ void MainWindow::setupExplorerViewMenu() {
         else {
             action->setEnabled(false);
             if(spec) {
-                // Blocos / Conteúdo exist only on the Este Computador page (explorercomputerpage.*): enabled by updateViewMenuForCurrentPage
+                // Blocos / Content exist only on the This PC page (explorercomputerpage.*): enabled by updateViewMenuForCurrentPage
                 // there; no libfm layout on folders. Not part of explorerViewModes_ (the folder menus keep their six rows).
                 action->setData(QByteArray(spec->id));
                 connect(action, &QAction::triggered, this, [this, spec] { explorerApplyViewMode(currentPage(), spec->id); });
@@ -1541,7 +1541,7 @@ void MainWindow::fillContextViewMenu(QMenu* menu) {
     auto* group = new QActionGroup(menu);
     group->setExclusive(true);
     QList<QAction*> modes = explorerViewModes_->actions();
-    for(QAction* action : ui.menu_View_2->actions()) {   // Blocos/Conteúdo only while their rows are enabled (Este Computador)
+    for(QAction* action : ui.menu_View_2->actions()) {   // Blocos/Content only while their rows are enabled (This PC)
         if(!modes.contains(action) && !action->data().toByteArray().isEmpty() && action->isEnabled()) modes << action;
     }
     std::sort(modes.begin(), modes.end(), [this](QAction* a, QAction* b) {
@@ -1813,7 +1813,7 @@ void MainWindow::updateStatusBarForCurrentPage() {
     syncLiveWatch(tabPage);
 }
 
-// The drive whose free space the centred status text shows: the folder of the page; nothing for the virtual pages (Este Computador, search...).
+// The drive whose free space the centred status text shows: the folder of the page; nothing for the virtual pages (This PC, search...).
 // The free space is asked only while it is shown: option on AND the window visible and not minimised (a hidden window must not keep touching drives).
 void MainWindow::syncFreeSpaceActivity() {
     if(!freeSpace_) return;
@@ -1895,7 +1895,7 @@ void MainWindow::updateViewMenuForCurrentPage() {
                 }
             }
         }
-        // Este Computador: every mode is a real layout of its own page; Blocos/Conteúdo (no libfm layout) are only enabled there
+        // This PC: every mode is a real layout of its own page; Blocos/Content (no libfm layout) are only enabled there
         for(QAction* action : ui.menu_View_2->actions()) {
             const QByteArray id = action->data().toByteArray();
             const auto* spec = id.isEmpty() ? nullptr : explorerViewModeSpec(id.constData());
@@ -1950,7 +1950,7 @@ void MainWindow::updateViewMenuForCurrentPage() {
         if(auto path = tabPage->path()) {
             const bool trash = strcmp(path.toString().get(), "trash:///") == 0;
             ui.actionByDTime->setVisible(trash);
-            // Wave 45: the Lixeira's Classificar menu names the columns it shows there (Local Original = libfm's owner column)
+            // Wave 45: the Recycle Bin's Sort menu names the columns it shows there (Local Original = libfm's owner column)
             ui.actionByDTime->setText(trash ? QCoreApplication::translate("ExplorerContent", "Data de Exclusão") : QCoreApplication::translate("MainWindow", "Hora da e&xclusão"));
             ui.actionByOwner->setText(trash ? QCoreApplication::translate("ExplorerContent", "Local Original") : QCoreApplication::translate("MainWindow", "&Proprietário"));
         }
@@ -2038,7 +2038,7 @@ void MainWindow::updateUIForCurrentPage(bool setFocus) {
 
         // update back/forward/up toolbar buttons
         ui.actionGoUp->setEnabled(tabPage->canUp());
-        // Início / Este Computador / Lixeira / Rede: Subir goes to the Área de Trabalho and says so (Windows: `Até "Área de Trabalho" (Alt + Seta para Cima)`)
+        // Home / This PC / Recycle Bin / Network: Up goes to the Desktop and says so (Windows: `Até "Área de Trabalho" (Alt + Seta para Cima)`)
         {
             const QString tip = ExplorerAddressIcon::upToolTip(tabPage->path());
             if(ui.actionGoUp->toolTip() != tip) ui.actionGoUp->setToolTip(tip);
@@ -2069,7 +2069,7 @@ void MainWindow::updateUIForCurrentPage(bool setFocus) {
     ui.actionNewFolder->setEnabled(isWritable);
     ui.actionNewBlankFile->setEnabled(isWritable);
     ui.actionCreateLauncher->setEnabled(isWritable && isNative);
-    syncExplorerCommandBar();   // Novo follows the menu's enabled state set just above
+    syncExplorerCommandBar();   // New follows the menu's enabled state set just above
 }
 
 void MainWindow::onStackedWidgetWidgetRemoved(int index) {
@@ -2464,12 +2464,12 @@ bool MainWindow::event(QEvent* event) {
         lastActive_ = this;
         syncLiveWatchActivity();
         if(liveWatch_) liveWatch_->kick();
-        if(TabPage* page = currentPage()) page->windowActivated();   // Início / Este Computador show what other programs did meanwhile
+        if(TabPage* page = currentPage()) page->windowActivated();   // Home / This PC show what other programs did meanwhile
         break;
     case QEvent::WindowDeactivate:
         syncLiveWatchActivity();
         break;
-    case QEvent::DynamicPropertyChange:   // the navigation pane tells whether the Lixeira holds something (it owns the monitor): the bar follows
+    case QEvent::DynamicPropertyChange:   // the navigation pane tells whether the Recycle Bin holds something (it owns the monitor): the bar follows
         if(static_cast<QDynamicPropertyChangeEvent*>(event)->propertyName() == "explorerTrashFull") {
             explorerTrashFull_ = property("explorerTrashFull").toBool() ? 1 : 0;
             QTimer::singleShot(0, this, [this] { updateSelectedActions(); });
@@ -2550,7 +2550,7 @@ void MainWindow::tabContextMenu(const QPoint& pos) {
             return;
         }
 
-        // L7: the Windows 11 tab menu (Fechar guia / Fechar outras guias / Fechar guias à direita / Duplicar guia), see ExplorerTransient.
+        // L7: the Windows 11 tab menu (Close tab / Close other tabs / Close tabs to the right / Duplicate tab), see ExplorerTransient.
         const int clickedIndex = rightClickIndex_;
         const auto tabMenu = ExplorerTransient::buildTabMenu(this, tabNum, clickedIndex);
         // the frame of the click, not activeViewFrame_ (a tab of the inactive frame of a split view must not close the other frame's tabs); every row holds
@@ -2704,7 +2704,7 @@ void MainWindow::setTabIcon(TabPage* tabPage) {
     if(auto* tree = qobject_cast<QTreeView*>(tabPage->folderView()->childView())) {
         if(!tree->property("explorerLayout").toBool()) {
             tree->setAlternatingRowColors(false);
-            explorerKeepDetailsOrder(tree);   // Nome, Data de modificação, Tipo, Tamanho; re-applied after every model reset (wave 6)
+            explorerKeepDetailsOrder(tree);   // Name, Date modified, Type, Size; re-applied after every model reset (wave 6)
             tree->setProperty("explorerLayout",true);
         }
     }
@@ -2712,12 +2712,12 @@ void MainWindow::setTabIcon(TabPage* tabPage) {
     int index = viewFrame->getStackedWidget()->indexOf(tabPage);
     auto tabBar = viewFrame->getTabBar();
 
-    if(tabPage->isHomePage()) {   // Início: the house of the tab (docs/fidelity/home-page.md; the "home" role of tools/icons/role_sources.py)
+    if(tabPage->isHomePage()) {   // Home: the house of the tab (docs/fidelity/home-page.md; the "home" role of tools/icons/role_sources.py)
         const QIcon home = ExplorerIcons::icon(QStringLiteral("home"));
         tabBar->setTabIcon(index, home.isNull() ? QIcon::fromTheme(QStringLiteral("user-home")) : home);
         return;
     }
-    if(tabPage->isComputerPage()) {   // Este Computador: the computer glyph of the tab (the Windows tab shows the monitor)
+    if(tabPage->isComputerPage()) {   // This PC: the computer glyph of the tab (the Windows tab shows the monitor)
         const QIcon computer = ExplorerIcons::icon(QStringLiteral("computer"));
         tabBar->setTabIcon(index, computer.isNull() ? QIcon::fromTheme(QStringLiteral("computer")) : computer);
         return;
@@ -2784,8 +2784,8 @@ void MainWindow::updateFromSettings(Settings& settings) {
 
     // menu
     ui.actionDelete->setText(settings.useTrash() ? tr("&Move to Trash") : tr("&Delete"));
-    // No setIcon here: the glyph of Excluir belongs to the command bar (setupExplorerChrome, the active icon set, light/dark through the
-    // icon engine). Rebuilding it from the system theme on every OK / Aplicar swapped it for the theme's blue bin.
+    // No setIcon here: the glyph of Delete belongs to the command bar (setupExplorerChrome, the active icon set, light/dark through the
+    // icon engine). Rebuilding it from the system theme on every OK / Apply swapped it for the theme's blue bin.
     updateExplorerDeleteLabel();
 
     // side pane

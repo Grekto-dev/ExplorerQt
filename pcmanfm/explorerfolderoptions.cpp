@@ -39,7 +39,7 @@ constexpr int kPageHeight = 468;   // ... and ~556 px high (was 487): rows breat
 
 struct Options {
     bool ownWindow, singleClick, hidden, iconsOnly, recursive, searchHidden;
-    bool showRecent = true, showFrequent = true;   // Privacidade: the Início page's switches (ExplorerHomeStore, wave 19 integration)
+    bool showRecent = true, showFrequent = true;   // Privacidade: the Home page's switches (ExplorerHomeStore, wave 19 integration)
     bool rememberViews = true;                     // "Lembrar as configurações de exibição de cada pasta" (wave 22; Windows default: on)
     bool operator==(const Options&) const = default;
 
@@ -63,7 +63,7 @@ public:
         QDialog(window, Qt::Dialog), window_(window),
         settings_(static_cast<Application*>(qApp)->settings()), saved_(Options::read(settings_)) {
         // Wave 19: an ordinary dialog. ExplorerDialogSkin dresses it like every other one (rounded Windows 11 frame, the X in the theme, Fluent controls,
-        // light / dark of the application, also while it is open) and the app's ProxyStyle lays the buttons out the Windows way (OK, Cancelar, Aplicar).
+        // light / dark of the application, also while it is open) and the app's ProxyStyle lays the buttons out the Windows way (OK, Cancel, Apply).
         setObjectName(QStringLiteral("explorerFolderOptions"));
         setWindowTitle(tr("Opções de Pasta"));
         setWindowModality(Qt::ApplicationModal);
@@ -273,8 +273,8 @@ private:
     }
 
     // Icon theme row (Appearance/IconTheme): "Tema de ícones: [Fluent (padrão) | Windows]  [Remover ícones baixados]"; the note is a tooltip here.
-    // Self-contained like the rows around it, but IMMEDIATE (it does not wait for Aplicar / OK, nor does Restaurar Padrões touch it): selecting
-    // Windows opens the disclaimer popup and downloads, so it cannot be a deferred change. Same control, same state as Preferências (they
+    // Self-contained like the rows around it, but IMMEDIATE (it does not wait for Apply / OK, nor does Restore Defaults touch it): selecting
+    // Windows opens the disclaimer popup and downloads, so it cannot be a deferred change. Same control, same state as Preferences (they
     // follow ExplorerIconTheme::changed). The page is a fixed 487 px tall with ~22 px spare: one row, stacked 1 px apart right
     // above the classic-menu row (it takes the row just added by buildContextMenuStyleRow()).
     void buildIconSetRow(QVBoxLayout* layout) {
@@ -296,9 +296,9 @@ private:
         row->addWidget(iconTheme_, 1);
         row->addWidget(removeIcons_);
         bottom->addLayout(row);
-        // The fixed 487 px page has no room for a note line (a second line makes the Privacidade note wrap and clips Restaurar Padrões at
+        // The fixed 487 px page has no room for a note line (a second line makes the Privacidade note wrap and clips Restore Defaults at
         // 120 % / 150 % text): the note "Os ícones do Windows são baixados após sua confirmação." is the tooltip and the accessible
-        // description of the combo and of the button; Preferências shows it as a visible line.
+        // description of the combo and of the button; Preferences shows it as a visible line.
         iconTheme_->setAccessibleDescription(ExplorerIconTheme::windowsNote());
         removeIcons_->setAccessibleDescription(ExplorerIconTheme::windowsNote());
         bottom->addItem(classicRow);
@@ -332,7 +332,7 @@ private:
         layout->addLayout(stack);
         statusInfo_->setChecked(savedStatusInfo_);
     }
-    // w20 (H6) "Abrir novas abas em: [Início | Esta pasta]" (Behavior/NewTabOpensHome, default Início as measured on Windows 11): what "+", Ctrl+T and the
+    // w20 (H6) "Abrir novas abas em: [Início | Esta pasta]" (Behavior/NewTabOpensHome, default Home as measured on Windows 11): what "+", Ctrl+T and the
     // double click on the tab strip open. Same shape as the rows around it: own control, own saved value, own apply step (read at each new tab: nothing to refresh).
     void buildNewTabRow(QVBoxLayout* layout) {
         savedNewTabHome_ = settings_.newTabOpensHome();
@@ -356,7 +356,7 @@ private:
         newTab_->setCurrentIndex(savedNewTabHome_ ? 0 : 1);
         connect(newTab_, &QComboBox::currentIndexChanged, this, [this] { updateDirty(); });
     }
-    void restoreNewTab() { if(newTab_) newTab_->setCurrentIndex(0); }   // default: Início
+    void restoreNewTab() { if(newTab_) newTab_->setCurrentIndex(0); }   // default: Home
     bool newTabDirty() const { return newTab_ && newTab_->currentData().toBool() != savedNewTabHome_; }
     void applyNewTab() { if(newTabDirty()) settings_.setNewTabOpensHome(newTab_->currentData().toBool()); }
 
@@ -364,7 +364,7 @@ private:
     bool statusInfoDirty() const { return statusInfo_ && statusInfo_->isChecked() != savedStatusInfo_; }
     void applyStatusInfo() { if(statusInfoDirty()) settings_.setCenteredStatusInfo(statusInfo_->isChecked()); }   // the windows follow in apply()
 
-    // The icon theme changes at once (see buildIconSetRow): Restaurar Padrões, Aplicar and OK leave it as it is.
+    // The icon theme changes at once (see buildIconSetRow): Restore Defaults, Apply and OK leave it as it is.
     void refreshGroupGlyphs() {
         for(auto* glyph : findChildren<QLabel*>(QStringLiteral("folderOptionsGlyph")))
             glyph->setPixmap(groupGlyph(glyph->property("iconName").toString()));
@@ -518,9 +518,9 @@ private:
     }
 
     // Stacked MODAL over this window (Windows' property sheets open their child dialogs this way): this window and its pending choices stay as they are, OK /
-    // Cancelar / Aplicar here are untouched, Esc closes only the top one. There is never a second Preferences window: one that is already up is raised.
+    // Cancel / Apply here are untouched, Esc closes only the top one. There is never a second Preferences window: one that is already up is raised.
     void openPreferences() {
-        // w20 (D1): a Preferences window opened earlier WITHOUT an owner (from the menu) is not just raised -- Opções de Pasta is application-modal, so it would
+        // w20 (D1): a Preferences window opened earlier WITHOUT an owner (from the menu) is not just raised -- Folder Options is application-modal, so it would
         // stay visible and inert: Application::preferences makes it this window's modal child.
         static_cast<Application*>(qApp)->preferences(QString(), this);
         for(auto* widget : QApplication::topLevelWidgets()) {
@@ -530,8 +530,8 @@ private:
             }
         }
     }
-    // Preferências may have changed the keys shown here: reload the controls unless the user has pending choices on this page (those win; Aplicar only
-    // writes what differs from `saved_`, so it cannot put an old value back over a key Preferências wrote).
+    // Preferences may have changed the keys shown here: reload the controls unless the user has pending choices on this page (those win; Apply only
+    // writes what differs from `saved_`, so it cannot put an old value back over a key Preferences wrote).
     void refreshAfterPreferences() {
         if(apply_ && !apply_->isEnabled()) {
             saved_ = Options::read(settings_);
@@ -570,7 +570,7 @@ private:
         apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty()
                                || statusInfoDirty() || newTabDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
-        // Like Windows' Limpar it is always available (the system's own recent list is not countable here): it only waits for Aplicar / OK.
+        // Like Windows' Limpar it is always available (the system's own recent list is not countable here): it only waits for Apply / OK.
         clear_->setEnabled(!clearPending_);
     }
 
@@ -596,7 +596,7 @@ private:
         applyNewTab();
         if(chosen.recursive != saved_.recursive) settings_.setSearchRecursive(chosen.recursive);
         if(chosen.searchHidden != saved_.searchHidden) settings_.setSearchhHidden(chosen.searchHidden);
-        // The Início page's own state (ExplorerHomeStore, its own file): the page, when open, follows the store's signals.
+        // The Home page's own state (ExplorerHomeStore, its own file): the page, when open, follows the store's signals.
         auto* home = ExplorerHomeStore::instance();
         if(chosen.showRecent != saved_.showRecent) home->setShowRecent(chosen.showRecent);
         if(chosen.showFrequent != saved_.showFrequent) home->setShowFrequent(chosen.showFrequent);

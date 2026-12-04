@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// "Lembrar as configurações de exibição de cada pasta" (Opções de Pasta > Exibição): the view mode the user picked in Visualizar (Extra grandes,
-// Grandes, Médios, Pequenos, Lista, Detalhes; Este Computador has its own ids) and the sort column/order, remembered PER FOLDER in
+// "Lembrar as configurações de exibição de cada pasta" (Folder Options > View): the view mode the user picked in View (Extra grandes,
+// Grandes, Medium, Pequenos, Lista, Details; This PC has its own ids) and the sort column/order, remembered PER FOLDER in
 // <profile>/folder-views.json. Keys are path strings (native paths and URIs alike): nothing here ever touches the disk or the network except the
 // store's own file, written atomically (QSaveFile) the moment a choice is made so a killed app loses nothing. Independent of libfm's
 // dir-settings.conf (that one only holds folders the user "customized").
 //
 // Wave 26: the same store also remembers the COLUMNS of the details views (widths, order, hidden ones; by logical column id, widths in logical
-// px) per folder and, under "defaults", one set for the folders that have no choice yet ("details", "computer" = Este Computador, "home" =
-// Início). Column changes arrive in bursts (a divider being dragged): they are written 300 ms after the last one, and flush() / aboutToQuit /
+// px) per folder and, under "defaults", one set for the folders that have no choice yet ("details", "computer" = This PC, "home" =
+// Home). Column changes arrive in bursts (a divider being dragged): they are written 300 ms after the last one, and flush() / aboutToQuit /
 // the destructor write what is pending. File version 2; a version 1 file is read as it is; a file of a LATER version (or an unreadable one) is
 // ignored and moved to <file>.bak before the first write, never overwritten blindly. At most kMaxEntries folders (the oldest go first), at most
 // 8 MiB read, every number clamped, every unknown field dropped.
@@ -44,7 +44,7 @@ public:
     };
 
     struct Entry {
-        QByteArray mode;          // explorerViewModeSpec id ("xl", "l", "m", "s", "list", "details"; "tiles"/"content" on Este Computador); empty = not chosen
+        QByteArray mode;          // explorerViewModeSpec id ("xl", "l", "m", "s", "list", "details"; "tiles"/"content" on This PC); empty = not chosen
         int sortColumn = -1;      // Fm::FolderModel::ColumnId; -1 = not chosen
         int sortOrder = 0;        // Qt::SortOrder
         qint64 stamp = 0;         // last change (ms since epoch), for the size cap

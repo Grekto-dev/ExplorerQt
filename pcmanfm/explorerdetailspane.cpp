@@ -175,7 +175,7 @@ Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, 
         if(scheme == QLatin1String("trash")) { name = QObject::tr("Lixeira"); iconName = QStringLiteral("trash"); }
         else if(scheme == QLatin1String("computer")) { name = QObject::tr("Este Computador"); iconName = QStringLiteral("computer"); }
         else if(scheme == QLatin1String("network")) { name = QObject::tr("Rede"); iconName = QStringLiteral("network"); }
-        else if(scheme == QLatin1String("home")) { name = QObject::tr("Início"); iconName = QStringLiteral("home"); }   // the Início page (home:///)
+        else if(scheme == QLatin1String("home")) { name = QObject::tr("Início"); iconName = QStringLiteral("home"); }   // the Home page (home:///)
         else if(folder && folder.isNative() && QDir::cleanPath(localPathOf(folder)) == QDir::homePath()) iconName = QStringLiteral("home");
         c.title = QObject::tr("%1 (%2)").arg(name, itemsText(itemCount));
         c.icon = ExplorerIcons::icon(iconName);
@@ -226,11 +226,11 @@ Content describeComputerPage(const ExplorerComputerPage& page, const QLocale& lo
     c.kind = Content::Kind::Drive;
     c.title = e.name;
     c.icon = ExplorerComputerPage::iconForEntry(e);
-    c.properties = e.mounted && e.native && !e.uri.isEmpty();   // the same condition as the tile menu's Propriedades
+    c.properties = e.mounted && e.native && !e.uri.isEmpty();   // the same condition as the tile menu's Properties
     c.rows.append({QObject::tr("Tipo"), e.typeText()});
     if(e.hasCapacity()) {   // the one capacity test of the page (a mounted entry with total 0 / free -1 has none: never "0 bytes")
         const qulonglong total = qulonglong(e.total), freeBytes = qMin(qulonglong(e.free), total);
-        // VM: the CD lists Tipo, Espaço livre, Tamanho total, Sistema de arquivos (no "Espaço usado", as its tile has no bar)
+        // VM: the CD lists Type, Free space, Total size, File system (no "Espaço usado", as its tile has no bar)
         if(e.kind != ExplorerDriveEntry::Optical) c.rows.append({QObject::tr("Espaço usado"), QString::number(usedPercent(total, freeBytes)) + QLatin1Char('%')});
         c.rows.append({QObject::tr("Espaço livre"), formatSize(freeBytes, locale)});
         c.rows.append({QObject::tr("Tamanho total"), formatSize(total, locale)});
@@ -755,7 +755,7 @@ void ExplorerDetailsPane::connectPage(TabPage* page) {
     model_ = nullptr;
     selection_ = nullptr;
     computer_ = page && page->isComputerPage() ? page->computerPage() : nullptr;
-    // Este Computador: the tiles' selection / filter / list changes (the hidden libfm view behind it has neither)
+    // This PC: the tiles' selection / filter / list changes (the hidden libfm view behind it has neither)
     if(computer_) connect(computer_, &ExplorerComputerPage::statusChanged, this, [this] { scheduleRefresh(); });
     if(!page || !page->folderView() || !page->folderView()->childView()) return;
     auto* view = page->folderView()->childView();
@@ -943,7 +943,7 @@ void MainWindow::setupExplorerDetails() {
     connect(detailsPane_, &ExplorerDetailsPane::paneVisibleChanged, action, [action](bool on) { QSignalBlocker b(action); action->setChecked(on); });
     connect(detailsPane_, &ExplorerDetailsPane::paneWidthChanged, this, [](int width) { static_cast<Application*>(qApp)->settings().setDetailsPaneWidth(width); });
     connect(detailsPane_, &ExplorerDetailsPane::propertiesRequested, this, [this] {
-        if(auto* page = currentPage(); page && page->isComputerPage()) {   // a drive tile: the page's own Propriedades (the libfm view behind it is empty)
+        if(auto* page = currentPage(); page && page->isComputerPage()) {   // a drive tile: the page's own Properties (the libfm view behind it is empty)
             auto* computer = page->computerPage();
             const QStringList ids = computer->selectedIds();
             if(ids.size() == 1 && computer->source() && computer->showProperties) {

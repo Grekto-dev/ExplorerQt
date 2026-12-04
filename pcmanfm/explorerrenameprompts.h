@@ -98,7 +98,7 @@ struct FileFacts {                // what the "em uso" / "acesso negado" boxes s
     bool isDir = false;
     QPixmap icon;
 };
-std::unique_ptr<ExplorerMessageBox> extensionChangeBox(QWidget* parent);                                   // "Renomear" (Sim/Não)
+std::unique_ptr<ExplorerMessageBox> extensionChangeBox(QWidget* parent);                                   // "Renomear" (Yes/No)
 std::unique_ptr<ExplorerMessageBox> renameExistsBox(QWidget* parent, const QString& oldName, const QString& suggested, bool isDir, bool targetIsDir);  // "Renomear Arquivo"/"Renomear Pasta"
 std::unique_ptr<ExplorerMessageBox> mergeFolderBox(QWidget* parent, const FileFacts& existing, const FileFacts& moving);
 std::unique_ptr<ExplorerMessageBox> inUseBox(QWidget* parent, const FileFacts& item, const QString& holder);   // "Arquivo em Uso" / "Pasta em Uso"
@@ -181,7 +181,7 @@ private:
 // each item, whose own extension stays; the order is the list's, circular from the focused item. When the selection holds 2 or more FILES with the
 // same extension EVERY item gets " (n)" with a counter per extension (folders count apart), from 1; otherwise each item takes the first free
 // name of its own ("novo", "novo (2)", ...). A name that exists outside the selection is skipped, without a box (never replaced).
-// INFERIDO (not measured): an extension typed in the editor (the focused item keeps its own: anything else renames only that item, with the
+// INFERRED (not measured): an extension typed in the editor (the focused item keeps its own: anything else renames only that item, with the
 // usual "Renomear" question), an invalid name (the same balloon / box of the single rename, before anything is renamed), a name already taken
 // by ANOTHER selected item (also skipped: every name that exists counts, so nothing is ever replaced and no item needs a temporary name),
 // a failure of one item (its box, as in the single rename; the batch stops there and what was renamed stays), the selection afterwards.

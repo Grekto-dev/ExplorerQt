@@ -157,7 +157,7 @@ void PreferencesDialog::initLanguagePage(Settings& settings) {
         const QString code = combo->itemData(index).toString();
         if(code == settings.language()) return;
         settings.setLanguage(code);
-        settings.save();   // at once, like the theme: the app may be killed, and the choice is not part of OK / Cancelar
+        settings.save();   // at once, like the theme: the app may be killed, and the choice is not part of OK / Cancel
         // EXPLORERQT_LANG wins over the choice in every session: restarting would change nothing, so neither the note nor the question.
         const bool differs = ExplorerLanguage::fromEnvironment().isEmpty() && ExplorerLanguage::effective(code) != app->languageChoice();
         restart->setVisible(differs);   // the reminder stays on the page when the user answers "Reiniciar depois"
@@ -200,9 +200,9 @@ void PreferencesDialog::askToRestartForLanguage() {
     box->show();
 }
 
-// Preferências > Outros aplicativos: the opt-in that lets other programs use this file dialog through the file portal. A page of its own, right
-// after Idioma: it has a state (system files / program / on-off), a command to copy and two notices, too much for the Avançado page, and like
-// Idioma it acts at once (OK / Cancelar do not apply to it). Nothing here touches Settings.
+// Preferences > Outros aplicativos: the opt-in that lets other programs use this file dialog through the file portal. A page of its own, right
+// after Idioma: it has a state (system files / program / on-off), a command to copy and two notices, too much for the Advanced page, and like
+// Idioma it acts at once (OK / Cancel do not apply to it). Nothing here touches Settings.
 void PreferencesDialog::initPortalPage() {
     auto* page = new ExplorerPortalPage(ui.stackedWidget);
     ui.stackedWidget->addWidget(page);
@@ -228,7 +228,7 @@ void PreferencesDialog::initIconThemes(Settings& settings) {
         if(pref == settings.themePreference()) return;
         settings.setThemePreference(pref);
         ExplorerTheme::apply(pref);
-        settings.save();   // at once: the app may be killed, and the choice is not part of OK / Cancelar
+        settings.save();   // at once: the app may be killed, and the choice is not part of OK / Cancel
     });
     ui.iconThemeLabel->setText(tr("Tema de ícones:"));
     ui.iconThemeLabel->show();

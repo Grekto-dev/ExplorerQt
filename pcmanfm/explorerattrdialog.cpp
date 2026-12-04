@@ -204,7 +204,7 @@ Q_SIGNALS:
 
 public:
     void reject() override {
-        if(running()) { requestCancel(); return; }   // Esc / the X while it runs = Cancelar; the report closes
+        if(running()) { requestCancel(); return; }   // Esc / the X while it runs = Cancel; the report closes
         ExplorerFramedDialog::reject();
     }
     void done(int r) override {

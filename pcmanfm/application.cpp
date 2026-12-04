@@ -137,13 +137,13 @@ int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWid
         return ExplorerTransient::kTipWakeUpDelayMs; // M-F/2-tooltips: tips appear after ~0.8-1.05 s (was 0.5 s, partB)
     }
     if(hint == QStyle::SH_DialogButtonBox_ButtonsHaveIcons) {
-        // Windows' dialog buttons (OK, Cancelar, Aplicar, Fechar...) are text only. A GNOME / Cinnamon platform theme says "yes" and Qt then
+        // Windows' dialog buttons (OK, Cancel, Apply, Close...) are text only. A GNOME / Cinnamon platform theme says "yes" and Qt then
         // dresses every QDialogButtonBox button with the theme's dialog-ok / dialog-cancel / dialog-apply glyphs.
         return 0;
     }
     if(hint == QStyle::SH_DialogButtonLayout) {
-        // Windows' order (OK, Cancelar, Aplicar) in every QDialogButtonBox: a GTK3 / GNOME platform theme asks for the reverse one
-        // (Aplicar, Cancelar, OK) and, with the theme's dark variant, Qt swaps it per theme. The app's layout is explicit (w19).
+        // Windows' order (OK, Cancel, Apply) in every QDialogButtonBox: a GTK3 / GNOME platform theme asks for the reverse one
+        // (Apply, Cancel, OK) and, with the theme's dark variant, Qt swaps it per theme. The app's layout is explicit (w19).
         return QDialogButtonBox::WinLayout;
     }
     return QProxyStyle::styleHint(hint, option, widget, returnData);
@@ -1171,7 +1171,7 @@ void Application::preferences(const QString& page, QWidget* owner) {
     }
     else {
         preferencesDialog_.data()->selectPage(page);
-        // w20 (D1): already open WITHOUT an owner (from the menu) and now asked for by a modal window (Opções de Pasta): left as it was it would
+        // w20 (D1): already open WITHOUT an owner (from the menu) and now asked for by a modal window (Folder Options): left as it was it would
         // stay visible but blocked by that application-modal window. It becomes that window's modal child instead, as if it had been created from it.
         if(owner && preferencesDialog_.data()->parentWidget() != owner) {
             PreferencesDialog* dialog = preferencesDialog_.data();

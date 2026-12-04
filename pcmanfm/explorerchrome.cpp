@@ -1803,7 +1803,7 @@ void MainWindow::setupExplorerChrome() {
     };
     nav(ui.actionGoBack,"explorerBack","back",tr("Voltar")); nav(ui.actionGoForward,"explorerForward","forward",tr("Avançar"));
     nav(ui.actionGoUp,"explorerUp","up",tr("Uma pasta acima")); nav(ui.actionReload,"explorerRefresh","refresh",tr("Atualizar"));
-    if(auto* page = currentPage()) {   // a page that was already showing when the chrome came up keeps the name of its own Subir (updateUIForCurrentPage ran before the button existed)
+    if(auto* page = currentPage()) {   // a page that was already showing when the chrome came up keeps the name of its own Up (updateUIForCurrentPage ran before the button existed)
         const QString up = ExplorerAddressIcon::upToolTip(page->path());
         ui.actionGoUp->setToolTip(up);
         if(auto* b = qobject_cast<QToolButton*>(ui.toolBar->widgetForAction(ui.actionGoUp))) b->setAccessibleName(up);
@@ -1879,18 +1879,18 @@ void MainWindow::setupExplorerChrome() {
     regAction(CB::Id::Share, explorerShare_);
     command(ui.actionDelete,"explorerDelete","delete",tr("Mover para a Lixeira")); updateExplorerDeleteLabel(); explorerCommandDividers_ << divider();
     regAction(CB::Id::Delete, ui.actionDelete);
-    regMenu(CB::Id::Sort, menuButton(ui.menuSorting,"explorerSort",QIcon(new CommandIcon(CommandGlyph::Sort)),tr("Classificar"),119)); // Hidden/thumbnails live in the Exibir submenu (shared with the toolbar button); drop the duplicates from the parent View menu.
+    regMenu(CB::Id::Sort, menuButton(ui.menuSorting,"explorerSort",QIcon(new CommandIcon(CommandGlyph::Sort)),tr("Classificar"),119)); // Hidden/thumbnails live in the View submenu (shared with the toolbar button); drop the duplicates from the parent View menu.
     ui.menu_View_2->addAction(ui.actionShowHidden); ui.menu_View_2->addAction(ui.actionShowThumbnails);
     ui.menu_View->removeAction(ui.actionShowHidden); ui.menu_View->removeAction(ui.actionShowThumbnails);
     regMenu(CB::Id::View, menuButton(ui.menu_View_2,"explorerView",QIcon(new CommandIcon(CommandGlyph::View)),tr("Visualizar"),117));
-    // Wave 22: "Filtro", only on Início (VM: no such button on a folder). Hidden until the page asks for it (syncExplorerFilter).
+    // Wave 22: "Filtro", only on Home (VM: no such button on a folder). Hidden until the page asks for it (syncExplorerFilter).
     explorerFilter_ = new ExplorerHomeFilterButton(explorerCommands_);
     explorerFilterAction_ = explorerCommands_->addWidget(explorerFilter_);
     explorerFilterAction_->setVisible(false);
     connect(explorerFilter_, &QAbstractButton::clicked, this, &MainWindow::openExplorerFilterMenu);
     reg(CB::Id::Filter, explorerFilter_, explorerFilterAction_);
     // Wave 34: the buttons that belong to the selection (after a divider that shows only when one of them does). They are created hidden; syncExplorerCommandBar
-    // decides. Esvaziar Lixeira / Restaurar... call what the Lixeira already does; Definir como fundo de tela and Girar are the wave 37 actions.
+    // decides. Empty Recycle Bin / Restore... call what the Recycle Bin already does; Set as desktop background and Rotate are the wave 37 actions.
     explorerCommandDividers_ << divider();
     const auto extra = [&](CB::Id id, const char* name, const QIcon& glyph, const QString& tip, const std::function<void()>& run) {
         auto* action = new QAction(glyph, CB::sourceText(id), this);
@@ -1937,7 +1937,7 @@ void MainWindow::setupExplorerChrome() {
     advanced->setMenu(ui.actionMenu->menu());
     advanced->watchMenu(ui.actionMenu->menu());
     titleBar->setLeadingButton(advanced);
-    // w20 (C1): FIRST stop of the Tab chain (before Voltar), as the comment above and the Windows order say. Being created after the command bar it was the LAST one;
+    // w20 (C1): FIRST stop of the Tab chain (before Back), as the comment above and the Windows order say. Being created after the command bar it was the LAST one;
     // the chain starts right after the window itself.
     // (QWidget::setTabOrder ignores a first widget without a focus policy, which a window has: give it one for the call.) Applied again once the event loop
     // runs: the view and the pages created afterwards must not slip in before it.
@@ -1967,7 +1967,7 @@ void MainWindow::setupExplorerChrome() {
         moreMenu->setMinimumWidth(hasSelection ? 224 : 190);
         zipAction->setVisible(hasSelection);
         zipAction->setEnabled(local);
-        // Início (home:///) has no folder of its own to pin and nothing to show properties of (Windows: "Propriedades" greyed there).
+        // Home (home:///) has no folder of its own to pin and nothing to show properties of (Windows: "Propriedades" greyed there).
         const bool home = page && page->isHomePage();
         pinAction->setVisible(folders && !home);
         pinAction->setEnabled(local);
@@ -2054,7 +2054,7 @@ bool isZipInfo(const Fm::FileInfo& file) {
 
 CB::Context MainWindow::explorerCommandContext() {
     CB::Context c;
-    c.pasteable = true;   // the app has always enabled Colar on a writable folder whatever the clipboard holds: the model only decides WHERE it may be on
+    c.pasteable = true;   // the app has always enabled Paste on a writable folder whatever the clipboard holds: the model only decides WHERE it may be on
     // The width the buttons really take (icon-only ones: their pitch less the 8 px gap the model adds), so the order of retreat follows this bar and not the VM's.
     for(auto it = explorerCommandButtons_.cbegin(); it != explorerCommandButtons_.cend(); ++it) {
         QAbstractButton* b = it.value();
@@ -2119,12 +2119,12 @@ CB::Context MainWindow::explorerCommandContext() {
 }
 
 ExplorerComputerSource* MainWindow::explorerEjectSource() {
-    // Created at the first folder the bar looks at, never at startup of a window that stays in Início; no capacity queries (GIO source). Never ejects by itself.
+    // Created at the first folder the bar looks at, never at startup of a window that stays in Home; no capacity queries (GIO source). Never ejects by itself.
     if(!explorerEjectSource_) {
         explorerEjectSource_ = explorerCreateEjectSource(this);
         connect(explorerEjectSource_, &ExplorerComputerSource::changed, this, [this] { QTimer::singleShot(0, this, [this] { updateSelectedActions(); }); });
         connect(explorerEjectSource_, &ExplorerComputerSource::ejected, this, [this](const QString& uri) {
-            // Windows closes the Explorer window that was inside the drive; this window goes to Este Computador instead (closing the last window would end the app)
+            // Windows closes the Explorer window that was inside the drive; this window goes to This PC instead (closing the last window would end the app)
             TabPage* page = currentPage();
             const Fm::FilePath root = uri.isEmpty() ? Fm::FilePath() : Fm::FilePath::fromUri(uri.toUtf8().constData());
             if(page && root && page->path() && (page->path() == root || root.isParentOf(page->path()))) chdir(Fm::FilePath::fromUri("computer:///"));
@@ -2137,7 +2137,7 @@ ExplorerComputerSource* MainWindow::explorerEjectSource() {
 }
 
 void MainWindow::ejectFromCommandBar() {
-    // The drives were decided by the last explorerCommandContext(); the call is the one of the context menu of Este Computador (source->eject(id)): the
+    // The drives were decided by the last explorerCommandContext(); the call is the one of the context menu of This PC (source->eject(id)): the
     // operation is asynchronous (GIO), a failure comes back through operationFailed() and is shown by the tab's non-modal box.
     ExplorerComputerSource* source = explorerEjectSourceOfIds_;
     const QStringList ids = explorerEjectIds_;
@@ -2155,7 +2155,7 @@ void MainWindow::syncExplorerCommandBar() {
     explorerCommandEnabled_.clear();
     for(const CB::Button& b : lay.bar) {
         onBar.insert(int(b.id), b);
-        if(lay.measured) explorerCommandEnabled_.insert(int(b.id), b.enabled);   // not measured (Rede with an item): the app keeps what it did
+        if(lay.measured) explorerCommandEnabled_.insert(int(b.id), b.enabled);   // not measured (Network with an item): the app keeps what it did
     }
     QList<int> overflow;
     for(const CB::Button& b : lay.overflow) overflow << int(b.id);
@@ -2191,8 +2191,8 @@ void MainWindow::syncExplorerCommandBar() {
         a->setToolTip(can ? CB::sourceText(CB::Id::ExtractAll) : tr("Extrair tudo (nenhum programa de arquivos compactados instalado)"));
         if(QAbstractButton* b = explorerCommandButtons_.value(int(CB::Id::ExtractAll))) b->setToolTip(a->toolTip());
     }
-    syncExplorerImageActions(lay, ctx);   // wave 37: Definir como fundo de tela / Girar (enabled by what can really be done with the selection)
-    // Dividers: after Novo; after Excluir while Classificar/Visualizar follow; before the group of the selection.
+    syncExplorerImageActions(lay, ctx);   // wave 37: Set as desktop background / Rotate (enabled by what can really be done with the selection)
+    // Dividers: after New; after Delete while Sort/View follow; before the group of the selection.
     if(explorerCommandDividers_.size() == 3) {
         const bool second = onBar.contains(int(CB::Id::Sort)) || onBar.contains(int(CB::Id::View));
         const bool flags[3] = {true, second, selectionGroup};

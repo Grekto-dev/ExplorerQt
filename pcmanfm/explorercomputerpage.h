@@ -99,7 +99,7 @@ public:
     using QObject::QObject;
     ~ExplorerComputerSource() override = default;
     virtual QList<ExplorerDriveEntry> entries() const = 0;
-    // Rescans (Atualizar). Never mounts anything.
+    // Rescans (Refresh). Never mounts anything.
     virtual void refresh() = 0;
     // User action: mounts the entry when needed and reports the root URI. On failure uri is empty: a non-empty `error` is a message the page
     // must still show; an EMPTY error means "the user cancelled or the failure was already shown to the user" (libfm's MountOperation
@@ -116,7 +116,7 @@ public:
 Q_SIGNALS:
     void changed();
     // An eject / unmount / disconnect ENDED without an error: `uri` is the root of the drive that went away (empty: unknown). The command bar's "Ejetar"
-    // takes the tab that was inside it to Este Computador (Windows closes that window).
+    // takes the tab that was inside it to This PC (Windows closes that window).
     void ejected(const QString& uri);
     // L4: a mount / eject failed with a GIO error (the operation is not interactive: libfm shows no box of its own). `retry` repeats the action.
     void operationFailed(const ExplorerNetErrors::Input& input, std::function<void()> retry);
@@ -238,7 +238,7 @@ public:
     HitKind hit(const QPoint& viewportPos, QString* id, int* group) const;
     QSize sizeHint() const override { return QSize(900, 480); }
 
-    // Wave 26: the widths of the Details columns (0 Nome, 1 Tipo, 2 Tamanho Total, 3 Espaço livre) in logical px, user-resizable (divider drag,
+    // Wave 26: the widths of the Details columns (0 Name, 1 Type, 2 Total Size, 3 Free space) in logical px, user-resizable (divider drag,
     // double click = fit to content); the host remembers them (folder-views.json: "computer:///" + the "computer" default)
     QMap<int, int> columnWidths() const;
     void setColumnWidths(const QMap<int, int>& widths);
@@ -300,7 +300,7 @@ private:
     int colRight(int i) const;                    // content x of the right edge of Details column i
     int dividerAt(const QPoint& viewportPos) const;
     void fitColumn(int i);
-    int colW_[4] = {145, 200, 128, 128};          // measured Windows widths: Nome [14,159) Tipo [159,359) Total [359,487) Livre [487,615)
+    int colW_[4] = {145, 200, 128, 128};          // measured Windows widths: Name [14,159) Type [159,359) Total [359,487) Livre [487,615)
     int colDrag_ = -1, dragStartX_ = 0, dragStartW_ = 0;
     void layoutContent(int top, int width);
     int itemAt(const QPoint& contentPos) const;

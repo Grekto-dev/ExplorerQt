@@ -39,7 +39,7 @@ struct ExplorerHomePage::Tokens {
     QColor hoverFill, hoverBorder, selFill, selBorder, selHoverFill, selHoverBorder;   // tiles: hover = fill + 2 px border; rows: hover = fill only
     QColor accent, pillFill, pillBorder, pillHoverFill, pillHoverBorder, pillText, pillSelText, ring, buttonHover, buttonGlyph;
     explicit Tokens(bool dark) {
-        // every value of this table is measured (.state/p8/w19-ref/home/RESUMO.md §1) except the keyboard ring (INFERIDO: the plate of a selection)
+        // every value of this table is measured (.state/p8/w19-ref/home/RESUMO.md §1) except the keyboard ring (INFERRED: the plate of a selection)
         if(dark) {
             bg = QColor(0x19, 0x19, 0x19); text = QColor(0xFF, 0xFF, 0xFF); secondary = QColor(0xCB, 0xCB, 0xCB); chevron = QColor(0xEE, 0xEE, 0xEE); pin = QColor(0x97, 0x97, 0x97);
             link = QColor(0x99, 0xEB, 0xFF);
@@ -51,7 +51,7 @@ struct ExplorerHomePage::Tokens {
             ring = QColor(0x4C, 0xC2, 0xFF); buttonHover = QColor(0x2F, 0x2F, 0x2F); buttonGlyph = QColor(0xE0, 0xDF, 0xDF);
         } else {
             bg = QColor(0xFF, 0xFF, 0xFF); text = QColor(0x1B, 0x1B, 0x1B); secondary = QColor(0x61, 0x61, 0x61); chevron = QColor(0x3A, 0x3A, 0x3A); pin = QColor(0x88, 0x88, 0x88);
-            link = QColor(0x00, 0x67, 0xC0);   // INFERIDO: the light link colour was not captured
+            link = QColor(0x00, 0x67, 0xC0);   // INFERRED: the light link colour was not captured
             hoverFill = QColor(0xF6, 0xF6, 0xF6); hoverBorder = QColor(0xED, 0xED, 0xED);
             selFill = QColor(0xF6, 0xF6, 0xF6); selBorder = QColor(0x00, 0x67, 0xC0); selHoverFill = QColor(0xF9, 0xF9, 0xF9); selHoverBorder = QColor(0x18, 0x75, 0xC5);
             accent = QColor(0x00, 0x67, 0xC0); pillFill = QColor(0xF6, 0xF6, 0xF6); pillBorder = QColor(0xFA, 0xFA, 0xFA);
@@ -299,7 +299,7 @@ bool ExplorerHomePage::recentsAreOff() const { return pill_ == Pill::Recent && !
 QString ExplorerHomePage::emptyTitle() const {
     if(!filter_.trimmed().isEmpty()) return QString();
     switch(pill_) {
-    case Pill::Recent: return recentsAreOff() ? tr("Não é possível mostrar a atividade recente") : tr("Seus arquivos recentes aparecerão aqui.");   // off: measured (RESUMO §2); on + empty: INFERIDO
+    case Pill::Recent: return recentsAreOff() ? tr("Não é possível mostrar a atividade recente") : tr("Seus arquivos recentes aparecerão aqui.");   // off: measured (RESUMO §2); on + empty: INFERRED
     case Pill::Favorites: return tr("Seus favoritos aparecerão aqui.");
     case Pill::Shared: return tr("Ainda não há arquivos compartilhados");
     }
@@ -505,7 +505,7 @@ void ExplorerHomePage::keyPressEvent(QKeyEvent* e) {
     case Qt::Key_Space:
         if((mods & Qt::ControlModifier) && !current_.isEmpty()) { select(current_, Qt::ControlModifier); return; }
         break;
-    case Qt::Key_Delete:   // Recentes / Favoritos: take the selected rows off the list (the same as the menu); the files are never touched
+    case Qt::Key_Delete:   // Recent / Favorites: take the selected rows off the list (the same as the menu); the files are never touched
         if(!listCollapsed_) {
             QStringList uris;
             for(const auto& r : std::as_const(rows_)) if(selection_.contains(rowKey(r.uri))) uris << r.uri;
@@ -705,14 +705,14 @@ void ExplorerHomePage::copyItem(const QString& uri) {
 QMenu* ExplorerHomePage::buildContextMenu(const QString& key) {
     auto* menu = new QMenu(this);
     menu->setObjectName(QStringLiteral("explorerHomeMenu"));
-    if(key.isEmpty()) {   // the page background (frame 46): Exibir > / Classificar por > and Agrupar por > (grey) / Atualizar || Colar (grey)
+    if(key.isEmpty()) {   // the page background (frame 46): View > / Sort by > and Group by > (grey) / Refresh || Paste (grey)
         QMenu* view = menu->addMenu(tr("E&xibir"));
         view->setObjectName(QStringLiteral("explorerHomeView"));
         QAction* tiles = view->addAction(tr("Blocos"));
         tiles->setCheckable(true);
         tiles->setChecked(true);
         QAction* content = view->addAction(tr("Conteúdo"));
-        content->setEnabled(false);   // the Início page has the one layout
+        content->setEnabled(false);   // the Home page has the one layout
         QMenu* sort = menu->addMenu(tr("Classificar &por"));
         sort->setEnabled(false);
         QMenu* group = menu->addMenu(tr("Agrupar po&r"));
@@ -844,7 +844,7 @@ void ExplorerHomePage::paintPlate(QPainter& p, const QRect& plate, bool selected
             p.drawRoundedRect(QRectF(plate).adjusted(1, 1, -1, -1), 5, 5);
         }
     }
-    if(!selected && current && hasFocus()) {   // keyboard focus without selection: the plate of a selection (INFERIDO; "foco por teclado = mesmo desenho da seleção", RESUMO §1)
+    if(!selected && current && hasFocus()) {   // keyboard focus without selection: the plate of a selection (INFERRED; "foco por teclado = mesmo desenho da seleção", RESUMO §1)
         p.setPen(QPen(t.ring, 2));
         p.setBrush(Qt::NoBrush);
         p.drawRoundedRect(QRectF(plate).adjusted(1, 1, -1, -1), 5, 5);
@@ -1066,7 +1066,7 @@ void ExplorerHomePage::paintEvent(QPaintEvent*) {
     p.fillRect(viewport()->rect(), t.bg);
     p.setRenderHint(QPainter::TextAntialiasing, true);
     const QRect clip = viewport()->rect();
-    // Acesso rápido
+    // Quick access
     if(!quickHidden()) paintHeader(p, quickChevronRect(), tr("Acesso rápido"), quickCollapsed_, hoverHeader_ == 1, t);
     if(!quickCollapsed_) {
         for(int i = 0; i < tiles_.size(); ++i) {

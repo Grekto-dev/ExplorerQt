@@ -313,7 +313,7 @@ void ExplorerFolderProxy::onAppNamesChanged() {
 QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
     const int col = index.column();
     if(index.isValid() && role == Qt::ToolTipRole) {
-        // Explorer's infotip (w7): Tipo / Tamanho / Data de modificação, on any cell of the row
+        // Explorer's infotip (w7): Type / Size / Date modified, on any cell of the row
         if(auto info = fileInfoFromIndex(index)) {
             const auto local = info->path().localPath();
             return explorerInfoTipText(QString::fromStdString(info->name()), info->isDir(), quint64(info->size()), qint64(info->mtime()),
@@ -446,7 +446,7 @@ void ExplorerFolderProxy::setSourceModel(QAbstractItemModel* model) {
         trash = explorerIsTrashRoot(folderModel->path());   // the root only: a folder inside has no original paths
     }
     if(trash == trashRoot_ && (trash == (origins_ != nullptr))) {
-        if(trash) origins_->start();   // the same Lixeira loaded again: one more answer for this load
+        if(trash) origins_->start();   // the same Recycle Bin loaded again: one more answer for this load
         return;
     }
     trashRoot_ = trash;
@@ -477,7 +477,7 @@ void ExplorerFolderProxy::setCentreThumbnails(bool on) {
 
 QVariant ExplorerFolderProxy::headerData(int section, Qt::Orientation orientation, int role) const {
     if(orientation == Qt::Horizontal && role == Qt::DisplayRole) {
-        if(trashRoot_) {   // the Lixeira's own names, as Explorer writes them there
+        if(trashRoot_) {   // the Recycle Bin's own names, as Explorer writes them there
             switch(section) {
             case Fm::FolderModel::ColumnFileOwner: return QCoreApplication::translate("ExplorerContent", "Local Original");
             case Fm::FolderModel::ColumnFileDTime: return QCoreApplication::translate("ExplorerContent", "Data de Exclusão");
@@ -562,7 +562,7 @@ void paintRowPill(const QStyleOptionViewItem* vo, QPainter* painter, const QAbst
     const bool dropTarget = view->property("explorerDropRow").toInt() == row + 1;   // 1-based, set by View while a drag is over this folder
     const bool active = vo->state & QStyle::State_Active;
     // "current" = the view's current ROW while the view has focus. State_HasFocus is only set on the cell of
-    // currentIndex() (one column), so a click in Data/Tipo/Tamanho would otherwise lose the black border of column 0.
+    // currentIndex() (one column), so a click in Data/Type/Size would otherwise lose the black border of column 0.
     const bool current = view->hasFocus() && view->currentIndex().isValid() && view->currentIndex().row() == row
                          && view->currentIndex().parent() == vo->index.parent();
     qreal radius = kPillRadius;
@@ -1081,8 +1081,8 @@ bool explorerTipNameLess(const QString& a, const QString& b) { return tipNameLes
 
 QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath, const QString& appName) {
     // Measured on the VM (dark-tip-type-*.png, pt-BR). Folder: creation date (+ "Pasta vazia" for an empty one; the listing of a
-    // non-empty folder was NOT captured). Documents: Tipo / Tamanho / Data de modificação. Images and media: "Tipo de item",
-    // (images: Dimensões), Tamanho, no date.
+    // non-empty folder was NOT captured). Documents: Type / Size / Date modified. Images and media: "Tipo de item",
+    // (images: Dimensions), Size, no date.
     const QString nl = QStringLiteral("\n");
     if(isDir) {
         QString t = QCoreApplication::translate("ExplorerContent", "Data da criação: %1").arg(explorerDateText(crtimeSecs > 0 ? crtimeSecs : mtimeSecs));

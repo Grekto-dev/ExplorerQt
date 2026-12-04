@@ -688,7 +688,7 @@ public:
             nameText = QCoreApplication::translate("ExplorerFileDialog", "&Nome:");
             acceptText = save() ? QCoreApplication::translate("ExplorerFileDialog", "&Salvar") : QCoreApplication::translate("ExplorerFileDialog", "&Abrir");
         }
-        // MEDIDO (w31-ref save-light/RESUMO.md): the Windows pt-BR Save dialog says "Tipo:" too (not "Salvar como tipo:"), so the Portuguese source and every
+        // MEASURED (w31-ref save-light/RESUMO.md): the Windows pt-BR Save dialog says "Tipo:" too (not "Salvar como tipo:"), so the Portuguese source and every
         // language that has no entry of its own keep the one label of Open; only English tells them apart ("Files of &type:" / "Save as &type:"): Save asks
         // the same source with a disambiguation, and a translator without that entry answers the plain one.
         QString typeText = save() ? QCoreApplication::translate("ExplorerFileDialog", "&Tipo:", "Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)")

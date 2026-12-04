@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// The progress / report box of the recursive "Somente leitura" of Propriedades (review finding M8, docs/fidelity/properties-attributes-job.md).
+// The progress / report box of the recursive "Somente leitura" of Properties (review finding M8, docs/fidelity/properties-attributes-job.md).
 // Same classic (light Win32) look as "Confirmar Alterações de Atributo": ExplorerFramedDialog + its own style sheet per object name.
 #ifndef PCMANFM_EXPLORERATTRDIALOG_H
 #define PCMANFM_EXPLORERATTRDIALOG_H

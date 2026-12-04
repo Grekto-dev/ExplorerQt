@@ -320,7 +320,7 @@ void ExplorerGioComputerSource::rescan() {
 int ExplorerGioComputerSource::queriesStarted(const QString& id) const { return d->started.value(id); }
 
 void ExplorerGioComputerSource::refresh() {
-    // Atualizar: forget the cached capacities, rescan (no mount, no unmount)
+    // Refresh: forget the cached capacities, rescan (no mount, no unmount)
     ++d->generation;
     d->space.clear();
     d->spaceUri.clear();
@@ -332,7 +332,7 @@ void ExplorerGioComputerSource::open(const QString& id, std::function<void(const
     if(id == QLatin1String("root")) { done(QStringLiteral("file:///"), QString()); return; }
     for(const ExplorerDriveEntry& e : std::as_const(d->entries))
         if(e.id == id && e.mounted && !e.uri.isEmpty()) { done(e.uri, QString()); return; }
-    // not mounted: the one place where this page mounts, because the user asked for it (double click / Enter / Abrir)
+    // not mounted: the one place where this page mounts, because the user asked for it (double click / Enter / Open)
     // the reference lives as long as the connection below: when this source dies mid-mount the lambda is destroyed with it and releases it
     const std::shared_ptr<GVolume> target(VolumeIds(d->monitor).find(id), [](GVolume* v) { if(v) g_object_unref(v); });
     if(!target) { done(QString(), QCoreApplication::translate("ExplorerComputer", "A unidade não está mais disponível.")); return; }

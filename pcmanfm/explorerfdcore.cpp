@@ -4,7 +4,7 @@
 #include "explorersafetext.h"
 
 // FD-1: the logic core of the common file dialog, QtCore only (no QWidget / QtGui / Application / libfm): docs/fidelity/file-dialog-design.md 3.1
-// and docs/fidelity/file-dialog-core.md (every rule: MEDIDO on the Windows 11 VM x ESCOLHA for Linux).
+// and docs/fidelity/file-dialog-core.md (every rule: MEASURED on the Windows 11 VM x CHOICE for Linux).
 //
 // pcmanfm-core is compiled -fno-exceptions: no try/catch, no std::thread (a failed std::thread throws inside libstdc++); the bounded system calls
 // run in detached pthreads (section 6.5: nothing on the GUI thread may block on a hung folder).
@@ -35,7 +35,7 @@ namespace ExplorerFd {
 namespace {
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
-// messages: the SOURCE language of the dialogs is Portuguese (pt-BR); the texts of the Windows dialog are the MEDIDO ones (round2/C-mensagens-salvar).
+// messages: the SOURCE language of the dialogs is Portuguese (pt-BR); the texts of the Windows dialog are the MEASURED ones (round2/C-mensagens-salvar).
 // One function per text so lupdate sees a literal at every call site (a translate() call of the ExplorerFileDialog context with the sentence).
 // ---------------------------------------------------------------------------------------------------------------------------------------
 QString msgInvalidName() { return QCoreApplication::translate("ExplorerFileDialog", "O nome do arquivo não é válido."); }
@@ -290,7 +290,7 @@ QStringList splitPatterns(const QString& s) {
     QString cur;
     auto flush = [&]() {
         if(!cur.isEmpty()) {
-            out << (cur == QLatin1String("*.*") ? QStringLiteral("*") : cur);   // ESCOLHA: "*.*" is the Windows "all files"
+            out << (cur == QLatin1String("*.*") ? QStringLiteral("*") : cur);   // CHOICE: "*.*" is the Windows "all files"
             cur.clear();
         }
     };
@@ -751,7 +751,7 @@ QString selectionFieldText(const QStringList& selectionInListOrder, int focusInd
     }
     QStringList ordered;
     if(focusIndex >= 0 && focusIndex < selectionInListOrder.size()) {
-        ordered << selectionInListOrder.at(focusIndex);   // MEDIDO: the field starts with the item that has the focus
+        ordered << selectionInListOrder.at(focusIndex);   // MEASURED: the field starts with the item that has the focus
         for(int i = 0; i < selectionInListOrder.size(); ++i) {
             if(i != focusIndex) {
                 ordered << selectionInListOrder.at(i);
@@ -777,7 +777,7 @@ QStringList typedNamesForMode(const QString& text, FileMode mode) {
     if(ok && names.size() <= 1) {
         return names;
     }
-    return QStringList({t});   // MEDIDO: without multi-selection `"a.txt" "b.txt"` is ONE name
+    return QStringList({t});   // MEASURED: without multi-selection `"a.txt" "b.txt"` is ONE name
 }
 
 bool validComponent(const QString& name, QString* why) {
@@ -814,7 +814,7 @@ QString withDefaultSuffix(const QString& name, const QString& defaultSuffix, con
         return name;
     }
     const int dot = last.lastIndexOf(QLatin1Char('.'));
-    const bool hasExtension = dot >= 0 && dot < last.size() - 1;   // MEDIDO: `...` has none, `con.txt` has one
+    const bool hasExtension = dot >= 0 && dot < last.size() - 1;   // MEASURED: `...` has none, `con.txt` has one
     if(hasExtension) {
         return name;
     }
@@ -1125,7 +1125,7 @@ Overwrite overwritePolicy(const FileFacts& f, bool confirmEnabled) {
     const Overwrite replaceable = confirmEnabled ? Overwrite::AskUser : Overwrite::No;
     switch(f.type) {
     case FileType::Regular:
-        return replaceable;   // MEDIDO: a read-only file asks the same question
+        return replaceable;   // MEASURED: a read-only file asks the same question
     case FileType::Symlink:
         if(f.danglingLink || f.symlinkToDirectory) {
             return Overwrite::Refuse;
@@ -1205,7 +1205,7 @@ Result commit(const QStringList& finalPaths, const QList<Confirmation>& confirme
         if(!answer) {
             order << p;
         }
-        else if(!sameIdentity(answer->facts, now)) {   // SEGURANÇA (section 6.2): the user said Yes to ANOTHER file / another state
+        else if(!sameIdentity(answer->facts, now)) {   // SECURITY (section 6.2): the user said Yes to ANOTHER file / another state
             order << p;
             anyChanged = true;
         }

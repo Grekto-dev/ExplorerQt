@@ -26,7 +26,7 @@ namespace ExplorerNetErrors {
 enum class Operation { Navigate, Mount, Eject };
 // None: nothing to show (the user cancelled, or GIO says the failure was already reported).
 // PathNotFound: "O Windows não pode localizar '...'" (typed path that does not exist / is invalid).
-// NoPermission: the "No momento, você não tem permissão para acessar esta pasta." box with Continuar / Cancelar.
+// NoPermission: the "No momento, você não tem permissão para acessar esta pasta." box with Continuar / Cancel.
 // NetworkError: "Erro de rede" (host or share not found, unreachable, timed out, refused).
 // FolderInUse / DeviceInUse: "Pasta em Uso" (GIO BUSY while opening) / "Problema ao Ejetar ..." (BUSY while ejecting).
 // Unavailable: "Local não disponível" (the volume is not mounted / the device is gone).
