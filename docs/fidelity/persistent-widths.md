@@ -1,22 +1,22 @@
-# Larguras persistentes (onda 26)
+# Persistent widths (wave 26)
 
-Pedido do usuário (2026-11-29): «a mudança na largura da barra lateral esquerda e nas colunas deve ser persistente».
+User request (2026-11-29): «a mudança na largura da barra lateral esquerda e nas colunas deve ser persistente» (the change in the width of the left sidebar and of the columns must be persistent).
 
-## Barra lateral (painel de navegação)
+## Sidebar (navigation pane)
 
-- Uma largura para o app inteiro, como o painel do Windows: `settings.conf` → `[Window] NavPaneWidth`, em **px lógicos** (0 = nunca arrastada → 158 px, o
-  padrão medido). Em DPR 1,5 / 2 a mesma largura lógica vale a mesma aparência.
-- Gravada 300 ms depois do último passo do arrasto (`MainWindow::kNavPaneSaveDelayMs`) e na hora em que o mouse é solto / a janela fecha: o app pode ser
-  morto a qualquer momento. Só o arrasto do usuário grava (`QSplitter::splitterMoved`); redimensionar a janela não é uma escolha e não grava.
-- Limites: mínimo 100 px (**não medido** no Windows: as medições da VM não têm o painel arrastado até o fim), máximo = metade da janela. Um valor salvo
-  fora disso (arquivo editado, outra tela) é trazido para dentro; valor negativo/absurdo volta ao padrão.
-- Redimensionar a janela mantém a largura do painel (só a área de arquivos estica). Ocultar e mostrar o painel devolve a largura escolhida.
-- Várias janelas: a última mudança vence; uma janela nova abre com a largura gravada. Janelas abertas não se mexem sozinhas.
-- Duplo clique no divisor: **não implementado** (não confirmado nas medições do Windows).
+- One width for the whole app, like the Windows pane: `settings.conf` → `[Window] NavPaneWidth`, in **logical px** (0 = never dragged → 158 px, the
+  measured default). At DPR 1.5 / 2 the same logical width gives the same appearance.
+- Saved 300 ms after the last step of the drag (`MainWindow::kNavPaneSaveDelayMs`) and at the moment the mouse is released / the window closes: the app can be
+  killed at any time. Only the user's drag saves (`QSplitter::splitterMoved`); resizing the window is not a choice and does not save.
+- Limits: minimum 100 px (**not measured** on Windows: the VM measurements do not have the pane dragged all the way), maximum = half the window. A saved value
+  outside that (edited file, another screen) is brought inside; a negative/absurd value goes back to the default.
+- Resizing the window keeps the pane width (only the file area stretches). Hiding and showing the pane gives back the chosen width.
+- Several windows: the last change wins; a new window opens with the saved width. Open windows do not move by themselves.
+- Double-click on the divider: **not implemented** (not confirmed in the Windows measurements).
 
-## Colunas (modo Detalhes)
+## Columns (Details mode)
 
-`<perfil>/folder-views.json` (o store do w22), versão 2. A versão 1 continua lida. Chaves: caminho/URI do `FilePath` (nenhum `stat`, nada de rede).
+`<profile>/folder-views.json` (the w22 store), version 2. Version 1 is still read. Keys: path/URI of the `FilePath` (no `stat`, nothing over the network).
 
 ```json
 {"version":2,
@@ -25,24 +25,24 @@ Pedido do usuário (2026-11-29): «a mudança na largura da barra lateral esquer
  "defaults":{"details":{...},"computer":{...},"home":{...}}}
 ```
 
-- `cw` largura por coluna **lógica** (id do `Fm::FolderModel::ColumnId`) em px lógicos; `co` ordem visual; `ch` colunas ocultas (lista vazia = «mostrar
-  todas» escolhido). `defaults` = o último ajuste feito em qualquer pasta, para as pastas sem escolha (como o modo de exibição). Com «Lembrar as
-  configurações de exibição de cada pasta» desligado só o padrão é gravado.
-- Este Computador (Detalhes) e Início (lista Recentes) usam as chaves `computer:///` e `home:///` e os padrões `computer` e `home`. Início: 0 = Nome (do
-  cabeçalho até onde a data começa), 1 = Data de acesso; Atividade fica com o resto. Os divisores dessas duas páginas (que desenham as próprias colunas)
-  agora arrastam, têm cursor de divisor e duplo clique = ajustar ao conteúdo.
-- Gravação: arrasto → 300 ms depois (debounce), `flush()` ao fechar a janela e em `aboutToQuit`; escolha de modo/ordenação continua na hora. Atômica
-  (`QSaveFile`), 0600. Limites: 4000 pastas (as mais antigas saem), 8 MiB lidos, larguras 20..4000, 64 colunas, chaves ≤ 4096 caracteres.
-- Arquivo de versão futura ou ilegível: ignorado, e movido para `folder-views.json.bak` antes da primeira gravação (nunca sobrescrito às cegas).
-- «Redefinir Pastas» (Opções de Pasta) esvazia o store inteiro (modos, ordenações, colunas, padrões), volta `CustomColumnWidths` à lista de fábrica e
-  reaplica nas janelas abertas.
-- O libfm-qt guarda larguras por posição VISUAL e esconde pela posição visual no menu do cabeçalho; aqui tudo é por id lógico: arrastar um cabeçalho
-  leva a largura junto, e o menu esconde a coluna certa (a ordem do Windows Nome/Data/Tipo/Tamanho não coincide com os ids).
-- Auto-ajuste (duplo clique no divisor do cabeçalho do Qt) passa pelo mesmo sinal do arrasto e persiste. A opção «Auto-resize columns» do libfm não é
-  gravada (lacuna).
+- `cw` width per **logical** column (id of `Fm::FolderModel::ColumnId`) in logical px; `co` visual order; `ch` hidden columns (empty list = «show
+  all» chosen). `defaults` = the last adjustment made in any folder, for folders with no choice (like the view mode). With «Lembrar as
+  configurações de exibição de cada pasta» (Remember each folder's view settings) turned off only the default is saved.
+- This PC (Details) and Home (Recent list) use the keys `computer:///` and `home:///` and the defaults `computer` and `home`. Home: 0 = Name (from the
+  header to where the date begins), 1 = Date accessed; Activity gets the rest. The dividers of these two pages (which draw their own columns)
+  now drag, have a divider cursor, and double-click = fit to content.
+- Saving: drag → 300 ms later (debounce), `flush()` when the window closes and on `aboutToQuit`; mode/sort choice still saves immediately. Atomic
+  (`QSaveFile`), 0600. Limits: 4000 folders (the oldest drop out), 8 MiB read, widths 20..4000, 64 columns, keys ≤ 4096 characters.
+- File of a future version or unreadable: ignored, and moved to `folder-views.json.bak` before the first write (never blindly overwritten).
+- «Redefinir Pastas» (Reset Folders) (Folder Options) empties the whole store (modes, sorts, columns, defaults), returns `CustomColumnWidths` to the factory list, and
+  reapplies it to the open windows.
+- libfm-qt keeps widths by VISUAL position and hides by visual position in the header menu; here everything is by logical id: dragging a header
+  carries its width along, and the menu hides the right column (the Windows order Name/Date/Type/Size does not match the ids).
+- Auto-fit (double-click on the Qt header divider) goes through the same signal as the drag and persists. libfm's «Auto-resize columns» option is not
+  saved (gap).
 
-## Testes
+## Tests
 
-`tests/content/tst_widthspersist.cpp` (CTest `explorer-widths-persist`, `-dpr-1.5`, `-dpr-2`): mouse real (QMouseEvent no handle do QSplitter e no
-cabeçalho), «reiniciar» = janelas destruídas + store e Settings relidos do arquivo. `W26W_MUTATE_NOWRITE=1` liga a mutação (sem gravação): 15 dos 22
-slots falham. `W26W_SHOTS=<dir>` grava as capturas antes/depois do reinício (claro/escuro, DPR 1/2) e exige 0 pixels de diferença.
+`tests/content/tst_widthspersist.cpp` (CTest `explorer-widths-persist`, `-dpr-1.5`, `-dpr-2`): real mouse (QMouseEvent on the QSplitter handle and on the
+header), «restart» = windows destroyed + store and Settings re-read from the file. `W26W_MUTATE_NOWRITE=1` turns on the mutation (no writing): 15 of the 22
+slots fail. `W26W_SHOTS=<dir>` saves the before/after-restart captures (light/dark, DPR 1/2) and requires 0 pixels of difference.
