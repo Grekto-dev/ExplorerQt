@@ -1,6 +1,6 @@
 # Properties › Security › "Executar" (Execute) (phase 8, wave 5, item A)
 
-User request (2026-11-25): “na aba "segurança" das propriedades, criar uma opção chamada "Executar" e um checkbox "Permitir execução do arquivo como um programa"” (in the Properties "Security" tab, create an option called "Executar" (Execute) and a checkbox "Permitir execução do arquivo como um programa" (Allow the file to be executed as a program)).
+User request (2026-11-25; translated from the Portuguese original): “in the Properties "Security" tab, create an option called "Executar" (Execute) and a checkbox "Permitir execução do arquivo como um programa" (Allow the file to be executed as a program)”.
 
 Implementation: `pcmanfm/explorerproperties.{h,cpp}` (`execStateOf`, `execApply`, `execAggregate`, `execEligibility*`, `setExecutable`, the `propsExecute*` group of the
 `PropertiesDialog`). Tests: `tests/properties/tst_explorerproperties.cpp` (`execute*`), `tests/textfit/tst_textfit.cpp` (`propertiesExecuteGroup`, DPR 1/1.5/2 × font

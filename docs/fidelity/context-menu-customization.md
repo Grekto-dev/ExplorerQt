@@ -1,67 +1,67 @@
-# Personalização do menu de contexto
+# Context menu customization
 
-Pedido (Onda 5, item C): nas Opções de Pasta ▸ Geral, uma configuração para personalizar o menu de contexto (botão direito): janela
-dedicada, reordenar, entradas e subentradas com comandos próprios, em quais tipos de arquivo aparecem, exportar/importar JSON. Os itens
-padrão que o menu já tinha **não podem ser apagados, só reorganizados**.
+Request (Wave 5, item C): in Folder Options ▸ General, a setting to customize the context menu (right button): a dedicated window,
+reordering, entries and sub-entries with their own commands, for which file types they appear, export/import JSON. The default
+items the menu already had **cannot be deleted, only rearranged**.
 
-Acesso: **Opções de Pasta ▸ Geral ▸ `Personalizar…`** (tooltip e nome acessível: «Personalizar menu de contexto…»). Vale tanto para o menu
-clássico quanto para o moderno e para o fundo da pasta, os arquivos, as pastas e as unidades de «Este Computador».
+Access: **Folder Options ▸ General ▸ `Personalizar…`** (Customize…) (tooltip and accessible name: "Personalizar menu de contexto…" (Customize context menu…)). It applies to both the classic
+menu and the modern one, and to the folder background, files, folders and the drives of "This PC".
 
-## Módulos
+## Modules
 
-| Arquivo | Papel | Depende de widgets? |
+| File | Role | Depends on widgets? |
 |---|---|---|
-| `pcmanfm/explorermenuconfig.{h,cpp}` | **Modelo**: árvore de entradas, catálogo dos itens padrão, JSON versionado (`schemaVersion`), validação estrita, migração, normalização (reinsere os padrão), importação (mesclar/substituir), filtros (`matches`), expansão de comandos (`buildInvocation`), plano de ordem (`plan`) | não (só QtCore) |
-| `pcmanfm/explorermenustore.{h,cpp}` | **Persistência**: `context-menu.json` na pasta do perfil, escrita atômica (`QSaveFile`), backup `.bak`, leitura tolerante, cache que enxerga mudanças do arquivo | não |
-| `pcmanfm/explorermenuengine.{h,cpp}` | **Motor**: aplica o plano num `QMenu` (mesmas `QAction` dos itens padrão, só reordenadas), cria ações/submenus customizados, executa comandos | `QMenu`/`QAction` |
-| `pcmanfm/explorermenueditor.{h,cpp}` | **Janela do editor** + diálogo de confirmação da importação | sim |
-| `pcmanfm/explorercontextmenu.cpp` | ganchos pequenos: monta o mapa «id → QAction» e o contexto (seleção) e chama o motor | — |
+| `pcmanfm/explorermenuconfig.{h,cpp}` | **Model**: tree of entries, catalog of the default items, versioned JSON (`schemaVersion`), strict validation, migration, normalization (reinserts the defaults), import (merge/replace), filters (`matches`), command expansion (`buildInvocation`), order plan (`plan`) | no (QtCore only) |
+| `pcmanfm/explorermenustore.{h,cpp}` | **Persistence**: `context-menu.json` in the profile folder, atomic write (`QSaveFile`), `.bak` backup, tolerant reading, a cache that notices changes to the file | no |
+| `pcmanfm/explorermenuengine.{h,cpp}` | **Engine**: applies the plan to a `QMenu` (the same `QAction`s of the default items, only reordered), creates custom actions/submenus, runs commands | `QMenu`/`QAction` |
+| `pcmanfm/explorermenueditor.{h,cpp}` | **Editor window** + the import confirmation dialog | yes |
+| `pcmanfm/explorercontextmenu.cpp` | small hooks: builds the "id → QAction" map and the context (selection) and calls the engine | — |
 
-Ganchos nos arquivos compartilhados (diffs mínimos): `View::prepareFileMenu/prepareFolderMenu` (menu moderno), `styleClassicFileMenu` /
-`styleClassicFolderMenu` (menu clássico, **antes** do estilo, para que os submenus customizados recebam o mesmo estilo clássico),
-`ExplorerComputerPage::buildContextMenu` (unidades e fundo de «Este Computador») e o botão em `explorerfolderoptions.cpp`.
+Hooks in the shared files (minimal diffs): `View::prepareFileMenu/prepareFolderMenu` (modern menu), `styleClassicFileMenu` /
+`styleClassicFolderMenu` (classic menu, **before** the styling, so that the custom submenus get the same classic style),
+`ExplorerComputerPage::buildContextMenu` (drives and background of "This PC") and the button in `explorerfolderoptions.cpp`.
 
-## Modelo
+## Model
 
-Duas **superfícies**, cada uma com a sua árvore: `item` (arquivos, pastas e unidades selecionados) e `background` (área vazia da pasta e
-de «Este Computador»). Cada nó é um `Entry`:
+Two **surfaces**, each with its own tree: `item` (selected files, folders and drives) and `background` (empty area of the folder and
+of "This PC"). Each node is an `Entry`:
 
-* `builtin` — item padrão (`id` do catálogo: `open`, `openWith`, `copyPath`, `sendTo`, `cut`, `copy`, `paste`, `delete`, `rename`,
-  `properties`, `eject`, …, `extras` = «outros itens do sistema» como os do arquivador). Só `id`; **sem rótulo, sem comando**: não se
-  renomeia nem se altera. Só existe na **raiz** (dentro de um submenu poderia sumir quando o submenu fosse filtrado).
-* `custom` — comando: rótulo, ícone do tema, programa + argumentos (lista), pasta de trabalho, terminal, esperar, shell (desligado).
-* `submenu` — rótulo, ícone, filtro e filhos (até **3 níveis**).
-* `separator` — linha. Os separadores de fábrica (`sep.f1…`) podem ser movidos ou removidos; **os identificadores `sep.f<N>` são reservados**: uma entrada personalizada ou submenu que use um deles é renovada ao ler/normalizar (e a importação a recusa com a mensagem de id reservado), nunca remove o separador de fábrica (`aCustomEntryCalledLikeAFactoryDividerDoesNotRemoveIt`, `normalizingACustomEntryCalledLikeAFactoryDividerKeepsTheDivider`); separadores repetidos/nas pontas são
-  colapsados na hora de montar.
+* `builtin` — default item (catalog `id`: `open`, `openWith`, `copyPath`, `sendTo`, `cut`, `copy`, `paste`, `delete`, `rename`,
+  `properties`, `eject`, …, `extras` = "other system items" such as the archiver's). Only `id`; **no label, no command**: it is neither
+  renamed nor altered. It only exists at the **root** (inside a submenu it could vanish when the submenu was filtered).
+* `custom` — command: label, theme icon, program + arguments (list), working folder, terminal, wait, shell (off).
+* `submenu` — label, icon, filter and children (up to **3 levels**).
+* `separator` — line. The factory separators (`sep.f1…`) can be moved or removed; **the identifiers `sep.f<N>` are reserved**: a custom entry or submenu that uses one of them is renewed on reading/normalizing (and the import refuses it with the reserved-id message), and never removes the factory separator (`aCustomEntryCalledLikeAFactoryDividerDoesNotRemoveIt`, `normalizingACustomEntryCalledLikeAFactoryDividerKeepsTheDivider`); repeated separators/at the ends are
+  collapsed when building.
 
-Filtros (`custom` e `submenu`): `types` (`file`, `folder`, `drive`, `background`; vazio = todos os da superfície), `include`/`exclude`
-(globs de nome `*.png` e de MIME `image/*`; o MIME vale também para os «ancestrais» do tipo), `minSelected`/`maxSelected` (0 = sem limite),
-`contexts` (`classic`, `modern`). Semântica com vários itens: **todos** os itens precisam ter um tipo aceito e combinar com `include`;
-**qualquer** item que combine com `exclude` esconde a entrada. No fundo da pasta «o item» é a própria pasta (a contagem de selecionados é 0).
+Filters (`custom` and `submenu`): `types` (`file`, `folder`, `drive`, `background`; empty = all those of the surface), `include`/`exclude`
+(name globs `*.png` and MIME globs `image/*`; the MIME also applies to the type's "ancestors"), `minSelected`/`maxSelected` (0 = no limit),
+`contexts` (`classic`, `modern`). Semantics with several items: **all** the items must have an accepted type and match `include`;
+**any** item that matches `exclude` hides the entry. On the folder background "the item" is the folder itself (the selected count is 0).
 
-Limites: arquivo ≤ 1 MiB, ≤ 500 nós, rótulo ≤ 128, ≤ 64 argumentos de ≤ 4096 caracteres, ≤ 64 padrões por lista (cada padrão ≤ 256 caracteres, ≤ 4 `*`, ≤ 16 `?`,
-≤ 8 classes `[...]`), id `[A-Za-z0-9._:-]{1,64}` (âncoras `\A…\z`: um `\n` final não passa).
+Limits: file ≤ 1 MiB, ≤ 500 nodes, label ≤ 128, ≤ 64 arguments of ≤ 4096 characters, ≤ 64 patterns per list (each pattern ≤ 256 characters, ≤ 4 `*`, ≤ 16 `?`,
+≤ 8 classes `[...]`), id `[A-Za-z0-9._:-]{1,64}` (anchors `\A…\z`: a trailing `\n` does not pass).
 
-### Ordem: como os itens padrão ficam seguros
+### Order: how the default items stay safe
 
-`plan()` recebe o arranjo que o menu **já tem** (ids dos itens padrão presentes, separadores, `extras`) e decide a ordem final:
+`plan()` receives the arrangement the menu **already has** (ids of the default items present, separators, `extras`) and decides the final order:
 
-1. **Ordem de fábrica** (a sequência de itens padrão e separadores de fábrica da raiz é a original): o arranjo existente é mantido
-   (inclusive os ajustes por tipo, como «Abrir com» ao lado de «Extrair Tudo…» nos arquivos compactados) e as entradas customizadas são
-   inseridas depois do item padrão que as precede na configuração (ou do mais próximo que existir naquele menu).
-2. **Ordem do usuário**: a configuração manda; itens padrão que não se aplicam àquele menu (ex.: «Ejetar» num arquivo) simplesmente não aparecem.
+1. **Factory order** (the sequence of default items and factory separators at the root is the original one): the existing arrangement is kept
+   (including per-type adjustments, such as "Abrir com" (Open with) next to "Extrair Tudo…" (Extract All…) on compressed files) and the custom entries are
+   inserted after the default item that precedes them in the configuration (or the nearest one that exists in that menu).
+2. **User order**: the configuration rules; default items that do not apply to that menu (e.g. "Ejetar" (Eject) on a file) simply do not appear.
 
-Garantias, em camadas (qualquer uma sozinha já basta; a última é rede de segurança):
+Guarantees, in layers (any one alone is enough; the last is a safety net):
 
-* `normalize()` — chamada ao carregar, ao importar, ao gravar e dentro de `plan()`: reinsere cada item padrão que falte (na posição de
-  fábrica: logo depois do anterior da ordem de fábrica que exista), descarta duplicatas, ids desconhecidos e padrões aninhados em submenu,
-  renova ids repetidos.
-* `plan()` — nunca emite um item padrão da base duas vezes nem deixa de emitir um (acrescenta ao fim e registra aviso).
-* motor — as `QAction` são **as mesmas** (nunca recriadas, renomeadas ou apagadas); uma ação que o plano não colocou volta ao fim do menu.
-  Uma ação que não está na lista (a barra de ações do menu moderno desenha Recortar/Copiar/Renomear/Excluir) é deixada como está.
+* `normalize()` — called on load, on import, on save and inside `plan()`: reinserts every default item that is missing (at its
+  factory position: right after the previous one of the factory order that exists), discards duplicates, unknown ids and defaults nested in a submenu,
+  renews repeated ids.
+* `plan()` — never emits a default item of the base twice nor fails to emit one (it appends to the end and logs a warning).
+* engine — the `QAction`s are **the same** (never recreated, renamed or deleted); an action that the plan did not place goes back to the end of the menu.
+  An action that is not in the list (the modern menu's action bar draws Cut/Copy/Rename/Delete) is left as it is.
 
-Com a configuração de fábrica o menu fica **bit a bit** como antes (o motor retorna sem tocar nele). No menu moderno a barra de ações
-(Recortar/Copiar/Renomear/Excluir) continua onde estava; a ordem vale para os itens da lista.
+With the factory configuration the menu stays **bit for bit** as before (the engine returns without touching it). In the modern menu the action bar
+(Cut/Copy/Rename/Delete) stays where it was; the order applies to the list items.
 
 ## JSON
 
@@ -84,138 +84,137 @@ Com a configuração de fábrica o menu fica **bit a bit** como antes (o motor r
 }
 ```
 
-* **Validação estrita**: chave desconhecida, tipo errado, limite estourado, id repetido/reservado, item padrão desconhecido/repetido/aninhado,
-  profundidade, placeholders inválidos… cada erro vem com o **ponteiro JSON** (`/menus/item/3/command/args/1`). Qualquer erro = nada é usado.
-* **Versão**: `schemaVersion` maior que a atual é recusado («versão futura»). Versão 0 ou ausente (rascunho da pré-estreia: `menu` em vez de
-  `menus`, `filter.selection{min,max}`) é **migrado** (aviso). Fica um encadeamento `migrate*` para as próximas versões.
-* **Nada é executado ao importar ou carregar** (o teste `importNeverExecutesAnything` e a captura de importação conferem o arquivo-prova).
-* Exportar: «Tudo» ou «só entradas personalizadas» (sem itens padrão e sem separadores de fábrica).
+* **Strict validation**: unknown key, wrong type, exceeded limit, repeated/reserved id, unknown/repeated/nested default item,
+  depth, invalid placeholders… each error comes with the **JSON pointer** (`/menus/item/3/command/args/1`). Any error = nothing is used.
+* **Version**: a `schemaVersion` greater than the current one is refused ("future version"). Version 0 or absent (a draft from the pre-release: `menu` instead of
+  `menus`, `filter.selection{min,max}`) is **migrated** (warning). A `migrate*` chain remains for future versions.
+* **Nothing is executed on import or load** (the test `importNeverExecutesAnything` and the import capture check the proof file).
+* Export: "All" or "only custom entries" (without default items and without factory separators).
 
-## Persistência
+## Persistence
 
-`<config>/explorerqt/<perfil>/context-menu.json`. Escrita atômica (`QSaveFile`: temporário + rename), o arquivo anterior **que ainda é válido** vira
-`context-menu.json.bak` (um arquivo corrompido nunca substitui um backup bom: ele é guardado como `context-menu.json.corrupt`), validação antes de gravar (uma
-configuração inválida não chega ao disco). Arquivo, `.bak` e `.corrupt` em **0600** e as pastas criadas em **0700**, qualquer que seja o umask. **Leitura tolerante**: arquivo ausente,
-grande demais, malformado, inválido ou de versão futura ⇒ menu de fábrica + aviso (`qWarning` e faixa no topo do editor); o arquivo ruim
-**não é apagado nem sobrescrito** até o usuário aplicar outra configuração (então ele é guardado como `.corrupt` e o `.bak` bom continua). Um arquivo válido ao qual faltem
-itens padrão é reparado ao carregar. O cache (`ExplorerMenuStore::current()`) compara tamanho/horário do arquivo: «Aplicar» vale para o
-próximo menu de **todas** as janelas, sem reiniciar. A geometria do editor fica em `context-menu-editor.conf` na mesma pasta.
+`<config>/explorerqt/<profile>/context-menu.json`. Atomic write (`QSaveFile`: temporary + rename), the previous file **if it is still valid** becomes
+`context-menu.json.bak` (a corrupt file never replaces a good backup: it is kept as `context-menu.json.corrupt`), validation before writing (an invalid
+configuration does not reach the disk). File, `.bak` and `.corrupt` at **0600** and the folders created at **0700**, whatever the umask. **Tolerant reading**: absent,
+too large, malformed, invalid or future-version file ⇒ factory menu + warning (`qWarning` and a banner at the top of the editor); the bad file
+**is neither deleted nor overwritten** until the user applies another configuration (then it is kept as `.corrupt` and the good `.bak` stays). A valid file that lacks
+default items is repaired on load. The cache (`ExplorerMenuStore::current()`) compares the file's size/time: "Apply" takes effect for the
+next menu of **all** windows, without restarting. The editor's geometry is kept in `context-menu-editor.conf` in the same folder.
 
-## Execução e segurança dos comandos
+## Command execution and security
 
-* **Nada executa enquanto o menu é construído** nem ao abrir o menu: só a ação `triggered` chama `ExplorerMenuEngine::run`. Tudo de que o
-  comando precisa (seleção, pasta) é copiado para a ação na construção.
-* **Programa + lista de argumentos, sem shell.** `QProcess::startDetached` (ou `QProcess::start` com «esperar») recebe `argv` pronto: um
-  nome de arquivo com espaço, `;`, `$(…)`, crases, aspas, quebra de linha, `-rf`, `*` chega **como um único argumento literal**
-  (teste com arquivo-prova e armadilha `PWNED` que nunca aparece).
-* **Marcadores**: `%f` caminho do primeiro item · `%F` caminhos de todos · `%n` nome · `%N` nomes · `%d` pasta exibida · `%p` pasta do
-  primeiro item · `%u` URL · `%U` URLs · `%%` um `%`. `%F/%N/%U` exigem ser um argumento sozinho (viram vários argumentos); os outros
-  podem estar dentro de um argumento (`--out=%d/x`), mas continuam um `argv` só. **O programa nunca pode ter marcador** (um caminho nunca vira
-  o executável). Pasta de trabalho: caminho absoluto, `%d` ou `%p`; vazia = a pasta exibida.
-* **Nomes que não são UTF-8**: o Qt não consegue repassar bytes arbitrários num `QString`; a conversão perderia o nome. O motor **recusa**
-  (mensagem visível) em vez de agir sobre outro arquivo (`lossy`/`U+FFFD`).
-* **Shell** (`shell: true`, desligado por padrão, marcado «perigoso» no editor com aviso em vermelho e `[SHELL]` na importação): o texto do
-  campo «Programa» vira um script de `/bin/sh -c '<script>' sh <args…>`; os arquivos chegam em `$1`, `$@`… como **parâmetros posicionais**,
-  nunca dentro do texto. O texto do script **não** recebe marcadores.
-* **Terminal**: usa o emulador configurado (Preferências ▸ Avançado), `-e` (ou `--` para gnome-terminal/tilix/kgx/ptyxis; `-x` para xfce4-terminal/mate-terminal/terminator, cujo `-e` aceita um único texto; o lxterminal só tem essa forma e é **recusado** com mensagem) e um **script fixo**
-  sem texto do usuário (`"$0" "$@"; … read`) para a janela esperar Enter; o comando segue como argumentos.
-* **Erros**: programa não encontrado/sem permissão, pasta de trabalho inexistente, marcador sem item, terminal não configurado, falha de
-  início, e (com «esperar») código de saída ≠ 0 com a saída do comando ⇒ caixa **não bloqueante** (`show()`, nunca `exec()`).
-* **Importação**: o arquivo é validado primeiro; se for válido abre o diálogo de confirmação com o resumo, o **AVISO**, a lista de **todos os
-  comandos** (local, rótulo, linha de comando; os de shell em vermelho) e a caixa «Entendo que estes comandos poderão ser executados…», sem a
-  qual o botão **Importar** fica desligado. Modos **Mesclar** (acrescenta; ordem dos padrão fica; ids renovados em colisão) e **Substituir**
-  (usa o arquivo; os padrão continuam). A importação só altera a cópia de trabalho do editor (desfazível) — nada vai ao disco antes de Aplicar.
+* **Nothing runs while the menu is built** nor when the menu opens: only the `triggered` action calls `ExplorerMenuEngine::run`. Everything the
+  command needs (selection, folder) is copied into the action at build time.
+* **Program + argument list, no shell.** `QProcess::startDetached` (or `QProcess::start` with "wait") receives a ready `argv`: a file
+  name with a space, `;`, `$(…)`, backticks, quotes, a line break, `-rf`, `*` arrives **as a single literal argument**
+  (test with a proof file and a `PWNED` trap that never shows up).
+* **Placeholders**: `%f` path of the first item · `%F` paths of all · `%n` name · `%N` names · `%d` shown folder · `%p` folder of the
+  first item · `%u` URL · `%U` URLs · `%%` a `%`. `%F/%N/%U` must be an argument on their own (they become several arguments); the others
+  may be inside an argument (`--out=%d/x`), but still make a single `argv`. **The program can never have a placeholder** (a path never becomes
+  the executable). Working folder: absolute path, `%d` or `%p`; empty = the shown folder.
+* **Non-UTF-8 names**: Qt cannot pass arbitrary bytes in a `QString`; the conversion would lose the name. The engine **refuses**
+  (visible message) instead of acting on another file (`lossy`/`U+FFFD`).
+* **Shell** (`shell: true`, off by default, marked "dangerous" in the editor with a red warning and `[SHELL]` on import): the text of the
+  "Programa" (Program) field becomes a script of `/bin/sh -c '<script>' sh <args…>`; the files arrive in `$1`, `$@`… as **positional parameters**,
+  never inside the text. The script text does **not** receive placeholders.
+* **Terminal**: uses the configured emulator (Preferences ▸ Advanced), `-e` (or `--` for gnome-terminal/tilix/kgx/ptyxis; `-x` for xfce4-terminal/mate-terminal/terminator, whose `-e` accepts a single string; lxterminal only has that form and is **refused** with a message) and a **fixed script**
+  with no user text (`"$0" "$@"; … read`) so the window waits for Enter; the command follows as arguments.
+* **Errors**: program not found/no permission, nonexistent working folder, placeholder without an item, terminal not configured, start
+  failure, and (with "wait") exit code ≠ 0 with the command's output ⇒ a **non-blocking** box (`show()`, never `exec()`).
+* **Import**: the file is validated first; if valid, it opens the confirmation dialog with the summary, the **WARNING**, the list of **all the
+  commands** (location, label, command line; shell ones in red) and the checkbox "Entendo que estes comandos poderão ser executados…" (I understand that these commands may be executed…), without
+  which the **Import** button stays disabled. Modes **Merge** (appends; the order of the defaults stays; ids renewed on collision) and **Replace**
+  (uses the file; the defaults remain). The import only changes the editor's working copy (undoable) — nothing goes to disk before Apply.
 
-## Janela do editor
+## Editor window
 
-* Janela de **nível superior independente e não modal** (como Propriedades): o diálogo de Opções continua utilizável, dá para aplicar e testar o
-  menu numa janela do gerenciador sem fechar o editor; uma só instância (`showFor` reergue a aberta). Sem pai ⇒ aparece na lista de janelas.
-* Sem moldura do WM; cantos arredondados pelo **helper existente** `explorerwindowshape` (compositor provado ⇒ translúcida com cantos
-  suavizados; senão máscara; `EXPLORER_MENUEDITOR_CHROME=plain|mask|translucent` para diagnóstico). Redimensionável (bordas via
-  `startSystemResize`, mínimo 760×520 que cresce com a fonte), arrastar pela barra de título, duplo clique maximiza, geometria lembrada.
-* Claro/escuro (`ExplorerAnimation::darkMode`), nomes de objeto estáveis, nomes acessíveis, tooltips, mnemônicos, ordem de Tab.
-* Árvore com **cadeado** nos itens padrão; arrastar e soltar (o Qt **não** move: a árvore só informa o destino e o editor aplica a regra do
-  modelo, então mouse e botões obedecem as mesmas regras); **Subir/Descer/Recuar/Avançar**, **Adicionar entrada/submenu/subentrada/
-  separador**, **Duplicar**, **Remover** (desligado e sem efeito para padrão), **Desfazer/Refazer** (até 200 passos, cada edição de campo é
-  um passo), **Restaurar padrão…** (confirma), **Importar…**, **Exportar…**, **OK/Cancelar/Aplicar** (Cancelar pergunta se há alterações).
-* Painel de propriedades: rótulo, ícone, ativada, programa, argumentos (um por linha; `\n` e `\\` escapam), pasta de trabalho, terminal,
-  esperar, shell, tipos, «somente para», «nunca para», mínimo/máximo, clássico/moderno; **validação ao vivo** (linha da árvore em vermelho
-  com ⚠, mensagem no painel; **Aplicar/OK ficam desligados** enquanto houver problema).
-* Aba **Pré-visualização**: Arquivo/Pasta/Unidade/Fundo × um/vários × clássico/moderno × nome de exemplo (o MIME vem da extensão),
-  calculada pelo **mesmo `plan()`** do menu real.
-* Teclado: Alt+↑/↓ mover, Alt+←/→ nível, Ctrl+Z/Y desfazer/refazer, Ctrl+N nova entrada, Ctrl+D duplicar, Delete remover, Ctrl+S aplicar, Esc cancelar.
+* **Independent, non-modal top-level** window (like Properties): the Options dialog remains usable, you can apply and test the
+  menu in a manager window without closing the editor; a single instance (`showFor` raises the open one). Without a parent ⇒ it appears in the window list.
+* No WM frame, rounded corners through the **existing helper** `explorerwindowshape` (compositor proven ⇒ translucent with smoothed corners; otherwise a mask; `EXPLORER_MENUEDITOR_CHROME=plain|mask|translucent` for diagnostics). Resizable (edges via
+  `startSystemResize`, minimum 760×520 that grows with the font), drag by the title bar, double click maximizes, geometry remembered.
+* Light/dark (`ExplorerAnimation::darkMode`), stable object names, accessible names, tooltips, mnemonics, Tab order.
+* Tree with a **padlock** on the default items; drag and drop (Qt does **not** move: the tree only reports the destination and the editor applies the model's
+  rule, so mouse and buttons obey the same rules); **Move up/Move down/Outdent/Indent**, **Add entry/submenu/sub-entry/
+  separator**, **Duplicate**, **Remove** (disabled and without effect for a default), **Undo/Redo** (up to 200 steps, each field edit is
+  a step), **Restore defaults…** (confirms), **Import…**, **Export…**, **OK/Cancel/Apply** (Cancel asks if there are changes).
+* Properties panel: label, icon, enabled, program, arguments (one per line; `\n` and `\\` escape), working folder, terminal,
+  wait, shell, types, "only for", "never for", minimum/maximum, classic/modern; **live validation** (tree row in red
+  with ⚠, message in the panel; **Apply/OK stay disabled** while there is a problem).
+* **Preview** tab: File/Folder/Drive/Background × one/several × classic/modern × sample name (the MIME comes from the extension),
+  computed by the **same `plan()`** as the real menu.
+* Keyboard: Alt+↑/↓ move, Alt+←/→ level, Ctrl+Z/Y undo/redo, Ctrl+N new entry, Ctrl+D duplicate, Delete remove, Ctrl+S apply, Esc cancel.
 
-Teclas e botões são as mesmas operações públicas (`moveEntry`, `addEntry`, `removeSelected`, …) que os testes chamam.
+Keys and buttons are the same public operations (`moveEntry`, `addEntry`, `removeSelected`, …) that the tests call.
 
-## Segurança: modelo de ameaça e mitigações
+## Security: threat model and mitigations
 
-**Modelo.** O arquivo `context-menu.json` e os arquivos importados são **código em potencial**: uma entrada é um programa que roda com as permissões do usuário
-quando ele a aciona. Adversários considerados: (a) quem entrega um JSON «de presente» (importação); (b) um nome de arquivo hostil na pasta exibida ou na seleção
-(`-rf`, `--help`, `;`, `$(…)`); (c) um arquivo plantado na pasta exibida (o diretório de trabalho padrão); (d) texto que mente sobre o que faz (rótulo que imita um item
-padrão, caracteres de direção de texto, miolo escondido por elisão); (e) outro processo/janela que reescreve o arquivo; (f) leitura do arquivo por outros usuários.
-Fora do modelo: quem já escreve na conta do usuário (ele edita o arquivo, o `PATH` ou o programa-alvo diretamente) e o conteúdo do programa chamado.
+**Model.** The `context-menu.json` file and the imported files are **potential code**: an entry is a program that runs with the user's permissions
+when they trigger it. Adversaries considered: (a) whoever hands over a JSON "as a gift" (import); (b) a hostile file name in the shown folder or in the selection
+(`-rf`, `--help`, `;`, `$(…)`); (c) a file planted in the shown folder (the default working directory); (d) text that lies about what it does (a label that imitates a default
+item, text direction characters, the middle hidden by elision); (e) another process/window that rewrites the file; (f) reading of the file by other users.
+Outside the model: whoever already writes to the user's account (they edit the file, the `PATH` or the target program directly) and the content of the program called.
 
-| # | Ameaça | Mitigação | Teste que a prova |
+| # | Threat | Mitigation | Test that proves it |
 |---|---|---|---|
-| 1 | `%n`/`%N` entregam `-rf`, `--help`, `-write` como **opção**, `+!cmd` como comando do vim/ex, `@arq` como arquivo de opções do gcc/javac/ld | **Todo** nome (`%N`, e `%n` quando começa o argumento) sem `/` recebe `./` na frente (`./-rf`, `./+!cmd`, `./@arq`: o mesmo arquivo, nunca opção/comando); a opção do próprio usuário (`--out=%n`) não é tocada e os caminhos (`%f`, `%F`) já começam por `/`. Vale no modo shell (parâmetros posicionais) e em argumento composto que **começa** pelo marcador (`%n.bak` → `./-x.bak`). Consequência assumida: o programa vê `./nome` e não `nome`; quem quer o caminho completo usa `%f`. Decisão: prefixar, e não recusar, porque o arquivo continua utilizável. (`buildInvocation`) | `dashNamesAreSafeInTheArgumentList`, `aRealProcessNeverSeesAFileNameAsAnOption` (executável-prova que classifica cada argumento: `-…` = `OPT:`, `+…` = `CMD:`, `@…` = `RSP:`; nomes `-rf`, `+!cmd`, `@opts`) |
-| 2 | Programa **relativo** com `/` (`./x.sh`, `bin/x`): validado contra a pasta do aplicativo, executado depois do `chdir(pasta exibida)` | Só **caminho absoluto** ou **nome simples** (procurado no `PATH`). `checkCommand` recusa o relativo na validação, na importação e no editor (ponteiro `/command`); o motor procura o nome só nas entradas **absolutas** do `PATH` (uma entrada `.` ou vazia é **ignorada**: nomearia a pasta exibida) e resolve para caminho **absoluto** antes de iniciar; recusa de novo o que ainda for relativo. **Com «executar em terminal»** o programa do usuário vai dentro do script fixo do emulador (`"$0" "$@"`), onde o shell o procuraria no `PATH` a partir da pasta exibida: ele é resolvido para caminho absoluto **antes** de ser embrulhado (`run`) e `wrapInTerminal` recusa um programa que não seja absoluto. O texto do modo shell é script, não caminho. | `relativeProgramsWithASlashAreRefused`, `aScriptPlantedInTheShownFolderIsNeverExecuted` (planta `./x.sh` e `bin/x` na pasta exibida **e** na do aplicativo: nenhum roda), `aRelativePathEntryCannotSmuggleInThePlantedScript`, `wrapInTerminalRefusesAProgramThatIsNotAbsolute`, `aTerminalCommandCannotRunAScriptPlantedInTheShownFolder` (emulador-prova + script plantado; `PATH` com `.`, entrada vazia no começo e no meio; controle: o programa legítimo ainda roda) |
-| 3 | Rótulo/comando que mente: U+200E/F, U+202A–202E, U+2066–2069, U+061C, U+2028/9, U+200B–D, U+FEFF… | Rótulo, programa, argumentos, pasta de trabalho, ícone e padrões **recusam** controles C0/C1, DEL, caracteres de **formato** (Cf), separadores de linha/parágrafo, substitutos soltos e alguns «brancos» (U+115F/1160/3164/FFA0/2800…). Quebra de linha e tab só em argumento e em texto de shell (script multilinha). ZWJ/ZWNJ em rótulo (emoji composto) é recusado: custo aceito. | `invisibleAndBidiCharactersAreRefusedEverywhere` (26 pontos de código × 7 campos), `ordinaryLayoutWhitespaceAndUnicodeTextStaysAllowed`, `importOfAFileWithABidiLabelIsRefusedWithItsPointer` |
-| 3b | A confirmação da importação esconde o miolo (elisão) | A lista continua resumida (elide **à direita**, dica curta) e abaixo há um **painel com cada comando por inteiro**: quebra de linha em qualquer ponto, rolagem, programa, **um argumento por linha**, pasta, terminal/esperar, tipos, «só para»/«nunca para», seleção mín–máx e a linha de comando equivalente. **Destaques**: caracteres fora do ASCII (amarelo), quebras de linha/tabs/controles como escapes visíveis (`\n`, `\x1b`, `\u{202e}`; vermelho) e linhas longas (> 200 caracteres) com aviso. `[SHELL]` aparece também para interpretador com código embutido (`sh/bash/zsh/dash -c`, `su -c`, `python -c`, `perl -e`, `ruby -e`, `node -e/-p/-pe/--eval[=]/--print[=]`, `php -r`, `awk` com `system(`/`getline`/pipe, `find -exec/-execdir/-ok/-okdir`, `ssh host comando`, atrás de `env` (inclusive `env -S "sh -c …"`), `sudo`, `nohup`, `timeout`…). **É mitigação por heurística, não garantia**: não cobre tudo (o comando `e` do `sed`, `make`, qualquer script do usuário); o painel mostra o comando inteiro e a caixa «Entendo…» é o que protege. A linha de uma coluna escapa controles (`$'…\n…'`). | `importReviewShowsTheWholeCommandNotJustItsEnds`, `interpretersRunningInlineCodeAreMarkedAsShell`, `theDisplayedCommandLineEscapesWhatCouldForgeIt` |
-| 4 | Rótulo igual ao de item padrão (Excluir, Colar…) para enganar | **Recusa** pelo **esqueleto de confusáveis** (UTS #39 simplificado, `labelKey`): caixa, espaços, pontuação, acentos, `&`, largura total e formas de compatibilidade são ignorados; `I`, `i`, `1`, `|` e `l` são a mesma letra (em caixa alta o `i` é um `I` maiúsculo, que não se distingue do `l`), `O` e `0` também; `rn` lê-se `m` e `vv` lê-se `w`; letras cirílicas, gregas e armênias que parecem latinas viram a latina. O resultado não pode ser igual ao de um item do catálogo (pt-BR, traduções e os nomes em inglês): `CoIar`, `Co1ar`, `C0lar`, `Renornear`, `Excluir` com U+057D… são recusados. Escolhido recusar em vez de marcar a entrada no menu real: a marca teria de existir nos dois estilos de menu (e mudaria o desenho de todo menu com entradas personalizadas); a linha de comando completa já aparece na dica da entrada. **Resíduo assumido**: é uma lista de semelhanças desenhadas, não uma prova; um alfabeto raro ou uma fonte específica ainda pode produzir um sósia que o esqueleto não cobre. «Excluir tudo» continua permitido. | `labelsThatImpersonateAStandardItemAreRefused` (recusados: os literais, `CoIar`, `Co1ar`, `Co|ar`, `C0lar`, `COIAR`, `Renornear`, `Exc1uir`, `ExcIuir`, `Pr0priedades`, cirílico `г`, armênios U+057D/U+0578; aceitos: 6) |
-| 5 | ReDoS / congelamento por glob (`*a*a*a*…*z`) | Matcher **próprio** (`*`, `?`, `[abc]`, `[a-z]`, `[!x]`, `\x`; sem regex): percurso de dois ponteiros que lembra só a última `*`, O(nome × padrão). Validação: ≤ 4 `*`, ≤ 16 `?`, ≤ 8 classes, ≤ **64** caracteres (≤ 128 para tipo MIME, que chega a ~75). O pior caso que sobra é polinomial, então há um **orçamento por menu**: cada passo do matcher e cada caractere dobrado gasta de um saldo de 2 000 000 + 8 000 por item selecionado, repartido entre todas as entradas daquele menu; o nome (e os MIME) de cada item é dobrado **uma vez** por entrada, não uma vez por padrão. Estourado o saldo, a entrada é **ocultada** (falha fechada) e o `plan()` avisa; **depois do estouro as demais entradas com filtro são ocultadas na hora**, sem compilar, percorrer a seleção nem dobrar nomes (custo constante: o laço de `exclude` também sai no ato). Padrões compilados uma vez e guardados (cache por thread). Os filtros aparecem na confirmação. | `aCatastrophicGlobFinishesInMilliseconds` (nomes de 24 a 60 000 caracteres), `globLimitsAreEnforced`, `globSemanticsAreUnchanged`, `manyItemsTimesManyPatternsStaysFast` (20 000 itens × 65 padrões), `hostileGlobFiltersAgainstManyLongNamesFinishInMilliseconds` (64+64 padrões × 5000 itens de 255 caracteres), `afterTheBudgetIsSpentTheExcludeLoopsLeaveImmediately` (400 filtros só-`exclude` depois do estouro, 5000 nomes de 255 caracteres: < 100 ms; antes 33 s), `aPatternOverTheNewLimitIsRefusedButMimeTypesStillFit` |
-| 6 | Cada clique direito montava contexto (MIME) para **todos** os arquivos | `changesMenu()`: com a configuração de fábrica nada é construído; o MIME só é consultado se algum filtro pede (`filtersByMime`) e cada tipo é expandido **uma vez por menu**; acima de **5000** itens as entradas personalizadas (que dependem de cada arquivo) ficam de fora naquela seleção e os itens padrão seguem a ordem configurada. | `theFactoryConfigurationBuildsNoContextAtAll` (clique direito real), `aHugeSelectionDoesNotFreezeTheMenu` (50 000 arquivos) |
-| 7 | `context-menu.json` legível/gravável por outros | 0600 (arquivo, `.bak`, `.corrupt`), pastas criadas em 0700. Um arquivo antigo mais aberto (0664) é apertado para **0600 na leitura** (`load`), e a pasta para **0700** quando é gravável por grupo/outros (sem o bit sticky; uma pasta 0755 não é mexida: ninguém além do dono grava nela). Arquivo de outro usuário (**também para o administrador**: dono ≠ uid efetivo), **link simbólico** (também o pendente), pipe/dispositivo/pasta no lugar do arquivo, ou que não deu para apertar e é gravável por outros, é **recusado** com aviso e o menu padrão fica em uso. O arquivo é aberto **uma só vez** com `O_NOFOLLOW|O_NONBLOCK` e dono, tipo, tamanho, `fchmod` e a leitura usam esse mesmo descritor (sem janela entre verificar e ler; um pipe não trava a interface). Aplicar também recusa gravar «através» de um link e não espera um pipe; a cópia de segurança e a impressão digital do editor leem pelo mesmo caminho seguro. Resíduos: o conteúdo de um 0664 gravado pelo grupo *antes* do aperto é apertado e **aceito** (só vale daqui para a frente); a pasta é conferida por caminho e só a imediata; a gravação (`QSaveFile`) é por caminho, então quem escreve na pasta (já 0700/recusada) ainda pode trocar o arquivo entre o `lstat` e a gravação. | `theFileIsPrivateWhateverTheUmask` (umask 022, 002, 000), `aWiderExistingFileIsTightenedOnTheNextSave`, `aWideExistingFileAndFolderAreTightenedWhenLoaded` (0664 + pasta 0775), `aLinkAsTheStoredFileIsRefusedAndItsTargetIsLeftAlone`, `aPipeAsTheStoredFileDoesNotBlockTheGui`, `aFileOfAnotherOwnerIsRefusedEvenForRoot` (como root de um espaço de usuário) |
-| 8 | «Só personalizadas» + **Substituir** perdia as divisórias; entrada depois de divisória aparecia antes | `importInto(Replace)` de um documento **sem layout** (nenhum item padrão nem divisória de fábrica) parte da disposição de fábrica; um documento completo em que o usuário **removeu** divisórias continua sem elas. `plan()`: no modo ordem de fábrica a divisória de fábrica avança o cursor, então a entrada que o usuário pôs **depois** dela aparece depois. Prévia e menu real usam o mesmo `plan()`. | `onlyCustomExportThenReplaceKeepsEveryFactoryDivider` (as 7 divisórias do menu de itens e as 5 do fundo), `aDividerTheUserRemovedStaysRemovedOnAFullImport`, `aCustomEntryAfterADividerShowsUpAfterIt` (inclui o `QMenu` real) |
-| 9 | `$` casa antes de `\n` final | `\A…\z` em id, separador de fábrica, ícone, MIME e exibição. | `idsAndIconsWithATrailingNewlineAreRefused` |
-| 10 | Editor aberto antes do diálogo modal ficava bloqueado ao reabrir as Opções | `showFor` reparenta (janela transiente) o editor existente ao diálogo modal atual (esconde, troca o pai transiente, mostra) e o devolve à frente quando o diálogo fecha. | `anEditorOpenedBeforeTheModalDialogIsReparentedWhenTheDialogReopens` (cliques reais), `openedFromAModalDialogItIsNotBlockedAndOutlivesIt` |
-| 11 | Backup ruim e edição concorrente | Só um arquivo válido vira `.bak`; o inválido vai para `.corrupt`; falha ao copiar **falha o Aplicar** (nada é gravado). O editor guarda a **impressão digital** (SHA-256 do conteúdo) do arquivo ao abrir/aplicar e, se mudou no Aplicar, pergunta: **Recarregar** (descarta as edições), **Sobrescrever** ou **Cancelar**. A configuração mostrada e a impressão digital vêm da **mesma leitura** (`ExplorerMenuStore::snapshot()`), e depois de gravar vale a impressão digital dos bytes gravados: uma escrita externa entre duas leituras não é mais registrada como já vista. | `aCorruptFileNeverReplacesAGoodBackup`, `aFailedBackupFailsTheSaveAndLeavesTheFileAlone`, `theFingerprintSeesAnotherWriter`, `aFileChangedBehindTheEditorIsNotOverwrittenSilently`, `theEditorShowsTheFileItFingerprinted` (conteúdo trocado com mesmo tamanho e mesmo mtime: o cache não percebe, a impressão digital sim) |
-| 12 | `xfce4-terminal`/`mate-terminal`/`terminator`/`lxterminal` e `-e` com texto | `-x` + argv para os três primeiros; lxterminal recusado com mensagem. | `everyKnownEmulatorReceivesAFormItUnderstands` (emuladores-prova que imitam o `-e`/`-x` reais) |
-| 13 | «Esperar»: stdin aberto, saída sem limite, `QProcess` vazado | stdin = `/dev/null`; só a **cauda** (16 KiB) da saída é guardada; o processo é apagado ao terminar ou ao falhar ao iniciar. | `aWaitingCommandSeesEndOfInputAndIsReported`, `aNoisyWaitingCommandDoesNotGrowTheMemoryOfTheApplication` (64 MB de saída, RSS) |
-| 14 | Um erro de validação descartava o arquivo **inteiro** (programa relativo de versão antiga, rótulo igual a item padrão, glob grande demais…) | A leitura do arquivo do próprio aplicativo é **tolerante por entrada** (`parseJson(json, lenient=true)`): a entrada inválida (ou o submenu, ou só o filho) fica **desativada** (continua na lista para o usuário corrigir no editor) e a faixa do editor diz qual entrada e por quê; o resto do arquivo e os itens padrão ficam. Continuam recusando o arquivo todo: JSON inválido, estrutura errada, versão futura, entradas demais. A **importação** continua tudo-ou-nada (o usuário está olhando o resultado). Aplicar com uma entrada inválida ainda é recusado até corrigi-la ou removê-la. | `oneInvalidEntryDoesNotDiscardTheWholeFile` (`./x.sh`, rótulo «Abrir», filho inválido de submenu), `aFileThatIsNotStructurallyValidIsStillRefusedWhole` |
+| 1 | `%n`/`%N` deliver `-rf`, `--help`, `-write` as an **option**, `+!cmd` as a vim/ex command, `@file` as a gcc/javac/ld options file | **Every** name (`%N`, and `%n` when it starts the argument) without a `/` gets `./` in front (`./-rf`, `./+!cmd`, `./@file`: the same file, never an option/command); the user's own option (`--out=%n`) is not touched and the paths (`%f`, `%F`) already start with `/`. It applies in shell mode (positional parameters) and in a composite argument that **starts** with the placeholder (`%n.bak` → `./-x.bak`). Accepted consequence: the program sees `./name` and not `name`; whoever wants the full path uses `%f`. Decision: prefix, and not refuse, because the file remains usable. (`buildInvocation`) | `dashNamesAreSafeInTheArgumentList`, `aRealProcessNeverSeesAFileNameAsAnOption` (proof executable that classifies each argument: `-…` = `OPT:`, `+…` = `CMD:`, `@…` = `RSP:`; names `-rf`, `+!cmd`, `@opts`) |
+| 2 | **Relative** program with `/` (`./x.sh`, `bin/x`): validated against the application folder, executed after `chdir(shown folder)` | Only an **absolute path** or a **simple name** (looked up in the `PATH`). `checkCommand` refuses the relative one on validation, on import and in the editor (pointer `/command`); the engine looks the name up only in the **absolute** entries of the `PATH` (an entry `.` or empty is **ignored**: it would name the shown folder) and resolves to an **absolute** path before starting; it refuses again whatever is still relative. **With "run in terminal"** the user's program goes inside the emulator's fixed script (`"$0" "$@"`), where the shell would look it up in the `PATH` from the shown folder: it is resolved to an absolute path **before** being wrapped (`run`) and `wrapInTerminal` refuses a program that is not absolute. The shell mode's text is a script, not a path. | `relativeProgramsWithASlashAreRefused`, `aScriptPlantedInTheShownFolderIsNeverExecuted` (plants `./x.sh` and `bin/x` in the shown folder **and** in the application's: none runs), `aRelativePathEntryCannotSmuggleInThePlantedScript`, `wrapInTerminalRefusesAProgramThatIsNotAbsolute`, `aTerminalCommandCannotRunAScriptPlantedInTheShownFolder` (proof emulator + planted script; `PATH` with `.`, an empty entry at the start and in the middle; control: the legitimate program still runs) |
+| 3 | A label/command that lies: U+200E/F, U+202A–202E, U+2066–2069, U+061C, U+2028/9, U+200B–D, U+FEFF… | Label, program, arguments, working folder, icon and patterns **refuse** C0/C1 controls, DEL, **format** characters (Cf), line/paragraph separators, lone surrogates and some "blanks" (U+115F/1160/3164/FFA0/2800…). Line break and tab only in an argument and in shell text (multiline script). ZWJ/ZWNJ in a label (composite emoji) is refused: accepted cost. | `invisibleAndBidiCharactersAreRefusedEverywhere` (26 code points × 7 fields), `ordinaryLayoutWhitespaceAndUnicodeTextStaysAllowed`, `importOfAFileWithABidiLabelIsRefusedWithItsPointer` |
+| 3b | The import confirmation hides the middle (elision) | The list remains summarized (elides **on the right**, short hint) and below there is a **panel with each command in full**: line break at any point, scrolling, program, **one argument per line**, folder, terminal/wait, types, "only for"/"never for", selection min–max and the equivalent command line. **Highlights**: non-ASCII characters (yellow), line breaks/tabs/controls as visible escapes (`\n`, `\x1b`, `\u{202e}`; red) and long lines (> 200 characters) with a warning. `[SHELL]` also appears for an interpreter with embedded code (`sh/bash/zsh/dash -c`, `su -c`, `python -c`, `perl -e`, `ruby -e`, `node -e/-p/-pe/--eval[=]/--print[=]`, `php -r`, `awk` with `system(`/`getline`/pipe, `find -exec/-execdir/-ok/-okdir`, `ssh host command`, behind `env` (including `env -S "sh -c …"`), `sudo`, `nohup`, `timeout`…). **It is a heuristic mitigation, not a guarantee**: it does not cover everything (`sed`'s `e` command, `make`, any user script); the panel shows the whole command and the "Entendo…" checkbox is what protects. The one-column line escapes controls (`$'…\n…'`). | `importReviewShowsTheWholeCommandNotJustItsEnds`, `interpretersRunningInlineCodeAreMarkedAsShell`, `theDisplayedCommandLineEscapesWhatCouldForgeIt` |
+| 4 | A label equal to a default item's (Delete, Paste…) to deceive | **Refusal** by the **confusables skeleton** (simplified UTS #39, `labelKey`): case, spaces, punctuation, accents, `&`, full width and compatibility forms are ignored; `I`, `i`, `1`, `|` and `l` are the same letter (in upper case the `i` is a capital `I`, which cannot be told apart from `l`), `O` and `0` too; `rn` reads as `m` and `vv` reads as `w`; Cyrillic, Greek and Armenian letters that look Latin become the Latin one. The result cannot equal that of a catalog item (pt-BR, translations and the English names): `CoIar`, `Co1ar`, `C0lar`, `Renornear`, `Excluir` with U+057D… are refused. We chose to refuse instead of marking the entry in the real menu: the mark would have to exist in both menu styles (and would change the look of every menu with custom entries); the full command line already appears in the entry's tooltip. **Accepted residue**: it is a list of designed look-alikes, not a proof; a rare alphabet or a specific font can still produce a look-alike that the skeleton does not cover. "Excluir tudo" (Delete all) remains allowed. | `labelsThatImpersonateAStandardItemAreRefused` (refused: the literals, `CoIar`, `Co1ar`, `Co|ar`, `C0lar`, `COIAR`, `Renornear`, `Exc1uir`, `ExcIuir`, `Pr0priedades`, Cyrillic `г`, Armenian U+057D/U+0578; accepted: 6) |
+| 5 | ReDoS / freezing by glob (`*a*a*a*…*z`) | **Own** matcher (`*`, `?`, `[abc]`, `[a-z]`, `[!x]`, `\x`; no regex): a two-pointer walk that remembers only the last `*`, O(name × pattern). Validation: ≤ 4 `*`, ≤ 16 `?`, ≤ 8 classes, ≤ **64** characters (≤ 128 for a MIME type, which reaches ~75). The worst case that remains is polynomial, so there is a **budget per menu**: each matcher step and each folded character spends from a balance of 2 000 000 + 8 000 per selected item, shared among all the entries of that menu; each item's name (and MIMEs) is folded **once** per entry, not once per pattern. When the balance is exhausted, the entry is **hidden** (fail closed) and `plan()` warns; **after the overrun the other entries with a filter are hidden immediately**, without compiling, walking the selection or folding names (constant cost: the `exclude` loop also exits on the spot). Patterns are compiled once and kept (per-thread cache). Filters appear in the confirmation. | `aCatastrophicGlobFinishesInMilliseconds` (names of 24 to 60 000 characters), `globLimitsAreEnforced`, `globSemanticsAreUnchanged`, `manyItemsTimesManyPatternsStaysFast` (20 000 items × 65 patterns), `hostileGlobFiltersAgainstManyLongNamesFinishInMilliseconds` (64+64 patterns × 5000 items of 255 characters), `afterTheBudgetIsSpentTheExcludeLoopsLeaveImmediately` (400 `exclude`-only filters after the overrun, 5000 names of 255 characters: < 100 ms; before 33 s), `aPatternOverTheNewLimitIsRefusedButMimeTypesStillFit` |
+| 6 | Every right click built context (MIME) for **all** the files | `changesMenu()`: with the factory configuration nothing is built; the MIME is only queried if some filter asks for it (`filtersByMime`) and each type is expanded **once per menu**; above **5000** items the custom entries (which depend on each file) are left out of that selection and the default items follow the configured order. | `theFactoryConfigurationBuildsNoContextAtAll` (real right click), `aHugeSelectionDoesNotFreezeTheMenu` (50 000 files) |
+| 7 | `context-menu.json` readable/writable by others | 0600 (file, `.bak`, `.corrupt`), folders created at 0700. An older, more open file (0664) is tightened to **0600 on reading** (`load`), and the folder to **0700** when it is group/other-writable (without the sticky bit; a 0755 folder is not touched: nobody but the owner writes to it). A file of another user (**also for the administrator**: owner ≠ effective uid), a **symbolic link** (also a dangling one), a pipe/device/folder in place of the file, or one that could not be tightened and is writable by others, is **refused** with a warning and the default menu stays in use. The file is opened **only once** with `O_NOFOLLOW\|O_NONBLOCK` and owner, type, size, `fchmod` and the read use that same descriptor (no window between checking and reading; a pipe does not hang the interface). Apply also refuses to write "through" a link and does not wait on a pipe; the editor's backup copy and fingerprint read through the same safe path. Residues: the content of a 0664 written by the group *before* the tightening is tightened and **accepted** (it only holds from now on); the folder is checked by path and only the immediate one; the write (`QSaveFile`) is by path, so whoever writes to the folder (already 0700/refused) can still swap the file between the `lstat` and the write. | `theFileIsPrivateWhateverTheUmask` (umask 022, 002, 000), `aWiderExistingFileIsTightenedOnTheNextSave`, `aWideExistingFileAndFolderAreTightenedWhenLoaded` (0664 + folder 0775), `aLinkAsTheStoredFileIsRefusedAndItsTargetIsLeftAlone`, `aPipeAsTheStoredFileDoesNotBlockTheGui`, `aFileOfAnotherOwnerIsRefusedEvenForRoot` (as root of a user namespace) |
+| 8 | "Custom only" + **Replace** lost the dividers; an entry after a divider appeared before it | `importInto(Replace)` of a document **without layout** (no default item nor factory divider) starts from the factory arrangement; a full document in which the user **removed** dividers stays without them. `plan()`: in factory order mode the factory divider advances the cursor, so the entry the user put **after** it appears after it. Preview and real menu use the same `plan()`. | `onlyCustomExportThenReplaceKeepsEveryFactoryDivider` (the 7 dividers of the item menu and the 5 of the background), `aDividerTheUserRemovedStaysRemovedOnAFullImport`, `aCustomEntryAfterADividerShowsUpAfterIt` (includes the real `QMenu`) |
+| 9 | `$` matches before a trailing `\n` | `\A…\z` in id, factory separator, icon, MIME and display. | `idsAndIconsWithATrailingNewlineAreRefused` |
+| 10 | An editor opened before the modal dialog was blocked when the Options reopened | `showFor` reparents (transient window) the existing editor to the current modal dialog (hides, swaps the transient parent, shows) and brings it back to the front when the dialog closes. | `anEditorOpenedBeforeTheModalDialogIsReparentedWhenTheDialogReopens` (real clicks), `openedFromAModalDialogItIsNotBlockedAndOutlivesIt` |
+| 11 | Bad backup and concurrent editing | Only a valid file becomes `.bak`; the invalid one goes to `.corrupt`; a failure to copy **fails the Apply** (nothing is written). The editor keeps the file's **fingerprint** (SHA-256 of the content) on open/apply and, if it changed on Apply, asks: **Reload** (discards the edits), **Overwrite** or **Cancel**. The configuration shown and the fingerprint come from the **same read** (`ExplorerMenuStore::snapshot()`), and after writing the fingerprint of the written bytes holds: an external write between two reads is no longer recorded as already seen. | `aCorruptFileNeverReplacesAGoodBackup`, `aFailedBackupFailsTheSaveAndLeavesTheFileAlone`, `theFingerprintSeesAnotherWriter`, `aFileChangedBehindTheEditorIsNotOverwrittenSilently`, `theEditorShowsTheFileItFingerprinted` (content swapped with the same size and the same mtime: the cache does not notice, the fingerprint does) |
+| 12 | `xfce4-terminal`/`mate-terminal`/`terminator`/`lxterminal` and `-e` with text | `-x` + argv for the first three; lxterminal refused with a message. | `everyKnownEmulatorReceivesAFormItUnderstands` (proof emulators that imitate the real `-e`/`-x`) |
+| 13 | "Wait": open stdin, unbounded output, leaked `QProcess` | stdin = `/dev/null`; only the **tail** (16 KiB) of the output is kept; the process is deleted on finish or on a start failure. | `aWaitingCommandSeesEndOfInputAndIsReported`, `aNoisyWaitingCommandDoesNotGrowTheMemoryOfTheApplication` (64 MB of output, RSS) |
+| 14 | A validation error discarded the **whole** file (relative program from an old version, label equal to a default item, glob too large…) | Reading the application's own file is **tolerant per entry** (`parseJson(json, lenient=true)`): the invalid entry (or the submenu, or just the child) is left **disabled** (it stays in the list for the user to fix in the editor) and the editor's banner says which entry and why; the rest of the file and the default items stay. They still refuse the whole file: invalid JSON, wrong structure, future version, too many entries. The **import** remains all-or-nothing (the user is looking at the result). Apply with an invalid entry is still refused until it is fixed or removed. | `oneInvalidEntryDoesNotDiscardTheWholeFile` (`./x.sh`, label "Abrir" (Open), invalid child of a submenu), `aFileThatIsNotStructurallyValidIsStillRefusedWhole` |
 
-**Resíduos conhecidos.** Espaços não-ASCII comuns (NBSP, U+3000) e letras de outros alfabetos continuam permitidos e são só **destacados** na confirmação. A heurística
-de interpretadores é mitigação e não cobre tudo (o `e` do `sed`, `make`, scripts do usuário…): por isso a confirmação mostra o comando inteiro e exige a caixa «Entendo…». O
-aplicativo nunca executa nada ao carregar/importar; quem aciona uma entrada importada continua responsável por ela.
+**Known residues.** Common non-ASCII spaces (NBSP, U+3000) and letters of other alphabets remain allowed and are only **highlighted** in the confirmation. The interpreter
+heuristic is a mitigation and does not cover everything (`sed`'s `e`, `make`, user scripts…): that is why the confirmation shows the whole command and requires the "Entendo…" checkbox. The
+application never executes anything on load/import; whoever triggers an imported entry remains responsible for it.
 
-## Decisões e limites conhecidos
+## Decisions and known limits
 
-* Itens padrão só na raiz e sem «esconder»: foi a leitura do pedido («não podem ser apagados, apenas reorganizados»). Esconder um item
-  padrão exigiria uma decisão do usuário e fica de fora.
-* Dois menus por superfície compartilham **uma** árvore (clássico e moderno); `contexts` filtra só as entradas customizadas. No moderno a
-  barra de ações não é reordenável.
-* O menu da barra lateral (árvore de pastas) e o da área de trabalho (inexistente neste build) não são personalizáveis.
-* A exportação «só custom» não guarda **onde** cada entrada ficava em relação aos padrão: ao mesclar, entram no fim da raiz. Com **Substituir**, um arquivo sem nenhum
-  item padrão nem divisória de fábrica (a exportação «só personalizadas») parte da disposição de fábrica (com as suas divisórias) e põe as entradas depois dela.
-* Nomes de arquivo não UTF-8 são recusados pelos comandos (limite do Qt, ver acima).
-* Sem tradução: os textos novos estão em pt-BR (idioma-fonte do aplicativo), como os demais diálogos de Opções.
-* Ajuste colateral em `explorerfolderoptions.cpp` (a aba Geral tem altura fixa): o rótulo «Limpar arquivos e buscas recentes do
-  aplicativo» perdeu «do aplicativo» (agora no tooltip do botão) para liberar uma linha ao botão `Personalizar…`, empilhado sobre
-  `Restaurar Padrões`. O ramo w5-small também mexe nessa aba: resolver o espaço junto na integração.
+* Default items only at the root and with no "hide": that was the reading of the request ("cannot be deleted, only rearranged"). Hiding a default
+  item would require a decision from the user and is left out.
+* Two menus per surface share **one** tree (classic and modern); `contexts` filters only the custom entries. In the modern one the action
+  bar is not reorderable.
+* The side bar menu (folder tree) and the desktop one (nonexistent in this build) are not customizable.
+* The "custom only" export does not keep **where** each entry sat relative to the defaults: on merge, they go to the end of the root. With **Replace**, a file with no
+  default item nor factory divider (the "custom only" export) starts from the factory arrangement (with its dividers) and puts the entries after it.
+* Non-UTF-8 file names are refused by the commands (a Qt limit, see above).
+* No translation: the new texts are in pt-BR (the application's source language), like the other Options dialogs.
+* Side adjustment in `explorerfolderoptions.cpp` (the General tab has a fixed height): the label "Limpar arquivos e buscas recentes do
+  aplicativo" (Clear the application's recent files and searches) lost "do aplicativo" (now in the button's tooltip) to free a row for the `Personalizar…` button, stacked above
+  `Restaurar Padrões` (Restore Defaults). The w5-small branch also touches that tab: resolve the space together at integration.
 
-## Testes
+## Tests
 
-`tests/ctxmenucfg/` (CTest `menu-config-model`, `menu-config-security`, `menu-config-engine`, `menu-config-editor`, `menu-config-editor-dpr15/dpr2`) e o caso
-`menuEditor` de `tests/textfit` (matriz DPR 1/1,5/2 × fonte 100/120/150 %, claro/escuro, 7 idiomas; inclui o editor com comando/shell/fundo
-e o diálogo de importação).
+`tests/ctxmenucfg/` (CTest `menu-config-model`, `menu-config-security`, `menu-config-engine`, `menu-config-editor`, `menu-config-editor-dpr15/dpr2`) and the case
+`menuEditor` of `tests/textfit` (matrix DPR 1/1.5/2 × font 100/120/150 %, light/dark, 7 languages; includes the editor with command/shell/background
+and the import dialog).
 
-## Evidência
+## Evidence
 
-Verificação (build duplo, ambiente privado `HOME/XDG/TMPDIR`, offscreen, barramento DBus inválido, overlay libfm do p6-integration):
+Verification (double build, private `HOME/XDG/TMPDIR` environment, offscreen, invalid DBus bus, libfm overlay from p6-integration):
 
-* CTest nos dois conjuntos de ícones (`EXPLORER_ICON_THEME=clean` e só-Fluent): `menu-config-model` (50), `menu-config-engine` (18),
-  `menu-config-editor` (28, + variantes DPR 1,5 e 2), `menu-config-integration` (9, MainWindow + menus reais do libfm),
-  `explorer-ctxmenu*`, `explorer-folder-options`, `textfit-dpr{1,1.5,2}-font{1,1.2,1.5}` (inclui `menuEditor`), `explorer-computer*`,
+* CTest on both icon sets (`EXPLORER_ICON_THEME=clean` and Fluent-only): `menu-config-model` (50), `menu-config-engine` (18),
+  `menu-config-editor` (28, + DPR 1.5 and 2 variants), `menu-config-integration` (9, MainWindow + real libfm menus),
+  `explorer-ctxmenu*`, `explorer-folder-options`, `textfit-dpr{1,1.5,2}-font{1,1.2,1.5}` (includes `menuEditor`), `explorer-computer*`,
   `explorer-props*`, `explorer-windowshape*`, `explorer-navmenu*`, `explorer-p8int*`, `bars-*`.
-* Mutação: retirar a linha que reinsere um padrão em `normalize()` faz 5 testes de `tst_menuconfig` falharem.
-* Capturas no aplicativo real (Xephyr próprio, HOME/XDG/DBus privados, fixture e configuração semeada, claro e escuro): menu clássico do arquivo
-  com «Registrar nome (imagens)» e o submenu «Ferramentas» aberto no mesmo estilo; Opções de Pasta ▸ Geral com «Personalizar…»; janela do editor
-  (propriedades de um comando, pré-visualização, escuro); diálogo de importação com o aviso, a lista de comandos (o de shell em vermelho) e
-  «Importar» desligado até marcar a caixa. Achado na captura: o editor, aberto de dentro das Opções (modal), ficava bloqueado atrás delas;
-  agora é janela filha do diálogo enquanto ele existir e vira independente quando ele fecha (teste
+* Mutation: removing the line that reinserts a default in `normalize()` makes 5 `tst_menuconfig` tests fail.
+* Captures in the real application (own Xephyr, private HOME/XDG/DBus, fixture and seeded configuration, light and dark): the file's classic menu
+  with "Registrar nome (imagens)" (Register name (images)) and the "Ferramentas" (Tools) submenu open in the same style; Folder Options ▸ General with "Personalizar…"; the editor window
+  (properties of a command, preview, dark); the import dialog with the warning, the command list (the shell one in red) and
+  "Import" disabled until the checkbox is ticked. Finding in the capture: the editor, opened from inside the Options (modal), stayed blocked behind them;
+  it is now a child window of the dialog while it exists and becomes independent when it closes (test
   `openedFromAModalDialogItIsNotBlockedAndOutlivesIt`).
-* **Integração (onda 5, `phase8/w5-int`)**: a «janela filha» era um filho QObject do diálogo e **derrubava o aplicativo ao fechar as Opções com
-  o editor aberto** (o editor herdava o proxy de folha de estilo do diálogo, cujo estilo-base o diálogo apagava; SIGSEGV em
-  `QWidget::isActiveWindow` no primeiro evento depois do OK; reproduzido no aplicativo real em Xephyr). Agora o editor é uma janela de nível superior
-  **transiente** das Opções (`QWindow::setTransientParent`: isenta do bloqueio da janela modal, sem herdar estilo/folha de estilo nem depender do
-  ciclo de vida do diálogo) e volta para a frente quando o diálogo fecha. Testes: `generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor`
-  (botão real das Opções ▸ editor, clique real, OK, o editor sobrevive) e `openedFromAModalDialogItIsNotBlockedAndOutlivesIt`.
+* **Integration (wave 5, `phase8/w5-int`)**: the "child window" was a QObject child of the dialog and **brought the application down when closing the Options with
+  the editor open** (the editor inherited the dialog's stylesheet proxy, whose base style the dialog erased; SIGSEGV in
+  `QWidget::isActiveWindow` on the first event after OK; reproduced in the real application in Xephyr). The editor is now a **transient** top-level window
+  of the Options (`QWindow::setTransientParent`: exempt from the modal window's blocking, without inheriting the style/stylesheet or depending on the
+  dialog's lifecycle) and goes back to the front when the dialog closes. Tests: `generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor`
+  (real Options button ▸ editor, real click, OK, the editor survives) and `openedFromAModalDialogItIsNotBlockedAndOutlivesIt`.

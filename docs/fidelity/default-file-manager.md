@@ -1,6 +1,6 @@
 # Default file manager (button in Preferences) — design, limits, proofs
 
-Author: Grekto · wave 49 · branch `phase8/w49-defaultfm` · request: "um botão nas preferências pra definir o explorer como app padrão do sistema ou reverter" (a button in the preferences to set explorer as the system's default app, or revert).
+Author: Grekto · wave 49 · branch `phase8/w49-defaultfm` · request (translated from the Portuguese original): "a button in the preferences to set explorer as the system default app, or revert".
 Convention: **PROVEN** = a test exists that runs and passes (`tests/defaultfm/tst_defaultfm.cpp`, slot name between backticks) · **INFERRED** = my own deduction.
 
 ## 1. Decision

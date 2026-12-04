@@ -1,7 +1,7 @@
 # "Home" page (Início) — Windows 11 × implementation
 
-User request (phase 8, wave 19): "também preciso recriar a página "início", com todos itens (acesso rápido, recentes, favoritos, compartilhado, etc),
-ícone na tab, etc." (I also need to recreate the "Home" page, with all items (Quick access, Recent, Favorites, Shared, etc.), icon on the tab, etc.)
+User request (phase 8, wave 19; translated from the Portuguese original): “I also need to recreate the "Home" page, with all items (Quick access, Recent, Favorites, Shared, etc.),
+icon on the tab, etc.”
 Reference: `.state/p8/w19-ref/home/{RESUMO.md,MANIFEST.md,a0.uia.txt,*.png,light/,dpi125/}` (Windows 11 Pro 26H2 VM build 26300.9711, pt-BR, 1440×900, 100 %/125 %,
 light and dark; w19v measurement) and the old frames `.state/p8/ref/full/inicio-*.png`.
 Code: `pcmanfm/explorerhomepage.{h,cpp}` (widget), `explorerhomesource.{h,cpp}` (data source + `recently-used.xbel` reader),
