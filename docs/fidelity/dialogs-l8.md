@@ -1,114 +1,114 @@
-# Lotes L8 e L9 — sub-diálogos de Propriedades, seletor «Abrir com», atributos e editor de menu
+# Batches L8 and L9 — Properties sub-dialogs, "Open with" chooser, attributes and menu editor
 
-Autor: Grekto. Código: `pcmanfm/explorerframeddialog.{h,cpp}` (moldura), `pcmanfm/explorerchooser.{h,cpp}` (seletor), `pcmanfm/explorerproperties.cpp`
-(só os sub-diálogos: «Permissões para…», «Confirmar Alterações de Atributo», «Alterar…»), `pcmanfm/launcher.{h,cpp}` (ponto de chamada),
-`pcmanfm/explorermenueditor.{h,cpp}` (janelas de importação). Testes: `tests/dialogs/` (`tst_dialogs`, CTest `dialogs-dpr-{1,1.5,2}` e
-`dialogs-textfit-dpr*-font*`; opcional `dialogs-x11-{none,compositor}` em Xephyr PRIVADO, `-DEXPLORER_X11_TESTS=ON`).
-Medidas da VM (Windows 11 pt-BR, 100 %, DPI 96) em `.state/p8/w8-ref/M-G/` (RESUMO.md): **MEDIDO** = capturado ali; **INFERIDO** = derivado/escolha de projeto.
+Author: Grekto. Code: `pcmanfm/explorerframeddialog.{h,cpp}` (frame), `pcmanfm/explorerchooser.{h,cpp}` (chooser), `pcmanfm/explorerproperties.cpp`
+(only the sub-dialogs: «Permissões para…» (Permissions for…), «Confirmar Alterações de Atributo» (Confirm Attribute Changes), «Alterar…» (Change…)), `pcmanfm/launcher.{h,cpp}` (call site),
+`pcmanfm/explorermenueditor.{h,cpp}` (import windows). Tests: `tests/dialogs/` (`tst_dialogs`, CTest `dialogs-dpr-{1,1.5,2}` and
+`dialogs-textfit-dpr*-font*`; optional `dialogs-x11-{none,compositor}` in a PRIVATE Xephyr, `-DEXPLORER_X11_TESTS=ON`).
+Measurements from the VM (Windows 11 pt-BR, 100%, DPI 96) in `.state/p8/w8-ref/M-G/` (RESUMO.md): **MEASURED** = captured there; **INFERRED** = derived/design choice.
 
-## 1. L8-a — o defeito: sub-diálogos sem moldura
+## 1. L8-a — the defect: sub-dialogs without a frame
 
-Os dois sub-diálogos (`Qt::Dialog | Qt::FramelessWindowHint` sem nada desenhado) não tinham título, borda, sombra nem como mover a janela.
-`ExplorerFramedDialog` é o `ExplorerDialogChrome` das caixas de mensagem/transferência dentro de um `QDialog` pronto: cantos de 8 px, borda de 1 px,
-margem de sombra de 24 px com compositor (máscara opaca sem), faixa de título de 30 px com título e **X** (`Caption::CloseOnly`), arraste pela
-faixa (gerenciador de janelas; sem ele, arraste manual — vale para um X nu e para a plataforma offscreen), `Esc`/X/pedido de fechar do gerenciador
-(Alt+F4) = `reject()`, foco inicial no conteúdo, centrada sobre a janela dona. `client()` + `setClientSize()`/`fitToLayout()` recebem o conteúdo.
+The two sub-dialogs (`Qt::Dialog | Qt::FramelessWindowHint` with nothing drawn) had no title, border, shadow, or way to move the window.
+`ExplorerFramedDialog` is the `ExplorerDialogChrome` of the message/transfer boxes inside a ready-made `QDialog`: 8 px corners, 1 px border,
+24 px shadow margin with a compositor (opaque mask without one), 30 px title strip with the title and an **X** (`Caption::CloseOnly`), dragging by the
+strip (window manager; without one, manual drag — applies to a bare X and to the offscreen platform), `Esc`/X/window manager close request
+(Alt+F4) = `reject()`, initial focus on the content, centred over the owner window. `client()` + `setClientSize()`/`fitToLayout()` receive the content.
 
-| item | valor | status |
+| item | value | status |
 |---|---|---|
-| «Permissões para <nome>» (título) | nome do arquivo/da pasta | MEDIDO (M-G §3) |
-| corpo do diálogo Win32 | `#F0F0F0` até a borda, igual no claro e no escuro (o diálogo NÃO escurece) | MEDIDO (M-G §3/§4) |
-| borda | 1 px `#ADADAD` (a VM mede `#B2B2B2` topo / `#ADADAD` lateral) | MEDIDO |
-| faixa de título | `#F3F3F3` neutro (a VM tem o Mica tingido pelo papel de parede, `#F9F0F1`) | INFERIDO |
-| conteúdo de «Permissões…» | bits dono/grupo/outros do sistema de arquivos (não há ACL do Windows) — só moldura e título seguem o Windows | decisão de projeto |
+| «Permissões para <nome>» (title) | name of the file/folder | MEASURED (M-G §3) |
+| body of the Win32 dialog | `#F0F0F0` to the edge, the same in light and dark (the dialog does NOT go dark) | MEASURED (M-G §3/§4) |
+| border | 1 px `#ADADAD` (the VM measures `#B2B2B2` top / `#ADADAD` side) | MEASURED |
+| title strip | neutral `#F3F3F3` (the VM has Mica tinted by the wallpaper, `#F9F0F1`) | INFERRED |
+| content of «Permissões…» | owner/group/others bits of the filesystem (there is no Windows ACL) — only the frame and title follow Windows | design decision |
 
-O diálogo-pai (Propriedades) é claro mesmo no tema escuro (decisão documentada em `properties-reference.md`); os sub-diálogos clássicos ficam claros
-também (`classicTheme()` + `classicPalette()`: a palette NÃO se propaga a uma janela filha, a folha de estilo sim).
+The parent dialog (Properties) is light even in the dark theme (decision documented in `properties-reference.md`); the classic sub-dialogs are light
+too (`classicTheme()` + `classicPalette()`: the palette does NOT propagate to a child window, the style sheet does).
 
-## 2. L8-b — o seletor «Abrir com»
+## 2. L8-b — the «Abrir com» (Open with) chooser
 
-**Decisão sobre o libfm (sem tocar no overlay nem nos 3 patches).** `Fm::FileLauncher::chooseApp()` é `virtual` e o `Launcher` do app já o sobrescrevia:
-o seletor entra ali (duplo clique em arquivo sem aplicativo associado). A entrada «Outros aplicativos…» do `Fm::FileMenu` abre o `AppChooserDialog` dentro
-de um slot **privado** (`onOpenWithTriggered`): o app já interceptava a *ação* (`menu->openWithAction()`, `Launcher::guardFileMenu`, chamado pela janela e
-pela vista); agora a intercepta sempre (antes só sem o auxiliar `menu-cached`) e abre o seletor próprio. Propriedades > Alterar… chama o seletor direto.
-Sobra do libfm: o «Personalizar» do `Fm::AppChooserComboBox` da janela de propriedades do libfm (`Fm::FilePropsDialog`), que o app não alcança
-(guardado desde a D-02). **Lacuna declarada:** o seletor não substitui esse ponto.
+**Decision about libfm (without touching the overlay or the 3 patches).** `Fm::FileLauncher::chooseApp()` is `virtual` and the app's `Launcher` already overrode it:
+the chooser goes in there (double-click on a file with no associated application). The «Outros aplicativos…» (Other applications…) entry of `Fm::FileMenu` opens the `AppChooserDialog` inside
+a **private** slot (`onOpenWithTriggered`): the app already intercepted the *action* (`menu->openWithAction()`, `Launcher::guardFileMenu`, called by the window and
+by the view); now it always intercepts it (before, only without the `menu-cached` helper) and opens its own chooser. Properties > Alterar… calls the chooser directly.
+What is left of libfm: the «Personalizar» (Customize) of the `Fm::AppChooserComboBox` in libfm's properties window (`Fm::FilePropsDialog`), which the app cannot reach
+(guarded since D-02). **Declared gap:** the chooser does not replace that point.
 
-O seletor lista só por GIO (`g_app_info_get_all_for_type`, `g_app_info_get_all`); o libmenu-cache (que abortava sem `menu-cached`) não entra mais.
-Saem `Launcher::showNoAppMessage` (a caixa em inglês «No application associated») e `pickApplicationWithoutMenuCache`.
+The chooser lists only through GIO (`g_app_info_get_all_for_type`, `g_app_info_get_all`); libmenu-cache (which aborted without `menu-cached`) no longer takes part.
+`Launcher::showNoAppMessage` (the English box «No application associated») and `pickApplicationWithoutMenuCache` are gone.
 
-| elemento | valor | status |
+| element | value | status |
 |---|---|---|
-| janela | 448×371 (2 linhas + 2 links), sem barra de título, sem X, cantos ≈8 px, sombra, centrada sobre o dono | MEDIDO |
-| título | «Selecione um aplicativo para abrir este .zzz arquivo» / «Selecione um aplicativo padrão para arquivos .zzz» (em Propriedades) | MEDIDO |
-| rodapé | 59 px; botões 195×32 em x=26 e x=229, y=325: «Sempre» e «Só uma vez» (**desabilitados** até escolher uma linha); em Propriedades só «Definir padrão» à direita | MEDIDO |
-| lista | linhas 422×52, ícone 32 px em x+14, nome em x+56; linha escolhida com placa + barra de acento 3×16 | MEDIDO |
-| cores | corpo `#323232`/`#FDFDFD`; rodapé `#2B2B2B`/`#FCFCFC`; borda `#3B3B3B`/`#AEAEAE`; placa `#3B3B3B`/`#F7F7F7`; barra `#4CC2FF`/`#0067C0`; link `#99EBFF`/`#003E92`; botão `#373737`/`#3F3F3F` e `#FEFEFE`/`#EDEDED` | MEDIDO |
-| **Esc** fecha sem abrir nada; **perder o foco fecha** (qualquer operação de fundo a dispensa) | `setCloseOnDeactivate`; uma janela filha dele (caixa de erro, seletor de arquivo) não conta como perda | MEDIDO (comportamento) |
-| botão «Sempre» habilitado | fundo de acento (`#4CC2FF` texto preto / `#0067C0` texto branco) | INFERIDO (a VM só mostra desabilitado) |
-| hover/pressionado, foco por teclado, duplo clique/Enter na linha = «Só uma vez» | — | INFERIDO |
-| mais de 2 aplicativos | a janela cresce 52 px por linha até 5 linhas visíveis, depois rola | INFERIDO (M-G §5: não medido) |
-| links | «Mostrar mais aplicativos» (lista todos os instalados) no lugar de «Procurar aplicativos na Microsoft Store»; «Escolha um aplicativo no seu PC» (executável) | substituição declarada (não há Store) |
-| texto «Sempre usar este aplicativo para abrir arquivos .ext» | **não usado**: a VM mede os botões «Sempre»/«Só uma vez» sem caixa de seleção | a medida vence o pedido |
-| arraste | o Windows não tem barra nem arrasto; aqui o corpo (fora de controles) arrasta a janela | desvio declarado |
+| window | 448×371 (2 rows + 2 links), no title bar, no X, corners ≈8 px, shadow, centred over the owner | MEASURED |
+| title | «Selecione um aplicativo para abrir este .zzz arquivo» (Select an app to open this .zzz file) / «Selecione um aplicativo padrão para arquivos .zzz» (Select a default app for .zzz files) (in Properties) | MEASURED |
+| footer | 59 px; buttons 195×32 at x=26 and x=229, y=325: «Sempre» (Always) and «Só uma vez» (Just once) (**disabled** until a row is chosen); in Properties only «Definir padrão» (Set default) on the right | MEASURED |
+| list | rows 422×52, 32 px icon at x+14, name at x+56; chosen row with plate + 3×16 accent bar | MEASURED |
+| colors | body `#323232`/`#FDFDFD`; footer `#2B2B2B`/`#FCFCFC`; border `#3B3B3B`/`#AEAEAE`; plate `#3B3B3B`/`#F7F7F7`; bar `#4CC2FF`/`#0067C0`; link `#99EBFF`/`#003E92`; button `#373737`/`#3F3F3F` and `#FEFEFE`/`#EDEDED` | MEASURED |
+| **Esc** closes without opening anything; **losing focus closes** (any background operation dismisses it) | `setCloseOnDeactivate`; a child window of it (error box, file chooser) does not count as a loss | MEASURED (behavior) |
+| «Sempre» button enabled | accent background (`#4CC2FF` black text / `#0067C0` white text) | INFERRED (the VM only shows it disabled) |
+| hover/pressed, keyboard focus, double-click/Enter on the row = «Só uma vez» | — | INFERRED |
+| more than 2 applications | the window grows 52 px per row up to 5 visible rows, then scrolls | INFERRED (M-G §5: not measured) |
+| links | «Mostrar mais aplicativos» (Show more apps) (lists all installed ones) in place of «Procurar aplicativos na Microsoft Store» (Look for an app in the Microsoft Store); «Escolha um aplicativo no seu PC» (Choose an app on your PC) (executable) | declared substitution (there is no Store) |
+| text «Sempre usar este aplicativo para abrir arquivos .ext» (Always use this app to open .ext files) | **not used**: the VM measures the buttons «Sempre»/«Só uma vez» without a checkbox | the measurement wins over the request |
+| drag | Windows has no bar or drag; here the body (outside controls) drags the window | declared deviation |
 
-«Sempre» grava `g_app_info_set_as_default_for_type` (e abre); «Só uma vez» **não** muda nenhuma associação (o `AppChooserDialog` do libfm gravava
+«Sempre» writes `g_app_info_set_as_default_for_type` (and opens); «Só uma vez» does **not** change any association (libfm's `AppChooserDialog` wrote
 `set_as_last_used_for_type`).
 
 ## 3. L8-c — «Confirmar Alterações de Atributo»
 
-Diálogo Win32 (claro nos dois temas), 388×247 medido (largura/altura crescem quando a fonte do app é mais larga que a Segoe UI: a largura de 388 só vale
-quando «Aplicar as alterações a esta pasta, subpastas e arquivos» cabe). Textos exatos de M-G §4; as linhas «definir como somente leitura» / «remover definição
-somente leitura» dependem do atributo (por isso `Prompts::recursiveChoice` recebe `bool makeReadOnly`). Rádio padrão = «…a esta pasta, subpastas e arquivos»
-(MEDIDO); **OK** é o botão padrão e tem o foco; Esc/X/Cancelar devolvem 0 e nada é alterado.
+Win32 dialog (light in both themes), 388×247 measured (width/height grow when the app font is wider than Segoe UI: the 388 width only holds
+when «Aplicar as alterações a esta pasta, subpastas e arquivos» (Apply changes to this folder, subfolders and files) fits). Exact texts from M-G §4; the lines «definir como somente leitura» (set as read-only) / «remover definição
+somente leitura» (remove read-only setting) depend on the attribute (hence `Prompts::recursiveChoice` takes `bool makeReadOnly`). Default radio = «…a esta pasta, subpastas e arquivos»
+(MEASURED); **OK** is the default button and has focus; Esc/X/Cancelar return 0 and nothing is changed.
 
-Desvios declarados: (1) o Windows **desabilita** «apenas a esta pasta» quando a pasta tem conteúdo; aqui ela fica habilitada, pois mudar só a pasta (chmod) é uma
-operação válida no sistema de arquivos. (2) No Windows **Cancelar fecha também as Propriedades**; aqui fecha só a confirmação e as Propriedades continuam abertas
-(nada foi aplicado: mais seguro).
+Declared deviations: (1) Windows **disables** «apenas a esta pasta» (only this folder) when the folder has content; here it stays enabled, since changing only the folder (chmod) is a
+valid operation on the filesystem. (2) On Windows **Cancelar also closes Properties**; here it closes only the confirmation and Properties stays open
+(nothing was applied: safer).
 
-Atualização w17a (M8): a escolha «…subpastas e arquivos» já não roda na thread da GUI: trabalhador cancelável com caixa de progresso e relatório, sem seguir links
-simbólicos nem atravessar pontos de montagem — ver `docs/fidelity/properties-attributes-job.md`.
+Update w17a (M8): the «…subpastas e arquivos» choice no longer runs on the GUI thread: cancellable worker with a progress box and report, not following symbolic
+links nor crossing mount points — see `docs/fidelity/properties-attributes-job.md`.
 
-## 4. L9 — família do editor de menu de contexto
+## 4. L9 — the context menu editor family
 
-* As caixas do editor (restaurar padrão, exportar, conflito do arquivo) são `QMessageBox`: já são vestidas pelo motor L1 (`ExplorerMessageBoxFilter`, perfil
-  Win32 = claras também no tema escuro, MEDIDO em M-A). O teste `menuEditorBoxesAreDressedAndLegible` prova que as três são vestidas e legíveis (>= 4,5:1 em pixels)
-  com a folha de estilo do editor em cascata.
-* «Importar menu de contexto» (`ExplorerMenuImportDialog`) e «Importação recusada» passam a `ExplorerFramedDialog`: título, X, arraste, sombra, cantos; o corpo é o
-  fundo do editor (`#202020`/`#F3F3F3`) e herdam a folha de estilo do editor (cores de texto declaradas ali). Largura 780 (620 a recusa), altura pelo layout, limitada a 90 %
-  da tela (as listas encolhem até a altura mínima).
-* **Segurança intacta** (testada: `importReviewWindowIsFramedAndKeepsItsSecurityRules`): o painel mostra **cada comando por inteiro** (inclusive um argumento de 900+
-  caracteres), `[SHELL]`/`[LINHA LONGA]`/`[NÃO ASCII]` na lista, «Entendo que estes comandos…» desabilita «Importar» até ser marcado, «Cancelar» é o padrão, Esc/X/Alt+F4
-  cancelam sem alterar nada, e **nenhum comando é executado** (um comando que criaria um arquivo marcador não o cria, nem depois de importar).
-* Sem equivalente no Windows: tudo INFERIDO (cores do editor + moldura do motor L1).
+* The editor's boxes (restore default, export, file conflict) are `QMessageBox`: they are already dressed by the L1 engine (`ExplorerMessageBoxFilter`, Win32
+  profile = light also in the dark theme, MEASURED in M-A). The test `menuEditorBoxesAreDressedAndLegible` proves the three are dressed and legible (>= 4.5:1 in pixels)
+  with the editor's style sheet cascading.
+* «Importar menu de contexto» (Import context menu) (`ExplorerMenuImportDialog`) and «Importação recusada» (Import refused) become `ExplorerFramedDialog`: title, X, drag, shadow, corners; the body is the
+  editor background (`#202020`/`#F3F3F3`) and they inherit the editor's style sheet (text colors declared there). Width 780 (620 for the refusal), height by the layout, capped at 90%
+  of the screen (the lists shrink down to the minimum height).
+* **Security intact** (tested: `importReviewWindowIsFramedAndKeepsItsSecurityRules`): the panel shows **each command in full** (including an argument of 900+
+  characters), `[SHELL]`/`[LINHA LONGA]` (long line)/`[NÃO ASCII]` (non-ASCII) in the list, «Entendo que estes comandos…» (I understand that these commands…) disables «Importar» until it is checked, «Cancelar» is the default, Esc/X/Alt+F4
+  cancel without changing anything, and **no command is executed** (a command that would create a marker file does not create it, not even after importing).
+* No Windows equivalent: all INFERRED (editor colors + L1 engine frame).
 
-## 5. Verificação
+## 5. Verification
 
-`tst_dialogs` (28 entradas com as de dados, DPR 1/1,5/2): moldura/arraste/fechar/foco; Permissões, Alterar… e a confirmação **abertas pela janela de Propriedades real**; medidas do
-seletor (448×371, botões, linhas, cores por pixel, barra de acento); teclado, Esc, duplo clique, perda de foco, «Sempre» × «Só uma vez» contra o GIO real;
-legibilidade (>= 4,5:1) em pixels nos dois temas com a folha `explorerStyleSheet` real no dono; `textFitMatrix` (auditor `tests/textfit`) em DPR × fonte 100/120/150 %.
-RED (rodado antes de entregar, com `explorerproperties.*`/`launcher.*` da base): `permissionsSubdialogIsFramed`, `permissionsSubdialogMovesAndClosesEveryWay`,
-`alterarOpensTheWindows11Chooser` e `attributesDialogHasTheMeasuredTextsAndFrame` falham («sub-dialog is a QDialog, not an ExplorerFramedDialog…»).
-Testes existentes ajustados porque o comportamento antigo saiu: `tst_explorer` (a caixa «No application associated» → o seletor abre e Esc não escolhe nada; «Outros
-aplicativos» abre o seletor do app), `tst_i18n` (sem `showNoAppMessage`), `tst_explorerproperties`/`tst_textfit` (assinatura de `recursiveChoice`).
-X11 (Xephyr privado, metacity sem compositor e muffin com): 32 bits + `_GTK_FRAME_EXTENTS` 24 px sob compositor, 24 bits opaco sem; transitório do dono; sem moldura do
-gerenciador; arraste (faixa / corpo do seletor), Esc, X, Alt+F4, e o seletor fecha quando outra aplicação recebe o foco.
+`tst_dialogs` (28 entries with the data ones, DPR 1/1.5/2): frame/drag/close/focus; Permissions, Alterar… and the confirmation **opened by the real Properties window**; chooser
+measurements (448×371, buttons, rows, per-pixel colors, accent bar); keyboard, Esc, double-click, loss of focus, «Sempre» × «Só uma vez» against the real GIO;
+legibility (>= 4.5:1) in pixels in both themes with the real `explorerStyleSheet` on the owner; `textFitMatrix` (`tests/textfit` auditor) across DPR × font 100/120/150%.
+RED (run before delivery, with the base's `explorerproperties.*`/`launcher.*`): `permissionsSubdialogIsFramed`, `permissionsSubdialogMovesAndClosesEveryWay`,
+`alterarOpensTheWindows11Chooser` and `attributesDialogHasTheMeasuredTextsAndFrame` fail («sub-dialog is a QDialog, not an ExplorerFramedDialog…»).
+Existing tests adjusted because the old behavior is gone: `tst_explorer` (the «No application associated» box → the chooser opens and Esc chooses nothing; «Outros
+aplicativos» opens the app's chooser), `tst_i18n` (without `showNoAppMessage`), `tst_explorerproperties`/`tst_textfit` (signature of `recursiveChoice`).
+X11 (private Xephyr, metacity without compositor and muffin with): 32 bits + `_GTK_FRAME_EXTENTS` 24 px under a compositor, 24 bits opaque without; transient for the owner; no window
+manager frame; drag (strip / chooser body), Esc, X, Alt+F4, and the chooser closes when another application receives focus.
 
-## 6. Diferenças reais que restam (a olho) e lacunas
+## 6. Real remaining differences (by eye) and gaps
 
-1. **Fonte**: Selawik (e Noto Sans no Xephyr), não Segoe UI: texto 7–10 % mais largo; o título do seletor quebra «…abrir este / .zzz arquivo» (a VM: «…este .zzz / arquivo») e,
-   com a fonte da VM de 14 pt, a janela cresceria até 6 px (o corpo usa 18 px para manter 371).
-2. Faixa de título dos diálogos Win32: neutra `#F3F3F3` (a VM é Mica tingido).
-3. Ícones do seletor: os do tema do sistema (a VM mostra ícones do Windows).
-4. O «Personalizar» do `Fm::AppChooserComboBox` (propriedades do libfm) continua o do libfm (guardado, inalcançável pelo app).
-5. «Aplicar»/«OK» recursivo em pastas: o app não desabilita a opção «apenas esta pasta» nem fecha as Propriedades no Cancelar (ver §3).
-6. Hover/pressionado dos botões do seletor, animação de abertura (fade ≈ 0,3 s) e o seletor por tipo (.txt com mais aplicativos): NÃO medidos (M-G §5).
+1. **Font**: Selawik (and Noto Sans in Xephyr), not Segoe UI: text 7–10% wider; the chooser title breaks «…abrir este / .zzz arquivo» (the VM: «…este .zzz / arquivo») and,
+   with the VM's 14 pt font, the window would grow up to 6 px (the body uses 18 px to keep 371).
+2. Title strip of the Win32 dialogs: neutral `#F3F3F3` (the VM is tinted Mica).
+3. Chooser icons: those of the system theme (the VM shows Windows icons).
+4. The «Personalizar» of `Fm::AppChooserComboBox` (libfm properties) remains libfm's (guarded, unreachable by the app).
+5. Recursive «Aplicar»/«OK» on folders: the app does not disable the «apenas esta pasta» option nor close Properties on Cancel (see §3).
+6. Hover/pressed of the chooser buttons, opening animation (fade ≈ 0.3 s) and the per-type chooser (.txt with more applications): NOT measured (M-G §5).
 
-## Onda 13 — «Sempre» / «Definir padrão» e o tipo real (revisão M6)
+## Wave 13 — «Sempre» / «Definir padrão» and the real type (review M6)
 
-O seletor grava o TIPO MIME inteiro do primeiro arquivo (`g_app_info_set_as_default_for_type`; o `mimeapps.list` não tem glob). Para um tipo genérico
-(`application/octet-stream`, `inode/*`) isso mudaria o aplicativo de TODOS os arquivos desconhecidos: `ExplorerChooser::choose` não grava nesses casos, o botão
-(«Sempre» ou «Definir padrão») fica desativado com a razão na dica (`setAssociationNote(tip, locked=true)`), Enter/duplo clique não o contornam e só
-«Só uma vez» abre. Para um tipo específico o título de «Definir padrão» diz «arquivos do tipo <descrição do tipo>» (não «arquivos .txt») e «Sempre» ganha a dica
-«Vale para todos os arquivos do tipo <descrição>». Lacuna: em «Propriedades > Alterar…» de um arquivo de tipo genérico o único botão fica desativado (não há como
-associar uma extensão sem criar um tipo MIME próprio).
+The chooser writes the whole MIME TYPE of the first file (`g_app_info_set_as_default_for_type`; `mimeapps.list` has no glob). For a generic type
+(`application/octet-stream`, `inode/*`) that would change the application of ALL unknown files: `ExplorerChooser::choose` does not write in those cases, the button
+(«Sempre» or «Definir padrão») is disabled with the reason in the tooltip (`setAssociationNote(tip, locked=true)`), Enter/double-click do not bypass it and only
+«Só uma vez» opens. For a specific type the title of «Definir padrão» says «arquivos do tipo <type description>» (files of type <type description>) (not «arquivos .txt») and «Sempre» gets the tooltip
+«Vale para todos os arquivos do tipo <description>» (Applies to all files of type <description>). Gap: in «Propriedades > Alterar…» of a file of a generic type the only button is disabled (there is no way to
+associate an extension without creating a MIME type of our own).

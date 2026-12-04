@@ -1,114 +1,114 @@
-# Chamadas síncronas que travam a abertura da janela (w19-trash)
+# Synchronous calls that block the window from opening (w19-trash)
 
-## O defeito
+## The defect
 
-Com um `gvfsd-trash` preso (um compartilhamento de rede morto em `/etc/fstab` com `x-gvfs-show`: o daemon fica em `cifs_wait_for_server_reconnect`
-no kernel e nunca responde), `g_file_query_exists("trash:///")` nunca retorna. Duas chamadas assim rodavam na thread da interface, antes de qualquer janela:
+With a hung `gvfsd-trash` (a dead network share in `/etc/fstab` with `x-gvfs-show`: the daemon sits in `cifs_wait_for_server_reconnect`
+in the kernel and never answers), `g_file_query_exists("trash:///")` never returns. Two such calls ran on the interface thread, before any window:
 
-1. `Settings::Settings` (`supportTrash_(Fm::uriExists("trash:///"))`), no construtor de `Application`, antes de `exec()`.
-   Confirmado pela pilha de quem reproduziu: `main` -> `Application::Application` -> `Settings::Settings` -> `Fm::uriExists` -> `g_file_query_exists` ->
+1. `Settings::Settings` (`supportTrash_(Fm::uriExists("trash:///"))`), in the constructor of `Application`, before `exec()`.
+   Confirmed by the stack of whoever reproduced it: `main` -> `Application::Application` -> `Settings::Settings` -> `Fm::uriExists` -> `g_file_query_exists` ->
    `g_dbus_proxy_call_sync` -> `poll(timeout=-1)`.
-2. `Fm::PlacesModel::createTrashItem` (libfm-qt, `placesmodel.cpp`), chamado pelo construtor do `PlacesModel`, que o painel lateral
-   (`Fm::SidePane`) cria com **toda** `MainWindow`. Esta não aparecia no diagnóstico original e travaria do mesmo jeito mesmo com o item 1 corrigido
-   (a janela é construída com `ui.setupUi`, antes de `show()`).
+2. `Fm::PlacesModel::createTrashItem` (libfm-qt, `placesmodel.cpp`), called by the constructor of `PlacesModel`, which the side panel
+   (`Fm::SidePane`) creates with **every** `MainWindow`. This one did not appear in the original diagnosis and would hang the same way even with item 1 fixed
+   (the window is built with `ui.setupUi`, before `show()`).
 
-Os dois são do mesmo tipo: *uma pergunta ao VFS, feita de forma síncrona na thread da GUI, cuja resposta depende de um servidor que pode não existir.*
+Both are of the same kind: *a question to the VFS, asked synchronously on the GUI thread, whose answer depends on a server that may not exist.*
 
-## Correção (classe do defeito)
+## Fix (class of the defect)
 
-| Peça | O que mudou |
+| Piece | What changed |
 |---|---|
-| `Settings::supportTrash()` | Valor inicial `true` (ver "Por que `true`"), consulta numa thread própria (`startTrashProbe()`, iniciada por `Application` só na instância primária). A GUI só guarda um `QTimer` de 1,5 s, que cancela o `GCancellable` e mantém o valor provisório. Resposta tardia ainda é aplicada. `supportTrashResolved()` diz se houve resposta; `supportTrashChanged(bool)` é emitido quando ela difere do provisório. |
-| `Application` | Liga `supportTrashChanged` a: esconder/mostrar `actionTrash` e rodar `MainWindow::updateFromSettings` em cada janela aberta (texto/dica de "Mover para a Lixeira"/"Excluir"). Janelas criadas depois leem o valor já corrigido. |
-| libfm-qt `PlacesModel` (patch `0004-places-trash-async.patch`) | A consulta roda em thread do pool do GLib (`g_task_run_in_thread`). O construtor espera a resposta **no máximo 300 ms** (variável de condição): com o daemon saudável (alguns ms; ~100 ms na ativação a frio) a linha da Lixeira já está lá quando ele retorna, como antes (sem "pulo" no painel e sem mudar os testes que olham o painel logo após criar a janela); com o daemon preso o construtor segue depois de 300 ms e a linha entra quando (se) a resposta chegar. Modelo destruído no meio: `QPointer`. `setShowTrash(false)` antes da resposta a torna indesejada. Exige reconstruir o overlay (veja `patches/libfm-qt/README.md`). |
-| Abas da sessão anterior (`Application::doLaunchFiles`) | `StartupGuard::unresponsiveNativePaths` faz um `stat()` de cada aba salva em threads separadas, com **um** orçamento comum de 1,5 s (variável de condição, sem polling); a aba que não responde é deixada de fora e a janela abre com as outras (ou na pasta atual). O lançador (`FileInfoJob` + laço aninhado) nunca mais espera por ela. |
-| `kindFor` (ícone da barra de endereço) | O teste "é um link para a Home" (`QFileInfo::exists` + `canonicalFilePath`) só roda quando a tabela de montagens é conhecida e o caminho não está em montagem remota (`CrumbIO::isRemoteMountCached`). |
-| `Application::cleanPerFolderConfig` | Não pergunta ao sistema de arquivos por pastas de montagem remota (ou sem tabela): "ausente" não é "inexistente"; as configurações dela ficam. |
+| `Settings::supportTrash()` | Initial value `true` (see "Why `true`"), query on its own thread (`startTrashProbe()`, started by `Application` only in the primary instance). The GUI only keeps a 1.5 s `QTimer`, which cancels the `GCancellable` and keeps the provisional value. A late answer is still applied. `supportTrashResolved()` says whether there was an answer; `supportTrashChanged(bool)` is emitted when it differs from the provisional one. |
+| `Application` | Connects `supportTrashChanged` to: hide/show `actionTrash` and run `MainWindow::updateFromSettings` in every open window (text/tooltip of "Mover para a Lixeira" (Move to Trash)/"Excluir" (Delete)). Windows created later read the already corrected value. |
+| libfm-qt `PlacesModel` (patch `0004-places-trash-async.patch`) | The query runs on a GLib pool thread (`g_task_run_in_thread`). The constructor waits for the answer **at most 300 ms** (condition variable): with a healthy daemon (a few ms; ~100 ms on cold activation) the Trash row is already there when it returns, as before (no "jump" in the panel and no change to the tests that look at the panel right after creating the window); with a hung daemon the constructor proceeds after 300 ms and the row is added when (if) the answer arrives. Model destroyed midway: `QPointer`. `setShowTrash(false)` before the answer makes it unwanted. Requires rebuilding the overlay (see `patches/libfm-qt/README.md`). |
+| Tabs from the previous session (`Application::doLaunchFiles`) | `StartupGuard::unresponsiveNativePaths` does a `stat()` of each saved tab on separate threads, with **one** common budget of 1.5 s (condition variable, no polling); the tab that does not respond is left out and the window opens with the others (or in the current folder). The launcher (`FileInfoJob` + nested loop) never waits for it again. |
+| `kindFor` (address bar icon) | The test "is a link to Home" (`QFileInfo::exists` + `canonicalFilePath`) only runs when the mount table is known and the path is not on a remote mount (`CrumbIO::isRemoteMountCached`). |
+| `Application::cleanPerFolderConfig` | Does not ask the filesystem about folders on a remote mount (or without a table): "absent" is not "nonexistent"; their settings stay. |
 
-### Por que `true` e não `false` como valor provisório
+### Why `true` and not `false` as the provisional value
 
-`useTrash()` devolve `false` quando `supportTrash_` é `false`, e então **Delete vira exclusão permanente**. Errar para esse lado perde dados. Errar para o
-lado `true` custa pouco: `ExplorerFilePrompts::trashFiles` pergunta ao GIO `access::can-trash` de cada item, com orçamento
-(`kInteractiveBudgetMs`, numa thread de trabalho), antes de chamar o libfm; item que não pode ir à Lixeira, ou resposta que não veio a tempo
-(`TrashSupport::Unknown`), cai na pergunta "excluir permanentemente?" com Não como padrão, que já existia. O menu/a barra mostram "Mover para a Lixeira"
-até a resposta chegar (fração de segundo num sistema saudável).
+`useTrash()` returns `false` when `supportTrash_` is `false`, and then **Delete becomes permanent deletion**. Erring to that side loses data. Erring to the
+`true` side costs little: `ExplorerFilePrompts::trashFiles` asks GIO for `access::can-trash` of each item, with a budget
+(`kInteractiveBudgetMs`, on a worker thread), before calling libfm; an item that cannot go to the Trash, or an answer that did not arrive in time
+(`TrashSupport::Unknown`), falls into the question "delete permanently?" (excluir permanentemente?) with No as the default, which already existed. The menu/bar show "Mover para a Lixeira"
+until the answer arrives (a fraction of a second on a healthy system).
 
-## Tabela de chamadas auditadas
+## Table of audited calls
 
-"Bloqueia?" = pode parar a thread da GUI com uma montagem de rede morta (ou com o `gvfsd-trash` preso) no caminho de iniciar o aplicativo ou abrir
-janela/aba. Linhas de `pcmanfm/` são as do commit que fecha o w19-trash.
+"Blocks?" = can stop the GUI thread with a dead network mount (or with a hung `gvfsd-trash`) on the path of starting the application or opening a
+window/tab. Lines in `pcmanfm/` are those of the commit that closes w19-trash.
 
-| Chamada | Onde | Bloqueava? | Correção / situação |
+| Call | Where | Blocked? | Fix / status |
 |---|---|---|---|
-| `Fm::uriExists("trash:///")` | `settings.cpp:57` antes do w19 (construtor de `Settings`) | **Sim** (causa do defeito) | Corrigido: consulta assíncrona, valor provisório, sinal (`Settings::startTrashProbe`). |
-| `g_file_query_exists("trash:///")` | libfm-qt `placesmodel.cpp` (`createTrashItem`, no construtor; uma por janela) | **Sim** (travaria a `MainWindow`) | Corrigido: patch 0004 (thread do pool + callback). |
-| `g_file_monitor_directory("trash:///")` | libfm-qt `placesmodel.cpp` (`addTrashItem`) | Só se o daemon aceitou a consulta e depois travou | Mantido, mas agora só depois de a consulta ter respondido "sim"; fora do construtor. |
-| `g_volume_monitor_get()` / `_get_volumes()` / `_get_mounts()` | libfm-qt `placesmodel.cpp` (construtor), `explorercomputersource.cpp:275` | Não (lista em memória do monitor local + daemons de volumes, que não são o `gvfsd-trash`; não faz `stat` do ponto de montagem) | Documentado. Não verificado ao vivo com CIFS morto (sem `sudo` nem montagem de teste). |
-| `g_file_query_filesystem_info_async` (espaço de cada unidade) | `explorercomputersource.cpp:134` | Não (assíncrono, com `GCancellable`) | Já correto. |
-| `QStorageInfo` (espaço livre da barra de status) | `explorerfreespace.cpp:89` | Não (thread de trabalho com vigia que abandona a thread presa; teste `statusinfo-*`) | Já correto. |
-| `lstat`/`realpath`/`stat`/`opendir` do breadcrumb | `explorerbreadcrumb.cpp:365,399,409` | Não (worker + vigia + tabela de montagens: não toca montagem remota) | Já correto. |
-| `QFileInfo(path).isFile()` das dimensões de imagem | `explorerdetailspane.cpp` (`imageDimensions`, chamado na linha 844 numa thread de trabalho) | Não | Já correto. |
-| `QFileInfo::exists` + `canonicalFilePath` (ícone da barra de endereço, a cada navegação) | `exploreraddressicon.cpp:138` (`kindFor`) | **Sim**: abrir/restaurar uma aba dentro de `/mnt/<morto>/...` parava a GUI no `stat` | Corrigido: só roda fora de montagem remota e com a tabela conhecida. |
-| `QDir(g).exists()` por entrada de `dir-settings.conf` | `application.cpp:549` (`cleanPerFolderConfig`, ação "Limpar configurações de pastas", confirmada pelo usuário) | **Sim**, na hora da ação | Corrigido: pula montagem remota/tabela desconhecida e mantém a entrada. |
-| `FileInfoJob` + `QEventLoop::exec()` do `BasicFileLauncher::launchPaths` | libfm-qt (usado por `Launcher::launchPaths`, que `doLaunchFiles` chama) | A janela só aparece depois que **todos** os caminhos respondem | Abas da sessão anterior: corrigido (`StartupGuard`). Argumentos explícitos da linha de comando (e o cwd, quando é um destino morto): **não alterado** — é o pedido do usuário; ver "Lacunas". |
-| `QFileInfo(absolute).exists()` | `application.cpp:716` (`validateCliPaths`, só no processo da linha de comando) | Só se o usuário passou um caminho em montagem morta | Documentado (o shell faz o mesmo `stat`). |
-| `QFileInfo::exists(literal)` | `application.cpp:778` (`normalizeTypedPath`, só quando o texto digitado tem espaços nas pontas) | Só para um caminho digitado em montagem morta | Documentado. |
-| `QFileInfo(pathStr).isDir()` | `launcher.cpp:475` (`launchedPaths`, só com "arquivos recentes" ligado, depois de abrir um arquivo) | Só para um caminho em montagem morta que o usuário acabou de abrir | Documentado. |
-| `Fm::uriExists("admin:///")` + `MountOperation::wait()` | `tabpage.cpp:1385,1390` (`canOpenAdmin`, ação "Abrir como administrador") | Sim, de propósito: espera a senha (polkit) do usuário | Documentado; não depende de `/mnt` nem do `gvfsd-trash`. A ação é explícita; o comentário original do trecho explica por que a consulta é síncrona. |
-| `g_file_query_info(...)` da raiz de uma montagem local ("Propriedades" em Este Computador) | `tabpage.cpp:1454` | Só por ação explícita e só em unidade local (as de rede não oferecem Propriedades) | Documentado. |
-| `mountOnStartup_`, `autoRun_`, `mountRemovable_` | `settings.cpp`; `application.cpp` (`initVolumeManager`, `autoMountVolume`, `onVolumeAdded`) | Não: são só chaves de configuração; as funções do gerenciador de volumes estão vazias | Documentado. |
-| `QFileSystemWatcher` | `application.cpp` (`initWatch`) | Não: só existe sob LXQt e vigia `user-dirs.dirs` em `~/.config` | Documentado. |
-| `g_unix_mount_points` / `g_unix_mounts_get` / `QStorageInfo::mountedVolumes()` | — | Não são chamados pelo aplicativo | — |
-| `ExplorerFilePrompts::trashSupport` (`access::can-trash`) | `explorerfileprompts.cpp:556` | Não (thread de trabalho, orçamento; resposta que não veio = `Unknown`) | Já correto; é a rede de segurança do valor provisório. |
-| `Fm::Folder` / `FolderModel` (listagem das pastas) | libfm-qt (`DirListJob`, thread de trabalho) | Não | Já correto. |
+| `Fm::uriExists("trash:///")` | `settings.cpp:57` before w19 (constructor of `Settings`) | **Yes** (cause of the defect) | Fixed: asynchronous query, provisional value, signal (`Settings::startTrashProbe`). |
+| `g_file_query_exists("trash:///")` | libfm-qt `placesmodel.cpp` (`createTrashItem`, in the constructor; one per window) | **Yes** (would hang the `MainWindow`) | Fixed: patch 0004 (pool thread + callback). |
+| `g_file_monitor_directory("trash:///")` | libfm-qt `placesmodel.cpp` (`addTrashItem`) | Only if the daemon accepted the query and then hung | Kept, but now only after the query has answered "yes"; outside the constructor. |
+| `g_volume_monitor_get()` / `_get_volumes()` / `_get_mounts()` | libfm-qt `placesmodel.cpp` (constructor), `explorercomputersource.cpp:275` | No (in-memory list of the local monitor + volume daemons, which are not the `gvfsd-trash`; does not `stat` the mount point) | Documented. Not verified live with a dead CIFS (no `sudo` nor test mount). |
+| `g_file_query_filesystem_info_async` (space of each drive) | `explorercomputersource.cpp:134` | No (asynchronous, with `GCancellable`) | Already correct. |
+| `QStorageInfo` (free space of the status bar) | `explorerfreespace.cpp:89` | No (worker thread with a watchdog that abandons the stuck thread; test `statusinfo-*`) | Already correct. |
+| `lstat`/`realpath`/`stat`/`opendir` of the breadcrumb | `explorerbreadcrumb.cpp:365,399,409` | No (worker + watchdog + mount table: does not touch a remote mount) | Already correct. |
+| `QFileInfo(path).isFile()` of the image dimensions | `explorerdetailspane.cpp` (`imageDimensions`, called at line 844 on a worker thread) | No | Already correct. |
+| `QFileInfo::exists` + `canonicalFilePath` (address bar icon, on every navigation) | `exploreraddressicon.cpp:138` (`kindFor`) | **Yes**: opening/restoring a tab inside `/mnt/<dead>/...` stopped the GUI at the `stat` | Fixed: only runs outside a remote mount and with the table known. |
+| `QDir(g).exists()` per entry of `dir-settings.conf` | `application.cpp:549` (`cleanPerFolderConfig`, action "Limpar configurações de pastas" (Clear folder settings), confirmed by the user) | **Yes**, at the time of the action | Fixed: skips a remote mount/unknown table and keeps the entry. |
+| `FileInfoJob` + `QEventLoop::exec()` of `BasicFileLauncher::launchPaths` | libfm-qt (used by `Launcher::launchPaths`, which `doLaunchFiles` calls) | The window only appears after **all** paths answer | Tabs from the previous session: fixed (`StartupGuard`). Explicit command-line arguments (and the cwd, when it is a dead target): **not changed** — it is the user's request; see "Gaps". |
+| `QFileInfo(absolute).exists()` | `application.cpp:716` (`validateCliPaths`, only in the command-line process) | Only if the user passed a path on a dead mount | Documented (the shell does the same `stat`). |
+| `QFileInfo::exists(literal)` | `application.cpp:778` (`normalizeTypedPath`, only when the typed text has spaces at the ends) | Only for a path typed on a dead mount | Documented. |
+| `QFileInfo(pathStr).isDir()` | `launcher.cpp:475` (`launchedPaths`, only with "recent files" on, after opening a file) | Only for a path on a dead mount that the user just opened | Documented. |
+| `Fm::uriExists("admin:///")` + `MountOperation::wait()` | `tabpage.cpp:1385,1390` (`canOpenAdmin`, action "Abrir como administrador" (Open as administrator)) | Yes, on purpose: waits for the user's password (polkit) | Documented; does not depend on `/mnt` nor on `gvfsd-trash`. The action is explicit; the snippet's original comment explains why the query is synchronous. |
+| `g_file_query_info(...)` of the root of a local mount ("Propriedades" (Properties) in This PC) | `tabpage.cpp:1454` | Only by explicit action and only on a local drive (network ones do not offer Properties) | Documented. |
+| `mountOnStartup_`, `autoRun_`, `mountRemovable_` | `settings.cpp`; `application.cpp` (`initVolumeManager`, `autoMountVolume`, `onVolumeAdded`) | No: they are only configuration keys; the volume manager functions are empty | Documented. |
+| `QFileSystemWatcher` | `application.cpp` (`initWatch`) | No: only exists under LXQt and watches `user-dirs.dirs` in `~/.config` | Documented. |
+| `g_unix_mount_points` / `g_unix_mounts_get` / `QStorageInfo::mountedVolumes()` | — | Are not called by the application | — |
+| `ExplorerFilePrompts::trashSupport` (`access::can-trash`) | `explorerfileprompts.cpp:556` | No (worker thread, budget; an answer that did not come = `Unknown`) | Already correct; it is the safety net of the provisional value. |
+| `Fm::Folder` / `FolderModel` (folder listing) | libfm-qt (`DirListJob`, worker thread) | No | Already correct. |
 
-## Teste
+## Test
 
-`tests/startup/tst_startupblock.cpp` (CTest `startup-block`). O `gvfsd-trash` preso é simulado definindo `g_file_query_exists`/`g_file_query_info`
-no próprio executável (as chamadas do libfm-qt e do aplicativo resolvem para elas): uma consulta a `trash:///` fica numa `QSemaphore` que o teste
-libera (um vigia de 3,5 s a solta sozinha, para que a regressão apareça como atraso medido, não como CTest pendurado). Sem busy-wait.
+`tests/startup/tst_startupblock.cpp` (CTest `startup-block`). The hung `gvfsd-trash` is simulated by defining `g_file_query_exists`/`g_file_query_info`
+in the executable itself (the calls of libfm-qt and of the application resolve to them): a query to `trash:///` waits on a `QSemaphore` that the test
+releases (a 3.5 s watchdog releases it by itself, so that the regression shows up as a measured delay, not as a hung CTest). No busy-wait.
 
-- a `Application` é construída com o daemon preso: tem de levar < 1 s, `supportTrash()` provisório `true`, nenhuma consulta na thread da GUI;
-- uma `MainWindow` abre e aparece em < 1 s; a Lixeira ainda não está no painel lateral; a resposta tardia "não" esconde `actionTrash`, troca o texto
-  de Delete e emite o sinal;
-- o `PlacesModel` é construído sem esperar, ganha a linha da Lixeira com a resposta "sim", não quebra se destruído com a consulta pendente e ignora uma
-  resposta quando `setShowTrash(false)` veio antes;
-- a sonda de `Settings` por gancho: orçamento vencido mantém o provisório e cancela a consulta; resposta tardia é aplicada; `Settings` destruído antes da
-  resposta não deixa nada para trás; "Unknown" não muda nada;
-- aba salva em montagem que não responde: a janela abre em < 3 s sem ela.
+- the `Application` is constructed with the daemon hung: it must take < 1 s, `supportTrash()` provisional `true`, no query on the GUI thread;
+- a `MainWindow` opens and appears in < 1 s; the Trash is not yet in the side panel; the late "no" answer hides `actionTrash`, changes the text
+  of Delete and emits the signal;
+- the `PlacesModel` is constructed without waiting, gains the Trash row with the "yes" answer, does not break if destroyed with the query pending and ignores an
+  answer when `setShowTrash(false)` came before;
+- the `Settings` probe by hook: an expired budget keeps the provisional value and cancels the query; a late answer is applied; `Settings` destroyed before the
+  answer leaves nothing behind; "Unknown" changes nothing;
+- saved tab on a mount that does not respond: the window opens in < 3 s without it.
 
-RED/GREEN medidos no w19-trash (o vigia é de 3,5 s; "ms" = tempo até o aplicativo estar de pé):
+RED/GREEN measured in w19-trash (the watchdog is 3.5 s; "ms" = time until the application is up):
 
-| Variante | Resultado |
+| Variant | Result |
 |---|---|
-| RED 1: `supportTrash_ = Fm::uriExists("trash:///")` de volta no construtor de `Settings` | `Application` levou **3513 ms** (vigia de 3,5 s da primeira versão do teste) para ser construída; os slots seguintes falham em cascata |
-| RED 2: overlay sem o patch 0004 (o do `p6-integration`) | `MainWindow` levou **8047 ms** para abrir (= o vigia); `PlacesModel` levou **8001 ms** |
-| RED 4 (daemon **real** preso, abaixo): o mesmo RED 1 | `Application` levou **25049 ms** (o timeout padrão de 25 s das chamadas D-Bus; o `poll(-1)` do diagnóstico original era a espera por esse timeout) e **terminou com `supportTrash_ = false`**: a Lixeira ficava desligada em silêncio e Delete virava exclusão permanente |
-| RED 3: guarda das abas salvas desligada (`if(false && ...)`) | a aba da montagem morta é reaberta (`tabs` contém o caminho) |
-| GREEN, daemon real preso | `Application` em 15 ms, `MainWindow` aberta em 350-780 ms depois do aquecimento, `gio info trash:///` confirmado preso (> 4 s) no mesmo processo de teste |
-| GREEN | 9 slots (+1 que só roda no modo real), ~5 s no total; construção de `Application` e `MainWindow` em milissegundos, nenhuma consulta na thread da GUI |
+| RED 1: `supportTrash_ = Fm::uriExists("trash:///")` back in the constructor of `Settings` | `Application` took **3513 ms** (3.5 s watchdog of the first version of the test) to be constructed; the following slots fail in cascade |
+| RED 2: overlay without patch 0004 (that of `p6-integration`) | `MainWindow` took **8047 ms** to open (= the watchdog); `PlacesModel` took **8001 ms** |
+| RED 4 (**real** hung daemon, below): the same RED 1 | `Application` took **25049 ms** (the default 25 s timeout of D-Bus calls; the `poll(-1)` of the original diagnosis was the wait for that timeout) and **ended with `supportTrash_ = false`**: the Trash was silently turned off and Delete became permanent deletion |
+| RED 3: guard of the saved tabs turned off (`if(false && ...)`) | the dead mount's tab is reopened (`tabs` contains the path) |
+| GREEN, real hung daemon | `Application` in 15 ms, `MainWindow` open in 350-780 ms after warm-up, `gio info trash:///` confirmed hung (> 4 s) in the same test process |
+| GREEN | 9 slots (+1 that only runs in real mode), ~5 s in total; construction of `Application` and `MainWindow` in milliseconds, no query on the GUI thread |
 
-### Reprodução com daemon real (sem root)
+### Reproduction with a real daemon (no root)
 
-`tests/startup/hung_fuse_ns.py` entra num namespace de usuário e de montagem (`unshare -Urm`) e monta um FUSE cujo servidor **nunca responde**, nem
-o `FUSE_INIT` (basta abrir `/dev/fuse` e montar com `fd=`; sem libfuse). Qualquer `stat()` no ponto de montagem trava, como num CIFS morto. O barramento de
-sessão (e com ele o `gvfsd-trash`, que varre as montagens) é iniciado **dentro** do namespace: `gio info trash:///` passa a travar de verdade (confirmado:
-`rc=124` com `timeout 8`). O CTest `startup-block-real-fuse` (`tests/startup/run_real_hung_fuse.sh`) roda o mesmo executável com `STARTUP_BLOCK_REAL=1` (sem a
-simulação; só os slots que não precisam liberar o daemon) e sai com 77 (pulado) onde não há namespace de usuário ou `/dev/fuse`.
+`tests/startup/hung_fuse_ns.py` enters a user and mount namespace (`unshare -Urm`) and mounts a FUSE whose server **never answers**, not even
+`FUSE_INIT` (just open `/dev/fuse` and mount with `fd=`; no libfuse). Any `stat()` on the mount point hangs, as on a dead CIFS. The session
+bus (and with it the `gvfsd-trash`, which scans the mounts) is started **inside** the namespace: `gio info trash:///` really starts to hang (confirmed:
+`rc=124` with `timeout 8`). The CTest `startup-block-real-fuse` (`tests/startup/run_real_hung_fuse.sh`) runs the same executable with `STARTUP_BLOCK_REAL=1` (without the
+simulation; only the slots that do not need to release the daemon) and exits with 77 (skipped) where there is no user namespace or `/dev/fuse`.
 
-## Lacunas conhecidas
+## Known gaps
 
-- Argumentos explícitos da linha de comando e o diretório atual apontando para uma montagem morta ainda esperam o `FileInfoJob` do libfm (sem janela até
-  a resposta). Corrigir exigiria mudar `BasicFileLauncher::launchPaths` (libfm), fora do escopo.
-- A primeira janela de uma sessão nova de D-Bus faz o GIO ativar os monitores de volume (udisks, goa, mtp...) de forma síncrona na thread da GUI
-  (`g_volume_monitor_get()` no `PlacesModel`/Este Computador): 0,3 a 5 s conforme a carga, sem relação com a Lixeira (medido também sem o FUSE preso).
-  Num login normal esses daemons já existem. O teste aquece a sessão antes de medir.
-- `PlacesModel` cria o monitor de arquivos de `trash:///` (`g_file_monitor_directory`) na thread da GUI depois da resposta "sim"; se o daemon aceitar a
-  consulta e travar em seguida, esse trecho ainda pode esperar.
-- A consulta de `trash:///` não é refeita depois de um tempo esgotado (o valor provisório `true` vale até um aplicativo novo); a resposta tardia é aplicada.
+- Explicit command-line arguments and the current directory pointing to a dead mount still wait for libfm's `FileInfoJob` (no window until
+  the answer). Fixing it would require changing `BasicFileLauncher::launchPaths` (libfm), out of scope.
+- The first window of a new D-Bus session makes GIO activate the volume monitors (udisks, goa, mtp...) synchronously on the GUI thread
+  (`g_volume_monitor_get()` in `PlacesModel`/This PC): 0.3 to 5 s depending on the load, unrelated to the Trash (also measured without the hung FUSE).
+  In a normal login those daemons already exist. The test warms up the session before measuring.
+- `PlacesModel` creates the `trash:///` file monitor (`g_file_monitor_directory`) on the GUI thread after the "yes" answer; if the daemon accepts the
+  query and then hangs, that stretch may still wait.
+- The `trash:///` query is not redone after a timeout (the provisional value `true` holds until a new application); the late answer is applied.
 
-## Recomendação (sistema, fora do código)
+## Recommendation (system, outside the code)
 
-No `/etc/fstab`, `x-gvfs-show` faz o GVfs listar e vigiar o ponto de montagem (Lixeira por volume incluída). Para uma montagem de rede que fica
-fora do ar: `x-gvfs-hide` (ou sem `x-gvfs-show`), `x-systemd.automount` + `x-systemd.idle-timeout=60` e `soft`/`echo_interval`/`nofail` nas opções do
-CIFS, de modo que o kernel devolva erro em vez de esperar para sempre. Depois, `killall gvfsd-trash` (ou sair e entrar na sessão).
+In `/etc/fstab`, `x-gvfs-show` makes GVfs list and watch the mount point (per-volume Trash included). For a network mount that goes
+offline: `x-gvfs-hide` (or without `x-gvfs-show`), `x-systemd.automount` + `x-systemd.idle-timeout=60` and `soft`/`echo_interval`/`nofail` in the
+CIFS options, so that the kernel returns an error instead of waiting forever. Then, `killall gvfsd-trash` (or log out and back in).

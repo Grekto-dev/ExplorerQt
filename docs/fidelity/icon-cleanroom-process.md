@@ -1,31 +1,31 @@
-# Ícones SVG "clean room" inspirados no Explorer do Windows 11 (fase 7)
+# Clean-room SVG icons inspired by the Windows 11 Explorer (phase 7)
 
-Objetivo: um conjunto próprio de ícones SVG, desenhados à mão, visualmente muito próximos aos que o Explorer do
-Windows 11 mostra, para substituir (com o Fluent MIT como reserva) os ícones do app.
+Goal: our own set of hand-drawn SVG icons, visually very close to those the Windows 11
+Explorer shows, to replace the app's icons (with Fluent MIT as a fallback).
 
-## Regras do processo (obrigatórias)
+## Process rules (mandatory)
 
-1. **Fonte de referência = só o que aparece na tela da VM.** Capturas de tela (`virsh screenshot`), em escala 100% e
-   em escala ampliada (DPI alto). Nenhum arquivo do Windows é lido, copiado ou convertido: nem `imageres.dll`,
-   `shell32.dll`, `SegoeIcons`/Segoe Fluent Icons, pacotes de ícones, `.ico`/`.png` do sistema, nem ferramentas de
-   extração de ícones.
-2. **Proibido traçado automático** do bitmap de referência (potrace, autotrace, vtracer, Inkscape "Trace Bitmap",
-   img2svg, redes de vetorização). Cada SVG é desenhado manualmente com primitivas e caminhos escritos por nós.
-3. **As capturas não entram no repositório.** Ficam em `.state/p7/ref/` (ignorado pelo Git). No repositório vão só
-   os SVG, o manifesto de proveniência (`icons/clean/provenance.json`: id, família, sha256 da captura usada, método,
-   autor/agente, data) e as medições numéricas.
-4. **Comparação** por render do SVG em vários tamanhos contra o recorte da referência (métricas e folhas lado a lado);
-   a semelhança é medida, não declarada.
-5. **Sem cópia de outros conjuntos**: o Fluent UI System Icons (MIT) continua só como reserva para nomes que ainda não
-   foram redesenhados e não é fonte de caminhos para os ícones novos.
-6. **Cores** medidas por amostragem de pixels da captura (valores numéricos), nos temas claro e escuro quando o
-   Windows muda a cor.
-7. SVG limpo: sem `<image>`, sem texto/fontes, sem `href` externo, sem scripts/estilos externos, sem metadados de
-   editor; formas, `path`, gradientes lineares/radiais e `clipPath` internos apenas.
+1. **Reference source = only what appears on the VM screen.** Screenshots (`virsh screenshot`), at 100% scale and
+   at enlarged scale (high DPI). No Windows file is read, copied, or converted: not `imageres.dll`,
+   `shell32.dll`, `SegoeIcons`/Segoe Fluent Icons, icon packs, system `.ico`/`.png` files, nor icon
+   extraction tools.
+2. **Automatic tracing of the reference bitmap is forbidden** (potrace, autotrace, vtracer, Inkscape "Trace Bitmap",
+   img2svg, vectorization networks). Each SVG is drawn manually with primitives and paths written by us.
+3. **The screenshots do not go into the repository.** They stay in `.state/p7/ref/` (ignored by Git). Only the SVGs,
+   the provenance manifest (`icons/clean/provenance.json`: id, family, sha256 of the capture used, method,
+   author/agent, date), and the numeric measurements go into the repository.
+4. **Comparison** by rendering the SVG at several sizes against the reference crop (metrics and side-by-side sheets);
+   similarity is measured, not declared.
+5. **No copying from other sets**: Fluent UI System Icons (MIT) remains only a fallback for names that have not yet
+   been redrawn and is not a source of paths for the new icons.
+6. **Colors** measured by sampling pixels from the capture (numeric values), in the light and dark themes when
+   Windows changes the color.
+7. Clean SVG: no `<image>`, no text/fonts, no external `href`, no external scripts/styles, no editor
+   metadata; only shapes, `path`, linear/radial gradients, and internal `clipPath`.
 
-## Risco legal registrado
+## Recorded legal risk
 
-Um desenho independente protege contra cópia de arquivos, mas **não** impede que um ícone muito parecido com a arte da
-Microsoft seja considerado derivado ou confundível. Este conjunto é um experimento de fidelidade visual. Não publicar
-uma versão (release/.deb) contendo estes ícones sem decisão explícita do dono do projeto, e manter o Fluent (MIT) como
-tema padrão alternativo.
+An independent drawing protects against file copying, but does **not** prevent an icon very similar to Microsoft's artwork
+from being considered derivative or confusable. This set is a visual-fidelity experiment. Do not publish
+a release/.deb containing these icons without an explicit decision from the project owner, and keep Fluent (MIT) as the
+default alternative theme.

@@ -1,92 +1,92 @@
-# Listas — onda 6 (colunas de Detalhes, ícone selecionado, textos em inglês)
+# Lists — wave 6 (Details columns, selected icon, English texts)
 
-Pedido do usuário (capturas do app real × Windows). Item 1 (segunda divisória da barra lateral) está em `bars-alignment.md` §1c. O recuo direito das duas divisórias foi revertido na onda 7 ao valor medido (largura − 28), a pedido do usuário: `bars-alignment.md` §1d.
-Material de referência: só capturas (clean room), `.state/p5/visual-20261118/vm-{dark,light}-details-full.png` (1440×900, 100 %, claro/escuro),
-`.state/p8/polish-ref/full/`, `.state/p7/ref/` e `.state/p8/w6l-ref/` (capturas novas da VM desta onda e do app).
+User request (captures of the real app × Windows). Item 1 (second divider of the sidebar) is in `bars-alignment.md` §1c. The right inset of the two dividers was reverted in wave 7 to the measured value (width − 28), at the user's request: `bars-alignment.md` §1d.
+Reference material: captures only (clean room), `.state/p5/visual-20261118/vm-{dark,light}-details-full.png` (1440×900, 100%, light/dark),
+`.state/p8/polish-ref/full/`, `.state/p7/ref/` and `.state/p8/w6l-ref/` (new captures of the VM from this wave and of the app).
 
-## 2. Colunas de Detalhes depois de navegar
+## 2. Details columns after navigating
 
-**Windows (VM, medido nas capturas existentes `vm-*-details-full.png`, divisores do cabeçalho por varredura de colunas):** ordem
-**Nome · Data de modificação · Tipo · Tamanho**; divisores em x = 600 / 744 / 864 / 944 com a lista começando em 328:
-Nome 271 (a partir do início da lista; o app mede 258 mais o recuo de 15 px da lista = 273, A03: ±2 px, não alterado), **Data de modificação 144, Tipo 120, Tamanho 80**.
-Os valores 258/144/120/80 já eram os padrões do app (`CustomColumnWidths`, `ExplorerDefaultsVersion` 2) e não mudaram.
+**Windows (VM, measured on the existing captures `vm-*-details-full.png`, header dividers by column sweep):** order
+**Nome (Name) · Data de modificação (Date modified) · Tipo (Type) · Tamanho (Size)**; dividers at x = 600 / 744 / 864 / 944 with the list starting at 328:
+Name 271 (from the start of the list; the app measures 258 plus the list's 15 px inset = 273, A03: ±2 px, not changed), **Date modified 144, Type 120, Size 80**.
+The values 258/144/120/80 were already the app's defaults (`CustomColumnWidths`, `ExplorerDefaultsVersion` 2) and did not change.
 
-**Causa do desvio no app.** A ordem Nome/Data/Tipo/Tamanho era aplicada **uma vez** por árvore (`MainWindow::setTabIcon`, `moveSection`). Cada navegação da aba
-reinicia o modelo do proxy; o `QHeaderView::reset()` apaga a ordem visual (volta Nome, Tipo, Tamanho, Data), e o libfm (`FolderViewTreeView::layoutColumns`, enfileirado
-no mesmo `reset()`) distribui as larguras por coluna **visual** — Data de modificação passava a receber a 4ª largura (80 px, texto truncado) e Tipo/Tamanho as de 144/120.
-O título «Tamanho» aparecia cortado porque o cabeçalho trabalhava com a largura errada. Reproduzido por teste (`order QList(0, 1, 2, 3)` depois de `chdir`).
+**Cause of the deviation in the app.** The Name/Date/Type/Size order was applied **once** per tree (`MainWindow::setTabIcon`, `moveSection`). Each tab navigation
+resets the proxy model; `QHeaderView::reset()` erases the visual order (back to Name, Type, Size, Date), and libfm (`FolderViewTreeView::layoutColumns`, queued
+in the same `reset()`) distributes widths per **visual** column — Date modified started to receive the 4th width (80 px, truncated text) and Type/Size those of 144/120.
+The «Tamanho» title appeared cut off because the header was working with the wrong width. Reproduced by a test (`order QList(0, 1, 2, 3)` after `chdir`).
 
-**Correção** (`explorerKeepDetailsOrder` / `explorerApplyDetailsOrder`, `pcmanfm/explorercontent.cpp`): a ordem é reaplicada a cada `modelReset` do modelo
-da árvore (a conexão é feita depois da do próprio view, então roda depois do `QHeaderView::reset()` e antes do layout enfileirado do libfm) e, quando uma seção é movida
-(aba nova, árvore recriada ao trocar de modo de exibição), o `layoutColumns()` do libfm é reenfileirado para redistribuir as larguras na ordem certa. Colunas restantes (Criação, Exclusão,
-Proprietário, Grupo, ocultas por padrão) ficam depois, na ordem lógica.
+**Fix** (`explorerKeepDetailsOrder` / `explorerApplyDetailsOrder`, `pcmanfm/explorercontent.cpp`): the order is reapplied on every `modelReset` of the tree
+model (the connection is made after the view's own, so it runs after `QHeaderView::reset()` and before libfm's queued layout) and, when a section is moved
+(new tab, tree recreated when switching view mode), libfm's `layoutColumns()` is re-queued to redistribute the widths in the right order. Remaining columns (Created, Deleted,
+Owner, Group, hidden by default) go after, in logical order.
 
-**Persistência.** O app guarda **uma lista global** de larguras (`FolderView/CustomColumnWidths`, por coluna visual, gravada em `settings.conf` ao sair e
-lida ao iniciar), compartilhada por todas as abas, janelas e pastas: uma largura arrastada pelo usuário fica na MESMA coluna depois de navegar, numa aba nova, numa
-janela nova e depois de reiniciar (teste `detailsUserWidthsPersistAcrossNavigationAndTabs`; a gravação/leitura do arquivo é o caminho já coberto por
-`oldDefaultsMigrateButUserChoicesSurvive`). A ordem não é configurável (sem arrastar seção), sempre Nome/Data/Tipo/Tamanho.
+**Persistence.** The app keeps **one global list** of widths (`FolderView/CustomColumnWidths`, per visual column, written to `settings.conf` on exit and
+read at startup), shared by all tabs, windows, and folders: a width dragged by the user stays on the SAME column after navigating, in a new tab, in a new
+window, and after restarting (test `detailsUserWidthsPersistAcrossNavigationAndTabs`; writing/reading the file is the path already covered by
+`oldDefaultsMigrateButUserChoicesSurvive`). The order is not configurable (no section dragging), always Name/Date/Type/Size.
 
-**Windows guarda por pasta? SIM (medido na VM, `.state/p8/w6l-ref/vm/`, 2026-11-25, tema escuro, 100 %).** Duas pastas novas e nunca visitadas, `w6l-a` e `w6l-b` (task-owned, criadas e
-apagadas nesta rodada), abertas em Detalhes (o padrão de uma pasta nova). Divisores do cabeçalho medidos por varredura de colunas (`tools/hdrdiv.py`, cor #636363):
+**Does Windows keep this per folder? YES (measured on the VM, `.state/p8/w6l-ref/vm/`, 2026-11-25, dark theme, 100%).** Two new, never-visited folders, `w6l-a` and `w6l-b` (task-owned, created and
+deleted in this round), opened in Details (the default for a new folder). Header dividers measured by column sweep (`tools/hdrdiv.py`, color #636363):
 
-| Captura | x dos divisores (lista começa em 168) | larguras Nome / Data / Tipo / Tamanho |
+| Capture | x of the dividers (list starts at 168) | widths Name / Date / Type / Size |
 |---|---|---|
-| `10-a-fresh` (pasta nova) | 439 · 583 · 703 · 783 | 271 · **144 · 120 · 80** |
-| `11-a-date-wider` (arrasto do divisor da Data, +60 px) | 439 · 643 · 763 · 843 | 271 · **204** · 120 · 80 |
-| `12-b-same-window` (mesma janela navegou para `w6l-b`, nunca vista) | 439 · 583 · 703 · 783 | volta ao padrão 144 · 120 · 80 |
-| `13-a-back-same-window` (voltou para `w6l-a` na mesma janela) | 439 · 643 · 763 · 843 | **204 mantida** |
-| `14-a-new-window` (outra janela em `w6l-a`) | 439 · 643 · 763 · 843 | **204 mantida** |
+| `10-a-fresh` (new folder) | 439 · 583 · 703 · 783 | 271 · **144 · 120 · 80** |
+| `11-a-date-wider` (drag of the Date divider, +60 px) | 439 · 643 · 763 · 843 | 271 · **204** · 120 · 80 |
+| `12-b-same-window` (same window navigated to `w6l-b`, never seen) | 439 · 583 · 703 · 783 | back to the default 144 · 120 · 80 |
+| `13-a-back-same-window` (went back to `w6l-a` in the same window) | 439 · 643 · 763 · 843 | **204 kept** |
+| `14-a-new-window` (another window on `w6l-a`) | 439 · 643 · 763 · 843 | **204 kept** |
 
-Ou seja: o Windows lembra a largura **por pasta** (e a pasta nova começa com 144/120/80); o app guarda **uma lista global** (a última largura que o usuário arrastou vale para todas as pastas).
-O padrão medido bate com o do app (258/144/120/80). **Desvio conhecido e deliberado desta onda:** a memória por pasta do Windows (`Shell\Bags`) não foi reproduzida, só a
-ordem e os padrões; o app não pode cortar nem trocar colunas ao navegar, que era o pedido. **NÃO MEDIDO:** persistência do Windows depois de **reiniciar o Explorer/a máquina** (não é permitido
-reiniciar processos nesta VM; o estado fica no registro `HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags/BagMRU`, 90 bags na VM, o que indica persistência), e o
-efeito do «Aplicar às pastas» / de outro tipo de pasta (Imagens, Músicas, Downloads têm modelos de coluna próprios no Windows).
+That is: Windows remembers the width **per folder** (and a new folder starts with 144/120/80); the app keeps **one global list** (the last width the user dragged applies to all folders).
+The measured default matches the app's (258/144/120/80). **Known and deliberate deviation of this wave:** Windows' per-folder memory (`Shell\Bags`) was not reproduced, only the
+order and the defaults; the app must not cut off or swap columns when navigating, which was the request. **NOT MEASURED:** Windows persistence after **restarting Explorer/the machine** (restarting
+processes is not allowed on this VM; the state lives in the registry `HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags/BagMRU`, 90 bags on the VM, which indicates persistence), and the
+effect of «Aplicar às pastas» (Apply to Folders) / of another folder type (Pictures, Music, Downloads have their own column templates on Windows).
 
-Testes (`tests/content/tst_content.cpp`): `detailsColumnsSurviveNavigation` (claro/escuro: ordem, larguras 258/144/120/80 e **título que cabe na seção** — largura do texto ≤ seção − 7 − 8 (primeira coluna 16) —
-depois de abrir, `chdir`, voltar, avançar, pasta vazia, recarregar, aba nova e janela nova) e `detailsUserWidthsPersistAcrossNavigationAndTabs`. CTest: `explorer-content`,
-`explorer-content-clean` (DPR 1), `explorer-content-clean-dpr-{1.5,2}` e `explorer-content-lists-fluent-dpr-{1.5,2}`.
-RED na base: `after chdir: order QList(0, 1, 2, 3)`; uma versão da correção sem o relayout do libfm ainda falhava na aba nova com larguras trocadas (`258, 80, 200, 120`).
+Tests (`tests/content/tst_content.cpp`): `detailsColumnsSurviveNavigation` (light/dark: order, widths 258/144/120/80 and **title that fits in the section** — text width ≤ section − 7 − 8 (first column 16) —
+after opening, `chdir`, going back, going forward, an empty folder, reloading, a new tab, and a new window) and `detailsUserWidthsPersistAcrossNavigationAndTabs`. CTest: `explorer-content`,
+`explorer-content-clean` (DPR 1), `explorer-content-clean-dpr-{1.5,2}` and `explorer-content-lists-fluent-dpr-{1.5,2}`.
+RED on the base: `after chdir: order QList(0, 1, 2, 3)`; a version of the fix without libfm's relayout still failed in the new tab with swapped widths (`258, 80, 200, 120`).
 
-## 3. Ícone da pasta selecionada oliva/acinzentado
+## 3. Selected folder icon olive/greyish
 
-**Causa:** o `QCommonStyle` pinta o ícone de uma linha selecionada com `QIcon::Selected`, que o Qt *gera* misturando o pixmap com a cor de realce da paleta
-(pasta amarela → oliva no escuro, azulada no claro). O Windows mantém as cores do ícone e só muda o fundo.
-**Correção** (`ExplorerContentStyle::drawControl`, `NoSelectionTintIconEngine`): o item selecionado é pintado com um `QIcon` cujo modo Selected devolve o pixmap Normal
-(Disabled e Active continuam como estavam); o fundo da linha (pílula, cores e borda) não mudou. Vale para a árvore Detalhes e para os modos horizontais
-(Lista/Compacto), que passam pelo mesmo `CE_ItemViewItem`; os modos de ícones já pintavam o ícone em Normal (o libfm seleciona o texto). A árvore da barra lateral já
-pintava em `QIcon::Normal`.
-**Teste:** `selectedFolderIconKeepsItsColour` — o pixel mais vivo (S·V) dentro da caixa de 16 px do ícone da pasta selecionada tem o mesmo matiz (< 8°) e saturação (< 0,12) que o da pasta não
-selecionada, janela ativa e inativa, claro e escuro, `clean` e Fluent, DPR 1/1,5/2. RED na base: `#b9a63e` (selecionada) × `#f5b205` no escuro, `#28519a` × `#f5b205` no claro.
+**Cause:** `QCommonStyle` paints the icon of a selected row with `QIcon::Selected`, which Qt *generates* by blending the pixmap with the palette's highlight color
+(yellow folder → olive in dark, bluish in light). Windows keeps the icon's colors and only changes the background.
+**Fix** (`ExplorerContentStyle::drawControl`, `NoSelectionTintIconEngine`): the selected item is painted with a `QIcon` whose Selected mode returns the Normal pixmap
+(Disabled and Active stay as they were); the row background (pill, colors, and border) did not change. It applies to the Details tree and to the horizontal modes
+(List/Compact), which go through the same `CE_ItemViewItem`; the icon modes already painted the icon as Normal (libfm selects the text). The sidebar tree already
+painted with `QIcon::Normal`.
+**Test:** `selectedFolderIconKeepsItsColour` — the most vivid pixel (S·V) inside the 16 px box of the selected folder icon has the same hue (< 8°) and saturation (< 0.12) as that of the unselected
+folder, active and inactive window, light and dark, `clean` and Fluent, DPR 1/1.5/2. RED on the base: `#b9a63e` (selected) × `#f5b205` in dark, `#28519a` × `#f5b205` in light.
 
-## 4. Textos em inglês
+## 4. English texts
 
-**De onde vêm** (capturas no Xephyr privado em `LC_ALL=C` e `LC_ALL=pt_BR.UTF-8`, `.state/p8/w6l-ref/app/`):
+**Where they come from** (captures in the private Xephyr with `LC_ALL=C` and `LC_ALL=pt_BR.UTF-8`, `.state/p8/w6l-ref/app/`):
 
-| Texto em inglês | Origem | Traduzido |
+| English text | Origin | Translated |
 |---|---|---|
-| Name · Date modified · Type · Size, «File folder», «CSV File», «Text Document» (cabeçalho e coluna Tipo) | **do próprio app**: `ExplorerContent` (`explorercontent.cpp`, `ctr()`), fonte em inglês + catálogo `pcmanfm-qt_pt_BR.ts` | catálogo (ver abaixo); **não alterado** |
-| By File Name… · Ascending/Descending · Folder First… (menu Classificar), Show Hidden · Show Thumbnails (Mostrar), Open Terminal | **do próprio app**: `main-win.ui` | **sim, fonte em português** |
-| Open in New Tab / New Window / Terminal (menu de contexto moderno) | **do próprio app**: `view.cpp` | **sim, fonte em português** |
-| Open · Open With… · Create New · Paste · Select All · Sorting · Show Hidden · Folder Properties · Compress · Properties (menu de contexto moderno) | **libfm-qt** (`filemenu.cpp`/`foldermenu.cpp`), catálogo próprio `libfm-qt_pt_BR.qm` | **não** — lacuna ambiental |
+| Name · Date modified · Type · Size, «File folder», «CSV File», «Text Document» (header and Type column) | **the app itself**: `ExplorerContent` (`explorercontent.cpp`, `ctr()`), English source + catalog `pcmanfm-qt_pt_BR.ts` | catalog (see below); **not changed** |
+| By File Name… · Ascending/Descending · Folder First… (Sort menu), Show Hidden · Show Thumbnails (Show), Open Terminal | **the app itself**: `main-win.ui` | **yes, Portuguese source** |
+| Open in New Tab / New Window / Terminal (modern context menu) | **the app itself**: `view.cpp` | **yes, Portuguese source** |
+| Open · Open With… · Create New · Paste · Select All · Sorting · Show Hidden · Folder Properties · Compress · Properties (modern context menu) | **libfm-qt** (`filemenu.cpp`/`foldermenu.cpp`), its own catalog `libfm-qt_pt_BR.qm` | **no** — environmental gap |
 
-**Catálogos e o app instalado em pt-BR.** `Application::init()` carrega `pcmanfm-qt_<locale>.qm` de `<exe>/../share/explorerqt/translations`. Com o locale
-`pt_BR` **e** o `.qm` instalado (prefixo portátil e `.state/install`) tudo do app aparece em português (capturado: «Por nome», «Ascendente», cabeçalho «Nome · Data de modificação · Tipo · Tamanho», «Pasta de arquivos»).
-Executando o binário de um diretório de build (sem `share/`) ou com um locale que não é pt, aparece o inglês. Os textos de coluna e de tipo (`ExplorerContent`) continuam
-dependendo do catálogo (a tabela de tipos é inteira em inglês na fonte); a lista pedida pelo usuário (Mostrar, Abrir no Terminal, Crescente/Decrescente) passou a ter fonte em português.
-Palavras escolhidas do Windows pt-BR (Crescente/Decrescente medidas em `this-computer-page.md`): Crescente, Decrescente, Itens ocultos, Miniaturas, Nome, Data de modificação, Tipo, Tamanho,
-Abrir em nova guia/janela, Abrir no Terminal. A tradução das entradas do `.ts` das demais línguas deixa de casar com estas fontes (voltam ao português); o `pcmanfm-qt_pt_BR.ts` mantém as entradas antigas (teste `ptBrTermsAreConsistent` as lê).
+**Catalogs and the installed app in pt-BR.** `Application::init()` loads `pcmanfm-qt_<locale>.qm` from `<exe>/../share/explorerqt/translations`. With the locale
+`pt_BR` **and** the `.qm` installed (portable prefix and `.state/install`) everything of the app appears in Portuguese (captured: «Por nome» (By name), «Ascendente» (Ascending), header «Nome · Data de modificação · Tipo · Tamanho», «Pasta de arquivos» (File folder)).
+Running the binary from a build directory (without `share/`) or with a locale that is not pt, English appears. The column and type texts (`ExplorerContent`) still
+depend on the catalog (the types table is entirely in English in the source); the list requested by the user (Show, Open in Terminal, Ascending/Descending) now has a Portuguese source.
+Words chosen from Windows pt-BR (Ascending/Descending measured in `this-computer-page.md`): «Crescente», «Decrescente», «Itens ocultos» (Hidden items), «Miniaturas» (Thumbnails), «Nome», «Data de modificação», «Tipo», «Tamanho»,
+«Abrir em nova guia/janela» (Open in new tab/window), «Abrir no Terminal» (Open in Terminal). The translation of the `.ts` entries of the other languages stops matching these sources (they fall back to Portuguese); `pcmanfm-qt_pt_BR.ts` keeps the old entries (test `ptBrTermsAreConsistent` reads them).
 
-**LACUNA AMBIENTAL (corrigida na onda 8 / L6: ver `i18n-l6.md`; texto da época abaixo): libfm-qt sem catálogo.** `libfm-qt_pt_BR.qm` existe no SDK (`.deps/prefix/share/libfm-qt6/translations/`, contém «Show Hidden», «Create &New»…),
-mas o libfm-qt procura em `LIBFM_QT_DATA_DIR/translations` — no overlay privado é `<overlay>/share/libfm-qt6` (sem `translations/`) e o prefixo portátil instalado
-(`~/.local/opt/explorerqt/share`: `doc icons explorerqt`) não traz `share/libfm-qt6/translations`. Por isso Open, Open With…, Create New, Paste, Select All, Sorting, Show Hidden,
-Folder Properties, Compress e Properties do menu de contexto moderno aparecem em inglês **mesmo em pt_BR** no app instalado. Corrigir é empacotamento (copiar os `.qm` do libfm-qt) ou
-substituir esses rótulos no menu clássico/moderno (hoje só o clássico é renomeado, `explorercontextmenu.cpp`); fora do escopo deste pedido.
+**ENVIRONMENTAL GAP (fixed in wave 8 / L6: see `i18n-l6.md`; text from the time below): libfm-qt without a catalog.** `libfm-qt_pt_BR.qm` exists in the SDK (`.deps/prefix/share/libfm-qt6/translations/`, contains «Show Hidden», «Create &New»…),
+but libfm-qt looks in `LIBFM_QT_DATA_DIR/translations` — in the private overlay that is `<overlay>/share/libfm-qt6` (without `translations/`) and the installed portable prefix
+(`~/.local/opt/explorerqt/share`: `doc icons explorerqt`) does not bring `share/libfm-qt6/translations`. That is why Open, Open With…, Create New, Paste, Select All, Sorting, Show Hidden,
+Folder Properties, Compress, and Properties of the modern context menu appear in English **even in pt_BR** in the installed app. Fixing it is packaging (copying libfm-qt's `.qm` files) or
+replacing those labels in the classic/modern menu (today only the classic one is renamed, `explorercontextmenu.cpp`); out of scope for this request.
 
-Testes: `ExplorerTest::sortAndShowMenusAreInPortugueseWithoutACatalogue` e `CtxMenuTest::modernMenuEntriesOfTheAppAreInPortugueseWithoutACatalogue` (RED com `view.cpp` revertido:
-`find(m, "Abrir em nova guia")` falso).
+Tests: `ExplorerTest::sortAndShowMenusAreInPortugueseWithoutACatalogue` and `CtxMenuTest::modernMenuEntriesOfTheAppAreInPortugueseWithoutACatalogue` (RED with `view.cpp` reverted:
+`find(m, "Abrir em nova guia")` false).
 
-## NÃO MEDIDO
-* Persistência do Windows após reiniciar o Explorer e colunas de pastas de tipos especiais (Imagens, Músicas, Downloads): ver §2.
-* Windows a 150 %/200 %: só 100 % na VM; os testes comparam os mesmos valores em px lógicos.
-* Fluent: capturas do app com o conjunto Fluent foram feitas com o binário do build `clean` forçando `EXPLORER_ICON_SET=fluent`.
+## NOT MEASURED
+* Windows persistence after restarting Explorer and columns of special folder types (Pictures, Music, Downloads): see §2.
+* Windows at 150%/200%: only 100% on the VM; the tests compare the same values in logical px.
+* Fluent: captures of the app with the Fluent set were made with the `clean` build binary forcing `EXPLORER_ICON_SET=fluent`.
