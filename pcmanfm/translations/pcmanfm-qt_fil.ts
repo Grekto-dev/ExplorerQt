@@ -8347,4 +8347,135 @@ Gusto mo bang palitan ito?</translation>
         <translation>Output</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Default na file manager</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Kasalukuyang default:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Bago ang button na ito:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Itakda bilang default na file manager</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Walang naitakdang app</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (awtomatikong pinili ng system)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (hindi na naka-install)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Wala (walang default ang system)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>May ibang programang nagpalit ng default matapos mong gamitin ang button na ito.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Bumalik sa dating file manager</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>Ang ExplorerQt ay default na file manager na, pero hindi sa pamamagitan ng button na ito: walang tala kung alin ang dati.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Itakda ang ExplorerQt bilang default na file manager?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Itakda bilang default</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Bumalik sa dating file manager (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>Hindi na magiging default ang ExplorerQt sa pagbubukas ng mga folder at babalik ang file na %1 sa dati. Walang ia-uninstall.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Ibalik</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Tapos na: ang ExplorerQt na ngayon ang default na file manager.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Tapos na: ang default na file manager ay muling %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>May ibang programa na ang nagpalit ng default na file manager.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>Binawi lang ng ExplorerQt ang sa kaniya pa rin at wala nang ibang binago. Ang default para sa mga folder ngayon ay: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Read-only ang file na %1. Walang binago.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Symbolic link ang file na %1 at hindi ito pinapalitan ng ExplorerQt ng karaniwang file. Walang binago.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>May ibang window ng ExplorerQt na nagpapalit ng default ngayon. Maghintay sandali at subukan ulit.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>May ibang configuration file na mas may prayoridad at itinatakda pa rin ang app para sa mga folder (%1). Binawi ng ExplorerQt ang pagtatangka at walang binago.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Tinanggihan ng system ang pagbabago: %1. Walang binago.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Hindi maisulat ang %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Ginagawang ExplorerQt ang app na ginagamit ng system sa pagbubukas ng mga folder. Para lang sa account mo, opsyonal ito at maibabalik dito. Walang isusulat hangga't hindi mo pinipindot ang button.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Ang kopyang ito ng ExplorerQt ay hindi naka-install bilang app: walang launcher na %1 ang system (o tumuturo ito sa programang wala). I-install ang ExplorerQt at buksan mula roon.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>Bubuksan ng ExplorerQt ang mga folder na hinihiling ng ibang app sa system na buksan. Ang file lang na %1 sa account mo ang binabago; ang default ngayon (%2) ay itinatabi para maibalik mo. Walang ia-uninstall.
+
+Ang “Ipakita sa folder” sa ilang app ay gumagamit ng ibang serbisyo ng system (org.freedesktop.FileManager1) na hindi pa iniaalok ng ExplorerQt: tuloy iyon na gumagana tulad ngayon.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Hindi makasulat sa %1: hindi tumatanggap ng pagbabago ang file o ang folder nito. Walang binago.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Hindi mabasa o maisulat ang tala ng dating default (%1). Walang binago.</translation>
+    </message>
+</context>
 </TS>

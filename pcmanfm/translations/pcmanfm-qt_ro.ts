@@ -8360,4 +8360,135 @@ Doriți să-l înlocuiți?</translation>
         <translation>Copia de rezervă nu se potrivește cu înregistrarea; portals.conf nu a fost atins.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Manager de fișiere implicit</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Implicit acum:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Înainte de acest buton:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Setează ca manager de fișiere implicit</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Nicio aplicație setată</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (alegerea automată a sistemului)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (nu mai este instalat)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Niciunul (sistemul nu avea unul implicit)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Alt program a schimbat valoarea implicită după ce ați folosit acest buton.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Revino la managerul de fișiere anterior</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt este deja managerul de fișiere implicit, dar nu prin acest buton: nu există nicio înregistrare despre cel anterior.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Setați ExplorerQt ca manager de fișiere implicit?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Setează ca implicit</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Reveniți la managerul de fișiere anterior (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt nu va mai fi cel implicit pentru deschiderea dosarelor, iar fișierul %1 revine la starea de dinainte. Nu se dezinstalează nimic.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Revino</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Gata: ExplorerQt este acum managerul de fișiere implicit.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Gata: managerul de fișiere implicit este din nou %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Alt program a schimbat deja managerul de fișiere implicit.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt a anulat doar ce mai era al lui și nu a schimbat nimic altceva. Aplicația implicită pentru dosare este acum: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Fișierul %1 este doar pentru citire. Nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Fișierul %1 este o legătură simbolică, iar ExplorerQt nu o înlocuiește cu un fișier obișnuit. Nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Altă fereastră ExplorerQt schimbă acum valoarea implicită. Așteptați puțin și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Alt fișier de configurare are prioritate și încă stabilește aplicația pentru dosare (%1). ExplorerQt a anulat încercarea și nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Sistemul a refuzat schimbarea: %1. Nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Nu s-a putut scrie %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Face din ExplorerQt aplicația pe care sistemul o folosește pentru a deschide dosarele. Se aplică doar contului dvs., este opțional și poate fi anulat aici. Nu se scrie nimic până nu faceți clic pe buton.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Această copie a ExplorerQt nu este instalată ca aplicație: sistemul nu are lansatorul %1 (sau acesta indică un program inexistent). Instalați ExplorerQt și deschideți-l de acolo.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt va deschide dosarele pe care alte aplicații cer sistemului să le deschidă. Se modifică doar fișierul %1 din contul dvs.; valoarea implicită de azi (%2) este păstrată pentru a o putea reveni. Nu se dezinstalează nimic.
+
+„Afișează în dosar” din unele aplicații folosește alt serviciu al sistemului (org.freedesktop.FileManager1), pe care ExplorerQt încă nu îl oferă: acesta funcționează ca astăzi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Nu s-a putut scrie în %1: fișierul sau dosarul lui nu acceptă modificări. Nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Nu s-a putut citi sau scrie înregistrarea valorii implicite anterioare (%1). Nu s-a schimbat nimic.</translation>
+    </message>
+</context>
 </TS>

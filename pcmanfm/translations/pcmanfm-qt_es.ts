@@ -8364,4 +8364,135 @@ Deseja substituí-lo?</source>
         <translation>La copia de seguridad no coincide con el registro; no se tocó portals.conf.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Administrador de archivos predeterminado</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Predeterminado actual:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Antes de este botón:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Definir como administrador de archivos predeterminado</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Ninguna aplicación definida</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (elección automática del sistema)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (ya no está instalado)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Ninguno (el sistema no tenía uno predeterminado)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Otro programa cambió el valor predeterminado después de que usó este botón.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Volver al administrador de archivos anterior</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt ya es el administrador de archivos predeterminado, pero no mediante este botón: no hay registro de cuál era el anterior.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>¿Definir ExplorerQt como administrador de archivos predeterminado?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Definir como predeterminado</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>¿Volver al administrador de archivos anterior (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt dejará de ser el predeterminado para abrir carpetas y el archivo %1 volverá a como estaba. No se desinstala nada.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Revertir</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Listo: ExplorerQt ahora es el administrador de archivos predeterminado.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Listo: el administrador de archivos predeterminado vuelve a ser %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Otro programa ya cambió el administrador de archivos predeterminado.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt solo deshizo lo que aún era suyo y no cambió nada más. El valor predeterminado para carpetas ahora es: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>El archivo %1 es de solo lectura. No se cambió nada.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>El archivo %1 es un enlace simbólico y ExplorerQt no lo reemplaza por un archivo normal. No se cambió nada.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Otra ventana de ExplorerQt está cambiando el valor predeterminado ahora. Espere un momento e inténtelo de nuevo.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Otro archivo de configuración tiene prioridad y sigue definiendo la aplicación para carpetas (%1). ExplorerQt deshizo el intento y no se cambió nada.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>El sistema rechazó el cambio: %1. No se cambió nada.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>No se pudo escribir %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Hace de ExplorerQt la aplicación que el sistema usa para abrir carpetas. Solo vale para su cuenta, es opcional y se puede revertir aquí. No se escribe nada hasta que haga clic en el botón.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Esta copia de ExplorerQt no está instalada como aplicación: el sistema no tiene el acceso directo %1 (o apunta a un programa que no existe). Instale ExplorerQt y ábralo desde allí.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt abrirá las carpetas que otras aplicaciones pidan abrir al sistema. Solo cambia el archivo %1, de su cuenta; el valor actual (%2) se guarda para que pueda revertirlo. No se desinstala nada.
+
+«Mostrar en la carpeta» en algunas aplicaciones usa otro servicio del sistema (org.freedesktop.FileManager1), que ExplorerQt aún no ofrece: eso sigue funcionando como hoy.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>No se pudo escribir en %1: el archivo o su carpeta no admite cambios. No se cambió nada.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>No se pudo leer ni escribir el registro del valor anterior (%1). No se cambió nada.</translation>
+    </message>
+</context>
 </TS>

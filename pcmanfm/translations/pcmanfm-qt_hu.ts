@@ -8344,4 +8344,135 @@ Szeretné lecserélni?</translation>
         <translation>A biztonsági másolat nem egyezik a nyilvántartással; a portals.conf-hoz nem nyúltunk.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Alapértelmezett fájlkezelő</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Jelenlegi alapértelmezés:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>E gomb előtt:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Beállítás alapértelmezett fájlkezelőként</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Nincs alkalmazás beállítva</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (a rendszer automatikus választása)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (már nincs telepítve)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Nincs (a rendszernek nem volt alapértelmezése)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Egy másik program megváltoztatta az alapértelmezést, miután használta ezt a gombot.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Vissza az előző fájlkezelőhöz</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>Az ExplorerQt már az alapértelmezett fájlkezelő, de nem e gomb által: nincs feljegyzés arról, hogy melyik volt az előző.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Beállítja az ExplorerQt-t alapértelmezett fájlkezelőként?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Beállítás alapértelmezettként</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Visszatér az előző fájlkezelőhöz (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>Az ExplorerQt már nem lesz az alapértelmezett a mappák megnyitásához, és a(z) %1 fájl visszaáll a korábbi állapotba. Semmi sem lesz eltávolítva.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Visszaállítás</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Kész: az ExplorerQt mostantól az alapértelmezett fájlkezelő.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Kész: az alapértelmezett fájlkezelő ismét %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Egy másik program már megváltoztatta az alapértelmezett fájlkezelőt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>Az ExplorerQt csak azt vonta vissza, ami még az övé volt, mást nem módosított. A mappák alapértelmezése most: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>A(z) %1 fájl csak olvasható. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>A(z) %1 fájl szimbolikus hivatkozás, és az ExplorerQt nem cseréli le közönséges fájlra. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Egy másik ExplorerQt-ablak éppen módosítja az alapértelmezést. Várjon egy pillanatot, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Egy másik beállításfájl elsőbbséget élvez, és még mindig ő adja meg a mappák alkalmazását (%1). Az ExplorerQt visszavonta a kísérletet, semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>A rendszer elutasította a módosítást: %1. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Nem sikerült írni: %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Az ExplorerQt-t teszi azzá az alkalmazássá, amellyel a rendszer a mappákat megnyitja. Csak a fiókjára vonatkozik, nem kötelező, és itt visszavonható. Semmi sem íródik, amíg nem kattint a gombra.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Az ExplorerQt ezen másolata nincs alkalmazásként telepítve: a rendszerben nincs %1 indító (vagy nem létező programra mutat). Telepítse az ExplorerQt-t, és onnan nyissa meg.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>Az ExplorerQt megnyitja azokat a mappákat, amelyeket más alkalmazások kérnek a rendszertől. Csak a fiókja %1 fájlja változik; a mostani alapértelmezés (%2) el lesz mentve, hogy visszaállíthassa. Semmi sem lesz eltávolítva.
+
+A „Megjelenítés a mappában” egyes alkalmazásokban másik rendszerszolgáltatást használ (org.freedesktop.FileManager1), amelyet az ExplorerQt még nem kínál: ez úgy működik tovább, mint ma.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Nem sikerült írni ide: %1: a fájl vagy a mappája nem fogad el módosítást. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Nem sikerült olvasni vagy írni az előző alapértelmezés feljegyzését (%1). Semmi sem változott.</translation>
+    </message>
+</context>
 </TS>

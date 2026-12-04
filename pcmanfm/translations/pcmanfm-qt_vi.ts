@@ -8362,4 +8362,135 @@ Bạn có muốn thay thế nó không?</translation>
         <translation>Bản sao lưu không khớp với bản ghi; portals.conf không bị động đến.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Trình quản lý tệp mặc định</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Mặc định hiện tại:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Trước nút này:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Đặt làm trình quản lý tệp mặc định</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Chưa đặt ứng dụng nào</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (hệ thống tự chọn)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (không còn được cài đặt)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Không có (hệ thống không có mặc định)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Một chương trình khác đã đổi mặc định sau khi bạn dùng nút này.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Quay lại trình quản lý tệp trước đó</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt đã là trình quản lý tệp mặc định, nhưng không phải qua nút này: không có ghi nhận về trình trước đó.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Đặt ExplorerQt làm trình quản lý tệp mặc định?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Đặt làm mặc định</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Quay lại trình quản lý tệp trước đó (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt sẽ không còn là mặc định để mở thư mục và tệp %1 sẽ trở về như cũ. Không có gì bị gỡ cài đặt.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Hoàn nguyên</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Xong: ExplorerQt hiện là trình quản lý tệp mặc định.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Xong: trình quản lý tệp mặc định lại là %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Một chương trình khác đã đổi trình quản lý tệp mặc định.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt chỉ hoàn tác phần vẫn còn là của nó và không đổi gì khác. Mặc định cho thư mục hiện là: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Tệp %1 chỉ đọc. Không có gì được thay đổi.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Tệp %1 là một liên kết biểu tượng và ExplorerQt không thay nó bằng tệp thường. Không có gì được thay đổi.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Một cửa sổ ExplorerQt khác đang đổi mặc định. Hãy đợi một lát rồi thử lại.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Một tệp cấu hình khác được ưu tiên và vẫn chỉ định ứng dụng cho thư mục (%1). ExplorerQt đã hoàn tác lần thử và không có gì được thay đổi.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Hệ thống từ chối thay đổi: %1. Không có gì được thay đổi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Không thể ghi %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Biến ExplorerQt thành ứng dụng mà hệ thống dùng để mở thư mục. Chỉ áp dụng cho tài khoản của bạn, là tùy chọn và có thể hoàn nguyên tại đây. Không có gì được ghi cho đến khi bạn bấm nút.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Bản sao ExplorerQt này không được cài đặt như một ứng dụng: hệ thống không có trình khởi chạy %1 (hoặc nó trỏ tới chương trình không tồn tại). Hãy cài đặt ExplorerQt và mở từ đó.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt sẽ mở các thư mục mà ứng dụng khác yêu cầu hệ thống mở. Chỉ tệp %1 trong tài khoản của bạn bị đổi; mặc định hôm nay (%2) được lưu để bạn hoàn nguyên. Không có gì bị gỡ cài đặt.
+
+“Hiện trong thư mục” ở một số ứng dụng dùng một dịch vụ hệ thống khác (org.freedesktop.FileManager1) mà ExplorerQt chưa cung cấp: nó vẫn hoạt động như hôm nay.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Không thể ghi vào %1: tệp hoặc thư mục của nó không chấp nhận thay đổi. Không có gì được thay đổi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Không thể đọc hoặc ghi bản ghi của mặc định trước đó (%1). Không có gì được thay đổi.</translation>
+    </message>
+</context>
 </TS>

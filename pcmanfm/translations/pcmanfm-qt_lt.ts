@@ -8371,4 +8371,135 @@ Ar norite jį pakeisti?</translation>
         <translation>Atsarginė kopija neatitinka įrašo; portals.conf neliestas.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Numatytoji failų tvarkyklė</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Dabartinė numatytoji:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Prieš šį mygtuką:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Nustatyti kaip numatytąją failų tvarkyklę</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Programa nenustatyta</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (automatinis sistemos pasirinkimas)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (nebeįdiegta)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Nėra (sistema neturėjo numatytosios)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Kita programa pakeitė numatytąją po to, kai naudojote šį mygtuką.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Grįžti prie ankstesnės failų tvarkyklės</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt jau yra numatytoji failų tvarkyklė, bet ne per šį mygtuką: nėra įrašo, kuri buvo ankstesnė.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Nustatyti ExplorerQt kaip numatytąją failų tvarkyklę?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Nustatyti kaip numatytąją</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Grįžti prie ankstesnės failų tvarkyklės (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt nebebus numatytoji aplankų atidarymo programa, o failas %1 bus grąžintas į ankstesnę būseną. Niekas nešalinama.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Grąžinti</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Atlikta: ExplorerQt dabar yra numatytoji failų tvarkyklė.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Atlikta: numatytoji failų tvarkyklė vėl yra %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Kita programa jau pakeitė numatytąją failų tvarkyklę.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt atšaukė tik tai, kas dar buvo jo, ir daugiau nieko nekeitė. Aplankų numatytoji dabar yra: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Failas %1 tik skaitomas. Niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Failas %1 yra simbolinė nuoroda, ir ExplorerQt jos nekeičia paprastu failu. Niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Kitas ExplorerQt langas dabar keičia numatytąją. Luktelėkite ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Kitas konfigūracijos failas turi pirmenybę ir vis dar nurodo aplankų programą (%1). ExplorerQt atšaukė bandymą, niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Sistema atmetė pakeitimą: %1. Niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Nepavyko įrašyti %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Padaro ExplorerQt programa, kuria sistema atidaro aplankus. Galioja tik jūsų paskyrai, yra pasirinktinė ir čia atšaukiama. Niekas neįrašoma, kol nespustelėsite mygtuko.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Ši ExplorerQt kopija neįdiegta kaip programa: sistema neturi nuorodos %1 (arba ji nurodo neegzistuojančią programą). Įdiekite ExplorerQt ir atidarykite iš ten.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt atidarys aplankus, kuriuos kitos programos prašo sistemos atidaryti. Keičiamas tik jūsų paskyros failas %1; šiandienė numatytoji (%2) išsaugoma, kad galėtumėte ją grąžinti. Niekas nešalinama.
+
+„Rodyti aplanke“ kai kuriose programose naudoja kitą sistemos tarnybą (org.freedesktop.FileManager1), kurios ExplorerQt dar nesiūlo: tai veikia kaip šiandien.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Nepavyko įrašyti į %1: failas ar jo aplankas nepriima pakeitimų. Niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Nepavyko perskaityti ar įrašyti ankstesnės numatytosios įrašo (%1). Niekas nepakeista.</translation>
+    </message>
+</context>
 </TS>

@@ -8337,4 +8337,135 @@ Ordezkatu nahi duzu?</translation>
         <translation>Babeskopia ez dator bat erregistroarekin; portals.conf ez da ukitu.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Fitxategi-kudeatzaile lehenetsia</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Oraingo lehenetsia:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Botoi honen aurretik:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Ezarri fitxategi-kudeatzaile lehenetsi gisa</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Ez da aplikaziorik ezarri</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (sistemaren aukera automatikoa)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (ez dago instalatuta jada)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Bat ere ez (sistemak ez zuen lehenetsirik)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Beste programa batek lehenetsia aldatu du botoi hau erabili ondoren.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Itzuli aurreko fitxategi-kudeatzailera</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt lehendik ere fitxategi-kudeatzaile lehenetsia da, baina ez botoi honen bidez: ez dago aurrekoaren erregistrorik.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>ExplorerQt fitxategi-kudeatzaile lehenetsi gisa ezarri nahi duzu?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Ezarri lehenetsi gisa</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Aurreko fitxategi-kudeatzailera (%1) itzuli nahi duzu?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt ez da izango karpetak irekitzeko lehenetsia eta %1 fitxategia lehengo egoerara itzuliko da. Ez da ezer desinstalatzen.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Leheneratu</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Eginda: ExplorerQt da orain fitxategi-kudeatzaile lehenetsia.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Eginda: fitxategi-kudeatzaile lehenetsia berriro %1 da.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Beste programa batek aldatu du jada fitxategi-kudeatzaile lehenetsia.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt-k oraindik berea zena bakarrik desegin du eta ez du beste ezer aldatu. Karpeten lehenetsia orain hau da: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>%1 fitxategia irakurtzeko soilik da. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>%1 fitxategia esteka sinbolikoa da eta ExplorerQt-k ez du fitxategi arrunt batekin ordezkatzen. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>ExplorerQt-ren beste leiho batek lehenetsia aldatzen ari da orain. Itxaron une bat eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Beste konfigurazio-fitxategi batek lehentasuna du eta oraindik karpeten aplikazioa definitzen du (%1). ExplorerQt-k saiakera desegin du eta ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Sistemak aldaketa baztertu du: %1. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Ezin izan da %1 idatzi.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>ExplorerQt bihurtzen du sistemak karpetak irekitzeko erabiltzen duen aplikazioa. Zure kontuarentzat soilik balio du, aukerakoa da eta hemen desegin daiteke. Ez da ezer idazten botoia sakatu arte.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>ExplorerQt-ren kopia hau ez dago aplikazio gisa instalatuta: sistemak ez du %1 abiarazlerik (edo ez dagoen programa batera eramaten du). Instalatu ExplorerQt eta ireki handik.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt-k beste aplikazioek sistemari irekitzeko eskatzen dizkioten karpetak irekiko ditu. Zure kontuko %1 fitxategia bakarrik aldatzen da; gaurko lehenetsia (%2) gordetzen da leheneratu ahal izateko. Ez da ezer desinstalatzen.
+
+Aplikazio batzuetako «Erakutsi karpetan» sistemako beste zerbitzu bat erabiltzen du (org.freedesktop.FileManager1), ExplorerQt-k oraindik eskaintzen ez duena: hori gaur bezala jarraitzen du.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Ezin izan da %1(e)n idatzi: fitxategiak edo bere karpetak ez ditu aldaketak onartzen. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Ezin izan da aurreko lehenetsiaren erregistroa (%1) irakurri edo idatzi. Ez da ezer aldatu.</translation>
+    </message>
+</context>
 </TS>

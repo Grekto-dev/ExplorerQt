@@ -8363,4 +8363,135 @@ Apakah Anda ingin menggantinya?</translation>
         <translation>Salinan cadangan tidak cocok dengan catatan; portals.conf tidak disentuh.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Pengelola berkas bawaan</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Bawaan saat ini:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Sebelum tombol ini:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Setel sebagai pengelola berkas bawaan</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Belum ada aplikasi yang disetel</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (pilihan otomatis sistem)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (tidak lagi terpasang)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Tidak ada (sistem tidak punya bawaan)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Program lain mengubah bawaan setelah Anda memakai tombol ini.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Kembali ke pengelola berkas sebelumnya</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt sudah menjadi pengelola berkas bawaan, tetapi bukan lewat tombol ini: tidak ada catatan tentang yang sebelumnya.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Setel ExplorerQt sebagai pengelola berkas bawaan?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Setel sebagai bawaan</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Kembali ke pengelola berkas sebelumnya (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt tidak lagi menjadi bawaan untuk membuka folder dan berkas %1 kembali seperti semula. Tidak ada yang dihapus pemasangannya.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Kembalikan</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Selesai: ExplorerQt sekarang menjadi pengelola berkas bawaan.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Selesai: pengelola berkas bawaan kembali menjadi %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Program lain sudah mengubah pengelola berkas bawaan.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt hanya membatalkan yang masih miliknya dan tidak mengubah yang lain. Bawaan untuk folder sekarang: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Berkas %1 hanya-baca. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Berkas %1 adalah tautan simbolik dan ExplorerQt tidak menggantinya dengan berkas biasa. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Jendela ExplorerQt lain sedang mengubah bawaan. Tunggu sebentar lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Berkas konfigurasi lain diprioritaskan dan masih menentukan aplikasi untuk folder (%1). ExplorerQt membatalkan percobaan dan tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Sistem menolak perubahan: %1. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Tidak dapat menulis %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Menjadikan ExplorerQt aplikasi yang dipakai sistem untuk membuka folder. Hanya berlaku untuk akun Anda, bersifat opsional, dan dapat dikembalikan di sini. Tidak ada yang ditulis sebelum Anda mengeklik tombol.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Salinan ExplorerQt ini tidak terpasang sebagai aplikasi: sistem tidak memiliki peluncur %1 (atau menunjuk ke program yang tidak ada). Pasang ExplorerQt dan buka dari sana.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt akan membuka folder yang diminta aplikasi lain kepada sistem. Hanya berkas %1 di akun Anda yang diubah; bawaan hari ini (%2) disimpan agar Anda dapat mengembalikannya. Tidak ada yang dihapus pemasangannya.
+
+“Tampilkan di folder” pada beberapa aplikasi memakai layanan sistem lain (org.freedesktop.FileManager1) yang belum disediakan ExplorerQt: itu tetap berfungsi seperti hari ini.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Tidak dapat menulis ke %1: berkas atau foldernya tidak menerima perubahan. Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Tidak dapat membaca atau menulis catatan bawaan sebelumnya (%1). Tidak ada yang diubah.</translation>
+    </message>
+</context>
 </TS>

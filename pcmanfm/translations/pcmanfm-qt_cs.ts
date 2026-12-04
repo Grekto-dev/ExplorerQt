@@ -8370,4 +8370,135 @@ Chcete jej nahradit?</translation>
         <translation>Záloha neodpovídá záznamu; portals.conf nebyl změněn.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Výchozí správce souborů</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Aktuálně výchozí:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Před tímto tlačítkem:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Nastavit jako výchozí správce souborů</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Není nastavena žádná aplikace</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (automatická volba systému)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (již není nainstalován)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Žádný (systém neměl výchozí)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Jiný program změnil výchozí nastavení poté, co jste použili toto tlačítko.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Vrátit předchozího správce souborů</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt už je výchozí správce souborů, ale ne prostřednictvím tohoto tlačítka: není záznam o tom, který byl předchozí.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Nastavit ExplorerQt jako výchozí správce souborů?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Nastavit jako výchozí</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Vrátit předchozího správce souborů (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt přestane být výchozí pro otevírání složek a soubor %1 se vrátí do původního stavu. Nic se neodinstaluje.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Vrátit</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Hotovo: ExplorerQt je nyní výchozí správce souborů.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Hotovo: výchozím správcem souborů je opět %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Jiný program už výchozího správce souborů změnil.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt vrátil jen to, co ještě bylo jeho, a nic dalšího nezměnil. Výchozí pro složky je nyní: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Soubor %1 je jen pro čtení. Nic se nezměnilo.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Soubor %1 je symbolický odkaz a ExplorerQt jej nenahrazuje běžným souborem. Nic se nezměnilo.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Jiné okno ExplorerQt právě mění výchozí nastavení. Chvíli počkejte a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Jiný konfigurační soubor má přednost a stále určuje aplikaci pro složky (%1). ExplorerQt pokus vrátil zpět a nic se nezměnilo.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Systém změnu odmítl: %1. Nic se nezměnilo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Nelze zapsat %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Udělá z ExplorerQt aplikaci, kterou systém otevírá složky. Platí jen pro váš účet, je volitelné a lze to zde vrátit. Nic se nezapíše, dokud neklepnete na tlačítko.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Tato kopie ExplorerQt není nainstalována jako aplikace: systém nemá zástupce %1 (nebo ukazuje na neexistující program). Nainstalujte ExplorerQt a spouštějte jej odtud.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt bude otevírat složky, které jiné aplikace požádají systém otevřít. Mění se jen soubor %1 vašeho účtu; dnešní výchozí (%2) se uloží, abyste jej mohli vrátit. Nic se neodinstaluje.
+
+„Zobrazit ve složce“ v některých aplikacích používá jinou službu systému (org.freedesktop.FileManager1), kterou ExplorerQt zatím nenabízí: to funguje jako dnes.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Nelze zapsat do %1: soubor nebo jeho složka nepřijímá změny. Nic se nezměnilo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Nelze přečíst ani zapsat záznam předchozího výchozího nastavení (%1). Nic se nezměnilo.</translation>
+    </message>
+</context>
 </TS>

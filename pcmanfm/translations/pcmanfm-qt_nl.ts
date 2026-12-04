@@ -8365,4 +8365,135 @@ Wilt u het vervangen?</translation>
         <translation>De back-upkopie komt niet overeen met het register; portals.conf is niet aangeraakt.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Standaardbestandsbeheer</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Huidige standaard:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Vóór deze knop:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Instellen als standaardbestandsbeheer</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Geen toepassing ingesteld</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (automatische keuze van het systeem)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (niet meer geïnstalleerd)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Geen (het systeem had geen standaard)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Een ander programma heeft de standaard gewijzigd nadat u deze knop gebruikte.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Terug naar het vorige bestandsbeheer</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt is al het standaardbestandsbeheer, maar niet via deze knop: er is geen gegeven over welke eraan voorafging.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>ExplorerQt instellen als standaardbestandsbeheer?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Als standaard instellen</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Terug naar het vorige bestandsbeheer (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt is niet langer de standaard voor het openen van mappen en het bestand %1 wordt teruggezet naar hoe het was. Er wordt niets verwijderd.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Terugzetten</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Klaar: ExplorerQt is nu het standaardbestandsbeheer.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Klaar: het standaardbestandsbeheer is weer %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Een ander programma heeft het standaardbestandsbeheer al gewijzigd.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt heeft alleen ongedaan gemaakt wat nog van hemzelf was en niets anders gewijzigd. De standaard voor mappen is nu: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Het bestand %1 is alleen-lezen. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Het bestand %1 is een symbolische koppeling en ExplorerQt vervangt die niet door een gewoon bestand. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Een ander ExplorerQt-venster wijzigt nu de standaard. Wacht even en probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Een ander configuratiebestand heeft voorrang en bepaalt nog steeds de toepassing voor mappen (%1). ExplorerQt heeft de poging ongedaan gemaakt en er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Het systeem weigerde de wijziging: %1. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Kan %1 niet schrijven.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Maakt van ExplorerQt de toepassing die het systeem gebruikt om mappen te openen. Geldt alleen voor uw account, is optioneel en kan hier worden teruggezet. Er wordt niets geschreven tot u op de knop klikt.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Deze kopie van ExplorerQt is niet als toepassing geïnstalleerd: het systeem heeft geen starter %1 (of die verwijst naar een programma dat niet bestaat). Installeer ExplorerQt en open het vanaf daar.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt opent de mappen die andere toepassingen het systeem laten openen. Alleen het bestand %1 van uw account wordt gewijzigd; de huidige standaard (%2) wordt bewaard zodat u kunt terugzetten. Er wordt niets verwijderd.
+
+‘Weergeven in map’ in sommige toepassingen gebruikt een andere systeemservice (org.freedesktop.FileManager1) die ExplorerQt nog niet aanbiedt: dat blijft werken zoals nu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Kan niet schrijven naar %1: het bestand of de map staat geen wijzigingen toe. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Kan de registratie van de vorige standaard niet lezen of schrijven (%1). Er is niets gewijzigd.</translation>
+    </message>
+</context>
 </TS>
