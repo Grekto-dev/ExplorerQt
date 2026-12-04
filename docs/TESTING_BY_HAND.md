@@ -16,13 +16,13 @@ cd /home/pedro/win11-explorer-qt/.state/worktrees/transfer-dialog
 ```
 
 `run.sh` first checks that the private libfm-qt library is the one from the
-build. If the build is missing: `./scripts/build.sh Debug` (about 5 min).
+build. If the build is missing: `./scripts/build.sh Debug` (≈ 5 min).
 
 ## 2. Prepare test files (only under /tmp, disposable)
 
 ```bash
 mkdir -p /tmp/explorer-teste/origem /tmp/explorer-teste/destino
-# a large file, so there is time to use the controls (3 GiB; needs >= 7 GiB free)
+# a large file, so there is time to use the controls (3 GiB; needs ≥ 7 GiB free)
 dd if=/dev/urandom of=/tmp/explorer-teste/origem/grande.bin bs=1M count=3072 status=progress
 # a file with an odd name, for the names test
 touch "/tmp/explorer-teste/origem/x<b>negrito</b>&amp;.txt"
