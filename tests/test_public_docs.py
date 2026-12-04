@@ -72,7 +72,7 @@ class PublicDocs(unittest.TestCase):
         readme = text('README.md')
         section = readme[readme.index('## Origin and credits'):readme.index('## License')]
         rows = s['base_file_survival']
-        lost_kept = s['base_lines'] - s['base_lines_in_removed_files'] - sum(r[2] for r in rows if r[3] == 'presente')
+        lost_kept = s['base_lines'] - s['base_lines_in_removed_files'] - sum(r[2] for r in rows if r[3] == 'present')
         # each figure is read from its own sentence and compared with the JSON (a number elsewhere in the file does not satisfy it)
         m = re.search(r'\*\*([\d.]+) %\*\* of the current application code \(([\d,]+) of ([\d,]+) lines\) was written after the fork, and ([\d.]+) % of today', section)
         self.assertTrue(m)

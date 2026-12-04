@@ -25,18 +25,63 @@ The numbers are stored in a file and are **never computed while the program runs
 
 ## Numbers (generated)
 
-Measured at commit `x`, the last code commit before the commit that records this document (field `measured_at` of `docs/origin-stats.json`). The commit is stored so that `--check` reproduces the same result at any time; the table **does not update itself** when the code changes, only when somebody runs `--write` (see "How to update").
+Measured at commit `f24c61c4f4`, the last code commit before the commit that records this document (field `measured_at` of `docs/origin-stats.json`). The commit is stored so that `--check` reproduces the same result at any time; the table **does not update itself** when the code changes, only when somebody runs `--write` (see "How to update").
 
 <!-- origin-stats:begin -->
+| Measure | Value |
+|---|---|
+| Base (last upstream commit) | `56312ce4a0` (tag 2.4.1), 1,757 upstream commits |
+| Measured at commit | `f24c61c4f4` (1,021 project commits after the base) |
+| Application source at the base (`pcmanfm/*.{cpp,h,ui}`) | 43 files, 17,542 lines |
+| Application source now | 191 files, 70,784 lines |
+| Lines still original (blame -w -M -C) | 12,127 (17.1 % of the current code) |
+| New lines | 58,657 (82.9 % of the current code) |
+| New non-blank lines | 83.5 % |
+| Of the base code, still present | 69.1 % of the 17,542 lines |
+| Compiled code only (listed in `pcmanfm/CMakeLists.txt`) | 140 files, 63,569 lines, 84.4 % new |
+| New / removed files | 158 / 10 |
+| Upstream files: identical / modified / rewritten (< 50 % original) | 6 / 27 / 6 |
+| `git diff --shortstat` base..current in `pcmanfm/` | +401,448 −34,955 lines |
+| Tests | 178 files, 87,990 lines, ~2,426 test functions, 363 CTest entries (upstream had no tests) |
+| Local libfm-qt patches | 10 (+1,029 −84 lines) |
 <!-- origin-stats:end -->
 
 <!-- origin-files:begin -->
+| Upstream file | Lines at the base | Still original | % | Status |
+|---|---|---|---|---|
+| `pcmanfm/desktopwindow.cpp` | 2,491 | 0 | 0.0 | removed |
+| `pcmanfm/desktop-preferences.ui` | 729 | 0 | 0.0 | removed |
+| `pcmanfm/application.cpp` | 1,134 | 747 | 65.9 | present |
+| `pcmanfm/desktoppreferencesdialog.cpp` | 371 | 0 | 0.0 | removed |
+| `pcmanfm/settings.h` | 1,217 | 988 | 81.2 | present |
+| `pcmanfm/desktopwindow.h` | 216 | 0 | 0.0 | removed |
+| `pcmanfm/about.ui` | 193 | 0 | 0.0 | removed |
+| `pcmanfm/autorundialog.cpp` | 144 | 0 | 0.0 | removed |
+| `pcmanfm/mainwindow.cpp` | 2,428 | 2,302 | 94.8 | present |
+| `pcmanfm/autorun.ui` | 96 | 0 | 0.0 | removed |
+| `pcmanfm/tabpage.cpp` | 1,157 | 1,079 | 93.3 | present |
+| `pcmanfm/preferencesdialog.cpp` | 554 | 480 | 86.6 | present |
+| `pcmanfm/desktoppreferencesdialog.h` | 68 | 0 | 0.0 | removed |
+| `pcmanfm/desktop-folder.ui` | 60 | 0 | 0.0 | removed |
+| `pcmanfm/autorundialog.h` | 54 | 0 | 0.0 | removed |
+| `pcmanfm/settings.cpp` | 1,023 | 971 | 94.9 | present |
+| `pcmanfm/main-win.ui` | 1,028 | 997 | 97.0 | present |
+| `pcmanfm/application.h` | 174 | 166 | 95.4 | present |
+| `pcmanfm/view.cpp` | 250 | 245 | 98.0 | present |
+| `pcmanfm/desktopentrydialog.cpp` | 173 | 169 | 97.7 | present |
+| `pcmanfm/tabpage.h` | 352 | 348 | 98.9 | present |
+| `pcmanfm/mainwindow.h` | 291 | 289 | 99.3 | present |
+| `pcmanfm/launcher.cpp` | 115 | 114 | 99.1 | present |
+| `pcmanfm/tabbar.cpp` | 186 | 185 | 99.5 | present |
+| (other 19 upstream files) | 3,038 | 3,038 | 100.0 | present, no loss |
+| (copies of base lines in new files, followed by `-C`) | | 9 | | new |
+| **Total** | **17,542** | **12,127** | **69.1** | |
 <!-- origin-files:end -->
 
 
 ## Why the number fell (94.6 % → 69.1 %)
 
-An earlier version of this document and of `README.md` said **75.5 % new code and 94.6 % of the base code still present**, measured at commit `29fb8b6097`. Today's numbers are **82.4 % and 69.1 %**. Both pairs were right for the commit they were measured at; what changed is the code. Between that commit and the one measured now the project removed dead code and PCManFM-Qt's desktop-manager mode, and rewrote parts of upstream files.
+An earlier version of this document and of `README.md` said **75.5 % new code and 94.6 % of the base code still present**, measured at commit `29fb8b6097`. Today's numbers are **82.9 % and 69.1 %**. Both pairs were right for the commit they were measured at; what changed is the code. Between that commit and the one measured now the project removed dead code and PCManFM-Qt's desktop-manager mode, and rewrote parts of upstream files.
 
 Of the 17,542 lines that PCManFM-Qt 2.4.1 had in `pcmanfm/`, **30.9 % are no longer in the code**, as follows:
 
@@ -47,21 +92,21 @@ The rest, 69.1 %, is still in today's files: the per-file table shows `mainwindo
 
 Two remarks to read the numbers correctly:
 
-- "Of the base code, still present" (69.1 %) and "lines still original" of the current code (17.6 %) answer different questions (the first has as its denominator what upstream had, the second what the project has today, which grew). Neither of them reduces the attribution: what remains is PCManFM-Qt code.
+- "Of the base code, still present" (69.1 %) and "lines still original" of the current code (17.1 %) answer different questions (the first has as its denominator what upstream had, the second what the project has today, which grew). Neither of them reduces the attribution: what remains is PCManFM-Qt code.
 - "Rewritten" in the table of numbers means that fewer than half of the file's **current** lines are original; this also happens when a file only grew (`view.cpp` keeps 245 of its 250 original lines and has 777 today). That is why the count (6 files) is not a count of files rewritten from scratch.
 
 **Attribution has not changed.** ExplorerQt is still a derivative of PCManFM-Qt 2.4.1 (GPL-2.0-or-later; authors Hong Jen Yee (PCMan), the LXQt team, tsujan and many others, 175 distinct author names in the history; see `AUTHORS`). The files that came from upstream keep their headers and copyright notices, the complete upstream history is in this repository (the base `56312ce4a0`, tag 2.4.1, contains every removed file), and `LICENSE`, `AUTHORS` and `README.upstream.md` stay as they are.
 
 ## Verdict
 
-- **82.4 % of the current code** (56,584 of 68,711 lines of `pcmanfm/`) was written after the fork; only 17.6 % of today's lines still come from PCManFM-Qt. The test suite (85,670 lines, which upstream did not have) is larger than the application itself.
+- **82.9 % of the current code** (58,657 of 70,784 lines of `pcmanfm/`) was written after the fork; only 17.1 % of today's lines still come from PCManFM-Qt. The test suite (87,990 lines, which upstream did not have) is larger than the application itself.
 - **69.1 % of the 17,542 lines** of PCManFM-Qt 2.4.1 are still in the code; 30.9 % are gone, most of it (25.2 %) with 10 files removed whole and the rest (5.7 %) removed or rewritten inside files that remain.
 - So ExplorerQt is a **derivative of PCManFM-Qt**: about two thirds of the original code is still in today's files, and the project also removed and rewrote part of it. Saying the original was “barely rewritten” would be an exaggeration, and saying it was “rewritten almost entirely” would be false. What these numbers support: most of today's code was written after the fork, on top of PCManFM-Qt, and about two thirds of the original code is still there. The About page shows the same numbers.
 
 ## How to update
 
 1. The code commits come first; the numbers describe one commit and **the commit that records the result is never the measured one** (it comes after it).
-2. Count the CTest entries with `ctest -N` in the build with test hooks (a Release build lists fewer entries; see `docs/PACKAGING.md`). This measurement used 348.
+2. Count the CTest entries with `ctest -N` in the build with test hooks (a Release build lists fewer entries; see `docs/PACKAGING.md`). This measurement used 363.
 3. Run `python3 tools/origin_stats.py --at <last code commit> --ctest-entries N --write` (without `--at` the default is `HEAD`). This rewrites `docs/origin-stats.json`, `pcmanfm/explorerorigindata.h` (data of the About page; rebuild) and the two tables of this document.
 4. Rewrite by hand the prose that quotes numbers: "Why the number fell" and "Verdict" here, and the "Origin and credits" lines of `README.md`. `tests/test_origin_stats.py` and `tests/test_public_docs.py` compare every percentage of the prose with the JSON and fail if one differs.
 5. Check with `python3 tools/origin_stats.py --check` and run those two tests; then commit. Later code commits do not break `--check` (it always measures the recorded commit), but they leave the numbers stale: measure again before each published release.
