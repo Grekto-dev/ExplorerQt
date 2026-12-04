@@ -46,7 +46,7 @@ Size with 3 significant digits (`18,4 KB`, `4,34 KB`, `5,00 MB`, `11 bytes`); da
 
 | | Details | Medium icons |
 |---|---|---|
-| Box | 13x13, 1 px #626262 border, radius ≈ 3 px; fill #F3F3F3 (hover), #EAEAEA (pointer over it), #005FB8 + white check (checked; #196EBF with pointer over) - same values in both themes | same |
+| Box | 13x13, 1 px #626262 border, radius ≈ 3 px; fill #F3F3F3 (hover), #EAEAEA (pointer over it), #005FB8 + white check (checked; #196EBF with pointer over) - same values in the 2 themes | same |
 | Position | row: (+4,+6) of the 598x24 highlight; header: 13x13 at (192,142) ALWAYS visible | (+4,+2) of the plate corner |
 | When it appears | row hover or checked | plate hover or checked |
 | Highlight | hover #E5F3FF / #4D4D4D; selected #CCE8FF + 1 px #000000 outline / #505050 + #C3C3C3 outline; rows every 28 px (height 24), radius ≈ 3 px | plate 74x68 (1 line) / 74x83 (2 lines); grid 78x84 |
