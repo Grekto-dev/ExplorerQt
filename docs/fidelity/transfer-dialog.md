@@ -1,241 +1,243 @@
-# Diálogo de copiar / mover — gráfico de velocidade, claro e escuro, conflito e erro (Onda 5, item D)
+# Copy / move dialog — speed graph, light and dark, conflict and error (Wave 5, item D)
 
-Medido na VM Windows 11 (pt-BR, 100 % físico, uma única sessão de operador) em 2026-11-25 (onda 5) e 2026-11-25 à noite (onda 6: lista de conflito, excluir/Lixeira, tempo restante em minutos/horas, persistência; evidência em `.state/p8/w6c-ref/`, `shots/` = quadros, `logs/` = estado inicial/final, incidente, `tools/` = scripts). Evidência bruta (quadros, eventos, logs, OCR,
-ferramentas de medição): `.state/p8/copydlg-ref/` (`MANIFEST.md` com SHA-256, `REPORT.md`). Esta página complementa
-`transfer-dialog-measurements.md` (fase 3, escuro, geometria e fontes) e `transfer-controls-reference.md` (pausar/cancelar).
-Tudo o que **não** foi observado está marcado **NÃO MEDIDO** — não há valor adivinhado por trás dessas linhas.
+Measured on the Windows 11 VM (pt-BR, 100 % physical, a single operator session) on 2026-11-25 (wave 5) and the evening of 2026-11-25 (wave 6: conflict list, delete/Recycle Bin, remaining time in minutes/hours, persistence; evidence in `.state/p8/w6c-ref/`, `shots/` = frames, `logs/` = initial/final state, incident, `tools/` = scripts). Raw evidence (frames, events, logs, OCR,
+measurement tools): `.state/p8/copydlg-ref/` (`MANIFEST.md` with SHA-256, `REPORT.md`). This page complements
+`transfer-dialog-measurements.md` (phase 3, dark, geometry and fonts) and `transfer-controls-reference.md` (pause/cancel).
+Everything that was **not** observed is marked **NOT MEASURED** — there is no guessed value behind those lines.
 
-Código: `pcmanfm/explorertransferdialog.{h,cpp}` (janela e estados), `explorerspeedgraph.{h,cpp}` (gráfico), `explorertransferformat.{h,cpp}` (textos),
-`explorerdialogchrome.{h,cpp}` (cantos, sombra, tema), `explorerconflictdialog.{h,cpp}` (conflito/erro). Testes: `tests/transferdlg/`
-(`explorer-transferdlg`, e o mesmo gráfico em DPR 1,5 e 2), `tests/textfit/` (`transferDialog`: compacto e expandido com nome/contagens longos, conflito de um e de vários arquivos e erro, claro e escuro, fontes 1×/1,2×/1,5×, DPR 1/1,5/2), `tests/tst_explorer.cpp` (contrato escuro da fase 3).
+Windows pt-BR strings are quoted as measured; the English meaning follows in parentheses where needed.
 
-## 1. Janela
+Code: `pcmanfm/explorertransferdialog.{h,cpp}` (window and states), `explorerspeedgraph.{h,cpp}` (graph), `explorertransferformat.{h,cpp}` (texts),
+`explorerdialogchrome.{h,cpp}` (corners, shadow, theme), `explorerconflictdialog.{h,cpp}` (conflict/error). Tests: `tests/transferdlg/`
+(`explorer-transferdlg`, and the same graph at DPR 1.5 and 2), `tests/textfit/` (`transferDialog`: compact and expanded with long name/counts, conflict of one and of several files, and error, light and dark, fonts 1×/1.2×/1.5×, DPR 1/1.5/2), `tests/tst_explorer.cpp` (phase 3 dark contract).
 
-| Item | Medido (px físicos, DPR 1) |
+## 1. Window
+
+| Item | Measured (physical px, DPR 1) |
 |---|---|
-| Menos detalhes | 449 × 165 (separador do rodapé em y = 120) |
-| Mais detalhes | 449 × 287 (separador em y = 242) |
-| Barra / gráfico | x = 27, largura 395; barra y = 90, 15 px; gráfico y = 90, 80 px |
-| Corpo | escuro `#2C2C2C`, claro `#FFFFFF`; borda de 1 px da janela (escuro `#383838`) |
-| Janela | avulsa, sem moldura do sistema, cantos arredondados (raio 8), título `NN% concluído`, botões minimizar/maximizar/fechar de 46 × 30 |
-| Posição inicial | VM (tela 1440 × 900): canto em (496, 152), centralizada na horizontal (496 + 449/2 = 720). **NÃO MEDIDO:** a regra completa; o app centraliza na horizontal da tela disponível e abre operações simultâneas em cascata de 32 px (decisão do app) |
-| Preferência | **Registro (onda 6, lido no guest):** `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\OperationStatusManager`, valor `EnthusiastMode` (REG_DWORD). Estava `0x0` (Menos detalhes); depois de clicar em “Mais detalhes” leu `0x1` e as operações seguintes abriram já expandidas; o `0x1` **sobreviveu a um reinício do guest** — é por usuário e persistente entre sessões/logons. A volta a `0` ao clicar em “Menos detalhes” não foi observada no registro (o valor foi restaurado à mão). O app guarda a escolha em `transfer-dialog.conf` (config do aplicativo; entre operações e execuções) e o padrão é Menos detalhes — **replica a persistência confirmada** (teste `detailsPreferenceIsRememberedBetweenWindowsAndRuns`) |
+| Fewer details | 449 × 165 (footer separator at y = 120) |
+| More details | 449 × 287 (separator at y = 242) |
+| Bar / graph | x = 27, width 395; bar y = 90, 15 px; graph y = 90, 80 px |
+| Body | dark `#2C2C2C`, light `#FFFFFF`; 1 px window border (dark `#383838`) |
+| Window | standalone, no system frame, rounded corners (radius 8), title `NN% concluído` (NN% complete), minimize/maximize/close buttons of 46 × 30 |
+| Initial position | VM (1440 × 900 screen): corner at (496, 152), horizontally centered (496 + 449/2 = 720). **NOT MEASURED:** the full rule; the app centers horizontally on the available screen and opens simultaneous operations in a 32 px cascade (app decision) |
+| Preference | **Registry (wave 6, read in the guest):** `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\OperationStatusManager`, value `EnthusiastMode` (REG_DWORD). It was `0x0` (Fewer details); after clicking “More details” (Mais detalhes) it read `0x1` and the following operations opened already expanded; the `0x1` **survived a guest reboot** — it is per user and persistent across sessions/logons. The return to `0` on clicking “Fewer details” (Menos detalhes) was not observed in the registry (the value was restored by hand). The app stores the choice in `transfer-dialog.conf` (application config; between operations and runs) and the default is Fewer details — it **replicates the confirmed persistence** (test `detailsPreferenceIsRememberedBetweenWindowsAndRuns`) |
 
-Linhas de texto (escuro, deslocamentos a partir da origem da janela): título (28, 6–28); resumo (24, 44–60); porcentagem (24, 62–82);
-rótulo de velocidade (300–420, 118–137, só no modo expandido); `Nome:` (24, 180–196); `Tempo restante:` (24, 196–212); `Itens restantes:` (24, 212–228).
+Text lines (dark, offsets from the window origin): title (28, 6–28); summary (24, 44–60); percentage (24, 62–82);
+speed label (300–420, 118–137, expanded mode only); `Nome:` (Name:) (24, 180–196); `Tempo restante:` (Time remaining:) (24, 196–212); `Itens restantes:` (Items remaining:) (24, 212–228).
 
-## 2. Textos (pt-BR, observados)
+## 2. Texts (pt-BR, observed)
 
-* Antes de existir a lista: `Descobrindo itens`. Depois: `Copiando 1 item de <origem> para <destino>` (origem e destino são links), `Copiando 4.021 itens de …`,
-  `Movendo …` para mover (mover na mesma unidade não mostra janela; **NÃO MEDIDO** o texto de um mover longo). Excluir/Lixeira (onda 6): `Reciclando 20.000 itens de bin1` e `Excluindo 20.000 itens de perm1` (abaixo).
-* Título e linha da barra: `NN% concluído`; ao pausar: `Pausando - NN% concluído` até a confirmação, depois `Pausado - NN% concluído`;
-  ao cancelar: `Cancelando - NN% concluído` (o gráfico continua azul; a linha `Tempo restante:` esvazia).
-* `Nome: <arquivo>`; `Tempo restante: Calculando…` → `Tempo restante: Cerca de 15 segundos` → `Cerca de 5 segundos`;
-  `Itens restantes: 1 (2,28 GB)` … `0 (0 bytes)`; rótulo `Velocidade: 212 MB/s`.
-* Tamanhos e velocidades: base 1024, três algarismos significativos **truncados** (não arredondados), vírgula decimal:
+* Before the list exists: `Descobrindo itens` (Discovering items). Afterwards: `Copiando 1 item de <origem> para <destino>` (Copying 1 item from <source> to <destination>) (source and destination are links), `Copiando 4.021 itens de …`,
+  `Movendo …` (Moving …) for move (moving within the same drive shows no window; **NOT MEASURED** the text of a long move). Delete/Recycle Bin (wave 6): `Reciclando 20.000 itens de bin1` (Recycling 20,000 items from bin1) and `Excluindo 20.000 itens de perm1` (Deleting 20,000 items from perm1) (below).
+* Title and bar line: `NN% concluído`; when pausing: `Pausando - NN% concluído` (Pausing - NN% complete) until the confirmation, then `Pausado - NN% concluído` (Paused - NN% complete);
+  when cancelling: `Cancelando - NN% concluído` (Cancelling - NN% complete) (the graph stays blue; the `Tempo restante:` line empties).
+* `Nome: <arquivo>`; `Tempo restante: Calculando…` (Calculating…) → `Tempo restante: Cerca de 15 segundos` (About 15 seconds) → `Cerca de 5 segundos`;
+  `Itens restantes: 1 (2,28 GB)` … `0 (0 bytes)`; label `Velocidade: 212 MB/s` (Speed).
+* Sizes and speeds: base 1024, three significant digits **truncated** (not rounded), decimal comma:
   `97,6 KB` (100000 B), `2,50 GB`, `11,4 MB/s`, `120 MB`, `0 bytes`, `1 byte`, `1023 bytes`.
-* Tempo restante (onda 6: cópia com o disco do guest limitado por QEMU `blkdeviotune` a 6 MiB/s … 30 KiB/s, e exclusão de 20.000 arquivos). O Windows mostra o tempo numa **grade que engrossa** (valores EXATOS vistos; `5 segundos` fica até o fim, nunca 0):
-  `5, 10, 15, 20, 25, 30` segundos (passo 5) · `45 segundos` · `60 segundos` (nunca “1 minuto”) · `1 minuto e 15 segundos`, `1 minuto e 30 segundos`, `1 minuto e 45 segundos`, `2 minutos`,
-  `2 minutos e 15 segundos`, `2 minutos e 30 segundos`, `2 minutos e 45 segundos`, `3 minutos` (passo 15 s até 3 min) · `3 minutos e 30 segundos`, `5 minutos e 30 segundos`, `6 minutos e 30 segundos` (passo 30 s)
-  · `14 minutos`, `30 minutos` (minutos inteiros, sem segundos) · `2 horas e 25 minutos` (horas + minutos, passo 5). O valor muda devagar (cerca de uma vez a cada 15 s acima de 1 min). A regra do app
-  (`explorertransferformat::remaining`, arredonda PARA CIMA o número do motor): ≤ 30 s passo 5 · ≤ 60 s passo 15 · ≤ 3 min passo 15 · ≤ 10 min passo 30 · < 1 h minutos inteiros · ≥ 1 h passo de 5 min (`1 hora`, `N horas`, `N horas e M minutos`).
-  **NÃO MEDIDO:** a fronteira exata entre o passo de 30 s e os minutos inteiros (10 min no app), `1 hora`/horas exatas (o app usa o plural/singular padrão) e se o Windows arredonda para cima ou para o mais próximo (o app arredonda para cima). O app mostra o valor que o libfm estima (não o do Windows): só a **formatação** é a medida.
-* Exclusão / Lixeira (onda 6, 20.000 arquivos de 4 KB): **a mesma janela** com outro texto. Fase de descoberta: título `Descoberto N itens (S)...` (ex.: `Descoberto 6.316 itens (24,6 MB)...`), resumo `Preparando-se para reciclar de bin1` / `Preparando-se para excluir de perm1`, barra indeterminada (blocos a deslizar), pausar e fechar esmaecidos no começo, gráfico com brilho a deslizar; depois `NN% concluído`, resumo `Reciclando 20.000 itens de bin1` / `Excluindo 20.000 itens de perm1` (a pasta é link). Expandido: gráfico em **itens por segundo** (`Velocidade: 123 itens/s`, `96 itens/s`, `582 itens/s`), `Nome: d04897.txt`, `Itens restantes: 15.112 (59,0 MB)` … `0 (0 bytes)`, `Tempo restante: Cerca de 2 minutos e 15 segundos` (a Lixeira levou ≈ 3 min para 20.000 itens; a exclusão permanente ≈ 50 s). Excluir 40 arquivos pequenos (sc21, 43 quadros analisados): **nenhum diálogo** (terminou antes de ≈ 1 s). Exclusão permanente (Shift+Del): além da janela de progresso, uma confirmação clássica `Sim`/`Não` (não replicada aqui; é do libfm/Configurações do app).
-* Milhares com ponto: `4.021 itens`.
+* Remaining time (wave 6: copy with the guest disk limited by QEMU `blkdeviotune` to 6 MiB/s … 30 KiB/s, and deletion of 20,000 files). Windows shows the time on a **coarsening grid** (EXACT values seen; `5 segundos` stays to the end, never 0):
+  `5, 10, 15, 20, 25, 30` seconds (`segundos`, step 5) · `45 segundos` · `60 segundos` (never “1 minuto”) · `1 minuto e 15 segundos`, `1 minuto e 30 segundos`, `1 minuto e 45 segundos`, `2 minutos`,
+  `2 minutos e 15 segundos`, `2 minutos e 30 segundos`, `2 minutos e 45 segundos`, `3 minutos` (15 s step up to 3 min) · `3 minutos e 30 segundos`, `5 minutos e 30 segundos`, `6 minutos e 30 segundos` (30 s step)
+  · `14 minutos`, `30 minutos` (whole minutes, no seconds) · `2 horas e 25 minutos` (hours + minutes, step 5). (`minuto(s)` = minute(s), `hora(s)` = hour(s), `e` = and.) The value changes slowly (about once every 15 s above 1 min). The app's rule
+  (`explorertransferformat::remaining`, rounds the engine's number UP): ≤ 30 s step 5 · ≤ 60 s step 15 · ≤ 3 min step 15 · ≤ 10 min step 30 · < 1 h whole minutes · ≥ 1 h step of 5 min (`1 hora`, `N horas`, `N horas e M minutos`).
+  **NOT MEASURED:** the exact boundary between the 30 s step and whole minutes (10 min in the app), `1 hora`/exact hours (the app uses the standard plural/singular) and whether Windows rounds up or to the nearest (the app rounds up). The app shows the value libfm estimates (not Windows'): only the **formatting** is the measured one.
+* Delete / Recycle Bin (wave 6, 20,000 files of 4 KB): **the same window** with different text. Discovery phase: title `Descoberto N itens (S)...` (Discovered N items (S)...) (e.g. `Descoberto 6.316 itens (24,6 MB)...`), summary `Preparando-se para reciclar de bin1` (Preparing to recycle from bin1) / `Preparando-se para excluir de perm1` (Preparing to delete from perm1), indeterminate bar (sliding blocks), pause and close dimmed at the start, graph with a sliding glow; then `NN% concluído`, summary `Reciclando 20.000 itens de bin1` / `Excluindo 20.000 itens de perm1` (the folder is a link). Expanded: graph in **items per second** (`Velocidade: 123 itens/s`, `96 itens/s`, `582 itens/s`), `Nome: d04897.txt`, `Itens restantes: 15.112 (59,0 MB)` … `0 (0 bytes)`, `Tempo restante: Cerca de 2 minutos e 15 segundos` (the Recycle Bin took ≈ 3 min for 20,000 items; permanent deletion ≈ 50 s). Deleting 40 small files (sc21, 43 frames analyzed): **no dialog** (finished in under ≈ 1 s). Permanent deletion (Shift+Del): besides the progress window, a classic `Sim`/`Não` (Yes/No) confirmation (not replicated here; it belongs to libfm/the app's Settings).
+* Thousands with a dot: `4.021 itens`.
 
-## 3. Gráfico de velocidade (Mais detalhes)
+## 3. Speed graph (More details)
 
-Retângulo externo 395 × 80: borda de 1 px (escuro `#575757`, claro `#BCBCBC`), anel de 1 px logo dentro (escuro `#383838`, claro `#E6E6E6`),
-área de traçado de 391 × 76 (em y = 244…319 na tela).
+Outer rectangle 395 × 80: 1 px border (dark `#575757`, light `#BCBCBC`), 1 px ring just inside (dark `#383838`, light `#E6E6E6`),
+plot area of 391 × 76 (at y = 244…319 on screen).
 
-* **Eixo x = fração dos bytes já copiados** (não o tempo): a área tingida termina na porcentagem (82 % → 327 px de 395). Depois do progresso só há fundo e grade.
-* **Eixo y = taxa**, em escala automática. A primeira curva sobe a ~50 % da altura; quando o pico passa de ~70 %, **todo o perfil é redesenhado menor**
-  (observado: alturas × 0,69…0,71 entre dois quadros). Picos observados: 38–55 px de 76.
-* **Curva** preenchida (escuro `#60CDFF`, claro `#06B025`) sobre a área tingida (escuro `#3C5C6B`, claro `#A6E590`). Ela encosta na borda esquerda na altura da primeira amostra.
-* **Grade:** 9 verticais em x = 1 + 39,2 k (escuro sobre a área `#3F6476`, depois do progresso `#30383C`; claro `#8EDD7B` / `#CDEFD3`) e 4 horizontais a cada 15 px (y = 17, 32, 48, 63).
-* **Linha da velocidade atual:** 1 px, branca no escuro e preta no claro, na altura da leitura instantânea; rótulo `Velocidade: N` logo acima, alinhado à direita
-  (inverte para baixo da linha quando a linha está no topo). Pausado: a linha e o rótulo **somem** e as cores viram amarelo (escuro `#FCE100`, área `#4B4725`;
-  claro `#B09800`, área `#F1E997`). Cancelando: continua com as cores de execução.
-* **Amostragem:** uma leitura por segundo (a mesma cadência do `onUiTimeout` de 1 s do libfm); buffer circular de 512 amostras, fundindo pares quando enche
-  (bytes e tempo conservados). Sem suavização própria: o Windows liga os pontos (a curva medida é poligonal).
-* **Dado vivo:** o libfm informa só os arquivos já terminados, mas a porcentagem inclui o arquivo em andamento; o diálogo usa o maior dos dois valores
-  (a porcentagem é `floor`, nunca superestima). Assim um único arquivo grande desenha curva e não fica em 0 byte.
-* **Acessibilidade:** `QAccessible::Graphic`, nome “Gráfico de velocidade da transferência”, valor `Velocidade: N` (ou `Pausado`).
+* **x axis = fraction of bytes already copied** (not time): the tinted area ends at the percentage (82 % → 327 px of 395). After the progress there is only background and grid.
+* **y axis = rate**, automatically scaled. The first curve rises to ~50 % of the height; when the peak passes ~70 %, **the whole profile is redrawn smaller**
+  (observed: heights × 0.69…0.71 between two frames). Observed peaks: 38–55 px of 76.
+* **Curve** filled (dark `#60CDFF`, light `#06B025`) over the tinted area (dark `#3C5C6B`, light `#A6E590`). It touches the left edge at the height of the first sample.
+* **Grid:** 9 verticals at x = 1 + 39.2 k (dark over the area `#3F6476`, after the progress `#30383C`; light `#8EDD7B` / `#CDEFD3`) and 4 horizontals every 15 px (y = 17, 32, 48, 63).
+* **Current-speed line:** 1 px, white in dark and black in light, at the height of the instantaneous reading; label `Velocidade: N` just above, right-aligned
+  (flips below the line when the line is at the top). Paused: the line and the label **disappear** and the colors turn yellow (dark `#FCE100`, area `#4B4725`;
+  light `#B09800`, area `#F1E997`). Cancelling: keeps the running colors.
+* **Sampling:** one reading per second (the same cadence as libfm's 1 s `onUiTimeout`); circular buffer of 512 samples, merging pairs when full
+  (bytes and time conserved). No smoothing of its own: Windows connects the points (the measured curve is polygonal).
+* **Live data:** libfm reports only the files already finished, but the percentage includes the file in progress; the dialog uses the larger of the two values
+  (the percentage is `floor`, never overestimates). That way a single large file draws a curve and does not stay at 0 bytes.
+* **Accessibility:** `QAccessible::Graphic`, name “Gráfico de velocidade da transferência” (Transfer speed graph), value `Velocidade: N` (or `Pausado`).
 
-Barra compacta: preenchimento escuro `#60CDFF`, pausado `#FCE100`, trilho `#383838`, borda `#575757`; claro `#0F7B0F`, trilho `#E6E6E6`, borda `#BCBCBC`.
+Compact bar: dark fill `#60CDFF`, paused `#FCE100`, track `#383838`, border `#575757`; light `#0F7B0F`, track `#E6E6E6`, border `#BCBCBC`.
 
-## 4. Conflito e erro (páginas de `ExplorerConflictDialog`) — textos transcritos dos quadros
+## 4. Conflict and error (pages of `ExplorerConflictDialog`) — texts transcribed from the frames
 
-* **Substituir ou Ignorar Arquivos** (só botão X ativo; ícone de relógio): resumo `Copiando 1 item de src para dst1`; `O destino já tem um arquivo chamado "grande-2g5.bin"`;
-  opções de 395 × 40 em x = 27, y = 103 / 144 / 185, a primeira com foco no Windows (realce azul; **o app abre com o foco em `Ignorar`**, ver §8): `Substituir o arquivo no destino` (✓), `Ignorar este arquivo` (↶), `Comparar informações para ambos os arquivos` (⇄).
-  Vários: `Copiando 40 itens de small para dst1`, `O destino tem 40 arquivos com os mesmos nomes`, `Substituir os arquivos no destino`, `Ignorar estes arquivos`, `Deixe-me decidir para cada arquivo`.
-  Rodapé cinza “Mais detalhes”/“Menos detalhes”: **inerte** nas capturas (sc5: o clique não mudou nada). Fechar no X ou Cancelar cancela a operação inteira (sc7, sc8, sc19).
-* **Conflito de Arquivo 1 / N Conflitos de arquivo no Total** (onda 6, 12 arquivos medidos; é **a mesma página** para 1 e para vários arquivos — “Deixe-me decidir” e “Comparar informações” abrem a MESMA lista): janela 528 × 525 (x 456..983, y 160..684), só botão ✕; título `Conflito de Arquivo 1` ou `12 Conflitos de arquivo no Total` (milhar com ponto); `Quais arquivos você deseja manter?` (15 px, cor de link), `Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.` (12 px, 2 linhas); duas caixas de cabeçalho, `Arquivos de <origem>` (x 26) e `Arquivos já em <destino>` (x 268), com **três estados** (vazia, parcial “–”, marcada); lista rolável de **uma linha por arquivo** (passo 104 px, separador de 1 px `#4D4D4D` em y 144, 248, 352, 456 e 481 no rodapé; nome do arquivo cinza 12 px; duas caixas de 13 × 13 `#AAAAAA` em x 26 / 268, y +30; ícone de página 42 × 55 em x 56 / 298; data `20/11/2026 10:00` e tamanho `1,01 MB` ao lado) com **negrito** na data mais nova e no tamanho maior de cada par (quando os textos diferem; nos dois lados); roda do mouse: 3 notches = 92 px; barra de rolagem fina (traço de 3 px) à direita. Rodapé (faixa `#202020`): caixa `Ignorar N arquivos com mesma data e tamanho` (N = pares idênticos, plural fixo “1 arquivos”) e `Continuar` (x 326, 91 × 24) / `Cancelar` (x 425, 91 × 24).
-  Comportamento medido: caixa de cabeçalho marca/desmarca a coluna de TODAS as linhas visíveis (parcial → marca tudo); `Ignorar N…` **esconde** os pares idênticos da lista (desmarcar traz de volta, mantendo as marcações) e eles não são tocados; `Continuar` está sempre habilitado. Resultado no disco da execução medida (3 marcada só origem → substituído; 4 só destino → mantido; 5 as duas → o destino fica e a cópia vira `arq-05 (2).dat`; 7 e 11 sem nenhuma caixa → mantidos (**nada marcado = ignorar**, a operação continua); 9 só origem → substituído; 12 só destino → mantido). `Esc` na lista **volta à página de três opções** (e `Esc` nela cancela a operação); `Cancelar` e o ✕ cancelam a operação inteira. O app: `ExplorerConflictListDialog` (`explorerconflictdialog.{h,cpp}`), uma lista com as colisões de arquivos do primeiro nível do destino (as de arquivos dentro de pastas que se fundem aparecem uma a uma, em lista de uma linha), a decisão de cada arquivo chega ao motor pela chave do caminho de destino (`ExplorerTransferDialog::askRename`), padrão seguro = **nunca sobrescrever** (✕, Esc na primeira página, Cancelar ou lista sem decisão → o motor recebe CANCEL).
-  **NÃO MEDIDO:** a lista com 0 pares idênticos (o app mantém a caixa, desabilitada), clique no texto de cabeçalho (o app só marca pela caixa), teclado/foco da lista (as regras do app estão na §9, “Lista única: segurança”), miniaturas reais, tema claro da lista (cores do rodapé/caixa claras são inferidas) e a posição inicial exata (y = 160 na VM; o app usa os 17 % da altura).
-* **Arquivo em Uso** (449 × ≈ 268): `A ação não pode ser concluída porque o arquivo está aberto em Windows PowerShell.` · `Feche o arquivo e tente novamente.` · ícone, `bloqueado.txt`, `Tipo: Documento de Texto`, `Tamanho: 97,6 KB`,
-  `Data de modificação: 25/11/2026 11:36` · `Tentar novamente` (borda direita em x = 318, y = 184, 104×23 medido; o app alarga o botão para legenda + 7 px por lado quando a fonte é mais larga — contrato do textfit) / `Cancelar` (330,184, 92×23). **Divergência:** o Windows nomeia o programa que segura o arquivo; o app diz “outro programa” (o libfm não informa quem) e não mostra a ficha do arquivo no erro.
-* **Permissão:** o Windows mostrou (sc23) um diálogo **clássico claro** ao abrir a pasta negada: `No momento, você não tem permissão para acessar esta pasta.` / `Clique em Continuar para obter acesso permanente a esta pasta.` com `Continuar` e `Cancelar`.
-  O erro de **gravação negada durante a cópia**: **NÃO MEDIDO** (o app usa a mesma página de erro com o título “Você precisa de permissão” — texto escolhido pelo app, sem captura).
-* **NÃO MEDIDO:** miniaturas reais nas páginas de conflito (só ícone genérico) e o diálogo de administrador para `Program Files`.
+* **Substituir ou Ignorar Arquivos** (Replace or Skip Files) (only the X button active; clock icon): summary `Copiando 1 item de src para dst1`; `O destino já tem um arquivo chamado "grande-2g5.bin"` (The destination already has a file named "grande-2g5.bin");
+  options of 395 × 40 at x = 27, y = 103 / 144 / 185, the first focused on Windows (blue highlight; **the app opens with focus on `Ignorar`**, see §8): `Substituir o arquivo no destino` (Replace the file in the destination) (✓), `Ignorar este arquivo` (Skip this file) (↶), `Comparar informações para ambos os arquivos` (Compare info for both files) (⇄).
+  Several: `Copiando 40 itens de small para dst1`, `O destino tem 40 arquivos com os mesmos nomes` (The destination has 40 files with the same names), `Substituir os arquivos no destino`, `Ignorar estes arquivos`, `Deixe-me decidir para cada arquivo` (Let me decide for each file).
+  Gray footer “Mais detalhes”/“Menos detalhes”: **inert** in the captures (sc5: the click changed nothing). Closing with the X or Cancel cancels the whole operation (sc7, sc8, sc19).
+* **Conflito de Arquivo 1 / N Conflitos de arquivo no Total** (File Conflict 1 / N File conflicts in Total) (wave 6, 12 files measured; it is **the same page** for 1 and for several files — “Deixe-me decidir” and “Comparar informações” open the SAME list): window 528 × 525 (x 456..983, y 160..684), only the ✕ button; title `Conflito de Arquivo 1` or `12 Conflitos de arquivo no Total` (thousands with a dot); `Quais arquivos você deseja manter?` (Which files do you want to keep?) (15 px, link color), `Se você selecionar as duas versões, um número será adicionado ao nome do arquivo copiado.` (If you select both versions, a number will be added to the copied file's name.) (12 px, 2 lines); two header boxes, `Arquivos de <origem>` (Files from <source>) (x 26) and `Arquivos já em <destino>` (Files already in <destination>) (x 268), with **three states** (empty, partial “–”, checked); scrollable list of **one row per file** (104 px step, 1 px `#4D4D4D` separator at y 144, 248, 352, 456 and 481 in the footer; gray 12 px file name; two 13 × 13 `#AAAAAA` boxes at x 26 / 268, y +30; 42 × 55 page icon at x 56 / 298; date `20/11/2026 10:00` and size `1,01 MB` beside it) with **bold** on the newer date and the larger size of each pair (when the texts differ; on both sides); mouse wheel: 3 notches = 92 px; thin scrollbar (3 px stroke) on the right. Footer (`#202020` strip): box `Ignorar N arquivos com mesma data e tamanho` (Skip N files with the same date and size) (N = identical pairs, fixed plural “1 arquivos”) and `Continuar` (Continue) (x 326, 91 × 24) / `Cancelar` (Cancel) (x 425, 91 × 24).
+  Measured behavior: the header box checks/unchecks the column of ALL visible rows (partial → checks all); `Ignorar N…` **hides** the identical pairs from the list (unchecking brings them back, keeping the checks) and they are not touched; `Continuar` is always enabled. Result on disk of the measured run (3 checked source only → replaced; 4 destination only → kept; 5 both → the destination stays and the copy becomes `arq-05 (2).dat`; 7 and 11 with no box → kept (**nothing checked = skip**, the operation continues); 9 source only → replaced; 12 destination only → kept). `Esc` in the list **returns to the three-option page** (and `Esc` there cancels the operation); `Cancelar` and the ✕ cancel the whole operation. The app: `ExplorerConflictListDialog` (`explorerconflictdialog.{h,cpp}`), a list with the file collisions of the destination's first level (those of files inside folders that merge appear one by one, in a one-row list), each file's decision reaches the engine through the destination path key (`ExplorerTransferDialog::askRename`), safe default = **never overwrite** (✕, Esc on the first page, Cancel or a list with no decision → the engine receives CANCEL).
+  **NOT MEASURED:** the list with 0 identical pairs (the app keeps the box, disabled), a click on the header text (the app only checks via the box), keyboard/focus of the list (the app's rules are in §9, “Single list: safety”), real thumbnails, light theme of the list (the light footer/box colors are inferred) and the exact initial position (y = 160 on the VM; the app uses 17 % of the height).
+* **Arquivo em Uso** (File In Use) (449 × ≈ 268): `A ação não pode ser concluída porque o arquivo está aberto em Windows PowerShell.` (The action can't be completed because the file is open in Windows PowerShell.) · `Feche o arquivo e tente novamente.` (Close the file and try again.) · icon, `bloqueado.txt`, `Tipo: Documento de Texto` (Type: Text Document), `Tamanho: 97,6 KB` (Size),
+  `Data de modificação: 25/11/2026 11:36` (Date modified) · `Tentar novamente` (Try Again) (right edge at x = 318, y = 184, 104×23 measured; the app widens the button to caption + 7 px per side when the font is wider — textfit contract) / `Cancelar` (330,184, 92×23). **Divergence:** Windows names the program holding the file; the app says “outro programa” (another program) (libfm does not report who) and does not show the file card in the error.
+* **Permission:** Windows showed (sc23) a **classic light** dialog when opening the denied folder: `No momento, você não tem permissão para acessar esta pasta.` (You currently don't have permission to access this folder.) / `Clique em Continuar para obter acesso permanente a esta pasta.` (Click Continue to get permanent access to this folder.) with `Continuar` and `Cancelar`.
+  The error of **write denied during the copy**: **NOT MEASURED** (the app uses the same error page with the title “Você precisa de permissão” (You need permission) — text chosen by the app, no capture).
+* **NOT MEASURED:** real thumbnails on the conflict pages (generic icon only) and the administrator dialog for `Program Files`.
 
-## 5. Quadros usados
+## 5. Frames used
 
-escuro: sc3/sc9 (grande, expandido), sc10 (arquivo grande + carga de disco, 136 quadros, OCR em `logs/ocr_sc10.json`), sc11 (pausar/retomar/cancelar), sc12/13 (muitos arquivos),
-sc15/16 (60 × 2000 arquivos: “Descobrindo itens” + cancelar), sc4–8 e sc17–19 (conflito, comparar, decidir, fechar), sc20 (mover), sc21 (lixeira), sc22 (em uso), sc23 (permissão).
-light: sc26–sc34 (grande + pausar/retomar, conflito, compacto, duas operações simultâneas).
+dark: sc3/sc9 (large, expanded), sc10 (large file + disk load, 136 frames, OCR in `logs/ocr_sc10.json`), sc11 (pause/resume/cancel), sc12/13 (many files),
+sc15/16 (60 × 2000 files: “Descobrindo itens” + cancel), sc4–8 and sc17–19 (conflict, compare, decide, close), sc20 (move), sc21 (Recycle Bin), sc22 (in use), sc23 (permission).
+light: sc26–sc34 (large + pause/resume, conflict, compact, two simultaneous operations).
 
-## 6. Resumo do que não foi possível medir ou diverge
+## 6. Summary of what could not be measured or diverges
 
-* **Mover na mesma unidade:** o Windows **não mostra diálogo** (sc20: em +442 ms os 40 arquivos já estão no destino e nenhuma janela de progresso aparece em 23 quadros). O app já se comporta assim: o libfm só mostra o diálogo 1 s depois de iniciar
-  (`SHOW_DLG_DELAY`), e um `rename` na mesma unidade termina antes — nada a mudar no motor. O Windows também só mostra o diálogo depois de ≈ 1 s: diferença de quadros na área do diálogo após o Ctrl+V — sc10: sem diálogo em +0,73 s, com diálogo em +1,23 s; sc1: +1,12 s / +1,43 s; sc3: +0,74 s / +1,13 s (quadros a ~0,3 s) — o mesmo atraso do libfm.
-* **Excluir/Lixeira:** sc21 (43 quadros) analisado na onda 6: 40 arquivos pequenos → nenhum diálogo; 20.000 arquivos → a janela de progresso da §2 (medida e replicada). O app **já usa o mesmo diálogo** para a Lixeira e para excluir (libfm `FileOperation`), agora com os textos e o gráfico em itens/s do Windows. **NÃO REPLICADO** (o motor não informa): `Descoberto N itens (S)...` durante a descoberta (o app mostra `Preparando-se para reciclar/excluir de <pasta>`).
-* **Cópia entre unidades:** NÃO MEDIDO (a VM só tem C:).
-* **Operações simultâneas:** o Windows empilhou janelas independentes (a segunda abriu 29,3 s depois, sc34); o app abre janelas independentes em cascata de 32 px.
-* **Pausar:** o botão só aparece quando o motor expõe pausa (`ExplorerTransferController::supportsPause()`); na captura do app real com o overlay `p6-integration` ver `docs/fidelity/transfer-controls-reference.md`.
-* **Animações:** NÃO MEDIDAS (≈ 4–5 quadros/s); o app usa a animação de expansão existente.
-* Fonte, cantos e sombra seguem `transfer-dialog-measurements.md` e `window-corners`; nenhuma fonte, ícone ou DLL do Windows foi copiado.
+* **Move within the same drive:** Windows **shows no dialog** (sc20: at +442 ms the 40 files are already at the destination and no progress window appears in 23 frames). The app already behaves this way: libfm only shows the dialog 1 s after starting
+  (`SHOW_DLG_DELAY`), and a `rename` on the same drive finishes before — nothing to change in the engine. Windows also only shows the dialog after ≈ 1 s: frame difference in the dialog area after Ctrl+V — sc10: no dialog at +0.73 s, with dialog at +1.23 s; sc1: +1.12 s / +1.43 s; sc3: +0.74 s / +1.13 s (frames at ~0.3 s) — the same delay as libfm.
+* **Delete/Recycle Bin:** sc21 (43 frames) analyzed in wave 6: 40 small files → no dialog; 20,000 files → the progress window of §2 (measured and replicated). The app **already uses the same dialog** for the Trash and for deleting (libfm `FileOperation`), now with Windows' texts and the items/s graph. **NOT REPLICATED** (the engine does not report it): `Descoberto N itens (S)...` (Discovered N items (S)...) during discovery (the app shows `Preparando-se para reciclar/excluir de <pasta>` (Preparing to recycle/delete from <folder>)).
+* **Copy between drives:** NOT MEASURED (the VM only has C:).
+* **Simultaneous operations:** Windows stacked independent windows (the second opened 29.3 s later, sc34); the app opens independent windows in a 32 px cascade.
+* **Pause:** the button only appears when the engine exposes pause (`ExplorerTransferController::supportsPause()`); for the capture of the real app with the `p6-integration` overlay see `docs/fidelity/transfer-controls-reference.md`.
+* **Animations:** NOT MEASURED (≈ 4–5 frames/s); the app uses the existing expansion animation.
+* Font, corners and shadow follow `transfer-dialog-measurements.md` and `window-corners`; no Windows font, icon or DLL was copied.
 
-## 7. Comparação lado a lado no app real (Xephyr privado, I/O limitado) × VM
+## 7. Side-by-side comparison in the real app (private Xephyr, limited I/O) × VM
 
-Folhas em `.state/p8/copydlg-ref/review/cmp-*.png` (esquerda = VM, direita = app) e capturas do app em `app-captures/` (execução real, escuro e claro: compacto, expandido, pausado, retomado,
-conflito de 1 arquivo, página “Conflito de Arquivo 1”, muitos arquivos, conflito múltiplo, duas operações simultâneas) e `app-render/` (estados renderizados pelo teste: pausando, cancelando, erro “Arquivo em Uso”).
-Inspecionado a olho; **igual** na geometria (janela 449 × 287/165, barra/gráfico em y 90–169, botões, rodapé, cores de corpo/borda/área/curva/grade, amarelo de pausa, realce da opção, tooltips “Pausar a operação”/“Retomar a operação”).
-Divergências conhecidas (não corrigidas, em ordem de visibilidade):
+Sheets in `.state/p8/copydlg-ref/review/cmp-*.png` (left = VM, right = app) and app captures in `app-captures/` (real run, dark and light: compact, expanded, paused, resumed,
+conflict of 1 file, “Conflito de Arquivo 1” page, many files, multiple conflict, two simultaneous operations) and `app-render/` (states rendered by the test: pausing, cancelling, “Arquivo em Uso” error).
+Inspected by eye; **equal** in geometry (window 449 × 287/165, bar/graph at y 90–169, buttons, footer, body/border/area/curve/grid colors, pause yellow, option highlight, “Pausar a operação” (Pause the operation)/“Retomar a operação” (Resume the operation) tooltips).
+Known divergences (not fixed, in order of visibility):
 
-1. **Fonte:** a VM usa Segoe UI Variable; o app usa a fonte do sistema (nenhuma fonte do Windows é copiada). Largura do texto: linha da porcentagem 99 px (VM) × 88 px (app); resumo 169 × 154 px; altura de tinta igual (11 px).
-2. **Barra de título:** na VM a faixa é tingida pelo Mica (avermelhada/rosada com o papel de parede da VM, neutra em outros fundos); o app usa cor neutra fixa.
-3. **Linhas Nome / Tempo restante / Itens restantes:** na VM o valor vem separado do rótulo por ≈ 9 px; o app usa um espaço (≈ 4 px).
-4. **Tempo restante:** fechado na onda 6 (grade medida da §2); o número vem do motor (libfm), não do estimador do Windows, então os valores intermediários (ex.: `Cerca de 50 segundos` vira `60 segundos`) seguem a grade medida.
-5. **Ícone “Comparar informações…”:** a VM desenha duas setas circulares (azul/verde); o app, dois quadrados sobrepostos (azul/verde).
-6. **Rodapé do conflito:** a VM mostrou “Mais detalhes” (sc4–sc6, escuro) e “Menos detalhes” (sc17–sc19, sc22, sc30) sempre esmaecido; o app mostra sempre “Menos detalhes” esmaecido.
-7. **Página de comparação:** fechada na onda 6 (lista única, caixa “Ignorar N…”, cabeçalhos de três estados, `Esc` volta). Resta: a VM tem só o botão X (sem minimizar/maximizar); o app mostra os botões de janela esmaecidos do chrome compartilhado. Caixas, ícone de página, barra de rolagem fina são desenhados (nenhum recurso do Windows copiado).
-8. **“Pausando”:** a VM mostra o botão de pausa desabilitado e o gráfico ainda com cores/linha de execução até a confirmação; o app não foi comparado quadro a quadro nesse instante.
-9. **Pausa:** só existe para cópia de **um** arquivo regular (limite do overlay do libfm: `FileTransferJob::supportsCooperativePause`); com muitos itens o app não mostra o botão (o Windows pausa qualquer operação — NÃO REPLICADO, motor intocado).
-10. **Erros:** `Arquivo em Uso` não pôde ser provocado no Linux (o libfm não devolve `G_IO_ERROR_BUSY` ao copiar um arquivo aberto) nem o erro de gravação negada (a pasta somente leitura desabilita Colar); só os estados renderizados pelo teste foram vistos.
+1. **Font:** the VM uses Segoe UI Variable; the app uses the system font (no Windows font is copied). Text width: percentage line 99 px (VM) × 88 px (app); summary 169 × 154 px; ink height equal (11 px).
+2. **Title bar:** on the VM the strip is tinted by Mica (reddish/pinkish with the VM's wallpaper, neutral on other backgrounds); the app uses a fixed neutral color.
+3. **Name / Time remaining / Items remaining lines:** on the VM the value is separated from the label by ≈ 9 px; the app uses a space (≈ 4 px).
+4. **Time remaining:** closed in wave 6 (measured grid of §2); the number comes from the engine (libfm), not from Windows' estimator, so the intermediate values (e.g. `Cerca de 50 segundos` becomes `60 segundos`) follow the measured grid.
+5. **“Comparar informações…” (Compare info…) icon:** the VM draws two circular arrows (blue/green); the app, two overlapping squares (blue/green).
+6. **Conflict footer:** the VM showed “Mais detalhes” (sc4–sc6, dark) and “Menos detalhes” (sc17–sc19, sc22, sc30) always dimmed; the app always shows “Menos detalhes” dimmed.
+7. **Comparison page:** closed in wave 6 (single list, “Ignorar N…” box, three-state headers, `Esc` returns). What remains: the VM has only the X button (no minimize/maximize); the app shows the shared chrome's dimmed window buttons. Boxes, page icon, thin scrollbar are drawn (no Windows resource copied).
+8. **“Pausando” (Pausing):** the VM shows the pause button disabled and the graph still with running colors/line until the confirmation; the app was not compared frame by frame at that instant.
+9. **Pause:** only exists for the copy of **one** regular file (libfm overlay limit: `FileTransferJob::supportsCooperativePause`); with many items the app does not show the button (Windows pauses any operation — NOT REPLICATED, engine untouched).
+10. **Errors:** `Arquivo em Uso` could not be provoked on Linux (libfm does not return `G_IO_ERROR_BUSY` when copying an open file) nor the write-denied error (the read-only folder disables Paste); only the states rendered by the test were seen.
 
-## 8. Correções da revisão independente (copydlg-review)
+## 8. Fixes from the independent review (copydlg-review)
 
-**Teclado no conflito (B-1, S-1).** Foco e realce são a MESMA coisa: a linha desenhada em azul é `window()->focusWidget()`; Tab/Shift+Tab, ↑/↓ (com volta) e o movimento real do mouse
-movem esse único foco; Enter e Espaço acionam exatamente a linha focada (nunca um “índice realçado” separado); Enter repetido (tecla segurada) é ignorado; Esc e o X fecham como **Cancelar**
-(nunca substituem). **Divergência declarada:** o Windows abre com `Substituir` focado (§4); o diálogo abre sozinho ≈ 1 s depois do Ctrl+V, então um Enter/Espaço já digitado sobrescreveria — o app abre com o foco em
-`Ignorar este arquivo` / `Ignorar estes arquivos` (escolha não destrutiva). Um ponteiro já parado sobre uma linha quando a página abre não move o foco (só movimento real). A contagem anunciada em
-“O destino tem N arquivos com os mesmos nomes” agora inclui os arquivos dentro de pastas que existem dos dois lados (é isso que “Substituir os arquivos” sobrescreve), com limite de 20 000 entradas lidas e orçamento de 150 ms (acima disso o N é um mínimo e a página diz “Há pelo menos N”: ver “Re-revisão” abaixo).
-Testes: `keyboardNeverReplacesWithoutAnExplicitChoice` (34 sequências de Tab/Shift+Tab/↑/↓ + Enter, vários e um), `spaceActsOnTheFocusedRowLikeEnter`, `pointerMovement…`, `aPointerResting…`, `aHeldEnter…`,
-`engineGetsSkipFromABareEnter…` (valor devolvido ao motor), `theAnnouncedCountIncludesTheFilesInsideCollidingFolders`.
+**Keyboard in the conflict (B-1, S-1).** Focus and highlight are the SAME thing: the row drawn in blue is `window()->focusWidget()`; Tab/Shift+Tab, ↑/↓ (wrapping) and real mouse movement
+move that single focus; Enter and Space trigger exactly the focused row (never a separate “highlighted index”); a repeated Enter (key held) is ignored; Esc and the X close as **Cancel**
+(never replace). **Declared divergence:** Windows opens with `Substituir` (Replace) focused (§4); the dialog opens by itself ≈ 1 s after Ctrl+V, so an Enter/Space already typed would overwrite — the app opens with focus on
+`Ignorar este arquivo` / `Ignorar estes arquivos` (a non-destructive choice). A pointer already resting on a row when the page opens does not move the focus (only real movement). The count announced in
+“O destino tem N arquivos com os mesmos nomes” (The destination has N files with the same names) now includes the files inside folders that exist on both sides (that is what “Substituir os arquivos” overwrites), with a limit of 20,000 entries read and a 150 ms budget (above that N is a minimum and the page says “Há pelo menos N” (There are at least N): see “Re-review” below).
+Tests: `keyboardNeverReplacesWithoutAnExplicitChoice` (34 sequences of Tab/Shift+Tab/↑/↓ + Enter, several and one), `spaceActsOnTheFocusedRowLikeEnter`, `pointerMovement…`, `aPointerResting…`, `aHeldEnter…`,
+`engineGetsSkipFromABareEnter…` (value returned to the engine), `theAnnouncedCountIncludesTheFilesInsideCollidingFolders`.
 
-**Erros (B-2).** `error()` segue a política do diálogo original: severidade abaixo de MODERATE (o que a soma de tamanhos / pasta ilegível reporta) = `CONTINUE` sem página; MODERATE/SEVERE = página com
-`Tentar novamente` (RETRY) / `Ignorar` (CONTINUE: pula o item e a cópia segue) / `Cancelar`, X e Esc (ABORT: o usuário desiste da operação inteira, rótulo explícito); CRITICAL = só `OK` (o motor já cancelou o job).
-`Ignorar` não foi medido no Windows. Mensagem do sistema passa por `safeName`. **Divergência conhecida:** `G_IO_ERROR_BUSY` continua com o texto “aberto em outro programa” (o GIO também usa EBUSY para ponto de montagem/executável em uso; o libfm não informa a causa).
-Testes: `errorsBelowModerateAreSwallowedWithoutAPage`, `moderateErrorOffersRetryIgnoreAndCancel…` (6 ações × 2 severidades), `criticalErrorOnlyAcknowledges`, `errorMessageFromTheSystemIsSanitised…`.
+**Errors (B-2).** `error()` follows the original dialog's policy: severity below MODERATE (what the size sum / unreadable folder reports) = `CONTINUE` with no page; MODERATE/SEVERE = page with
+`Tentar novamente` (Try again) (RETRY) / `Ignorar` (Skip) (CONTINUE: skips the item and the copy goes on) / `Cancelar`, X and Esc (ABORT: the user gives up on the whole operation, explicit label); CRITICAL = only `OK` (the engine already cancelled the job).
+`Ignorar` was not measured on Windows. The system message goes through `safeName`. **Known divergence:** `G_IO_ERROR_BUSY` keeps the text “aberto em outro programa” (open in another program) (GIO also uses EBUSY for a mount point/running executable; libfm does not report the cause).
+Tests: `errorsBelowModerateAreSwallowedWithoutAPage`, `moderateErrorOffersRetryIgnoreAndCancel…` (6 actions × 2 severities), `criticalErrorOnlyAcknowledges`, `errorMessageFromTheSystemIsSanitised…`.
 
-**Gráfico e tempo (L-3, L-4, L-7).** O filtro de amostras é 800 ms (o libfm chama `setDataTransferred` a cada 2 ticks de um QTimer de 500 ms, com jitter): `liveFeedJitterDoesNotDropSamples` (975–1025 ms). Depois da 1ª estimativa,
-`setRemainingTime(0)` mostra `Cerca de 5 segundos` (o Windows ficou nisso até o fim) em vez de voltar a “Calculando…”; `remaining()` faz a conta em 64 bits. **Divergência:** “Calculando…” dura só até a 1ª estimativa do libfm (no Windows
-durou até ≈ 24–26 %). A atualização a ~10 Hz do controller não reaplica a folha de estilo da barra nem reconstrói o gráfico sem amostra nova, e o valor de acessibilidade só é anunciado quando muda
+**Graph and time (L-3, L-4, L-7).** The sample filter is 800 ms (libfm calls `setDataTransferred` every 2 ticks of a 500 ms QTimer, with jitter): `liveFeedJitterDoesNotDropSamples` (975–1025 ms). After the 1st estimate,
+`setRemainingTime(0)` shows `Cerca de 5 segundos` (Windows stayed on that until the end) instead of going back to “Calculando…”; `remaining()` does the arithmetic in 64 bits. **Divergence:** “Calculando…” lasts only until libfm's 1st estimate (on Windows
+it lasted until ≈ 24–26 %). The controller's ~10 Hz update does not reapply the bar's stylesheet nor rebuild the graph without a new sample, and the accessibility value is only announced when it changes
 (`refreshingTenTimesASecondDoesNotFloodTheScreenReader`).
 
-**“Manter ambos” (L-5).** O nome numerado trabalha sobre os bytes do nome real do destino (nome não UTF-8 preservado), trata arquivo oculto (`.bashrc` → `.bashrc (2)`), pasta (`relatório.2026` → `relatório.2026 (2)`) e `.tar.xx`
-(`a.tar.gz` → `a (2).tar.gz`); a existência de cada candidato é verificada também em destino não nativo (`g_file_query_exists`) e um link quebrado ocupa o nome. **Não testado:** destino remoto real (sem GVfs no ambiente de teste).
+**“Keep both” (L-5).** The numbered name works on the bytes of the destination's real name (non-UTF-8 name preserved), handles a hidden file (`.bashrc` → `.bashrc (2)`), a folder (`relatório.2026` → `relatório.2026 (2)`) and `.tar.xx`
+(`a.tar.gz` → `a (2).tar.gz`); the existence of each candidate is also checked on a non-native destination (`g_file_query_exists`) and a broken link occupies the name. **Not tested:** a real remote destination (no GVfs in the test environment).
 
-**Janela mínima (S-3).** Se a janela de transferência está minimizada, é restaurada antes da página modal; se ela for destruída durante a página, o resultado é CANCEL e a página é liberada uma vez só. Cobertura na re-revisão: ver R-6/R-7 abaixo.
+**Minimized window (S-3).** If the transfer window is minimized, it is restored before the modal page; if it is destroyed during the page, the result is CANCEL and the page is released only once. Coverage in the re-review: see R-6/R-7 below.
 
-### Re-revisão (copydlg-rereview): R-1, R-2, R-3, R-5, R-6, R-7
+### Re-review (copydlg-rereview): R-1, R-2, R-3, R-5, R-6, R-7
 
-**Contagem de colisões (R-1, R-2).** A contagem de “N arquivos com os mesmos nomes” roda na thread da GUI com o job parado esperando a resposta, então o custo precisa ser limitado pelo que ela
-LÊ, não pelo que ela ENCONTRA. Cada entrada lida (`readdir`) é contada **antes** de qualquer `lstat`, existindo ou não no destino (uma origem com 500 000 arquivos contra um destino vazio lia tudo sem nunca
-atingir o limite e congelava a janela), e o laço de `readdir` para quando o limite é atingido. Dois limites valem juntos: 20 000 entradas lidas e 150 ms de relógio (`QElapsedTimer`); passou de qualquer um
-a contagem para e o resultado vem marcado como truncado (`CollisionCount::truncated`, N = limite inferior). Estourar o orçamento NÃO bloqueia a cópia: só muda o texto. Uma montagem de rede
-lenta continua podendo atrasar **uma** chamada de `lstat` (não há como interromper uma chamada de sistema), mas não acumula 20 000 delas além dos 150 ms.
-Texto da página de vários arquivos (pt-BR, concordância): exato — “O destino tem 1 arquivo com o mesmo nome” / “O destino tem N arquivos com os mesmos nomes”; truncado — “Há pelo menos 1 arquivo com o mesmo
-nome” / “Há pelo menos N arquivos com os mesmos nomes” (“O destino tem pelo menos 20.000 …” não cabe nos 410 px e seria elidido no meio perdendo o número; o resumo logo acima já nomeia o destino).
-Truncado com 0 ou 1 colisão conhecida: aparece a página do arquivo único, como em qualquer conflito isolado (nada diz “vários”). “Substituir os arquivos” continua valendo para todos os conflitos
-seguintes, inclusive os não contados (a página agora diz “pelo menos”, não um número exato).
-Testes: `aHugeSourceAgainstAnEmptyDestinationIsCutShortInsteadOfFreezingTheWindow` (30 000 entradas, destino vazio: retorno rápido, `truncated`, ≤ 20 000 lidas; orçamento de 1 ms corta com limite de entradas desligado;
-controle sem limites lê as 30 001 e é exato), `theAnnouncedCountIncludesTheFilesInsideCollidingFolders` (limite exato × limite − 1), `aTruncatedCountIsAnnouncedAsAtLeastNeverAsExact`,
-`collisionHeadlineAgreesInNumberAndStatesTheMinimum` (singular/plural, “pelo menos”, a frase mais longa cabe em uma linha), `aTruncatedCountBelowTwoStaysOnTheSingleFilePage`; `tst_textfit` audita a página “Há pelo menos 20.000”.
+**Collision count (R-1, R-2).** The “N files with the same names” count runs on the GUI thread with the job stopped waiting for the answer, so the cost must be bounded by what it
+READS, not by what it FINDS. Each entry read (`readdir`) is counted **before** any `lstat`, whether or not it exists at the destination (a source with 500,000 files against an empty destination read everything without ever
+reaching the limit and froze the window), and the `readdir` loop stops when the limit is reached. Two limits apply together: 20,000 entries read and 150 ms of clock (`QElapsedTimer`); once either is passed
+the count stops and the result is marked truncated (`CollisionCount::truncated`, N = lower bound). Exceeding the budget does NOT block the copy: it only changes the text. A slow network
+mount can still delay **one** `lstat` call (a system call cannot be interrupted), but it does not accumulate 20,000 of them beyond the 150 ms.
+Text of the multi-file page (pt-BR, agreement): exact — “O destino tem 1 arquivo com o mesmo nome” / “O destino tem N arquivos com os mesmos nomes”; truncated — “Há pelo menos 1 arquivo com o mesmo
+nome” / “Há pelo menos N arquivos com os mesmos nomes” (“O destino tem pelo menos 20.000 …” does not fit in the 410 px and would be elided in the middle, losing the number; the summary just above already names the destination).
+Truncated with 0 or 1 known collisions: the single-file page appears, as in any isolated conflict (nothing says “several”). “Substituir os arquivos” still applies to all the following conflicts,
+including the uncounted ones (the page now says “at least”, not an exact number).
+Tests: `aHugeSourceAgainstAnEmptyDestinationIsCutShortInsteadOfFreezingTheWindow` (30,000 entries, empty destination: fast return, `truncated`, ≤ 20,000 read; a 1 ms budget cuts with the entry limit off;
+the control without limits reads all 30,001 and is exact), `theAnnouncedCountIncludesTheFilesInsideCollidingFolders` (exact limit × limit − 1), `aTruncatedCountIsAnnouncedAsAtLeastNeverAsExact`,
+`collisionHeadlineAgreesInNumberAndStatesTheMinimum` (singular/plural, “pelo menos” (at least), the longest sentence fits on one line), `aTruncatedCountBelowTwoStaysOnTheSingleFilePage`; `tst_textfit` audits the “Há pelo menos 20.000” page.
 
-**“Tentar novamente” (R-3).** O libfm não informa, no `error()`, se o ponto que emitiu o erro trata RETRY: em vários pontos de `filetransferjob.cpp` (pasta de origem ilegível, arquivo especial/FIFO,
-diretório dentro dele mesmo, link simbólico) e de `deletejob.cpp`/`untrashjob.cpp` a resposta RETRY é ignorada e equivale a “Ignorar”. Decisão: (a) `G_IO_ERROR_NOT_SUPPORTED` é determinístico (e é o erro “Cannot copy a
-directory into itself!”, que não olha a resposta): a página oferece só `Ignorar` e `Cancelar` (`ErrorChoices::SkipCancel`, `Ignorar` no lugar de `Tentar novamente`, foco em `Ignorar`); (b) para os demais erros
-o botão continua, **com esta divergência declarada**: onde o ponto do motor não trata RETRY ele pula o item (sem perda de dados), e distinguir isso exigiria um sinal novo no overlay do libfm (fora deste escopo);
-(c) **“Ignorar todos” NÃO foi feito**: a linha de botões é medida (Cancelar 92 px em x = 330, Tentar novamente com borda em 318) e um quarto botão estoura os 395 px úteis com fontes maiores (contrato do
-`tst_textfit`); 5 000 arquivos sem permissão continuam sendo 5 000 páginas, com `Cancelar` como única saída em massa. Testes: `anErrorThatNoRetryCanFixOffersOnlyIgnoreAndCancel`, `skipCancelErrorPageHasNoRetryButtonAndKeepsTheLayout`
-(+ o controle de `PERMISSION_DENIED` com `Tentar novamente`), `tst_textfit` (“Erro(ignorar/cancelar)”).
+**“Tentar novamente” (Try again) (R-3).** libfm does not report, in `error()`, whether the point that emitted the error handles RETRY: at several points of `filetransferjob.cpp` (unreadable source folder, special file/FIFO,
+directory inside itself, symbolic link) and of `deletejob.cpp`/`untrashjob.cpp` the RETRY answer is ignored and equals “Ignorar”. Decision: (a) `G_IO_ERROR_NOT_SUPPORTED` is deterministic (and is the error “Cannot copy a
+directory into itself!”, which does not look at the answer): the page offers only `Ignorar` and `Cancelar` (`ErrorChoices::SkipCancel`, `Ignorar` in place of `Tentar novamente`, focus on `Ignorar`); (b) for the other errors
+the button stays, **with this declared divergence**: where the engine point does not handle RETRY it skips the item (no data loss), and distinguishing this would require a new signal in the libfm overlay (outside this scope);
+(c) **“Ignorar todos” (Skip all) was NOT done**: the button row is measured (Cancelar 92 px at x = 330, Tentar novamente with the border at 318) and a fourth button overflows the 395 usable px with larger fonts (contract of
+`tst_textfit`); 5,000 files without permission remain 5,000 pages, with `Cancelar` as the only mass exit. Tests: `anErrorThatNoRetryCanFixOffersOnlyIgnoreAndCancel`, `skipCancelErrorPageHasNoRetryButtonAndKeepsTheLayout`
+(+ the `PERMISSION_DENIED` control with `Tentar novamente`), `tst_textfit` (“Erro(ignorar/cancelar)”).
 
-**Duplo clique (R-5).** Toda página de conflito/erro ignora cliques, Enter e Espaço que RESPONDERIAM durante 400 ms depois de aparecer (`ExplorerConflictDialog::kDefaultInputShieldMs`, contado a partir do `showEvent`): o
-segundo clique de um duplo clique em `Substituir` fecha a página A e cairia na linha 0 da página B que abre no mesmo lugar. Esc, o X e a navegação (setas/Tab/mouse) não são retidos (desistir nunca é bloqueado).
-A lista única (“Conflito de Arquivo” / “N Conflitos de arquivo no Total”) **também** tem o escudo desde a onda 7 (§9; na onda 6 ela não tinha: nada respondia sem marcar uma caixa, mas com “nada marcado = ignorar” um `Continuar` clicado por engano já responderia). Efeito colateral: uma resposta dada em menos de 400 ms depois de a página abrir é
-descartada (precisa ser repetida) — é o objetivo. Testes: `aDoubleClickOnSubstituirCannotAnswerTheNextPage` (Replace explícito na página A, depois `mouseClick` + `mouseDClick` + Enter + Espaço na B:
-nada responde; depois do escudo o mesmo clique responde), `theInputShieldCoversEveryAnsweringButtonButNeverEscapeOrClose`. Os demais testes zeram o escudo (`setInputShieldMsForTesting(0)`) porque respondem no instante em que a página abre.
+**Double click (R-5).** Every conflict/error page ignores clicks, Enter and Space that WOULD ANSWER during 400 ms after appearing (`ExplorerConflictDialog::kDefaultInputShieldMs`, counted from the `showEvent`): the
+second click of a double click on `Substituir` closes page A and would land on row 0 of page B, which opens in the same place. Esc, the X and navigation (arrows/Tab/mouse) are not held back (giving up is never blocked).
+The single list (“Conflito de Arquivo” / “N Conflitos de arquivo no Total”) **also** has the shield since wave 7 (§9; in wave 6 it did not: nothing answered without checking a box, but with “nothing checked = skip” a `Continuar` clicked by mistake would already answer). Side effect: an answer given less than 400 ms after the page opens is
+discarded (it has to be repeated) — that is the goal. Tests: `aDoubleClickOnSubstituirCannotAnswerTheNextPage` (explicit Replace on page A, then `mouseClick` + `mouseDClick` + Enter + Space on B:
+nothing answers; after the shield the same click answers), `theInputShieldCoversEveryAnsweringButtonButNeverEscapeOrClose`. The other tests zero the shield (`setInputShieldMsForTesting(0)`) because they answer the instant the page opens.
 
-**Comparação e janela destruída (R-6, R-7).** `compare()` alocava o `QDialog` na pilha como filho da página: se a janela de transferência (pai) fosse destruída dentro do `exec()` aninhado, o destrutor do pai
-dava `delete` no objeto da pilha (corrupção: `double free or corruption` observado no teste antes da correção) e o código lia caixas já apagadas. Agora o diálogo é alocado no heap, observado por `QPointer` (junto
-com a página e as duas caixas) e apagado uma única vez; se o dono sumiu durante o laço o resultado é CANCEL e nada do dono é tocado. **Onda 7:** a comparação agora é a lista única (`ExplorerConflictDialog::decideEach`); ela é alocada no heap, observada por `QPointer` e apagada uma única vez, a janela de transferência minimizada é restaurada antes dela e, se o dono morrer dentro do laço, o resultado é CANCEL (a mesma garantia, agora sobre a classe nova). Testes: `theProgressWindowDestroyedWhileAPageIsOpenCancelsWithoutAPageDeletedTwice`
-(página de um arquivo, de vários, de erro e a lista única: CANCEL/ABORT e nenhum crash) e `aMinimisedProgressWindowIsRestoredBeforeAConflictOrErrorPage` (janela minimizada com conflito/erro/lista aparece restaurada; com a
-chamada `showNormal` removida o teste falha). Limitação: o teste de “sem dupla exclusão” é por ausência de abort/corrupção do alocador (sem ASan no ambiente).
+**Comparison and destroyed window (R-6, R-7).** `compare()` allocated the `QDialog` on the stack as a child of the page: if the transfer window (parent) was destroyed inside the nested `exec()`, the parent's destructor
+did a `delete` on the stack object (corruption: `double free or corruption` observed in the test before the fix) and the code read boxes already deleted. Now the dialog is allocated on the heap, observed by `QPointer` (together
+with the page and the two boxes) and deleted exactly once; if the owner vanished during the loop the result is CANCEL and nothing of the owner is touched. **Wave 7:** the comparison is now the single list (`ExplorerConflictDialog::decideEach`); it is allocated on the heap, observed by `QPointer` and deleted exactly once, the minimized transfer window is restored before it and, if the owner dies inside the loop, the result is CANCEL (the same guarantee, now on the new class). Tests: `theProgressWindowDestroyedWhileAPageIsOpenCancelsWithoutAPageDeletedTwice`
+(one-file page, several-file page, error page and the single list: CANCEL/ABORT and no crash) and `aMinimisedProgressWindowIsRestoredBeforeAConflictOrErrorPage` (a minimized window with conflict/error/list appears restored; with the
+`showNormal` call removed the test fails). Limitation: the “no double delete” test is by absence of an abort/allocator corruption (no ASan in the environment).
 
 
-**Lacunas que continuam abertas / corrigidas no texto:** (a) “Mover na mesma unidade sem diálogo” é inferência do código (`TotalSizeJob` roda antes de mover): **NÃO VERIFICADO** em árvores grandes;
-(b) excluir/lixeira passam a usar esta janela (a fábrica serve a todas as operações do libfm); o conteúdo de “Mais detalhes” nelas **não foi verificado** quando esta seção foi escrita — medido na onda 6 (§2 e §9), onde restam as lacunas ali declaradas; (c) “Itens restantes” em cópia por tamanho fica no número de itens de topo (o libfm só chama
-`setDataTransferred`): divergência declarada; (d) com a parada de bytes nenhuma amostra é gravada e o gráfico mantém a última velocidade; o buffer do gráfico tem capacidade 1024 e o diálogo funde em 512; ao fundir, o eixo pode encolher (não medido);
-(e) pasta com pasta usa o texto de arquivo (“arquivo chamado”) embora o libfm mescle (FO-05 não feito).
+**Gaps that remain open / corrected in the text:** (a) “Move within the same drive without a dialog” is an inference from the code (`TotalSizeJob` runs before moving): **NOT VERIFIED** on large trees;
+(b) delete/trash now use this window (the factory serves all libfm operations); the content of “More details” in them **was not verified** when this section was written — measured in wave 6 (§2 and §9), where the gaps declared there remain; (c) “Items remaining” in a copy by size stays at the number of top-level items (libfm only calls
+`setDataTransferred`): declared divergence; (d) with the byte stall no sample is recorded and the graph keeps the last speed; the graph buffer has capacity 1024 and the dialog merges at 512; when merging, the axis may shrink (not measured);
+(e) folder onto folder uses the file text (“arquivo chamado” (file named)) although libfm merges (FO-05 not done).
 
-**Captura por teclado (Xephyr privado, só XTEST; escuro e claro, inspecionada a olho).** Pasta `a/conf.txt` (“NOVO”) colada sobre `b/conf.txt` (“ANTIGO”); a página abre com a linha `Ignorar este arquivo` realçada
-(o anel de foco e o realce são a mesma moldura branca + preenchimento azul). Sequências e conteúdo de `b/conf.txt` depois: Enter sozinho → ANTIGO; Tab, Shift+Tab, Enter → ANTIGO (cada Tab/Shift+Tab move o realce junto:
-Ignorar → Comparar → Ignorar); Tab ×3 + Esc → ANTIGO (o foco percorre Comparar → Substituir → Ignorar, só as três linhas); Tab ×3 + Enter (cai em Ignorar) → ANTIGO; ↑ (realce em `Substituir`) + Enter → NOVO
-(escolha explícita, controle positivo). Script e saídas: `.state/w5f-cap/` (`w5f-steps.py`, `out-dark/`, `out-light/`, `run-*.log`). Overlay do libfm de `p6-integration`: `diff -r` do fonte reconstruído (pin 4294f29 + 3 patches) = idêntico,
-`fm-qt6_export.h` igual, nenhum fonte mais novo que `libfm-qt6.so.17.0.0`.
+**Keyboard capture (private Xephyr, XTEST only; dark and light, inspected by eye).** Folder `a/conf.txt` (“NOVO”) pasted over `b/conf.txt` (“ANTIGO”); the page opens with the `Ignorar este arquivo` row highlighted
+(the focus ring and the highlight are the same white frame + blue fill). Sequences and content of `b/conf.txt` afterwards: Enter alone → ANTIGO; Tab, Shift+Tab, Enter → ANTIGO (each Tab/Shift+Tab moves the highlight along:
+Ignorar → Comparar → Ignorar); Tab ×3 + Esc → ANTIGO (the focus runs through Comparar → Substituir → Ignorar, only the three rows); Tab ×3 + Enter (lands on Ignorar) → ANTIGO; ↑ (highlight on `Substituir`) + Enter → NOVO
+(explicit choice, positive control). Script and outputs: `.state/w5f-cap/` (`w5f-steps.py`, `out-dark/`, `out-light/`, `run-*.log`). libfm overlay of `p6-integration`: `diff -r` of the rebuilt source (pin 4294f29 + 3 patches) = identical,
+`fm-qt6_export.h` equal, no source newer than `libfm-qt6.so.17.0.0`.
 
-## 9. Onda 6 — lista de conflito, excluir/Lixeira, tempo restante, persistência (comparação VM × app)
+## 9. Wave 6 — conflict list, delete/Recycle Bin, remaining time, persistence (VM × app comparison)
 
-Folhas lado a lado em `.state/p8/w6c-ref/review/cmp-*.png` (VM à esquerda, app à direita), capturas do app real (Xephyr privado, escuro e claro) em `app-captures/`, estados renderizados pelo teste em `app-render/`,
-quadros e logs da VM em `shots/` e `logs/` (`incident.txt`, `vm_initial_state.txt`, `vm_final_state.txt`, `throttle_*.txt`).
-Inspecionado a olho: a página de lista bate com a VM em janela 528 × 525, só ✕ e título sem ícone, cabeçalho, caixas de 13 px com três estados, linhas de 104 px, negrito, rodapé, botões e barra de rolagem fina;
-diferem a fonte (app mais estreita: a frase do subtítulo quebra em outro ponto), o tingimento da barra de título e a forma exata do traço de rolagem.
-Execução real do app (12 arquivos com 5 idênticos, “Deixe-me decidir”, `Ignorar 5…` marcado, 03 só origem, 04 só destino, 05 as duas, Continuar): 03 substituído, 04 mantido, 05 mantido + `arq-05 (2).dat` com o conteúdo da origem,
-os demais intactos — o mesmo resultado em disco que a VM. Esc na lista volta à página de três opções (visto na captura 7).
-Excluir/Lixeira: mesma estrutura da VM (`Reciclando 20.000 itens de bin1`, gráfico em itens/s, `Tempo restante` na grade). Diferenças conhecidas: o Windows mostra o botão de pausa também aqui (o motor só pausa a cópia de um arquivo — NÃO REPLICADO),
-a Lixeira do libfm não informa bytes (o app mostra só a contagem em `Itens restantes`, o Windows `13.335 (52,0 MB)`), e a fase `Descoberto N itens (S)...` não existe no motor.
-**Incidente de medição (registrado):** para medir minutos/horas o disco do guest foi limitado com `virsh blkdeviotune windows11 sda --total-bytes-sec` (6 MiB/s → 0,5 MiB/s → 100 KiB/s → 30 KiB/s, só `--live`, valor inicial 0 restaurado). Depois de ≈ 25 min nesse regime o guest sofreu BSOD `UNEXPECTED_STORE_EXCEPTION (0x154)` e travou; foi reiniciado com `virsh reset` e voltou sem perda (fixtures removidos, Lixeira esvaziada — estava vazia, tema escuro e `EnthusiastMode = 0` como no início). Não repetir limites abaixo de alguns MiB/s por tanto tempo.
+Side-by-side sheets in `.state/p8/w6c-ref/review/cmp-*.png` (VM on the left, app on the right), real-app captures (private Xephyr, dark and light) in `app-captures/`, states rendered by the test in `app-render/`,
+VM frames and logs in `shots/` and `logs/` (`incident.txt`, `vm_initial_state.txt`, `vm_final_state.txt`, `throttle_*.txt`).
+Inspected by eye: the list page matches the VM in a 528 × 525 window, only ✕ and title without an icon, header, 13 px boxes with three states, 104 px rows, bold, footer, buttons and thin scrollbar;
+they differ in font (the app's is narrower: the subtitle sentence wraps at a different point), the title bar tint and the exact shape of the scroll stroke.
+Real run of the app (12 files with 5 identical, “Deixe-me decidir”, `Ignorar 5…` checked, 03 source only, 04 destination only, 05 both, Continuar): 03 replaced, 04 kept, 05 kept + `arq-05 (2).dat` with the source's content,
+the rest intact — the same result on disk as the VM. Esc in the list returns to the three-option page (seen in capture 7).
+Delete/Recycle Bin: same structure as the VM (`Reciclando 20.000 itens de bin1`, items/s graph, `Tempo restante` on the grid). Known differences: Windows shows the pause button here too (the engine only pauses the copy of one file — NOT REPLICATED),
+libfm's Trash does not report bytes (the app shows only the count in `Itens restantes`, Windows `13.335 (52,0 MB)`), and the `Descoberto N itens (S)...` phase does not exist in the engine.
+**Measurement incident (recorded):** to measure minutes/hours the guest disk was throttled with `virsh blkdeviotune windows11 sda --total-bytes-sec` (6 MiB/s → 0.5 MiB/s → 100 KiB/s → 30 KiB/s, `--live` only, initial value 0 restored). After ≈ 25 min in that regime the guest suffered a BSOD `UNEXPECTED_STORE_EXCEPTION (0x154)` and hung; it was restarted with `virsh reset` and came back without loss (fixtures removed, Recycle Bin emptied — it was empty, dark theme and `EnthusiastMode = 0` as at the start). Do not repeat limits below a few MiB/s for that long.
 
-### Onda 7: reintegração das duas ondas (lista única × correções de segurança)
+### Wave 7: reintegration of the two waves (single list × safety fixes)
 
-A onda 6 (lista única, Excluir/Lixeira, tempo restante) foi desenvolvida antes das correções da §8 e a onda 7 as reuniu **sem perder nenhuma das duas**:
-as páginas de três opções, de erro e o motor ficam como na §8 (foco inicial em `Ignorar`, foco = realce, Enter repetido ignorado, escudo de 400 ms, `error()` por severidade,
-limiar de 800 ms, `Cerca de 5 segundos`, 64 bits, `numberedName`, contagem recursiva com limite, janela minimizada/destruída); a lista, o formatador de tempo e os textos de Excluir/Lixeira vêm da onda 6.
-Testes da onda 6 que esperavam o comportamento antigo foram **atualizados com justificativa** (não relaxados): `remainingTimeWording` (linhas de 59/60 s → `60 segundos`, 75–119 s, 360/365 s: a grade medida na VM
-substitui a extrapolação “minutos arredondados”), `estimateOfZeroAfterTheFirstOneMeansAlmostDone` (40 s → `45 segundos`, que é o degrau medido; o valor perto de 2³² passou de `29` para `30 minutos` porque as horas arredondam para cima em passos de 5 min, ainda em 64 bits) e três
-linhas novas em `remainingTimeWording` perto de 2³² (a conta de 32 bits daria segundos).
+Wave 6 (single list, Delete/Recycle Bin, remaining time) was developed before the §8 fixes and wave 7 merged them **without losing either**:
+the three-option pages, the error page and the engine stay as in §8 (initial focus on `Ignorar`, focus = highlight, repeated Enter ignored, 400 ms shield, `error()` by severity,
+800 ms threshold, `Cerca de 5 segundos`, 64 bits, `numberedName`, recursive count with a limit, minimized/destroyed window); the list, the time formatter and the Delete/Recycle Bin texts come from wave 6.
+Wave 6 tests that expected the old behavior were **updated with justification** (not relaxed): `remainingTimeWording` (rows of 59/60 s → `60 segundos`, 75–119 s, 360/365 s: the grid measured on the VM
+replaces the “rounded minutes” extrapolation), `estimateOfZeroAfterTheFirstOneMeansAlmostDone` (40 s → `45 segundos`, which is the measured step; the value near 2³² went from `29` to `30 minutos` because hours round up in 5 min steps, still in 64 bits) and three
+new rows in `remainingTimeWording` near 2³² (32-bit arithmetic would give seconds).
 
-**Lista única: segurança (mesma regra das páginas de conflito).** É uma tela de decisão sobre sobrescrita; o que o Windows faz com o teclado nela **NÃO FOI MEDIDO**, então o app segue a regra segura:
+**Single list: safety (same rule as the conflict pages).** It is a decision screen about overwriting; what Windows does with the keyboard in it **was NOT MEASURED**, so the app follows the safe rule:
 
-* **Foco inicial não destrutivo:** abre com o foco em `Cancelar`, nada marcado (o Windows medido não tem foco inicial conhecido). Um Enter/Espaço já digitado quando a página surge só cancela a operação; nunca marca uma caixa e nunca aperta `Continuar`.
-* **Nada marcado = ignorar** (medido: 7 e 11 sem caixa foram mantidos). `Continuar` fica **habilitado** com nada marcado, porque no Windows ele está sempre habilitado (§4) — desabilitá-lo seria uma divergência sem medida; sem marcas ele equivale a “ignorar todos” e nunca sobrescreve. Só a caixa da origem sozinha substitui; as duas = manter ambos; só a do destino ou nenhuma = ignorar.
-* **Escudo de 400 ms** por página nova (`ExplorerConflictDialog::kDefaultInputShieldMs`, o mesmo contador e o mesmo `setInputShieldMsForTesting`): cliques (inclusive duplo clique), Enter e Espaço que cairiam na lista logo depois de a página anterior fechar são descartados; Esc, ✕ e a navegação (Tab, setas) nunca são retidos.
-* **Tab/Shift+Tab/Espaço/Enter agem só no controle focado.** Ordem: cabeçalho da origem, cabeçalho do destino, lista, `Ignorar N…` (desabilitada sem pares idênticos: pulada), `Continuar`, `Cancelar`. Espaço marca/desmarca exatamente o controle focado. **Enter aperta só o BOTÃO focado** (não há botão padrão): numa caixa ou na lista não faz nada, e nunca chega a `Continuar` sem foco nele; Enter segurado não repete. Esc volta à página de três opções.
-* **Foco = o que está desenhado = o que o Espaço marca, também dentro da lista:** o anel pontilhado marca a célula que o Espaço alteraria. Se o foco chegou pelo mouse, se a linha foi escondida por `Ignorar N…` ou se a célula saiu da área visível (roda do mouse), a primeira tecla só **traz o anel de volta** (e a célula para a vista); ela não marca uma célula que o usuário não vê. Tab para a lista põe o anel na primeira célula.
-* **Janela destruída/minimizada:** a lista segue as mesmas garantias (heap + `QPointer`, restauração da janela minimizada); contagem do título = número de linhas da lista.
-* **Lacuna:** a lista traz os arquivos do primeiro nível; os que estão dentro de pastas que se fundem continuam chegando um a um (uma lista de uma linha por arquivo, como a página de um arquivo da §8), e o título “N Conflitos…” conta só as linhas da lista (o N da página de três opções, que inclui as pastas, pode ser maior). Esc numa lista de uma linha depois de o usuário já ter decidido na lista grande cancela a operação (não volta a página nenhuma).
+* **Non-destructive initial focus:** opens with focus on `Cancelar`, nothing checked (the measured Windows has no known initial focus). An Enter/Space already typed when the page appears only cancels the operation; it never checks a box and never presses `Continuar`.
+* **Nothing checked = skip** (measured: 7 and 11 with no box were kept). `Continuar` stays **enabled** with nothing checked, because on Windows it is always enabled (§4) — disabling it would be a divergence without a measurement; with no checks it equals “skip all” and never overwrites. Only the source box alone replaces; both = keep both; only the destination's or neither = skip.
+* **400 ms shield** per new page (`ExplorerConflictDialog::kDefaultInputShieldMs`, the same counter and the same `setInputShieldMsForTesting`): clicks (including double click), Enter and Space that would land on the list right after the previous page closes are discarded; Esc, ✕ and navigation (Tab, arrows) are never held back.
+* **Tab/Shift+Tab/Space/Enter act only on the focused control.** Order: source header, destination header, list, `Ignorar N…` (disabled without identical pairs: skipped), `Continuar`, `Cancelar`. Space checks/unchecks exactly the focused control. **Enter presses only the focused BUTTON** (there is no default button): on a box or on the list it does nothing, and it never reaches `Continuar` without focus on it; a held Enter does not repeat. Esc returns to the three-option page.
+* **Focus = what is drawn = what Space checks, also inside the list:** the dotted ring marks the cell Space would change. If the focus arrived by mouse, if the row was hidden by `Ignorar N…` or if the cell left the visible area (mouse wheel), the first key only **brings the ring back** (and the cell into view); it does not check a cell the user cannot see. Tab into the list puts the ring on the first cell.
+* **Destroyed/minimized window:** the list follows the same guarantees (heap + `QPointer`, restoring the minimized window); title count = number of rows in the list.
+* **Gap:** the list carries the first-level files; those inside folders that merge keep arriving one by one (a one-row-per-file list, like the one-file page of §8), and the title “N Conflitos…” counts only the list's rows (the N of the three-option page, which includes the folders, may be larger). Esc in a one-row list after the user has already decided in the big list cancels the operation (it does not return to any page).
 
-Testes (`tests/transferdlg`): `listPageOpensOnTheNonDestructiveButtonWithNothingMarked`, `keyboardNeverReplacesOnTheListWithoutAnExplicitChoice` (25 sequências de Tab/Shift+Tab/↑/↓/←/→/Enter, lista de 12 e de 1 linha: nenhuma caixa marcada e todas as decisões = ignorar),
-`spaceAndEnterActOnlyOnTheFocusedControl` (inclui o controle positivo: marcar a origem com Espaço + `Continuar` com Enter = substituir só aquele arquivo), `spaceOnTheListActsOnlyOnACellWhoseRingIsDrawn`, `aClickOrKeyAimedAtThePreviousPageCannotMarkOrPressAnythingOnTheList` (escudo; Esc/✕/Tab livres; depois dos 400 ms o mesmo clique age),
-e pelo motor real com a lista real: `engineNeverOverwritesFromTheRealListWithoutExplicitMarks` (6 sequências: Enter, Espaço, Tab×4+Enter = `Continuar` sem marcas, Shift+Tab…, Esc: nenhum arquivo do destino muda) e `engineReplacesFromTheRealListOnlyAfterAnExplicitMarkAndContinuar`.
-`aMinimisedProgressWindowIsRestoredBeforeAConflictOrErrorPage` e `theProgressWindowDestroyedWhileAPageIsOpenCancelsWithoutAPageDeletedTwice` cobrem a lista.
+Tests (`tests/transferdlg`): `listPageOpensOnTheNonDestructiveButtonWithNothingMarked`, `keyboardNeverReplacesOnTheListWithoutAnExplicitChoice` (25 sequences of Tab/Shift+Tab/↑/↓/←/→/Enter, list of 12 and of 1 row: no box checked and all decisions = skip),
+`spaceAndEnterActOnlyOnTheFocusedControl` (includes the positive control: checking the source with Space + `Continuar` with Enter = replace only that file), `spaceOnTheListActsOnlyOnACellWhoseRingIsDrawn`, `aClickOrKeyAimedAtThePreviousPageCannotMarkOrPressAnythingOnTheList` (shield; Esc/✕/Tab free; after the 400 ms the same click acts),
+and through the real engine with the real list: `engineNeverOverwritesFromTheRealListWithoutExplicitMarks` (6 sequences: Enter, Space, Tab×4+Enter = `Continuar` without marks, Shift+Tab…, Esc: no destination file changes) and `engineReplacesFromTheRealListOnlyAfterAnExplicitMarkAndContinuar`.
+`aMinimisedProgressWindowIsRestoredBeforeAConflictOrErrorPage` and `theProgressWindowDestroyedWhileAPageIsOpenCancelsWithoutAPageDeletedTwice` cover the list.
 
-**Captura por teclado da lista (Xephyr privado, só XTEST; escuro e claro, inspecionada a olho).** 3 arquivos (`a.txt`/`b.txt`/`c.txt`, “NOVO” colados sobre “ANTIGO”), “Deixe-me decidir”. Conteúdo do destino depois: Enter sozinho na lista recém-aberta (foco em `Cancelar`) → ANTIGO×3 (operação cancelada);
-Tab×4 (cabeçalho da origem, do destino, lista, `Continuar`) + Enter → ANTIGO×3 (nada marcado: ignora tudo, a cópia termina); Tab×5 + Enter (`Cancelar`) → ANTIGO×3; Shift+Tab×2 + Enter (cai na lista, Enter não marca) + Esc → ANTIGO×3;
-Tab, **Espaço** (marca a coluna da origem), Tab×3, Enter (`Continuar`) → NOVO×3 (escolha explícita, controle positivo). O anel de foco aparece no controle focado (cabeçalho, célula da lista, `Cancelar`/`Continuar`) nos dois temas. Também repetida a sequência com mouse da onda 6 (12 arquivos, `Ignorar 5…`, 03 só origem, 04 só destino, 05 as duas, `Continuar`):
-03 substituído, 04 e 05 mantidos, `arq-05 (2).dat` com a origem, demais intactos, nos dois temas. Script e saídas: `.state/w7c-cap/` (`steps-key.py`, `steps-list.py`, `out-key-{dark,light}/`, `out-list-{dark,light}/`, `run-*.log`). Overlay do libfm de `p6-integration`: `diff -r` do fonte reconstruído (pin 4294f29 + 3 patches) = idêntico, cabeçalhos instalados = fonte, nenhum fonte mais novo que `libfm-qt6.so.17.0.0`.
+**Keyboard capture of the list (private Xephyr, XTEST only; dark and light, inspected by eye).** 3 files (`a.txt`/`b.txt`/`c.txt`, “NOVO” pasted over “ANTIGO”), “Deixe-me decidir”. Destination content afterwards: Enter alone on the freshly opened list (focus on `Cancelar`) → ANTIGO×3 (operation cancelled);
+Tab×4 (source header, destination header, list, `Continuar`) + Enter → ANTIGO×3 (nothing checked: skips everything, the copy ends); Tab×5 + Enter (`Cancelar`) → ANTIGO×3; Shift+Tab×2 + Enter (lands on the list, Enter does not check) + Esc → ANTIGO×3;
+Tab, **Space** (checks the source column), Tab×3, Enter (`Continuar`) → NOVO×3 (explicit choice, positive control). The focus ring appears on the focused control (header, list cell, `Cancelar`/`Continuar`) in both themes. The wave 6 mouse sequence was also repeated (12 files, `Ignorar 5…`, 03 source only, 04 destination only, 05 both, `Continuar`):
+03 replaced, 04 and 05 kept, `arq-05 (2).dat` with the source, the rest intact, in both themes. Script and outputs: `.state/w7c-cap/` (`steps-key.py`, `steps-list.py`, `out-key-{dark,light}/`, `out-list-{dark,light}/`, `run-*.log`). libfm overlay of `p6-integration`: `diff -r` of the rebuilt source (pin 4294f29 + 3 patches) = identical, installed headers = source, no source newer than `libfm-qt6.so.17.0.0`.
 
-### Resquícios conhecidos da revisão final da onda 7 (F-07, F-08) — documentados, **não** corrigidos
+### Known leftovers from wave 7's final review (F-07, F-08) — documented, **not** fixed
 
-A guarda «a segunda Substituir no mesmo destino vira Ignorar» (`replacedDestinations_`) e a chave da decisão (origem, destino) comparam **caminhos limpos em bytes**. Duas consequências, ambas só com uma escolha explícita **Substituir** do usuário (nenhum «Ignorar» é violado, nenhum dado some sem ter sido marcado):
+The guard “the second Replace on the same destination becomes Skip” (`replacedDestinations_`) and the decision key (source, destination) compare **clean paths in bytes**. Two consequences, both only with an explicit user **Replace** choice (no “Skip” is violated, no data disappears without having been checked):
 
-* **F-07 — destino sem distinção de caixa (vfat/exFAT/NTFS montados).** `/a/x.txt` e `/b/X.txt` contra `dst/x.txt` têm destinos diferentes em bytes mas são o MESMO arquivo no disco: marcando Substituir nas duas linhas de um **Mover**, a segunda sobrescreve o que a primeira acabou de gravar (a origem da primeira já saiu). Uma Substituir decidida numa página de uma só linha ou por «Substituir os arquivos» (`conflictDefault_`) também não passa pela guarda. Correção possível e não trivial: registrar o par `(st_dev, st_ino)` do destino depois de cada OVERWRITE planejado (um `stat` por colisão, sobre o sistema de arquivos que pode estar lento) — fica para quando houver pedido.
-* **F-08 — a mesma origem duas vezes, ou duas origens que são o mesmo arquivo.** Uma lista de URIs montada à mão com o mesmo caminho 2× (ou `/a/x.txt` e `/l/x.txt` com `l` → `a`) produz duas linhas com a MESMA chave; `QHash::insert` deixa a ÚLTIMA decisão valer (linha 1 = Ignorar, linha 2 = Substituir ⇒ o primeiro pedido do motor recebe Substituir). A identidade é o caminho, não o inode. A interface normal nunca gera isso. O segundo pedido (entrada já movida) cai na lista de uma linha e nunca sobrescreve sem perguntar.
+* **F-07 — case-insensitive destination (mounted vfat/exFAT/NTFS).** `/a/x.txt` and `/b/X.txt` against `dst/x.txt` have different destinations in bytes but are the SAME file on disk: checking Replace on both rows of a **Move**, the second overwrites what the first just wrote (the first's source already left). A Replace decided on a one-row page or by “Substituir os arquivos” (`conflictDefault_`) also does not pass through the guard. Possible non-trivial fix: record the destination's `(st_dev, st_ino)` pair after each planned OVERWRITE (one `stat` per collision, on a filesystem that may be slow) — left for when there is a request.
+* **F-08 — the same source twice, or two sources that are the same file.** A hand-built URI list with the same path 2× (or `/a/x.txt` and `/l/x.txt` with `l` → `a`) produces two rows with the SAME key; `QHash::insert` lets the LAST decision win (row 1 = Skip, row 2 = Replace ⇒ the engine's first request receives Replace). The identity is the path, not the inode. The normal interface never generates this. The second request (entry already moved) falls on the one-row list and never overwrites without asking.
 
-Nenhum dos dois foi alterado (`explorertransferdialog*` está fora do escopo desta correção).
+Neither was changed (`explorertransferdialog*` is outside the scope of this fix).
 
-## 10. w17: «Excluindo…» abre depois de ~1,2 s; Pausar não existe na exclusão
+## 10. w17: “Excluindo…” opens after ~1.2 s; Pause does not exist in deletion
 
-As janelas de excluir / reciclar (modo «itens») esperam 200 ms depois do `show()` do libfm (1,0 s): 1,2 s no total, dentro de 1,11–1,40 s medidos (`w11-ref/5-excluindo`); página de erro / conflito e `showNow()` mostram na hora; copiar / mover não mudam. «Itens restantes: N (tamanho)» também na exclusão (o `DeleteJob` conhece os bytes). **Pausar** não é oferecido na exclusão: o `DeleteJob` do libfm não tem ponto de pausa (patch 0002 só cobre a cópia de um arquivo nativo) e o overlay não muda; Cancelar funciona entre itens. Detalhes, testes e lacunas: `message-boxes.md` §11.9.
+The delete / recycle windows (“items” mode) wait 200 ms after libfm's `show()` (1.0 s): 1.2 s in total, within the 1.11–1.40 s measured (`w11-ref/5-excluindo`); error / conflict page and `showNow()` show immediately; copy / move do not change. “Itens restantes: N (size)” also in deletion (`DeleteJob` knows the bytes). **Pause** is not offered in deletion: libfm's `DeleteJob` has no pause point (patch 0002 only covers the copy of one native file) and the overlay does not change; Cancel works between items. Details, tests and gaps: `message-boxes.md` §11.9.

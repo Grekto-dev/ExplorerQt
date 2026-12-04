@@ -1,57 +1,57 @@
-# Gate de contraste do tema Clean
+# Clean theme contrast gate
 
-O mínimo de produto é **3:1**, não uma medição do Explorer do Windows. Os SVGs, fragmentos, mapeamento e proveniência medidos continuam intactos. As diferenças abaixo são da **geração dos recursos Clean**; não mudam os ícones Fluent, o motor Qt, os QActions nem o código de Opções.
+The product minimum is **3:1**, not a measurement of Windows Explorer. The measured SVGs, fragments, mapping and provenance remain intact. The differences below are in the **generation of the Clean resources**; they do not change the Fluent icons, the Qt engine, the QActions or the Options code.
 
-## O que o teste mede
+## What the test measures
 
-- O Qt rasteriza em pixels físicos, a 1×, no estado normal/habilitado. O teste compõe RGBA sobre os fundos efetivamente usados: página, item sob hover e seleções ativa/inativa; painel lateral, hover e seleções com/sem foco; barra de endereço, barra de comandos e menu com suas variantes. Também mantém a envoltória documentada em [Ícones](icons.md). O registro de navegação cobre `chevron-right/down` e audita `pin`, `pin-nav` e expansores para uso futuro: o pino da lateral atual continua desenhado pelo delegate, e não passou a usar `pin-nav`.
-- Para uma forma contar, os pixels que atingem 3:1 precisam cobrir pelo menos metade do maior eixo do glifo; em arte colorida, pixels isolados não contam e são necessários pelo menos quatro pixels conectados em partes de dois ou mais. O papel de `text-document` precisa de **um contorno/silhueta conectado nos dois eixos**. Para `text/plain`, o teste passa pelo ícone resolvido pelo libfm e verifica pelo menos duas linhas distintas de três pixels a 3:1 contra o próprio papel, a 16 e 32 px. O caso separado de **Opções** abre a ação real habilitada e mede as ilustrações de 27 px no recorte do diálogo, inclusive sobre o painel claro `#f7f7f7` sob o shell escuro.
-- A matriz de raster cobre todos os desenhos Clean canônicos nos dois esquemas (itens a 16/32/48 px, ações a 16/18/20/48 px e variantes adicionais declaradas). Testes existentes continuam verificando aliases, fallback Fluent, DPR e Disabled a 0,36. O gate não exige 3:1 de um controle desabilitado, nem atribui ao fallback recursos Clean que não existem.
+- Qt rasterizes in physical pixels, at 1×, in the normal/enabled state. The test composites RGBA over the backgrounds actually used: page, hovered item and active/inactive selections; side pane, hover and selections with/without focus; address bar, command bar and menu with their variants. It also keeps the envelope documented in [Icons](icons.md). The navigation registry covers `chevron-right/down` and audits `pin`, `pin-nav` and expanders for future use: the current side pane pin is still drawn by the delegate, and did not start using `pin-nav`.
+- For a shape to count, the pixels reaching 3:1 must cover at least half of the glyph's longest axis; in colored art, isolated pixels do not count and at least four connected pixels are required in parts of two or more. The `text-document` paper needs **a connected outline/silhouette on both axes**. For `text/plain`, the test goes through the icon resolved by libfm and checks at least two distinct three-pixel lines at 3:1 against the paper itself, at 16 and 32 px. The separate **Options** case opens the real enabled action and measures the 27 px illustrations in the dialog crop, including over the light `#f7f7f7` panel under the dark shell.
+- The raster matrix covers all the canonical Clean drawings in both schemes (items at 16/32/48 px, actions at 16/18/20/48 px and declared additional variants). Existing tests keep checking aliases, Fluent fallback, DPR and Disabled at 0.36. The gate does not require 3:1 of a disabled control, nor attribute to the fallback Clean resources that do not exist.
 
-## Desvios de produto
+## Product deviations
 
-- A tinta de produto tem precedência sobre `fill_light`/`fill_dark` medidos: pinos clareiam no escuro e escurecem no claro, assim como os expansores no claro. Traços subpixel frágeis (mais e chevron superior) ganham largura na saída gerada.
-- Fundos claros exigem âmbar mais escuro na silhueta de pasta e ajustes pontuais de azul, roxo, verde e cinza em outros ícones coloridos. O escuro clareia os tons que não se separavam das seleções, mas mantém uma borda escura no desenho escalável de pasta para o painel claro de Opções.
-- **Revisado em 2026-11-23 (pastas amarelas):** as regras que recoloriam aba/frente da pasta nos dois esquemas (marrom `#714A13…`, frente `#FFF0A1`) foram removidas: eram a causa de «as pastas ficaram com as cores erradas». Só o **lábio inferior** (≈ 2 % da altura) segue escurecido (claro: `#986514`; escuro escalável: `#B8801C`, por causa do painel de Opções sempre claro; oculta: opacidade 0,75). Números por região e antes/depois em [icons-clean-d1.md](icons-clean-d1.md). As linhas `folder` das tabelas abaixo descrevem o estado de `c9e095e`.
-- Nos documentos, o contorno existente ganhou uma tinta azul-acinzentada escura e espessura na saída escalável; a folha clara continua distinguível no escuro e o contorno no claro. Os traços das variantes de texto de 16/32 px também escurecem. A ilustração escalável de 27 px prova o contorno; a dobra é visível nos recortes, mas não se exige distinguir as 23 linhas do desenho de 256 px nesse tamanho. Ícones de itens ocultos continuam atenuados, mas são gerados com opacidade 0,75 onde 0,50 tornava a forma ilegível; não são ações desabilitadas.
+- The product ink takes precedence over the measured `fill_light`/`fill_dark`: pins lighten in dark and darken in light, as do the expanders in light. Fragile subpixel strokes (plus and top chevron) gain width in the generated output.
+- Light backgrounds require a darker amber in the folder silhouette and punctual adjustments of blue, purple, green and gray in other colored icons. Dark lightens the tones that did not separate from the selections, but keeps a dark border on the scalable folder drawing for the light Options panel.
+- **Revised on 2026-11-23 (yellow folders):** the rules that recolored the folder tab/front in both schemes (brown `#714A13…`, front `#FFF0A1`) were removed: they were the cause of “the folders got the wrong colors”. Only the **bottom lip** (≈ 2 % of the height) is still darkened (light: `#986514`; scalable dark: `#B8801C`, because of the always-light Options panel; hidden: opacity 0.75). Per-region numbers and before/after in [icons-clean-d1.md](icons-clean-d1.md). The `folder` rows of the tables below describe the state of `c9e095e`.
+- In documents, the existing outline gained a dark blue-gray ink and thickness in the scalable output; the light sheet remains distinguishable in dark and the outline in light. The strokes of the 16/32 px text variants also darken. The 27 px scalable illustration proves the outline; the fold is visible in the crops, but distinguishing the 23 lines of the 256 px drawing at that size is not required. Icons of hidden items remain attenuated, but are generated with opacity 0.75 where 0.50 made the shape illegible; they are not disabled actions.
 
-## Medidas antes/depois
+## Before/after measurements
 
-Razão atingida pelo componente/traço no raster Qt (não o pico de um pixel), arredondada a três casas. O RED preservado também mede 2,673:1 para a tinta de `pin-nav` no branco; o valor rasterizado abaixo é a aproximação por busca do limiar.
+Ratio reached by the component/stroke in the Qt raster (not a single-pixel peak), rounded to three decimals. The preserved RED also measures 2.673:1 for the `pin-nav` ink on white; the rasterized value below is the threshold-search approximation.
 
-| Ícone | Tamanho | Esquema / fundo | Antes | Depois |
+| Icon | Size | Scheme / background | Before | After |
 |---|---:|---|---:|---:|
-| `pin-nav`, `pin` | 16 | claro, branco `#ffffff` | 2,672 | 7,573 |
-| `pin-nav`, `pin` | 16 | claro, lateral selecionada sem foco `#d9d9d9` | 1,894 | 5,365 |
-| `pin-nav` | 16 | escuro, lateral selecionada com foco `#1d4e7a` | 3,242 | 5,072 |
-| `expand` | 16 | claro, `#e6e6e6` | 2,558 | 5,275 |
-| `tree-expand` | 16 | claro, `#e6e6e6` | 2,693 | 5,880 |
-| `folder` | 16 | claro, página selecionada sem foco `#d9d9d9` | 1,563 | 5,199 |
-| `folder` | 16 | escuro, página selecionada com foco `#505050` | 5,481 | 6,959 |
-| `folder` | 27 | claro / escuro, Opções `#f7f7f7` | 2,060 / 2,060 | 4,882 / 6,720 |
-| `text-document` | 16 | claro, página selecionada com foco `#cce8ff` | 2,367 | 10,490 |
-| `text-document` | 32 | claro, página `#ffffff` | 2,973 | 13,307 |
-| `text-document` | 32 | escuro, página selecionada com foco `#505050` | 7,582 | 7,582 |
-| `text-document` | 27 | claro / escuro, Opções `#f7f7f7` | 1,065 / 1,065 | 8,449 / 8,449 |
-| `documents` | 48 | escuro, página selecionada com foco `#505050` | 2,067 | 4,058 |
-| `file-lnk-overlay` | 16 | claro, endereço pressionado `#dfe6ea` | 1,891 | 3,013 |
+| `pin-nav`, `pin` | 16 | light, white `#ffffff` | 2.672 | 7.573 |
+| `pin-nav`, `pin` | 16 | light, side pane selected without focus `#d9d9d9` | 1.894 | 5.365 |
+| `pin-nav` | 16 | dark, side pane selected with focus `#1d4e7a` | 3.242 | 5.072 |
+| `expand` | 16 | light, `#e6e6e6` | 2.558 | 5.275 |
+| `tree-expand` | 16 | light, `#e6e6e6` | 2.693 | 5.880 |
+| `folder` | 16 | light, page selected without focus `#d9d9d9` | 1.563 | 5.199 |
+| `folder` | 16 | dark, page selected with focus `#505050` | 5.481 | 6.959 |
+| `folder` | 27 | light / dark, Options `#f7f7f7` | 2.060 / 2.060 | 4.882 / 6.720 |
+| `text-document` | 16 | light, page selected with focus `#cce8ff` | 2.367 | 10.490 |
+| `text-document` | 32 | light, page `#ffffff` | 2.973 | 13.307 |
+| `text-document` | 32 | dark, page selected with focus `#505050` | 7.582 | 7.582 |
+| `text-document` | 27 | light / dark, Options `#f7f7f7` | 1.065 / 1.065 | 8.449 / 8.449 |
+| `documents` | 48 | dark, page selected with focus `#505050` | 2.067 | 4.058 |
+| `file-lnk-overlay` | 16 | light, address pressed `#dfe6ea` | 1.891 | 3.013 |
 
-No GREEN a matriz tem **9.146 medições**, 151 desenhos canônicos e três ilustrações de Opções por esquema, sem resultado abaixo de 3:1. Os mínimos por esquema são 3,013 no claro e 3,150 no escuro. `CLEAN_CONTRAST_REPORT=1` com `tst_cleanapp -maxwarnings 0` lista as razões por glifo, tamanho e fundo; `build_clean_theme.py --check` valida a geração repetida offline.
+In the GREEN the matrix has **9,146 measurements**, 151 canonical drawings and three Options illustrations per scheme, with no result below 3:1. The per-scheme minimums are 3.013 in light and 3.150 in dark. `CLEAN_CONTRAST_REPORT=1` with `tst_cleanapp -maxwarnings 0` lists the ratios per glyph, size and background; `build_clean_theme.py --check` validates the repeated generation offline.
 
-## Evidência nativa
+## Native evidence
 
-As duas tiras **não** são capturas de janela do aplicativo: são o plugin SVG do Qt 6.8.3 rasterizando os SVGs gerados pelo próprio build (tema `win11-clean`/`win11-clean-dark`), cada glifo no tamanho nativo. As geradas de novo a partir do tema do build integrado e do tema do `c9e095e` são idênticas byte a byte às versionadas. O recorte de **Opções** é diferente: os quatro painéis são recortes pixel a pixel de `QDialog::grab()` do diálogo real (antes: binário do `c9e095e`; depois: build integrado), localizados por correspondência exata.
+The two strips are **not** window captures of the application: they are the Qt 6.8.3 SVG plugin rasterizing the SVGs generated by the build itself (theme `win11-clean`/`win11-clean-dark`), each glyph at its native size. Those regenerated from the integrated build's theme and from the `c9e095e` theme are byte-for-byte identical to the versioned ones. The **Options** crop is different: the four panels are pixel-by-pixel crops of `QDialog::grab()` of the real dialog (before: `c9e095e` binary; after: integrated build), located by exact match.
 
-Nas duas tiras, a primeira linha é `c9e095e`, e a segunda é a geração corrigida. Cada glifo foi rasterizado pelo plugin SVG do Qt 6.8.3 e mantido no tamanho indicado, sem ampliação. Colunas: `pin-nav`, `expand`, `tree-expand`, `pin`, `folder` (todos 16 px), `text-document` (16/32/27 px). Os quatro primeiros usam a seleção da lateral; pasta e texto usam fundos da página e a última coluna usa o fundo de Opções.
+In both strips, the first row is `c9e095e`, and the second is the corrected generation. Each glyph was rasterized by the Qt 6.8.3 SVG plugin and kept at the indicated size, with no enlargement. Columns: `pin-nav`, `expand`, `tree-expand`, `pin`, `folder` (all 16 px), `text-document` (16/32/27 px). The first four use the side pane selection; folder and text use page backgrounds and the last column uses the Options background.
 
-![Antes e depois no claro, em pixels nativos](icons-clean-contrast/raster-claro.png)
+![Before and after in light, at native pixels](icons-clean-contrast/raster-claro.png)
 
-![Antes e depois no escuro, em pixels nativos](icons-clean-contrast/raster-escuro.png)
+![Before and after in dark, at native pixels](icons-clean-contrast/raster-escuro.png)
 
-Recortes do diálogo **Opções de Pasta**, sem escala: antes à esquerda, depois à direita; shell claro em cima, escuro embaixo. O painel continua claro nos dois esquemas.
+Crops of the **Opções de Pasta** (Folder Options) dialog, unscaled: before on the left, after on the right; light shell on top, dark at the bottom. The panel remains light in both schemes.
 
-![Ilustração de texto no diálogo real](icons-clean-contrast/opcoes.png)
+![Text illustration in the real dialog](icons-clean-contrast/opcoes.png)
 
-## Validação
+## Validation
 
-Build Debug, Qt 6.8.3 e overlay libfm-qt conferido pela fonte patchada, pelos 99 headers instalados e pelo caminho físico do SONAME no app e no `tst_cleanapp`. O RED reproduziu o contraste insuficiente de tinta, raster e Opções em `c9e095e`; o GREEN passou nos quatro testes direcionados. CTest serial completou **39/39** com `ENABLE_HEAVY_TRANSFER_TESTS=OFF`. Execução offline em HOME, XDG, TMPDIR e sessão D-Bus privados; render offscreen. A checagem determinística gerou 1.172 arquivos, SHA-256 `409bfe725a6bbde988b2aff7a25ba6ee3357e45146180142735ff00bf1fda941`. Esses números são da worktree de correção. Na candidata integrada, que também recebe o ajuste de `terminal.svg` do D6, a mesma checagem gera 1.172 arquivos com SHA-256 `61e1eb47561ba1d44b9b3aa898360bf52cc18108902e6b4eaf7ecca06aa1b39b`; o `clean-app` passa com o gate de contraste nessa árvore. Logs e capturas completas da verificação local ficam em `.state/contrast/` (não versionados).
+Debug build, Qt 6.8.3 and libfm-qt overlay checked by the patched source, by the 99 installed headers and by the physical path of the SONAME in the app and in `tst_cleanapp`. The RED reproduced the insufficient ink, raster and Options contrast in `c9e095e`; the GREEN passed the four targeted tests. Serial CTest completed **39/39** with `ENABLE_HEAVY_TRANSFER_TESTS=OFF`. Offline run in a private HOME, XDG, TMPDIR and D-Bus session; offscreen render. The deterministic check generated 1,172 files, SHA-256 `409bfe725a6bbde988b2aff7a25ba6ee3357e45146180142735ff00bf1fda941`. These numbers are from the fix worktree. In the integrated candidate, which also receives D6's `terminal.svg` adjustment, the same check generates 1,172 files with SHA-256 `61e1eb47561ba1d44b9b3aa898360bf52cc18108902e6b4eaf7ecca06aa1b39b`; `clean-app` passes with the contrast gate on that tree. Full logs and captures of the local verification live in `.state/contrast/` (not versioned).

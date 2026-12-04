@@ -1,29 +1,29 @@
-# Integração da fase 2 — candidato local
+# Phase 2 integration — local candidate
 
-## Wiring de produção
+## Production wiring
 
-`pcmanfm-core` inclui os registros de ícones, o helper de estados de menus/botões, o controller e o diálogo de transferência. O resource `explorer_icons` é inicializado para o link estático; QAction, modelos e operações continuam sendo os reais do libfm-qt. A lateral mantém `Fm::PlacesView`; a decoração própria não substitui seu modelo.
+`pcmanfm-core` includes the icon registries, the menu/button state helper, the controller and the transfer dialog. The `explorer_icons` resource is initialized for the static link; QAction, models and operations remain the real libfm-qt ones. The side pane keeps `Fm::PlacesView`; the custom decoration does not replace its model.
 
-`application.cpp` registra a fábrica `createExplorerTransferDialog` antes das operações. O diálogo recebe fonte, bytes, progresso e conclusão do job real. Pausa só é anunciada pelo overlay para Copy de um único arquivo regular nativo local. O botão aguarda ACK; pedir pausa não significa que o checkpoint já parou. MOVE, LINK, diretórios e provedores remotos não têm essa capability.
+`application.cpp` registers the `createExplorerTransferDialog` factory before the operations. The dialog receives source, bytes, progress and completion from the real job. Pause is announced by the overlay only for a Copy of a single regular native local file. The button waits for an ACK; requesting a pause does not mean the checkpoint has already stopped. MOVE, LINK, directories and remote providers do not have this capability.
 
-## Build e ABI
+## Build and ABI
 
-Em 2026-10-31, a retomada reconstruiu o overlay ausente e o aplicativo com `./scripts/build.sh Debug`, limitado a dois jobs por etapa, usando o SDK somente para leitura. Instalações ficam em `.state/libfm-overlay-prefix` e `.state/install` desta worktree. O script valida a revisão upstream `4294f29ed314388f1f6d051ae0128320354e417a` e os hashes antes dos patches; LGPL e avisos upstream são preservados.
+On 2026-10-31, the resumption rebuilt the missing overlay and the application with `./scripts/build.sh Debug`, limited to two jobs per step, using the SDK read-only. Installs live in `.state/libfm-overlay-prefix` and `.state/install` of this worktree. The script validates the upstream revision `4294f29ed314388f1f6d051ae0128320354e417a` and the hashes before the patches; LGPL and upstream notices are preserved.
 
-Fonte em `.state/overlay-source/libfm-qt/src`, headers instalados, flags de compilação, link e `ldd` foram conferidos. `libfm-qt6.so.17` resolve no overlay privado desta mesma worktree, nunca na biblioteca ABI-incompatível do SDK. O intérprete CMake é `/usr/bin/python3`, com Pillow/Xlib.
+Source in `.state/overlay-source/libfm-qt/src`, installed headers, compile flags, link and `ldd` were checked. `libfm-qt6.so.17` resolves in the private overlay of this same worktree, never in the ABI-incompatible SDK library. The CMake interpreter is `/usr/bin/python3`, with Pillow/Xlib.
 
-## Testes executados na retomada
+## Tests run on the resumption
 
-O runner existe: `uv tool run --from cmake ctest --test-dir .state/build --output-on-failure -V`. Não depende de `ctest` estar diretamente no PATH. O registro final contém dez entradas CTest, todas aprovadas, incluindo `transfer-controller-heavy` e a segurança do wrapper de seleção. O opt-in XTEST fica pulado na execução offscreen, e foi executado separadamente em Xephyr `:17` (três casos QtTest contando init/cleanup, nenhum skip).
+The runner exists: `uv tool run --from cmake ctest --test-dir .state/build --output-on-failure -V`. It does not depend on `ctest` being directly on PATH. The final registry contains ten CTest entries, all passed, including `transfer-controller-heavy` and the selection wrapper's safety. The XTEST opt-in is skipped in the offscreen run, and was run separately in Xephyr `:17` (three QtTest cases counting init/cleanup, no skips).
 
-A suíte pesada passou os 18 casos QtTest contando init/cleanup, sem skips: wake de GCancellable cancelado diretamente durante pausa, attach tardio, conflito SKIP, erro, cancelamento e cópia/hash real de 2 GiB. O teste da UI cria uma `Fm::FileOperation::Copy` real com fonte materializada de 4 GiB, encontra o diálogo de produção, clica pausa, espera “Retomar”, verifica tamanho parcial estável por 300 ms, retoma e confere tamanho final. Não é uma operação fake. Foi repetido em XCB `:15`; a captura mostra “Retomar” e progresso recebido do motor, não valores atribuídos pelo teste. Isso verifica a classe de diálogo usada em produção sob QtTest; não é uma medição dos controles Windows nem um E2E de pausa acionado pelo executável standalone.
+The heavy suite passed all 18 QtTest cases counting init/cleanup, with no skips: GCancellable wake cancelled directly during pause, late attach, SKIP conflict, error, cancellation and a real 2 GiB copy/hash. The UI test creates a real `Fm::FileOperation::Copy` with a materialized 4 GiB source, finds the production dialog, clicks pause, waits for “Retomar” (Resume), verifies the partial size stable for 300 ms, resumes and checks the final size. It is not a fake operation. It was repeated on XCB `:15`; the capture shows “Retomar” and progress received from the engine, not values assigned by the test. This verifies the dialog class used in production under QtTest; it is not a measurement of the Windows controls nor an E2E of pause driven by the standalone executable.
 
-A suíte standalone de menus passou quatro casos QtTest contando init/cleanup. Menus têm estados Qt estáticos refinados, não animações temporizadas perfeitamente replicadas. A referência de cerca de 15 fps não sustenta curvas exatas.
+The standalone menu suite passed four QtTest cases counting init/cleanup. Menus have refined static Qt states, not perfectly replicated timed animations. The reference of about 15 fps does not support exact curves.
 
-O executável de produção iniciou frio em Xephyr `:15`, com Metacity, D-Bus e XDG privados. Os sete checks existentes passaram: nova aba/fechar, F2, copiar com igualdade de conteúdo, recortar com remoção da origem, nova pasta, arraste nativo da barra de título e redimensionamento nativo pelo canto. Capturas da seleção (detalhes/grid), janela normal e diálogo pausado, logs, comandos e contagens estão em `.state/final-proof/` local, fora do Git. Os novos estados SVG pendentes de outra frente não integram este candidato.
+The production executable started cold in Xephyr `:15`, with Metacity, and private D-Bus and XDG. The seven existing checks passed: new tab/close, F2, copy with content equality, cut with source removal, new folder, native title-bar drag and native resize from the corner. Captures of the selection (details/grid), normal window and paused dialog, logs, commands and counts are in the local `.state/final-proof/`, outside Git. The new SVG states pending from another front are not part of this candidate.
 
-## Isolamento e diferenças restantes
+## Isolation and remaining differences
 
-A baseline original da árvore principal foi preservada. Sua única divergência em relação à baseline suplementar de retomada é o hash de `.config/<gerenciador-padrão>/desktop-metadata`, já diferente antes dos testes desta retomada; não há evidência para atribuir causa. Nada foi restaurado ou sobrescrito para esconder a diferença. Handler de pastas, dono FileManager1, applets, configuração de ícones e arquivos MIME continuam estáveis; a verificação suplementar passa antes e depois.
+The original baseline of the main tree was preserved. Its only divergence from the supplementary resumption baseline is the hash of `.config/<default-file-manager>/desktop-metadata`, already different before this resumption's tests; there is no evidence to attribute a cause. Nothing was restored or overwritten to hide the difference. The folder handler, FileManager1 owner, applets, icon configuration and MIME files remain stable; the supplementary check passes before and after.
 
-Aparência é aproximação Qt, não paridade completa. Sem curvas temporais exatas, sem pausa Windows medida, sem cobertura de acessibilidade equivalente; a pausa cooperativa permanece restrita. Avisos GVFS/portal/FUSE da sessão isolada estão preservados nos logs e não foram classificados como falhas de testes que terminaram com zero. Não houve instalação no sistema, troca de defaults nem publicação dos artefatos privados.
+Appearance is a Qt approximation, not full parity. No exact timing curves, no measured Windows pause, no equivalent accessibility coverage; cooperative pause remains restricted. GVFS/portal/FUSE warnings from the isolated session are preserved in the logs and were not classified as failures of tests that ended with zero. There was no system installation, no change of defaults and no publication of the private artifacts.
