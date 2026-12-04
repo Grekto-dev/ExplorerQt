@@ -235,8 +235,9 @@ public:
     void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
         const qreal dpr = painter->device() ? painter->device()->devicePixelRatio() : 1.0;
         const QPixmap px = render(rect.size() * dpr, mode, state, dpr);
-        const QSizeF logical = px.deviceIndependentSize();
-        painter->drawPixmap(QPointF(rect.x() + (rect.width() - logical.width()) / 2.0, rect.y() + (rect.height() - logical.height()) / 2.0), px);
+        // An integer logical rectangle, as every other icon engine of the app draws: the painter then maps it to the same device pixels at 1.5x.
+        const int lw = qRound(px.width() / dpr), lh = qRound(px.height() / dpr);
+        painter->drawPixmap(QRect(rect.x() + (rect.width() - lw) / 2, rect.y() + (rect.height() - lh) / 2, lw, lh), px);
     }
 private:
     struct Key {
