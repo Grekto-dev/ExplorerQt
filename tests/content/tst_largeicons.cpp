@@ -289,7 +289,9 @@ int main(int argc, char** argv) {
     app.setQuitOnLastWindowClosed(false);
     // This test measures the glyphs of the ICON SET (their ink at 96 and 106 px); the icon of the application that opens a type (w47) comes from the
     // desktop's own theme (soft shadows, any size) and has its own test (appicons), so it is switched off here instead of depending on the machine.
+#ifdef EXPLORER_TEST_HOOKS   // the shipped (Release) builds have no hooks: there the test runs with the feature on
     PCManFM::ExplorerAppIcons::setEnabledForTests(false);
+#endif
     LargeIconsTest test;
     return QTest::qExec(&test, argc, argv);
 }
