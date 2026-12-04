@@ -126,9 +126,9 @@ def measure(at, ctest_entries):
     survival = []
     for p in base_files:
         n = len(blob_lines(base, p))
-        survival.append([p, n, results[mapped[p]][0] if p in mapped else 0, 'removido' if p in removed else 'presente'])
+        survival.append([p, n, results[mapped[p]][0] if p in mapped else 0, 'removed' if p in removed else 'present'])
     survival.sort(key=lambda r: (-(r[1] - r[2]), r[0]))
-    removed_lines = sum(r[1] for r in survival if r[3] == 'removido')
+    removed_lines = sum(r[1] for r in survival if r[3] == 'removed')
     shortstat = git('diff', '--shortstat', base, head, '--', 'pcmanfm').strip()
     m = re.search(r'(\d+) files? changed(?:, (\d+) insertions?\(\+\))?(?:, (\d+) deletions?\(-\))?', shortstat)
     ins = int(m.group(2) or 0) if m else 0; dele = int(m.group(3) or 0) if m else 0
@@ -200,39 +200,39 @@ def header_text(s):
 
 
 def table_text(s):
-    r = lambda k: f'{s[k]:,}'.replace(',', '.')
-    pc = lambda k: str(s[k]).replace('.', ',')   # the document is pt-BR
+    r = lambda k: f'{s[k]:,}'   # the document is in English: 12,127 and 69.1
+    pc = lambda k: str(s[k])
     rows = [
-        ('Base (último commit do upstream)', f'`{s["base_commit"][:10]}` (tag {s["base_tag"]}), {r("upstream_commits")} commits do upstream'),
-        ('Medido no commit', f'`{s["measured_at"][:10]}` ({r("own_commits")} commits do projeto depois da base)'),
-        ('Fonte do aplicativo na base (`pcmanfm/*.{cpp,h,ui}`)', f'{r("base_files")} arquivos, {r("base_lines")} linhas'),
-        ('Fonte do aplicativo agora', f'{r("head_files")} arquivos, {r("head_lines")} linhas'),
-        ('Linhas ainda originais (blame -w -M -C)', f'{r("original_lines")} ({pc("pct_original_of_head")} % do código atual)'),
-        ('Linhas novas', f'{r("new_lines")} ({pc("pct_new_lines")} % do código atual)'),
-        ('Linhas não vazias novas', f'{pc("pct_new_nonblank")} %'),
-        ('Do código da base, ainda presente', f'{pc("pct_base_surviving")} % das {r("base_lines")} linhas'),
-        ('Só o que é compilado (listado em `pcmanfm/CMakeLists.txt`)', f'{r("built_files")} arquivos, {r("built_lines")} linhas, {pc("pct_new_built")} % novas'),
-        ('Arquivos novos / removidos', f'{r("files_new")} / {r("files_removed")}'),
-        ('Arquivos do upstream: idênticos / alterados / reescritos (< 50 % original)', f'{r("files_unchanged")} / {r("files_modified")} / {r("files_rewritten")}'),
-        ('`git diff --shortstat` base..atual em `pcmanfm/`', f'+{r("diff_insertions")} −{r("diff_deletions")} linhas'),
-        ('Testes', f'{r("test_files")} arquivos, {r("test_lines")} linhas, ~{r("test_slots")} funções de teste, {r("ctest_entries")} entradas de CTest (o upstream não tinha testes)'),
-        ('Patches locais da libfm-qt', f'{r("patches")} (+{r("patch_added")} −{r("patch_removed")} linhas)'),
+        ('Base (last upstream commit)', f'`{s["base_commit"][:10]}` (tag {s["base_tag"]}), {r("upstream_commits")} upstream commits'),
+        ('Measured at commit', f'`{s["measured_at"][:10]}` ({r("own_commits")} project commits after the base)'),
+        ('Application source at the base (`pcmanfm/*.{cpp,h,ui}`)', f'{r("base_files")} files, {r("base_lines")} lines'),
+        ('Application source now', f'{r("head_files")} files, {r("head_lines")} lines'),
+        ('Lines still original (blame -w -M -C)', f'{r("original_lines")} ({pc("pct_original_of_head")} % of the current code)'),
+        ('New lines', f'{r("new_lines")} ({pc("pct_new_lines")} % of the current code)'),
+        ('New non-blank lines', f'{pc("pct_new_nonblank")} %'),
+        ('Of the base code, still present', f'{pc("pct_base_surviving")} % of the {r("base_lines")} lines'),
+        ('Compiled code only (listed in `pcmanfm/CMakeLists.txt`)', f'{r("built_files")} files, {r("built_lines")} lines, {pc("pct_new_built")} % new'),
+        ('New / removed files', f'{r("files_new")} / {r("files_removed")}'),
+        ('Upstream files: identical / modified / rewritten (< 50 % original)', f'{r("files_unchanged")} / {r("files_modified")} / {r("files_rewritten")}'),
+        ('`git diff --shortstat` base..current in `pcmanfm/`', f'+{r("diff_insertions")} −{r("diff_deletions")} lines'),
+        ('Tests', f'{r("test_files")} files, {r("test_lines")} lines, ~{r("test_slots")} test functions, {r("ctest_entries")} CTest entries (upstream had no tests)'),
+        ('Local libfm-qt patches', f'{r("patches")} (+{r("patch_added")} −{r("patch_removed")} lines)'),
     ]
-    out = ['| Medida | Valor |', '|---|---|'] + [f'| {a} | {b} |' for a, b in rows]
+    out = ['| Measure | Value |', '|---|---|'] + [f'| {a} | {b} |' for a, b in rows]
     return '\n'.join(out)
 
 
 def files_table_text(s):
-    r = lambda n: f'{n:,}'.replace(',', '.')
+    r = lambda n: f'{n:,}'
     rows = [x for x in s['base_file_survival'] if x[2] < x[1]]
     kept_whole = len(s['base_file_survival']) - len(rows)
-    out = ['| Arquivo do upstream | Linhas na base | Ainda originais | % | Situação |', '|---|---|---|---|---|']
+    out = ['| Upstream file | Lines at the base | Still original | % | Status |', '|---|---|---|---|---|']
     for path, n, kept, st in rows:
-        out.append(f'| `{path}` | {r(n)} | {r(kept)} | {str(round(100.0 * kept / n, 1)).replace(".", ",")} | {st} |')
-    out.append(f'| (outros {kept_whole} arquivos do upstream) | {r(sum(x[1] for x in s["base_file_survival"] if x[2] >= x[1]))} | {r(sum(x[2] for x in s["base_file_survival"] if x[2] >= x[1]))} | 100,0 | presentes, sem perda |')
+        out.append(f'| `{path}` | {r(n)} | {r(kept)} | {round(100.0 * kept / n, 1)} | {st} |')
+    out.append(f'| (other {kept_whole} upstream files) | {r(sum(x[1] for x in s["base_file_survival"] if x[2] >= x[1]))} | {r(sum(x[2] for x in s["base_file_survival"] if x[2] >= x[1]))} | 100.0 | present, no loss |')
     extra = s['original_lines'] - sum(x[2] for x in s['base_file_survival'])   # base lines blame finds in files that are not in the base (copies followed by -C)
-    out.append(f'| (cópias de linhas da base em arquivos novos, seguidas por `-C`) | | {r(extra)} | | novos |')
-    out.append(f'| **Total** | **{r(s["base_lines"])}** | **{r(s["original_lines"])}** | **{str(s["pct_base_surviving"]).replace(".", ",")}** | |')
+    out.append(f'| (copies of base lines in new files, followed by `-C`) | | {r(extra)} | | new |')
+    out.append(f'| **Total** | **{r(s["base_lines"])}** | **{r(s["original_lines"])}** | **{s["pct_base_surviving"]}** | |')
     return '\n'.join(out)
 
 
