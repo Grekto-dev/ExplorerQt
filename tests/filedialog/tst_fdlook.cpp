@@ -9,6 +9,7 @@
 //   rightToLeftDoesNotBreak  layout direction RTL: the footer and the parts are mirrored, nothing overlaps, everything still fits.
 //   measuredSizeAtTheMeasuredFont / theMinimumGrowsWithTheFont   the measured 706x473 / 611x299 stay at 100 %, and only grow (never shrink) with the font.
 #include "application.h"
+#include "explorerappicons.h"
 #include "explorerdialogchrome.h"
 #include "explorerdialogskin.h"
 #include "explorerfdfooter.h"
@@ -180,6 +181,9 @@ class TstFdLook : public QObject {
 
 private Q_SLOTS:
     void initTestCase() {
+#ifdef EXPLORER_TEST_HOOKS   // this audit is about the dialog's own widths: the Type text of a file carries the machine's default application (w49), which no fixture can know
+        PCManFM::ExplorerAppIcons::setEnabledForTests(false);
+#endif
         QVERIFY(work_.isValid());
         QDir().mkpath(work_.path() + u"/Livros"_s);
         QDir().mkpath(work_.path() + u"/Documentos com um nome bem comprido para a coluna"_s);

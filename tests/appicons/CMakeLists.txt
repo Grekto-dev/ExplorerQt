@@ -24,3 +24,13 @@ target_link_libraries(tst_appicons_theme PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME appicons-theme COMMAND tst_appicons_theme)
 set_tests_properties(appicons-theme PROPERTIES TIMEOUT 120
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# Wave 49: the "Tipo" column follows the default application of the type ("<label> (<application>)"). Same private XDG tree idea, own fixture.
+add_executable(tst_apptype tst_apptype.cpp)
+target_compile_options(tst_apptype PRIVATE -fexceptions)
+set_target_properties(tst_apptype PROPERTIES AUTOUIC OFF)
+target_include_directories(tst_apptype PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
+target_link_libraries(tst_apptype PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME appicons-type COMMAND tst_apptype)
+set_tests_properties(appicons-type PROPERTIES TIMEOUT 300
+    ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")

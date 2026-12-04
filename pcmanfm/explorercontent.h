@@ -38,6 +38,16 @@ QString explorerTypeText(const QString& fileName, bool isDir);
 QString explorerTypeTextOfName(const std::string& utf8Name, bool isDir);
 // The label of a file whose suffix (the bytes after the last '.', UTF-8, "" = none) is given: what explorerTypeTextOfName builds for it.
 QString explorerTypeTextOfSuffix(const std::string& utf8Suffix);
+// The label of a type followed by the name of the application that opens it, "<type> (<application>)", as the Windows file manager shows a type whose
+// default application registered its own description (measured: "AVI Video File (VLC)", docs/fidelity/app-file-icons.md part 3). An empty application
+// name leaves the label as it is. The "%1 (%2)" pattern is the one the interface already translates (context QObject).
+QString explorerTypeTextWithApp(const QString& typeText, const QString& appName);
+// What the Type column shows for a file: its label (folder / extension) followed by the default application of its MIME type once that is known
+// (ExplorerAppIcons::appNameFor: one answer per type, cached, never a call per file). Folders, shortcuts, programs and types without an application: the plain label.
+QString explorerTypeTextOfInfo(const Fm::FileInfo& info);
+#ifdef EXPLORER_TEST_HOOKS
+int explorerTypeTextBuildsForTests();   // type texts the sort cache had to build since the start of the process (once per (type, suffix), never per comparison)
+#endif
 // The natural order of the names an infotip lists (digit runs by value, letters case-insensitively): exposed so a test can pit it against a reference.
 bool explorerTipNameLess(const QString& a, const QString& b);
 
@@ -70,7 +80,8 @@ int explorerHoverRowAt(QAbstractItemView* view, const QPoint& pos);
 // The plate rectangle of one item of an icon-mode QListView (cell width, icon + wrapped label height), in viewport coordinates.
 QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index);
 // Explorer's infotip text (pt-BR) for one file: "Tipo: ..." / "Tamanho: ..." / "Data de modificação: ..." (measured, see hover-states.md).
-QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath);
+QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath,
+                            const QString& appName = QString());   // appName: the default application of the file's type (explorerTypeTextWithApp)
 // Locale of the infotip numbers: the user's; pt-BR (the source language) under the C locale.
 QLocale explorerInfoTipLocale();
 // Explorer's byte size in infotips: "N bytes" below 1 KB, else 3 significant digits ("13,1 KB", "4,00 KB", "602 bytes").
@@ -156,9 +167,19 @@ private:
     ExplorerTrashOrigins* origins_ = nullptr;
     bool trashRoot_ = false;
     const QString& typeTextOfInfo(const Fm::FileInfo& info) const;
+    void onAppNamesChanged();
     bool centreThumbnails_ = false;
-    // type label per file suffix (the label depends on nothing else): a 50 000-row sort asks it ~1.6 million times. Dropped by every sort().
-    mutable std::unordered_map<std::string, QString> typeTexts_;
+    // Type text per (MIME type, file suffix): the label depends on the suffix and on the default application of the type (which can also change: the
+    // cache is dropped by Notifier::namesChanged, onAppNamesChanged). A 50 000-row sort asks it ~1.6 million times. Dropped by every sort().
+    struct TypeKey {
+        const void* mime;
+        std::string suffix;
+        bool operator==(const TypeKey& o) const { return mime == o.mime && suffix == o.suffix; }
+    };
+    struct TypeKeyHash {
+        size_t operator()(const TypeKey& k) const { return std::hash<std::string>()(k.suffix) * 31u + std::hash<const void*>()(k.mime); }
+    };
+    mutable std::unordered_map<TypeKey, QString, TypeKeyHash> typeTexts_;
     mutable QString folderTypeText_;
     mutable QCollator collator_;
     mutable bool collatorReady_ = false;
