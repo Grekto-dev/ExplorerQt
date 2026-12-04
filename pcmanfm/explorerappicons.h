@@ -16,6 +16,7 @@
 // The cache follows the user's choices with nothing polled: ONE set of GFileMonitors (the shared inotify of GIO, so no new inotify instance) on
 // mimeapps.list and on the applications directories re-resolves the known types, coalesced, and only repaints when an icon really changed.
 #include <QIcon>
+#include <QImage>
 #include <QObject>
 #include <QString>
 
@@ -34,6 +35,12 @@ Q_SIGNALS:
 
 // The application icon of `info`'s type, or a null icon when the file keeps the icon of its type (not eligible, no application, not resolved yet).
 QIcon forFile(const Fm::FileInfo& info);
+
+// The thumbnail of a VIDEO whose type has an application icon, as the reference draws it for a classic program: the picture at its own size,
+// centred, with the application's icon as a stamp on its lower right corner (a 16 px icon up to a 64 px picture, 24 up to 128, 48 beyond: the
+// frames the Windows file manager picked for the medium / large / extra large views). A null icon: not a video, no application icon yet; the caller
+// draws the thumbnail as before (pictures never get a stamp).
+QIcon stampThumbnail(const Fm::FileInfo& info, const QImage& thumbnail);
 
 // One per process; created with the first forFile call (or here), lives as long as the application.
 Notifier* notifier();

@@ -26,6 +26,7 @@
 #include <QFile>
 #include <QImage>
 #include <QListView>
+#include <QPainter>
 #include <QSaveFile>
 #include <QTemporaryDir>
 #include <QTreeView>
@@ -430,6 +431,43 @@ private Q_SLOTS:
         ExplorerIcons::setWindowsSetPreferred(false);
         ExplorerIcons::installTheme();
         QApplication::setPalette(original);
+    }
+
+    // A video thumbnail keeps its frame (as in the reference) and gets the application's icon as a stamp on its lower right corner; pictures and
+    // documents never get one. The stamp is 16 / 24 / 48 px for a thumbnail of up to 64 / 128 / larger.
+    void aVideoThumbnailGetsTheApplicationStamp() {
+        Fm::FolderModel model;
+        const auto folder = load(dir_, model);
+        ExplorerFolderProxy proxy;
+        proxy.setSourceModel(&model);
+        QTRY_COMPARE_WITH_TIMEOUT(proxy.rowCount(), 7, 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(px(decoration(proxy, u"b.mp4"_s), 48) == makeIcon(48, qRgb(250, 120, 0), 7), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(px(decoration(proxy, u"a.txt"_s), 48) == makeIcon(48, fillOf(48), 3), 5000);
+        const struct { int w, h, stamp; } cases[] = {{46, 26, 16}, {96, 54, 24}, {250, 140, 48}};
+        for(const auto& c : cases) {
+            QImage frame(c.w, c.h, QImage::Format_ARGB32);
+            frame.fill(qRgb(20, 40, 160));
+            const QIcon stamped = ExplorerAppIcons::stampThumbnail(*infoOf(proxy, u"b.mp4"_s), frame);
+            QVERIFY(!stamped.isNull());
+            const int box = c.w + 10;
+            QImage canvas(box, box, QImage::Format_ARGB32);
+            canvas.fill(Qt::white);
+            QPainter painter(&canvas);
+            stamped.paint(&painter, QRect(0, 0, box, box));
+            painter.end();
+            const int x0 = (box - c.w) / 2, y0 = (box - c.h) / 2;
+            QCOMPARE(canvas.pixel(x0 + 3, y0 + 3), qRgb(20, 40, 160));   // the frame is there
+            // the stamp is a c.stamp square flush with the lower right corner of the frame; its fill (the player's icon is solid) sits 3 px inside
+            const int sx = x0 + c.w - c.stamp, sy = y0 + c.h - c.stamp;
+            QVERIFY2(canvas.pixel(sx + c.stamp / 2, sy + c.stamp / 2) == qRgb(250, 120, 0), qPrintable(u"stamp %1"_s.arg(c.stamp)));
+            QCOMPARE(canvas.pixel(sx - 3, sy + c.stamp / 2), qRgb(20, 40, 160));   // left of the stamp: still the frame
+            QCOMPARE(canvas.pixel(sx + c.stamp / 2, sy - 3), qRgb(20, 40, 160));
+        }
+        QImage frame(96, 54, QImage::Format_ARGB32);
+        frame.fill(qRgb(20, 40, 160));
+        QVERIFY(ExplorerAppIcons::stampThumbnail(*infoOf(proxy, u"c.png"_s), frame).isNull());    // a picture: its thumbnail stays clean
+        QVERIFY(ExplorerAppIcons::stampThumbnail(*infoOf(proxy, u"a.txt"_s), frame).isNull());    // not a video
+        QVERIFY(ExplorerAppIcons::stampThumbnail(*infoOf(proxy, u"d.zzz9"_s), frame).isNull());   // no application
     }
 
     // The details pane shows the same icon as the list.

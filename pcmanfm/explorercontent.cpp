@@ -338,6 +338,13 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
             if(!icon.isNull()) return icon;
         }
     }
+    if(role == Qt::DecorationRole && col == 0 && base.metaType() == QMetaType::fromType<QImage>()) {
+        // the frame of a video keeps its place; the icon of the application that opens the type is its stamp (explorerappicons.h)
+        if(auto info = fileInfoFromIndex(index)) {
+            const QIcon stamped = ExplorerAppIcons::stampThumbnail(*info, qvariant_cast<QImage>(base));
+            if(!stamped.isNull()) return QVariant::fromValue(stamped);
+        }
+    }
     if(centreThumbnails_ && role == Qt::DecorationRole && col == 0 && base.metaType() == QMetaType::fromType<QImage>()) {
         return QVariant::fromValue(QIcon(new CentredPixmapIconEngine(QPixmap::fromImage(qvariant_cast<QImage>(base)))));
     }

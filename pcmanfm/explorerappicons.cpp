@@ -25,6 +25,7 @@
 #include <QVector>
 #include <atomic>
 #include <cstdlib>
+#include <cstring>
 #include <memory>
 #include <string>
 #include <vector>
@@ -293,6 +294,37 @@ private:
     struct Entry { Key key; QPixmap pixmap; };
     Spec spec_;
     std::vector<Entry> cache_;
+};
+
+
+// A thumbnail at its own (device independent) size, centred in the box the view hands out, with the application's icon on its lower right corner.
+class StampedThumbnailEngine final : public QIconEngine {
+public:
+    StampedThumbnailEngine(const QPixmap& thumbnail, const QIcon& app) : thumbnail_(thumbnail), app_(app) {}
+    QIconEngine* clone() const override { return new StampedThumbnailEngine(thumbnail_, app_); }
+    QString key() const override { return QStringLiteral("explorer-stamped-thumbnail"); }
+    bool isNull() override { return thumbnail_.isNull(); }
+    QSize actualSize(const QSize&, QIcon::Mode, QIcon::State) override { return thumbnail_.deviceIndependentSize().toSize(); }
+    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override {
+        QPixmap out(size.isEmpty() ? thumbnail_.size() : size);
+        out.fill(Qt::transparent);
+        QPainter p(&out);
+        paint(&p, QRect(QPoint(0, 0), out.deviceIndependentSize().toSize()), mode, state);
+        return out;
+    }
+    void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
+        const QSizeF size = thumbnail_.deviceIndependentSize();
+        const QPointF origin(rect.x() + (rect.width() - size.width()) / 2.0, rect.y() + (rect.height() - size.height()) / 2.0);
+        painter->drawPixmap(origin, thumbnail_);
+        const qreal edge = qMax(size.width(), size.height());
+        const int stamp = edge <= 64 ? 16 : edge <= 128 ? 24 : 48;
+        const qreal dpr = painter->device() ? painter->device()->devicePixelRatio() : 1.0;
+        const QPixmap mark = app_.pixmap(QSize(stamp, stamp), dpr, mode, state);
+        painter->drawPixmap(QPointF(origin.x() + size.width() - stamp, origin.y() + size.height() - stamp), mark);
+    }
+private:
+    QPixmap thumbnail_;
+    QIcon app_;
 };
 
 // ---------------------------------------------------------------- the worker
@@ -590,6 +622,15 @@ public:
 };
 
 Notifier* notifier() { return Hub::instance()->notifier(); }
+
+QIcon stampThumbnail(const Fm::FileInfo& info, const QImage& thumbnail) {
+    if(thumbnail.isNull() || QThread::currentThread() != QCoreApplication::instance()->thread()) return {};
+    const std::shared_ptr<const Fm::MimeType>& mime = info.mimeType();
+    if(!mime || std::strncmp(mime->name(), "video/", 6) != 0) return {};
+    const QIcon app = Hub::instance()->forFile(info);
+    if(app.isNull()) return {};
+    return QIcon(new StampedThumbnailEngine(QPixmap::fromImage(thumbnail), app));
+}
 
 QIcon forFile(const Fm::FileInfo& info) {
     if(QThread::currentThread() != QCoreApplication::instance()->thread()) return {};
