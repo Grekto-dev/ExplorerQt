@@ -1,124 +1,124 @@
-# Transferências: apresentação opt-in sobre o motor libfm-qt
+# Transfers: opt-in presentation on top of the libfm-qt engine
 
-## Evidência visual disponível
+## Available visual evidence
 
-A referência Windows está em `.state/fidelity/reference/phase2/20261031T0003-0300/TRANSFER_READY.json` (fora do Git). O diálogo real apareceu em amostras aos ~2,984 s e já não estava visível aos ~6,259 s; a cópia de 2 GiB terminou e o SHA-256 coincidiu. O estado observado em `paste_2s.png` estava recolhido, indicava 100%, barra verde, “Copiando 1 item”, “Mais detalhes” e ícones de pausa/cancelamento. O intervalo de desaparecimento é amostrado, não um tempo exato. Os controles não foram exercitados; nenhuma animação ou semântica de pause/resume é inferida.
+The Windows reference is in `.state/fidelity/reference/phase2/20261031T0003-0300/TRANSFER_READY.json` (outside Git). The real dialog appeared in samples at ~2.984 s and was no longer visible at ~6.259 s; the 2 GiB copy finished and the SHA-256 matched. The state observed in `paste_2s.png` was collapsed, showed 100%, a green bar, "Copiando 1 item" (Copying 1 item), "Mais detalhes" (More details) and pause/cancel icons. The disappearance interval is sampled, not an exact time. The controls were not exercised; no animation or pause/resume semantics is inferred.
 
-## Seam opt-in versionada
+## Versioned opt-in seam
 
-`patches/libfm-qt/0001-opt-in-progress-dialog.patch` adiciona à `Fm::FileOperation` um `DialogFactory` opt-in. Sem `setDialogFactory()`, o construtor de diálogo permanece o padrão upstream. Um consumidor pode registrar uma subclasse de `Fm::FileOperationDialog` que controla sua apresentação; os métodos de progresso, source/dest, conflito e erro são virtuais. O `FileOperation` continua sendo dono do job e continua roteando `fileExists` e erro à mesma instância do diálogo. Portanto não há segundo motor, duplicação do prompt nem mudança na política `SKIP`/`OVERWRITE`/`RENAME`/`RETRY`/`ABORT`.
+`patches/libfm-qt/0001-opt-in-progress-dialog.patch` adds an opt-in `DialogFactory` to `Fm::FileOperation`. Without `setDialogFactory()`, the dialog constructor remains the upstream default. A consumer can register a subclass of `Fm::FileOperationDialog` that controls its presentation; the progress, source/dest, conflict and error methods are virtual. `FileOperation` remains the owner of the job and keeps routing `fileExists` and errors to the same dialog instance. Therefore there is no second engine, no duplicated prompt and no change to the `SKIP`/`OVERWRITE`/`RENAME`/`RETRY`/`ABORT` policy.
 
-A API original de erro usa `ErrorAction&`; no Qt 6.8 a conexão `BlockingQueuedConnection` não conseguia enfileirar essa referência (aviso observado em execução e handler não chamado). O overlay acrescenta o sinal `Job::errorRequested(..., ErrorAction*)`, preserva o sinal antigo para consumidores existentes e conecta o fluxo de `FileOperation` ao novo sinal com `BlockingQueuedConnection`. O ponteiro é válido durante a chamada bloqueante e permite a resposta síncrona no mesmo contrato. Isso adiciona/alterar símbolos C++; reconstrua consumidores contra o overlay e não misture headers/ABI do SDK base com a biblioteca overlay.
+The original error API uses `ErrorAction&`; in Qt 6.8 the `BlockingQueuedConnection` connection could not queue that reference (a warning observed at run time and the handler was not called). The overlay adds the signal `Job::errorRequested(..., ErrorAction*)`, keeps the old signal for existing consumers and connects the `FileOperation` flow to the new signal with `BlockingQueuedConnection`. The pointer is valid during the blocking call and allows a synchronous answer under the same contract. This adds/changes C++ symbols; rebuild consumers against the overlay and do not mix headers/ABI of the base SDK with the overlay library.
 
-A fábrica é estática/global e deve ser instalada uma vez na inicialização, antes de iniciar operações, e limpa apenas quando não houver operação pendente. O default é `nullptr`. O patch mantém o motor GIO e as rotinas upstream de erro/conflito.
+The factory is static/global and must be installed once at start-up, before starting operations, and cleared only when no operation is pending. The default is `nullptr`. The patch keeps the GIO engine and the upstream error/conflict routines.
 
-## Build overlay isolado
+## Isolated overlay build
 
 `./scripts/fidelity/build-libfm-overlay.sh`:
 
-1. exige o checkout local libfm-qt no revision `4294f29` e verifica SHA-256 dos arquivos upstream listados no script;
-2. copia a fonte, incluindo a licença LGPL-2.1-or-later, para `.state/overlay-source/libfm-qt` e aplica o patch versionado;
-3. compila/instala exclusivamente em `.state/libfm-overlay-build` e `.state/libfm-overlay-prefix`;
-4. compila e executa `tests/transfer` usando a biblioteca privada.
+1. requires the local libfm-qt checkout at revision `4294f29` and verifies the SHA-256 of the upstream files listed in the script;
+2. copies the source, including the LGPL-2.1-or-later licence, to `.state/overlay-source/libfm-qt` and applies the versioned patch;
+3. builds/installs exclusively into `.state/libfm-overlay-build` and `.state/libfm-overlay-prefix`;
+4. builds and runs `tests/transfer` using the private library.
 
-O script não escreve em `.deps`, no prefixo SDK compartilhado nem na instalação do sistema. Os paths CMake exportados são absolutos ao worktree local, como o SDK existente.
+The script does not write to `.deps`, to the shared SDK prefix or to the system installation. The exported CMake paths are absolute to the local worktree, like the existing SDK.
 
-## Observer e lifecycle
+## Observer and lifecycle
 
-`ExplorerTransferController` é um observer emprestado, não dono do `Fm::FileOperationJob`. Estados: `Idle` antes de `markStarted()`, `Preparing` quando o proprietário declara que chamará `runAsync()`, `Running` após `preparedToRun`, `Cancelling` após pedido/sinal de `GCancellable`, `Finished` na publicação terminal do backend imediatamente antes de `Job::finished`, ou `Detached` se o job é destruído sem conclusão observada. `cancelled`/`cancellationRequested` descreve pedido de cancelamento, não terminalidade. O cancelamento não para timer nem conclui a operação.
+`ExplorerTransferController` is a borrowed observer, not the owner of the `Fm::FileOperationJob`. States: `Idle` before `markStarted()`, `Preparing` when the owner declares it will call `runAsync()`, `Running` after `preparedToRun`, `Cancelling` after a `GCancellable` request/signal, `Finished` at the backend's terminal publication immediately before `Job::finished`, or `Detached` if the job is destroyed without an observed completion. `cancelled`/`cancellationRequested` describes a cancellation request, not terminality. Cancelling neither stops the timer nor completes the operation.
 
-`Fm::Job` não fornece sinal de início separado de `preparedToRun`; o chamador do observer deve chamar `markStarted()` imediatamente antes de `runAsync()`. A conclusão publica contadores e o pedido real de cancelamento em `FileOperationJob::Completion`, com mutex e vida útil compartilhada independente, antes de emitir `finished`. O controller conserva somente um `shared_ptr<const Completion>`; todas as conexões do backend ao controller são enfileiradas. Nenhum callback worker captura/acessa o controller, seu relógio ou um `QPointer` do job. Assim, um handler de `finished` registrado antes pelo proprietário pode destruir o diálogo/controller sem disputar uma captura de counters. UI, estados locais e timer ficam exclusivamente na thread do controller; o snapshot terminal imutável tem precedência sobre qualquer estado local e sobre a destruição posterior do job. Destruir o observer não destrói nem cancela o job. Uso concorrente exige respeitar a thread-affinity do controller e o proprietário continua responsável por manter o job vivo até seu sinal terminal.
+`Fm::Job` provides no start signal separate from `preparedToRun`; the observer's caller must call `markStarted()` immediately before `runAsync()`. Completion publishes the counters and the real cancellation request in `FileOperationJob::Completion`, with a mutex and an independent shared lifetime, before emitting `finished`. The controller keeps only a `shared_ptr<const Completion>`; all connections from the backend to the controller are queued. No worker callback captures/accesses the controller, its clock or a `QPointer` of the job. Thus a `finished` handler registered earlier by the owner can destroy the dialog/controller without racing over a counters capture. UI, local states and timer live exclusively on the controller's thread; the immutable terminal snapshot takes precedence over any local state and over the later destruction of the job. Destroying the observer neither destroys nor cancels the job. Concurrent use requires respecting the controller's thread affinity and the owner remains responsible for keeping the job alive until its terminal signal.
 
-## Testes/evidência
+## Tests/evidence
 
-O teste usa `FileOperation` real e verifica factory opt-in, conflito com resposta `SKIP`, erro de destino inválido por `BlockingQueuedConnection`, preservação do conteúdo do destino, cópia real/hash de 2 GiB, cancelamento durante cópia, estados idle/preparing/running/cancelling/finished, snapshot final e destruição precoce do job/observer. Erro de origem ausente não produziu o fluxo de erro neste libfm-qt; o teste usa destino que é arquivo regular, não diretório. Teste de permissão foi omitido para não depender de execução não-root nem de permissões de host variáveis.
+The test uses a real `FileOperation` and verifies the opt-in factory, a conflict with a `SKIP` answer, an invalid-destination error through `BlockingQueuedConnection`, preservation of the destination content, a real 2 GiB copy/hash, cancellation during a copy, idle/preparing/running/cancelling/finished states, the final snapshot and early destruction of the job/observer. A missing-source error did not produce the error flow in this libfm-qt; the test uses a destination that is a regular file, not a directory. A permission test was omitted so as not to depend on non-root execution or on variable host permissions.
 
-## Pausa cooperativa delimitada
+## Bounded cooperative pause
 
-`Job::pause()`/`resume()` agora têm implementação para um caminho delimitado: `FileTransferJob::Mode::COPY` de exatamente um arquivo regular nativo para destino nativo, usando o callback de progresso de `g_file_copy()`. A cada callback, o motor alcança um checkpoint cooperativo e aguarda numa condition variable própria, sem manter o mutex dos contadores de progresso. `pause()` confirma apenas o pedido; o controller passa de `Pausing` a `Paused` somente após o callback reconhecer o checkpoint. `resume()` libera a espera. Cancelar acorda a condition variable e deixa GIO concluir a operação cancelada; pedidos repetidos e pedidos após `Finished` são no-op.
+`Job::pause()`/`resume()` now have an implementation for a bounded path: `FileTransferJob::Mode::COPY` of exactly one native regular file to a native destination, using the progress callback of `g_file_copy()`. At each callback, the engine reaches a cooperative checkpoint and waits on its own condition variable, without holding the mutex of the progress counters. `pause()` only acknowledges the request; the controller goes from `Pausing` to `Paused` only after the callback acknowledges the checkpoint. `resume()` releases the wait. Cancelling wakes the condition variable and lets GIO finish the cancelled operation; repeated requests and requests after `Finished` are no-ops.
 
-Atualização (w45, patch `0008-copy-in-blocks`): num arquivo local no MESMO sistema de arquivos o `g_file_copy()` do GIO 2.80 dava um único `copy_file_range` e um único callback, no fim; por isso o checkpoint (e o progresso por byte) só ocorria ao fim do arquivo. Esse caso agora é copiado pelo próprio job em blocos de 8 MiB, com o mesmo checkpoint (`waitWhilePaused()`) e o cancelamento olhados ANTES de cada bloco e o progresso atualizado depois de cada um: Pausar/Cancelar agem no meio do arquivo e a barra anda por byte (`docs/fidelity/copy-progress-same-filesystem.md`). Outros sistemas de arquivos continuam no `g_file_copy()` (callback por MiB).
+Update (w45, patch `0008-copy-in-blocks`): for a local file on the SAME filesystem, GIO 2.80's `g_file_copy()` made a single `copy_file_range` and a single callback, at the end; so the checkpoint (and per-byte progress) only happened at the end of the file. That case is now copied by the job itself in 8 MiB blocks, with the same checkpoint (`waitWhilePaused()`) and the cancellation checked BEFORE each block and the progress updated after each one: Pause/Cancel act in the middle of the file and the bar advances per byte (`docs/fidelity/copy-progress-same-filesystem.md`). Other filesystems stay on `g_file_copy()` (callback per MiB).
 
-`supportsPause()` retorna falso para MOVE/LINK, múltiplas fontes, diretórios, caminhos não nativos, provedores remotos e jobs que não sejam `FileTransferJob`. Não se anuncia suporte geral para GIO: callback, frequência e latência continuam dependentes do provedor; o contrato medido aqui é somente para arquivo local regular com cópia via `g_file_copy()`. Um pedido não equivale a confirmação: consumidores devem aguardar snapshot `paused`/estado `Paused`. O novo marcador `LIBFM_QT_COOPERATIVE_COPY_PAUSE_API` identifica a API overlay; reconstruir aplicação e consumidores contra o prefixo privado é obrigatório por mudança ABI.
+`supportsPause()` returns false for MOVE/LINK, multiple sources, directories, non-native paths, remote providers and jobs that are not a `FileTransferJob`. General support for GIO is not announced: callback, frequency and latency remain dependent on the provider; the contract measured here is only for a local regular file copied via `g_file_copy()`. A request is not a confirmation: consumers must wait for the `paused` snapshot/`Paused` state. The new marker `LIBFM_QT_COOPERATIVE_COPY_PAUSE_API` identifies the overlay API; rebuilding the application and consumers against the private prefix is mandatory because of the ABI change.
 
-O teste de integração usa uma fixture local materializada de 2 GiB: solicita pausa antes do início do job, espera confirmação do checkpoint, confirma que o destino já contém bytes mas ainda não chegou ao tamanho final, verifica tamanho estável por pelo menos 350 ms e ticks do event loop responsivos, retoma e compara SHA-256 de origem/destino. Testes adicionais cancelam enquanto pausado, verificam uma notificação por cancelamento interno/externo, capability falsa para LINK, e no-op de pause/resume após conclusão. A cópia completa de 2 GiB e o caminho de erro pointer-based também rodam contra a biblioteca overlay real sem `qRegisterMetaType` artificial nos testes.
+The integration test uses a materialised local 2 GiB fixture: it requests a pause before the job starts, waits for the checkpoint confirmation, confirms that the destination already contains bytes but has not yet reached the final size, verifies a stable size for at least 350 ms and responsive event-loop ticks, resumes and compares the SHA-256 of source/destination. Additional tests cancel while paused, verify one notification per internal/external cancellation, a false capability for LINK, and no-op pause/resume after completion. The complete 2 GiB copy and the pointer-based error path also run against the real overlay library without an artificial `qRegisterMetaType` in the tests.
 
 
-## Correção de concorrência S1/L1/L2/L3
+## Concurrency fix S1/L1/L2/L3
 
-O patch existente `0002` agora inclui `core/jobpausegate_p.h` (helper interno,
-sem API de debug da aplicação), `FileOperationJob::Completion`,
-`completion()` e o hook protegido `Job::publishCompletion(bool)`.
-`Job::requestCancellation()` retorna se o pedido venceu o corte terminal;
-o slot `cancel()` preserva sua assinatura e encaminha a esse método.
-`LIBFM_QT_COOPERATIVE_COPY_PAUSE_API` passa a 2. Há mudança de layout/vtable:
-reconstruir a biblioteca privada, aplicação e todos os testes/consumidores.
-Não misturar headers novos e a `.so` antiga.
+The existing patch `0002` now includes `core/jobpausegate_p.h` (an internal helper,
+no application debug API), `FileOperationJob::Completion`,
+`completion()` and the protected hook `Job::publishCompletion(bool)`.
+`Job::requestCancellation()` returns whether the request won the terminal cut;
+the `cancel()` slot keeps its signature and forwards to that method.
+`LIBFM_QT_COOPERATIVE_COPY_PAUSE_API` goes to 2. There is a layout/vtable change:
+rebuild the private library, the application and all tests/consumers.
+Do not mix new headers and the old `.so`.
 
-A publicação terminal e os controles do backend usam o mesmo mutex da pausa.
-O predicado usa uma flag de cancelamento protegida por esse mutex, não uma
-leitura externa de GCancellable que possa mudar/notificar no intervalo
-predicado/wait. Tanto `Job::cancel()` quanto o callback do GCancellable
-publicam por esse caminho. `g_cancellable_cancel()` e o sinal `cancelled`
-ficam fora do lock: o callback GLib é síncrono e readquire o mutex.
-O corte terminal sela os controles e publica o snapshot antes de qualquer
-handler de `finished`. Pedidos aceitos antes do corte permanecem registrados,
-mesmo se o sinal GUI só for despachado depois; pedidos posteriores não
-reabrem o job. `cancellationRequested` e o alias `cancelled` continuam sendo
-pedido, não uma declaração de sucesso/falha/cancelamento como resultado.
-Pausa/ACK são falsos no snapshot terminal. Finished e Detached são terminais
-para a interface pública; o controller continua emprestado e não cancela
-nem destrói o job ativo quando é destruído.
+Terminal publication and the backend controls use the same mutex as the pause.
+The predicate uses a cancellation flag protected by that mutex, not an external
+read of a GCancellable that could change/notify in the gap between
+predicate and wait. Both `Job::cancel()` and the GCancellable callback
+publish through that path. `g_cancellable_cancel()` and the `cancelled` signal
+stay outside the lock: the GLib callback is synchronous and re-acquires the mutex.
+The terminal cut seals the controls and publishes the snapshot before any
+`finished` handler. Requests accepted before the cut remain recorded,
+even if the GUI signal is only dispatched afterwards; later requests do not
+reopen the job. `cancellationRequested` and the `cancelled` alias remain a
+request, not a statement of success/failure/cancellation as an outcome.
+Pause/ACK are false in the terminal snapshot. Finished and Detached are terminal
+for the public interface; the controller stays borrowed and neither cancels
+nor destroys the active job when it is destroyed.
 
-Regressões executadas nesta correção:
+Regressions run in this fix:
 
-- Cancelamento no worker e GCancellable direto, com join antes de qualquer
-  despacho GUI: snapshot terminal já contém o pedido e a notificação posterior
-  é única. O teste original falhou na flag (RED).
-- Handler de finished conectado antes do observer bloqueia numa barreira;
-  GUI consulta counters/Finished, tenta controles e destrói o observer antes
-  de liberar o worker. O teste original retornou Preparing (RED).
-- A mesma primitiva privada utilizada por Job bloqueia no intervalo entre
-  predicado falso e wait. O cancelador é iniciado ali; a variante sem mutex
-  termina a notificação antes de wait e perde o wake (RED). O teste resgata
-  threads bloqueadas com resume; a versão corrigida acorda sem esse resgate.
-  Os deadlines de 200 ms/2 s são limites de observação/falha, não sleeps
-  usados para produzir a janela. Também foi exercitado GCancellable direto
-  no teste real de cópia pausada.
-- Controles do backend depois da publicação não podem reabrir pausa nem
-  cancelar um job já terminado (RED: pause era aceito).
+- Cancellation on the worker and direct GCancellable, with a join before any GUI
+  dispatch: the terminal snapshot already contains the request and the later notification
+  is unique. The original test failed on the flag (RED).
+- A finished handler connected before the observer blocks on a barrier;
+  the GUI queries counters/Finished, tries controls and destroys the observer before
+  releasing the worker. The original test returned Preparing (RED).
+- The same private primitive used by Job blocks in the gap between a false
+  predicate and the wait. The canceller is started there; the variant without a mutex
+  finishes the notification before the wait and loses the wake (RED). The test rescues blocked
+  threads with resume; the fixed version wakes up without that rescue.
+  The 200 ms/2 s deadlines are observation/failure limits, not sleeps
+  used to produce the window. A direct GCancellable was also exercised
+  in the real paused-copy test.
+- Backend controls after publication cannot reopen the pause nor
+  cancel an already finished job (RED: pause was accepted).
 
-Logs locais da worktree de correção: `.state/logs/red-cancel.log`,
+Local logs of the fix worktree: `.state/logs/red-cancel.log`,
 `green-cancel.log`, `red-publication.log`, `green-publication.log`,
 `red-wake.log`, `green-wake.log`, `red-terminal.log`, `green-terminal.log`
-e `full-suite-final.log`. A última execução completa retornou 23 passed,
-0 failed, 0 skipped, incluindo cópia materializada 2 GiB, pausa/ACK,
-estabilidade do destino, event loop, resume/hash, cancelamento, erro e SKIP.
-SHA-256 de origem/destino de 2 GiB:
+and `full-suite-final.log`. The last full run returned 23 passed,
+0 failed, 0 skipped, including the materialised 2 GiB copy, pause/ACK,
+destination stability, event loop, resume/hash, cancellation, error and SKIP.
+SHA-256 of the 2 GiB source/destination:
 `52cc8d15b836b3d498ad36d61a06e71ab0bd8118c22d43cef8db6419f2fff6bd`.
-A primeira execução completa teve um timeout do ACK visual de 4 GiB
-(5.200 ms versus limite de 5.000 ms); foi preservada em `full-suite.log`.
-O mesmo teste, sem alterar timeout/assertivas, passou isoladamente e na
-execução completa final. Avisos propagateSizeHints são do plugin offscreen.
+The first full run had one timeout of the visual ACK of 4 GiB
+(5,200 ms versus a limit of 5,000 ms); it was preserved in `full-suite.log`.
+The same test, without changing the timeout/assertions, passed in isolation and in the
+final full run. propagateSizeHints warnings come from the offscreen plugin.
 
-Não foi executado ASAN/TSAN. Barreiras cobrem as ordens descritas, não uma
-prova por enumeração de todos os escalonamentos; não se afirma que testes
-temporizados provem ausência universal de corrida. A segurança de lifetime
-se apoia também na remoção de todo callback worker que acessava o observer.
-Revisão independente e integração permanecem responsabilidade do pai.
+ASAN/TSAN was not run. Barriers cover the described orders, not a
+proof by enumeration of all schedules; it is not claimed that
+timed tests prove the universal absence of a race. Lifetime safety
+also rests on the removal of every worker callback that accessed the observer.
+Independent review and integration remain the parent's responsibility.
 
-### Reprodução e integração
+### Reproduction and integration
 
-Todos os diretórios abaixo pertencem à `.state/` da worktree; SDK é somente
-leitura. Não há novo patch a conectar: aplicar 0001 e o 0002 atualizado,
-nessa ordem, ao pin `4294f29ed314388f1f6d051ae0128320354e417a`.
-O 0002 também passa a modificar `core/fileoperationjob.h/.cpp`; o integrador
-responsável pelos guards deve acrescentar esses dois arquivos à verificação
-de hashes upstream. Nenhum script/guard/CMake foi modificado nesta correção.
+All the directories below belong to the worktree's `.state/`; the SDK is
+read-only. There is no new patch to wire in: apply 0001 and the updated 0002,
+in that order, to the pin `4294f29ed314388f1f6d051ae0128320354e417a`.
+0002 also now modifies `core/fileoperationjob.h/.cpp`; the integrator
+responsible for the guards must add those two files to the upstream hash
+verification. No script/guard/CMake was modified in this fix.
 
-Com o ambiente de `/home/pedro/win11-explorer-qt/.deps/env.sh` carregado,
-a biblioteca foi configurada em `.state/libfm-overlay-build`, instalada em
-`.state/libfm-overlay-prefix` e os testes configurados com:
+With the environment of `/home/pedro/win11-explorer-qt/.deps/env.sh` loaded,
+the library was configured in `.state/libfm-overlay-build`, installed in
+`.state/libfm-overlay-prefix` and the tests configured with:
 
 ```sh
 cmake -S tests/transfer -B .state/transfer-overlay-build \
@@ -133,8 +133,8 @@ LD_LIBRARY_PATH="$PWD/.state/libfm-overlay-prefix/lib:$LD_LIBRARY_PATH" \
  QT_QPA_PLATFORM=offscreen .state/transfer-overlay-build/tst_explorertransfercontroller
 ```
 
-O `ldd` dos testes resolveu a `.so` dentro do prefixo privado desta worktree
-(`.state/logs/ldd-tests.log`). Aplicação/core e testes gerais também foram
-recompilados em `.state/app-build`, fixando `fm-qt6_DIR` explicitamente para
-o mesmo overlay; configure/build retornaram 0. Os testes gerais da aplicação
-não foram executados nesta etapa. Não houve execução em :0, Xephyr ou VM.
+The `ldd` of the tests resolved the `.so` inside this worktree's private prefix
+(`.state/logs/ldd-tests.log`). The application/core and general tests were also
+rebuilt in `.state/app-build`, pinning `fm-qt6_DIR` explicitly to
+the same overlay; configure/build returned 0. The general application tests
+were not run at this stage. There was no run on :0, Xephyr or the VM.
