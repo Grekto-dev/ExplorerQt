@@ -1,304 +1,304 @@
-# Alinhamento vertical das barras e divisória da barra lateral (fase 8, onda 4)
+# Vertical alignment of the bars and the side bar divider (phase 8, wave 4)
 
-Pedido do usuário (2026-11-24): «1- ao expandir a barra lateral esquerda, a divisória precisa expandir junto; 2 e 3- subir os ícones alguns pixels pra
-ficarem verticalmente alinhados ao centro das respectivas barras e não colados nas bordas». A imagem marcada (`.state/p8/user/6-polish-markup.png`)
-resolveu a ambiguidade: **(1)** a linha horizontal da barra lateral acima de «Este Computador»; **(2)** os dois ícones de modo de exibição da barra
-de status; **(3)** o botão «Detalhes» da barra de comandos.
+User request (2026-11-24; translated from the Portuguese original): "1- when expanding the left side bar, the divider needs to expand along with it; 2 and 3- move the icons up a few pixels so
+they are vertically aligned to the center of their respective bars and not stuck to the edges". The marked-up image (`.state/p8/user/6-polish-markup.png`)
+resolved the ambiguity: **(1)** the side bar's horizontal line above "This PC"; **(2)** the two view mode icons of the status
+bar; **(3)** the "Details" button of the command bar.
 
-Material de referência (clean room, só capturas): `.state/p8/polish-ref/` (`MANIFEST.md` com SHA-256, `full/`, `crops/`, `data/`, `tools/`, `app/before|after`).
-Implementação: `pcmanfm/explorerstyle_nav.{h,cpp}`, `pcmanfm/statusbar.{h,cpp}`, `pcmanfm/explorerchrome.cpp`, `pcmanfm/explorercontent.cpp`.
-Testes: `tests/bars/tst_bars.cpp` (CTest `bars-{fluent,clean}-dpr{1,15,2}`).
+Reference material (clean room, captures only): `.state/p8/polish-ref/` (`MANIFEST.md` with SHA-256, `full/`, `crops/`, `data/`, `tools/`, `app/before|after`).
+Implementation: `pcmanfm/explorerstyle_nav.{h,cpp}`, `pcmanfm/statusbar.{h,cpp}`, `pcmanfm/explorerchrome.cpp`, `pcmanfm/explorercontent.cpp`.
+Tests: `tests/bars/tst_bars.cpp` (CTest `bars-{fluent,clean}-dpr{1,15,2}`).
 
-## 1. A divisória que não acompanhava o painel
+## 1. The divider that did not follow the pane
 
-**Qual era:** o separador de grupo de 1 px que o `NavDelegate` pinta na linha de «Este Computador» (entre o bloco de pastas e Este Computador/Rede).
-Estava fixo em **121 px** (`fillRect(left + 10, …, 121, 1)`), ou seja, só cobria o painel de 158 px; alargando o painel (arrastando o splitter) ele
-ficava no mesmo lugar. O splitter vertical, a barra de endereço e a barra de comandos nunca dependeram da largura do painel (diferença entre capturas
-de 3 larguras: 0 px acima da área de conteúdo, na VM).
+**What it was:** the 1 px group separator that the `NavDelegate` paints on the "This PC" row (between the folder block and This PC/Network).
+It was fixed at **121 px** (`fillRect(left + 10, …, 121, 1)`), i.e. it only covered the 158 px pane; when the pane was widened (dragging the splitter) it
+stayed in the same place. The vertical splitter, the address bar and the command bar never depended on the pane width (difference between captures
+at 3 widths: 0 px above the content area, in the VM).
 
-**Medição na VM** (Windows 11 pt-BR, 1440×900, 100 % físico, claro e escuro; janela própria em `C:\Users\Public\ExplorerFidelityPhase5\task-owned\p8b-nav`,
-divisor do painel arrastado por entrada QEMU de 158 → 258 → 358 px; `full/nav-{dark,light}-w{0-default,1,2,0b}.png`, `tools/measure_div.py`,
+**Measurement in the VM** (Windows 11 pt-BR, 1440×900, 100 % physical, light and dark; own window in `C:\Users\Public\ExplorerFidelityPhase5\task-owned\p8b-nav`,
+pane divider dragged by QEMU input from 158 → 258 → 358 px; `full/nav-{dark,light}-w{0-default,1,2,0b}.png`, `tools/measure_div.py`,
 `data/nav-divider-measure.txt`):
 
-| Largura do painel | Linha 1 px (y) | Primeira coluna | Última coluna | Cor claro / escuro |
+| Pane width | 1 px line (y) | First column | Last column | Color light / dark |
 |---|---|---|---|---|
-| 158 (padrão) | 294 e 614 (janela em y 40) | 78 = borda do painel + **10** | 198 = splitter (226) − **28** | #d6d6d6 / #383838 |
-| 258 | idem | 78 | 298 = splitter (326) − 28 | idem |
-| 358 | idem | 78 | 398 = splitter (426) − 28 | idem |
+| 158 (default) | 294 and 614 (window at y 40) | 78 = pane edge + **10** | 198 = splitter (226) − **28** | #d6d6d6 / #383838 |
+| 258 | same | 78 | 298 = splitter (326) − 28 | same |
+| 358 | same | 78 | 398 = splitter (426) − 28 | same |
 
-Regra: primeira coluna = borda esquerda do painel + 10; última coluna = **largura − 28** (inclusive); espessura 1 px; o preenchimento de seleção/hover e os alfinetes
-já acompanhavam a largura (usam `row.right()`), só o divisor não. A cor escura medida é **#383838** (o app usava #454545, «unchanged» da fase 5; claro #d6d6d6 já batia).
+Rule: first column = left edge of the pane + 10; last column = **width − 28** (inclusive); thickness 1 px; the selection/hover fill and the pins
+already followed the width (they use `row.right()`), only the divider did not. The measured dark color is **#383838** (the app used #454545, "unchanged" from phase 5; light #d6d6d6 already matched).
 
-**Correção:** `kExplorerNavDividerLeft = 10`, `kExplorerNavDividerRight = 27`; largura = largura do widget da árvore − 37. Cor escura → #383838.
-Antes/depois no app real (Xephyr privado, DPR 1, `app/before|after/*-10-larga*.png`, `tools/measure_div_app.py`):
+**Fix:** `kExplorerNavDividerLeft = 10`, `kExplorerNavDividerRight = 27`; width = tree widget width − 37. Dark color → #383838.
+Before/after in the real app (private Xephyr, DPR 1, `app/before|after/*-10-larga*.png`, `tools/measure_div_app.py`):
 
-| Largura do painel | antes: divisor | depois: divisor |
+| Pane width | before: divider | after: divider |
 |---|---|---|
-| 158 | x 10..130 (121 px), 27 px livres à direita | x 10..130 (121 px), 27 livres |
-| 256 | x 10..130, **125 px livres** | x 10..228 (219 px), 27 livres |
-| 356 | x 10..130, **225 px livres** | x 10..328 (319 px), 27 livres |
-| 456 | x 10..130, **325 px livres** | x 10..428 (419 px), 27 livres |
+| 158 | x 10..130 (121 px), 27 px free on the right | x 10..130 (121 px), 27 free |
+| 256 | x 10..130, **125 px free** | x 10..228 (219 px), 27 free |
+| 356 | x 10..130, **225 px free** | x 10..328 (319 px), 27 free |
+| 456 | x 10..130, **325 px free** | x 10..428 (419 px), 27 free |
 
-Teste RED/GREEN: `BarsTest::groupDividerFollowsThePaneWidth` (offscreen; alarga o splitter para 158/258/358/458 e mede primeira/última coluna da linha
-na grab da árvore, claro e escuro, DPR 1/1,5/2). RED na base (`pane 258: last 130 want 230`), GREEN depois.
+RED/GREEN test: `BarsTest::groupDividerFollowsThePaneWidth` (offscreen; widens the splitter to 158/258/358/458 and measures the first/last column of the line
+on the tree's grab, light and dark, DPR 1/1.5/2). RED on the base (`pane 258: last 130 want 230`), GREEN afterwards.
 
-### 1b. Onda 5 (item E) — a linha vai até a borda vertical da barra lateral (desvio deliberado do Windows medido) — **REVERTIDO na onda 7, ver §1d**
+### 1b. Wave 5 (item E) — the line goes to the vertical edge of the side bar (deliberate deviation from the measured Windows) — **REVERTED in wave 7, see §1d**
 
-> Histórico. O valor atual é o da §1d (recuo direito 27, a medida do Windows); o texto abaixo descreve o que existiu nas ondas 5 e 6.
+> History. The current value is the one in §1d (right inset 27, the Windows measurement); the text below describes what existed in waves 5 and 6.
 
-Pedido do usuário (2026-11-25): «queremos que o divisor horizontal da barra lateral esquerda (…) se estenda até a borda vertical da barra (atualmente,
-parece haver um padding ou algo do tipo)». O «padding» era o recuo direito medido na VM (28 px, tabela acima): o Windows para a linha 28 px antes da borda
-direita; o usuário quer a borda.
+User request (2026-11-25; translated from the Portuguese original): "we want the left side bar's horizontal divider (…) to extend to the bar's vertical edge (currently,
+there seems to be a padding or something like that)". The "padding" was the right inset measured in the VM (28 px, table above): Windows stops the line 28 px before the right
+edge; the user wants the edge.
 
-**Decisão:** o recuo direito é a constante única `kExplorerNavDividerRight` (`pcmanfm/explorerstyle_nav.h`), agora **0**; o recuo esquerdo continua
-`kExplorerNavDividerLeft = 10` (o usuário só falou da borda vertical). Para voltar ao Windows medido, basta `kExplorerNavDividerRight = 27` (a coluna
-final é `largura − 1 − recuo`; 27 reproduz «largura − 28»). **Este é um desvio deliberado do Windows medido, pedido pelo usuário**; as medidas da seção 1
-(10 px à esquerda, 28 px à direita, cor, espessura) continuam sendo a referência do Windows.
+**Decision:** the right inset is the single constant `kExplorerNavDividerRight` (`pcmanfm/explorerstyle_nav.h`), now **0**; the left inset remains
+`kExplorerNavDividerLeft = 10` (the user only mentioned the vertical edge). To go back to the measured Windows, it is enough to set `kExplorerNavDividerRight = 27` (the final
+column is `width − 1 − inset`; 27 reproduces "width − 28"). **This is a deliberate deviation from the measured Windows, requested by the user**; the measurements of section 1
+(10 px on the left, 28 px on the right, color, thickness) remain the Windows reference.
 
-**Última coluna útil:** a largura usada é a da *viewport* da árvore (não a do widget): sem barra de rolagem vertical ela é a largura do painel; com a
-barra visível a linha termina na última coluna antes da barra e nunca é pintada sobre ela.
+**Last usable column:** the width used is that of the tree's *viewport* (not of the widget): without a vertical scroll bar it is the pane width; with the
+bar visible the line ends at the last column before the bar and is never painted over it.
 
-Testes (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth` (painel de 158/258/358/458 px, claro e
-escuro: primeira coluna = 10 px, **última coluna = última coluna do painel, exata**), `groupDividerReachesTheEdgeOfAnOddPane` (201/257/333 px) e
-`groupDividerStopsAtAVisibleScrollBar` (barra de rolagem visível). RED na base (`last 366 want 387` a DPR 1,5: a linha parava 28 px antes), GREEN depois.
+Tests (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth` (pane of 158/258/358/458 px, light and
+dark: first column = 10 px, **last column = last column of the pane, exact**), `groupDividerReachesTheEdgeOfAnOddPane` (201/257/333 px) and
+`groupDividerStopsAtAVisibleScrollBar` (visible scroll bar). RED on the base (`last 366 want 387` at DPR 1.5: the line stopped 28 px before), GREEN afterwards.
 
-### 1d. Onda 7 (item G) — o desvio da §1b foi REVERTIDO a pedido do usuário
+### 1d. Wave 7 (item G) — the deviation of §1b was REVERTED at the user's request
 
-Pedido do usuário (2026-11-25), verbatim: «antes pedi para que o divisor horizontal da barra lateral esquerda se estendesse até a borda vertical da barra, mas
-não gostei do resultado, então pode reverter».
+User request (2026-11-25), verbatim (translated from the Portuguese original): "earlier I asked for the left side bar's horizontal divider to extend to the bar's vertical edge, but
+I did not like the result, so you can revert it".
 
-**Decisão:** `kExplorerNavDividerRight` (`pcmanfm/explorerstyle_nav.h`, constante única das **duas** divisórias: a de Este Computador e a de Início/fixadas da §1c)
-volta a **27**: a linha termina em **largura − 28** (última coluna, inclusive), a medida da VM da tabela da §1. O recuo esquerdo continua 10
-(`kExplorerNavDividerLeft`). **Esta é de novo a medida atual e a única regra**; não há mais desvio do Windows aqui. A largura continua proporcional ao painel
-(pedido da onda 4): `largura do viewport − 10 − 27`, então alargar o splitter alarga a linha, só o recuo direito é fixo. Com barra de rolagem vertical
-visível o recuo vale a partir da borda do viewport (a linha nunca passa sob a barra).
+**Decision:** `kExplorerNavDividerRight` (`pcmanfm/explorerstyle_nav.h`, the single constant of **both** dividers: the one for This PC and the Home/pinned one of §1c)
+goes back to **27**: the line ends at **width − 28** (last column, inclusive), the VM measurement of the table in §1. The left inset remains 10
+(`kExplorerNavDividerLeft`). **This is again the current measurement and the only rule**; there is no deviation from Windows here anymore. The width remains proportional to the pane
+(wave 4 request): `viewport width − 10 − 27`, so widening the splitter widens the line, only the right inset is fixed. With a visible vertical scroll bar
+the inset counts from the edge of the viewport (the line never goes under the bar).
 
-Testes (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth` (painel de 158/258/358/458 px, claro e escuro:
-primeira coluna = 10, **última coluna = largura − 28** ±1 px de dispositivo, e bem antes da borda), `firstGroupDividerSitsBetweenInicioAndThePinnedFolders` (a
-segunda divisória: mesma regra), `groupDividerKeepsTheMeasuredRightInsetOfAnOddPane` (201/257/333 px) e `groupDividerStopsBeforeAVisibleScrollBar`.
-RED no HEAD anterior (`pane 158 light: last 157 want 130`; a DPR 1,5: `last 236 want 196`), GREEN depois. O `tst_nav` não fixa o recuo direito (só mede um
-pixel a x = 40 da linha), então não precisou mudar.
+Tests (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth` (pane of 158/258/358/458 px, light and dark:
+first column = 10, **last column = width − 28** ±1 device px, and well before the edge), `firstGroupDividerSitsBetweenInicioAndThePinnedFolders` (the
+second divider: same rule), `groupDividerKeepsTheMeasuredRightInsetOfAnOddPane` (201/257/333 px) and `groupDividerStopsBeforeAVisibleScrollBar`.
+RED on the previous HEAD (`pane 158 light: last 157 want 130`; at DPR 1.5: `last 236 want 196`), GREEN afterwards. `tst_nav` does not pin the right inset (it only measures one
+pixel at x = 40 of the line), so it did not need to change.
 
-### 1e. Onda 11 (item J) — recuo direito = recuo esquerdo (DESVIO DELIBERADO do usuário, a terceira palavra dele)
+### 1e. Wave 11 (item J) — right inset = left inset (the user's DELIBERATE DEVIATION, his third word on it)
 
-Pedido do usuário (2026-11-26), verbatim: «o espaço entre a divisória e a margem (2) é significativamente maior que entre a margem e a divisória (1). vamos
-deixar 2 igual ao 1.» (print com as duas divisórias; 1 = borda esquerda da barra → início da linha, 2 = fim da linha → borda direita da barra).
+User request (2026-11-26), verbatim (translated from the Portuguese original): "the space between the divider and the margin (2) is significantly larger than between the margin and the divider (1). let's
+make 2 equal to 1." (screenshot with the two dividers; 1 = left edge of the bar → start of the line, 2 = end of the line → right edge of the bar).
 
-Histórico do recuo direito, em ordem: **28 px** medido no Windows (§1) → **0** a pedido (§1b, onda 5) → **28** de novo a pedido (§1d, onda 7) → **10** agora, igual
-ao recuo esquerdo. Vale a palavra mais recente: as medidas da VM (10 px à esquerda, 28 px à direita) continuam sendo a referência do *Windows*, mas o app
-**não** a segue mais neste ponto; é um desvio deliberado, registrado aqui.
+History of the right inset, in order: **28 px** measured on Windows (§1) → **0** on request (§1b, wave 5) → **28** again on request (§1d, wave 7) → **10** now, equal
+to the left inset. The most recent word prevails: the VM measurements (10 px on the left, 28 px on the right) remain the reference of *Windows*, but the app
+**no longer** follows it on this point; it is a deliberate deviation, recorded here.
 
-**Decisão:** `kExplorerNavDividerRight` (`pcmanfm/explorerstyle_nav.h`, constante única das **duas** divisórias: a de Início/fixadas e a de Este Computador) passou
-a ser definida como `= kExplorerNavDividerLeft` (10): a primeira coluna da linha é a 11ª do painel (10 livres) e a última é `largura − 11` (10 colunas livres
-à direita), em px lógicos, então a 150 % / 200 % são 15 / 20 px de dispositivo dos dois lados. A linha continua acompanhando o splitter (largura do viewport − 20),
-a cor (#d6d6d6 / #383838) e a posição vertical não mudaram; com barra de rolagem visível o recuo vale a partir da borda do viewport.
+**Decision:** `kExplorerNavDividerRight` (`pcmanfm/explorerstyle_nav.h`, the single constant of **both** dividers: the Home/pinned one and the This PC one) is now
+defined as `= kExplorerNavDividerLeft` (10): the first column of the line is the 11th of the pane (10 free) and the last is `width − 11` (10 free columns
+on the right), in logical px, so at 150 % / 200 % that is 15 / 20 device px on both sides. The line still follows the splitter (viewport width − 20),
+the color (#d6d6d6 / #383838) and the vertical position did not change; with a visible scroll bar the inset counts from the edge of the viewport.
 
-| painel (lógico) | linha antes (onda 7) | linha agora | livres à esquerda / à direita antes | agora |
+| pane (logical) | line before (wave 7) | line now | free on the left / right before | now |
 |---|---|---|---|---|
 | 158 | x 10..130 | x 10..147 | 10 / 27 | 10 / 10 |
 | 258 | x 10..230 | x 10..247 | 10 / 27 | 10 / 10 |
 
-Testes (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth`, `firstGroupDividerSitsBetweenInicioAndThePinnedFolders`,
-`groupDividerKeepsTheSymmetricRightInsetOfAnOddPane` (antes `…KeepsTheMeasuredRightInset…`) e `groupDividerStopsBeforeAVisibleScrollBar` agora exigem
-**colunas livres à direita == colunas livres à esquerda** (±1 px de dispositivo) e última coluna = `largura − 11`. RED na base 4e0bcd8 (`pane 158 light: last 130 want 147`;
-a DPR 1,5 `last 196 want 221`), GREEN depois.
+Tests (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth`, `firstGroupDividerSitsBetweenInicioAndThePinnedFolders`,
+`groupDividerKeepsTheSymmetricRightInsetOfAnOddPane` (formerly `…KeepsTheMeasuredRightInset…`) and `groupDividerStopsBeforeAVisibleScrollBar` now require
+**free columns on the right == free columns on the left** (±1 device px) and last column = `width − 11`. RED on base 4e0bcd8 (`pane 158 light: last 130 want 147`;
+at DPR 1.5 `last 196 want 221`), GREEN afterwards.
 
-### 1c. Onda 6 (item 1) — a SEGUNDA divisória: entre Início e as pastas fixadas
+### 1c. Wave 6 (item 1) — the SECOND divider: between Home and the pinned folders
 
-Pedido do usuário (capturas do app real × Windows): a barra lateral do Windows tem **duas** divisórias horizontais; o app só pintava a de «Este Computador».
+User request (captures of the real app × Windows): the Windows side bar has **two** horizontal dividers; the app only painted the one for "This PC".
 
-**Medição na VM** (as mesmas capturas da §1, `.state/p8/polish-ref/full/nav-{dark,light}-w0-default.png`, 100 %, 1440×900; nenhuma captura nova foi necessária;
-medido por PIL com `tools/measure_div.py` e o agrupamento de linhas de ícones): no Windows o painel lista
-`Início · Galeria · OneDrive | Área de Trabalho · Downloads · … · task-owned | Este Computador · …` e as linhas 1 px estão em **y = 294** (entre OneDrive e
-Área de Trabalho) e **y = 614** (entre task-owned e Este Computador):
+**Measurement in the VM** (the same captures as §1, `.state/p8/polish-ref/full/nav-{dark,light}-w0-default.png`, 100 %, 1440×900; no new capture was needed;
+measured by PIL with `tools/measure_div.py` and the grouping of icon rows): on Windows the pane lists
+`Início · Galeria · OneDrive | Área de Trabalho · Downloads · … · task-owned | Este Computador · …` (Home · Gallery · OneDrive | Desktop · Downloads · … · task-owned | This PC · …) and the 1 px lines are at **y = 294** (between OneDrive and
+Desktop) and **y = 614** (between task-owned and This PC):
 
-| | divisória 1 (antes das fixadas) | divisória 2 (antes de Este Computador) |
+| | divider 1 (before the pinned ones) | divider 2 (before This PC) |
 |---|---|---|
-| y (janela em y = 40) | 294 | 614 |
-| primeira / última coluna (painel de 158) | 78 / 198 (borda do painel + 10 / splitter − 28) | idem |
-| cor claro / escuro | #d6d6d6 / #383838 (pixel a pixel nas duas linhas) | idem |
-| passo entre o centro do último ícone do grupo e o do primeiro do grupo seguinte | OneDrive 261 → Área de Trabalho 325,5 = **64,5** | task-owned 581 → Este Computador 646 = **65** |
-| linha em relação ao centro do ícone acima / abaixo | +33 / −31,5 | +33 / −32 |
+| y (window at y = 40) | 294 | 614 |
+| first / last column (158 pane) | 78 / 198 (pane edge + 10 / splitter − 28) | same |
+| color light / dark | #d6d6d6 / #383838 (pixel by pixel on both lines) | same |
+| step between the center of the last icon of the group and that of the first of the next group | OneDrive 261 → Desktop 325.5 = **64.5** | task-owned 581 → This PC 646 = **65** |
+| line relative to the center of the icon above / below | +33 / −31.5 | +33 / −32 |
 
-As duas divisórias têm **a mesma geometria, cor e recuo**. **Decisão:** o app não tem Galeria nem OneDrive, então o ponto equivalente é o **limite entre Início e a
-primeira pasta fixada** (Downloads): a linha existe se a linha anterior da árvore é «Início» e a atual é uma pasta fixada
-(`NavDelegate::startsPinnedGroup`, `pcmanfm/explorerstyle_nav.cpp`). Sem pastas fixadas (home sem pastas XDG) não há linha, e «Este Computador» continua com a sua.
-Mesma geometria da existente: a linha da pasta ganha o espaço `kExplorerNavDividerExtra = 33` px acima dos seus 32 px (passo 65 = 32 + 33, igual ao de Este
-Computador), linha de 1 px a 16 px do topo da folga, primeira coluna `kExplorerNavDividerLeft = 10`, última coluna = última coluna útil do painel
-(`kExplorerNavDividerRight`, uma só constante para as duas linhas: 0 na onda 6, **27 desde a onda 7**, §1d), cor `explorerNavTokens().divider`. A folga é fundo (não recebe
-hover, clique, cursor de mão) como a de Este Computador, porque `extraTop()` já trata qualquer linha com `startsGroup`.
+The two dividers have **the same geometry, color and inset**. **Decision:** the app has neither Gallery nor OneDrive, so the equivalent point is the **boundary between Home and the
+first pinned folder** (Downloads): the line exists if the previous tree row is "Home" and the current one is a pinned folder
+(`NavDelegate::startsPinnedGroup`, `pcmanfm/explorerstyle_nav.cpp`). Without pinned folders (a home without XDG folders) there is no line, and "This PC" keeps its own.
+Same geometry as the existing one: the folder row gets the space `kExplorerNavDividerExtra = 33` px above its 32 px (step 65 = 32 + 33, equal to that of This
+PC), 1 px line 16 px from the top of the gap, first column `kExplorerNavDividerLeft = 10`, last column = last usable column of the pane
+(`kExplorerNavDividerRight`, a single constant for both lines: 0 in wave 6, **27 since wave 7**, §1d), color `explorerNavTokens().divider`. The gap is background (it gets no
+hover, click, hand cursor) like that of This PC, because `extraTop()` already handles any row with `startsGroup`.
 
-**No app real** (Xephyr privado, DPR 1, claro, `clean`): linhas 1 px em y = 210 e y = 467 (janela em y = 20), x = 31..178 em ambas (borda do painel em 21: recuo 10, última coluna 178 = painel de 158 px).
+**In the real app** (private Xephyr, DPR 1, light, `clean`): 1 px lines at y = 210 and y = 467 (window at y = 20), x = 31..178 on both (pane edge at 21: inset 10, last column 178 = 158 px pane).
 
-Teste: `BarsTest::firstGroupDividerSitsBetweenInicioAndThePinnedFolders` (claro/escuro × painel 158/258 × DPR 1/1,5/2 × Fluent/clean): passo 65 entre Início e
-Downloads, 32 entre as demais fixadas, linha na linha `top + 16`, primeira coluna = 10, última = largura − 28 (§1d; na onda 6 era a última do painel), **nenhuma** linha acima de Documentos nem de Início, a de Este
-Computador continua. RED na base (`Actual 32 Expected 65`), GREEN depois. Os testes de `tst_nav` que usavam o retângulo inteiro da linha Downloads
-(altura 32, centro) passaram a medir os 32 px de conteúdo (`bottom() + 1 − 32`).
+Test: `BarsTest::firstGroupDividerSitsBetweenInicioAndThePinnedFolders` (light/dark × pane 158/258 × DPR 1/1.5/2 × Fluent/clean): step 65 between Home and
+Downloads, 32 between the other pinned ones, line on the row `top + 16`, first column = 10, last = width − 28 (§1d; in wave 6 it was the last of the pane), **no** line above Documents nor Home, the one for This
+PC remains. RED on the base (`Actual 32 Expected 65`), GREEN afterwards. The `tst_nav` tests that used the whole rectangle of the Downloads row
+(height 32, center) now measure the 32 px of content (`bottom() + 1 − 32`).
 
-### 1f. Onda 47 — Início 7 px mais baixo (DESVIO DELIBERADO do usuário, a palavra dele vale sobre a medida)
+### 1f. Wave 47 — Home 7 px lower (the user's DELIBERATE DEVIATION, his word prevails over the measurement)
 
-Pedido: «só uma pequena alteração estética» com um par de recortes do painel lateral (escuro, 100 %, 219×83 px): `.state/p8/w47/inicio-hoje.png` (como está) e
-`inicio-quero.png` (como quero). Superfície = a linha **Início do painel lateral** (recorte: linha 1 px do fim da barra de comandos em y = 12, divisória
-vertical do painel em x = 205, a do botão «Novo» em x = 102 nas linhas 0–5; o painel começa em y = 13). Medido por PIL: as imagens são idênticas **exceto** a
-linha Início, 7 px mais baixa (ícone y 28–39 → 35–46, texto 34–39 → 41–46, x iguais); a divisória sob ela (y = 67, #383838) **não** se moveu. Um render do app
-da base 9e57d333 (Xephyr privado, escuro, DPR 1, pt_BR) é **pixel a pixel igual** ao «hoje» na região do texto (diferença máxima 0) e na linha do fim da barra de
-comandos/divisória (y = 55 abaixo dela, como no recorte): o «hoje» é este mesmo app, não outra versão/escala.
+Request: "just a small aesthetic change" (translated from the Portuguese original) with a pair of side pane crops (dark, 100 %, 219×83 px): `.state/p8/w47/inicio-hoje.png` (as it is) and
+`inicio-quero.png` (as I want it). Surface = the **Home row of the side pane** (crop: 1 px line at the end of the command bar at y = 12, the pane's vertical
+divider at x = 205, that of the "New" button at x = 102 on rows 0–5; the pane starts at y = 13). Measured by PIL: the images are identical **except** for the
+Home row, 7 px lower (icon y 28–39 → 35–46, text 34–39 → 41–46, same x); the divider under it (y = 67, #383838) did **not** move. A render of the app
+from base 9e57d333 (private Xephyr, dark, DPR 1, pt_BR) is **pixel for pixel equal** to the "today" image in the text region (maximum difference 0) and on the line at the end of the
+command bar/divider (y = 55 below it, as in the crop): the "today" image is this same app, not another version/scale.
 
-| (coordenadas do painel, px lógicos) | antes | depois |
+| (pane coordinates, logical px) | before | after |
 |---|---|---|
-| espaço acima de Início (`kExplorerNavTopInset`) | 6 (REPORT §5, medido na VM) | **13** (= 6 + `kExplorerNavInicioShift` 7) |
-| 32 px de Início | 6–37 | **13–44** |
-| espaço acima de Downloads (`kExplorerNavPinnedGroupExtra`) | 33 | **26** (33 − 7) |
-| divisória sob Início (`kExplorerNavDividerAbove` = 17 acima dos 32 px da linha) | 54 (topo + 16 de 33) | **54** (topo + 9 de 26) |
-| 32 px de Downloads, Documentos…, Este Computador e o resto | 71–102, 103–… | **iguais** (71–102, 103–…) |
+| space above Home (`kExplorerNavTopInset`) | 6 (REPORT §5, measured in the VM) | **13** (= 6 + `kExplorerNavInicioShift` 7) |
+| 32 px of Home | 6–37 | **13–44** |
+| space above Downloads (`kExplorerNavPinnedGroupExtra`) | 33 | **26** (33 − 7) |
+| divider under Home (`kExplorerNavDividerAbove` = 17 above the row's 32 px) | 54 (top + 16 of 33) | **54** (top + 9 of 26) |
+| 32 px of Downloads, Documents…, This PC and the rest | 71–102, 103–… | **same** (71–102, 103–…) |
 
-Mudou só a linha Início: a folga do primeiro grupo encolheu 7 px na mesma medida em que a de cima cresceu, então a divisória e tudo abaixo ficam onde estavam
-(o recorte mostra só até y = 82; as linhas abaixo da divisória estão fora dele, e «tudo o mais igual» foi a leitura mais conservadora do par). A folga de
-33 px acima de «Este Computador» e a linha dela (topo + 16) não mudam. Hover, preenchimento, mão e clique seguem `hitIndex` (só os 32 px de conteúdo): os 13 px
-acima de Início e os 26 acima de Downloads são fundo. Vale no claro e no escuro, DPR 1/1,5/2, RTL (só muda a vertical), Fluent/Windows/clean (a geometria é da
-linha, não do ícone).
+Only the Home row changed: the gap of the first group shrank 7 px by the same amount that the one above grew, so the divider and everything below stay where they were
+(the crop only shows up to y = 82; the rows below the divider are outside it, and "everything else the same" was the most conservative reading of the pair). The
+33 px gap above "This PC" and its line (top + 16) do not change. Hover, fill, hand and click follow `hitIndex` (only the 32 px of content): the 13 px
+above Home and the 26 above Downloads are background. It applies in light and dark, DPR 1/1.5/2, RTL (only the vertical changes), Fluent/Windows/clean (the geometry belongs to the
+row, not to the icon).
 
-**Contradiz medidas da VM** (§1c e REPORT §5): Início a 6 px do topo e a divisória a +33 px do centro do ícone de cima (aqui: 22 → 29 e 33 → 25 px do centro
-de Início, pois o app não tem Galeria/OneDrive entre os dois). O usuário quer assim.
+**Contradicts VM measurements** (§1c and REPORT §5): Home 6 px from the top and the divider at +33 px from the center of the icon above (here: 22 → 29 and 33 → 25 px from the center
+of Home, since the app has no Gallery/OneDrive between the two). The user wants it this way.
 
-Testes: `tst_nav` `firstRowStartsThirteenPixelsBelowThePaneTop` (era `…SixPixels…`) e `inicioIsSevenPixelsLowerAndTheRestOfThePaneStaysPut` (centro da
-tinta do ícone/do texto = 29, divisória em 54, Downloads 71, Documentos 103, Este Computador no mesmo lugar, mão/hover/clique só em 13–44; CTest
-`nav-ui`, `nav-sidebar-dpr{15,2}`); `tst_bars` `firstGroupDividerSitsBetweenInicioAndThePinnedFolders` (passo 58 entre Início e Downloads, linha em topo + 9).
+Tests: `tst_nav` `firstRowStartsThirteenPixelsBelowThePaneTop` (was `…SixPixels…`) and `inicioIsSevenPixelsLowerAndTheRestOfThePaneStaysPut` (center of the
+icon/text ink = 29, divider at 54, Downloads 71, Documents 103, This PC in the same place, hand/hover/click only on 13–44; CTest
+`nav-ui`, `nav-sidebar-dpr{15,2}`); `tst_bars` `firstGroupDividerSitsBetweenInicioAndThePinnedFolders` (step 58 between Home and Downloads, line at top + 9).
 
-## 2. Ícones fora do centro vertical das barras
+## 2. Icons off the vertical center of the bars
 
-### Método
-Referência = **centro vertical da caixa de tinta** de cada glifo na VM, em linhas contadas do topo da janela (borda externa = linha 0, formato
-`(primeira+última)/2`), claro = escuro (`data/vm-reference-centres.json`; capturas `full/nav-*-w0-default.png` + as de 3840×2160 da fase 7 como
-conferência independente: mesmos valores). A janela do app em Xephyr tem exatamente a mesma geometria de barras (título linhas 1–39, endereço 40–87,
-comandos 88–135, conteúdo desde 136), então o desvio é `medido − referência`. O app foi capturado no Xephyr privado (clean e Fluent, claro e escuro,
-DPR 1) e os mesmos números saem do teste de pixel offscreen (DPR 1/1,5/2). **O Windows não centra a maioria dos glifos**: na barra de comandos os
-glifos ficam **+1,0** e os rótulos **+1,0…1,5** abaixo do centro geométrico (111,5), e a referência mantém isso.
+### Method
+Reference = **vertical center of the ink box** of each glyph in the VM, in rows counted from the top of the window (outer edge = row 0, format
+`(first+last)/2`), light = dark (`data/vm-reference-centres.json`; captures `full/nav-*-w0-default.png` + the 3840×2160 ones from phase 7 as an
+independent check: same values). The app window in Xephyr has exactly the same bar geometry (title rows 1–39, address 40–87,
+commands 88–135, content from 136), so the deviation is `measured − reference`. The app was captured in the private Xephyr (clean and Fluent, light and dark,
+DPR 1) and the same numbers come out of the offscreen pixel test (DPR 1/1.5/2). **Windows does not center most glyphs**: on the command bar the
+glyphs sit **+1.0** and the labels **+1.0…1.5** below the geometric center (111.5), and the reference keeps that.
 
-### Causas encontradas
-1. **Barra de status** — `QStatusBar` começa seus itens 3 px abaixo do topo (`vbox->addSpacing(3)`): o widget dos dois botões de 24 px ficava em y=3, com o fundo
-   **cortado pela borda da janela** (3 px para fora) e o glifo 3 px baixo. No Windows a caixa de 24 px ocupa a barra inteira (linhas 708..731). Correção: a caixa
-   dos botões é filha livre da barra em y=0; um espaçador permanente de mesma largura mantém o layout (`StatusBar::eventFilter` a acompanha).
-2. **Barra de comandos** — `QToolBar#explorerCommands QToolButton { padding:4px 5px 0 5px }` (herança do item 12, «mantém glifo e rótulo onde a VM mediu»)
-   punha glifo e rótulo **2 px abaixo** do que a VM mede agora, em **todos** os botões, incluindo «Detalhes» (item 3). Correção: `padding:0 5px 0 5px`.
-   Os quatro ícones pintados por `CommandIcon` (Novo, Classificar, Visualizar, Detalhes no Fluent) já vinham compensados por `translate(…, -3)`; viraram `-1`
-   (o glifo do clean usa SVG e já ficou certo só com o padding). Os 4 hashes de `fluentIconsOfTheWiredControlsAreUnchanged` foram regravados por esse deslocamento de 2 px.
-3. **Botão «+» de nova aba** — 2,5 px acima do Windows (margens 4/2 → 6/0, centro da tinta 21,5 → 23,5; Windows 24,0).
-4. **Cabeçalho de colunas** — o rótulo «Nome» ficava 2 px abaixo (centro 14,0; Windows 12,0 com cabeçalho de 24 px): retângulo do texto encurtado 4 px embaixo.
+### Causes found
+1. **Status bar** — `QStatusBar` starts its items 3 px below the top (`vbox->addSpacing(3)`): the widget of the two 24 px buttons sat at y=3, with the background
+   **cut off by the window edge** (3 px outside) and the glyph 3 px low. On Windows the 24 px box occupies the whole bar (rows 708..731). Fix: the box
+   of the buttons is a free child of the bar at y=0; a permanent spacer of the same width keeps the layout (`StatusBar::eventFilter` follows it).
+2. **Command bar** — `QToolBar#explorerCommands QToolButton { padding:4px 5px 0 5px }` (inherited from item 12, "keeps glyph and label where the VM measured")
+   put glyph and label **2 px below** what the VM measures now, on **all** the buttons, including "Details" (item 3). Fix: `padding:0 5px 0 5px`.
+   The four icons painted by `CommandIcon` (New, Sort, View, Details in Fluent) were already compensated by `translate(…, -3)`; they became `-1`
+   (the clean glyph uses SVG and came out right with the padding alone). The 4 hashes of `fluentIconsOfTheWiredControlsAreUnchanged` were rewritten because of that 2 px shift.
+3. **"+" new tab button** — 2.5 px above Windows (margins 4/2 → 6/0, ink center 21.5 → 23.5; Windows 24.0).
+4. **Column header** — the "Name" label sat 2 px low (center 14.0; Windows 12.0 with a 24 px header): text rectangle shortened by 4 px at the bottom.
 
-### Desvios > 1 px antes → depois (centro da tinta, linhas desde o topo da janela; DPR 1, escuro; claro idêntico)
-«Barra de status»: relativo ao centro da barra (24 px). «Cabeçalho»: relativo ao topo do cabeçalho.
+### Deviations > 1 px before → after (ink center, rows from the top of the window; DPR 1, dark; light identical)
+"Status bar": relative to the center of the bar (24 px). "Header": relative to the top of the header.
 
-| Superfície | Item | Windows | Antes (clean) | Depois (clean) | Antes (Fluent) | Depois (Fluent) |
+| Surface | Item | Windows | Before (clean) | After (clean) | Before (Fluent) | After (Fluent) |
 |---|---|---|---|---|---|---|
-| título/abas | + nova aba | +24.0 | 21.5 (-2.5) | 23.5 (-0.5) | 21.5 (-2.5) | 23.5 (-0.5) |
-| barra de comandos | Novo texto | +113.5 | 115.0 (+1.5) | 113.0 (-0.5) | 115.0 (+1.5) | 113.0 (-0.5) |
-| barra de comandos | Recortar | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
-| barra de comandos | Copiar | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
-| barra de comandos | Colar | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
-| barra de comandos | Renomear | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
-| barra de comandos | Compartilhar | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
-| barra de comandos | Excluir | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
-| barra de comandos | Classificar texto | +113.0 | 115.0 (+2.0) | 113.0 (+0.0) | 115.0 (+2.0) | 113.0 (+0.0) |
-| barra de comandos | Visualizar texto | +113.0 | 115.0 (+2.0) | 113.0 (+0.0) | 115.0 (+2.0) | 113.0 (+0.0) |
-| barra de comandos | Mais ⋯ | +113.0 | 114.5 (+1.5) | 112.5 (-0.5) | 114.5 (+1.5) | 112.5 (-0.5) |
-| barra de comandos | Detalhes ícone | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 112.5 (+0.0) | 112.5 (+0.0) |
-| barra de comandos | Detalhes texto | +113.0 | 115.0 (+2.0) | 113.0 (+0.0) | 115.0 (+2.0) | 113.0 (+0.0) |
-| barra de status | modo Ícones grandes | +0.0 | 3.0 (+3.0) | 0.0 (+0.0) | 3.0 (+3.0) | 0.0 (+0.0) |
-| cabeçalho | "Nome" (texto) | +12.0 | 14.0 (+2.0) | 12.0 (+0.0) | 14.0 (+2.0) | 12.0 (+0.0) |
+| title/tabs | + new tab | +24.0 | 21.5 (-2.5) | 23.5 (-0.5) | 21.5 (-2.5) | 23.5 (-0.5) |
+| command bar | New text | +113.5 | 115.0 (+1.5) | 113.0 (-0.5) | 115.0 (+1.5) | 113.0 (-0.5) |
+| command bar | Cut | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| command bar | Copy | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| command bar | Paste | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| command bar | Rename | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| command bar | Share | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| command bar | Delete | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 114.5 (+2.0) | 112.5 (+0.0) |
+| command bar | Sort text | +113.0 | 115.0 (+2.0) | 113.0 (+0.0) | 115.0 (+2.0) | 113.0 (+0.0) |
+| command bar | View text | +113.0 | 115.0 (+2.0) | 113.0 (+0.0) | 115.0 (+2.0) | 113.0 (+0.0) |
+| command bar | More ⋯ | +113.0 | 114.5 (+1.5) | 112.5 (-0.5) | 114.5 (+1.5) | 112.5 (-0.5) |
+| command bar | Details icon | +112.5 | 114.5 (+2.0) | 112.5 (+0.0) | 112.5 (+0.0) | 112.5 (+0.0) |
+| command bar | Details text | +113.0 | 115.0 (+2.0) | 113.0 (+0.0) | 115.0 (+2.0) | 113.0 (+0.0) |
+| status bar | Large icons mode | +0.0 | 3.0 (+3.0) | 0.0 (+0.0) | 3.0 (+3.0) | 0.0 (+0.0) |
+| header | "Name" (text) | +12.0 | 14.0 (+2.0) | 12.0 (+0.0) | 14.0 (+2.0) | 12.0 (+0.0) |
 
-Na barra de comandos o «Detalhes» (item 3 do pedido) passou de ícone 114,5 / rótulo 115,0 para 112,5 / 113,0 (Windows 112,5 / 113,0), que é o centro do botão de 36 px;
-a placa do botão (6 px acima / 4 abaixo, medida no item 12) não mudou. Contagem de desvios > 1 px: **15 → 0** (clean) e **14 → 0** (Fluent), claro e escuro.
-Fora da tabela, `modo Detalhes` da barra de status também era −1,0 (agora 0,0).
+On the command bar "Details" (item 3 of the request) went from icon 114.5 / label 115.0 to 112.5 / 113.0 (Windows 112.5 / 113.0), which is the center of the 36 px button;
+the button plate (6 px above / 4 below, measured in item 12) did not change. Count of deviations > 1 px: **15 → 0** (clean) and **14 → 0** (Fluent), light and dark.
+Outside the table, the status bar's `Details mode` was also −1.0 (now 0.0).
 
-### Tudo o que foi medido e ficou dentro de 1 px (sem mudança)
-Título: ícone da aba, ✕ da aba, minimizar/maximizar/fechar. Endereço: voltar/avançar/subir/atualizar, ícone silhueta, chevron do crumb, lupa da busca.
-Comandos: chevrons ⌄ (112,5), Novo ícone. Barra lateral: ícones (0,0/−0,5), chevron da árvore (0,0; Windows +0,5), setas de ordenação (1,5; Windows 2,0).
-Status: divisor, modo Ícones grandes. Este Computador/painel Detalhes (captura máxima da p8): título do grupo, chevron do grupo e textos dos blocos dentro de 1 px.
-No limite exato de 1,0 px (aceitos pelo teste, não corrigidos; o próprio Windows tem ±0,5 de arredondamento de fonte):
+### Everything that was measured and stayed within 1 px (no change)
+Title: tab icon, tab ✕, minimize/maximize/close. Address: back/forward/up/refresh, silhouette icon, crumb chevron, search magnifier.
+Commands: chevrons ⌄ (112.5), New icon. Side bar: icons (0.0/−0.5), tree chevron (0.0; Windows +0.5), sort arrows (1.5; Windows 2.0).
+Status: divider, Large icons mode. This PC/Details pane (maximum capture of p8): group title, group chevron and block texts within 1 px.
+At the exact limit of 1.0 px (accepted by the test, not corrected; Windows itself has ±0.5 of font rounding):
 
-| Superfície | Item | Windows | Medido | Desvio |
+| Surface | Item | Windows | Measured | Deviation |
 |---|---|---|---|---|
-| título/abas | ícone da aba | +23.0 | 24.0 | +1.0 |
-| barra de status | texto "N itens" | -0.5 | -1.5 | -1.0 |
-| barra lateral | texto Início | -0.5 | 0.5 | +1.0 |
-| barra lateral | alfinete (linha fixada) | +0.5 | -0.5 | -1.0 |
+| title/tabs | tab icon | +23.0 | 24.0 | +1.0 |
+| status bar | "N items" text | -0.5 | -1.5 | -1.0 |
+| side bar | Home text | -0.5 | 0.5 | +1.0 |
+| side bar | pin (pinned row) | +0.5 | -0.5 | -1.0 |
 
-### Testes (`tests/bars/tst_bars.cpp`)
-Mede a caixa de tinta por ROI do widget real (grab da janela, fundo = cor mais frequente do ROI) e compara com a tabela da VM, tolerância 1 px lógico
-(+0,5 px de dispositivo com DPR fracionário; rótulos de texto +0,5 px lógico fora de 100 %, porque a VM só existe a 100 % e a fonte é rasterizada por dispositivo):
-`barGlyphsSitOnTheMeasuredCentre` (comandos, endereço, título/abas, busca, ícone silhueta), `statusModeButtonsAreCentredInTheStatusBar` (geometria: primeira e última
-linha da barra + centros 12,5/11,5 + texto 11,0), `columnHeaderLabelAndArrowSitOnTheMeasuredRows`, `navigationRowsKeepTheirGlyphsOnTheRowCentre`, `groupDividerFollowsThePaneWidth`.
-Claro e escuro × Fluent e clean × DPR 1/1,5/2. Prova RED: com `pcmanfm/` revertido para a base, 8 dos 12 casos do DPR 1 falham (log `.state/bars-red-clean-dpr1.log`:
-divisor 130 ≠ 230; rótulo Novo 115,0 ≠ 113,5; botões de modo fora da barra; cabeçalho 14,0 ≠ 12,0).
+### Tests (`tests/bars/tst_bars.cpp`)
+They measure the ink box by ROI of the real widget (window grab, background = most frequent color of the ROI) and compare with the VM table, tolerance 1 logical px
+(+0.5 device px with fractional DPR; text labels +0.5 logical px away from 100 %, because the VM only exists at 100 % and the font is rasterized per device):
+`barGlyphsSitOnTheMeasuredCentre` (commands, address, title/tabs, search, silhouette icon), `statusModeButtonsAreCentredInTheStatusBar` (geometry: first and last
+row of the bar + centers 12.5/11.5 + text 11.0), `columnHeaderLabelAndArrowSitOnTheMeasuredRows`, `navigationRowsKeepTheirGlyphsOnTheRowCentre`, `groupDividerFollowsThePaneWidth`.
+Light and dark × Fluent and clean × DPR 1/1.5/2. RED proof: with `pcmanfm/` reverted to the base, 8 of the 12 DPR 1 cases fail (log `.state/bars-red-clean-dpr1.log`:
+divider 130 ≠ 230; New label 115.0 ≠ 113.5; mode buttons outside the bar; header 14.0 ≠ 12.0).
 
-## 2b. Onda 11 — três ajustes pedidos pelo usuário (a palavra mais recente vale sobre as medidas)
+## 2b. Wave 11 — three adjustments requested by the user (the most recent word prevails over the measurements)
 
-### K. Ícones dos dropdowns da barra de comandos 5 px mais à direita (DESVIO DELIBERADO do usuário)
+### K. Command bar dropdown icons 5 px further right (the user's DELIBERATE DEVIATION)
 
-Pedido (2026-11-26), verbatim: «os ícones do dropdown de visualizar estão muito à esquerda, colados à margem do botão, o que fica esteticamente feio; vamos delocá-los
-alguns pixel para a direita (uns 5px acho que será suficiente)».
+Request (2026-11-26), verbatim (translated from the Portuguese original): "the icons of the view dropdown are too far to the left, stuck to the button's margin, which looks aesthetically ugly; let's move them
+a few pixels to the right (about 5px I think will be enough)".
 
-**Antes** (print de 1920 px: placa de hover começando em x≈521, tinta do ícone em x≈524–540): a caixa de 16 px do ícone começava **exatamente na borda esquerda da
-placa** (QSS: `padding-left:12px` do item + 2 de margem; no retrato do menu: caixa do ícone a 7 px da borda externa do menu, placa a partir de 7 − 0), com a arte dos
-ícones 1–3 px dentro da caixa. O rótulo começava 17 px depois da caixa do ícone.
+**Before** (1920 px screenshot: hover plate starting at x≈521, icon ink at x≈524–540): the 16 px icon box started **exactly at the left edge of the
+plate** (QSS: the item's `padding-left:12px` + 2 of margin; in the menu snapshot: icon box 7 px from the outer edge of the menu, plate from 7 − 0), with the art of
+icons 1–3 px inside the box. The label started 17 px after the icon box.
 
-**Depois:** a caixa do ícone começa **5 px lógicos** dentro da placa (escala com o DPR, porque é QSS em px lógicos) e o rótulo acompanha os mesmos 5 px, então o
-espaço ícone→texto continua 17 px; o menu fica 5 px mais largo (a largura vem da própria QSS; sem texto cortado). Implementação: `ExplorerAnimation::commandMenuStyleSheet()`
-(`pcmanfm/exploreranimation.cpp`) = `menuStyleSheet()` + `QMenu::icon { margin-left:10px; } QMenu::item { padding-left:17px; }` (o QSS centra o ícone numa coluna que cresce com
-`margin-left`: a caixa se move por metade da margem, por isso 2 × 5), constante `kCommandMenuIconShift = 5`.
+**After:** the icon box starts **5 logical px** inside the plate (it scales with the DPR, because it is QSS in logical px) and the label follows by the same 5 px, so the
+icon→text space remains 17 px; the menu becomes 5 px wider (the width comes from the QSS itself; no clipped text). Implementation: `ExplorerAnimation::commandMenuStyleSheet()`
+(`pcmanfm/exploreranimation.cpp`) = `menuStyleSheet()` + `QMenu::icon { margin-left:10px; } QMenu::item { padding-left:17px; }` (QSS centers the icon in a column that grows with
+`margin-left`: the box moves by half the margin, hence 2 × 5), constant `kCommandMenuIconShift = 5`.
 
-| menu | caixa do ícone (a partir do retângulo do item) antes → depois | rótulo antes → depois | largura do menu (DPR 1) |
+| menu | icon box (from the item rectangle) before → after | label before → after | menu width (DPR 1) |
 |---|---|---|---|
-| Visualizar | 2 → 7 | 39–40 → 44–45 | 188 → 193 |
-| Novo (Pasta) | 2 → 7 | 39 → 44 | 204 → 209 |
-| Classificar (Crescente/Decrescente) | 2 → 7 | 39 → 44 | 268 → 273 |
+| View | 2 → 7 | 39–40 → 44–45 | 188 → 193 |
+| New (Folder) | 2 → 7 | 39 → 44 | 204 → 209 |
+| Sort (Ascending/Descending) | 2 → 7 | 39 → 44 | 268 → 273 |
 
-**Consistência:** Novo, Classificar e Visualizar (e o submenu «Mostrar» de Visualizar, por herança) usam a mesma folha e tinham o mesmo defeito: todos mudaram. O menu avançado (o
-chevron; sem ícones) e o **menu de contexto do clique direito (medido) não mudaram**: continuam em `menuStyleSheet()` / na folha própria do `explorercontextmenu`.
+**Consistency:** New, Sort and View (and View's "Show" submenu, by inheritance) use the same sheet and had the same defect: all of them changed. The advanced menu (the
+chevron; no icons) and the **right-click context menu (measured) did not change**: they remain on `menuStyleSheet()` / on `explorercontextmenu`'s own sheet.
 
-Teste: `BarsTest::commandBarMenuIconsSitFiveLogicalPxFurtherRight` (`tests/bars/tst_bars.cpp`; abre os três menus, mede por pixels a caixa do ícone e o rótulo de cada linha com ícone,
-claro e escuro, DPR 1/1,5/2, Fluent e clean). RED na base (`explorerNew / &Folder: icon box 2 px inside the plate, want 7`), GREEN depois.
+Test: `BarsTest::commandBarMenuIconsSitFiveLogicalPxFurtherRight` (`tests/bars/tst_bars.cpp`; opens the three menus, measures by pixels the icon box and the label of each row with an icon,
+light and dark, DPR 1/1.5/2, Fluent and clean). RED on the base (`explorerNew / &Folder: icon box 2 px inside the plate, want 7`), GREEN afterwards.
 
-### L. O chevron «Menu avançado» sobe para a linha do endereço, à direita da pesquisa, 70 % maior (DESVIO DELIBERADO do usuário)
+### L. The "Advanced menu" chevron moves up to the address row, to the right of the search, 70 % bigger (the user's DELIBERATE DEVIATION)
 
-> **SUPERADO na onda 19** (`w19-chrome.md`): o botão foi para o canto superior esquerdo, ao lado da primeira aba, e a pesquisa voltou a 253 px. O texto abaixo é a história.
+> **SUPERSEDED in wave 19** (`w19-chrome.md`): the button went to the upper-left corner, next to the first tab, and the search went back to 253 px. The text below is history.
 
-Pedido (2026-11-26), verbatim: «vamos aumentar o ícone do V circulado em 70% e move-lo para o lado direito da barra de pesquisa, como apontado na imagem anexa. para não
-ficar apertado ou esteticamente desagradável, vamos diminuir um pouco a barra de busca para abrir espaço para encaixar o menu V, mantendo tudo dentro dos limites que já está
-bem definido no programa».
+Request (2026-11-26), verbatim (translated from the Portuguese original): "let's increase the icon of the circled V by 70% and move it to the right side of the search bar, as pointed out in the attached image. so that it is not
+cramped or aesthetically unpleasant, let's make the search bar a bit smaller to make room to fit the V menu, keeping everything within the limits that are already
+well defined in the program".
 
-**O controle:** o «V» é o `QToolButton#explorerAdvanced` («Menu avançado», `InstantPopup`): o botão que ficava logo à direita de «···» (`explorerMore`) na barra de comandos
-(x≈696, y≈113 no print de 1920) e abre o menu clássico do aplicativo (Arquivo, Editar, Exibir, Ir, Favoritos, Ferramentas, Ajuda). Não é o menu de overflow: a barra de comandos
-não tem lógica de overflow dependente dele (só o passo dos seis botões de ícone, `kCompactBelow = 820`, que não usa a posição nem a largura do chevron); ela apenas ganhou 32 px livres no fim.
+**The control:** the "V" is the `QToolButton#explorerAdvanced` ("Advanced menu", `InstantPopup`): the button that sat right after "···" (`explorerMore`) on the command bar
+(x≈696, y≈113 in the 1920 screenshot) and opens the application's classic menu (File, Edit, View, Go, Bookmarks, Tools, Help). It is not the overflow menu: the command bar
+has no overflow logic that depends on it (only the step of the six icon buttons, `kCompactBelow = 820`, which uses neither the position nor the width of the chevron); it simply gained 32 px free at the end.
 
-**Depois** (`pcmanfm/explorerchrome.cpp`, constantes `kAdvancedIconSize`, `kAdvancedButtonSize`, `kRowGap`, `kSearchWidth`):
+**After** (`pcmanfm/explorerchrome.cpp`, constants `kAdvancedIconSize`, `kAdvancedButtonSize`, `kRowGap`, `kSearchWidth`):
 
-| | antes | depois |
+| | before | after |
 |---|---|---|
-| onde | barra de comandos, depois de «···» (botão 32 × 36) | linha do endereço (48 px), **à direita da pesquisa**, borda direita alinhada com onde a pesquisa terminava (1 borda + 3 + 8 = 11 px da borda da janela) |
-| glifo (`iconSize`) | 20 px | **34 px** (20 × 1,7); tinta medida 13,0 × 8,0 px lógicos no clean (a tinta é a do desenho, só maior) |
-| placa | 32 × 36 | **40 × 40** (cabe nos 48 px da linha, centrada; a placa cresceu para conter o glifo de 34 px), mesmas cores de hover/pressed dos botões da linha (`navHover`/`navPressed`) |
-| pesquisa (1104 px de janela) | x 839..1092, **253** px | x 839..1044, **205** px = 253 − (40 + 8): largura do botão + a folga de 8 px que já separa cada par de campos da linha |
-| barra de endereço | x 202..831 | **idêntica** (a barra expande; o espaço que a pesquisa cedeu foi para o botão, que ficou onde terminava a pesquisa) |
+| where | command bar, after "···" (32 × 36 button) | address row (48 px), **to the right of the search**, right edge aligned with where the search used to end (1 border + 3 + 8 = 11 px from the window edge) |
+| glyph (`iconSize`) | 20 px | **34 px** (20 × 1.7); ink measured 13.0 × 8.0 logical px in clean (the ink is the drawing's own, just bigger) |
+| plate | 32 × 36 | **40 × 40** (fits the row's 48 px, centered; the plate grew to contain the 34 px glyph), same hover/pressed colors as the row's buttons (`navHover`/`navPressed`) |
+| search (1104 px window) | x 839..1092, **253** px | x 839..1044, **205** px = 253 − (40 + 8): button width + the 8 px gap that already separates each pair of fields in the row |
+| address bar | x 202..831 | **identical** (the bar expands; the space the search gave up went to the button, which stayed where the search used to end) |
 
-Folgas da linha: endereço→pesquisa 8, pesquisa→chevron 8, chevron→borda direita 11 (igual à da pesquisa antes). Limites mantidos: margens da janela, linha de 48 px, endereço ≥ 160 px
-(verificado a 760 px, o mínimo da janela; pedidos de 700 px são limitados pela janela a 760 px), campos de 32 px.
+Row gaps: address→search 8, search→chevron 8, chevron→right edge 11 (same as the search's before). Limits kept: window margins, 48 px row, address ≥ 160 px
+(verified at 760 px, the window minimum; requests of 700 px are limited by the window to 760 px), 32 px fields.
 
-**Comportamento preservado:** tooltip e nome acessível «Menu avançado»; `focusPolicy` StrongFocus; objectName `explorerAdvanced`. **Ordem de Tab** = ordem visual da esquerda para a
-direita: … barra de endereço, **pesquisa, chevron**, depois a barra de comandos (`setTabOrder(explorerSearch_, advanced)`). O menu abre ancorado no botão **pelo canto direito**
-(`RightAnchoredMenu`: borda direita do menu = borda direita do botão, limitada à tela; antes o Qt o alinhava à esquerda e só o invertia ao estourar a tela).
-Estilo: `QToolBar#explorerNavigation QToolButton#explorerAdvanced` (a regra antiga era de `#explorerCommands`).
+**Preserved behavior:** tooltip and accessible name "Advanced menu"; `focusPolicy` StrongFocus; objectName `explorerAdvanced`. **Tab order** = visual order from left to
+right: … address bar, **search, chevron**, then the command bar (`setTabOrder(explorerSearch_, advanced)`). The menu opens anchored to the button **by the right corner**
+(`RightAnchoredMenu`: right edge of the menu = right edge of the button, limited to the screen; before, Qt aligned it to the left and only inverted it when overflowing the screen).
+Style: `QToolBar#explorerNavigation QToolButton#explorerAdvanced` (the old rule belonged to `#explorerCommands`).
 
-Testes (`tests/bars/tst_bars.cpp`, claro e escuro, Fluent e clean, DPR 1/1,5/2): `advancedChevronSitsRightOfTheSearchOnTheAddressRow` (janela de 760/900/1280/1920 px: está na linha de cima, não na
-de comandos; ordem endereço < pesquisa < chevron sem sobreposição; folgas 8/8/11; placa 40 × 40 centrada; `iconSize` 34; pesquisa = 253 − (40 + 8); endereço ≥ 160; More < Detalhes dentro da
-barra; nome/tooltip/foco; glifo desenhado e centrado por pixels), `advancedMenuIsAnchoredByItsRightCorner`, `tabGoesFromTheSearchFieldToTheChevron`. RED na base (`the chevron must live in the address row`;
-`menu right 798, button right 711`; Tab não ia da pesquisa ao chevron), GREEN depois. Atualizados por consequência: `tests/chrome/tst_explorerchrome.cpp` (pesquisa 205, fim em 1044, `iconSize` 34, 11 botões na barra de comandos, a tinta do chevron ×1,7 sobre o fundo da linha).
+Tests (`tests/bars/tst_bars.cpp`, light and dark, Fluent and clean, DPR 1/1.5/2): `advancedChevronSitsRightOfTheSearchOnTheAddressRow` (window of 760/900/1280/1920 px: it is on the top row, not on
+the command one; order address < search < chevron without overlap; gaps 8/8/11; 40 × 40 plate centered; `iconSize` 34; search = 253 − (40 + 8); address ≥ 160; More < Details inside the
+bar; name/tooltip/focus; glyph drawn and centered by pixels), `advancedMenuIsAnchoredByItsRightCorner`, `tabGoesFromTheSearchFieldToTheChevron`. RED on the base (`the chevron must live in the address row`;
+`menu right 798, button right 711`; Tab did not go from the search to the chevron), GREEN afterwards. Updated as a consequence: `tests/chrome/tst_explorerchrome.cpp` (search 205, end at 1044, `iconSize` 34, 11 buttons on the command bar, the chevron ink ×1.7 over the row background).
 
-## 3. NÃO MEDIDO / em aberto
-* **Windows a 150 %/200 %**: a VM só foi capturada a 100 %; nesses DPR a conferência é o mesmo valor em px lógicos (os testes passam a 1,5 e 2).
-* **✕ de limpar da busca** (aparece só com texto) e o **chevron da árvore de pastas** em todas as linhas: sem captura de referência da VM dedicada (o chevron foi medido 0,0 contra +0,5 de um só ponto).
-* **Ícone de unidade da página Este Computador**: a arte do Windows (disco com logotipo, 33 px de altura) é outra; só o rodapé coincide (71 × 70). Alinhamento de centro não comparável.
-* **✕ da aba**: o glifo do app tem 12×12 px e o do Windows 9×9 (centros 23,5 × 23,0); é tamanho, não alinhamento, e não foi alterado.
-* **Botão «Detalhes»**: o glifo agora está centrado no botão como no Windows; se o usuário ainda o achar baixo, o que restaria é a posição da placa (6 acima/4 abaixo, medida na onda 2), não o glifo.
-* Texto «N itens» (−1,0), rótulo das linhas da barra lateral (+1,0), alfinete (−1,0) e ícone da aba (+1,0) ficaram no limite; mover 1 px quebraria testes fotométricos antigos sem ganho medido.
+## 3. NOT MEASURED / open
+* **Windows at 150 %/200 %**: the VM was only captured at 100 %; at those DPRs the check is the same value in logical px (the tests pass at 1.5 and 2).
+* **Search clear ✕** (appears only with text) and the **folder tree chevron** on every row: no dedicated VM reference capture (the chevron was measured 0.0 against +0.5 from a single point).
+* **Drive icon of the This PC page**: the Windows art (disk with a logo, 33 px high) is different; only the bottom edge coincides (71 × 70). Center alignment not comparable.
+* **Tab ✕**: the app's glyph is 12×12 px and Windows' is 9×9 (centers 23.5 × 23.0); it is size, not alignment, and was not changed.
+* **"Details" button**: the glyph is now centered in the button as on Windows; if the user still finds it low, what would remain is the position of the plate (6 above/4 below, measured in wave 2), not the glyph.
+* The "N items" text (−1.0), the side bar row label (+1.0), the pin (−1.0) and the tab icon (+1.0) stayed at the limit; moving 1 px would break old photometric tests with no measured gain.
