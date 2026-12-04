@@ -463,6 +463,7 @@ public:
     void invalidate() {   // the user's choice or the installed applications changed: look again at every type already known, once
         invalidateTimer_.stop();
         ++epoch_;
+        Q_EMIT notifier_->associationsChanged();
         { QMutexLocker lock(&g_chainMutex); g_chainKey.clear(); }   // a theme directory may have gained the icon of a new application
         requeueAll();
     }
