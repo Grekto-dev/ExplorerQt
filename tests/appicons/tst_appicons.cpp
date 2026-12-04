@@ -229,7 +229,10 @@ private Q_SLOTS:
         ExplorerFolderProxy proxy;
         proxy.setSourceModel(&model);
         QTRY_COMPARE_WITH_TIMEOUT(proxy.rowCount(), 7, 10000);
-        QTest::qWait(400);
+        QTRY_VERIFY_WITH_TIMEOUT(px(decoration(proxy, u"a.txt"_s), 48) == makeIcon(48, fillOf(48), 3), 5000);   // the batch of the other types has landed
+        for(const QString& name : {u"sub"_s, u"run.sh"_s}) (void)decoration(proxy, name);
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerAppIcons::pendingForTests(), 0, 5000);
+        QTest::qWait(300);
         // (the private mimeapps.list names the fake notepad for folders, shell scripts and shortcuts too: it must still not be drawn)
         for(const QString& name : {u"sub"_s, u"run.sh"_s}) {
             const auto info = infoOf(proxy, name);

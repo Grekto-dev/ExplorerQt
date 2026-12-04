@@ -426,7 +426,7 @@ public:
     Notifier* notifier() const { return notifier_; }
 
     QIcon forFile(const Fm::FileInfo& info) {
-        if(!enabled_) return {};
+        if(!enabled_ || info.isDir() || info.isShortcut() || info.isDesktopEntry()) return {};   // three pointer compares: never a folder, a link or a launcher
         const std::shared_ptr<const Fm::MimeType>& mime = info.mimeType();   // by reference: no atomic count per painted row
         if(!mime) return {};
         auto it = entries_.constFind(mime.get());
