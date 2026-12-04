@@ -1,141 +1,141 @@
-# Confiabilidade do teste de pausa visual real
+# Reliability of the real visual pause test
 
-Escopo: `liveOperationPauseButtonWaitsForBackendAck`, sobre o snapshot
-`337002eb8b54ce9e486e7e1a1106eb24a0b50459`. Nenhuma mudança no controlador,
-no diálogo, no motor libfm-qt ou nos patches do overlay.
+Scope: `liveOperationPauseButtonWaitsForBackendAck`, on snapshot
+`337002eb8b54ce9e486e7e1a1106eb24a0b50459`. No change to the controller,
+the dialog, the libfm-qt engine, or the overlay patches.
 
-## Reprodução e causalidade
+## Reproduction and causality
 
-O suite completo do integrador falhou com 22 passes e uma falha: o `QTRY`
-da legenda `Retomar` tinha limite de 5.000 ms; Qt informou que 8.300 ms teriam
-sido suficientes. A cópia independente de 2 GiB com SHA-256 passou em
-5.469 ms (5,469 segundos), não em 5 ms. Log: `.state/parent-transfer-337.txt`.
+The integrator's full suite failed with 22 passes and one failure: the `QTRY`
+on the `Retomar` (Resume) caption had a 5,000 ms limit; Qt reported that 8,300 ms
+would have been enough. The independent 2 GiB copy with SHA-256 passed in
+5,469 ms (5.469 seconds), not in 5 ms. Log: `.state/parent-transfer-337.txt`.
 
-Dois processos novos executaram somente o teste alvo, sem retry automático:
+Two fresh processes ran only the target test, with no automatic retry:
 
-- `.state/pause-qa-target-1.log`: mantendo o limite original, o pedido foi
-  observado em 1.062 ms, com 116.129.792 bytes no destino e ACK falso. Na
-  amostra de 16.033 ms, ainda havia pedido sem ACK, `Pausando…`, progresso
-  publicado zero e 1.069.285.376 bytes no destino. O teste falhou. Os eventos
-  periódicos da GUI continuaram sendo processados. Portanto, o ACK estava
-  ausente no backend; não era apenas uma legenda atrasada.
-- `.state/pause-qa-target-2.log`: execução exclusivamente diagnóstica com
-  janela maior para observar o checkpoint, não uma correção aceita. Pedido
-  em 996 ms; ACK/legenda em 2.168 ms, com 2.147.479.552 bytes no destino.
-  `.state/pause-qa-syscalls-2.log`, coletado com `strace -f -ttt -T`, mostrou
-  `FICLONE` recusado (`EOPNOTSUPP`) e `copy_file_range` solicitando os 4 GiB,
-  retornando 2.147.479.552 bytes após 2,045780 s. Após retomar, outra chamada
-  desse tamanho levou 8,229534 s. Esses tempos variam entre execuções.
+- `.state/pause-qa-target-1.log`: with the original limit kept, the request was
+  observed at 1,062 ms, with 116,129,792 bytes at the destination and ACK false. At
+  the 16,033 ms sample, there was still a request without ACK, `Pausando…`
+  (Pausing…), published progress at zero, and 1,069,285,376 bytes at the destination.
+  The test failed. The GUI's periodic events kept being processed. So the ACK
+  was missing in the backend; it was not just a delayed caption.
+- `.state/pause-qa-target-2.log`: a purely diagnostic run with a larger
+  window to observe the checkpoint, not an accepted fix. Request
+  at 996 ms; ACK/caption at 2,168 ms, with 2,147,479,552 bytes at the destination.
+  `.state/pause-qa-syscalls-2.log`, collected with `strace -f -ttt -T`, showed
+  `FICLONE` refused (`EOPNOTSUPP`) and `copy_file_range` requesting the 4 GiB,
+  returning 2,147,479,552 bytes after 2.045780 s. After resuming, another call
+  of that size took 8.229534 s. These times vary between runs.
 
-A implementação lida foi a do overlay realmente carregado:
-`FileTransferJob::copyRegularFile()` chama `g_file_copy()`;
-`gfileCopyProgressCallback()` chama `waitWhilePaused()` ANTES de publicar o
-progresso. `JobPauseGate::wait()` é quem publica ACK. Portanto, tamanho no
-filesystem pode crescer enquanto o progresso publicado permanece zero e o
-pedido ainda aguarda a próxima callback. A chamada síncrona em curso não é
-interrompida por esse pedido cooperativo. O trace de syscalls comprova essa
-via de cópia; a execução vermelha não foi rastreada por strace, portanto sua
-syscall específica e sua duração exata não foram medidas.
+The implementation read was that of the overlay actually loaded:
+`FileTransferJob::copyRegularFile()` calls `g_file_copy()`;
+`gfileCopyProgressCallback()` calls `waitWhilePaused()` BEFORE publishing
+progress. `JobPauseGate::wait()` is what publishes the ACK. Therefore, the size on the
+filesystem can grow while the published progress stays at zero and the
+request is still waiting for the next callback. The synchronous call in
+progress is not interrupted by this cooperative request. The syscall trace confirms
+this copy path; the red run was not traced with strace, so its specific
+syscall and exact duration were not measured.
 
-O diálogo normal é criado por timer de 1 s (`SHOW_DLG_DELAY`), depois do
-início da operação. Esperar esse timer para então pedir pausa acrescentava
-outra corrida: em armazenamento rápido a cópia poderia terminar antes da
-criação/clique. Não se identificou nesta investigação um bug de estado que
-justificasse modificar produção. Scheduler, cache e disco podem afetar os
-tempos, mas suas contribuições individuais não foram isoladas. Há I/O
-concorrente de outros trabalhos/VM; isto não é benchmark isolado.
+The normal dialog is created by a 1 s timer (`SHOW_DLG_DELAY`), after the
+operation starts. Waiting for that timer and only then requesting the pause added
+another race: on fast storage the copy could finish before the
+dialog was created/clicked. This investigation did not identify a state bug
+that would justify changing production code. Scheduler, cache, and disk may affect the
+timings, but their individual contributions were not isolated. There is
+concurrent I/O from other jobs/VM; this is not an isolated benchmark.
 
-## Fixture e contrato do teste corrigido
+## Fixture and contract of the fixed test
 
-A fixture ainda materializa 4 GiB e executa o `Fm::FileOperation::Copy`, o
-`FileTransferJob`, o diálogo e os cliques reais. Uma conexão de teste ao sinal
-`preparedToRun`, posterior ao handler bloqueante normal de `FileOperation`,
-retém o worker até o timer normal criar o diálogo e o clique solicitar pausa.
-Esse rendezvous tem watchdog de 15 s e não publica ACK nem copia bytes.
+The fixture still materializes 4 GiB and runs `Fm::FileOperation::Copy`, the
+`FileTransferJob`, the dialog, and the real clicks. A test connection to the
+`preparedToRun` signal, after the normal blocking handler of `FileOperation`,
+holds the worker until the normal timer creates the dialog and the click requests a pause.
+This rendezvous has a 15 s watchdog and neither publishes an ACK nor copies bytes.
 
-Com o worker retido, o teste exige pedido real, ACK falso, estado `Pausing`,
-legenda `Pausando…` desabilitada e despacho de eventos GUI sem oferecer
-`Retomar`. Só então libera o worker. A pausa precisa ser confirmada pelo
-checkpoint real do GIO, ter `0 < bytes no destino < 4 GiB` e habilitar
-`Retomar`. A estabilidade é amostrada a cada aproximadamente 10 ms durante
-pelo menos 300 ms, com ACK ainda verdadeiro e pelo menos cinco ticks do timer
-GUI de 25 ms. Retomar precisa retirar o pedido e concluir a cópia de 4 GiB.
-A prova independente `reportsRealTwoGiBCopyProgressAndIntegrity` permanece
-inalterada: materialização, progresso, pausa, retomada e SHA-256 origem/destino.
+With the worker held, the test requires a real request, ACK false, `Pausing` state,
+the `Pausando…` caption disabled, and GUI event dispatch without offering
+`Retomar`. Only then does it release the worker. The pause must be confirmed by the
+real GIO checkpoint, have `0 < bytes at the destination < 4 GiB`, and enable
+`Retomar`. Stability is sampled roughly every 10 ms for
+at least 300 ms, with ACK still true and at least five ticks of the 25 ms
+GUI timer. Resuming must withdraw the request and finish the 4 GiB copy.
+The independent proof `reportsRealTwoGiBCopyProgressAndIntegrity` remains
+unchanged: materialization, progress, pause, resume, and source/destination SHA-256.
 
-Mudança explícita no contrato de teste: remover o SLA não contratado de ACK
-em 5 s. ACK e conclusão compartilham UM orçamento finito de I/O de 180 s,
-herdado do orçamento que o teste já concedia à conclusão, sem reiniciá-lo na
-retomada. `qWaitFor` observa os eventos/estados e falha no limite, sem a
-segunda janela implícita de `QTRY`. Esse orçamento é uma proteção operacional
-do teste pesado, não uma garantia de latência de pausa do produto nem prova
-de que todo disco responderá em 180 s. O timeout externo do runner/CTest
-continua valendo e pode encerrar antes em máquinas excessivamente lentas.
+Explicit change to the test contract: the uncontracted 5 s ACK SLA is removed.
+ACK and completion share ONE finite I/O budget of 180 s,
+inherited from the budget the test already granted to completion, without restarting it on
+resume. `qWaitFor` observes the events/states and fails at the limit, without the
+implicit second window of `QTRY`. This budget is an operational safeguard of the
+heavy test, not a guarantee of product pause latency nor proof
+that every disk will respond within 180 s. The external timeout of the runner/CTest
+still applies and may end the run earlier on excessively slow machines.
 
-`PAUSE_TRACE` registra relógio monotônico, fase, estado do controlador real,
-pedido/ACK do job, progresso, bytes no destino, ticks GUI e legenda. A métrica
-`ack_latency_ms` inclui os 75 ms deliberados de observação sem ACK no
-rendezvous; `checkpoint_wait_ms` começa na liberação do worker. Não medir
-latência de produto com esses números como se a fixture não interferisse.
-A limpeza restaura a factory e libera/cancela o worker mesmo em falha; se o
-cancelamento também exceder seu limite, preserva e identifica a fixture ainda
-ativa em vez de remover arquivos debaixo do worker.
+`PAUSE_TRACE` records the monotonic clock, phase, real controller state,
+job request/ACK, progress, bytes at the destination, GUI ticks, and caption. The
+`ack_latency_ms` metric includes the 75 ms of deliberate no-ACK observation in the
+rendezvous; `checkpoint_wait_ms` starts when the worker is released. Do not measure
+product latency with these numbers as if the fixture did not interfere.
+Cleanup restores the factory and releases/cancels the worker even on failure; if
+the cancellation also exceeds its limit, it preserves and identifies the still-active
+fixture instead of removing files from under the worker.
 
-Não há promessa de pausa instantânea, de preempção de syscall, de cobertura
-de todos os filesystems ou de paridade temporal com o Windows. Um filesystem
-que complete os 4 GiB numa única operação/reflink não satisfaz a precondição
-de pausa parcial desta fixture e deve falhar explicitamente, não virar skip
-ou aceitar pausa após a cópia completa.
+There is no promise of instant pause, syscall preemption, coverage
+of all filesystems, or timing parity with Windows. A filesystem
+that completes the 4 GiB in a single operation/reflink does not satisfy the
+partial-pause precondition of this fixture and must fail explicitly, not become a skip
+or accept a pause after the complete copy.
 
-## Ambiente e logs
+## Environment and logs
 
-Build incremental: `.state/transfer-overlay-build`, no máximo dois jobs.
-SDK somente leitura: `/home/pedro/win11-explorer-qt/.deps/env.sh`.
-`LD_LIBRARY_PATH` coloca `.state/libfm-overlay-prefix/lib` antes do SDK;
-`.state/pause-qa-ldd.txt` confirma a resolução de `libfm-qt6.so.17` para o
-prefix privado desta worktree. `QT_QPA_PLATFORM=offscreen`, TMPDIR scratch e
-runtime XDG privado; sem VM, display pessoal ou instalação de sistema.
+Incremental build: `.state/transfer-overlay-build`, at most two jobs.
+Read-only SDK: `/home/pedro/win11-explorer-qt/.deps/env.sh`.
+`LD_LIBRARY_PATH` puts `.state/libfm-overlay-prefix/lib` before the SDK;
+`.state/pause-qa-ldd.txt` confirms that `libfm-qt6.so.17` resolves to the private
+prefix of this worktree. `QT_QPA_PLATFORM=offscreen`, scratch TMPDIR, and a private
+XDG runtime; no VM, personal display, or system installation.
 
-O primeiro build encontrou um caminho absoluto de CMake removido do cache
-uv; regenerar o mesmo build com o CMake resolvido pelo SDK corrigiu a
-infraestrutura. Não foi uma falha do teste. O log de build diagnóstico foi
-substituído pelo build incremental bem-sucedido; a falha original permanece
-no resultado da ferramenta da sessão.
-O espaço livre observado antes das fixtures foi 56 GiB e, depois dos dois
-processos diagnósticos, 58 GiB. `QTemporaryDir` remove as fixtures normais.
-Os logs de falha e diagnóstico são preservados em `.state/`, fora do Git.
+The first build hit an absolute CMake path removed from the uv
+cache; regenerating the same build with the CMake resolved by the SDK fixed the
+infrastructure. It was not a test failure. The diagnostic build log was
+replaced by the successful incremental build; the original failure remains
+in the session's tool result.
+The free space observed before the fixtures was 56 GiB and, after the two
+diagnostic processes, 58 GiB. `QTemporaryDir` removes the normal fixtures.
+The failure and diagnostic logs are preserved in `.state/`, outside Git.
 
-## Validação final, sem retry
+## Final validation, no retry
 
-O build final passou com `QT_NO_CAST_FROM_ASCII`, `QT_NO_CAST_TO_ASCII` e
-`QT_USE_QSTRINGBUILDER`, com no máximo dois jobs e sem warnings do compilador.
+The final build passed with `QT_NO_CAST_FROM_ASCII`, `QT_NO_CAST_TO_ASCII`, and
+`QT_USE_QSTRINGBUILDER`, with at most two jobs and no compiler warnings.
 Logs: `.state/pause-qa-configure-final.log`, `.state/pause-qa-build-final.log`.
-A resolução do overlay foi verificada novamente antes de executar, em
+The overlay resolution was verified again before running, in
 `.state/pause-qa-ldd-final.txt`.
 
-Após a correção, o binário completo foi executado UMA vez, diretamente, com
-limite externo de 360 s. Não foi reexecutado CTest nem o suite completo até
-obter verde. Resultado em `.state/pause-qa-full-final.log`: **23 passed,
-0 failed, 0 skipped**, 44.831 ms. A contagem de linhas PASS foi reconciliada
-programaticamente com o total do Qt. Há quatro avisos conhecidos do plugin
-offscreen sobre `propagateSizeHints`, não uma execução livre de avisos GUI.
+After the fix, the full binary was run ONCE, directly, with an
+external limit of 360 s. CTest and the full suite were not re-run
+until a green result. Result in `.state/pause-qa-full-final.log`: **23 passed,
+0 failed, 0 skipped**, 44,831 ms. The count of PASS lines was reconciled
+programmatically with the Qt total. There are four known warnings from the offscreen
+plugin about `propagateSizeHints`; this was not a run free of GUI warnings.
 
-A versão corrigida passou nessa execução completa:
+The fixed version passed in that full run:
 
-- Pedido sem ACK e `Pausando…`: 965 ms após início da operação, worker retido.
-- ACK/`Retomar`: 2.790 ms; `ack_latency_ms=1825`, incluindo a espera deliberada
-  da fixture; `checkpoint_wait_ms=1749`, após liberar o worker.
-- Destino pausado: 2.147.479.552 bytes, estritamente entre zero e 4 GiB.
-- Estabilidade amostrada: 303 ms; 11 ticks GUI durante a pausa.
-- Destino concluído após retomar: 4.294.967.296 bytes, em 11.747 ms desde o
-  início da operação (não inclui materialização da origem).
-- Teste independente de 2 GiB: 1.716 ms de operação; SHA-256 origem e destino
-  iguais a `52cc8d15b836b3d498ad36d61a06e71ab0bd8118c22d43cef8db6419f2fff6bd`.
+- Request without ACK and `Pausando…`: 965 ms after the operation started, worker held.
+- ACK/`Retomar`: 2,790 ms; `ack_latency_ms=1825`, including the fixture's
+  deliberate wait; `checkpoint_wait_ms=1749`, after releasing the worker.
+- Paused destination: 2,147,479,552 bytes, strictly between zero and 4 GiB.
+- Sampled stability: 303 ms; 11 GUI ticks during the pause.
+- Destination completed after resuming: 4,294,967,296 bytes, in 11,747 ms since the
+  start of the operation (does not include materializing the source).
+- Independent 2 GiB test: 1,716 ms of operation; source and destination SHA-256
+  equal to `52cc8d15b836b3d498ad36d61a06e71ab0bd8118c22d43cef8db6419f2fff6bd`.
 
-Foram somente três execuções da fixture de 4 GiB: duas diagnósticas isoladas
-(uma vermelha) e a execução final dentro do suite completo. Nenhuma repetição
-adicional do alvo corrigido foi feita para não ultrapassar esse orçamento;
-não se afirma taxa estatística de ausência de flakes. Ao terminar, não havia
-diretórios `tst_explorertransfercontroller-*` restantes no TMPDIR scratch.
-O espaço livre observado ao final foi 54 GiB; outros trabalhos continuam
-usando o disco e essa diferença não foi atribuída a esta fixture.
+There were only three runs of the 4 GiB fixture: two isolated diagnostic ones
+(one red) and the final run inside the full suite. No additional repetition
+of the fixed target was made so as not to exceed that budget;
+no statistical flake-free rate is claimed. When finished, there were no
+`tst_explorertransfercontroller-*` directories left in the scratch TMPDIR.
+The free space observed at the end was 54 GiB; other jobs keep
+using the disk and that difference was not attributed to this fixture.

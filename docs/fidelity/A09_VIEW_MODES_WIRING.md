@@ -1,81 +1,81 @@
-# A09 — menu Visualizar
+# A09 — View menu
 
-Na captura pt-BR de 18/11/2026 (`vm-light-view-full.png`), o recorte DWM da
-janela é `(168,120)`, 1104×642. Os oito modos aparecem na ordem abaixo, com
-passo de ~32 px, antes dos painéis e de **Mostrar**. A captura não comprova
-atalhos de teclado para essas linhas.
+In the pt-BR capture of 2026-11-18 (`vm-light-view-full.png`), the window's DWM
+crop is `(168,120)`, 1104×642. The eight modes appear in the order below, with a
+step of ~32 px, before the panes and **Mostrar** (Show). The capture does not prove
+keyboard shortcuts for these rows.
 
-| Item | ID A09 | Modo libfm-qt | Tamanho |
+| Item | A09 ID | libfm-qt mode | Size |
 |---|---|---|---:|
-| Ícones extra grandes | `xl` | Thumbnail | 256 px |
-| Ícones grandes | `l` | Thumbnail | 96 px |
-| Ícones médios | `m` | Icon | 48 px |
-| Ícones pequenos | `s` | Compact | 16 px |
-| Lista | `list` | Compact | 16 px |
-| Detalhes | `details` | DetailedList | 16 px |
-| Blocos | `tiles` | indisponível | — |
-| Conteúdo | `content` | indisponível | — |
+| Ícones extra grandes (Extra large icons) | `xl` | Thumbnail | 256 px |
+| Ícones grandes (Large icons) | `l` | Thumbnail | 96 px |
+| Ícones médios (Medium icons) | `m` | Icon | 48 px |
+| Ícones pequenos (Small icons) | `s` | Compact | 16 px |
+| Lista (List) | `list` | Compact | 16 px |
+| Detalhes (Details) | `details` | DetailedList | 16 px |
+| Blocos (Tiles) | `tiles` | unavailable | — |
+| Conteúdo (Content) | `content` | unavailable | — |
 
-Os seis itens ativos passam por `explorerApplyViewMode` → `TabPage` →
-`MainWindow::viewModeChanged`, preservando os filtros e o estilo da vista
-recriada, além da ordem Nome/Data/Tipo/Tamanho sem zebra em Detalhes.
+The six active items go through `explorerApplyViewMode` → `TabPage` →
+`MainWindow::viewModeChanged`, preserving the filters and the style of the
+recreated view, plus the Name/Date/Type/Size order without zebra striping in "Detalhes".
 
-A escolha explícita (variante e tamanho) vale só para a aba e a pasta atuais.
-Recarregar a pasta ou aplicar Preferências sem mudar o modo da aba mantém a
-escolha. Um novo tamanho em Preferências vira padrão das outras pastas, sem
-substituir a escolha ativa. Navegar para outro caminho, inclusive no histórico,
-ou mudar de modo por outro fluxo descarta a escolha e aplica o tamanho
-configurado para o modo resultante. Voltar à pasta não recupera a variante.
-Uma visualização personalizada por pasta continua salvando somente o modo
-libfm-qt, não o ID A09 nem o tamanho.
+The explicit choice (variant and size) applies only to the current tab and folder.
+Reloading the folder or applying Preferences without changing the tab's mode keeps
+the choice. A new size in Preferences becomes the default for the other folders, without
+replacing the active choice. Navigating to another path, including through history,
+or changing mode through another flow discards the choice and applies the size
+configured for the resulting mode. Going back to the folder does not recover the variant.
+A per-folder custom view still saves only the libfm-qt mode,
+not the A09 ID or the size.
 
-A marca acompanha a escolha explícita enquanto ela vale. Sem ela, Compact
-marca Lista (mesmo tendo o tamanho de Ícones pequenos), e Thumbnail marca
-Ícones grandes, ou Ícones extra grandes se o tamanho configurado for 256 px.
-O menu usa o passo de 32 px do estilo Qt existente e uma faixa de fundo para
-indicar a linha marcada, em vez do ponto separado da captura do Windows.
+The check mark follows the explicit choice while it holds. Without it, Compact
+marks "Lista", and Thumbnail marks "Ícones grandes", or "Ícones extra grandes" if
+the configured size is 256 px. The menu uses the 32 px step of the existing Qt style
+and a background band to indicate the marked row, instead of the separate dot in the
+Windows capture.
 
-**Mostrar** reutiliza as ações Linux de ocultos (`Ctrl+H`) e miniaturas.
-`Ctrl+Shift+1/2/3/4` continuam selecionando, respectivamente, Icon, Thumbnail,
-Compact e DetailedList com os tamanhos das Preferências. Esses atalhos e os
-botões de status descartam a escolha explícita mesmo no mesmo modo libfm-qt.
-A barra de status mantém as ações anteriores de DetailedList e Icon (o botão
-de ícones marca Ícones médios no menu, sem mudar o tamanho configurado).
-Com um tamanho personalizado, a marca indica a família do modo e não um
-tamanho exato. Nenhum atalho novo foi adicionado.
+**Mostrar** reuses the Linux actions for hidden files (`Ctrl+H`) and thumbnails.
+`Ctrl+Shift+1/2/3/4` still select, respectively, Icon, Thumbnail,
+Compact, and DetailedList with the sizes from Preferences. These shortcuts and the
+status buttons discard the explicit choice even in the same libfm-qt mode.
+The status bar keeps the previous DetailedList and Icon actions (the icons
+button marks "Ícones médios" in the menu, without changing the configured size).
+With a custom size, the mark indicates the mode family and not an exact
+size. No new shortcut was added.
 
-## Regressões automatizadas
+## Automated regressions
 
-O teste `explorer-content` (QtTest, offscreen) abre o menu real e confirma
-Preferências pelo botão OK. Cobre a transição para outra pasta com Icon,
-Thumbnail e Compact; voltar pelo histórico; recarregar a mesma pasta;
-confirmar Preferências com ou sem alteração de tamanho; e abrir a mesma pasta
-em outra aba com o modo salvo, mas sem a escolha A09. Também cobre Detalhes,
-Mostrar, os quatro atalhos legados e a troca pela barra de status.
+The `explorer-content` test (QtTest, offscreen) opens the real menu and confirms
+Preferences through the OK button. It covers the transition to another folder with Icon,
+Thumbnail, and Compact; going back through history; reloading the same folder;
+confirming Preferences with or without a size change; and opening the same folder
+in another tab with the saved mode but without the A09 choice. It also covers "Detalhes",
+**Mostrar**, the four legacy shortcuts, and switching through the status bar.
 
-## Lacunas
+## Gaps
 
-- Blocos e Conteúdo aparecem desabilitados: libfm-qt não fornece esses layouts.
-  Os painéis de detalhes e de visualização não foram simulados nem adicionados.
-- Ícones pequenos ainda fluem de cima para baixo como Lista, não da esquerda
-  para a direita como no Windows. O realce do modo de ícones cobre o rótulo,
-  não o conjunto ícone+rótulo, e o espaçamento da grade não é idêntico.
+- "Blocos" and "Conteúdo" appear disabled: libfm-qt does not provide these layouts.
+  The details and preview panes were neither simulated nor added.
+- "Ícones pequenos" still flows top to bottom like "Lista", not left
+  to right as in Windows. The icon-mode highlight covers the label,
+  not the icon+label set, and the grid spacing is not identical.
 
-## Onda 21: ícones 10 % maiores em "Ícones grandes", miniaturas iguais
+## Wave 21: 10% larger icons in "Ícones grandes", thumbnails unchanged
 
-Pedido do usuário: no modo **Ícones grandes** (`l`, modo de miniaturas do libfm abaixo dos 256 px de "Ícones extra grandes") o ÍCONE (glifo de tipo de arquivo, de pasta e
-seus emblemas) fica 10 % maior; as MINIATURAS de imagem/vídeo ficam do tamanho de sempre; os outros modos não mudam.
+User request: in **"Ícones grandes"** mode (`l`, the libfm thumbnail mode below the 256 px of "Ícones extra grandes") the ICON (file-type glyph, folder glyph, and
+their emblems) becomes 10% larger; image/video THUMBNAILS stay the usual size; the other modes do not change.
 
-* Uma constante, um lugar: `ExplorerTokens::kLargeIconScale = 1.10` (`explorertokens.h`). `View::iconEdgeFor()` a aplica (96 -> 106 px); `View::setIconSize/setModel`
-  (escondem os do libfm; o `TabPage` e o `updateFromSettings` sempre chamam por `View`) guardam a aresta NOMINAL (`View::nominalIconSize`, a do modo antes do aumento).
-* O libfm usa a mesma aresta para o ícone, a célula/grade, o delegate, o emblema (metade da aresta) e o tamanho que pede ao carregador de miniaturas. A célula e a
-  grade seguem a aresta nova pela própria fórmula do libfm (`max(icone, 13 caracteres)+4+2*margem` x `icone+3 linhas+4+2*margem`: 116x(106+3 linhas+10) em vez de 106x...),
-  a placa de hover/seleção (`explorerCellPlateRect`) usa `iconSize()` e acompanha. O rótulo não muda.
-* `View::syncThumbnailSize()` devolve ao `ProxyFolderModel` o tamanho de miniatura nominal (96 x DPR px: mesmo cache, mesmos pixels do carregador); nada é carregado no
-  intervalo (as miniaturas são pedidas por `data()`, depois).
-* O Qt estica a miniatura de um `QIcon(QPixmap)` até a caixa do ícone quando o DPR é maior que 1 (medido: 192x135 px viram 212x148 numa caixa de 106 px a 2x). Por isso,
-  enquanto o modo está aumentado, o `ExplorerFolderProxy` entrega a miniatura como um ícone que a pinta no tamanho próprio, centrada na caixa (`CentredPixmapIconEngine`);
-  nos outros modos nada muda.
-* Este Computador, modo grande: ícone 106 px, célula 115 e passos 126 x 142 (o rótulo mantém a largura medida e a quebra de linha).
-* Testes: `tests/content/tst_largeicons.cpp` (`explorer-large-icons`, DPR 1 / 1,5 / 2, claro e escuro): 96 -> 106, miniatura igual pixel a pixel à imagem do carregador, ícone 1,1x,
-  célula/placa sem cortar nem sobrepor, os outros modos com as arestas e a célula de sempre.
+* One constant, one place: `ExplorerTokens::kLargeIconScale = 1.10` (`explorertokens.h`). `View::iconEdgeFor()` applies it (96 -> 106 px); `View::setIconSize/setModel`
+  (they hide the libfm ones; `TabPage` and `updateFromSettings` always call through `View`) store the NOMINAL edge (`View::nominalIconSize`, the mode's edge before the enlargement).
+* libfm uses the same edge for the icon, the cell/grid, the delegate, the emblem (half the edge), and the size it asks the thumbnail loader for. The cell and
+  grid follow the new edge through libfm's own formula (`max(icon, 13 characters)+4+2*margin` x `icon+3 lines+4+2*margin`: 116x(106+3 lines+10) instead of 106x...),
+  the hover/selection plate (`explorerCellPlateRect`) uses `iconSize()` and follows. The label does not change.
+* `View::syncThumbnailSize()` gives `ProxyFolderModel` back the nominal thumbnail size (96 x DPR px: same cache, same pixels as the loader); nothing is loaded in the
+  meantime (thumbnails are requested by `data()`, afterwards).
+* Qt stretches the thumbnail of a `QIcon(QPixmap)` to the icon box when the DPR is greater than 1 (measured: 192x135 px become 212x148 in a 106 px box at 2x). Therefore,
+  while the mode is enlarged, `ExplorerFolderProxy` delivers the thumbnail as an icon that paints it at its own size, centred in the box (`CentredPixmapIconEngine`);
+  in the other modes nothing changes.
+* "Este Computador" (This PC), large mode: icon 106 px, cell 115, and steps 126 x 142 (the label keeps the measured width and the line wrapping).
+* Tests: `tests/content/tst_largeicons.cpp` (`explorer-large-icons`, DPR 1 / 1.5 / 2, light and dark): 96 -> 106, thumbnail pixel-for-pixel equal to the loader's image, icon 1.1x,
+  cell/plate without clipping or overlap, the other modes with the usual edges and cell.
