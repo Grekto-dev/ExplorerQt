@@ -64,11 +64,39 @@ class PublicDocs(unittest.TestCase):
 
     def test_readme_origin_numbers_are_the_measured_ones(self):
         import json
-        stats = json.loads(text('docs/origin-stats.json'))
+        s = json.loads(text('docs/origin-stats.json'))
         readme = text('README.md')
-        self.assertIn(f"{stats['pct_new_lines']:.1f} %", readme)
-        self.assertIn(f"{stats['pct_base_surviving']:.1f} %", readme)
-        self.assertIn(f"{stats['new_lines']:,} of {stats['head_lines']:,}", readme)
+        section = readme[readme.index('## Origin and credits'):readme.index('## License')]
+        rows = s['base_file_survival']
+        lost_kept = s['base_lines'] - s['base_lines_in_removed_files'] - sum(r[2] for r in rows if r[3] == 'presente')
+        # each figure is read from its own sentence and compared with the JSON (a number elsewhere in the file does not satisfy it)
+        m = re.search(r'\*\*([\d.]+) %\*\* of the current application code \(([\d,]+) of ([\d,]+) lines\) was written after the fork, and ([\d.]+) % of today', section)
+        self.assertTrue(m)
+        self.assertEqual(m.groups(), (f"{s['pct_new_lines']:.1f}", f"{s['new_lines']:,}", f"{s['head_lines']:,}", f"{s['pct_original_of_head']:.1f}"))
+        m = re.search(r'\*\*([\d.]+) %\*\* of the original PCManFM-Qt 2\.4\.1 lines \(([\d,]+) of ([\d,]+)\) are still present\. The other ([\d.]+) % are gone: '
+                      r'([\d.]+) % \(([\d,]+) lines\) were in (\d+) upstream files that were removed whole.*? and ([\d.]+) % \(([\d,]+) lines\) were removed or rewritten', section)
+        self.assertTrue(m)
+        self.assertEqual(m.groups(), (f"{s['pct_base_surviving']:.1f}", f"{s['original_lines']:,}", f"{s['base_lines']:,}", f"{100 - s['pct_base_surviving']:.1f}",
+                                      f"{s['pct_base_in_removed_files']:.1f}", f"{s['base_lines_in_removed_files']:,}", str(s['files_removed']),
+                                      f"{100.0 * lost_kept / s['base_lines']:.1f}", f"{lost_kept:,}"))
+        m = re.search(r'- (\d+) test files with ([\d,]+) lines, (\d+) CTest entries', section)
+        self.assertTrue(m)
+        self.assertEqual(m.groups(), (str(s['test_files']), f"{s['test_lines']:,}", str(s['ctest_entries'])))
+        self.assertIn(f"measured at commit `{s['measured_at'][:10]}`", section)
+        # no other percentage in that section: only the measured ones (and the earlier 94.6 % named as the old figure)
+        ok = {f"{s[k]:.1f}" for k in ('pct_new_lines', 'pct_original_of_head', 'pct_base_surviving', 'pct_base_in_removed_files')}
+        ok |= {f"{100 - s['pct_base_surviving']:.1f}", f"{100.0 * lost_kept / s['base_lines']:.1f}", '94.6'}
+        for token in re.findall(r'(?<![\d.])(\d+\.\d) %', section):
+            self.assertIn(token, ok, token)
+        self.assertNotIn('extended much more than it was rewritten', readme)
+
+    def test_the_release_notes_of_0_1_0_point_at_the_current_measurement(self):
+        import json
+        s = json.loads(text('docs/origin-stats.json'))
+        notes = text('docs/RELEASE_NOTES_0.1.0.md')
+        m = re.search(r'the current measurement, about (\d+) % of the original lines still present', notes)
+        self.assertTrue(m, 'the old release note must not leave the 95 % claim as the only statement')
+        self.assertEqual(int(m.group(1)), round(s['pct_base_surviving']))
 
     def test_changelog_has_the_releases_and_the_current_one_matches_cmake(self):
         changelog = text('CHANGELOG.md')

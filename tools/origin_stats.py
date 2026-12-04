@@ -26,6 +26,7 @@ JSON_PATH = 'docs/origin-stats.json'
 HEADER_PATH = 'pcmanfm/explorerorigindata.h'
 DOC_PATH = 'docs/ORIGIN.md'
 BEGIN, END = '<!-- origin-stats:begin -->', '<!-- origin-stats:end -->'
+FBEGIN, FEND = '<!-- origin-files:begin -->', '<!-- origin-files:end -->'   # second generated block: what survives of each upstream file
 
 
 def git(*args, check=True, text=True):
@@ -121,6 +122,13 @@ def measure(at, ctest_entries):
         o, onb, t, tnb = results[q]
         if t == 0 or o / t < 0.5:
             rewritten += 1
+    # per upstream file: lines in the base, lines of it that blame still attributes to the base at the measured commit (0 for a removed file)
+    survival = []
+    for p in base_files:
+        n = len(blob_lines(base, p))
+        survival.append([p, n, results[mapped[p]][0] if p in mapped else 0, 'removido' if p in removed else 'presente'])
+    survival.sort(key=lambda r: (-(r[1] - r[2]), r[0]))
+    removed_lines = sum(r[1] for r in survival if r[3] == 'removido')
     shortstat = git('diff', '--shortstat', base, head, '--', 'pcmanfm').strip()
     m = re.search(r'(\d+) files? changed(?:, (\d+) insertions?\(\+\))?(?:, (\d+) deletions?\(-\))?', shortstat)
     ins = int(m.group(2) or 0) if m else 0; dele = int(m.group(3) or 0) if m else 0
@@ -164,6 +172,8 @@ def measure(at, ctest_entries):
         'pct_new_nonblank': round(100.0 * (tot_nb - orig_nb) / tot_nb, 1), 'pct_original_nonblank_of_head': round(100.0 * orig_nb / tot_nb, 1),
         'built_files': len(built), 'built_lines': b_tot, 'built_original_lines': b_orig,
         'pct_new_built': round(100.0 * (b_tot - b_orig) / b_tot, 1) if b_tot else 0.0,
+        'base_lines_in_removed_files': removed_lines, 'pct_base_in_removed_files': round(100.0 * removed_lines / base_total, 1),
+        'base_file_survival': survival,
         'files_new': len(new_files), 'files_removed': len(removed), 'files_renamed': len(renamed),
         'files_unchanged': unchanged, 'files_modified': modified, 'files_rewritten': rewritten,
         'diff_insertions': ins, 'diff_deletions': dele,
@@ -212,6 +222,20 @@ def table_text(s):
     return '\n'.join(out)
 
 
+def files_table_text(s):
+    r = lambda n: f'{n:,}'.replace(',', '.')
+    rows = [x for x in s['base_file_survival'] if x[2] < x[1]]
+    kept_whole = len(s['base_file_survival']) - len(rows)
+    out = ['| Arquivo do upstream | Linhas na base | Ainda originais | % | Situação |', '|---|---|---|---|---|']
+    for path, n, kept, st in rows:
+        out.append(f'| `{path}` | {r(n)} | {r(kept)} | {str(round(100.0 * kept / n, 1)).replace(".", ",")} | {st} |')
+    out.append(f'| (outros {kept_whole} arquivos do upstream) | {r(sum(x[1] for x in s["base_file_survival"] if x[2] >= x[1]))} | {r(sum(x[2] for x in s["base_file_survival"] if x[2] >= x[1]))} | 100,0 | presentes, sem perda |')
+    extra = s['original_lines'] - sum(x[2] for x in s['base_file_survival'])   # base lines blame finds in files that are not in the base (copies followed by -C)
+    out.append(f'| (cópias de linhas da base em arquivos novos, seguidas por `-C`) | | {r(extra)} | | novos |')
+    out.append(f'| **Total** | **{r(s["base_lines"])}** | **{r(s["original_lines"])}** | **{str(s["pct_base_surviving"]).replace(".", ",")}** | |')
+    return '\n'.join(out)
+
+
 def write_all(s):
     os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
     open(os.path.join(ROOT, JSON_PATH), 'w').write(json.dumps(s, indent=2, ensure_ascii=False, sort_keys=True) + '\n')
@@ -221,6 +245,11 @@ def write_all(s):
     block = f'{BEGIN}\n{table_text(s)}\n{END}'
     if BEGIN in t and END in t:
         t = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END), lambda m: block, t, flags=re.S)
+    else:
+        t += '\n' + block + '\n'
+    block = f'{FBEGIN}\n{files_table_text(s)}\n{FEND}'
+    if FBEGIN in t and FEND in t:
+        t = re.sub(re.escape(FBEGIN) + r'.*?' + re.escape(FEND), lambda m: block, t, flags=re.S)
     else:
         t += '\n' + block + '\n'
     open(p, 'w').write(t)
@@ -246,6 +275,8 @@ def main():
         doc = open(os.path.join(ROOT, DOC_PATH)).read()
         if f'{BEGIN}\n{table_text(saved)}\n{END}' not in doc:
             print(DOC_PATH, 'table differs from docs/origin-stats.json'); return 1
+        if f'{FBEGIN}\n{files_table_text(saved)}\n{FEND}' not in doc:
+            print(DOC_PATH, 'per-file table differs from docs/origin-stats.json'); return 1
         print('origin stats reproduced at', saved['measured_at'][:10]); return 0
     ct = a.ctest_entries
     if ct is None and os.path.exists(os.path.join(ROOT, JSON_PATH)):
