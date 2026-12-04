@@ -1,9 +1,9 @@
-# Opções de Pasta — lacunas conhecidas
+# Folder Options — known gaps
 
-- **"Abrir pastas em nova janela"** só vale para a ativação de um item de pasta na lista (clique/Enter/duplo clique).
-  O item **Abrir** do menu de contexto, a barra de endereço, a lateral e **Abrir em nova aba** não seguem a opção
-  (a decisão do menu de contexto vem do caminho legado do libfm-qt, fora da posse desta janela). O tooltip do botão diz isso.
-- Se a gravação falhar (config não gravável), as escolhas já valem na sessão, mas a janela continua "suja":
-  mostra o erro, Aplicar segue habilitado e OK não fecha até a gravação funcionar. Cancelar não desfaz o que já está em memória.
-- `Application::updateDesktopsFromSettings(false)` é chamado ao mudar miniaturas/clique (mesmo gancho da ação legada),
-  mas nesta versão é um stub sem desktop manager.
+- **"Abrir pastas em nova janela"** (Open folders in a new window) only applies to the activation of a folder item in the list (click/Enter/double-click).
+  The **Abrir** (Open) item of the context menu, the address bar, the side pane and **Abrir em nova aba** (Open in new tab) do not follow the option
+  (the context menu's decision comes from the legacy libfm-qt path, outside this window's ownership). The button's tooltip says so.
+- If saving fails (config not writable), the choices already apply for the session, but the window stays "dirty":
+  it shows the error, **Aplicar** (Apply) stays enabled and OK does not close until saving works. **Cancelar** (Cancel) does not undo what is already in memory.
+- `Application::updateDesktopsFromSettings(false)` is called when thumbnails/click behavior change (same hook as the legacy action),
+  but in this version it is a stub with no desktop manager.

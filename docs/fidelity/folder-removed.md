@@ -1,42 +1,42 @@
-# Pasta aberta apagada por fora (depuração 4)
+# Open folder deleted from outside (debug round 4)
 
-## O problema
+## The problem
 
-QA exploratório do app instalado: com UMA aba aberta numa pasta, `rm -rf` DA PASTA por outro processo fechava a janela e **encerrava o aplicativo**
-(lista de janelas de `['vanish — ExplorerQt']` para `[]`; log `folder removed` e `aboutToQuit`).
+Exploratory QA of the installed app: with ONE tab open on a folder, `rm -rf` OF THE FOLDER by another process closed the window and **ended the application**
+(window list went from `['vanish — ExplorerQt']` to `[]`; log `folder removed` and `aboutToQuit`).
 
-## Causa raiz (provada)
+## Root cause (proven)
 
-`TabPage::onFolderRemoved` (herdado do upstream) lia a opção `closeOnUnmount` de Preferências («Quando a mídia removível for desmontada: fechar a aba / ir para a
-pasta pessoal»), cujo padrão é **verdadeiro** (`settings.cpp`, `CloseOnUnmount` = true), e então fazia `deleteLater()` da aba. Com uma aba só, a aba some, a janela
-fecha e o app sai. A mesma opção, pensada para DESMONTAR a mídia, era aplicada também à pasta apagada (o sinal `removed` do libfm só sai com o evento `DELETED` do
-monitor da própria pasta; o desmonte é outro sinal, `unmount`). Com a opção desligada o destino era a pasta pessoal, nunca o ancestral.
+`TabPage::onFolderRemoved` (inherited from upstream) read the `closeOnUnmount` option from Preferences ("Quando a mídia removível for desmontada: fechar a aba / ir para a
+pasta pessoal", i.e. "When removable media is unmounted: close the tab / go to the home folder"), whose default is **true** (`settings.cpp`, `CloseOnUnmount` = true), and then did `deleteLater()` on the tab. With a single tab, the tab goes away, the window
+closes and the app exits. The same option, meant for UNMOUNTING media, was also being applied to the deleted folder (libfm's `removed` signal is only emitted by the `DELETED` event of the
+folder's own monitor; unmounting is another signal, `unmount`). With the option off the destination was the home folder, never the ancestor.
 
-RED (antes da correção, `tst_folderremoved`, 4 slots): `(window gone)` com uma aba, com duas abas na mesma pasta, com uma aba numa subpasta e com a pasta-pai apagada junto.
+RED (before the fix, `tst_folderremoved`, 4 slots): `(window gone)` with one tab, with two tabs on the same folder, with one tab in a subfolder and with the parent folder deleted along with it.
 
-## Windows 11 (o que o app imita)
+## Windows 11 (what the app imitates)
 
-NÃO MEDIDO nesta rodada: a VM estava sob controle de uma pessoa no console (`ControlStatus` = `user`, `CONTROL_PREEMPTED`); não se disputou a VM. Comportamento conhecido
-do Explorador do Windows 11: a janela cuja pasta é apagada por outro processo **não fecha**; ela sobe para a pasta pai (e, se esta também não existe, para a próxima acima).
-Quando a pasta some porque a UNIDADE foi ejetada/desconectada, o Windows fecha a janela (ver `eject-commandbar.md`). Fica a medir na VM, quando livre: criar `C:\...\pai\filha`,
-abrir `filha` no Explorador, `cmd /c rmdir /s /q`, ler `Shell.Application.Windows()` (`LocationURL`) e a captura.
+NOT MEASURED in this round: the VM was under a person's control at the console (`ControlStatus` = `user`, `CONTROL_PREEMPTED`); the VM was not contested. Known behavior
+of Windows 11 Explorer: the window whose folder is deleted by another process **does not close**; it goes up to the parent folder (and, if that does not exist either, to the next one above).
+When the folder disappears because the DRIVE was ejected/disconnected, Windows closes the window (see `eject-commandbar.md`). To be measured on the VM when it is free: create `C:\...\parent\child`,
+open `child` in Explorer, `cmd /c rmdir /s /q`, read `Shell.Application.Windows()` (`LocationURL`) and the screenshot.
 
-## O que o app faz agora
+## What the app does now
 
-* **Pasta apagada** (`removed`): cada aba que mostra a pasta (ou uma subpasta dela) vai, sozinha, para o **ancestral existente mais próximo** (`nearestExistingAncestor`,
-  `tabpage.cpp`): o pai, senão o de cima, até a raiz; a pasta pessoal só se nenhum ancestral nativo responder. Nunca fecha a aba nem a janela, com uma ou várias abas,
-  seja qual for o valor de `closeOnUnmount`. A janela atualiza barra de endereços, título e ícone da aba (`folderRemovalFallbackFinished` agora chama `updateUIForCurrentPage`;
-  antes a aba ia para o pai mas a barra de endereços ficava na pasta apagada: achado pelo teste).
-* **Existência dos ancestrais**: `stat()` fora da thread da interface e **limitado a 400 ms** (`StartupGuard::unresponsiveNativePaths`, agora devolve também quais existem),
-  em rodadas de 8 ancestrais; um ancestral que não responde (montagem de rede morta) é tratado como inexistente e a aba segue para o de cima, sem congelar a janela.
-  Esquemas não nativos (sftp etc.): o pai, sem sondar.
-* **Desmontar/ejetar** (`onFolderUnmount`, `MainWindow::onFolderUnmounted`, `ejectFromCommandBar`): INALTERADO. «Fechar a aba» / «ir para a pasta pessoal» seguem valendo só
-  para o desmonte, e o Ejetar da barra de comandos continua levando a aba para Este Computador (`eject-commandbar.md`).
+* **Deleted folder** (`removed`): each tab showing the folder (or a subfolder of it) goes, by itself, to the **nearest existing ancestor** (`nearestExistingAncestor`,
+  `tabpage.cpp`): the parent, otherwise the one above, up to the root; the home folder only if no native ancestor responds. It never closes the tab or the window, with one or several tabs,
+  whatever the value of `closeOnUnmount`. The window updates the address bar, title and tab icon (`folderRemovalFallbackFinished` now calls `updateUIForCurrentPage`;
+  before, the tab went to the parent but the address bar stayed on the deleted folder: found by the test).
+* **Ancestor existence**: `stat()` off the interface thread and **limited to 400 ms** (`StartupGuard::unresponsiveNativePaths`, now also returns which ones exist),
+  in rounds of 8 ancestors; an ancestor that does not respond (dead network mount) is treated as nonexistent and the tab moves on to the one above, without freezing the window.
+  Non-native schemes (sftp etc.): the parent, without probing.
+* **Unmount/eject** (`onFolderUnmount`, `MainWindow::onFolderUnmounted`, `ejectFromCommandBar`): UNCHANGED. "Close the tab" / "go to the home folder" still apply only
+  to unmounting, and the command bar's Eject still takes the tab to This PC (`eject-commandbar.md`).
 
-## Testes
+## Tests
 
-`explorer-folder-removed` (`tests/content/tst_folderremoved.cpp`): janela real offscreen, a pasta apagada por um processo `rm -rf`, esperas por condição (QTRY):
-uma aba (caminho, título e barra de endereços coerentes); duas abas na mesma pasta; uma aba numa subpasta da apagada; pasta-pai apagada junto; apagada durante a
-abertura; `closeOnUnmount=false` não decide; ancestral mudo (stat de 1,5 s) pulado em < 1,4 s; desmonte continua fechando a aba. Mutações: comportamento antigo (RED:
-4 falhas), sem o refresh da barra de endereços (2 falhas), ancestral sem checar a existência (3 falhas).
-`explorer-content` `visualViewChoiceResyncsAfterFolderRemoval`: o destino esperado passou de «pasta pessoal» para «ancestral existente».
+`explorer-folder-removed` (`tests/content/tst_folderremoved.cpp`): real offscreen window, the folder deleted by an `rm -rf` process, waits by condition (QTRY):
+one tab (coherent path, title and address bar); two tabs on the same folder; one tab in a subfolder of the deleted one; parent folder deleted along with it; deleted during
+opening; `closeOnUnmount=false` does not decide; mute ancestor (1.5 s stat) skipped in < 1.4 s; unmount still closes the tab. Mutations: old behavior (RED:
+4 failures), without the address bar refresh (2 failures), ancestor without checking existence (3 failures).
+`explorer-content` `visualViewChoiceResyncsAfterFolderRemoval`: the expected destination changed from "home folder" to "existing ancestor".
