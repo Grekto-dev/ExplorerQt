@@ -1,52 +1,52 @@
-# «Somente leitura» recursivo das Propriedades: trabalhador, progresso e relatório (w17a, achado M8 da revisão w12)
+# Recursive "Read-only" in Properties: worker, progress and report (w17a, finding M8 of the w12 review)
 
-Antes, «Confirmar Alterações de Atributo» → «…subpastas e arquivos» rodava `chmod` recursivo **na thread da GUI** (`QDir::entryInfoList` + `lstat` + `chmod(path)`): a
-janela congelava em pastas grandes, a descida atravessava pontos de montagem, não havia limite de profundidade, havia a janela `lstat` → `chmod(path)` em que a
-entrada podia virar link, e uma falha no meio deixava metade alterada com aviso só do último erro.
+Before, "Confirmar Alterações de Atributo" (Confirm Attribute Changes) → "…subpastas e arquivos" (…subfolders and files) ran a recursive `chmod` **on the GUI thread** (`QDir::entryInfoList` + `lstat` + `chmod(path)`): the
+window froze on large folders, the descent crossed mount points, there was no depth limit, there was an `lstat` → `chmod(path)` window in which the
+entry could become a link, and a failure midway left half of the tree changed with a warning only for the last error.
 
-## O que acontece agora
+## What happens now
 
-* **Uma pasta/seleção + «Aplicar» + «…subpastas e arquivos»** inicia `ExplorerProps::AttributeRun` (`pcmanfm/explorerattrdialog.*`): um `AttributeJob` (`QThread`,
-  `pcmanfm/explorerattrjob.*`) faz o trabalho; a GUI só recebe sinais enfileirados de progresso (no máximo um a cada 40 ms). O trabalhador **nunca toca widget**.
-* **«Apenas esta pasta»** continua não recursivo e síncrono (um `chmod`); nenhum trabalhador nem caixa de progresso.
-* **Caixa de progresso** (`explorerAttrProgress`, `ExplorerFramedDialog` clássico claro nos dois temas, como «Confirmar Alterações de Atributo», janela-modal sobre as
-  Propriedades): «Aplicando atributos», o que está sendo feito, barra, «N de M itens», o item atual (elidido no meio, dica = texto inteiro), o aviso fixo
-  «Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas.» e **Cancelar** (Esc e o X também cancelam; a caixa só fecha no
-  relatório). Uma primeira passada **conta** os itens (barra indeterminada, «N itens encontrados») para a barra ter total; a contagem é aproximada se a árvore muda.
-* **Relatório** (a mesma caixa vira o relatório): «**N itens alterados, M falhas**», quantos já estavam com o atributo, quantos links simbólicos foram deixados de lado,
-  quantas pastas não foram percorridas, a lista (limitada a `kAttrMaxListed` = 100; os contadores são exatos e a lista diz «e mais K…») das falhas e das pastas não
-  percorridas **com o caminho e o motivo**, e, se foi cancelado ou houve falha, a declaração «…continuam alterados; as alterações não são desfeitas.» (título «Operação
-  cancelada» / «Atributos aplicados com falhas»). Não existe rollback; a UI diz isso.
-* Depois de um relatório parcial (cancelamento ou falha) as Propriedades continuam abertas e a caixa «Somente leitura» **relê o disco**; «OK» não fecha a janela nem
-  roda «Executar»/renomear. Só uma execução limpa continua o «Aplicar» (Executar, renomear) e, se foi «OK», fecha a janela.
+* **One folder/selection + "Aplicar" (Apply) + "…subpastas e arquivos"** starts `ExplorerProps::AttributeRun` (`pcmanfm/explorerattrdialog.*`): an `AttributeJob` (`QThread`,
+  `pcmanfm/explorerattrjob.*`) does the work; the GUI only receives queued progress signals (at most one every 40 ms). The worker **never touches a widget**.
+* **"Apenas esta pasta" (This folder only)** remains non-recursive and synchronous (one `chmod`); no worker and no progress box.
+* **Progress box** (`explorerAttrProgress`, a classic light `ExplorerFramedDialog` in both themes, like "Confirmar Alterações de Atributo", window-modal over
+  Properties): "Aplicando atributos" (Applying attributes), what is being done, a bar, "N de M itens" (N of M items), the current item (elided in the middle, tooltip = full text), the fixed notice
+  "Se você cancelar, o que já foi alterado continua alterado: as alterações não são desfeitas." (If you cancel, what has already been changed stays changed: the changes are not undone.) and **Cancelar** (Cancel) (Esc and the X also cancel; the box only closes on the
+  report). A first pass **counts** the items (indeterminate bar, "N itens encontrados" (N items found)) so the bar has a total; the count is approximate if the tree changes.
+* **Report** (the same box turns into the report): "**N itens alterados, M falhas**" (N items changed, M failures), how many already had the attribute, how many symbolic links were left aside,
+  how many folders were not traversed, the list (limited to `kAttrMaxListed` = 100; the counters are exact and the list says "e mais K…" (and K more…)) of the failures and of the folders not
+  traversed **with the path and the reason**, and, if it was cancelled or there was a failure, the statement "…continuam alterados; as alterações não são desfeitas." (…remain changed; the changes are not undone.) (title "Operação
+  cancelada" (Operation cancelled) / "Atributos aplicados com falhas" (Attributes applied with failures)). There is no rollback; the UI says so.
+* After a partial report (cancellation or failure) Properties stays open and the "Somente leitura" (Read-only) box **re-reads the disk**; "OK" does not close the window nor
+  run "Executar" (Run)/rename. Only a clean run continues the "Aplicar" (Apply: run, rename) and, if it was "OK", closes the window.
 
-## Segurança da descida
+## Descent safety
 
-* Descritor, não caminho: cada entrada é aberta com `openat(pai, nome, O_PATH|O_NOFOLLOW)`, tipo/modo/dispositivo/mount-id vêm de `statx` **nesse descritor**, e o
-  modo é mudado por `chmod("/proc/self/fd/N")` (age no inode que o descritor segura; `fchmod` recusa `O_PATH`). Para descer, o mesmo descritor é reaberto por
-  `/proc/self/fd/N` (`O_RDONLY|O_DIRECTORY`): é o **mesmo inode**, não "o que o nome aponta agora". Logo uma entrada trocada por link entre a verificação e a
-  mudança não redireciona nada (teste com um `chmod` que troca a entrada por link no meio).
-* **Link simbólico nunca é seguido nem alterado** (nem como raiz): conta em «links deixados de lado».
-* **Montagens**: uma pasta cujo `st_dev` **ou** mount-id (`STATX_MNT_ID`, pega *bind mount* do mesmo sistema de arquivos) difere do da raiz **não é percorrida**
-  (nem alterada) e vai para «pastas não percorridas». A raiz pode ser ela mesma um ponto de montagem. Teste real: o executável de teste se reexecuta em
-  `unshare -Urm`, faz *bind* de uma pasta de `/dev/shm` (tmpfs) e de uma pasta do mesmo sistema de arquivos para dentro da árvore (sem `unshare` o teste é pulado).
-* **Profundidade**: no máximo `kAttrMaxDepth` = 64 níveis abaixo da raiz; a pasta no limite não é percorrida e é reportada com o motivo.
-* Falhas **não interrompem** a execução: o item que falhou é listado e o resto continua. Pasta que não abre (`EACCES`) = falha com o motivo do sistema; um `chmod` que
-  o sistema de arquivos aceita mas não aplica (vfat, ntfs, FUSE) é detectado relendo o modo.
-* `ExplorerProps::changeMode` (editor de permissões, um item) usa o mesmo caminho por descritor (`chmodNoFollow`); `setReadOnly(path, ro, recursive, err)` continua
-  existindo (síncrono, sem progresso) sobre o mesmo motor.
+* Descriptor, not path: each entry is opened with `openat(parent, name, O_PATH|O_NOFOLLOW)`, type/mode/device/mount-id come from `statx` **on that descriptor**, and the
+  mode is changed by `chmod("/proc/self/fd/N")` (it acts on the inode the descriptor holds; `fchmod` refuses `O_PATH`). To descend, the same descriptor is reopened through
+  `/proc/self/fd/N` (`O_RDONLY|O_DIRECTORY`): it is the **same inode**, not "whatever the name points to now". So an entry swapped for a link between the check and the
+  change redirects nothing (test with a `chmod` that swaps the entry for a link midway).
+* **A symbolic link is never followed or changed** (not even as the root): it counts under "links left aside".
+* **Mounts**: a folder whose `st_dev` **or** mount-id (`STATX_MNT_ID`, which catches a *bind mount* of the same filesystem) differs from the root's **is not traversed**
+  (nor changed) and goes to "folders not traversed". The root may itself be a mount point. Real test: the test executable re-executes itself under
+  `unshare -Urm`, *binds* a folder from `/dev/shm` (tmpfs) and a folder from the same filesystem into the tree (without `unshare` the test is skipped).
+* **Depth**: at most `kAttrMaxDepth` = 64 levels below the root; the folder at the limit is not traversed and is reported with the reason.
+* Failures **do not interrupt** the run: the item that failed is listed and the rest continues. A folder that does not open (`EACCES`) = failure with the system's reason; a `chmod` that
+  the filesystem accepts but does not apply (vfat, ntfs, FUSE) is detected by re-reading the mode.
+* `ExplorerProps::changeMode` (permissions editor, one item) uses the same descriptor-based path (`chmodNoFollow`); `setReadOnly(path, ro, recursive, err)` still
+  exists (synchronous, no progress) on top of the same engine.
 
-## Ciclo de vida
+## Lifecycle
 
-`AttributeRun` é filho de `qApp`; a caixa é filha da janela de Propriedades. Fechar as Propriedades no meio apaga a caixa; o `AttributeRun` percebe (`destroyed`),
-**cancela** o trabalhador e, ao terminar, mostra o relatório numa janela própria (sem pai): o estado parcial nunca fica sem declarar. A janela de Propriedades guarda o
-`AttributeRun` num `QPointer` e liga o `finished` com ela mesma como contexto (nada roda depois que ela morreu). No encerramento do app o destrutor cancela e espera a thread.
+`AttributeRun` is a child of `qApp`; the box is a child of the Properties window. Closing Properties midway deletes the box; `AttributeRun` notices (`destroyed`),
+**cancels** the worker and, when it finishes, shows the report in a window of its own (no parent): the partial state is never left undeclared. The Properties window keeps the
+`AttributeRun` in a `QPointer` and connects `finished` with itself as the context (nothing runs after it is gone). On app shutdown the destructor cancels and waits for the thread.
 
-## Testes
+## Tests
 
-`tests/attrjob/tst_attrjob.cpp` (CTest `attrjob`, `attrjob-dpr-1.5|2`, `attrjob-textfit-dpr{1,1.5,2}-font{1.2,1.5}`): links (alvo de arquivo, de pasta, laço, pendente),
-troca por link no meio do `chmod`, montagem real (`/dev/shm` + bind do mesmo FS), profundidade, falha por permissão (pasta 000 e `chmod` que devolve `EPERM`), lista limitada com
-contador exato, cancelamento do trabalhador (< 500 ms), pasta com **20 000 arquivos** com *heartbeat* de `QTimer` de 10 ms (lacuna máxima < 500 ms) e relatório
-«20101 itens alterados, 0 falhas», Cancelar pela caixa, lista de falhas, fechar as Propriedades no meio (inclusive durante a contagem), «apenas esta pasta» síncrono,
-legibilidade ≥ 4,5:1 medida em pixels (e barra ≥ 3:1) com a folha de estilo **real** do app no dono, claro e escuro, e a auditoria de *text fit* (DPR 1/1,5/2 × fonte 100/120/150 %).
-`tst_i18n` varre também a caixa de progresso e o relatório em en_US/en_GB com os `.qm` reais.
+`tests/attrjob/tst_attrjob.cpp` (CTest `attrjob`, `attrjob-dpr-1.5|2`, `attrjob-textfit-dpr{1,1.5,2}-font{1.2,1.5}`): links (file target, folder target, loop, dangling),
+swap for a link midway through the `chmod`, real mount (`/dev/shm` + bind of the same FS), depth, permission failure (000 folder and a `chmod` that returns `EPERM`), limited list with
+exact counter, worker cancellation (< 500 ms), a folder with **20 000 files** with a 10 ms `QTimer` *heartbeat* (maximum gap < 500 ms) and the report
+"20101 itens alterados, 0 falhas" (20101 items changed, 0 failures), Cancel from the box, failure list, closing Properties midway (including during the count), synchronous "only this folder",
+legibility ≥ 4.5:1 measured in pixels (and bar ≥ 3:1) with the app's **real** stylesheet on the owner, light and dark, and the *text fit* audit (DPR 1/1.5/2 × font 100/120/150 %).
+`tst_i18n` also sweeps the progress box and the report in en_US/en_GB with the real `.qm` files.
