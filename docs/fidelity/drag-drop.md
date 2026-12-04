@@ -1,79 +1,80 @@
-# Arrastar e soltar (onda 26)
+# Drag and drop (wave 26)
 
-Referência: Windows 11 pt-BR 26H2 (build 26300.9711), 1440x900, 96 DPI, claro e escuro. Medido na VM por quadros: um laço no guest
-(SendInput + BitBlt com CAPTUREBLT) grava a região só quando ela muda, com carimbo de tempo de Stopwatch; a resolução temporal real
-é ~47–60 ms por quadro com a região de 900x600 (22–26 ms com 300x200). Tudo o que está marcado **NÃO MEDIDO** ou **INFERIDO** abaixo
-é escolha do app, não do Windows. As capturas ficam fora do git (`.state/p8/w26-ref/dnd`, MANIFEST com sha256).
+Reference: Windows 11 pt-BR 26H2 (build 26300.9711), 1440x900, 96 DPI, light and dark. Measured on the VM frame by frame: a loop in the guest
+(SendInput + BitBlt with CAPTUREBLT) records the region only when it changes, with a Stopwatch timestamp; the real temporal resolution
+is ~47–60 ms per frame with the 900x600 region (22–26 ms with 300x200). Everything marked **NOT MEASURED** or **INFERRED** below
+is an app choice, not Windows'. The captures stay out of git (`.state/p8/w26-ref/dnd`, MANIFEST with sha256).
 
-## Medido (tabela implementável)
+Windows pt-BR strings are quoted as measured; the English meaning follows in parentheses where needed.
 
-| Item | Valor medido |
+## Measured (implementable table)
+
+| Item | Measured value |
 |---|---|
-| Imagem de arrasto | cartão **100x100 px**, fundo **#FFFFFF opaco** (também no tema escuro), ícone grande (pasta/arquivo) centrado; hotspot: o ponteiro fica a **50 px da esquerda e 91 px do topo** do cartão (cartão em x = ponteiro−50..ponteiro+49, y = ponteiro−91..ponteiro+8) |
-| Vários itens | arte de **3 folhas empilhadas** + emblema de contagem: quadrado **15x15 px** `#0074CC`, dígitos brancos, centrado no cartão (a 42 px da esquerda e do topo do cartão). Igual no claro e no escuro. Máximo de dígitos: NÃO MEDIDO |
-| Rótulo de dica | caixa em **ponteiro+(11, 13)**, altura **20 px**, largura = texto + 33 px; fundo **#F9F9F9**, borda 1 px **#E5E5E5**, cantos ≈4 px (os mesmos no claro e no escuro); glifo 12 px a 3 px da borda esquerda, texto começa a 20 px da borda (glifo→texto 6 px) e termina a 7 px da borda direita; texto Segoe UI 9 pt, cor escura (núcleo `#1B1B1B`; INFERIDO sólido `#1B1B1B`) |
-| Textos exatos | `Mover para %1` (glifo seta →), `Copiar para %1` (glifo +), `Criar link em %1` (glifo seta ↗), `%1` = nome da pasta/unidade (ex.: `dirA`, `Documentos`, `Área de Trabalho`, `W26VOL (V:)`) |
-| Aparição do rótulo | no 1º quadro após o ponteiro entrar no alvo válido (≤47 ms) e some no 1º quadro após soltar/Esc (≤70 ms); **sem fade medível** |
-| Sem rótulo | sobre espaço vazio da lista, sobre o próprio item arrastado e sobre a própria pasta (pasta dentro dela mesma): nenhum rótulo, o cartão segue o ponteiro; sobre um arquivo (não pasta): nenhum rótulo |
-| Rótulo vermelho | sobre o título "Acesso rápido"/Início com arquivo: o mesmo rótulo com glifo ⃠ e texto **#CC0000** (`Fixar no Acesso rápido`). O app NÃO implementa (fixar pastas por arrasto está fora do pedido) |
-| Cursor | o cursor do sistema **fica a seta comum** o tempo todo (GetCursorInfo 65539); o sinal vive só no glifo do rótulo. Na barra lateral, antes do arrasto, é a mão (65567); depois de soltar na lateral aparece 65561 (seta+ampulheta) por instantes |
-| Ação padrão | mesma unidade = **Mover**; outra unidade = **Copiar** (medido C:→V:). **Ctrl = Copiar**, **Shift = Mover**, **Alt = Criar link**. Ctrl+Shift = link (INFERIDO, o quadro foi medido mas só o texto dos outros 4 foi lido) |
-| Botão direito | ao soltar abre o menu (medido em w8-ref/M-F): `Copiar aqui`, **`Mover para cá`** (negrito, padrão), `Criar atalhos aqui`, separador, `Cancelar`; entre unidades o padrão em negrito é `Copiar para cá` (medido agora só o rótulo `Copiar para W26VOL (V:)` com o botão esquerdo) |
-| Destaque do alvo (lista, escuro) | linha da pasta: fundo **#626262** + borda 1 px **#60CDFF** (a cor de destaque), mesma linha de 24 px da placa de hover (#4D4D4D); ao soltar/Esc volta à placa de hover (#4D4D4D) em ≤22 ms |
-| Destaque do alvo (lista, claro) | fundo **#CCE8FF** + borda 1 px **#0078D4** |
-| Destaque do alvo (barra lateral, escuro) | nó: fundo **#626262** + borda 1 px **#60CDFF**, 32 px de altura, a partir de x=10; claro: INFERIDO igual à lista (#CCE8FF / #0078D4) |
-| Spring-loaded | só na **barra lateral**: o nó (unidade `W26VOL (V:)`) **expandiu com ≈1,0 s** de ponteiro parado (≤1,05 s medido: a mudança entrou no quadro de 3005 ms, ponteiro chegou em 1953 ms). Na lista, 5 s sobre uma pasta (e 3,5 s sobre a aba, 6 s sobre `Windows (C:)` sem filhos visíveis) **não** abriram a pasta nem trocaram de aba |
-| Auto-rolagem (lista, Detalhes) | desce com o ponteiro a ≥792 px (borda inferior da lista ≈803 px; a 786 não rola): **1 passo de 28 px a cada ≈280 ms** (270–295 ms medido), 1º passo 110–480 ms depois de entrar na zona; sobe a ≤166 px, passos de 28 px, mesmo ritmo. **Sem aceleração** de 792 a 826 px. Largura da zona: INFERIDO 11 px (DD_DEFSCROLLINSET) |
-| Auto-rolagem (barra lateral) | passos de **32 px (1 linha) a cada ≈270 ms** (70–140 ms até o 1º), nos dois sentidos, sem aceleração; zona 11 px INFERIDO |
-| Soltar | cartão e rótulo somem em ≤70 ms, **sem animação de voo** nem fade medível; linha de destaque volta à de hover em ≤22 ms; a lista atualiza ≈210 ms depois (o item movido some de uma vez, sem deslizar: um único estado intermediário em 47 ms) |
-| Esc/soltar fora | o cartão some em ≤26 ms (Esc) / ≤70 ms (soltar), sem voltar voando; nada é copiado/movido |
-| Sobre o espaço vazio / o item / a própria pasta | nada acontece (nenhum arquivo mudou de lugar nos testes a4/a5/a6) |
-| Aba / breadcrumb | arrastar sobre a aba por 3,5 s: nenhum rótulo e nada abre (a aba não é alvo de soltar medido); breadcrumb: o cartão cobre a trilha e nenhum rótulo apareceu: **NÃO MEDIDO** |
-| Pasta dentro dela mesma / descendente | a própria pasta: sem rótulo e sem ação (medido); descendente: NÃO MEDIDO (o app recusa também, por segurança) |
-| Progresso de cópia | o diálogo de transferência já medido em outras ondas; arquivos pequenos (medidos aqui) terminam sem diálogo visível |
+| Drag image | **100x100 px** card, **opaque #FFFFFF** background (also in the dark theme), large icon (folder/file) centered; hotspot: the pointer sits **50 px from the left and 91 px from the top** of the card (card at x = pointer−50..pointer+49, y = pointer−91..pointer+8) |
+| Several items | art of **3 stacked sheets** + count badge: **15x15 px** square `#0074CC`, white digits, centered on the card (42 px from the card's left and top). Same in light and dark. Maximum digits: NOT MEASURED |
+| Hint label | box at **pointer+(11, 13)**, height **20 px**, width = text + 33 px; background **#F9F9F9**, 1 px border **#E5E5E5**, corners ≈4 px (the same in light and dark); 12 px glyph 3 px from the left edge, text starts 20 px from the edge (glyph→text 6 px) and ends 7 px from the right edge; Segoe UI 9 pt text, dark color (core `#1B1B1B`; INFERRED solid `#1B1B1B`) |
+| Exact texts | `Mover para %1` (Move to %1; arrow → glyph), `Copiar para %1` (Copy to %1; + glyph), `Criar link em %1` (Create link in %1; ↗ arrow glyph), `%1` = folder/drive name (e.g. `dirA`, `Documentos`, `Área de Trabalho`, `W26VOL (V:)`) |
+| Label appearance | on the 1st frame after the pointer enters the valid target (≤47 ms) and disappears on the 1st frame after drop/Esc (≤70 ms); **no measurable fade** |
+| No label | over empty list space, over the dragged item itself and over the folder itself (folder into itself): no label, the card follows the pointer; over a file (not a folder): no label |
+| Red label | over the "Acesso rápido" (Quick access)/Home title with a file: the same label with a ⃠ glyph and **#CC0000** text (`Fixar no Acesso rápido`, Pin to Quick access). The app does NOT implement it (pinning folders by dragging is outside the request) |
+| Cursor | the system cursor **stays the plain arrow** the whole time (GetCursorInfo 65539); the signal lives only in the label glyph. In the navigation pane, before the drag, it is the hand (65567); after dropping on the pane 65561 (arrow+hourglass) appears briefly |
+| Default action | same drive = **Move**; another drive = **Copy** (measured C:→V:). **Ctrl = Copy**, **Shift = Move**, **Alt = Create link**. Ctrl+Shift = link (INFERRED, the frame was measured but only the text of the other 4 was read) |
+| Right button | on drop opens the menu (measured in w8-ref/M-F): `Copiar aqui` (Copy here), **`Mover para cá`** (Move here; bold, default), `Criar atalhos aqui` (Create shortcuts here), separator, `Cancelar` (Cancel); between drives the bold default is `Copiar para cá` (Copy here) (only the label `Copiar para W26VOL (V:)` was measured now, with the left button) |
+| Target highlight (list, dark) | folder row: background **#626262** + 1 px border **#60CDFF** (the accent color), same 24 px row as the hover plate (#4D4D4D); on drop/Esc it returns to the hover plate (#4D4D4D) in ≤22 ms |
+| Target highlight (list, light) | background **#CCE8FF** + 1 px border **#0078D4** |
+| Target highlight (navigation pane, dark) | node: background **#626262** + 1 px border **#60CDFF**, 32 px high, starting at x=10; light: INFERRED same as the list (#CCE8FF / #0078D4) |
+| Spring-loaded | only in the **navigation pane**: the node (drive `W26VOL (V:)`) **expanded after ≈1.0 s** of a still pointer (≤1.05 s measured: the change entered the 3005 ms frame, the pointer arrived at 1953 ms). In the list, 5 s over a folder (and 3.5 s over the tab, 6 s over `Windows (C:)` with no visible children) did **not** open the folder or switch tabs |
+| Auto-scroll (list, Details) | scrolls down with the pointer at ≥792 px (the list's bottom edge ≈803 px; at 786 it does not scroll): **1 step of 28 px every ≈280 ms** (270–295 ms measured), 1st step 110–480 ms after entering the zone; scrolls up at ≤166 px, 28 px steps, same rhythm. **No acceleration** from 792 to 826 px. Zone width: INFERRED 11 px (DD_DEFSCROLLINSET) |
+| Auto-scroll (navigation pane) | steps of **32 px (1 row) every ≈270 ms** (70–140 ms until the 1st), in both directions, no acceleration; 11 px zone INFERRED |
+| Drop | card and label disappear in ≤70 ms, **no fly-back animation** or measurable fade; highlight row returns to hover in ≤22 ms; the list updates ≈210 ms later (the moved item disappears at once, without sliding: a single intermediate state in 47 ms) |
+| Esc/drop outside | the card disappears in ≤26 ms (Esc) / ≤70 ms (drop), without flying back; nothing is copied/moved |
+| Over empty space / the item / the folder itself | nothing happens (no file changed place in tests a4/a5/a6) |
+| Tab / breadcrumb | dragging over the tab for 3.5 s: no label and nothing opens (the tab is not a measured drop target); breadcrumb: the card covers the trail and no label appeared: **NOT MEASURED** |
+| Folder into itself / descendant | the folder itself: no label and no action (measured); descendant: NOT MEASURED (the app refuses too, for safety) |
+| Copy progress | the transfer dialog already measured in other waves; small files (measured here) finish with no visible dialog |
 
-## O que o Qt/X11 permite e o limite
+## What Qt/X11 allows and the limit
 
-- `QDrag::setPixmap/setHotSpot` aceita o cartão 100x100 com a contagem desenhada (DPR do dispositivo). O cartão é um pixmap opaco, então o
-  Wayland não o altera.
-- O rótulo segue o ponteiro como janela de nível superior sem moldura (`Qt::ToolTip | FramelessWindowHint | WindowTransparentForInput`,
-  tradução de texto simples) posicionada a cada `QDragMoveEvent` no destino. Em Wayland o compositor decide o desenho do arrasto e uma
-  janela posicionada pelo cliente pode ser ignorada: lá o rótulo pode não seguir o cursor (limite documentado, o cartão continua).
-- O cursor é uma seta comum em todas as ações (`QDrag::setDragCursor` com a mesma seta para Move/Copy/Link) e a de proibido só para Ignore.
+- `QDrag::setPixmap/setHotSpot` accepts the 100x100 card with the count drawn (device DPR). The card is an opaque pixmap, so
+  Wayland does not alter it.
+- The label follows the pointer as a frameless top-level window (`Qt::ToolTip | FramelessWindowHint | WindowTransparentForInput`,
+  plain-text rendering) positioned on every `QDragMoveEvent` at the destination. On Wayland the compositor decides the drag drawing and a
+  client-positioned window may be ignored: there the label may not follow the cursor (documented limit, the card continues).
+- The cursor is a plain arrow for all actions (`QDrag::setDragCursor` with the same arrow for Move/Copy/Link) and the forbidden one only for Ignore.
 
-## Segurança
+## Safety
 
-Nada solto é executado; URIs de fora (`file://host/...`, sem esquema, relativos) são ignorados salvo `file:///` ou caminho local absoluto sem `..`
-inconsistente; o destino é validado (pasta nela mesma/descendente é recusada, com a mensagem `Não é possível mover ou copiar a pasta para dentro dela mesma` (texto INFERIDO: não foi medido no Windows));
-nomes hostis passam por `explorerSafeText` e o rótulo é texto simples. A decisão mover/copiar usa a tabela de montagens em cache
-(`MountTable`) com os caminhos **resolvidos** (links seguidos, nunca para dentro de um lugar remoto) e só com a tabela **mais nova que 2 s**;
-sem tabela, com tabela velha ou com destino remoto: **copiar** (ver «Revisão da onda 26» abaixo).
+Nothing dropped is executed; foreign URIs (`file://host/...`, no scheme, relative) are ignored except `file:///` or an absolute local path without an inconsistent `..`;
+the destination is validated (a folder into itself/descendant is refused, with the message `Não é possível mover ou copiar a pasta para dentro dela mesma` (Cannot move or copy the folder into itself) (INFERRED text: it was not measured on Windows));
+hostile names go through `explorerSafeText` and the label is plain text. The move/copy decision uses the cached mount table
+(`MountTable`) with the **resolved** paths (links followed, never into a remote place) and only with the table **newer than 2 s**;
+with no table, with an old table or with a remote destination: **copy** (see “Independent review of wave 26” below).
 
-## Como o app reproduz (pcmanfm/explorerdragdrop.{h,cpp}, view.cpp, explorerstyle_nav.cpp; testes em tests/dnd)
+## How the app reproduces it (pcmanfm/explorerdragdrop.{h,cpp}, view.cpp, explorerstyle_nav.cpp; tests in tests/dnd)
 
-| Parte | Implementação |
+| Part | Implementation |
 |---|---|
-| Ação padrão | `planDrop()`: mesma montagem = mover, outra/desconhecida/remota/destino não local = copiar; Ctrl copiar, Shift mover, Alt ou Ctrl+Shift criar link; cai para Mover→Copiar→Link conforme o que a origem permite. A montagem vem de `CrumbIO::realPlaceOfCached` (caminho canônico + tabela de montagens com menos de 2 s; sem tabela / velha = copiar) |
-| Imagem de arrasto | `DragOverlay`: janela sem moldura, sem foco e transparente à entrada, com o cartão 100x100 e o rótulo, que segue o ponteiro (temporizador de 16 ms + cada evento de arrasto). A janela de imagem do próprio Qt (`QShapedPixmapWindow`) fica com máscara 1x1. O pixel do ponteiro (3x3) fica fora da forma: no X11 o alvo do XDND é a janela sob o ponteiro (verificado com um arrasto real num Xephyr privado: sem isso o soltar não chegava) |
-| Rótulo | texto simples desenhado com `drawText`, nome passado por `explorerSafeText`; cores fixas (#F9F9F9/#E5E5E5/#1B1B1B), iguais no claro e no escuro (como medido); contraste tinta/fundo ≥ 4,5:1 (testado) |
-| Cursor | `QDrag::setDragCursor` com a seta comum para Mover/Copiar/Link (o sinal está só no rótulo) |
-| Destaque | token `dropFill`/`dropBorder` (lista: `paintRowPill`, propriedade `explorerDropRow`; barra lateral: `explorerNavDrop` no delegado) |
-| Spring-loaded | só na barra lateral: `HoverDwell` 1000 ms expande o nó com filhos |
-| Auto-rolagem | `AutoScroller`: zona de 11 px, 1 linha a cada 270 ms (1º passo em 150 ms), sem aceleração, nas duas listas |
-| Soltar / Esc | nada anima: rótulo, cartão e destaque somem no mesmo quadro (medido: ≤70 ms, sem voo, sem fade); por isso não há `QPropertyAnimation` nem dependência da preferência de animações |
-| Recusas | pasta nela mesma/descendente (também por **caminho real**: um link para ela ou para algo dentro dela): aceita o arrasto de propósito (só um arrasto aceito recebe o Drop), sem rótulo nem destaque, e ao soltar mostra a caixa e não faz nada; URL de fora (host ≠ vazio/localhost, sem esquema, http, `recent:`, esquema desconhecido, `/`, NUL, query) recusa a entrada |
-| Lixeira, rede, celular | `trash:///`, `smb:`, `sftp:`, `ftp:`, `mtp:`, `gphoto2:`, `afp:`, `nfs:`, `dav:`, `davs:`, `google-drive:`, `onedrive:` soltos com o botão esquerdo numa pasta local: **copiar** (Shift move; Alt/link não se aplica), **menos a Lixeira, que move** (o libfm move de `trash:///` por desenho: copia e só apaga o item depois da cópia, o «restaurar noutro lugar» do Explorer; conferido com `gio move trash:///x pasta/` num barramento privado: o arquivo chega e o item some da Lixeira). Os URLs vão como estão para o trabalho de arquivos (`performUrls`) |
-| Botão direito / outros | o que não é arrasto com o botão esquerdo continua no menu de soltar de antes (`Copiar aqui / Mover aqui / Criar atalhos aqui`) |
+| Default action | `planDrop()`: same mount = move, another/unknown/remote/non-local destination = copy; Ctrl copy, Shift move, Alt or Ctrl+Shift create link; falls back to Move→Copy→Link according to what the source allows. The mount comes from `CrumbIO::realPlaceOfCached` (canonical path + mount table younger than 2 s; no table / old = copy) |
+| Drag image | `DragOverlay`: frameless window, no focus and transparent to input, with the 100x100 card and the label, which follows the pointer (16 ms timer + every drag event). Qt's own image window (`QShapedPixmapWindow`) gets a 1x1 mask. The pointer pixel (3x3) is left outside the shape: on X11 the XDND target is the window under the pointer (verified with a real drag in a private Xephyr: without it the drop did not arrive) |
+| Label | plain text drawn with `drawText`, name passed through `explorerSafeText`; fixed colors (#F9F9F9/#E5E5E5/#1B1B1B), the same in light and dark (as measured); ink/background contrast ≥ 4.5:1 (tested) |
+| Cursor | `QDrag::setDragCursor` with the plain arrow for Move/Copy/Link (the signal is only in the label) |
+| Highlight | token `dropFill`/`dropBorder` (list: `paintRowPill`, property `explorerDropRow`; navigation pane: `explorerNavDrop` in the delegate) |
+| Spring-loaded | only in the navigation pane: `HoverDwell` 1000 ms expands the node with children |
+| Auto-scroll | `AutoScroller`: 11 px zone, 1 row every 270 ms (1st step at 150 ms), no acceleration, in both lists |
+| Drop / Esc | nothing animates: label, card and highlight disappear in the same frame (measured: ≤70 ms, no fly-back, no fade); so there is no `QPropertyAnimation` nor a dependency on the animations preference |
+| Refusals | folder into itself/descendant (also by **real path**: a link to it or to something inside it): accepts the drag on purpose (only an accepted drag receives the Drop), no label or highlight, and on drop shows the box and does nothing; foreign URL (host ≠ empty/localhost, no scheme, http, `recent:`, unknown scheme, `/`, NUL, query) refuses the entry |
+| Trash, network, phone | `trash:///`, `smb:`, `sftp:`, `ftp:`, `mtp:`, `gphoto2:`, `afp:`, `nfs:`, `dav:`, `davs:`, `google-drive:`, `onedrive:` dropped with the left button onto a local folder: **copy** (Shift moves; Alt/link does not apply), **except Trash, which moves** (libfm moves from `trash:///` by design: it copies and only deletes the item after the copy, Explorer's “restore elsewhere”; checked with `gio move trash:///x folder/` on a private bus: the file arrives and the item disappears from the Trash). The URLs go as they are to the file job (`performUrls`) |
+| Right button / others | whatever is not a left-button drag stays on the previous drop menu (`Copiar aqui / Mover aqui / Criar atalhos aqui` (Copy here / Move here / Create shortcuts here)) |
 
-Limites e INFERIDO: Wayland não deixa o cliente esconder a imagem de arrasto do compositor (o cartão e o rótulo próprios aparecem, mas a imagem do compositor continua); a miniatura do cartão é o ícone do tema, não a miniatura de página do Windows; o contorno do cartão no escuro; o hotspot `(0,0)` das setas de cursor; a largura da zona de auto-rolagem; a aba e o breadcrumb não são alvos (não medido no Windows).
+Limits and INFERRED: Wayland does not let the client hide the compositor's drag image (the own card and label appear, but the compositor's image remains); the card thumbnail is the theme icon, not Windows' page thumbnail; the card outline in dark; the `(0,0)` hotspot of the cursor arrows; the width of the auto-scroll zone; the tab and breadcrumb are not targets (not measured on Windows).
 
-## Revisão independente da onda 26 (w28-fix)
+## Independent review of wave 26 (w28-fix)
 
-| Achado | O que mudou |
+| Finding | What changed |
 |---|---|
-| DND-1 (alta) | `localPathsOf` deduplicava com `QStringList::contains` (O(n²): 50 000 URLs = 35 s por movimento). Agora `classifyDrop()` usa `QSet` (ordem preservada, linear) e guarda o resultado **por `QMimeData`** (enquanto os URLs forem os mesmos): cada `DragMove` seguinte só compara a lista; `planDrop` decide por **pasta de origem**, não por arquivo. Medido (50 000 URLs de ~60 caracteres, build Debug sob carga): 1ª análise ≈ 60–90 ms, depois ≈ 8 ms, plano ≈ 20 ms; o teste limita cada evento a 100 ms |
-| DND-2 (alta) | A recusa de tudo que não fosse `file://` quebrou arrastar da Lixeira / rede / celular para uma pasta local. Voltou, com lista de esquemas (linha «Lixeira, rede, celular» acima); `recent:`, `http:`, esquemas desconhecidos, `file://outro-host`, relativos, NUL e query seguem recusados. Vale na lista e na barra lateral |
-| DND-3 (média) | A tabela de montagens vale **2 s** para decidir (10 s para o resto): mais velha, o arrasto **copia** e a tabela é relida numa thread curta (o arrasto em si a renova: `Session::begin` e cada movimento). Os caminhos são resolvidos (`realpath` passo a passo, parando antes da primeira E/S num lugar remoto: nunca rede na GUI) antes de achar a montagem: destino que é link para outra unidade, ou pasta de origem alcançada por um link, **copia**. Não é olhado o próprio item arrastado quando ele mesmo é um ponto de montagem (a decisão é pela pasta onde ele está) |
-| DND-4 (média) | A recusa «dentro dela mesma» olha também os **caminhos reais** (a origem é a pasta onde está + o nome: um link arrastado é folha); um link para a pasta de origem, ou para uma subpasta dela, é recusado; um link para a pasta onde a origem já está é «já está aqui». Sem tabela nova, só vale o texto (sem E/S) |
-| DND-5 (média) | O Windows **não confirma** soltar com o botão esquerdo na barra lateral (medido: rótulo e ação direta; a lista de antes era do menu do botão direito): mantido. Teste novo `aPlainLeftDragOnAPlaceReallyMovesCopiesAndLinksTheFiles` faz mover, copiar e criar link **de verdade** (arquivos num `QTemporaryDir`, trabalhos reais do libfm, esperando o fim); Ctrl+Z de arrastar não foi verificado |
-
+| DND-1 (high) | `localPathsOf` deduplicated with `QStringList::contains` (O(n²): 50,000 URLs = 35 s per move). Now `classifyDrop()` uses `QSet` (order preserved, linear) and keeps the result **per `QMimeData`** (as long as the URLs are the same): each following `DragMove` only compares the list; `planDrop` decides per **source folder**, not per file. Measured (50,000 URLs of ~60 characters, Debug build under load): 1st analysis ≈ 60–90 ms, then ≈ 8 ms, plan ≈ 20 ms; the test limits each event to 100 ms |
+| DND-2 (high) | Refusing everything that was not `file://` broke dragging from Trash / network / phone to a local folder. It is back, with a list of schemes (row “Trash, network, phone” above); `recent:`, `http:`, unknown schemes, `file://other-host`, relative, NUL and query remain refused. Applies in the list and in the navigation pane |
+| DND-3 (medium) | The mount table is valid for **2 s** for deciding (10 s for the rest): older, the drag **copies** and the table is re-read in a short thread (the drag itself renews it: `Session::begin` and every move). Paths are resolved (`realpath` step by step, stopping before the first I/O in a remote place: never network in the GUI) before finding the mount: a destination that is a link to another drive, or a source folder reached through a link, **copies**. The dragged item itself is not examined when it is a mount point (the decision is by the folder it is in) |
+| DND-4 (medium) | The “into itself” refusal also looks at the **real paths** (the source is the folder it is in + the name: a dragged link is a leaf); a link to the source folder, or to a subfolder of it, is refused; a link to the folder the source is already in is “already here”. With no new table, only the text applies (no I/O) |
+| DND-5 (medium) | Windows **does not confirm** a left-button drop on the navigation pane (measured: label and direct action; the earlier list was from the right-button menu): kept. New test `aPlainLeftDragOnAPlaceReallyMovesCopiesAndLinksTheFiles` really moves, copies and creates links (files in a `QTemporaryDir`, real libfm jobs, waiting for the end); Ctrl+Z of dragging was not verified |
