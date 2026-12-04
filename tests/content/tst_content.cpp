@@ -7,6 +7,7 @@
 #include "tabpage.h"
 #include "view.h"
 #include "explorercontent.h"
+#include "exploreranimation.h"
 #include "explorerfolderviews.h"
 #include "explorericons.h"
 #include <libfm-qt6/foldermodel.h>
@@ -1999,6 +2000,74 @@ private Q_SLOTS:
             p.end();
             QCOMPARE(hex(canvas.pixelColor(50, 10)), QStringLiteral("#d9ebf9"));
             QCOMPARE(hex(canvas.pixelColor(119, 10)), QStringLiteral("#e5e5e5"));
+        }
+    }
+
+    // w46: the room beside the last section (a last column narrower than the list; the LEFT side in a right-to-left window) is the colour
+    // of the sections / the list (tokens().background), not the palette's Window colour (a lighter band: #272727 on the dark capture of the
+    // user). Measured on the real header of the real window, every pixel of every uncovered column, light and dark, LTR and RTL, with and
+    // without a vertical scroll bar, with the last column at 80 and at the minimum width; the divider of the last column and its section stay as they were.
+    void headerEmptyAreaIsTheSectionColour_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::addColumn<bool>("rtl");
+        QTest::addColumn<bool>("scrollBar");
+        for(const bool dark : {false, true})
+            for(const bool rtl : {false, true})
+                for(const bool bar : {false, true})
+                    QTest::newRow(qPrintable(QStringLiteral("%1 %2 %3").arg(QLatin1String(dark ? "dark" : "light"), QLatin1String(rtl ? "rtl" : "ltr"),
+                                                                              QLatin1String(bar ? "scrollbar" : "no-scrollbar"))))
+                        << dark << rtl << bar;
+    }
+    void headerEmptyAreaIsTheSectionColour() {
+        QFETCH(bool, dark); QFETCH(bool, rtl); QFETCH(bool, scrollBar);
+        const Qt::LayoutDirection saved = QGuiApplication::layoutDirection();
+        const auto restore = qScopeGuard([saved] { QGuiApplication::setLayoutDirection(saved); });
+        QGuiApplication::setLayoutDirection(rtl ? Qt::RightToLeft : Qt::LeftToRight);
+        auto w = open(scrollBar ? many_.path() : fixture_.path(), dark);
+        QVERIFY(w.tree);
+        QTRY_COMPARE(w.view->model()->rowCount(), scrollBar ? 60 : 7);
+        QCOMPARE(PCManFM::ExplorerAnimation::darkMode(), dark);
+        auto* h = w.tree->header();
+        QCOMPARE(h->isRightToLeft(), rtl);
+        QCOMPARE(w.tree->verticalScrollBar()->isVisible(), scrollBar);
+        const QColor want = explorerContentTokens(dark).background;
+        const QColor divider = explorerContentTokens(dark).headerDivider;
+        for(const int lastWidth : {80, 40}) {   // 40 = the header's minimum section size
+            h->resizeSection(Fm::FolderModel::ColumnFileSize, lastWidth);
+            QImage img = grabSettled(h->viewport()).toImage();
+            if(qEnvironmentVariableIsSet("EXPLORER_W46_SHOTS")) img.save(qEnvironmentVariable("EXPLORER_W46_SHOTS") + QStringLiteral("/hdr-%1-%2-%3-%4.png").arg(QLatin1String(dark?"dark":"light"), QLatin1String(rtl?"rtl":"ltr"), QLatin1String(scrollBar?"bar":"nobar")).arg(lastWidth));
+            const qreal dpr = img.devicePixelRatio();
+            // columns of the viewport (logical) that no visible section covers
+            QList<int> empty;
+            for(int x = 0; x < h->viewport()->width(); ++x) {
+                bool covered = false;
+                for(int v = 0; v < h->count() && !covered; ++v) {
+                    const int l = h->logicalIndex(v);
+                    if(h->isSectionHidden(l)) continue;
+                    const int pos = h->sectionViewportPosition(l);
+                    covered = x >= pos && x < pos + h->sectionSize(l);
+                }
+                if(!covered) empty << x;
+            }
+            QVERIFY2(empty.size() > 100, qPrintable(QStringLiteral("no empty area to test (%1 px)").arg(empty.size())));
+            // the empty area is one contiguous run, on the side opposite to the first section
+            QCOMPARE(empty.last() - empty.first() + 1, empty.size());
+            QCOMPARE(rtl ? empty.first() : empty.last(), rtl ? 0 : h->viewport()->width() - 1);
+            QStringList bad;
+            for(const int x : empty)
+                for(int y = 0; y < h->viewport()->height(); ++y) {
+                    const QColor got = img.pixelColor(int(x * dpr + dpr / 2), int(y * dpr + dpr / 2));
+                    if(got != want) { bad << QStringLiteral("(%1,%2) %3").arg(x).arg(y).arg(hex(got)); break; }
+                }
+            QVERIFY2(bad.isEmpty(), qPrintable(QStringLiteral("last column %1: empty area is not %2 in %3 columns, e.g. %4").arg(lastWidth)
+                                                  .arg(hex(want)).arg(bad.size()).arg(bad.value(0))));
+            // the edge of the last section keeps its divider and its fill is the same colour: nothing but the empty area changed
+            const int l = Fm::FolderModel::ColumnFileSize;
+            const int pos = h->sectionViewportPosition(l);
+            const int dividerX = rtl ? pos : pos + h->sectionSize(l) - 1;   // QHeaderView paints the divider on the section's right edge (RTL: mirrored)
+            const int fillX = rtl ? pos + h->sectionSize(l) - 4 : pos + 2;
+            QCOMPARE(hex(img.pixelColor(int(fillX * dpr + dpr / 2), 3)), hex(want));
+            if(!rtl) QCOMPARE(hex(img.pixelColor(int(dividerX * dpr + dpr / 2), 10)), hex(divider));
         }
     }
 

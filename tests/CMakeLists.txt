@@ -144,6 +144,11 @@ if(EXPLORER_TEST_HOOKS)
             ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
     endif()
 endif()
+# w46: the empty room beside the last header section is the colour of the sections (light/dark, LTR/RTL, with/without scroll bar) at DPR 1.5 / 2 (DPR 1: explorer-content).
+foreach(_dpr IN ITEMS 1.5 2)
+    add_test(NAME explorer-header-empty-area-dpr-${_dpr} COMMAND tst_content headerEmptyAreaIsTheSectionColour)
+    set_tests_properties(explorer-header-empty-area-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 150)
+endforeach()
 set_tests_properties(nav-ui PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)
 # Wave 6 (lists): Details column order/widths after navigation and the colour of a selected folder icon, with the Fluent set at 1.5x / 2x
 # (DPR 1 is covered by explorer-content).

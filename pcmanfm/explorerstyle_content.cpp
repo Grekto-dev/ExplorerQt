@@ -33,7 +33,12 @@ QString explorerContentStyleSheet(bool dark) {
     // in-line rename editor, MEASURED (M-C, lot L3): 1 px border #000 (light) / #fff (dark), background #fff / #212121, text selection #0078d4 with
     // white ink, the selection starts 4 px inside the border (1 px border + 1 px padding + the line edit's own 2 px margin)
     const QString editorBackground = dark ? QStringLiteral("#212121") : QStringLiteral("#ffffff");
+    // w46: the header of a Details list IS a QAbstractItemView, so the window's own `QAbstractItemView { background:white }` (#272727 once themed dark)
+    // paints it, and QStyleSheetStyle then leaves the room beside the last section (CE_HeaderEmptyArea, also the left side in RTL) to that
+    // background: a lighter band. Explorer paints it like the sections (docs/fidelity/header-empty-area.md). The section drawing itself is
+    // ExplorerContentStyle's (CE_HeaderSection); only the fill of the bar changes.
     return QStringLiteral("QAbstractItemView[explorerContent=\"true\"] { background:%1; border:0; outline:0; }\n"
+                          "QAbstractItemView[explorerContent=\"true\"] QHeaderView { background:%1; border:0; }\n"
                           "QAbstractItemView[explorerContent=\"true\"] QLineEdit, QAbstractItemView[explorerContent=\"true\"] QTextEdit "
                           "{ background:%4; color:%2; border:1px solid %3; border-radius:0; padding:0 0 0 1px; selection-background-color:#0078d4; selection-color:#ffffff; }\n")
                .arg(t.background.name(QColor::HexRgb), t.text.name(QColor::HexRgb), t.editorBorder.name(QColor::HexRgb),
