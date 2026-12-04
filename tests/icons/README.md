@@ -1,43 +1,43 @@
-# Testes dos ícones (Fluent UI System Icons, MIT)
+# Icon tests (Fluent UI System Icons, MIT)
 
-Os ícones do app são um subconjunto dos **Fluent UI System Icons** (`microsoft/fluentui-system-icons`, MIT,
-© 2020 Microsoft Corporation, tag 1.1.346, commit `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`), fixado em
-`icons/fluent/manifest.json` (sha256 de cada SVG e do `LICENSE`). As cores (`icons/fluent/palette.json`) são nossas,
-inspiradas nos tokens Fluent; a pasta clara é composta por `scripts/build_fluent_theme.py`. Nenhum arquivo do
-Windows (Segoe, `imageres.dll`, ícones de shell) faz parte do repositório; as capturas do Windows só servem de medida.
-Atribuição completa: `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md`, `docs/fidelity/icons.md`.
+The app's icons are a subset of the **Fluent UI System Icons** (`microsoft/fluentui-system-icons`, MIT,
+© 2020 Microsoft Corporation, tag 1.1.346, commit `67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`), pinned in
+`icons/fluent/manifest.json` (sha256 of each SVG and of `LICENSE`). The colors (`icons/fluent/palette.json`) are our own,
+inspired by the Fluent tokens; the light folder is composed by `scripts/build_fluent_theme.py`. No file from
+Windows (Segoe, `imageres.dll`, shell icons) is part of the repository; the Windows captures serve only as measurements.
+Full attribution: `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md`, `docs/fidelity/icons.md`.
 
-## O que cada teste cobre
+## What each test covers
 
-| Teste | Cobertura |
+| Test | Coverage |
 | --- | --- |
-| `test_fluent_icons.py` (Python, CTest `fluent-icons-contract`) | mapeamento, manifesto/sha256, licença (hash literal), paleta e contraste ≥ 3:1 em todas as superfícies, composição da pasta, tema gerado e determinístico, `fetch_fluent_icons.py` (path traversal, tamanho, redirects), varredura do repositório inteiro contra afirmações falsas de originalidade ou de ausência de recursos de terceiros, `debian-copyright` |
-| `tst_explorericons.cpp` (CTest `explorer-icons`) | tema embutido, aliases, todos os nomes em claro/escuro, contraste renderizado a 48 e 16 px nas superfícies reais, Disabled = Normal a 0,36 (razão de gap ±10 %) e legível no claro, modo × tamanho (16/20/24/32) × esquema, `scaledPixmap` (DPR uma vez) |
-| `tst_fluentapp.cpp` (CTest `fluent-app`) | `Application::init()` + `parseCommandLineArgs()` reais com tema do sistema vazio/`hicolor`: o tema continua `win11-fluent`; PreferencesDialog não troca/grava tema; `MainWindow` listando uma pasta com os pixels da pasta Fluent |
+| `test_fluent_icons.py` (Python, CTest `fluent-icons-contract`) | mapping, manifest/sha256, license (literal hash), palette and contrast ≥ 3:1 on every surface, folder composition, generated and deterministic theme, `fetch_fluent_icons.py` (path traversal, size, redirects), a scan of the whole repository against false claims of originality or of the absence of third-party resources, `debian-copyright` |
+| `tst_explorericons.cpp` (CTest `explorer-icons`) | embedded theme, aliases, every name in light/dark, rendered contrast at 48 and 16 px on the real surfaces, Disabled = Normal at 0.36 (gap ratio ±10 %) and legible in light, mode × size (16/20/24/32) × scheme, `scaledPixmap` (DPR once) |
+| `tst_fluentapp.cpp` (CTest `fluent-app`) | real `Application::init()` + `parseCommandLineArgs()` with an empty/`hicolor` system theme: the theme remains `win11-fluent`; PreferencesDialog does not switch/save a theme; `MainWindow` listing a folder with the pixels of the Fluent folder |
 
-`FLUENT_APP_LIST_DIR=<pasta> FLUENT_APP_SHOT_DIR=<saida>` faz o `tst_fluentapp` salvar capturas da janela real em
-claro/escuro (evidência, não gate). `EXPLORER_ICONS_CONTACT_SHEET=<png>` salva uma folha de contato.
+`FLUENT_APP_LIST_DIR=<folder> FLUENT_APP_SHOT_DIR=<output>` makes `tst_fluentapp` save captures of the real window in
+light/dark (evidence, not a gate). `EXPLORER_ICONS_CONTACT_SHEET=<png>` saves a contact sheet.
 
-## Tema «Windows» (opcional, baixado)
+## "Windows" theme (optional, downloaded)
 
-O tema clean foi removido; o app tem Fluent (padrão) e Windows (baixado depois de um aviso, `docs/fidelity/icon-themes.md`). Testes com **ícones sintéticos** e um servidor HTTP local (`tests/common/fake_server.h`, `synthetic_windows_set.h`; precisam de `-DEXPLORER_TEST_HOOKS=ON`): `tst_windowsicons.cpp` (CTest `windows-icons`: manifesto, cache, downloader, segurança, tema), `tst_windowstheme.cpp` (CTest `windows-theme`: popup, fluxo, ao vivo, páginas, chave, início) e `test_windows_icons.py` (CTest `windows-icons-contract`: nenhum ícone do Windows rastreado, política do manifesto, atribuição MIT do Fluent, nota «não incluídos»). Os botões dos diálogos sem ícone: `tst_fluentapp.cpp` (`dialogButtonBoxesOfTheAppHaveNoIcons`; `FLUENT_APP_PLATFORMTHEME=gnome` sob xcb reproduz o tema de plataforma que liga os ícones).
+The clean theme was removed; the app has Fluent (default) and Windows (downloaded after a warning, `docs/fidelity/icon-themes.md`). Tests with **synthetic icons** and a local HTTP server (`tests/common/fake_server.h`, `synthetic_windows_set.h`; they need `-DEXPLORER_TEST_HOOKS=ON`): `tst_windowsicons.cpp` (CTest `windows-icons`: manifest, cache, downloader, security, theme), `tst_windowstheme.cpp` (CTest `windows-theme`: popup, flow, live, pages, key, start) and `test_windows_icons.py` (CTest `windows-icons-contract`: no tracked Windows icon, manifest policy, Fluent MIT attribution, the "não incluídos" (not included) note). Dialog buttons without icons: `tst_fluentapp.cpp` (`dialogButtonBoxesOfTheAppHaveNoIcons`; `FLUENT_APP_PLATFORMTHEME=gnome` under xcb reproduces the platform theme that turns the icons on).
 
-## Execução reproduzível
+## Reproducible run
 
-Na raiz do worktree, com o SDK somente leitura e build privado:
+At the worktree root, with the read-only SDK and a private build:
 
 ```sh
 source /home/pedro/win11-explorer-qt/.deps/env.sh
 cmake -S tests/icons -B .state/icons-build -G Ninja -DCMAKE_MAKE_PROGRAM="$NINJA_BIN"
 cmake --build .state/icons-build --parallel 2
 cmake --build .state/icons-build --target test --parallel 2
-python3 scripts/fetch_fluent_icons.py --check      # offline: confere os SVGs e o LICENSE contra o manifesto
+python3 scripts/fetch_fluent_icons.py --check      # offline: checks the SVGs and LICENSE against the manifest
 ```
 
-O `tst_fluentapp` precisa do `pcmanfm-core`: use `./scripts/build.sh Debug` e o CTest do build principal, com
-`QT_QPA_PLATFORM=offscreen`, HOME/XDG temporários e `dbus-run-session` (nunca exporte HOME/XDG no shell).
+`tst_fluentapp` needs `pcmanfm-core`: use `./scripts/build.sh Debug` and the main build's CTest, with
+`QT_QPA_PLATFORM=offscreen`, temporary HOME/XDG and `dbus-run-session` (never export HOME/XDG in the shell).
 
-## Limites
+## Limits
 
-Não se reivindica paridade pixel a pixel com o Explorer: só o amarelo do corpo da pasta foi medido
-(`light-20261114T193431Z/crops/A03.png`); as demais cores são nossas. O contraste 3:1 é regra do projeto, não do Windows.
+No pixel-for-pixel parity with Explorer is claimed: only the yellow of the folder body was measured
+(`light-20261114T193431Z/crops/A03.png`); the other colors are our own. The 3:1 contrast is a project rule, not a Windows one.
