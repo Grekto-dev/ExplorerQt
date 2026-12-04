@@ -1,109 +1,109 @@
-# Menus e popups transitórios (lote L7)
+# Transient menus and popups (batch L7)
 
-Medidas do Windows 11 pt-BR (1440x900, 96 DPI, claro e escuro): `.state/p8/w8-ref/M-F/RESUMO.md` (menu da aba, menu de soltar com o
-botão direito, tooltip do botão, sugestões da barra de endereço, «abrir muitos itens») e `.state/p8/w11-ref/2-tooltips/RESUMO.md`
-(tooltip do item da lista, de outro agente: aqui só se mantém a coerência). Código: `pcmanfm/explorertransient.{h,cpp}` (módulo novo, todo
-o texto e estilo dos quatro itens), com ganchos pequenos em `application.cpp`, `explorerchrome.cpp`, `explorercontextmenu.{h,cpp}`,
-`explorerstyle_nav.cpp` e `mainwindow.cpp`. Testes: `tests/transient/tst_transient.cpp` (25 casos).
+Measurements from Windows 11 pt-BR (1440x900, 96 DPI, light and dark): `.state/p8/w8-ref/M-F/RESUMO.md` (tab menu, right-button drop menu, button
+tooltip, address bar suggestions, "open many items") and `.state/p8/w11-ref/2-tooltips/RESUMO.md`
+(list item tooltip, from another agent: here only consistency is kept). Code: `pcmanfm/explorertransient.{h,cpp}` (new module, all
+the text and style of the four items), with small hooks in `application.cpp`, `explorerchrome.cpp`, `explorercontextmenu.{h,cpp}`,
+`explorerstyle_nav.cpp` and `mainwindow.cpp`. Tests: `tests/transient/tst_transient.cpp` (25 cases).
 
-## 1. Menu de soltar com o botão direito
+## 1. Right-button drop menu
 
-| medido | no app |
+| measured | in the app |
 |---|---|
-| `Copiar aqui`, **`Mover para cá`**, `Criar atalhos aqui`, separador, `Cancelar` (texto exato; o enunciado dizia «Mover aqui», a captura diz «Mover para cá» e vale a captura) | os mesmos textos (`tr()`, contexto `PCManFM::ExplorerTransient`; en: Copy here / Move here / Create shortcuts here / Cancel) |
-| menu clássico (cantos pequenos, linha de 22 px, texto a 39 px da borda, bordas `#3E3E3E`/`#E5E5E5`, fundo `#2B2B2B`/`#F9F9F9`) em qualquer configuração | `ExplorerContextMenu::applyClassicStyle` (as MESMAS constantes do menu clássico e do menu do painel de navegação: nenhum estilo paralelo) |
-| `Cancelar` e Esc fecham sem copiar | idem (teste com o menu real do libfm: Esc não copia nem move nada) |
+| `Copiar aqui` (Copy here), **`Mover para cá`** (Move here), `Criar atalhos aqui` (Create shortcuts here), separator, `Cancelar` (Cancel) (exact text; the brief said "Mover aqui", the capture says "Mover para cá" and the capture wins) | the same texts (`tr()`, context `PCManFM::ExplorerTransient`; en: Copy here / Move here / Create shortcuts here / Cancel) |
+| classic menu (small corners, 22 px row, text 39 px from the edge, borders `#3E3E3E`/`#E5E5E5`, background `#2B2B2B`/`#F9F9F9`) in any configuration | `ExplorerContextMenu::applyClassicStyle` (the SAME constants as the classic menu and the navigation pane menu: no parallel style) |
+| `Cancelar` and Esc close without copying | same (test with the real libfm menu: Esc neither copies nor moves anything) |
 
-Onde aparece: (a) o menu do painel de navegação (`askDropAction`, `explorerstyle_nav.cpp`: o corpo virou uma chamada a
-`ExplorerTransient::askDropAction`); (b) o menu do libfm (`Fm::DndActionMenu`, usado pela vista de pastas e pelas árvores num arraste com
-o botão direito e num arraste entre sistemas de arquivos): a classe não é exportada nem alterável sem tocar o overlay, então um filtro de
-eventos do aplicativo (`ExplorerTransient::install`, no `Polish` do menu) reconhece as linhas pelas palavras do libfm (fonte e traduzida),
-troca o texto, tira o ícone de «Copy here» e aplica o estilo clássico. O arraste com o botão esquerdo na mesma unidade continua a mover
-sem menu (`View::eventFilter`, já era assim).
+Where it appears: (a) the navigation pane menu (`askDropAction`, `explorerstyle_nav.cpp`: the body became a call to
+`ExplorerTransient::askDropAction`); (b) the libfm menu (`Fm::DndActionMenu`, used by the folder view and the trees on a drag with
+the right button and on a drag between filesystems): the class is neither exported nor changeable without touching the overlay, so an application event
+filter (`ExplorerTransient::install`, on the menu's `Polish`) recognizes the rows by libfm's words (source and translated),
+swaps the text, removes the icon from "Copy here" and applies the classic style. A left-button drag on the same drive still moves
+without a menu (`View::eventFilter`, it was already like that).
 
-**Divergências deliberadas / inferidas**
-* **Nenhuma linha em negrito.** O Windows põe em negrito a ação padrão (Mover na mesma unidade; «Copiar para cá» entre unidades, NÃO
-  MEDIDO). Aqui o menu nunca sabe qual é o padrão (o libfm não o diz) e um «padrão» em negrito sobre uma ação destrutiva (Mover) é
-  enganoso: nada vem armado ao abrir (`activeAction() == nullptr`); a primeira tecla Enter só arma a primeira linha (Copiar — o QMenu faz
-  isso), a segunda executa.
-* Linha de 24 px (constante do menu clássico, `kItemHeight`) em vez de 22 px; largura = texto + 36 + 76 (regra do menu clássico): 204x113
-  px com a fonte do app contra 190x103 na VM (fonte Segoe UI). Aceito para não criar um segundo estilo.
-* Aceleradores **inferidos** (a captura não mostra os sublinhados): `C`opiar, `M`over, `a`talhos, `n` de Cancelar (en: C, M, S, A); únicos
-  no menu, sublinhados só depois de Alt (o `MnemonicStyle` do menu clássico).
-* «Copiar para cá» entre unidades e o texto sem ações possíveis («Cannot drop here» do libfm, que continua com o texto do libfm): NÃO MEDIDOS.
+**Deliberate / inferred divergences**
+* **No bold row.** Windows puts the default action in bold (Move on the same drive; "Copiar para cá" (Copy here) between drives, NOT
+  MEASURED). Here the menu never knows which is the default (libfm does not say) and a bold "default" on a destructive action (Move) is
+  misleading: nothing comes armed on opening (`activeAction() == nullptr`); the first Enter key only arms the first row (Copy — QMenu does
+  that), the second one executes.
+* 24 px row (classic menu constant, `kItemHeight`) instead of 22 px; width = text + 36 + 76 (classic menu rule): 204x113
+  px with the app font against 190x103 in the VM (Segoe UI font). Accepted so as not to create a second style.
+* **Inferred** accelerators (the capture does not show the underlines): `C`opiar, `M`over, `a`talhos, `n` of Cancelar (en: C, M, S, A); unique
+  in the menu, underlined only after Alt (the classic menu's `MnemonicStyle`).
+* "Copiar para cá" between drives and the text with no possible actions (libfm's "Cannot drop here", which keeps libfm's text): NOT MEASURED.
 
-## 2. Menu de contexto da aba
+## 2. Tab context menu
 
-Medido: `Fechar guia` (`Ctrl+W` à direita, ícone X), `Fechar outras guias` e `Fechar guias à direita` (sem ícone, **desabilitados com 1 aba**),
-`Duplicar guia` (ícone de duas folhas), sem separadores; menu moderno (cantos 8 px, borda 1 px) no ponto do clique.
+Measured: `Fechar guia` (Close tab) (`Ctrl+W` on the right, X icon), `Fechar outras guias` (Close other tabs) and `Fechar guias à direita` (Close tabs to the right) (no icon, **disabled with 1 tab**),
+`Duplicar guia` (Duplicate tab) (two-sheet icon), no separators; modern menu (8 px corners, 1 px border) at the click point.
 
-No app: `ExplorerTransient::buildTabMenu` (4 linhas na mesma ordem; o atalho vai no texto, depois de um TAB, para não registrar um segundo
-`Ctrl+W`), estilo `ExplorerAnimation::styleMenu` (`menuStyleSheet`: as constantes dos menus modernos do app; passo 32 px) mais a janela
-translúcida quando há compositor (os cantos de 8 px aparecem; sem compositor fica quadrado, como os outros menus). Ícones: `close` e `copy`
-do conjunto de ícones (o desenho de «duplicar» da Microsoft não é copiado: **inferido** com a folha dupla). Textos pt/en com `tr()`;
-sem aceleradores (o menu do Windows não tem; os do menu clássico são só do clássico).
+In the app: `ExplorerTransient::buildTabMenu` (4 rows in the same order; the shortcut goes in the text, after a TAB, so as not to register a second
+`Ctrl+W`), style `ExplorerAnimation::styleMenu` (`menuStyleSheet`: the constants of the app's modern menus; 32 px step) plus the translucent
+window when there is a compositor (the 8 px corners show up; without a compositor it stays square, like the other menus). Icons: `close` and `copy`
+from the icon set (Microsoft's "duplicate" drawing is not copied: **inferred** with the double sheet). pt/en texts with `tr()`;
+no accelerators (the Windows menu has none; those of the classic menu belong only to the classic one).
 
-Habilitação: `Fechar outras guias` com mais de 1 aba; `Fechar guias à direita` só se há aba à direita (**inferido**: só com 1 aba foi medido).
-`Duplicar guia` abre uma aba nova com o mesmo caminho (`addTab(page->path(), viewFrame)`; o Windows não foi medido depois do clique).
+Enabling: `Fechar outras guias` with more than 1 tab; `Fechar guias à direita` only if there is a tab to the right (**inferred**: only the 1-tab case was measured).
+`Duplicar guia` opens a new tab with the same path (`addTab(page->path(), viewFrame)`; Windows was not measured after the click).
 
-Hunk em `mainwindow.cpp` (`MainWindow::tabContextMenu`, ~35 linhas trocadas por ~12): sai o menu antigo (`Fechar guias anteriores/seguintes/
-outras` condicionais + «Configurações de visualização personalizadas»). Efeitos declarados: (i) `Fechar guias anteriores`
-(`actionCloseLeft`) deixa de ter entrada na interface (o Windows não tem; o slot continua, `closeOtherTabs` o usa); (ii) as ações de
-visão personalizada continuam no submenu «Configurações de visualização personalizadas» do menu Exibir do menu avançado.
+Hunk in `mainwindow.cpp` (`MainWindow::tabContextMenu`, ~35 lines replaced by ~12): the old menu goes away (conditional `Fechar guias anteriores/seguintes/
+outras` + "Configurações de visualização personalizadas"). Declared effects: (i) `Fechar guias anteriores` (Close previous tabs)
+(`actionCloseLeft`) no longer has an entry in the interface (Windows has none; the slot remains, `closeOtherTabs` uses it); (ii) the custom
+view actions remain in the "Configurações de visualização personalizadas" (Custom view settings) submenu of the View menu of the advanced menu.
 
 ## 3. Tooltips
 
-| medido | no app |
+| measured | in the app |
 |---|---|
-| atraso ≈ 0,9–1,0 s (botão), 0,8–1,05 s (item) | `SH_ToolTip_WakeUpDelay` = 1000 ms (`application.cpp`, antes 500 ms «partB») |
-| botão da barra de comandos: 64x29, **centrado no botão e 3 px acima** dele, texto a 10 px da borda; escuro `#2C2C2C`, texto `#FFFFFF`, SEM borda visível, cantos ≈4 px; claro `#F9F9F9`, borda `#E5E5E5`, texto `#1B1B1B`, cantos ≈4 px | `ExplorerTransient` trata o `QEvent::ToolTip` dos botões da barra (`explorerCommands`): `QToolTip::showText` + posição (centro − metade da largura, base 3 px acima), folha própria do rótulo (`commandTipStyleSheet`, acolchoamento `kCommandTipPadX/Y`), re-posiciona a cada `Resize`. Medido no app: 64x30 para «Recortar» |
-| item da lista (outro agente): escuro `#2B2B2B`/`#767676`, cantos retos; claro `#F9F9F9`/`#E5E5E5`, ≈3 px; altura 15·N+5, tinta a 6–7 px | `QToolTip` global em `explorerStyleSheet` → `ExplorerTransient::tooltipStyleSheet` (cor/borda/raio por tema; acolchoamento `0 2px`, a tinta fica a ≈7 px) |
+| delay ≈ 0.9–1.0 s (button), 0.8–1.05 s (item) | `SH_ToolTip_WakeUpDelay` = 1000 ms (`application.cpp`, previously 500 ms "partB") |
+| command bar button: 64x29, **centered on the button and 3 px above** it, text 10 px from the edge; dark `#2C2C2C`, text `#FFFFFF`, NO visible border, corners ≈4 px; light `#F9F9F9`, border `#E5E5E5`, text `#1B1B1B`, corners ≈4 px | `ExplorerTransient` handles the `QEvent::ToolTip` of the bar buttons (`explorerCommands`): `QToolTip::showText` + position (center − half the width, bottom 3 px above), the label's own stylesheet (`commandTipStyleSheet`, padding `kCommandTipPadX/Y`), repositions on every `Resize`. Measured in the app: 64x30 for "Recortar" (Cut) |
+| list item (other agent): dark `#2B2B2B`/`#767676`, square corners; light `#F9F9F9`/`#E5E5E5`, ≈3 px; height 15·N+5, ink 6–7 px in | global `QToolTip` in `explorerStyleSheet` → `ExplorerTransient::tooltipStyleSheet` (color/border/radius per theme; padding `0 2px`, the ink sits at ≈7 px) |
 
-* O token claro de borda (`#e9e9e9`) foi substituído pelo medido `#e5e5e5` (valor local, o token em `explorertokens.h` ficou como estava).
-* Janela translúcida (cantos arredondados) só com compositor; sem ele, o tooltip fica quadrado (folha `border-radius:0`).
-* **Não feito / inferido**: sombra do tooltip (direita/baixo, 4–5 px na VM; o app não desenha, o compositor do sistema pode dar a dele);
-  texto claro do item `#575757` (a VM) contra `#1b1b1b` do app (um só tom; contraste ≥ 4,5:1 nos dois); tooltips dos botões da barra de
-  endereço e das abas ficam com a posição padrão do Qt (NÃO MEDIDO).
-* Descoberta técnica: um seletor de propriedade dinâmica (`QToolTip[x="y"]`) não é reavaliado para o rótulo da dica (e a propriedade só vale
-  após `unpolish/polish`); por isso o tipo «comando» usa a folha do próprio rótulo.
+* The light border token (`#e9e9e9`) was replaced by the measured `#e5e5e5` (a local value; the token in `explorertokens.h` was left as it was).
+* Translucent window (rounded corners) only with a compositor; without one, the tooltip is square (stylesheet `border-radius:0`).
+* **Not done / inferred**: tooltip shadow (right/bottom, 4–5 px in the VM; the app does not draw it, the system compositor may provide its own);
+  light item text `#575757` (the VM) against the app's `#1b1b1b` (a single shade; contrast ≥ 4.5:1 in both); tooltips of the address bar
+  buttons and of the tabs keep Qt's default position (NOT MEASURED).
+* Technical finding: a dynamic property selector (`QToolTip[x="y"]`) is not re-evaluated for the tip's label (and the property only takes effect
+  after `unpolish/polish`); that is why the "command" kind uses the label's own stylesheet.
 
-## 4. Popup de sugestões da barra de endereço
+## 4. Address bar suggestions popup
 
-Medido (`C:\Us`): encaixado sob o campo, largura do campo (852 px), 124 px de altura com 3 linhas (3·40 + 4), texto a 16 px da borda, sem
-ícone, sem linha destacada, cantos inferiores ≈8 px; escuro fundo `#2C2C2C`, borda `#121212`, texto `#E0E0E0`; claro `#F9F9F9`, `#D2D2D2`.
+Measured (`C:\Us`): docked under the field, field width (852 px), 124 px high with 3 rows (3·40 + 4), text 16 px from the edge, no
+icon, no highlighted row, bottom corners ≈8 px; dark background `#2C2C2C`, border `#121212`, text `#E0E0E0`; light `#F9F9F9`, `#D2D2D2`.
 
-No app: `ExplorerTransient::dressCompleter` (chamado pelo filtro no `Polish` de todo `Fm::PathEdit`: a barra e o editor embutido do
-breadcrumb) veste o popup do `QCompleter` (um `QListView`): folha `suggestStyleSheet` (linha 40 px, texto a 16 px, destaque = cor de hover do
-menu clássico), superfície pintada pelo próprio popup (cantos inferiores de 8 px, superiores retos; janela translúcida só com compositor,
-senão moldura quadrada), geometria própria: `x` e largura da barra de endereço (`QWidget#explorerAddress` ancestral, senão o campo),
-logo abaixo (ou acima se não cabe), altura `min(linhas, 7)·40 + 4`, refeita quando o popup abre, a janela é redimensionada/movida e o
-`QCompleter` redimensiona o popup depois de abri-lo. O popup não pega o foco (o `QCompleter` o põe como proxy do campo; testado: o foco
-continua no campo e a digitação chega nele).
+In the app: `ExplorerTransient::dressCompleter` (called by the filter on the `Polish` of every `Fm::PathEdit`: the bar and the breadcrumb's
+embedded editor) dresses the `QCompleter` popup (a `QListView`): stylesheet `suggestStyleSheet` (40 px row, text 16 px, highlight = the classic
+menu's hover color), surface painted by the popup itself (8 px bottom corners, square top ones; translucent window only with a compositor,
+otherwise a square frame), its own geometry: `x` and width of the address bar (ancestor `QWidget#explorerAddress`, otherwise the field),
+right below (or above if it does not fit), height `min(rows, 7)·40 + 4`, redone when the popup opens, when the window is resized/moved and when
+`QCompleter` resizes the popup after opening it. The popup does not take focus (`QCompleter` makes it the field's proxy; tested: focus
+stays in the field and typing reaches it).
 
-**Inferido**: altura máxima 7 linhas (o Windows mostrou 3), barra de rolagem fina, cor da linha em destaque (hover do menu clássico),
-ausência de sombra própria, sem efeito de entrada.
+**Inferred**: maximum height 7 rows (Windows showed 3), thin scroll bar, highlighted row color (classic menu hover),
+no shadow of its own, no entry effect.
 
-## 5. Selecionar 25/100 arquivos e Enter
+## 5. Selecting 25/100 files and Enter
 
-O Windows 11 abre **15** itens, sem aviso (25 `.txt` → 15 abas do Bloco de notas; 100 → f001…f014 + f100). O app **pergunta antes** quando há
-mais de 20 itens (`View::onFileClicked` e `Fm::FileMenu::onOpenTriggered`): caixa «Muitos arquivos» / «Deseja abrir esses N arquivos?»,
-Sim/Não, **foco e Esc em «Não»**. **Divergência deliberada, mais segura**: não se muda o comportamento (abrir dezenas de janelas por um
-Enter involuntário é o risco que a pergunta evita); o limite silencioso de 15 do Windows NÃO é copiado. Validado em
-`tests/transient` (pt_BR e en, 25 arquivos selecionados na vista real, Enter): título e texto da caixa, botão padrão = botão que
-responde «Não», nada é aberto ao fechar com Esc. A caixa já está vestida (L1: `ExplorerMessageBoxFilter`, `Yes/No` com Esc = Não).
+Windows 11 opens **15** items, without a warning (25 `.txt` → 15 Notepad tabs; 100 → f001…f014 + f100). The app **asks first** when there are
+more than 20 items (`View::onFileClicked` and `Fm::FileMenu::onOpenTriggered`): box "Muitos arquivos" (Too many files) / "Deseja abrir esses N arquivos?" (Do you want to open these N files?),
+Yes/No, **focus and Esc on "No"**. **Deliberate, safer divergence**: the behavior is not changed (opening dozens of windows through an
+involuntary Enter is the risk the question avoids); Windows' silent limit of 15 is NOT copied. Validated in
+`tests/transient` (pt_BR and en, 25 files selected in the real view, Enter): box title and text, default button = the button that
+answers "No", nothing is opened when closing with Esc. The box is already dressed (L1: `ExplorerMessageBoxFilter`, `Yes/No` with Esc = No).
 
-## 6. Testes (`tst_transient`, ctest `transient-dpr1/15/2`, `-font12/15`, `-clean`)
+## 6. Tests (`tst_transient`, ctest `transient-dpr1/15/2`, `-font12/15`, `-clean`)
 
-Textos exatos pt/en e ordem dos três menus (incl. o menu REAL do libfm acionado por um drop sobre uma pasta); só as ações possíveis;
-Esc fecha; setas/Enter/Esc/aceleradores (únicos; a letra aciona); nada armado nem em negrito ao abrir; a aba pela janela real (Esc não muda
-nada, Duplicar, Fechar, Fechar à direita, 1 aba: linhas desabilitadas); contraste ≥ 4,5:1 medido em pixels com a folha de estilo REAL do
-app (janela dona com `QWidget { color: … }`) em claro e escuro: linhas dos menus (normal e sob o cursor), tooltip, popup; tooltip centrado
-e 3 px acima, 64x30, cores e borda medidas, cantos; popup com 0 (não abre), 1, 3, 15 e 500 linhas (largura da barra, 124 px, máximo de 7
-linhas, rolagem), acompanha o redimensionamento e o movimento da janela, não rouba o foco, cores/borda/destaque/cantos; ajuste do
-texto (menus, tooltip, popup) em pt/en e com fonte 120 %/150 %; DPR 1/1,5/2.
+Exact pt/en texts and order of the three menus (incl. the REAL libfm menu triggered by a drop onto a folder); only the possible actions;
+Esc closes; arrows/Enter/Esc/accelerators (unique; the letter triggers); nothing armed or bold on opening; the tab through the real window (Esc changes
+nothing, Duplicate, Close, Close to the right, 1 tab: disabled rows); contrast ≥ 4.5:1 measured in pixels with the app's REAL stylesheet
+(owner window with `QWidget { color: … }`) in light and dark: menu rows (normal and under the cursor), tooltip, popup; tooltip centered
+and 3 px above, 64x30, measured colors and border, corners; popup with 0 (does not open), 1, 3, 15 and 500 rows (bar width, 124 px, maximum of 7
+rows, scrolling), follows the window's resizing and movement, does not steal focus, colors/border/highlight/corners; text
+fit (menus, tooltip, popup) in pt/en and with font 120 %/150 %; DPR 1/1.5/2.
 
-## 7. Lacunas
+## 7. Gaps
 
-Capturas só offscreen (sem compositor real; os cantos translúcidos foram vistos no offscreen e checados por alfa, não em um X com
-compositor); sem VM para uma nova comparação lado a lado; sombras dos popups, animações, o Enter sobre o menu da aba no Windows e o
-menu de soltar entre unidades não foram medidos.
+Captures only offscreen (no real compositor; the translucent corners were seen offscreen and checked by alpha, not on an X with a
+compositor); no VM for a new side-by-side comparison; popup shadows, animations, Enter over the tab menu on Windows and the
+drop menu between drives were not measured.

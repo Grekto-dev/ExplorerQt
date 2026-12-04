@@ -1,57 +1,57 @@
-# Gerenciador de arquivos padrão (botão nas Preferências) — desenho, limites, provas
+# Default file manager (button in Preferences) — design, limits, proofs
 
-Autor: Grekto · onda 49 · ramo `phase8/w49-defaultfm` · pedido: «um botão nas preferências pra definir o explorer como app padrão do sistema ou reverter».
-Convenção: **PROVADO** = há teste que roda e passa (`tests/defaultfm/tst_defaultfm.cpp`, slot entre crases) · **INFERIDO** = dedução minha.
+Author: Grekto · wave 49 · branch `phase8/w49-defaultfm` · request (translated from the Portuguese original): "a button in the preferences to set explorer as the system default app, or revert".
+Convention: **PROVEN** = a test exists that runs and passes (`tests/defaultfm/tst_defaultfm.cpp`, slot name between backticks) · **INFERRED** = my own deduction.
 
-## 1. Decisão
+## 1. Decision
 
-O instalador continua **não mexendo** em MIME (`docs/INSTALL.md`, `.deb` sem scripts de manutenção). O botão é o único caminho que grava o `mimeapps.list`, é **opt-in** (nada é gravado até o clique + confirmação, Cancelar é o padrão da caixa) e **reversível**, como o portal de arquivos (`file-dialog-portal.md`): só no nível do usuário (`~/.config`, `~/.local`), nunca `sudo`/`pkexec`, nunca `/usr` nem `/etc`.
+The installer still **does not touch** MIME (`docs/INSTALL.md`, `.deb` without maintainer scripts). The button is the only path that writes `mimeapps.list`; it is **opt-in** (nothing is written until the click + confirmation, Cancel is the box default) and **reversible**, like the file portal (`file-dialog-portal.md`): user level only (`~/.config`, `~/.local`), never `sudo`/`pkexec`, never `/usr` or `/etc`.
 
-Onde: Preferências › **Outros aplicativos**, grupo **Gerenciador de arquivos padrão**, no topo da página (`ExplorerDefaultFmBox`, `pcmanfm/explorerdefaultfmbox.*`; a lógica sem GUI está em `pcmanfm/explorerdefaultfm.*`). Age na hora, sem esperar o OK, como Idioma e o portal.
+Where: Preferences › **Outros aplicativos** (Other applications), group **Gerenciador de arquivos padrão** (Default file manager), at the top of the page (`ExplorerDefaultFmBox`, `pcmanfm/explorerdefaultfmbox.*`; the GUI-free logic is in `pcmanfm/explorerdefaultfm.*`). It acts immediately, without waiting for OK, like Language and the portal.
 
-## 2. O que grava e onde
+## 2. What it writes and where
 
-| Quem | O quê | Onde |
+| Who | What | Where |
 |---|---|---|
-| `g_app_info_set_as_default_for_type` (GIO) | `inode/directory=explorerqt.desktop` em `[Default Applications]` **e** o id acrescentado em `[Added Associations]` (o GLib reescreve o arquivo inteiro: comentários se perdem) | `$XDG_CONFIG_HOME/mimeapps.list` |
-| o módulo, **antes** de chamar o GIO | registro do estado anterior (`default-fm-backup.json`, modo 0600): o arquivo inteiro (base64), as linhas de `inode/directory` nos três grupos, quem era o padrão efetivo e se a entrada era explícita, o SHA-256 antes/depois | `$XDG_STATE_HOME/explorerqt/` (`~/.local/state/explorerqt/`) |
+| `g_app_info_set_as_default_for_type` (GIO) | `inode/directory=explorerqt.desktop` in `[Default Applications]` **and** the id appended to `[Added Associations]` (GLib rewrites the whole file: comments are lost) | `$XDG_CONFIG_HOME/mimeapps.list` |
+| the module, **before** calling GIO | a record of the previous state (`default-fm-backup.json`, mode 0600): the whole file (base64), the `inode/directory` lines in the three groups, who the effective default was and whether the entry was explicit, the SHA-256 before/after | `$XDG_STATE_HOME/explorerqt/` (`~/.local/state/explorerqt/`) |
 
-Tipos: só **`inode/directory`** (`kTypes`). O `.desktop` do ExplorerQt declara só ele; `application/x-gnome-saved-search` (busca salva) e `x-directory/normal` (nome antigo) não são atendidos pelo app, então não são tocados. O id do atalho vem de `QGuiApplication::desktopFileName()` + `.desktop` (`explorerqt.desktop`, o que o instalador grava em `~/.local/share/applications/`).
+Types: only **`inode/directory`** (`kTypes`). The ExplorerQt `.desktop` declares only that one; `application/x-gnome-saved-search` (saved search) and `x-directory/normal` (old name) are not served by the app, so they are not touched. The launcher id comes from `QGuiApplication::desktopFileName()` + `.desktop` (`explorerqt.desktop`, what the installer writes to `~/.local/share/applications/`).
 
-## 3. Reverter
+## 3. Reverting
 
-1. Arquivo ainda **igual ao que o GLib gravou** (SHA-256 do registro): volta o arquivo antigo **byte a byte**; se não existia, o arquivo é **removido**. **PROVADO** `settingWithoutAnEntryAndRevertingRemovesWhatWasCreated`, `withoutAMimeappsListAtAllTheFileIsRemovedAgain`, `anExplicitEntryComesBackExactly`, `twoRoundTripsLeaveNoResidue` (diff da árvore inteira = vazio).
-2. Arquivo **mudado depois** por outro programa: só as linhas do ExplorerQt são editadas (linha a linha, o resto fica): a entrada que criamos é **removida** (não vira «o app atual»); o id sai de `[Added Associations]` salvo se já estava lá; o registro antigo em `[Removed Associations]` volta. **PROVADO** `aFileEditedAfterwardsKeepsTheEditAndLosesOnlyOurLines` (com e sem entrada anterior), `aRecordWithoutTheAfterHashStillReverts`.
-3. Aplicativo anterior **desinstalado**: a entrada é removida, não regravada. **PROVADO** `aPreviousApplicationThatIsGoneIsNotWrittenBack`.
-4. **Outro programa trocou o padrão** depois (não é mais o ExplorerQt): nada é sobrescrito; mensagem diz quem é o padrão agora; o registro é descartado (nada nosso está ativo). **PROVADO** `whenAnotherProgramChangedTheDefaultNothingIsOverwritten`, `whenOurDefaultIsStillThereButTheRecordIsStaleSettingAgainStartsFresh`.
-5. Registro ilegível: recusa sem adivinhar (`anUnreadableRecordIsNotGuessedAt`). Dois processos: `QLockFile`.
+1. File still **identical to what GLib wrote** (the record's SHA-256): the old file comes back **byte for byte**; if it did not exist, the file is **removed**. **PROVEN** `settingWithoutAnEntryAndRevertingRemovesWhatWasCreated`, `withoutAMimeappsListAtAllTheFileIsRemovedAgain`, `anExplicitEntryComesBackExactly`, `twoRoundTripsLeaveNoResidue` (diff of the whole tree = empty).
+2. File **changed afterwards** by another program: only the ExplorerQt lines are edited (line by line, the rest stays): the entry we created is **removed** (it does not become "the current app"); the id leaves `[Added Associations]` unless it was already there; the old record in `[Removed Associations]` comes back. **PROVEN** `aFileEditedAfterwardsKeepsTheEditAndLosesOnlyOurLines` (with and without a previous entry), `aRecordWithoutTheAfterHashStillReverts`.
+3. Previous application **uninstalled**: the entry is removed, not written back. **PROVEN** `aPreviousApplicationThatIsGoneIsNotWrittenBack`.
+4. **Another program changed the default** afterwards (it is no longer ExplorerQt): nothing is overwritten; a message says who the default is now; the record is discarded (nothing of ours is active). **PROVEN** `whenAnotherProgramChangedTheDefaultNothingIsOverwritten`, `whenOurDefaultIsStillThereButTheRecordIsStaleSettingAgainStartsFresh`.
+5. Unreadable record: refuses without guessing (`anUnreadableRecordIsNotGuessedAt`). Two processes: `QLockFile`.
 
-## 4. Recusas (nada muda, o motivo aparece numa caixa)
+## 4. Refusals (nothing changes, the reason appears in a box)
 
-| Caso | Código | Por quê é recusado |
+| Case | Code | Why it is refused |
 |---|---|---|
-| `mimeapps.list` somente leitura | `mimeapps-readonly` | medido: o GLib o **substitui por rename** (vira 0600) apesar do `chmod a-w`; o `a-w` é um «não mexa» do usuário. **PROVADO** `aReadOnlyMimeappsListIsRefusedWithItsReason` |
-| `mimeapps.list` é link simbólico (dotfiles) | `mimeapps-symlink` | medido: o GLib troca o link por arquivo comum. **PROVADO** `aSymlinkedMimeappsListIsNotReplacedByAFile` |
-| pasta sem permissão de escrita / não é arquivo comum / grande demais | `config-dir-unwritable`, `mimeapps-not-file`, `mimeapps-too-large` | `aFolderWithoutWritePermissionIsRefused` |
-| `<desktop>-mimeapps.list` com `inode/directory` (prioridade maior que o `mimeapps.list`) | `overridden` | medido: a escolha não valeria; o módulo confere o padrão **efetivo** depois de gravar e desfaz a tentativa. **PROVADO** `aHigherPriorityFileUndoesTheAttempt` |
-| sem atalho do ExplorerQt, ou o programa dele não existe (cópia rodando do build / portátil) | `not-installed` | botão **desabilitado** com a dica. **PROVADO** `aCopyWithoutALauncherCannotBeSetAsTheDefault`, `aLauncherWhoseProgramIsGoneCannotBeSetEither`, `withoutALauncherTheButtonIsDisabledWithAHint` |
+| read-only `mimeapps.list` | `mimeapps-readonly` | measured: GLib **replaces it by rename** (it becomes 0600) despite the `chmod a-w`; the `a-w` is a "do not touch" from the user. **PROVEN** `aReadOnlyMimeappsListIsRefusedWithItsReason` |
+| `mimeapps.list` is a symbolic link (dotfiles) | `mimeapps-symlink` | measured: GLib replaces the link with a regular file. **PROVEN** `aSymlinkedMimeappsListIsNotReplacedByAFile` |
+| folder without write permission / not a regular file / too large | `config-dir-unwritable`, `mimeapps-not-file`, `mimeapps-too-large` | `aFolderWithoutWritePermissionIsRefused` |
+| `<desktop>-mimeapps.list` with `inode/directory` (higher priority than `mimeapps.list`) | `overridden` | measured: the choice would not take effect; the module checks the **effective** default after writing and undoes the attempt. **PROVEN** `aHigherPriorityFileUndoesTheAttempt` |
+| no ExplorerQt launcher, or its program does not exist (copy running from the build / portable) | `not-installed` | button **disabled** with the hint. **PROVEN** `aCopyWithoutALauncherCannotBeSetAsTheDefault`, `aLauncherWhoseProgramIsGoneCannotBeSetEither`, `withoutALauncherTheButtonIsDisabledWithAHint` |
 
-Falha do GIO: `gio-failed` (mensagem do GLib), a tentativa é desfeita. Falha ao guardar o registro: `backup-failed`, e **nada** é mudado.
+GIO failure: `gio-failed` (GLib message), the attempt is undone. Failure to store the record: `backup-failed`, and **nothing** is changed.
 
-## 5. O estado vem do sistema
+## 5. The state comes from the system
 
-O botão lê `g_app_info_get_default_for_type("inode/directory")` (o que os outros programas veem), não um setting: ao abrir a página, depois de cada ação e quando o `mimeapps.list` ou os `.desktop` mudam. A observação reaproveita o **watcher único** de `ExplorerAppIcons` (GFileMonitor sobre `mimeapps.list` e `applications/`, janela de 400 ms): ganhou o sinal `Notifier::associationsChanged()`; **nenhuma instância de inotify nova** (`theBoxAddsNoInotifyInstance`). Mudança externa aparece em ~0,4 s (`anExternalChangeShowsWithinOneSecond`, medido 404 ms no gate).
+The button reads `g_app_info_get_default_for_type("inode/directory")` (what the other programs see), not a setting: when the page opens, after each action, and when `mimeapps.list` or the `.desktop` files change. The observation reuses the **single watcher** of `ExplorerAppIcons` (GFileMonitor over `mimeapps.list` and `applications/`, 400 ms window): it gained the signal `Notifier::associationsChanged()`; **no new inotify instance** (`theBoxAddsNoInotifyInstance`). An external change shows up in ~0.4 s (`anExternalChangeShowsWithinOneSecond`, 404 ms measured at the gate).
 
-Estados do botão: sem atalho → desabilitado + dica · outro app é o padrão → «Definir como gerenciador de arquivos padrão» · padrão definido por este botão → «Reverter ao gerenciador anterior» e a linha «Antes deste botão:» com o nome lido do `.desktop` do anterior (ou «escolha automática do sistema», «não está mais instalado», «Nenhum») · ExplorerQt é padrão mas sem registro nosso → «Reverter…» desabilitado com a explicação.
+Button states: no launcher → disabled + hint · another app is the default → "Definir como gerenciador de arquivos padrão" (Set as the default file manager) · default set by this button → "Reverter ao gerenciador anterior" (Revert to the previous file manager) and the line "Antes deste botão:" (Before this button:) with the name read from the previous one's `.desktop` (or "escolha automática do sistema" (automatic system choice), "não está mais instalado" (no longer installed), "Nenhum" (None)) · ExplorerQt is the default but there is no record of ours → "Reverter…" disabled with the explanation.
 
-## 6. O que ficou fora
+## 6. What was left out
 
-- **`org.freedesktop.FileManager1`**: o app **não** o implementa (`docs/ARCHITECTURE.md`: «does not register or queue for FileManager1»). Então o botão **não** faz o «Mostrar na pasta» de navegadores e outros apps abrir o ExplorerQt, e a caixa de confirmação diz isso. Implementar o serviço (e o `~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service`) é uma rodada própria: ver `pcmanfm/org.freedesktop.FileManager1.xml` (só o esqueleto da interface).
-- Nada em `/etc/xdg`, `/usr/share/applications` nem `defaults.list`.
-- O diálogo Abrir/Salvar não tem Preferências: não tem este botão.
+- **`org.freedesktop.FileManager1`**: the app does **not** implement it (`docs/ARCHITECTURE.md`: "does not register or queue for FileManager1"). So the button does **not** make the "Show in folder" of browsers and other apps open ExplorerQt, and the confirmation box says so. Implementing the service (and `~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service`) is a round of its own: see `pcmanfm/org.freedesktop.FileManager1.xml` (only the interface skeleton).
+- Nothing in `/etc/xdg`, `/usr/share/applications` or `defaults.list`.
+- The Open/Save dialog has no Preferences: it does not have this button.
 
-## 7. Testes
+## 7. Tests
 
-`tests/defaultfm` (HOME/XDG privados criados por `main()` antes da primeira chamada do GLib, `.desktop` falsos cujo `Exec` só grava um marcador — a cada slot se confere que ninguém foi executado —, o teste **recusa rodar** se a pasta de configuração do GLib não estiver dentro da árvore privada): `defaultfm-dpr-1` (todos os slots acima, incl. a caixa pela página) e `defaultfm-textfit-dpr{1,1.5,2}-font{1,1.2,1.5}` (a caixa na página em 6 estados, claro/escuro, **em todos os idiomas dos catálogos** e espelhada). Sem gancho de teste: as entradas também compilam na configuração Release.
+`tests/defaultfm` (private HOME/XDG created by `main()` before the first GLib call, fake `.desktop` files whose `Exec` only writes a marker — each slot checks that nobody was executed —, the test **refuses to run** if GLib's configuration folder is not inside the private tree): `defaultfm-dpr-1` (all the slots above, incl. the box through the page) and `defaultfm-textfit-dpr{1,1.5,2}-font{1,1.2,1.5}` (the box on the page in 6 states, light/dark, **in all the catalog languages** and mirrored). No test hook: the entry points also compile in the Release configuration.
 
-Mutações (um interruptor por vez no código de produção; cada uma reconstrói só `tst_defaultfm` e roda `defaultfm-dpr-1`; `.state/mut.py`, fora do repositório): reverter grava o app «atual» em vez de remover a entrada → morto por `aFileEditedAfterwards…`, `aPreviousApplicationThatIsGone…` · caminho do arquivo inteiro desligado → morto por `settingWithoutAnEntry…`, `anExplicitEntryComesBackExactly`, `twoRoundTripsLeaveNoResidue` · registro sem o estado anterior → morto por `aFileEditedAfterwards…`, `aRecordWithoutTheAfterHash…` e outros · reverter sobrescreve o padrão de outro programa → `whenAnotherProgramChanged…` · somente leitura ignorado → 3 slots · link simbólico aceito → `aSymlinkedMimeappsList…` · prioridade de `<desktop>-mimeapps.list` não conferida → `aHigherPriorityFile…` · anterior desinstalado regravado → `aPreviousApplicationThatIsGone…` · `[Added Associations]` não limpo → 2 slots · estado vindo do registro em vez do GIO → `anExternalChange…`, `anUnreadableRecord…`, `theBoxShows…` · sem atualização ao vivo → `anExternalChangeShowsWithinOneSecond`. Um sobrevivente **equivalente**: gravar o registro só *depois* da chamada ao GIO (e não antes) dá o mesmo resultado observável, porque a falha ao gravar o registro desfaz o arquivo; a ordem «registro primeiro» é defesa contra queda do processo no meio e não é observável sem matar o processo.
+Mutations (one switch at a time in the production code; each one rebuilds only `tst_defaultfm` and runs `defaultfm-dpr-1`; `.state/mut.py`, outside the repository): revert writes the "current" app instead of removing the entry → killed by `aFileEditedAfterwards…`, `aPreviousApplicationThatIsGone…` · whole-file path disabled → killed by `settingWithoutAnEntry…`, `anExplicitEntryComesBackExactly`, `twoRoundTripsLeaveNoResidue` · record without the previous state → killed by `aFileEditedAfterwards…`, `aRecordWithoutTheAfterHash…` and others · revert overwrites another program's default → `whenAnotherProgramChanged…` · read-only ignored → 3 slots · symlink accepted → `aSymlinkedMimeappsList…` · priority of `<desktop>-mimeapps.list` not checked → `aHigherPriorityFile…` · uninstalled previous app written back → `aPreviousApplicationThatIsGone…` · `[Added Associations]` not cleaned → 2 slots · state coming from the record instead of GIO → `anExternalChange…`, `anUnreadableRecord…`, `theBoxShows…` · no live update → `anExternalChangeShowsWithinOneSecond`. One **equivalent** survivor: writing the record only *after* the GIO call (and not before) gives the same observable result, because a failure to write the record undoes the file; the "record first" order is a defense against the process dying midway and is not observable without killing the process.

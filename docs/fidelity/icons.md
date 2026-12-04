@@ -1,120 +1,120 @@
-# Ícones — Fluent UI System Icons (fase 5) e histórico da reconstrução estática
+# Icons — Fluent UI System Icons (phase 5) and the history of the static reconstruction
 
-## Estado atual (fase 5): ícones Fluent MIT de terceiros + cores nossas inspiradas nos tokens Fluent
+## Current state (phase 5): third-party MIT Fluent icons + our own colors inspired by the Fluent tokens
 
-O usuário decidiu usar os **Fluent UI System Icons** do repositório open source
+The user decided to use the **Fluent UI System Icons** from the open source repository
 [`microsoft/fluentui-system-icons`](https://github.com/microsoft/fluentui-system-icons)
-(licença MIT, © 2020 Microsoft Corporation; tag `1.1.346`, commit
-`67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`). Isto **substitui** a arte vetorial desenhada à mão descrita mais
-abaixo (mantida como histórico; só `window-close` e `window-close-dark` do tema legado
-`icons/explorer/` continuam em uso; a nuvem legada `onedrive.svg` foi **removida** por imitar a marca OneDrive — o nome
-`onedrive`/`cloud` agora é o glifo genérico Fluent `Cloud`). **Proibido** e não usado: fonte Segoe Fluent
-Icons / Segoe UI Variable, ícones de `imageres.dll`/shell do Windows ou qualquer arquivo extraído do Windows.
+(MIT license, © 2020 Microsoft Corporation; tag `1.1.346`, commit
+`67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44`). This **replaces** the hand-drawn vector art described further
+below (kept as history; only `window-close` and `window-close-dark` of the legacy theme
+`icons/explorer/` are still in use; the legacy cloud `onedrive.svg` was **removed** because it imitated the OneDrive brand — the name
+`onedrive`/`cloud` is now the generic Fluent glyph `Cloud`). **Forbidden** and not used: the Segoe Fluent
+Icons / Segoe UI Variable font, icons from `imageres.dll`/the Windows shell, or any file extracted from Windows.
 
-| Parte | Origem / licença | Onde |
+| Part | Origin / license | Where |
 |---|---|---|
-| 66 glifos SVG (24 px; 16/20/28 px só quando o Fluent não tem 24) | Fluent UI System Icons, MIT, sem alteração | `icons/fluent/svg/` |
-| Texto da licença MIT (copyright Microsoft) | cópia do `LICENSE` do commit | `icons/fluent/LICENSE`, instalado como `LICENSE.Fluent-MIT` |
-| Aviso, commit, lista de arquivos | nosso | `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md`, `packaging/debian-copyright`, README |
-| sha256 + origem (`fluentui-system-icons@<sha>`) de cada arquivo | nosso | `icons/fluent/manifest.json` |
-| Mapeamento nome de uso/alias freedesktop → glifo (`approximate`/`reason`) | nosso (GPL-2.0-or-later) | `icons/fluent/mapping.json` |
-| Cores por categoria, claro e escuro | nosso (valores iniciais) | `icons/fluent/palette.json` |
+| 66 SVG glyphs (24 px; 16/20/28 px only when Fluent has no 24) | Fluent UI System Icons, MIT, unmodified | `icons/fluent/svg/` |
+| MIT license text (Microsoft copyright) | copy of the `LICENSE` of the commit | `icons/fluent/LICENSE`, installed as `LICENSE.Fluent-MIT` |
+| Notice, commit, file list | ours | `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md`, `packaging/debian-copyright`, README |
+| sha256 + origin (`fluentui-system-icons@<sha>`) of each file | ours | `icons/fluent/manifest.json` |
+| Mapping of usage name/freedesktop alias → glyph (`approximate`/`reason`) | ours (GPL-2.0-or-later) | `icons/fluent/mapping.json` |
+| Colors per category, light and dark | ours (initial values) | `icons/fluent/palette.json` |
 
-Fluxo: `scripts/fetch_fluent_icons.py` (URL e SHA fixos; verifica cada SVG no manifesto; `--check` é offline e
-somente leitura; não escreve fora do projeto) → `scripts/build_fluent_theme.py` (determinístico: troca o
-preenchimento `#212121` pela cor da paleta e gera `win11-fluent` e `win11-fluent-dark`, com `index.theme` válido e
-diretórios `scalable/{actions,places,mimetypes}`, mais `names.json`) → CMake embute no qrc `fluent_icons`
-(`:/icons/win11-fluent[-dark]/...`). `Application::init()` chama `ExplorerIcons::installTheme()` antes de criar as
-views: define o tema **e** o fallback só neste processo (nada é gravado na configuração do Linux/Qt do usuário) e
-troca entre claro/escuro quando o esquema muda. Nomes freedesktop cobertos incluem `inode-directory` **e** `folder`
-(mesma arte), `folder-open`, `text-x-generic`, `application-pdf`, `image-x-generic`, `audio-x-generic`,
+Flow: `scripts/fetch_fluent_icons.py` (fixed URL and SHA; verifies each SVG against the manifest; `--check` is offline and
+read-only; does not write outside the project) → `scripts/build_fluent_theme.py` (deterministic: replaces the
+`#212121` fill with the palette color and generates `win11-fluent` and `win11-fluent-dark`, with a valid `index.theme` and
+directories `scalable/{actions,places,mimetypes}`, plus `names.json`) → CMake embeds into the qrc `fluent_icons`
+(`:/icons/win11-fluent[-dark]/...`). `Application::init()` calls `ExplorerIcons::installTheme()` before creating the
+views: it sets the theme **and** the fallback only in this process (nothing is written to the user's Linux/Qt configuration) and
+switches between light/dark when the scheme changes. Covered freedesktop names include `inode-directory` **and** `folder`
+(same art), `folder-open`, `text-x-generic`, `application-pdf`, `image-x-generic`, `audio-x-generic`,
 `video-x-generic`, `application-zip`, `user-home`, `user-desktop`, `user-trash`, `drive-harddisk`, `computer`,
-`folder-documents`, planilhas, apresentações, código, executáveis, CSV, fontes, bancos de dados, imagens de disco
-e `unknown`.
+`folder-documents`, spreadsheets, presentations, code, executables, CSV, fonts, databases, disk images
+and `unknown`.
 
-Glifos aproximados (o Fluent não tem o desenho exato; marcados `approximate:true` com motivo no mapeamento):
+Approximate glyphs (Fluent does not have the exact drawing; marked `approximate:true` with a reason in the mapping):
 `view` (Apps List), `properties` (Info), `panel-preview` (Panel Right Default 28 px), `see-more` (Chevron Double Down
-20 px), `shared-folder` (Folder People), `folder-empty` (contorno de pasta), `document-word` (Document Text),
-`presentation` (Slide Text), `archive` (Folder Zip), `executable` (App Generic) e `shortcut` (Link). Alguns glifos só
-existem em 16/20/28 px no Fluent (CD, Document Code, os dois acima); são vetoriais e escalam, mas o traço foi
-desenhado para aquele tamanho.
+20 px), `shared-folder` (Folder People), `folder-empty` (folder outline), `document-word` (Document Text),
+`presentation` (Slide Text), `archive` (Folder Zip), `executable` (App Generic) and `shortcut` (Link). Some glyphs only
+exist at 16/20/28 px in Fluent (CD, Document Code, the two above); they are vector and scale, but the stroke was
+designed for that size.
 
-Estados e HiDPI: `ThemedSvgEngine` escolhe o SVG do esquema efetivo; o estado **Disabled é o glifo Normal com
-opacidade 0,36** (ícones sem arquivo Disabled deixam de ficar iguais ao Normal no escuro); `scaledPixmap()` aplica
-o devicePixelRatio uma única vez (antes era aplicado duas vezes no HiDPI).
+States and HiDPI: `ThemedSvgEngine` picks the SVG of the effective scheme; the **Disabled state is the Normal glyph with
+opacity 0.36** (icons without a Disabled file no longer look the same as Normal in dark); `scaledPixmap()` applies
+the devicePixelRatio only once (before, it was applied twice on HiDPI).
 
-Cores: o Fluent é monocromático; a paleta em `palette.json` é **inspirada nos tokens Fluent** (nossos valores, não
-extraídos do Windows). O contraste mínimo 3:1 (regra do projeto, não do Windows) é exigido por teste sobre as
-superfícies reais, não só o fundo da página: claro `#FFFFFF/#F9F9F9/#F3F3F3/#E6E6E6` (página, barra, hover/seleção),
-escuro `#202020/#272727/#2B2B2B/#323232`, a 48 px e também a 16 px.
+Colors: Fluent is monochrome; the palette in `palette.json` is **inspired by the Fluent tokens** (our values, not
+extracted from Windows). The minimum contrast 3:1 (a project rule, not a Windows one) is enforced by a test on the
+real surfaces, not only the page background: light `#FFFFFF/#F9F9F9/#F3F3F3/#E6E6E6` (page, bar, hover/selection),
+dark `#202020/#272727/#2B2B2B/#323232`, at 48 px and also at 16 px.
 
-Pasta (a maior divergência visual do tema antigo): o Fluent 1.1.346 não tem pasta colorida, então no esquema claro
-`build_fluent_theme.py` compõe (derivado MIT, determinístico) o glifo `Folder` **filled** em amarelo vivo `#FFD561`
-— mediana dos pixels do corpo da pasta em `light-20261114T193431Z/crops/A03.png`, medida com PIL e conferida por
-teste quando a captura existe — por baixo do glifo `Folder` **regular** em contorno âmbar escuro `#8A5A00`
-(`outline_file` no `mapping.json`, também fixado por sha256). O 3:1 vem do contorno (5,9:1 sobre branco, ≥ 4,7:1 sobre
-`#E6E6E6`), o corpo mantém o amarelo do Explorer. No escuro a pasta é só o glifo filled `#FFD561`.
+Folder (the biggest visual divergence of the old theme): Fluent 1.1.346 has no colored folder, so in the light scheme
+`build_fluent_theme.py` composes (an MIT derivative, deterministic) the **filled** `Folder` glyph in vivid yellow `#FFD561`
+— the median of the folder body pixels in `light-20261114T193431Z/crops/A03.png`, measured with PIL and checked by a
+test when the capture exists — underneath the **regular** `Folder` glyph in dark amber outline `#8A5A00`
+(`outline_file` in `mapping.json`, also pinned by sha256). The 3:1 comes from the outline (5.9:1 on white, ≥ 4.7:1 on
+`#E6E6E6`), the body keeps the yellow of Explorer. In dark the folder is just the filled glyph `#FFD561`.
 
-Testes: `tests/icons/test_fluent_icons.py` (mapeamento, manifesto, sha256, licença, paleta/contraste, tema gerado,
-determinismo, nenhum arquivo fora do manifesto), `tests/icons/tst_explorericons.cpp` (tema embutido,
-`inode-directory`/`folder`, todos os nomes em claro e escuro com contraste, Disabled 0,36, `scaledPixmap`) e
-`tests/icons/tst_fluentapp.cpp` (Application real + MainWindow listando uma pasta: pixels da cor da pasta Fluent).
-Os testes antigos de cores medidas da arte desenhada à mão (`observedToolbarStatesRenderExplicitColors`) foram
-substituídos por um teste data-driven (`cut/copy/rename/delete/paste` × 16/20/24/32 × Normal/Disabled × claro/escuro).
-Disabled é verificado por **razão**: `gap(Disabled) ≈ 0,36·gap(Normal) ±10 %` (gap = distância do pixel ao fundo) e
-legível também no tema claro; o piso fixo 40 foi removido.
+Tests: `tests/icons/test_fluent_icons.py` (mapping, manifest, sha256, license, palette/contrast, generated theme,
+determinism, no file outside the manifest), `tests/icons/tst_explorericons.cpp` (embedded theme,
+`inode-directory`/`folder`, all names in light and dark with contrast, Disabled 0.36, `scaledPixmap`) and
+`tests/icons/tst_fluentapp.cpp` (real Application + MainWindow listing a folder: pixels of the Fluent folder color).
+The old tests of measured colors of the hand-drawn art (`observedToolbarStatesRenderExplicitColors`) were
+replaced by a data-driven test (`cut/copy/rename/delete/paste` × 16/20/24/32 × Normal/Disabled × light/dark).
+Disabled is verified by **ratio**: `gap(Disabled) ≈ 0.36·gap(Normal) ±10 %` (gap = the pixel's distance from the background) and
+also legible in the light theme; the fixed floor of 40 was removed.
 
-Tema de ícones no app: `Application::init()` instala `win11-fluent*` e `parseCommandLineArgs()` **não** o substitui
-mais pelo `FallbackIconThemeName` (default legado `explorerqt`); o combo de ícones das Preferências lista só o
-tema embutido e fica desabilitado, e o OK não grava tema algum. Testado pelo caminho real em `tst_fluentapp`.
+Icon theme in the app: `Application::init()` installs `win11-fluent*` and `parseCommandLineArgs()` no longer
+replaces it with the `FallbackIconThemeName` (legacy default `explorerqt`); the icons combo in Preferences lists only the
+embedded theme and is disabled, and OK does not write any theme. Tested through the real path in `tst_fluentapp`.
 
-# Histórico: reconstrução estática da fase 3 (arte desenhada à mão, substituída)
+# History: phase 3 static reconstruction (hand-drawn art, superseded)
 
 
-## Evidência e recortes medidos
+## Evidence and measured crops
 
-Referência antiga conferida: `.state/reference/explorer-window.png`, 1104×642 px; as medidas gerais e as cores de superfície vêm de `.state/reference/measurements.json` (build 26300.9711, Display Version 26H2). Não havia `STATIC_READY.json` da fase 2 no início da execução, portanto não foi usada evidência nova. A captura é estado estático, não há quadros de hover/pressed/disabled/seleção.
+Old reference checked: `.state/reference/explorer-window.png`, 1104×642 px; the general measurements and the surface colors come from `.state/reference/measurements.json` (build 26300.9711, Display Version 26H2). There was no phase 2 `STATIC_READY.json` at the start of the run, therefore no new evidence was used. The capture is a static state; there are no hover/pressed/disabled/selection frames.
 
-Coordenadas abaixo são pixels do PNG (origem no canto superior esquerdo), aproximadas pelo recorte visual; caixas incluem antialias e não são precisão subpixel. Cores são descrições visuais, não amostras RGB instrumentadas. Medidas de layout preexistentes: file list/topo y=135; ícones de linha de 16×16 aproximadamente. Captura não permite identificar asset original ou medir vetores subjacentes.
+Coordinates below are PNG pixels (origin at the top-left corner), approximated by visual cropping; boxes include antialiasing and are not subpixel precision. Colors are visual descriptions, not instrumented RGB samples. Pre-existing layout measurements: file list/top y=135; row icons about 16×16. The capture does not allow identifying the original asset or measuring the underlying vectors.
 
-| Região / item efetivamente visível | Caixa aproximada (x,y,w,h) px | Observação visual usada |
+| Region / effectively visible item | Approximate box (x,y,w,h) px | Visual observation used |
 |---|---:|---|
-| Comandos: Novo (+) | (17,103,17,18) | círculo/mais escuro; rótulo Novo |
-| Cortar | (119,103,18,19) | tesoura azul-clara |
-| Copiar | (168,103,17,18) | folhas sobrepostas azul-claro |
-| Colar | (216,103,18,19) | prancheta azul-clara |
-| Renomear | (264,103,18,19) | letras/caixa azul-claro |
-| Compartilhar | (312,103,18,19) | seta de saída azul-clara |
-| Excluir | (359,103,18,19) | lixeira cinza |
-| Classificar | (410,103,21,19) | setas azul/cinza; separada do texto |
-| Visualizar | (536,103,21,19) | linhas cinza |
-| Mais | (650,103,19,19) | três pontos escuros |
-| OneDrive (nuvem) | (33,143,36,24) | nuvem azul, aparece maior que ícones de pasta |
-| Área de Trabalho | (33,208,19,17) | monitor ciano com base; nome truncado |
-| Downloads | (34,239,16,18) | seta verde para baixo/linha |
-| Documentos | (34,272,17,18) | folha azul-acinzentada, linhas claras |
-| Imagens | (33,305,18,17) | quadro azul com montanha clara |
-| Músicas | (33,337,18,18) | disco circular rosa/salmão, nota branca |
-| Vídeos | (33,370,18,17) | tira roxa, perfurações e play |
-| Pastas Capturas de Tela e Público | (33,400,34,49) total | duas pastas amarelas comuns; cada glyph ~17×15 |
-| Este Computador | (33,496,19,18) | monitor ciano; linha selecionada cinza, estado do item e não do ícone |
-| Unidade de CD | (34,529,18,18) | unidade cinza e disco claro |
-| Rede | (33,562,18,18) | globo azul |
-| Amostras RGB mais frequentes nas caixas de recorte | caixas acima | Cortar/copiar/colar/renomear usam azul claro; nas caixas coloridas houve `#a3ceef` (16 px); o sinal de Novo mostrou `#0078d4` (9 px); Downloads `#39cf8e` (3 px); Documentos `#92adc8` (3 px); Imagens `#1691d9` (4 px); Música `#e58268` (3 px); Vídeos `#8e4beb` (8 px). Contagens baixas decorrem da escala e antialias; são pixels exatos do PNG, não estimativas vetoriais. |
-| Pastas nos itens da lista | (177,171,18,16) | pastas amarelas idênticas em Documentos/Imagens/Projetos |
-| Arquivos de texto | (180,255,14,17), (180,283,14,17) | folhas brancas/cinzas com linhas cinza-azuis |
+| Commands: New (+) | (17,103,17,18) | darker circle/plus; label Novo |
+| Cut | (119,103,18,19) | light-blue scissors |
+| Copy | (168,103,17,18) | overlapping light-blue sheets |
+| Paste | (216,103,18,19) | light-blue clipboard |
+| Rename | (264,103,18,19) | light-blue letters/box |
+| Share | (312,103,18,19) | light-blue outgoing arrow |
+| Delete | (359,103,18,19) | gray trash can |
+| Sort | (410,103,21,19) | blue/gray arrows; separate from the text |
+| View | (536,103,21,19) | gray lines |
+| More | (650,103,19,19) | three dark dots |
+| OneDrive (cloud) | (33,143,36,24) | blue cloud, appears larger than folder icons |
+| Desktop | (33,208,19,17) | cyan monitor with a base; truncated name |
+| Downloads | (34,239,16,18) | green down arrow/line |
+| Documents | (34,272,17,18) | blue-gray sheet, light lines |
+| Pictures | (33,305,18,17) | blue frame with a light mountain |
+| Music | (33,337,18,18) | pink/salmon round disc, white note |
+| Videos | (33,370,18,17) | purple strip, perforations and play |
+| Folders Capturas de Tela (Screenshots) and Público (Public) | (33,400,34,49) total | two ordinary yellow folders; each glyph ~17×15 |
+| This PC | (33,496,19,18) | cyan monitor; selected row gray, state of the item and not of the icon |
+| CD drive | (34,529,18,18) | gray drive and light disc |
+| Network | (33,562,18,18) | blue globe |
+| Most frequent RGB samples in the crop boxes | boxes above | Cut/copy/paste/rename use light blue; in the colored boxes there was `#a3ceef` (16 px); the New plus sign showed `#0078d4` (9 px); Downloads `#39cf8e` (3 px); Documents `#92adc8` (3 px); Pictures `#1691d9` (4 px); Music `#e58268` (3 px); Videos `#8e4beb` (8 px). Low counts result from scale and antialiasing; they are exact PNG pixels, not vector estimates. |
+| Folders in the list items | (177,171,18,16) | identical yellow folders in Documents/Pictures/Projects |
+| Text files | (180,255,14,17), (180,283,14,17) | white/gray sheets with blue-gray lines |
 
-A geometria colorida da seleção em “Este Computador” pertence ao fundo da linha e não foi incorporada ao SVG do ícone. O screenshot deixa ícones da janela e barra de navegação visíveis, mas sua reconstrução existente em código não é coberta pelo registry novo. O ícone de pin (fixado) na lateral também foi observado (~13×17 px, cinza), mas não foi incluído no registry novo. Sem asset/crop de resolução superior ou manifesto estático novo, estes casos e todos os estados animados/alternativos são **NÃO VALIDADOS**.
+The colored selection geometry in "This PC" belongs to the row background and was not incorporated into the icon SVG. The screenshot leaves window icons and the navigation bar visible, but their existing reconstruction in code is not covered by the new registry. The pin (pinned) icon on the side was also observed (~13×17 px, gray), but was not included in the new registry. Without a higher-resolution asset/crop or a new static manifest, these cases and all animated/alternative states are **NOT VALIDATED**.
 
-## SVGs e API
+## SVGs and API
 
-`icons/explorer/` já era um tema compilado pelo glob recursivo de `pcmanfm/CMakeLists.txt`; nenhuma mudança ao CMake de produção é necessária para os SVGs. Foram acrescentadas recriações SVG desenhadas à mão (substituídas pelo Fluent) dos comandos observados (`actions/{cut,copy,paste,rename,delete,sort,view,more,new,share}.svg` e `places/{documents,downloads,pictures,music,videos}.svg`) (a nuvem `places/onedrive.svg` foi removida depois); sem screenshot raster, DLL, fonte ou recurso Microsoft. `index.theme` agora lista a seção `scalable/actions`.
+`icons/explorer/` was already a theme compiled by the recursive glob of `pcmanfm/CMakeLists.txt`; no change to the production CMake is needed for the SVGs. Hand-drawn SVG recreations (replaced by Fluent) were added for the observed commands (`actions/{cut,copy,paste,rename,delete,sort,view,more,new,share}.svg` and `places/{documents,downloads,pictures,music,videos}.svg`) (the cloud `places/onedrive.svg` was removed later); no raster screenshot, DLL, font or Microsoft resource. `index.theme` now lists the `scalable/actions` section.
 
-`pcmanfm/explorericons.{h,cpp}` expõe `PCManFM::ExplorerIcons::icon(name)` e `resourcePath(name)`, força o registro do qrc `explorer_icons` (necessário no link estático), retorna ícone nulo para nome desconhecido e enumera aliases explicitamente. Aliases de diretório: `folder`, `inode-directory` e `folder-publicshare` compartilham exatamente o SVG `places/folder.svg`. Nomes canônicos de lugares apontam para SVGs do tema preexistentes, incluindo `downloads`, `documents`, `pictures`, `music`, `videos`, `desktop`, `computer`, `optical-drive`, `network`, `trash`, `home` e `text-document`. Esses SVGs preexistentes não foram redesenhados nesta entrega.
+`pcmanfm/explorericons.{h,cpp}` exposes `PCManFM::ExplorerIcons::icon(name)` and `resourcePath(name)`, forces registration of the qrc `explorer_icons` (necessary in a static link), returns a null icon for an unknown name and enumerates aliases explicitly. Directory aliases: `folder`, `inode-directory` and `folder-publicshare` share exactly the SVG `places/folder.svg`. Canonical place names point to pre-existing SVGs of the theme, including `downloads`, `documents`, `pictures`, `music`, `videos`, `desktop`, `computer`, `optical-drive`, `network`, `trash`, `home` and `text-document`. Those pre-existing SVGs were not redrawn in this delivery.
 
-## Testes e render
+## Tests and rendering
 
-Teste QtTest separado (não conectado ao CMake compartilhado):
+Separate QtTest test (not connected to the shared CMake):
 
 ```sh
 source /home/pedro/win11-explorer-qt/.deps/env.sh
@@ -123,13 +123,13 @@ cmake --build .state/icons-test --parallel 2
 EXPLORER_ICONS_CONTACT_SHEET="$PWD/.state/icons-contact-sheet.png" QT_QPA_PLATFORM=offscreen .state/icons-test/tst_explorericons
 ```
 
-Executado em Qt 6.8.3 real: 6/6 casos QtTest passaram, renderizando 25 IDs/aliases selecionados em 16, 20, 24 e 32 px; também verifica aliases, desconhecido→nulo, presença de pixels e que SVGs novos não têm script/URL externa/entidade. Os SVGs standalone de Documentos, Downloads, Imagens, Música e Vídeos foram feitos a partir dos glyphs da lateral observados; `folder-*` continua separado para ícones de pastas. Home e lixeira são mapeamentos de artwork preexistente, não vistos nessa captura: **NÃO VALIDADO**. O SVG “properties” não foi incluído porque não há evidência para ele. Os testes renderizam modo normal apenas; estados Disabled/Active/Selected não são simulados porque não foram observados/documentados para esses ícones. Contact sheet PNG: `.state/icons-contact-sheet.png`, 640×160, ícones a 32 px; verificação visual confirma 16 amostras sem glyph vazio. `ctest` não estava disponível no PATH desta imagem, mas o binário QtTest foi executado diretamente e passou.
+Executed on real Qt 6.8.3: 6/6 QtTest cases passed, rendering 25 selected IDs/aliases at 16, 20, 24 and 32 px; it also checks aliases, unknown→null, presence of pixels and that the new SVGs have no script/external URL/entity. The standalone SVGs for Documents, Downloads, Pictures, Music and Videos were made from the observed side bar glyphs; `folder-*` remains separate for folder icons. Home and trash are mappings of pre-existing artwork, not seen in that capture: **NOT VALIDATED**. The "properties" SVG was not included because there is no evidence for it. The tests render normal mode only; Disabled/Active/Selected states are not simulated because they were not observed/documented for these icons. PNG contact sheet: `.state/icons-contact-sheet.png`, 640×160, icons at 32 px; visual verification confirms 16 samples with no empty glyph. `ctest` was not available in this image's PATH, but the QtTest binary was run directly and passed.
 
-## Instruções exatas de integração (fora do escopo deste commit)
+## Exact integration instructions (out of scope for this commit)
 
-1. Em `pcmanfm/CMakeLists.txt`, adicionar `explorericons.cpp` à lista `pcmanfm_CORE_SRCS`; não adicionar outro resource glob nem um segundo qrc (o glob e resource `explorer_icons` já estão configurados).
-2. Incluir `explorericons.h` somente nos pontos de integração desejados. Mapear os ícones do modelo de lugares para os IDs semânticos acima e os comandos correspondentes para `new`, `cut`, `copy`, `paste`, `rename`, `share`, `delete`, `sort`, `view` e `more`; preservar as QActions/conexões existentes. As operações de fechar/voltar/avançar/atualizar/janela não foram objeto deste pacote.
-3. Criar target de teste à parte a partir de `tests/icons/CMakeLists.txt` se desejado; não editar CMake de testes compartilhado nesta onda. Recursos de produção usam exatamente o nome `explorer_icons`, que a API inicializa uma vez para evitar descarte de qrc em link estático.
-4. Conferir a exibição em tamanho de toolbar e lugares no Linux integrado e comparar estado equivalente da referência Windows; este pacote ainda não declara fidelidade visual em pixels.
+1. In `pcmanfm/CMakeLists.txt`, add `explorericons.cpp` to the list `pcmanfm_CORE_SRCS`; do not add another resource glob nor a second qrc (the glob and the resource `explorer_icons` are already configured).
+2. Include `explorericons.h` only at the desired integration points. Map the icons of the places model to the semantic IDs above and the corresponding commands to `new`, `cut`, `copy`, `paste`, `rename`, `share`, `delete`, `sort`, `view` and `more`; preserve the existing QActions/connections. The close/back/forward/refresh/window operations were not the subject of this package.
+3. Create a separate test target from `tests/icons/CMakeLists.txt` if desired; do not edit the shared tests CMake in this wave. Production resources use exactly the name `explorer_icons`, which the API initializes once to avoid qrc being discarded in a static link.
+4. Check the display at toolbar size and places in the integrated Linux and compare the equivalent state of the Windows reference; this package does not yet claim pixel visual fidelity.
 
-> Onda 15: o tema opcional «clean» (SVGs redesenhados, `-DEXPLORER_ICON_THEME=clean`) foi **removido**. O app tem Fluent (padrão, este documento) e Windows (opcional, baixado depois de um aviso): ver `docs/fidelity/icon-themes.md`.
+> Wave 15: the optional "clean" theme (redrawn SVGs, `-DEXPLORER_ICON_THEME=clean`) was **removed**. The app has Fluent (default, this document) and Windows (optional, downloaded after a notice): see `docs/fidelity/icon-themes.md`.
