@@ -22,6 +22,8 @@ set(pcmanfm_CORE_SRCS
     explorericons.cpp
     explorericonframe.cpp
     explorerfileicon.cpp
+    explorerappicons.cpp
+    explorerappicons.h
     explorericontheme.cpp
     explorericontheme.h
     explorerwindowsicons.cpp

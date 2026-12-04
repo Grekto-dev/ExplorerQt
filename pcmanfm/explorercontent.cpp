@@ -23,6 +23,7 @@
 #include <QHeaderView>
 #include <QIcon>
 #include "explorerfileicon.h"
+#include "explorerappicons.h"
 #include <QIconEngine>
 #include <QLayout>
 #include <QDir>
@@ -279,6 +280,15 @@ private:
 };
 }
 
+ExplorerFolderProxy::ExplorerFolderProxy(QObject* parent) : Fm::ProxyFolderModel(parent) {
+    // The icon of a file follows the default application of its type (explorerappicons.h): when a batch of answers lands, or the user's choice changes,
+    // the icon column of every proxy repaints (a signal; the views only touch the rows they show).
+    connect(ExplorerAppIcons::notifier(), &ExplorerAppIcons::Notifier::changed, this, [this] {
+        const int rows = rowCount();
+        if(rows > 0) Q_EMIT dataChanged(index(0, 0), index(rows - 1, 0), {Qt::DecorationRole});
+    });
+}
+
 QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
     const int col = index.column();
     if(index.isValid() && role == Qt::ToolTipRole) {
@@ -322,6 +332,8 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
     // thumbnail (a QImage) is not an icon and stays as libfm made it.
     if(role == Qt::DecorationRole && col == 0 && base.metaType() == QMetaType::fromType<QIcon>()) {
         if(auto info = fileInfoFromIndex(index)) {
+            const QIcon app = ExplorerAppIcons::forFile(*info);   // the default application of the type, once per type (explorerappicons.h)
+            if(!app.isNull()) return app;
             const QIcon icon = ExplorerFileIcon::fromInfo(info->icon());
             if(!icon.isNull()) return icon;
         }

@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 // Windows 11 "Painel de detalhes": see explorerdetailspane.h and docs/fidelity/details-pane.md.
 #include "explorerfileicon.h"
+#include "explorerappicons.h"
 #include "explorerdetailspane.h"
 #include "explorerdatetime.h"
 
@@ -144,6 +145,8 @@ QString selectOneHint() {
 QString itemsText(int n) { return n == 1 ? QObject::tr("1 item") : QObject::tr("%1 itens").arg(n); }
 
 QIcon fileIcon(const Fm::FileInfo& fi) {
+    const QIcon app = ExplorerAppIcons::forFile(fi);   // the application of the type, as in the file list
+    if(!app.isNull()) return app;
     if(const auto& icon = fi.icon()) return ExplorerFileIcon::fromInfo(icon);
     return QIcon();
 }

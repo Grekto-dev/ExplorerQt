@@ -132,7 +132,7 @@ void explorerApplyContentTheme(QAbstractItemView* view, bool dark);
 class ExplorerFolderProxy : public Fm::ProxyFolderModel {
     Q_OBJECT
 public:
-    explicit ExplorerFolderProxy(QObject* parent = nullptr) : Fm::ProxyFolderModel(parent) {}
+    explicit ExplorerFolderProxy(QObject* parent = nullptr);
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
     QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
     // Wave 21 ("Ícones grandes": icons 10 % bigger, thumbnails as before): while on, the picture of a thumbnail is handed to the view as an icon that paints it at its

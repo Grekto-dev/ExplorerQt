@@ -219,6 +219,7 @@ add_subdirectory(imageactions)
 
 # Separate executable owns its icon qrc; production core keeps its single qrc.
 add_subdirectory(icons)
+add_subdirectory(appicons)
 add_test(NAME fidelity-harness COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${PROJECT_SOURCE_DIR}/tests/fidelity -v)
 add_test(NAME reference-capture-unit COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${PROJECT_SOURCE_DIR}/scripts/fidelity/reference -p test_capture.py -v)
 add_test(NAME reference-capture-ids-unit COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${PROJECT_SOURCE_DIR}/scripts/fidelity/reference -p test_capture_ids.py -v)
