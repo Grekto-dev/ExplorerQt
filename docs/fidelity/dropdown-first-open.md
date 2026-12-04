@@ -1,122 +1,122 @@
-# Dropdown da barra cortado na primeira abertura (3ª rodada: causa provável encontrada e removida; o defeito visual em si segue sem reprodução)
+# Bar dropdown cut off on first open (3rd round: probable cause found and removed; the visual defect itself is still not reproduced)
 
-Pedido do usuário: «corrija esse bug do dropdown da barra superior cortado toda vez que abro o app e clico num botão de menu da barra (fechar o dropdown e
-abrir de novo faz ele voltar ao normal)». A captura anexa não existe mais.
+User request: “fix this bug of the top bar dropdown being cut off every time I open the app and click a bar menu button (closing the dropdown and
+opening it again makes it go back to normal)”. The attached screenshot no longer exists.
 
-## Estado das duas primeiras rodadas: causa NÃO encontrada, nenhuma correção feita (a 3ª rodada, abaixo, achou a configuração intermediária)
+## State of the first two rounds: cause NOT found, no fix made (the 3rd round, below, found the intermediate configuration)
 
-Em todas as condições abaixo a 1ª abertura de cada dropdown foi IGUAL à 2ª (geometria do popup, sizeHint e pixels, diferença 0) e o popup ficou completo.
-Nenhum código de produção foi alterado.
+Under all the conditions below, the 1st opening of each dropdown was EQUAL to the 2nd (popup geometry, sizeHint and pixels, difference 0) and the popup was complete.
+No production code was changed.
 
-Medidas (Xephyr privado, app real Debug e também o Release instalado `0.2.0-d84541e`, partida limpa por execução, clique XTEST):
+Measurements (private Xephyr, real Debug app and also the installed Release `0.2.0-d84541e`, clean start per run, XTEST click):
 
-| dropdown | 1ª abertura | 2ª abertura |
+| dropdown | 1st opening | 2nd opening |
 |---|---|---|
-| Novo | 209x74 (pt-BR 261x74) | igual |
-| Classificar | 159x412 (pt-BR 273x412) | igual |
-| Visualizar | 170x307 (pt-BR 193x307) | igual |
-| ··· | 190x220 | igual |
-| Menu avançado | 113x234 (pt-BR 120x234) | igual |
-| chevron das migalhas | 85x74 | igual |
-| Filtro (Início) | 224x230 | igual |
+| New | 209x74 (pt-BR 261x74) | same |
+| Sort | 159x412 (pt-BR 273x412) | same |
+| View | 170x307 (pt-BR 193x307) | same |
+| ··· | 190x220 | same |
+| Advanced menu | 113x234 (pt-BR 120x234) | same |
+| breadcrumb chevron | 85x74 | same |
+| Filter (Home) | 224x230 | same |
 
-Variações testadas: tema claro/escuro/«system», DPR 1, 1,5 e 2, `Language=pt_BR`, tema de ícones `windows` (cache real copiado), clique ~1 s após a
-janela aparecer, pasta com 400 imagens, Início (`home:///`), janela maximizada sob metacity, `QT_ACCESSIBILITY=1`, `QT_QPA_PLATFORMTHEME=kde|gtk3`.
+Variations tested: light/dark/“system” theme, DPR 1, 1.5 and 2, `Language=pt_BR`, `windows` icon theme (real cache copied), click ~1 s after the
+window appeared, folder with 400 images, Home (`home:///`), maximized window under metacity, `QT_ACCESSIBILITY=1`, `QT_QPA_PLATFORMTHEME=kde|gtk3`.
 
-## Segundo ângulo: compositor de verdade, perfil e ambiente do usuário (também NÃO reproduzido)
+## Second angle: a real compositor, the user's profile and environment (also NOT reproduced)
 
-Montagem (tudo em Xephyr PRIVADO, `+extension COMPOSITE/DAMAGE/RENDER`, barramento de sessão e HOME/XDG privados, nada do HOME real alterado):
+Setup (everything in a PRIVATE Xephyr, `+extension COMPOSITE/DAMAGE/RENDER`, private session bus and HOME/XDG, nothing in the real HOME changed):
 
-- compositor: `muffin` 6.6.3 sozinho E o próprio shell `cinnamon` 6.6 (com painel, efeitos de janela ligados, tema Mint-Y-Dark-Aqua) como gerenciador. Prova de que
-  compositava: o seletor `_NET_WM_CM_S0` tem dono (é o que `compositingAvailable()` do app lê) e um segundo `XCompositeRedirectSubwindows` manual dá `BadAccess`.
-  GL de software (llvmpipe) nos dois; `-glamor` também cai em llvmpipe aqui. O GPU real do usuário não foi coberto.
-- app: o Release INSTALADO `0.2.0-d84541e` (e o Debug do HEAD), com `--profile visual-preview` e cópia do `settings.conf` real (Hayden/`IconTheme=windows`,
-  `Language=pt_BR`, `Theme=system`, modo miniaturas 96, janela maximizada salva), `folder-views.json`, cache de ícones Hayden e selo `windows-icons.verified`.
-- ambiente do usuário (lido do processo do Cinnamon real): `QT_QPA_PLATFORMTHEME=kde` (o plugin não existe no pacote: Qt cai no `gtk3` pelo
-  `XDG_CURRENT_DESKTOP=X-Cinnamon`; conferido em `/proc/<pid>/maps`: `libqgtk3.so` + `libgtk-3` carregados), `QT_ACCESSIBILITY=1` com barramento AT-SPI vivo,
-  `GTK_MODULES=gail:atk-bridge`, `LANG=pt_BR.UTF-8`, `~/.config/kdeglobals` (Breeze Dark) copiado.
-- o barramento privado precisa de um diretório de serviços sem `SystemdService=` (senão o monitor de volumes UDisks2 trava a partida por 25 s) e
+- compositor: `muffin` 6.6.3 alone AND the `cinnamon` 6.6 shell itself (with panel, window effects on, Mint-Y-Dark-Aqua theme) as the manager. Proof that it
+  was compositing: the `_NET_WM_CM_S0` selection has an owner (that is what the app's `compositingAvailable()` reads) and a second manual `XCompositeRedirectSubwindows` gives `BadAccess`.
+  Software GL (llvmpipe) in both; `-glamor` also falls back to llvmpipe here. The user's real GPU was not covered.
+- app: the INSTALLED Release `0.2.0-d84541e` (and the HEAD Debug), with `--profile visual-preview` and a copy of the real `settings.conf` (Hayden/`IconTheme=windows`,
+  `Language=pt_BR`, `Theme=system`, thumbnail mode 96, saved maximized window), `folder-views.json`, Hayden icon cache and `windows-icons.verified` seal.
+- user environment (read from the real Cinnamon process): `QT_QPA_PLATFORMTHEME=kde` (the plugin does not exist in the package: Qt falls back to `gtk3` through
+  `XDG_CURRENT_DESKTOP=X-Cinnamon`; checked in `/proc/<pid>/maps`: `libqgtk3.so` + `libgtk-3` loaded), `QT_ACCESSIBILITY=1` with a live AT-SPI bus,
+  `GTK_MODULES=gail:atk-bridge`, `LANG=pt_BR.UTF-8`, `~/.config/kdeglobals` (Breeze Dark) copied.
+- the private bus needs a services directory without `SystemdService=` (otherwise the UDisks2 volume monitor stalls startup for 25 s) and
   `GIO_USE_VOLUME_MONITOR=unix`.
 
-Medido (1ª abertura vs 2ª abertura, pixel a pixel DENTRO do retângulo do popup, 0 px de diferença em todos; o tamanho do popup é o mesmo e idêntico entre
-muffin e Cinnamon):
+Measured (1st opening vs 2nd opening, pixel by pixel INSIDE the popup rectangle, 0 px difference in all; the popup size is the same and identical between
+muffin and Cinnamon):
 
-| variante | resultado |
+| variant | result |
 |---|---|
-| Novo, Classificar, Visualizar, ···, Menu avançado, chevron das migalhas, Filtro (Início), ··· de Início/Este Computador/Imagens com 1 imagem selecionada/txt selecionado | igual |
-| clique 0, 100, 300, 1000 ms depois de a janela mapear (a janela ainda está com a margem de sombra de 24 px e ainda vai maximizar) | igual |
-| pasta com 8000-20000 arquivos carregando; 300-400 JPEG 2400x1800 gerando miniaturas; HOME real `/home/pedro`, `Downloads` (224), `Imagens` (677), só leitura | igual |
-| janela não maximizada (1400x800, margem de sombra) e maximizada; Cinnamon com painel (área útil 1920x1040) | igual |
-| ociosa 65 s, outra janela focada, 1º clique direto no botão (janela inativa) | igual |
-| `QT_FONT_DPI=120` e 144 | igual |
-| passando o ponteiro 1,6 s antes (dica de ferramenta aparece em y=62, acima do botão) | igual, dica não cobre o popup |
-| captura do popup a ~1 ms de intervalo desde o botão do mouse (`root.get_image`) | 1º quadro: fundo; depois o popup COMPLETO de uma vez (nenhum quadro parcial), na 1ª e na 2ª abertura; a 1ª é 20-140 ms mais lenta (criação da janela nativa/polish), mais lenta ainda com a pasta de 20000 itens |
+| New, Sort, View, ···, Advanced menu, breadcrumb chevron, Filter (Home), ··· of Home/This PC/Pictures with 1 image selected/txt selected | same |
+| click 0, 100, 300, 1000 ms after the window maps (the window still has the 24 px shadow margin and is still going to maximize) | same |
+| folder with 8000-20000 files loading; 300-400 JPEG 2400x1800 generating thumbnails; real HOME `/home/pedro`, `Downloads` (224), `Imagens` (677) (Pictures), read-only | same |
+| non-maximized window (1400x800, shadow margin) and maximized; Cinnamon with panel (usable area 1920x1040) | same |
+| idle 65 s, another window focused, 1st click directly on the button (inactive window) | same |
+| `QT_FONT_DPI=120` and 144 | same |
+| hovering the pointer 1.6 s before (tooltip appears at y=62, above the button) | same, the tooltip does not cover the popup |
+| popup capture at ~1 ms intervals from the mouse button (`root.get_image`) | 1st frame: background; then the COMPLETE popup at once (no partial frame), on the 1st and 2nd openings; the 1st is 20-140 ms slower (native window creation/polish), slower still with the 20000-item folder |
 
-Eventos X do popup (monitor em `SubstructureNotify` da raiz): a 1ª abertura cria a janela nativa com o tamanho do QMenu ainda oculto (por ex. 190x30), faz
-`ConfigureNotify` para o tamanho final e SÓ ENTÃO `MapNotify`; a 2ª cria já no tamanho final. Nenhuma abertura redimensiona/move depois do `MapNotify`
-(inclusive ···, cujo `showEvent` chama `move()`: a posição de Qt já é a final), então o compositor sempre recebe o quadro do tamanho certo. A janela é nova a cada
-abertura (Qt destrói a nativa ao esconder).
+X events of the popup (monitor on the root's `SubstructureNotify`): the 1st opening creates the native window with the size of the still-hidden QMenu (e.g. 190x30), issues a
+`ConfigureNotify` to the final size and ONLY THEN `MapNotify`; the 2nd creates it already at the final size. Neither opening resizes/moves after the `MapNotify`
+(including ···, whose `showEvent` calls `move()`: Qt's position is already the final one), so the compositor always receives the frame at the right size. The window is new on every
+opening (Qt destroys the native one when hiding).
 
-Observações que NÃO são o bug: o 1º clique logo após o mapa pode errar o botão quando o driver usa a origem da janela com a margem de sombra de 24 px
-(artefato de coordenada, a janela transita 1968x1088 -> 1920x1040); a linha «Lixeira» do painel de navegação aparece depois da partida (ela é sondada de forma
-assíncrona), sem relação com os menus.
+Observations that are NOT the bug: the 1st click right after the map may miss the button when the driver uses the window origin with the 24 px shadow margin
+(coordinate artifact, the window transitions 1968x1088 -> 1920x1040); the “Lixeira” (Trash) row of the navigation pane appears after startup (it is probed
+asynchronously), unrelated to the menus.
 
-### O que continua sem cobertura (por isso nenhuma correção)
+### What remains uncovered (hence no fix)
 
-- GPU real do compositor do usuário (Cogl/GL por hardware): aqui só software. Um defeito de textura da janela OR no primeiro mapa de uma janela criada
-  com tamanho diferente do final só apareceria lá; o app já entrega Create -> Configure -> Map nessa ordem, sem nada depois do Map.
-- vários monitores/escala de painel (Xephyr não expõe saídas RANDR reais) e o ibus real em execução.
-- a captura original do usuário (não chegou).
+- The real GPU of the user's compositor (hardware Cogl/GL): only software here. A window-texture defect OR on the first map of a window created
+  with a size different from the final one would only appear there; the app already delivers Create -> Configure -> Map in that order, with nothing after the Map.
+- multiple monitors/panel scale (Xephyr does not expose real RANDR outputs) and the real ibus running.
+- the user's original screenshot (it did not arrive).
 
-Se o defeito voltar a acontecer: pedir a captura e `xwininfo -root -tree` com o dropdown cortado aberto (tamanho X da janela do popup vs o que está pintado)
-e o resultado de `xprop -root _NET_WORKAREA`; isso separa «popup menor que o conteúdo» (nosso) de «textura do compositor» (muffin).
+If the defect happens again: ask for the screenshot and `xwininfo -root -tree` with the cut-off dropdown open (the popup window's X size vs what is painted)
+and the result of `xprop -root _NET_WORKAREA`; this separates “popup smaller than the content” (ours) from “compositor texture” (muffin).
 
-Os drivers (Xephyr + muffin/cinnamon + barramento privado + XTEST + captura rápida) ficam em `.state/fd2/` do worktree (não versionado): `up.py :N muffin|none`,
+The drivers (Xephyr + muffin/cinnamon + private bus + XTEST + fast capture) live in `.state/fd2/` of the worktree (not versioned): `up.py :N muffin|none`,
 `drv2.py`, `one.sh`, `mon.py`.
 
-## Terceira rodada: a foto do usuário
+## Third round: the user's photo
 
-A foto do celular (`.state/p8/w45/dropdown-foto-celular.jpg`, dentro do repositório principal) mostra o menu «···» com **nada selecionado** (na barra só «Colar»
-está aceso; Renomear, Compartilhar e Excluir estão apagados; as duas rodadas anteriores testaram exatamente este estado). O popup tem **190 x ~30 px lógicos**
-(a razão popup/texto «Fixar no Acesso rápido» na foto é a mesma de 190/119 do app, não de 224/119 nem de uma linha cheia de 42 px) e mostra só a primeira
-linha («Fixar no Acesso rápido»; sem seleção o «Compactar para arquivo ZIP» fica oculto). 190 x 30 é o tamanho do `QMenu` **antes de ser mostrado pela
-primeira vez** (100 x 30 de widget filho, levado a 190 pela largura mínima): o popup da foto está no tamanho da janela nativa recém-criada, com a posição final
-(borda direita no botão) e com o conteúdo já preenchido pelo `aboutToShow`. O menu completo desse estado mede 190 x 220.
+The phone photo (`.state/p8/w45/dropdown-foto-celular.jpg`, inside the main repository) shows the “···” menu with **nothing selected** (in the bar only “Colar” (Paste)
+is lit; “Renomear”, “Compartilhar” and “Excluir” (Rename, Share, Delete) are dimmed; the two previous rounds tested exactly this state). The popup is **190 x ~30 logical px**
+(the popup/text ratio of “Fixar no Acesso rápido” (Pin to Quick access) in the photo is the same as the app's 190/119, not 224/119 nor a full 42 px row) and shows only the first
+row (“Fixar no Acesso rápido”; with no selection “Compactar para arquivo ZIP” (Compress to ZIP file) is hidden). 190 x 30 is the size of the `QMenu` **before it is shown for the
+first time** (100 x 30 of a child widget, taken to 190 by the minimum width): the popup in the photo is at the size of the newly created native window, with the final position
+(right edge at the button) and with the content already filled in by `aboutToShow`. The complete menu in this state measures 190 x 220.
 
-Causa (medida; Qt 6.8.3, monitor `SubstructureNotify` da raiz, app Debug do HEAD): «···» é o único dropdown que o app mexe no `showEvent` (`move()` para
-alinhar à direita do botão). Nesse instante o widget já é «visível» mas a janela nativa ainda tem o tamanho de criação; `QWidgetPrivate::setGeometry_sys`
-(widget visível, só posição) chama `QWindow::setPosition`, que envia ao X a posição final **com o tamanho velho**. Sequência X da 1ª abertura:
+Cause (measured; Qt 6.8.3, `SubstructureNotify` monitor on the root, HEAD Debug app): “···” is the only dropdown whose `showEvent` the app touches (`move()` to
+align to the right of the button). At that instant the widget is already “visible” but the native window still has its creation size; `QWidgetPrivate::setGeometry_sys`
+(visible widget, position only) calls `QWindow::setPosition`, which sends the final position **with the old size** to X. X sequence of the 1st opening:
 
-| abertura | eventos X da janela do popup |
+| opening | X events of the popup window |
 |---|---|
-| ··· antes da correção, 1ª | `Create 190x30` -> `Configure 488,138 190x30` (tamanho VELHO) -> `Configure 488,138 190x220` -> `Map` |
-| ··· 2ª | `Create 488,138 190x220` -> `Map` |
-| Novo / Classificar / Visualizar, 1ª | `Create 100x30` -> `Configure final` -> `Map` (uma só configuração) |
-| ··· depois da correção, 1ª | `Create 190x30` -> `Configure 488,138 190x220` -> `Map` |
+| ··· before the fix, 1st | `Create 190x30` -> `Configure 488,138 190x30` (OLD size) -> `Configure 488,138 190x220` -> `Map` |
+| ··· 2nd | `Create 488,138 190x220` -> `Map` |
+| New / Sort / View, 1st | `Create 100x30` -> `Configure final` -> `Map` (a single configure) |
+| ··· after the fix, 1st | `Create 190x30` -> `Configure 488,138 190x220` -> `Map` |
 
-Ou seja, só a 1ª abertura de «···» entregava ao compositor/Qt uma geometria intermediária de 190 x 30, que é exatamente o que aparece na foto. O Qt tem
-compressão de `ConfigureNotify` consecutivos (`QXcbConnection::compressEvent`) e `processGeometryChangeEvent` aplica o último evento lido; um compositor/GPU
-mais lento que o Xephyr deste ambiente pode ler a geometria velha isolada (corrida de leitura), por isso nenhuma das reproduções locais (metacity, muffin,
-Cinnamon, software GL) mostrou o corte. **Não foi reproduzido o corte visual**; o que foi provado é a configuração intermediária errada e que ela some.
+That is, only the 1st opening of “···” delivered to the compositor/Qt an intermediate geometry of 190 x 30, which is exactly what appears in the photo. Qt has
+compression of consecutive `ConfigureNotify` events (`QXcbConnection::compressEvent`) and `processGeometryChangeEvent` applies the last event read; a compositor/GPU
+slower than the Xephyr of this environment may read the old geometry in isolation (read race), which is why none of the local reproductions (metacity, muffin,
+Cinnamon, software GL) showed the cut. **The visual cut was not reproduced**; what was proved is the wrong intermediate configuration and that it goes away.
 
-Correção: `ExplorerMoreMenu::place()` roda em `setVisible(true)`, com o widget ainda escondido (o `QWidget::move` só marca a posição pendente e o `show_sys`
-envia UMA configuração com a geometria final). Mesma posição e mesmo tamanho de antes (largura, margens, estilo e alinhamento à direita do botão não mudam).
+Fix: `ExplorerMoreMenu::place()` now runs in `setVisible(true)`, with the widget still hidden (`QWidget::move` only marks the pending position and `show_sys`
+sends ONE configure with the final geometry). Same position and same size as before (width, margins, style and right alignment to the button do not change).
 
-Teste: `moreMenuFirstOpeningShowsEveryRow` (em `dropdown-first-dpr1|15|2`): «···» sem seleção, com pasta, arquivo, pasta+arquivo e imagem (extras da barra no menu) em
-1104 e 760 px, claro e escuro. Exige todas as linhas esperadas, tamanho == `sizeHint`, nenhuma linha fora do popup e nenhuma sem tinta, 1ª == 2ª abertura (linhas,
-geometria, pixels), posição medida (borda direita no botão, 2 px abaixo da barra) e que o popup **não receba `Move`/`Resize` depois de ficar visível** (esta
-última é o que fica vermelha no código antigo; as demais passavam, porque offscreen o corte não aparece).
+Test: `moreMenuFirstOpeningShowsEveryRow` (in `dropdown-first-dpr1|15|2`): “···” with no selection, with a folder, a file, folder+file and an image (bar extras in the menu) at
+1104 and 760 px, light and dark. It requires all the expected rows, size == `sizeHint`, no row outside the popup and none without ink, 1st == 2nd opening (rows,
+geometry, pixels), measured position (right edge at the button, 2 px below the bar) and that the popup **receives no `Move`/`Resize` after becoming visible** (this
+last one is what turns red on the old code; the others passed, because offscreen the cut does not appear).
 
-Se o corte ainda aparecer depois desta correção, pedir ao usuário, de um terminal, com o dropdown aberto: `sleep 5; xwininfo -root -tree` e
-`xprop -root _NET_WORKAREA`, e o resultado de `xdpyinfo | grep -i composite` (o tamanho X da janela do popup vs o que está pintado separa «nosso» de «textura do compositor»).
+If the cut still appears after this fix, ask the user, from a terminal, with the dropdown open: `sleep 5; xwininfo -root -tree` and
+`xprop -root _NET_WORKAREA`, and the result of `xdpyinfo | grep -i composite` (the popup window's X size vs what is painted separates “ours” from “compositor texture”).
 
-## Teste
+## Test
 
-`tests/dropdownfirst/tst_dropdownfirst.cpp` (ctest `dropdown-first-dpr1|15|2`): janela NOVA por dropdown, clique de ponteiro real no QWindow
-(`QTest::mousePress(QWindow*, ...)`; o `QToolButton` abre o menu por `QMenu::exec`, então o estado é lido de um timer dentro do laço aninhado),
-compara tamanho, sizeHint, linhas e pixels da 1ª com a 2ª abertura, claro/escuro. Hoje passa (nada a corrigir foi achado); fica como guarda do invariante.
-`DROPDOWN_SHOTS=<dir>` grava as capturas; `DROPDOWN_SETTLE_MS=1` abre sem esperar a janela assentar.
+`tests/dropdownfirst/tst_dropdownfirst.cpp` (ctest `dropdown-first-dpr1|15|2`): NEW window per dropdown, real pointer click on the QWindow
+(`QTest::mousePress(QWindow*, ...)`; the `QToolButton` opens the menu through `QMenu::exec`, so the state is read from a timer inside the nested loop),
+compares size, sizeHint, rows and pixels of the 1st with the 2nd opening, light/dark. Today it passes (nothing to fix was found); it stays as a guard of the invariant.
+`DROPDOWN_SHOTS=<dir>` writes the captures; `DROPDOWN_SETTLE_MS=1` opens without waiting for the window to settle.
 
-Nota do teste: as três entradas `dropdown-first-dpr*` agora rodam com a tela offscreen de `tests/textfit/offscreen-dpr<N>.json` (como as outras suítes de DPR).
-Com a tela offscreen padrão (800x600 dispositivo) o `dropdown-first-dpr2` falhava em «Classificar»: «size 400x380 hint 540x380», isto é, o popup era
-limitado pela tela de 400 px lógicos, não por um defeito do menu (com a tela de 1920x1080 o popup é 273x412 no DPR 1 e no DPR 2, 1ª = 2ª).
+Test note: the three `dropdown-first-dpr*` entries now run with the offscreen screen of `tests/textfit/offscreen-dpr<N>.json` (like the other DPR suites).
+With the default offscreen screen (800x600 device) `dropdown-first-dpr2` failed on “Sort”: “size 400x380 hint 540x380”, that is, the popup was
+limited by the 400 logical px screen, not by a menu defect (with the 1920x1080 screen the popup is 273x412 at DPR 1 and at DPR 2, 1st = 2nd).
