@@ -199,8 +199,9 @@ class Licence(unittest.TestCase):
 
     def test_palette_docs_say_inspired_by_fluent_tokens(self):
         text = (REPO / 'docs/fidelity/icons.md').read_text(encoding='utf-8')
-        self.assertIn('inspirada nos tokens Fluent', text)
+        self.assertIn('inspired by the Fluent tokens', text)
         self.assertNotIn('inicial e original', text)
+        self.assertNotIn('initial and original', text)
 
 
 class NoBrandArtwork(unittest.TestCase):
