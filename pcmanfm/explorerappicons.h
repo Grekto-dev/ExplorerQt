@@ -59,6 +59,8 @@ int resolutionCountForTests();                    // g_app_info_get_default_for_
 int batchCountForTests();                         // worker batches started
 int pendingForTests();                            // types waiting for a batch or in flight
 int watchCountForTests();                         // GFileMonitors the singleton holds
+QStringList watchedDirsForTests();                // the existing directory every monitor's inotify watch sits on (never a missing one: GIO would poll it)
+QStringList waitingForTests();                    // "<existing ancestor>/<name>" of the directories that do not exist yet and are waited for
 int knownTypesForTests();
 bool ineligibleForTests(const QString& mimeName); // the types that never get an application icon
 void invalidateForTests();                        // what a watcher event does, without the delay

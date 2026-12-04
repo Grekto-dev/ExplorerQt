@@ -523,7 +523,7 @@ public:
     }
     ~Hub() override {
         { QMutexLocker lock(&g_hubMutex); g_hub = nullptr; }   // a worker still in flight posts nothing to a dead hub
-        for(GFileMonitor* m : monitors_) { g_signal_handlers_disconnect_by_data(m, this); g_file_monitor_cancel(m); g_object_unref(m); }
+        clearWatches();
     }
 
     static Hub* instance() {
@@ -571,6 +571,7 @@ public:
 
     void invalidate() {   // the user's choice or the installed applications changed: look again at every type already known, once
         invalidateTimer_.stop();
+        if(rearm_) { rearm_ = false; clearWatches(); setupWatches(); }   // a directory that did not exist yet has appeared: watch it itself now
         ++epoch_;
         { QMutexLocker lock(&g_chainMutex); g_chainKey.clear(); }   // a theme directory may have gained the icon of a new application
         requeueAll();
@@ -591,7 +592,17 @@ public:
         bool ready = false;   // `icon` is the application's icon
     };
     QHash<const Fm::MimeType*, Entry> entries_;
-    QVector<GFileMonitor*> monitors_;
+    // One GFileMonitor and what it is for. `missing` is empty for a watch of the thing itself; otherwise the thing does not exist yet and the monitor is on
+    // its deepest existing ancestor, waiting for the entry called `missing` to appear. (GIO's own answer to a missing directory is to retry
+    // inotify_add_watch every 4 s for as long as the process lives: a wake-up of the main-context thread that nothing asked for. docs/perf/appicons-mallocs.md)
+    struct Watch {
+        Hub* hub = nullptr;
+        GFileMonitor* monitor = nullptr;
+        QString watchedDir;   // the existing directory the inotify watch sits on
+        QString missing;
+    };
+    QVector<Watch*> monitors_;
+    bool rearm_ = false;
     QString systemTheme_;
 
     int pendingCount() const { return int(pending_.size()) + inFlight_; }
@@ -687,27 +698,55 @@ private:
         if(changed) Q_EMIT notifier_->changed();
     }
 
+    static QString baseNameOf(GFile* f) {
+        if(!f) return {};
+        char* base = g_file_get_basename(f);
+        const QString name = base ? QString::fromUtf8(base) : QString();
+        g_free(base);
+        return name;
+    }
+
     static void onMonitor(GFileMonitor*, GFile* file, GFile* other, GFileMonitorEvent, gpointer data) {
-        const auto relevant = [](GFile* f) {
-            if(!f) return false;
-            char* base = g_file_get_basename(f);
-            const QString name = base ? QString::fromUtf8(base) : QString();
-            g_free(base);
+        Watch* w = static_cast<Watch*>(data);
+        const QString a = baseNameOf(file), b = baseNameOf(other);
+        if(!w->missing.isEmpty()) {   // waiting for a directory to appear: only its name matters, and then the watches are made again
+            if(a == w->missing || b == w->missing) { w->hub->rearm_ = true; w->hub->scheduleInvalidate(); }
+            return;
+        }
+        const auto relevant = [](const QString& name) {
             return name.endsWith(QLatin1String(".desktop")) || name == QLatin1String("mimeinfo.cache") || name == QLatin1String("mimeapps.list")
                    || name == QLatin1String("defaults.list");
         };
-        if(relevant(file) || relevant(other)) static_cast<Hub*>(data)->scheduleInvalidate();
+        if(relevant(a) || relevant(b)) w->hub->scheduleInvalidate();
     }
 
+    static bool isDir(const QString& path) { return g_file_test(path.toUtf8().constData(), G_FILE_TEST_IS_DIR); }
+
     void watch(const QString& path, bool directory) {
-        GFile* file = g_file_new_for_path(path.toUtf8().constData());
+        // The directory inotify has to sit on: the thing itself, or the parent of a file. Missing: its deepest existing ancestor (never polled by GIO).
+        QString dir = directory ? path : QFileInfo(path).path();
+        QString missing;
+        while(!isDir(dir) && dir.size() > 1) {
+            const QFileInfo fi(dir);
+            missing = fi.fileName();
+            dir = fi.path();
+        }
+        const bool exact = missing.isEmpty();
+        GFile* file = g_file_new_for_path((exact ? path : dir).toUtf8().constData());
         GError* err = nullptr;
-        GFileMonitor* m = directory ? g_file_monitor_directory(file, G_FILE_MONITOR_WATCH_MOVES, nullptr, &err)
-                                    : g_file_monitor_file(file, G_FILE_MONITOR_WATCH_MOVES, nullptr, &err);
+        GFileMonitor* m = (directory || !exact) ? g_file_monitor_directory(file, G_FILE_MONITOR_WATCH_MOVES, nullptr, &err)
+                                                : g_file_monitor_file(file, G_FILE_MONITOR_WATCH_MOVES, nullptr, &err);
         g_object_unref(file);
         if(!m) { if(err) g_error_free(err); return; }   // the system refused a watch: the answers stay valid until the next restart
-        g_signal_connect(m, "changed", G_CALLBACK(&Hub::onMonitor), this);
-        monitors_ << m;
+        Watch* w = new Watch;
+        w->hub = this; w->monitor = m; w->watchedDir = dir; w->missing = missing;
+        g_signal_connect(m, "changed", G_CALLBACK(&Hub::onMonitor), w);
+        monitors_ << w;
+    }
+
+    void clearWatches() {
+        for(Watch* w : monitors_) { g_signal_handlers_disconnect_by_data(w->monitor, w); g_file_monitor_cancel(w->monitor); g_object_unref(w->monitor); delete w; }
+        monitors_.clear();
     }
 
     void setupWatches() {
@@ -729,6 +768,8 @@ private:
 public:
     int resolutions() const { return g_resolutions.load(); }
     int watchCount() const { return int(monitors_.size()); }
+    QStringList watchedDirs() const { QStringList l; for(const Watch* w : monitors_) l << w->watchedDir; return l; }
+    QStringList waitingFor() const { QStringList l; for(const Watch* w : monitors_) if(!w->missing.isEmpty()) l << w->watchedDir + QLatin1Char('/') + w->missing; return l; }
 };
 
 Notifier* notifier() { return Hub::instance()->notifier(); }
@@ -764,6 +805,8 @@ int resolutionCountForTests() { return Hub::instance()->resolutions(); }
 int batchCountForTests() { return Hub::instance()->batches_; }
 int pendingForTests() { return Hub::instance()->pendingCount(); }
 int watchCountForTests() { return Hub::instance()->watchCount(); }
+QStringList watchedDirsForTests() { return Hub::instance()->watchedDirs(); }
+QStringList waitingForTests() { return Hub::instance()->waitingFor(); }
 int knownTypesForTests() { return int(Hub::instance()->entries_.size()); }
 bool ineligibleForTests(const QString& mimeName) { return !Hub::eligible(mimeName.toUtf8().constData()); }
 void invalidateForTests() { Hub::instance()->invalidate(); }
