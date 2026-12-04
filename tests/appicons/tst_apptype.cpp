@@ -278,6 +278,14 @@ private Q_SLOTS:
         QCOMPARE(typeOf(proxy, u"n0.txt"_s), u"Text Document (Fake Notepad)"_s);
         QCOMPARE(typeOf(proxy, u"n3.mp3"_s), u"MP3 File (Fake Player)"_s);
 
+        // the texts of the sort are built once per (type, suffix), never per comparison (50 000 rows ask ~1.6 million times)
+        const int builds0 = explorerTypeTextBuildsForTests();
+        proxy.sort(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder);
+        proxy.sort(Fm::FolderModel::ColumnFileType, Qt::AscendingOrder);
+        const int builds = explorerTypeTextBuildsForTests() - builds0;
+        qInfo() << "type texts built by one sort of 50 000 rows:" << builds;
+        QVERIFY2(builds <= 60, qPrintable(u"%1 texts built"_s.arg(builds)));
+
         double on = 1e18, off = 1e18;
         for(int round = 0; round < 3; ++round) {
             ExplorerAppIcons::setEnabledForTests(true);

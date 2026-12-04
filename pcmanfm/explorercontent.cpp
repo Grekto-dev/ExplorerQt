@@ -372,13 +372,16 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
     return base;
 }
 
+#ifdef EXPLORER_TEST_HOOKS
+static int g_typeTextBuilds = 0;
+int explorerTypeTextBuildsForTests() { return g_typeTextBuilds; }
+#endif
+
 const QString& ExplorerFolderProxy::typeTextOfInfo(const Fm::FileInfo& info) const {
     if(info.isDir()) {
         if(folderTypeText_.isEmpty()) folderTypeText_ = explorerTypeTextOfName(std::string(), true);
         return folderTypeText_;
     }
-    const quint64 generation = ExplorerAppIcons::nameGeneration();
-    if(generation != typeTextsGeneration_) { typeTexts_.clear(); typeTextsGeneration_ = generation; }   // an application got (another) name
     const std::string& name = info.name();
     const auto slash = name.rfind('/');
     const auto dot = name.rfind('.');
@@ -386,6 +389,9 @@ const QString& ExplorerFolderProxy::typeTextOfInfo(const Fm::FileInfo& info) con
     auto it = typeTexts_.find(key);
     if(it == typeTexts_.end()) {
         QString text = explorerTypeTextWithApp(explorerTypeTextOfSuffix(key.suffix), ExplorerAppIcons::appNameFor(info));   // the type is asked once per (type, suffix)
+#ifdef EXPLORER_TEST_HOOKS
+        ++g_typeTextBuilds;
+#endif
         it = typeTexts_.emplace(std::move(key), std::move(text)).first;
     }
     return it->second;

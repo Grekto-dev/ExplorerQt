@@ -36,8 +36,6 @@ namespace PCManFM {
 namespace ExplorerAppIcons {
 namespace {
 
-quint64 g_nameGeneration = 1;   // bumped (GUI thread only) when any type's application name changed or the table was dropped: texts cached from it are stale
-
 // ---------------------------------------------------------------- the icon files of an application in the system theme
 
 // One icon file of the theme (freedesktop icon theme specification, "Directory Layout"): where it is and how its directory sizes it.
@@ -508,7 +506,6 @@ public:
         entries_.clear();
         pending_.clear();
         ++epoch_;
-        ++g_nameGeneration;
     }
 
 private:
@@ -592,7 +589,6 @@ private:
                 if(it->ready || hadIcon) changed = true;
             }
         }
-        if(namesChanged) ++g_nameGeneration;
         // else: the answers are older than the last invalidation; requeueAll already queued everything again
         if(!pending_.empty()) batchTimer_.start();
         if(changed) Q_EMIT notifier_->changed();
@@ -650,8 +646,6 @@ QString appNameFor(const Fm::FileInfo& info) {
     return Hub::instance()->appNameFor(info);
 }
 
-quint64 nameGeneration() { return g_nameGeneration; }
-
 QIcon stampThumbnail(const Fm::FileInfo& info, const QImage& thumbnail) {
     if(thumbnail.isNull() || QThread::currentThread() != QCoreApplication::instance()->thread()) return {};
     const std::shared_ptr<const Fm::MimeType>& mime = info.mimeType();
@@ -678,11 +672,10 @@ void rememberSystemTheme(const QString& themeName) {
 void setEnabledForTests(bool on) {
     Hub* h = Hub::instance();
     h->enabled_ = on;
-    ++g_nameGeneration;
     Q_EMIT h->notifier()->changed();
     Q_EMIT h->notifier()->namesChanged();
 }
-void resetForTests() { Hub::instance()->reset(); }
+void resetForTests() { Hub::instance()->reset(); Q_EMIT Hub::instance()->notifier()->namesChanged(); }   // the cached texts of every proxy go too
 void setSystemThemeForTests(const QString& name) { Hub::instance()->setSystemTheme(name); }
 void setInvalidateDelayMsForTests(int ms) { Hub::instance()->invalidateDelayMs_ = ms; }
 int resolutionCountForTests() { return Hub::instance()->resolutions(); }

@@ -45,6 +45,9 @@ QString explorerTypeTextWithApp(const QString& typeText, const QString& appName)
 // What the Type column shows for a file: its label (folder / extension) followed by the default application of its MIME type once that is known
 // (ExplorerAppIcons::appNameFor: one answer per type, cached, never a call per file). Folders, shortcuts, programs and types without an application: the plain label.
 QString explorerTypeTextOfInfo(const Fm::FileInfo& info);
+#ifdef EXPLORER_TEST_HOOKS
+int explorerTypeTextBuildsForTests();   // type texts the sort cache had to build since the start of the process (once per (type, suffix), never per comparison)
+#endif
 // The natural order of the names an infotip lists (digit runs by value, letters case-insensitively): exposed so a test can pit it against a reference.
 bool explorerTipNameLess(const QString& a, const QString& b);
 
@@ -167,7 +170,7 @@ private:
     void onAppNamesChanged();
     bool centreThumbnails_ = false;
     // Type text per (MIME type, file suffix): the label depends on the suffix and on the default application of the type (which can also change: the
-    // cache is dropped when ExplorerAppIcons::nameGeneration() moves). A 50 000-row sort asks it ~1.6 million times. Dropped by every sort().
+    // cache is dropped by Notifier::namesChanged, onAppNamesChanged). A 50 000-row sort asks it ~1.6 million times. Dropped by every sort().
     struct TypeKey {
         const void* mime;
         std::string suffix;
@@ -177,7 +180,6 @@ private:
         size_t operator()(const TypeKey& k) const { return std::hash<std::string>()(k.suffix) * 31u + std::hash<const void*>()(k.mime); }
     };
     mutable std::unordered_map<TypeKey, QString, TypeKeyHash> typeTexts_;
-    mutable quint64 typeTextsGeneration_ = 0;
     mutable QString folderTypeText_;
     mutable QCollator collator_;
     mutable bool collatorReady_ = false;

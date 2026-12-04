@@ -45,9 +45,6 @@ QIcon forFile(const Fm::FileInfo& info);
 // docs/fidelity/app-file-icons.md, part 3). Same eligibility, same once-per-type cache and same watchers as forFile: nothing is asked per file.
 QString appNameFor(const Fm::FileInfo& info);
 
-// A number that changes whenever any type got another application name: a text cached from appNameFor is stale when it differs.
-quint64 nameGeneration();
-
 // The thumbnail of a VIDEO whose type has an application icon, as the reference draws it for a classic program: the picture at its own size,
 // centred, with the application's icon as a stamp on its lower right corner (a 16 px icon up to a 64 px picture, 24 up to 128, 48 beyond: the
 // frames the Windows file manager picked for the medium / large / extra large views). A null icon: not a video, no application icon yet; the caller
