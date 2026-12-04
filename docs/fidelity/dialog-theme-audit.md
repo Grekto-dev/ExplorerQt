@@ -1,100 +1,73 @@
-# Auditoria do tema dos diálogos (Onda 19) — todo diálogo acompanha o claro/escuro do aplicativo
+# Dialog theme audit (Wave 19) — every dialog follows the application's light/dark theme
 
-Autor: Grekto. Pedido (verbatim, `.state/agents/p8-user-requests.md`, Onda 19): «todos os diálogos (incluindo preferências e opções de pasta) precisam ficar no tema
-acompanhando o app principal … o diálogo de opções de pasta … precisa de um makeover … crie uma aba chamada preferências … deixe o diálogo … com altura um pouco maior».
-Código: `pcmanfm/explorerdialogskin.*` (moldura + folha dos controles), `explorerfolderoptions.cpp`, `explorerproperties.cpp` (`PropsLook`), `explorerframeddialog.*`
-(`followApp`), `application.cpp` (`ProxyStyle`, `Application::preferences(page, owner)`). Testes: `tests/dialogtheme/` (`tst_dialogtheme`, CTest `dialogtheme-dpr-*` e
-`dialogtheme-textfit-dpr*-font*`), `tests/options`, `tests/dialogskin`, `tests/msgbox`, `tests/properties`.
-Convenção: **MEDIDO** (VM Windows 11 26H2, `.state/p8/w19-ref/2-opcoes-pasta/RESUMO.md`) · **INFERIDO** (escolha de projeto) · **NÃO MEDIDO**.
+Author: Grekto. Request (verbatim, `.state/agents/p8-user-requests.md`, Wave 19): "all dialogs (including preferences and folder options) need to be themed to follow the main app … the folder options dialog … needs a makeover … create a tab called preferences … make the dialog … a little taller".
+Code: `pcmanfm/explorerdialogskin.*` (frame + control stylesheet), `explorerfolderoptions.cpp`, `explorerproperties.cpp` (`PropsLook`), `explorerframeddialog.*` (`followApp`), `application.cpp` (`ProxyStyle`, `Application::preferences(page, owner)`). Tests: `tests/dialogtheme/` (`tst_dialogtheme`, CTest `dialogtheme-dpr-*` and `dialogtheme-textfit-dpr*-font*`), `tests/options`, `tests/dialogskin`, `tests/msgbox`, `tests/properties`.
+Convention: **MEASURED** (Windows 11 26H2 VM, `.state/p8/w19-ref/2-opcoes-pasta/RESUMO.md`) · **INFERRED** (design choice) · **NOT MEASURED**.
 
-## 1. Método
+## 1. Method
 
-`DIALOGTHEME_SHOTS=<dir> tst_dialogtheme inventory` (offscreen, QT_SCALE_FACTOR 1 e 2, tema claro e escuro) abre cada diálogo com a folha REAL da janela principal por baixo
-(`MainWindow` dona), tira uma captura e imprime uma linha `AUDIT|…`: o corpo (cor mais comum dos pixels opacos) segue o tema? tem moldura `ExplorerDialogChrome`
-(X no tema)? quantos dos 4 cantos da captura são transparentes? ordem dos botões? tamanho. O mesmo varrido vira o contrato (`everyDialogFollowsTheApp`,
-`aThemeChangeRepaintsOpenDialogs`, `comboPopupsFollowTheApp`, `keyboardFocusIsVisible`, `textFitMatrix`, `buttonOrderIsWindowsWhateverThePlatformThemeSays`).
+`DIALOGTHEME_SHOTS=<dir> tst_dialogtheme inventory` (offscreen, QT_SCALE_FACTOR 1 and 2, light and dark theme) opens each dialog with the REAL main window stylesheet underneath (owning `MainWindow`), takes a capture and prints an `AUDIT|…` line: does the body (most common color among opaque pixels) follow the theme? does it have an `ExplorerDialogChrome` frame (themed X)? how many of the capture's 4 corners are transparent? button order? size. The same sweep becomes the contract (`everyDialogFollowsTheApp`, `aThemeChangeRepaintsOpenDialogs`, `comboPopupsFollowTheApp`, `keyboardFocusIsVisible`, `textFitMatrix`, `buttonOrderIsWindowsWhateverThePlatformThemeSays`).
 
-## 2. Inventário (`grep QDialog|QMessageBox|QFileDialog|QInputDialog|QColorDialog|QFontDialog|Fm::*Dialog`)
+## 2. Inventory (`grep QDialog|QMessageBox|QFileDialog|QInputDialog|QColorDialog|QFontDialog|Fm::*Dialog`)
 
-ANTES = medido no commit-base `1c45d4b` com a app escura (capturas DPR 1 vistas; **DPR 2 do ANTES não capturado**: o binário antigo não foi recompilado, o código era o mesmo
-nos dois DPR). DEPOIS = este lote, DPR 1 e 2 vistos, claro e escuro.
+BEFORE = measured at base commit `1c45d4b` with the app in dark theme (DPR 1 captures seen; **DPR 2 BEFORE not captured**: the old binary was not rebuilt, the code was the same at both DPRs). AFTER = this batch, DPR 1 and 2 seen, light and dark. Dialog names are given in English; the app's pt-BR source strings are «Opções de Pasta» (Folder Options), «Preferências» (Preferences), «Conectar ao servidor» (Connect to server), «Criar lançador» (Create launcher), «Propriedades» (Properties), «Abrir com» (Open with).
 
-| diálogo (origem) | ANTES: segue o app? | cantos | moldura / X | dropdowns / botões | DEPOIS |
+| dialog (origin) | BEFORE: follows the app? | corners | frame / X | dropdowns / buttons | AFTER |
 |---|---|---|---|---|---|
-| **Opções de Pasta** (`ExplorerFolderOptions`) | **não: sempre claro** (`#F7F7F7`) | **retos** (0/4) | barra própria, «×» de `QPushButton` fora do tema | Fusion clássico; botões fixos 73×21 | `QDialog` vestido pela skin: segue o app (ao vivo), raio 8, X no tema, combos/abas/grupos Fluent, 4 abas, ~565 px (era 487) |
-| **Preferências** (`PreferencesDialog`) | **não: sempre claro** | 4/4 | moldura clara | ordem **Aplicar/Cancelar/OK** com o tema GTK3 | segue o app; OK, Cancelar, Aplicar fixos (`ProxyStyle`) |
-| **Conectar ao servidor** (`ConnectServerDialog`) | **não: sempre claro** | 4/4 | moldura clara | — | segue o app |
-| **Criar lançador** (`DesktopEntryDialog`) | **não: sempre claro** | 4/4 | moldura clara | — | segue o app |
-| Renomear em lote (`BulkRenameDialog`) + `QProgressDialog` | sim | 4/4 | no tema | skin | igual + controles Fluent |
-| Sobre (`ExplorerAboutDialog`) / Atalhos ocultos | sim | 4/4 | no tema | skin | igual |
-| Editar favoritos / Pesquisar arquivos (libfm `Fm::EditBookmarksDialog`, `Fm::FileSearchDialog`) | sim | 4/4 | no tema | skin | igual |
-| `QInputDialog`, `QColorDialog`, `QFontDialog`, `QFileDialog` (de widgets) | sim | 4/4 | no tema | skin | igual; combos com popup Fluent |
-| `QFileDialog` nativo (Portal/GTK) | da plataforma | — | da plataforma | — | **não tocado** (a skin não veste o que a plataforma mostra) |
-| **Propriedades** (`PropertiesDialog`, arquivo e pasta) | **não: sempre claro** (`#F9F9F9`) | 4/4 (forma própria) | próprio, X claro | desenhados à mão | segue o app (ao vivo): `PropsLook::Tone` claro = os valores medidos de sempre, escuro = tokens escuros do diálogo |
-| **Permissões para …**, **Confirmar Alterações de Atributo**, **Aplicando atributos** (`ExplorerFramedDialog`) | **não: sempre claros** (`classicTheme`) | 4/4 | no tema claro | — | `followApp()`: claro = Win32 clássico inalterado, escuro = diálogo escuro (ao vivo) |
-| Editor do menu de contexto (`ExplorerMenuEditor`) | sim (próprio) | 4/4 | próprio, no tema | próprio | igual; texto secundário claro `#656565` (4,49:1 → ≥ 4,5:1 nos pixels) |
-| Seletor «Abrir com» (`ExplorerAppChooser`) | sim (escolhido ao abrir; **não** muda com a janela aberta: modal curto) | 4/4 | sem faixa (medido) | — | igual |
-| Caixas de mensagem do app (`ExplorerMessageBox`, perfil Shell) | sim | 4/4 | no tema | — | igual |
-| **`QMessageBox` (libfm, Qt, estáticos)** — perfil Win32 | **não: claro no escuro** (medido no Windows) | 4/4 | claro | — | **segue o app** |
-| Cópia / conflito / erro (`ExplorerTransferDialog`, `ExplorerConflictDialog`) | sim (`paletteIsDark` ao criar e em `changeEvent`) | 4/4 | próprio, no tema | próprios | igual (fora da varredura: precisam de uma `Fm::FileOperation`; testes próprios `transferdlg`) |
-| «Usar ícones do Windows» (`DownloadDialog`) | sim (`QDialog` com pai: a skin veste) | 4/4 | no tema | skin | igual |
-| `Fm::FilePropsDialog`, `Fm::AppChooserDialog` do libfm | **não alcançáveis** (substituídos por Propriedades e «Abrir com» do app) | — | — | — | — |
+| **Folder Options** (`ExplorerFolderOptions`) | **no: always light** (`#F7F7F7`) | **square** (0/4) | own bar, `QPushButton` «×» outside the theme | classic Fusion; fixed 73×21 buttons | `QDialog` dressed by the skin: follows the app (live), radius 8, themed X, Fluent combos/tabs/groups, 4 tabs, ~565 px (was 487) |
+| **Preferences** (`PreferencesDialog`) | **no: always light** | 4/4 | light frame | order **Apply/Cancel/OK** with the GTK3 theme | follows the app; OK, Cancel, Apply fixed (`ProxyStyle`) |
+| **Connect to server** (`ConnectServerDialog`) | **no: always light** | 4/4 | light frame | — | follows the app |
+| **Create launcher** (`DesktopEntryDialog`) | **no: always light** | 4/4 | light frame | — | follows the app |
+| Bulk rename (`BulkRenameDialog`) + `QProgressDialog` | yes | 4/4 | themed | skin | same + Fluent controls |
+| About (`ExplorerAboutDialog`) / Hidden shortcuts | yes | 4/4 | themed | skin | same |
+| Edit bookmarks / Search files (libfm `Fm::EditBookmarksDialog`, `Fm::FileSearchDialog`) | yes | 4/4 | themed | skin | same |
+| `QInputDialog`, `QColorDialog`, `QFontDialog`, `QFileDialog` (widget-based) | yes | 4/4 | themed | skin | same; combos with Fluent popup |
+| native `QFileDialog` (Portal/GTK) | the platform's | — | the platform's | — | **not touched** (the skin does not dress what the platform shows) |
+| **Properties** (`PropertiesDialog`, file and folder) | **no: always light** (`#F9F9F9`) | 4/4 (own shape) | own, light X | hand-drawn | follows the app (live): `PropsLook::Tone` light = the usual measured values, dark = the dialog's dark tokens |
+| **Permissions for …**, **Confirm Attribute Changes**, **Applying attributes** (`ExplorerFramedDialog`) | **no: always light** (`classicTheme`) | 4/4 | in the light theme | — | `followApp()`: light = classic Win32 unchanged, dark = dark dialog (live) |
+| Context menu editor (`ExplorerMenuEditor`) | yes (own) | 4/4 | own, themed | own | same; light secondary text `#656565` (4.49:1 → ≥ 4.5:1 on the pixels) |
+| «Open with» chooser (`ExplorerAppChooser`) | yes (chosen on open; does **not** change with the window open: short modal) | 4/4 | no strip (measured) | — | same |
+| App message boxes (`ExplorerMessageBox`, Shell profile) | yes | 4/4 | themed | — | same |
+| **`QMessageBox` (libfm, Qt, static)** — Win32 profile | **no: light in dark** (measured on Windows) | 4/4 | light | — | **follows the app** |
+| Copy / conflict / error (`ExplorerTransferDialog`, `ExplorerConflictDialog`) | yes (`paletteIsDark` on creation and in `changeEvent`) | 4/4 | own, themed | own | same (outside the sweep: they need an `Fm::FileOperation`; own `transferdlg` tests) |
+| «Use Windows icons» (`DownloadDialog`) | yes (`QDialog` with a parent: the skin dresses it) | 4/4 | themed | skin | same |
+| libfm's `Fm::FilePropsDialog`, `Fm::AppChooserDialog` | **not reachable** (replaced by the app's Properties and «Open with») | — | — | — | — |
 
-Defeitos conhecidos do pedido, todos fechados: Preferências/Conectar/Lançador/Propriedades/sub-diálogos/`QMessageBox` claros no escuro; Opções de Pasta sem cantos
-arredondados, com «×» fora do tema e combos clássicos; ordem **Aplicar/Cancelar/OK** em Preferências.
+Known defects of the request, all closed: Preferences/Connect/Launcher/Properties/sub-dialogs/`QMessageBox` light in dark; Folder Options without rounded corners, with an «×» outside the theme and classic combos; **Apply/Cancel/OK** order in Preferences.
 
-## 3. O que mudou e por quê
+## 3. What changed and why
 
-- **Tema.** `ExplorerDialogSkin::alwaysLight` saiu: nenhum diálogo é claro-só (a propriedade `explorerDialogLook` continua sendo uma saída opt-in). O perfil Win32 do
-  `QMessageBox` deixou de forçar claro (a medida do Windows é claro nos dois temas; o pedido do usuário vence). Mudança de tema com o diálogo aberto: a skin reaplica
-  paleta + folha em `ApplicationPaletteChange`; `PropertiesDialog` e `ExplorerFramedDialog::followApp` reaplicam **um turno depois** (o Qt resolve as paletas de todos os
-  widgets DEPOIS do evento e desfaz um `setPalette` feito dentro dele) e **folha antes, paleta depois** (uma folha nova re-poleia o widget e restaura a paleta que ele
-  guardou antes da folha antiga). Lição da folha da janela principal mantida: toda cor é declarada na folha do próprio diálogo (`QWidget { color }` do app vence paletas).
-- **Ordem dos botões.** `ProxyStyle::styleHint(SH_DialogButtonLayout) = WinLayout` (`application.cpp`, hunk de 5 linhas): OK, Cancelar, Aplicar em TODO `QDialogButtonBox`,
-  seja qual for o tema de plataforma (GTK3 inverte). Teste com um estilo-base que responde GnomeLayout. **RED:** com a linha desligada o teste falhava (2/2, claro e escuro); com ela, passa.
-- **Opções de Pasta.** Deixou de ser um `QDialog` sem moldura com barra própria, palette Fusion clara e folha própria: é um `QDialog` comum, vestido pela skin (raio 8,
-  borda 1 px, faixa de 30 px, X 32×30 com hover `#C42B1C`, MEDIDO). Sem tamanho fixo em pixels: `QLayout::SetFixedSize` (não redimensionável como a folha do Windows, mas
-  nunca menor que o conteúdo em 1,2×/1,5× de fonte e DPR 1/1,5/2). **Altura:** 487 → ~565 px visíveis (+16 %; piso 545 no teste) e 400 px de largura (era 380): espaços
-  entre linhas 1 → 3–6 px, sem os apertos das ondas 5 a 8. Ilustrações dos grupos seguem o esquema (arte clara no claro, escura no escuro).
-- **Aba «Preferências»** (`tr "Preferências"` / en «Preferences»): grupo «Preferências do aplicativo», uma linha explicativa e o botão **«Abrir Preferências…»** (en «Open
-  Preferences…», `objectName openPreferences`). **Modalidade decidida:** a janela de Preferências abre **empilhada, modal, por cima** de Opções de Pasta (as folhas de
-  propriedades do Windows abrem os diálogos-filhos assim), com Opções de Pasta por baixo e **as escolhas pendentes e OK/Cancelar/Aplicar intactos**; Esc fecha só a de cima.
-  Nunca duas instâncias: `Application::preferences(page, owner)` (hunk em `application.cpp/.h`) mantém o ponteiro único; se já houver uma visível, é trazida à frente.
-  Ao fechar Preferências, Opções de Pasta recarrega os controles **só se não houver alteração pendente** (o que está pendente vence; Aplicar grava só o que difere do
-  estado salvo, então não devolve um valor antigo por cima do que Preferências gravou). O item do menu avançado **permanece** (w19-chrome o move).
-- **Controles Fluent na skin** (uma folha só, `sheetOf`; nada paralelo): campos/combo/spin com preenchimento de controle e traço inferior mais escuro, sublinhado de acento de
-  2 px com foco; combo com `combobox-popup:0` (lista de itens com linhas arredondadas e realce suave em vez do menu clássico de realce azul sólido); abas «pivô» (topo
-  arredondado, acento no topo da selecionada, contorno de acento com o foco do teclado); grupos com raio 6; anel de foco de acento nas caixas/rádios.
-- **Privacidade (w19-home).** O relatório do w19-home não entregou chaves de privacidade em `Settings` (só o sinal `privacySettingsRequested` na página Início): a UI de
-  arquivos recentes/frequentes e «Limpar» **fica como lacuna**; os campos «Mostrar pastas usadas frequentemente» e «Mostrar recomendações da conta» seguem desabilitados.
+- **Theme.** `ExplorerDialogSkin::alwaysLight` is gone: no dialog is light-only (the `explorerDialogLook` property remains an opt-in escape hatch). The `QMessageBox` Win32 profile stopped forcing light (the Windows measurement is light in both themes; the user's request wins). Theme change with the dialog open: the skin reapplies palette + stylesheet in `ApplicationPaletteChange`; `PropertiesDialog` and `ExplorerFramedDialog::followApp` reapply **one turn later** (Qt resolves the palettes of all widgets AFTER the event and undoes a `setPalette` done inside it) and **stylesheet first, palette after** (a new stylesheet re-polishes the widget and restores the palette it saved before the old stylesheet). Lesson of the main window stylesheet kept: every color is declared in the dialog's own stylesheet (the app's `QWidget { color }` beats palettes).
+- **Button order.** `ProxyStyle::styleHint(SH_DialogButtonLayout) = WinLayout` (`application.cpp`, 5-line hunk): OK, Cancel, Apply in EVERY `QDialogButtonBox`, whatever the platform theme (GTK3 inverts). Test with a base style that answers GnomeLayout. **RED:** with the line turned off the test failed (2/2, light and dark); with it, it passes.
+- **Folder Options.** It stopped being a frameless `QDialog` with its own bar, light Fusion palette and own stylesheet: it is an ordinary `QDialog`, dressed by the skin (radius 8, 1 px border, 30 px strip, 32×30 X with hover `#C42B1C`, MEASURED). No fixed size in pixels: `QLayout::SetFixedSize` (not resizable like the Windows sheet, but never smaller than the content at 1.2×/1.5× font and DPR 1/1.5/2). **Height:** 487 → ~565 visible px (+16 %; floor 545 in the test) and 400 px wide (was 380): spacing between rows 1 → 3–6 px, without the tightness of waves 5 to 8. Group illustrations follow the scheme (light art in light, dark in dark).
+- **«Preferências» tab** (`tr "Preferências"` / en «Preferences»): group «Preferências do aplicativo» (Application preferences), an explanatory line and the **«Abrir Preferências…»** button (en «Open Preferences…», `objectName openPreferences`). **Modality decided:** the Preferences window opens **stacked, modal, on top** of Folder Options (Windows property sheets open child dialogs this way), with Folder Options underneath and **the pending choices and OK/Cancel/Apply intact**; Esc closes only the top one. Never two instances: `Application::preferences(page, owner)` (hunk in `application.cpp/.h`) keeps the single pointer; if one is already visible, it is brought to the front. When Preferences closes, Folder Options reloads the controls **only if there is no pending change** (what is pending wins; Apply writes only what differs from the saved state, so it does not put an old value over what Preferences saved). The advanced menu item **remains** (w19-chrome moves it).
+- **Fluent controls in the skin** (a single stylesheet, `sheetOf`; nothing parallel): fields/combo/spin with control fill and a darker bottom stroke, a 2 px accent underline with focus; combo with `combobox-popup:0` (item list with rounded rows and soft highlight instead of the classic solid-blue-highlight menu); «pivot» tabs (rounded top, accent at the top of the selected one, accent outline with keyboard focus); groups with radius 6; accent focus ring on checkboxes/radios.
+- **Privacy (w19-home).** The w19-home report did not deliver privacy keys in `Settings` (only the `privacySettingsRequested` signal on the Home page): the UI for recent/frequent files and «Limpar» (Clear) **stays as a gap**; the «Mostrar pastas usadas frequentemente» (Show frequently used folders) and «Mostrar recomendações da conta» (Show account recommendations) fields remain disabled.
 
-## 4. Opções de Pasta × Windows 11 (VM, `RESUMO.md`)
+## 4. Folder Options × Windows 11 (VM, `RESUMO.md`)
 
-| item | medido no Windows | aplicado | status |
+| item | measured on Windows | applied | status |
 |---|---|---|---|
-| raio, borda 1 px, faixa 30 px, X 31×29, hover `#C42B1C` | sim | sim (`ExplorerDialogChrome`) | MEDIDO |
-| tamanho visível 382×488 | sim | **não: 400×~565 por pedido** (mais altura) | desvio do pedido |
-| diálogo escuro no tema escuro | **não: o Windows NÃO escurece esta janela** | **sim, escurece** (pedido do usuário) | desvio do pedido |
-| botões 73×21 | sim | 75×22 (padding 2, borda 1 do skin; 75×23 nos demais diálogos) | INFERIDO |
-| abas: selecionada 2 px mais alta, fill `#F9F9F9`/hover `#EDEDED` | sim | selecionada sem margem + acento no topo, topo arredondado raio 6, hover | INFERIDO (estilo «guias» pedido) |
-| combo fechado fill `#FDFDFD`, hover `#E5F1FB`/`#0078D4`; popup Win32 clássico `#0078D7` | sim | combos Fluent da skin (fill de controle, hover suave, popup com linhas arredondadas) | desvio do pedido («dropdowns parecendo clássico») |
-| caixas/rádios 13×13 `#005FB8` | sim | 16×16 raio 3, acento do tema (skin) | INFERIDO |
-| escuro: valores dos controles | **NÃO MEDIDO** (a janela nunca escurece) | tokens escuros do diálogo + `ctrl*` da skin | INFERIDO |
-| foco do teclado, botão pressionado | **NÃO MEDIDO** | anel de acento | INFERIDO |
+| radius, 1 px border, 30 px strip, X 31×29, hover `#C42B1C` | yes | yes (`ExplorerDialogChrome`) | MEASURED |
+| visible size 382×488 | yes | **no: 400×~565 by request** (more height) | deviation by request |
+| dark dialog in dark theme | **no: Windows does NOT darken this window** | **yes, it darkens** (user's request) | deviation by request |
+| buttons 73×21 | yes | 75×22 (padding 2, skin border 1; 75×23 in the other dialogs) | INFERRED |
+| tabs: selected 2 px taller, fill `#F9F9F9`/hover `#EDEDED` | yes | selected without margin + accent on top, rounded top radius 6, hover | INFERRED («tabs» style requested) |
+| closed combo fill `#FDFDFD`, hover `#E5F1FB`/`#0078D4`; classic Win32 popup `#0078D7` | yes | the skin's Fluent combos (control fill, soft hover, popup with rounded rows) | deviation by request («dropdowns looking classic») |
+| checkboxes/radios 13×13 `#005FB8` | yes | 16×16 radius 3, theme accent (skin) | INFERRED |
+| dark: control values | **NOT MEASURED** (the window never darkens) | the dialog's dark tokens + the skin's `ctrl*` | INFERRED |
+| keyboard focus, pressed button | **NOT MEASURED** | accent ring | INFERRED |
 
-## 5. Verificação
+## 5. Verification
 
-RED/GREEN: o inventário `ANTES` (acima) já é o vermelho (Opções de Pasta, Preferências, Conectar, Lançador, Propriedades, `QMessageBox`: `follows=0` no escuro; Opções de
-Pasta `framed=0`, 0/4 cantos); ordem dos botões: vermelho com o hint desligado (2/2 falham), verde com ele; os testes antigos que cravavam «claro no escuro»
-(`lightOnlyDialogsStayLight…`, `win32BoxIsLightEvenInADarkApp`, `lightThemeIsScoped`, `separateModalLightThreeTabs`) foram reescritos para o contrato novo.
-Capturas vistas a olho (offscreen, claro/escuro, DPR 1 e 2): `tst_dialogtheme inventory` + `subWindowsFollowTheApp` + `comboPopupsFollowTheApp`.
+RED/GREEN: the `BEFORE` inventory (above) is already the red (Folder Options, Preferences, Connect, Launcher, Properties, `QMessageBox`: `follows=0` in dark; Folder Options `framed=0`, 0/4 corners); button order: red with the hint turned off (2/2 fail), green with it; the old tests that pinned «light in dark» (`lightOnlyDialogsStayLight…`, `win32BoxIsLightEvenInADarkApp`, `lightThemeIsScoped`, `separateModalLightThreeTabs`) were rewritten for the new contract. Captures checked by eye (offscreen, light/dark, DPR 1 and 2): `tst_dialogtheme inventory` + `subWindowsFollowTheApp` + `comboPopupsFollowTheApp`.
 
-## 6. Lacunas declaradas
+## 6. Declared gaps
 
-- ANTES em DPR 2 não capturado (ver §2). Sem gerenciador de janelas/compositor reais no offscreen: sombra e arraste pelas bordas já eram lacunas do L5.
-- «Abrir com» (`ExplorerAppChooser`) escolhe o tema ao abrir, não reage a uma troca com a janela aberta (modal curto; o L8 já o tratava assim).
-- Cópia/conflito/erro e o diálogo de consentimento de ícones não entram na varredura de pixels (precisam de uma operação real); seguem o tema pelo código já existente.
-- Qt nativo (Portal/GTK) e o diálogo de arquivo do GTK não são tocados.
-- Privacidade (arquivos recentes/frequentes + «Limpar») na aba Geral > Privacidade: sem chaves do w19-home, fica como está.
+- BEFORE at DPR 2 not captured (see §2). No real window manager/compositor in offscreen: shadow and dragging by the edges were already L5 gaps.
+- «Open with» (`ExplorerAppChooser`) picks the theme on open, it does not react to a change with the window open (short modal; L8 already treated it this way).
+- Copy/conflict/error and the icon consent dialog are not in the pixel sweep (they need a real operation); they follow the theme through the existing code.
+- Native Qt (Portal/GTK) and the GTK file dialog are not touched.
+- Privacy (recent/frequent files + «Limpar») in the General > Privacy tab: without w19-home keys, it stays as it is.
 
-**Atualização (w19-int).** A lacuna «Privacidade (arquivos recentes/frequentes + Limpar)» foi fechada na integração: as caixas e o Limpar estão ligados ao `ExplorerHomeStore` (ver `integration-w19.md`). «Mostrar recomendações da conta» segue desabilitada.
+**Update (w19-int).** The gap «Privacy (recent/frequent files + Clear)» was closed in the integration: the checkboxes and Clear are wired to `ExplorerHomeStore` (see `integration-w19.md`). «Mostrar recomendações da conta» remains disabled.
