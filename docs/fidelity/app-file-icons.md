@@ -49,7 +49,7 @@ instalados só para o teste e **desinstalados no fim** (a associação de arquiv
    (aplicativos empacotados) nem numa **imagem** (`.png` com o Notepad++ padrão: miniatura limpa). Áudio e documentos não têm miniatura: levam o ícone
    do aplicativo (item 3).
 6. **Coluna «Tipo»** também muda (`AVI Video File (VLC)`: o `FriendlyTypeName` do ProgID; Notepad++: `Arquivo INI`, texto genérico «Arquivo <EXT>»).
-   Fora do escopo deste pedido (anotado para o dono).
+   Medido por tipo e por estado na Parte 3 (onda 49), que implementa o equivalente.
 7. **Aplicativo removido, associação mantida** (estado «órfão»): volta a folha genérica (`SYSICONINDEX` 0) e o nome do tipo passa a ser o do ProgID antigo; o
    Explorador não mostra ícone «quebrado». Mesma regra que adotamos: sem aplicativo resolvível = ícone genérico atual.
 8. **Quando atualiza**: ao definir o padrão pela interface, uma janela do Explorador aberta depois já mostra os ícones novos; instalar/desinstalar sem mexer
@@ -109,7 +109,7 @@ Não há opção nas Preferências: o Windows não tem (o ícone é consequênci
 | Miniaturas | imagem: a miniatura, sem nada (medido: o Notepad++ como padrão do `.png` não muda a miniatura). **Vídeo**: o quadro continua e o ícone do aplicativo vira o **carimbo no canto inferior direito**: 16 px até 64 px de miniatura (Médios), 24 até 128 (Grandes), 48 acima (Extra grandes) — os quadros medidos |
 | Temas do app | Fluent, Windows/Hayden e redesenho: o ícone do aplicativo é o mesmo nos três e nos dois esquemas (o do Windows também é); o **genérico** de quem não tem aplicativo segue o tema e o esquema (teste `theAppIconDoesNotDependOnTheIconTheme`) |
 | Onde aparece | a mesma `ExplorerFolderProxy::data(DecorationRole)`: Detalhes/Lista/Blocos/Ícones, a Lixeira, o diálogo Abrir/Salvar (`FdProxy` herda) e o painel de detalhes (`fileIcon`) |
-| Coluna «Tipo» | **fora do escopo** (o Windows também muda o texto pelo `FriendlyTypeName`; fica para o dono decidir) |
+| Coluna «Tipo» | onda 49, Parte 3: o texto do tipo passa a ser «<tipo> (<aplicativo>)» |
 
 ## Custo (as regras de desempenho)
 
@@ -140,3 +140,78 @@ O `explorer-large-icons*` mede o conjunto de ícones do tema (tinta a 96/106 px)
 * O ícone do aplicativo vem do tema do **sistema** na hora em que o app inicia; trocar o tema do sistema com o app aberto não refaz os ícones até o próximo evento de associação/instalação (não há watcher do tema, de propósito).
 * `Icon=` sem arquivo no tema (só nome): usa `QIcon::fromTheme` (tema do app); se também não houver, o ícone genérico.
 * Sem miniatura de vídeo ainda carregada, o ícone do aplicativo aparece no lugar até o quadro chegar (como o Explorador).
+
+---
+
+# Parte 3: a coluna «Tipo» segue o aplicativo (onda 49)
+
+Pedido do usuário: «Coluna "Tipo" seguindo o aplicativo». Continuação da Parte 2: o mesmo aplicativo padrão que troca o ícone troca o texto do Tipo.
+
+## O que a VM mediu (já registrado em `.state/p8/w47/vm/icons/icons-*/table.json`, campo `type`, e nas capturas `shots/after-dark-x-*.png`; a VM não foi religada nesta onda)
+
+| Arquivo | de fábrica | VLC padrão (`.mp4 .mkv .mp3 .avi .flac`) | Notepad++ padrão (`.txt .log .ini .json .md .csv .py`) | órfão / restaurado |
+|---|---|---|---|---|
+| `.avi` | `Arquivo AVI` | **`AVI Video File (VLC)`** | — | `Arquivo AVI` |
+| `.mkv` `.mp3` `.mp4` `.flac` | `Arquivo MKV` … | **`MKV Video File (VLC)`**, `MP3 Audio File (VLC)`, `MP4 Video File (VLC)`, `FLAC Audio File (VLC)` | — | `Arquivo <EXT>` |
+| `.txt` | `Documento de Texto` | — | **`Arquivo TXT`** | `Documento de Texto` |
+| `.log` | `Documento de Texto` | — | **`Arquivo LOG`** | `Documento de Texto` |
+| `.ini` | `Parâmetros de configuração` | — | **`Arquivo INI`** | `Parâmetros de configuração` |
+| `.json .md .csv .py` (sem aplicativo) | `Arquivo JSON` … | — | `Arquivo JSON` … (igual) | igual |
+| `.wav .mov .webm .m4a .ts` (VLC não é o padrão) | `Arquivo <EXT>` | igual | — | igual |
+| `.zip` `.pdf` `.html` `.png` `.jpg` `.exe` `.dll` `.bat` `.js`, pasta | próprios | igual | igual | igual |
+
+Leitura (o mecanismo é o texto `FriendlyTypeName` do ProgID efetivo, o mesmo da Parte 1, item 2):
+
+1. **Aplicativo que registra uma descrição para o tipo (VLC)**: o texto é a descrição dele seguida do nome curto do aplicativo entre parênteses, «`<descrição> (<aplicativo>)`». O texto vem do instalador do VLC (em inglês; o Windows não traduz).
+2. **Aplicativo escolhido por «Escolha um aplicativo no seu PC» (Notepad++)**: o ProgID criado pelo Windows não tem descrição; o tipo cai no texto genérico «Arquivo <EXT>» e **perde** a descrição específica do app anterior (`Documento de Texto`, `Parâmetros de configuração`).
+3. **Só os tipos cujo padrão mudou** mudam; o resto da pasta fica igual. Voltar à associação anterior (órfão, restaurado) devolve o texto de antes.
+4. **Mesmo texto em todo lugar**: coluna Tipo (Detalhes), painel de detalhes (`Tipo   MP4 Video File (VLC)`), diálogo Abrir (`AVI Video File (VLC)` na coluna Tipo). A coluna corta com reticências quando estreita (`FLAC Audio File (...`).
+5. Ordenar por Tipo compara o texto exibido (o app já faz isso desde a depuração 6).
+
+## O que o app faz (Linux)
+
+Formato: **`<texto atual do tipo> (<Name= do .desktop do aplicativo padrão>)`**, ex. `Documento de Texto (Editor de Texto)`, `Arquivo MP4 (VLC media player)`.
+
+| Decisão | Por quê |
+|---|---|
+| Segue o caso do VLC (item 1), não o do Notepad++ (item 2) | todo aplicativo com `.desktop` está «registrado»; o caso «sem descrição» do Windows equivale, aqui, a **tipo sem aplicativo**, que já fica como hoje |
+| O texto do tipo continua o atual (`Arquivo AVI`, `Documento de Texto`, `Pasta compactada`, por extensão, traduzido nos 53 idiomas) e o aplicativo vem depois | o Windows usa a descrição que o aplicativo trouxe; o Linux não tem esse texto por tipo (`.desktop` não o traz), então o rótulo existente faz esse papel e nada se perde nem muda de grupo ao ordenar |
+| Nome do aplicativo = `Name=` do `.desktop` (`g_app_info_get_name`: traduzido pelo sistema pelo GLib) | é o nome que o usuário vê no resto do desktop (o VLC mostra «VLC», aqui «VLC media player») |
+| Mesma elegibilidade do ícone (`ExplorerAppIcons`): arquivos regulares com aplicativo padrão; **não** pastas, atalhos, `.desktop`, programas e scripts, nem tipos sem aplicativo | medido: nada disso muda no Windows |
+| Aplicativo sem ícone no tema: o nome aparece mesmo assim (ícone genérico) | o texto vem do `.desktop`, não do ícone |
+| **Nenhum texto novo**: o padrão `%1 (%2)` já existe e está traduzido (contexto `QObject`, o do «nome (n itens)»), `explorerTypeTextWithApp` o reutiliza | em RTL os parênteses se espelham pelo bidi; sem `.ts`/lote novo |
+
+Onde: `explorerTypeTextOfInfo` (coluna, `ExplorerFolderProxy::data`), cache de ordenação `typeTextOfInfo`/`lessThan` (chave: tipo MIME + sufixo), dica (`explorerInfoTipText`), painel de detalhes (`describe`), e por herança a pesquisa, a Lixeira («Tipo de item») e o diálogo Abrir/Salvar (`FdProxy`), que usam o mesmo `data()`.
+
+### Custo e atualização
+
+* **Nada por arquivo**: o nome vem do mesmo `Entry` por tipo MIME que o ícone (`appNameFor` → `QHash` por ponteiro; uma resolução por tipo, 27 para 30 extensões em 50 000 arquivos, a mesma batida da Parte 2). A ordenação monta o texto **uma vez por (tipo, sufixo)**: 30 textos em 50 000 linhas (`explorerTypeTextBuildsForTests`), nunca por comparação; duas linhas do mesmo (tipo, sufixo) compartilham a mesma `QString` e nem passam pelo `QCollator`.
+* **Sem F5**: quando a resolução de um tipo muda de nome (primeira resposta, `mimeapps.list` trocado, `.desktop` removido/instalado), `Notifier::namesChanged` faz cada proxy emitir `dataChanged` da coluna Tipo, esquecer o cache e, se estiver ordenado por Tipo, `invalidate()`: o texto e a ordem seguem. Uma reescrita que não muda nenhum nome (rajada de gravações do mesmo `mimeapps.list`) **não** emite nada. O painel de detalhes já se atualiza pelo `dataChanged` do modelo.
+* Ao abrir uma pasta ordenada por Tipo, a primeira ordenação usa o texto sem aplicativo (os tipos ainda não foram resolvidos) e uma segunda ordenação acontece quando o lote volta (~poucos ms, uma vez por tipo novo e por mudança de padrão).
+
+### Medição (50 000 arquivos, 30 extensões; `tst_apptype`, binário de depuração, o MESMO binário com a função ligada/desligada, CPU da thread, melhor de 3)
+
+| | desligado | ligado |
+|---|---|---|
+| ordenar por Tipo (ms) | 694-730 | 700-712 (razão 0,98-1,02) |
+| resoluções de aplicativo | 0 | 27 (≤ 30) |
+| textos montados na ordenação | 30 | 30 |
+
+Limite do teste: ligado ≤ 1,05 × desligado + 5 ms. O atalho «mesma `QString` = mesmo texto» faz o ligado e o desligado ficarem **abaixo** do código anterior em pastas com poucos tipos.
+
+### Testes
+
+`tests/appicons/tst_apptype.cpp` (ctest `appicons-type`, só com `EXPLORER_TEST_HOOKS`; XDG privado, aplicativos falsos, nada executado): texto de `a.txt`, `.mp4`, `.mp3`, `.png`, aplicativo sem ícone; tipo sem aplicativo / pasta / script iguais aos de hoje (mesmo com `inode/directory` e `x-shellscript` no `mimeapps.list`); dica e painel de detalhes; troca do `mimeapps.list` por fora muda o texto **e a ordem** (dois arquivos sem extensão, mesmo rótulo «Arquivo», tipos diferentes: o aplicativo decide), três vezes seguidas; `.desktop` removido/recriado; reescrita sem efeito; 50 000 arquivos (resoluções, textos montados, CPU). Mutações (cada uma derruba): texto antigo (RED: 7 testes), sem cache da ordenação (`builds`), texto em pasta (`theTypeColumn…`), sem re-ordenar (`changingTheChoice…`), sem descartar o cache ao mudar nomes, `namesChanged` sempre (`aRewrite…`), sem cache por tipo (4 testes).
+
+### O que não pôde ser conferido na VM (desligada nesta onda)
+
+* A ordem real da coluna Tipo com o texto do VLC (assume-se, como na depuração 6, que o Windows compara o texto exibido).
+* O Tipo do Windows na Lixeira e na dica (`infotip`) com o VLC como padrão (não houve captura: o app usa o mesmo texto da coluna).
+* Nomes de aplicativo longos: a coluna do Windows corta com reticências (visto em `FLAC Audio File (…`); o app já corta o texto da coluna do mesmo jeito.
+* Aplicativos «empacotados» (Bloco de Notas, Media Player, Fotos) **não** acrescentam o nome no Windows (de fábrica: `Documento de Texto`, `Arquivo AVI`); no Linux não há essa distinção (todo padrão é um `.desktop`), então todo aplicativo padrão aparece.
+* Caixa de confirmação de exclusão e «Propriedades» (`Tipo de arquivo: … (.ext)`, que no Windows mostra «Abre com» à parte) ficam como estavam.
+
+### Limites conhecidos
+
+* O nome vem do `Name=` na língua do **sistema** (GLib), não da língua escolhida no app.
+* Mudar só o `Name=` de um `.desktop` instalado passa pelo mesmo watcher (evento de `*.desktop`) e re-resolve o tipo (por construção; o teste cobre remover/recriar o arquivo, não editar o `Name=`).
