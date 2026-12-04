@@ -1,88 +1,88 @@
-# Diálogo comum de arquivo (Abrir / Salvar como / Selecionar pasta) — projeto técnico (w31-fd)
+# Common file dialog (Open / Save as / Select folder) — technical design (w31-fd)
 
-Autor: Grekto. Estado: **PROJETO, nada construído.** Base: `phase8/int` 769a5fca, ramo `phase8/w31-fd`. Reconhecimento feito só lendo o código, as fontes
-primárias citadas e o sistema (somente leitura). Nada foi instalado nem alterado fora deste arquivo.
-Convenção: **VERIFICADO** (li o código/doc/arquivo e cito onde) · **INFERIDO** (dedução minha) · **INCERTO** (não verifiquei; dito como vem de memória ou fica como pergunta).
-A medição do diálogo real na VM é de OUTRO agente (`.state/p8/w31-ref/`, ainda vazia quando escrevi): este documento **não** repete medidas; as já existentes
-(M-E, onda 8) estão em `.state/p8/w8-ref/M-E/RESUMO.md` e resumidas no §2.
+Author: Grekto. Status: **DESIGN, nothing built.** Base: `phase8/int` 769a5fca, branch `phase8/w31-fd`. Reconnaissance done only by reading the code, the cited
+primary sources and the system (read-only). Nothing was installed or changed outside this file.
+Convention: **VERIFIED** (I read the code/doc/file and cite where) · **INFERRED** (my deduction) · **UNCERTAIN** (I did not verify; stated as coming from memory or left as a question).
+The measurement of the real dialog in the VM belongs to ANOTHER agent (`.state/p8/w31-ref/`, still empty when I wrote this): this document does **not** repeat measurements; the existing ones
+(M-E, wave 8) are in `.state/p8/w8-ref/M-E/RESUMO.md` and summarized in §2.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 1. Inventário das chamadas a `QFileDialog` (VERIFICADO por grep em `pcmanfm tests tools scripts`)
+## 1. Inventory of `QFileDialog` calls (VERIFIED by grep in `pcmanfm tests tools scripts`)
 
-| # | onde | forma | modo | filtros / opções | no build? |
+| # | where | form | mode | filters / options | in the build? |
 |---|---|---|---|---|---|
-| 1 | `pcmanfm/explorermenueditor.cpp:1321` (`onExport`) | `getSaveFileName(this, "Exportar menu de contexto", $HOME/menu-de-contexto.json, "Menu de contexto (*.json);;Todos os arquivos (*)")` | AnyFile / AcceptSave | 2 filtros separados por `;;`; sem `selectedFilter`, **sem `defaultSuffix`** (o nome sem `.json` volta como veio), opções padrão (nativo permitido) | sim |
-| 2 | `explorermenueditor.cpp:1327` (`onImport`) | `getOpenFileName(this, "Importar menu de contexto", $HOME, mesmo filtro)` | ExistingFile | idem | sim |
-| 3 | `pcmanfm/desktopentrydialog.cpp:68` (ícone do lançador) | `getOpenFileName(this, "Select an icon", iconDir, "Images (*.png *.xpm *.svg *.svgz )")` | ExistingFile | 1 filtro (note o espaço antes do `)`: o parser tem de tolerá-lo) | sim |
-| 4 | `desktopentrydialog.cpp:91` (comando, tipo Aplicativo) | `getOpenFileName(this, "Select an executable file", homeDir)` | ExistingFile | sem filtro (o diálogo põe «Todos os arquivos») | sim |
-| 5 | `desktopentrydialog.cpp:99` (comando, tipo Link) | `getOpenFileUrl(this, "Select a file", QUrl(homeDir.toString()))` | ExistingFile, **URL** | sem `supportedSchemes` (só `file`) | sim |
-| 6 | `pcmanfm/explorerchooser.cpp:488` («Escolha um aplicativo no seu PC», dentro do seletor «Abrir com») | instância `QFileDialog picker(&dlg, "Escolher um aplicativo", "/usr/bin")`, `ExistingFile`, `DontUseNativeDialog` | ExistingFile | **filha** do `ExplorerAppChooser`, que fecha sozinho ao perder o foco: ele anda pela cadeia `parentWidget()` de `QApplication::activeWindow()` (`explorerframeddialog.cpp:118-122`) — o novo diálogo **tem de ser filho widget** dele, senão o seletor some | sim |
-| 7 | `pcmanfm/desktoppreferencesdialog.cpp:276,320,346` | `Fm::FileDialog` (imagem, `ThumbnailMode`, tamanho/splitter guardados em `Settings`) e 2× `QFileDialog` `Directory`+`ShowDirsOnly` | ExistingFile / Directory | filtro montado de `QImageReader::supportedImageFormats()` | **não**: `desktoppreferencesdialog.cpp` não está em `pcmanfm/CMakeLists.txt` (modo desktop morto). Migrar só para não deixar código morto divergente; sem teste possível |
-| 8 | `pcmanfm/launcher.cpp:28` | só `#include <QFileDialog>` (sem uso) | — | — | sim: apagar o include |
-| 9 | testes: `tests/dialogtheme/tst_dialogtheme.cpp:132` (linha `filedialog`), `tests/dialogskin/tst_dialogskin.cpp` (228-235, 572, 640-655) | `QFileDialog` com `DontUseNativeDialog` | — | cobrem a **skin** do `QFileDialog` (706×473, folha escura, coluna de data, decisão «é nativo?») | — |
+| 1 | `pcmanfm/explorermenueditor.cpp:1321` (`onExport`) | `getSaveFileName(this, "Exportar menu de contexto", $HOME/menu-de-contexto.json, "Menu de contexto (*.json);;Todos os arquivos (*)")` ("Export context menu"; "Context menu (*.json);;All files (*)") | AnyFile / AcceptSave | 2 filters separated by `;;`; no `selectedFilter`, **no `defaultSuffix`** (a name without `.json` comes back as it came), default options (native allowed) | yes |
+| 2 | `explorermenueditor.cpp:1327` (`onImport`) | `getOpenFileName(this, "Importar menu de contexto", $HOME, same filter)` | ExistingFile | same | yes |
+| 3 | `pcmanfm/desktopentrydialog.cpp:68` (launcher icon) | `getOpenFileName(this, "Select an icon", iconDir, "Images (*.png *.xpm *.svg *.svgz )")` | ExistingFile | 1 filter (note the space before the `)`: the parser has to tolerate it) | yes |
+| 4 | `desktopentrydialog.cpp:91` (command, Application type) | `getOpenFileName(this, "Select an executable file", homeDir)` | ExistingFile | no filter (the dialog adds "Todos os arquivos" (All files)) | yes |
+| 5 | `desktopentrydialog.cpp:99` (command, Link type) | `getOpenFileUrl(this, "Select a file", QUrl(homeDir.toString()))` | ExistingFile, **URL** | no `supportedSchemes` (only `file`) | yes |
+| 6 | `pcmanfm/explorerchooser.cpp:488` ("Escolha um aplicativo no seu PC" (Choose an app on your PC), inside the "Abrir com" (Open with) chooser) | instance `QFileDialog picker(&dlg, "Escolher um aplicativo", "/usr/bin")`, `ExistingFile`, `DontUseNativeDialog` | ExistingFile | **child** of the `ExplorerAppChooser`, which closes by itself when it loses focus: it walks the `parentWidget()` chain of `QApplication::activeWindow()` (`explorerframeddialog.cpp:118-122`) — the new dialog **must be a widget child** of it, otherwise the chooser disappears | yes |
+| 7 | `pcmanfm/desktoppreferencesdialog.cpp:276,320,346` | `Fm::FileDialog` (image, `ThumbnailMode`, size/splitter kept in `Settings`) and 2× `QFileDialog` `Directory`+`ShowDirsOnly` | ExistingFile / Directory | filter built from `QImageReader::supportedImageFormats()` | **no**: `desktoppreferencesdialog.cpp` is not in `pcmanfm/CMakeLists.txt` (dead desktop mode). Migrate only to avoid leaving divergent dead code; no test possible |
+| 8 | `pcmanfm/launcher.cpp:28` | only `#include <QFileDialog>` (unused) | — | — | yes: delete the include |
+| 9 | tests: `tests/dialogtheme/tst_dialogtheme.cpp:132` (`filedialog` row), `tests/dialogskin/tst_dialogskin.cpp` (228-235, 572, 640-655) | `QFileDialog` with `DontUseNativeDialog` | — | cover the **skin** of `QFileDialog` (706×473, dark sheet, date column, "is it native?" decision) | — |
 
-Conclusões: (i) todos os chamadores reais são **locais ao app** (Preferências/menus/lançador/seletor); nenhum usa `defaultSuffix`, `confirmOverwrite`, `labelText`, `setNameFilters` com
-`HideNameFilterDetails`, múltiplos arquivos (`getOpenFileNames`) nem `getExistingDirectory` **em código compilado** — a API completa do §4 é para o futuro (b)/(c) e para o modo CLI,
-não para os chamadores de hoje. (ii) Hoje a skin (`pcmanfm/explorerdialogskin.cpp`) **veste** o `QFileDialog` do Qt só quando o app usa o de widgets
-(`platformMayShowNatively`, linhas ~291-309, espelha `canBeNativeDialog()`); com um tema de plataforma que tenha diálogo nativo (GTK3/Portal) o usuário vê o **nativo**, que não é tocado.
-O `QFileDialog` é vestido em `Skin::applyLook` (~319-336: botões 60+26=86 px, folha escura `#191919/#333333/#383838`), `Skin::eventFilter` caso `Show` (~534: `resize(706×473 + margens)`) e
-`scheduleFileColumns` (colunas da data). Ver `docs/fidelity/dialog-skin.md` §2-§4 (a barra de endereço, a barra de comandos e o painel de navegação do Windows estão marcados «NÃO reproduzido»).
+Conclusions: (i) all the real callers are **local to the app** (Preferences/menus/launcher/chooser); none uses `defaultSuffix`, `confirmOverwrite`, `labelText`, `setNameFilters` with
+`HideNameFilterDetails`, multiple files (`getOpenFileNames`) or `getExistingDirectory` **in compiled code** — the full API of §4 is for the future (b)/(c) and for the CLI mode,
+not for today's callers. (ii) Today the skin (`pcmanfm/explorerdialogskin.cpp`) **dresses** Qt's `QFileDialog` only when the app uses the widget one
+(`platformMayShowNatively`, lines ~291-309, mirrors `canBeNativeDialog()`); with a platform theme that has a native dialog (GTK3/Portal) the user sees the **native** one, which is not touched.
+`QFileDialog` is dressed in `Skin::applyLook` (~319-336: buttons 60+26=86 px, dark sheet `#191919/#333333/#383838`), `Skin::eventFilter` case `Show` (~534: `resize(706×473 + margins)`) and
+`scheduleFileColumns` (date columns). See `docs/fidelity/dialog-skin.md` §2-§4 (the Windows address bar, command bar and navigation pane are marked "NOT reproduced").
 
-**Achado importante:** o libfm-qt fixado em `.deps/src/libfm-qt/src` já traz `Fm::FileDialog` (`filedialog.cpp`, 1469 linhas, QDialog próprio sobre `FolderView`/`ProxyFolderModel`) e
-`Fm::FileDialogHelper : QPlatformFileDialogHelper` com a função C `createFileDialogHelper()` (`filedialoghelper.cpp:451`), e os cabeçalhos entram no overlay
-(`.state/libfm-overlay-prefix/include/libfm-qt6/{filedialog,filedialoghelper}.h`). Útil como **referência de lógica** (`parseNames` com aspas, `suffix()`, `accept()`), não como base: aparência
-própria do upstream (`filedialog.ui`), aviso de sobrescrever com `QMessageBox::warning` em inglês (`tr("%1 already exists.\nDo you want to replace it?")`) e verificação por `QFileInfo::exists` seguida de aceitar
-(janela de corrida, §6), `QMessageBox::critical(tr("Error"), tr("Please select a file"))`. O app só o usa no código morto da linha 7.
+**Important finding:** the libfm-qt pinned in `.deps/src/libfm-qt/src` already ships `Fm::FileDialog` (`filedialog.cpp`, 1469 lines, its own QDialog over `FolderView`/`ProxyFolderModel`) and
+`Fm::FileDialogHelper : QPlatformFileDialogHelper` with the C function `createFileDialogHelper()` (`filedialoghelper.cpp:451`), and the headers go into the overlay
+(`.state/libfm-overlay-prefix/include/libfm-qt6/{filedialog,filedialoghelper}.h`). Useful as a **logic reference** (`parseNames` with quotes, `suffix()`, `accept()`), not as a base: upstream's own appearance
+(`filedialog.ui`), an overwrite warning with `QMessageBox::warning` in English (`tr("%1 already exists.\nDo you want to replace it?")`) and a check by `QFileInfo::exists` followed by accepting
+(race window, §6), `QMessageBox::critical(tr("Error"), tr("Please select a file"))`. The app only uses it in the dead code of row 7.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 2. O que já existe e o que falta
+## 2. What already exists and what is missing
 
-### 2.1 Reaproveitável (nomes reais, VERIFICADO salvo nota)
+### 2.1 Reusable (real names, VERIFIED unless noted)
 
-| peça | arquivo / classe | uso no diálogo | cuidado |
+| piece | file / class | use in the dialog | caution |
 |---|---|---|---|
-| Moldura Win11 (raio 8, faixa de 30 px, X, sombra) | `ExplorerDialogChrome` (`explorerdialogchrome.h`), vestida por `ExplorerDialogSkin` a qualquer `QDialog` com layout; `ExplorerFramedDialog` (tamanho fixo, `followApp`) | **recomendo `QDialog` comum + skin**: a skin já dá redimensionamento pelas bordas, tema vivo claro/escuro, faixa de botões e a 706×473; o `ExplorerFramedDialog` é de tamanho fixo (`setClientSize`) | a skin decide por `qobject_cast<QFileDialog*>` em 4 lugares (`applyLook`, `dress`, `Show`, `scheduleFileColumns`): trocar por uma propriedade (`explorerFileDialog=true`) é o único hunk da skin |
-| Tema vivo claro/escuro | `ExplorerDialogTheme::paletteIsDark()`, `ExplorerDialogSkin::styleSheetFor/paletteFor(dark)`, `applyExplorerNavStyle`, `explorerApplyContentTheme(view, dark)` | já seguem `ApplicationPaletteChange` | lição w19: «folha antes, paleta depois», um turno depois |
-| Barra de endereço / breadcrumb | `Fm::PathBar` + camada `BreadcrumbBehavior`/`CrumbFlyout` (`explorerbreadcrumb.h`), `ExplorerAddressIcon` | trilha clicável + flyouts de subpastas | hoje montada pelo `MainWindow::createPathBar` (mainwindow.cpp ~106-121); **INCERTO** se `BreadcrumbBehavior` se prende a uma `PathBar` fora da `MainWindow` sem hunk (ler a construção; é a 1ª tarefa do lote UI-b) |
-| E/S segura do breadcrumb | `CrumbIO::{Listing, scan, MountTable, isRemoteMountCached, kDefaultScanLimit=100000}` | **base do autocompletar de nomes** e da proteção contra montagens remotas (`remote`, `timedOut`, `truncated`) — nada de listar em thread da GUI | já tem testes no app principal (INFERIDO: `tests/bars`, `tests/nav`) |
-| Edição de caminho | `Fm::PathEdit` (libfm) | **só completa SUBPASTAS** (`pathedit.cpp:35-60`: filtra `G_FILE_TYPE_DIRECTORY`, anexa `/`) e usa `BlockingQueuedConnection` | serve para o campo de endereço editável; **não serve** para «Nome do arquivo» (precisa de arquivos + filtro) |
-| Painel de navegação | `setupExplorerNav(Fm::SidePane*, QSplitter*)`, `explorerNavTree`, `kExplorerNavPaneWidth=158`, PlacesModel | árvore Acesso rápido/Este Computador/Rede | `explorerstyle_nav.cpp` tem 2 casts `Application*>(qApp)` (ok dentro do app; **proibido** para (b)); sem menu de contexto de montar/ejetar no diálogo (decisão: manter só navegação) |
-| Vista de arquivos | `Fm::FolderView` + `ExplorerFolderProxy` (`explorercontent.h`) + `ExplorerContentStyle` + `explorerApplyDetailsOrder` (Nome, Data de modificação, Tipo, Tamanho) + `explorerApplyContentTheme` | detalhes/lista/ícones com as linhas de 28 px já medidas | **não** reaproveitar `PCManFM::View`/`TabPage` (menus de contexto, DnD, lançador, 8+24 casts de `Application`, abre arquivos no 2º clique): criar `ExplorerFdView : Fm::FolderView` mínimo, sem DnD de saída, sem miniaturas por padrão |
-| Barra de comandos | botões/ações da `MainWindow` e `explorerchrome.*` (**INCERTO** o que de lá é reutilizável: não li) | referência de métricas; o diálogo tem só «Organizar ▾», «Nova pasta», modo de exibição, painéis | construir pequena à mão (QToolButton + `QMenu` já estilizado pelo app) |
-| Ícones | `ExplorerIcons::icon(name)`, `ExplorerFileIcon` | ícones de arquivo/pasta/setas dos três temas (Fluent/redesenhado/Windows) | usar só nomes já existentes (`tests/icons` varre os papéis) |
-| Datas/tamanhos/tipo | `ExplorerDateTime`, `ExplorerDetails::formatSize`, tipos em `explorercontent.cpp` (`ctr("File folder")`) | colunas | — |
-| Ajuste de texto | `explorertextfit.h` (`TextFitProvider`, `kTextFitElidableRole`), `ExplorerElidedLabel` | rótulos/linhas elididas **com tooltip idêntico ao texto** (regra do audit, font 150 %) | cobertura obrigatória em `tests/textfit` |
-| Texto hostil | `PCManFM::explorerSafeText` / `ExplorerSafeText::safeName` | **todo** nome exibido fora da lista (rótulos, avisos, título de sobrescrever, campo Nome ao preencher da seleção) | exibir como `Qt::PlainText`; ver §6 |
-| Caixas | `ExplorerMessageBox` (não é `QMessageBox`) | «Confirmar Salvar como», «arquivo não existe», erros de nome | já tem escudo de 400 ms, foco seguro, texto plano |
-| Seletor de arquivo filho | `ExplorerAppChooser` fecha-ao-perder-foco | o diálogo precisa ser descendente widget (item 6 do §1) | teste de regressão |
-| i18n | `QCoreApplication::translate("Ctx","literal")` (lupdate só enxerga literais; w34e), 57 `.ts` em `pcmanfm/translations/` (os «54 idiomas» do pedido: **conferir** a contagem exata antes do lote), `tools/i18n/{ts_merge_new,fill_en,en_catalog}.py` | strings novas | receita da skill itens 31/35 |
-| Persistência atômica | `ExplorerFolderViews` (arquivo no perfil, escrita atômica) | molde para lembrar tamanho/modo/colunas do diálogo | **sem** histórico de arquivos recentes |
+| Win11 frame (radius 8, 30 px strip, X, shadow) | `ExplorerDialogChrome` (`explorerdialogchrome.h`), dressed by `ExplorerDialogSkin` onto any `QDialog` with a layout; `ExplorerFramedDialog` (fixed size, `followApp`) | **I recommend a plain `QDialog` + skin**: the skin already gives resizing by the edges, live light/dark theme, button strip and the 706×473; `ExplorerFramedDialog` is fixed-size (`setClientSize`) | the skin decides by `qobject_cast<QFileDialog*>` in 4 places (`applyLook`, `dress`, `Show`, `scheduleFileColumns`): replacing it with a property (`explorerFileDialog=true`) is the skin's only hunk |
+| Live light/dark theme | `ExplorerDialogTheme::paletteIsDark()`, `ExplorerDialogSkin::styleSheetFor/paletteFor(dark)`, `applyExplorerNavStyle`, `explorerApplyContentTheme(view, dark)` | already follow `ApplicationPaletteChange` | lesson from w19: "sheet first, palette afterwards", one turn later |
+| Address bar / breadcrumb | `Fm::PathBar` + `BreadcrumbBehavior`/`CrumbFlyout` layer (`explorerbreadcrumb.h`), `ExplorerAddressIcon` | clickable trail + subfolder flyouts | today assembled by `MainWindow::createPathBar` (mainwindow.cpp ~106-121); **UNCERTAIN** whether `BreadcrumbBehavior` attaches to a `PathBar` outside the `MainWindow` without a hunk (read the construction; it is the 1st task of batch UI-b) |
+| Safe breadcrumb I/O | `CrumbIO::{Listing, scan, MountTable, isRemoteMountCached, kDefaultScanLimit=100000}` | **basis of name autocompletion** and of protection against remote mounts (`remote`, `timedOut`, `truncated`) — never list in the GUI thread | already has tests in the main app (INFERRED: `tests/bars`, `tests/nav`) |
+| Path editing | `Fm::PathEdit` (libfm) | **only completes SUBFOLDERS** (`pathedit.cpp:35-60`: filters `G_FILE_TYPE_DIRECTORY`, appends `/`) and uses `BlockingQueuedConnection` | fine for the editable address field; **not usable** for "Nome do arquivo" (File name) (needs files + filter) |
+| Navigation pane | `setupExplorerNav(Fm::SidePane*, QSplitter*)`, `explorerNavTree`, `kExplorerNavPaneWidth=158`, PlacesModel | Quick access/This PC/Network tree | `explorerstyle_nav.cpp` has 2 `Application*>(qApp)` casts (ok inside the app; **forbidden** for (b)); no mount/eject context menu in the dialog (decision: keep navigation only) |
+| File view | `Fm::FolderView` + `ExplorerFolderProxy` (`explorercontent.h`) + `ExplorerContentStyle` + `explorerApplyDetailsOrder` (Name, Date modified, Type, Size) + `explorerApplyContentTheme` | details/list/icons with the already-measured 28 px rows | do **not** reuse `PCManFM::View`/`TabPage` (context menus, DnD, launcher, 8+24 `Application` casts, opens files on the 2nd click): create a minimal `ExplorerFdView : Fm::FolderView`, without outgoing DnD, without thumbnails by default |
+| Command bar | `MainWindow` buttons/actions and `explorerchrome.*` (**UNCERTAIN** what of it is reusable: I did not read it) | metrics reference; the dialog has only "Organizar ▾" (Organize), "Nova pasta" (New folder), view mode, panes | build a small one by hand (QToolButton + a `QMenu` already styled by the app) |
+| Icons | `ExplorerIcons::icon(name)`, `ExplorerFileIcon` | file/folder/arrow icons of the three themes (Fluent/redrawn/Windows) | use only names that already exist (`tests/icons` sweeps the roles) |
+| Dates/sizes/type | `ExplorerDateTime`, `ExplorerDetails::formatSize`, types in `explorercontent.cpp` (`ctr("File folder")`) | columns | — |
+| Text fitting | `explorertextfit.h` (`TextFitProvider`, `kTextFitElidableRole`), `ExplorerElidedLabel` | labels/rows elided **with a tooltip identical to the text** (audit rule, font 150 %) | mandatory coverage in `tests/textfit` |
+| Hostile text | `PCManFM::explorerSafeText` / `ExplorerSafeText::safeName` | **every** name displayed outside the list (labels, warnings, overwrite title, Name field when filling from the selection) | display as `Qt::PlainText`; see §6 |
+| Boxes | `ExplorerMessageBox` (it is not `QMessageBox`) | "Confirmar Salvar como" (Confirm Save As), "file does not exist", name errors | already has a 400 ms shield, safe focus, plain text |
+| Child file chooser | `ExplorerAppChooser` closes-on-focus-loss | the dialog must be a widget descendant (row 6 of §1) | regression test |
+| i18n | `QCoreApplication::translate("Ctx","literal")` (lupdate only sees literals; w34e), 57 `.ts` in `pcmanfm/translations/` (the request's "54 languages": **check** the exact count before the batch), `tools/i18n/{ts_merge_new,fill_en,en_catalog}.py` | new strings | skill recipe items 31/35 |
+| Atomic persistence | `ExplorerFolderViews` (file in the profile, atomic write) | template for remembering the dialog's size/mode/columns | **no** recent files history |
 
-### 2.2 O que falta construir (nada disto existe)
+### 2.2 What is missing (none of this exists)
 
-1. **Rodapé** «Nome do arquivo:» (combo editável) + «Tipo:» (combo de filtros) + botões Abrir/Salvar/Selecionar pasta e Cancelar (86×24, medido), Alt+mnemônicos.
-2. **Resolução do que o usuário digitou** (caminho absoluto/relativo/`~`/variáveis?, pasta → navega, curinga → filtro, vários nomes entre aspas, nome inexistente → aviso, URL/GIO).
-3. **Filtros**: parser de `"Texto (*.txt *.md);;Todos (*)"`, `HideNameFilterDetails`, `selectedNameFilter`, aplicação ao proxy do libfm (`Fm::ProxyFolderModelFilter`).
-4. **Extensão padrão** (`defaultSuffix`) e troca ao mudar o filtro (decisão pendente da VM).
-5. **Confirmação de sobrescrever** (título/botões/foco/Esc medidos: «Confirmar Salvar como», padrão **Não**, Esc não fecha — M-E §2) sem TOCTOU (§6).
-6. **Organizar ▾** (Recortar/Copiar/Colar? Desfazer? Selecionar tudo, Layout, Excluir, Renomear, Propriedades — **perguntar à VM** o que existe no diálogo real), **Nova pasta** (cria + renomeia inline; ver `explorerrenameprompts.*` para o fluxo de renomear; **INCERTO** se serve fora da janela principal), modos de exibição, painel de visualização (opcional, fora da fase 1).
-7. **Busca** do campo no canto superior direito («Pesquisar em X»): fase 1 = **filtra a pasta atual por substring** (como o filtro de `TabPage`), nada de busca recursiva (custo/privacidade: §6).
-8. **Autocompletar** do campo Nome (arquivos + pastas da pasta atual, filtrados) com popup no estilo do app; **assíncrono** (usar `CrumbIO::scan`).
-9. **Memória** de tamanho/posição/modo/larguras (por perfil) e de **última pasta por chamador** (opcional, desligável).
-10. **Modo CLI** `explorerqt --file-dialog ...` (§4.1) e a API pública (§3).
-11. Teste de tudo (§5).
+1. **Footer** "Nome do arquivo:" (File name:) (editable combo) + "Tipo:" (Type:) (filter combo) + Open/Save/Select folder and Cancel buttons (86×24, measured), Alt+mnemonics.
+2. **Resolution of what the user typed** (absolute/relative path/`~`/variables?, folder → navigate, wildcard → filter, several quoted names, nonexistent name → warning, URL/GIO).
+3. **Filters**: parser of `"Texto (*.txt *.md);;Todos (*)"`, `HideNameFilterDetails`, `selectedNameFilter`, application to libfm's proxy (`Fm::ProxyFolderModelFilter`).
+4. **Default extension** (`defaultSuffix`) and swapping it when the filter changes (decision pending from the VM).
+5. **Overwrite confirmation** (title/buttons/focus/Esc measured: "Confirmar Salvar como", default **No**, Esc does not close — M-E §2) without TOCTOU (§6).
+6. **Organizar ▾** (Cut/Copy/Paste? Undo? Select all, Layout, Delete, Rename, Properties — **ask the VM** what exists in the real dialog), **Nova pasta** (creates + renames inline; see `explorerrenameprompts.*` for the rename flow; **UNCERTAIN** whether it works outside the main window), view modes, preview pane (optional, outside phase 1).
+7. **Search** from the field in the top-right corner ("Pesquisar em X" (Search X)): phase 1 = **filters the current folder by substring** (like `TabPage`'s filter), no recursive search (cost/privacy: §6).
+8. **Autocompletion** of the Name field (files + folders of the current folder, filtered) with a popup in the app's style; **asynchronous** (use `CrumbIO::scan`).
+9. **Memory** of size/position/mode/widths (per profile) and of the **last folder per caller** (optional, can be turned off).
+10. **CLI mode** `explorerqt --file-dialog ...` (§4.1) and the public API (§3).
+11. Test of everything (§5).
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 3. API proposta: `ExplorerFileDialog`
+## 3. Proposed API: `ExplorerFileDialog`
 
-Namespace global (como as outras `Explorer*`), `pcmanfm/explorerfiledialog.{h,cpp}`. Princípio: **trocar `QFileDialog::` por `ExplorerFileDialog::` nos chamadores sem tocar nos argumentos.**
-Reutiliza `QFileDialog::Options/Option/FileMode/AcceptMode/DialogLabel` (só tipos; incluir `<QFileDialog>` não cria nenhum widget do Qt).
+Global namespace (like the other `Explorer*`), `pcmanfm/explorerfiledialog.{h,cpp}`. Principle: **replace `QFileDialog::` with `ExplorerFileDialog::` in the callers without touching the arguments.**
+Reuses `QFileDialog::Options/Option/FileMode/AcceptMode/DialogLabel` (types only; including `<QFileDialog>` creates no Qt widget).
 
 ```cpp
-class ExplorerFileDialog : public QDialog {           // QDialog comum, vestido por ExplorerDialogSkin (propriedade explorerFileDialog)
+class ExplorerFileDialog : public QDialog {           // plain QDialog, dressed by ExplorerDialogSkin (property explorerFileDialog)
     Q_OBJECT
 public:
     using FileMode = QFileDialog::FileMode;          // AnyFile, ExistingFile, ExistingFiles, Directory
@@ -91,267 +91,267 @@ public:
     using DialogLabel = QFileDialog::DialogLabel;    // LookIn, FileName, FileType, Accept, Reject
 
     explicit ExplorerFileDialog(QWidget* parent = nullptr, const QString& caption = {}, const QString& directory = {}, const QString& filter = {});
-    // estado (mesmos nomes do QFileDialog)
+    // state (same names as QFileDialog)
     void setFileMode(FileMode); void setAcceptMode(AcceptMode); void setOption(Option, bool = true); void setOptions(Options);
     void setDirectory(const QString&); void setDirectory(const QUrl&); QString directoryPath() const; QUrl directoryUrl() const;
     void selectFile(const QString& nameOrPath); void selectUrl(const QUrl&);
-    void setNameFilters(const QStringList&); void setNameFilter(const QString&);     // aceita ";;" em setNameFilter
+    void setNameFilters(const QStringList&); void setNameFilter(const QString&);     // accepts ";;" in setNameFilter
     void selectNameFilter(const QString&); QString selectedNameFilter() const;
-    void setDefaultSuffix(const QString&);            // sem ponto ("txt"); só no Salvar; não duplica extensão já presente
-    void setLabelText(DialogLabel, const QString&);   // texto do chamador é exibido como PlainText
-    void setSupportedSchemes(const QStringList&);     // "file" por padrão; "sftp","smb"... via GIO (§3.2)
+    void setDefaultSuffix(const QString&);            // without the dot ("txt"); Save only; does not duplicate an extension already present
+    void setLabelText(DialogLabel, const QString&);   // the caller's text is displayed as PlainText
+    void setSupportedSchemes(const QStringList&);     // "file" by default; "sftp","smb"... via GIO (§3.2)
     void setConfirmOverwrite(bool);                   // = !DontConfirmOverwrite
-    // resultado
-    QStringList selectedFiles() const; QList<QUrl> selectedUrls() const;   // só lido depois de accepted
-    // estáticos: assinaturas idênticas às do QFileDialog
+    // result
+    QStringList selectedFiles() const; QList<QUrl> selectedUrls() const;   // only read after accepted
+    // static: signatures identical to QFileDialog's
     static QString getOpenFileName(QWidget* parent = nullptr, const QString& caption = {}, const QString& dir = {}, const QString& filter = {}, QString* selectedFilter = nullptr, Options = {});
-    static QStringList getOpenFileNames(/* idem */);
-    static QString getSaveFileName(/* idem */);
+    static QStringList getOpenFileNames(/* same */);
+    static QString getSaveFileName(/* same */);
     static QString getExistingDirectory(QWidget* parent = nullptr, const QString& caption = {}, const QString& dir = {}, Options = ShowDirsOnly);
     static QUrl getOpenFileUrl(...); static QList<QUrl> getOpenFileUrls(...); static QUrl getSaveFileUrl(...); static QUrl getExistingDirectoryUrl(...);
 Q_SIGNALS: void fileSelected(const QString&); void filesSelected(const QStringList&); void currentChanged(const QString&); void directoryEntered(const QString&); void filterSelected(const QString&);
-    // gancho de teste e do CLI: sem ele os estáticos chamam exec()
+    // test and CLI hook: without it the static functions call exec()
     static void setScriptForTesting(std::function<void(ExplorerFileDialog&)> script);
 };
 ```
 
-Semântica (referência: docs do Qt 6 `QFileDialog`, lidos em doc.qt.io/qt-6/qfiledialog.html; VERIFICADO o que cito):
-- `Options`: `ShowDirsOnly`, `DontResolveSymlinks` (**padrão do Qt no Unix: resolver** — «if /usr/tmp is a symlink to /var/tmp, the dialog changes to /var/tmp after entering /usr/tmp»; decisão: manter o padrão do Qt para a **pasta corrente** e **nunca** resolver o último componente do arquivo escolhido; resolução em thread de fundo com prazo), `DontConfirmOverwrite`, `DontUseNativeDialog` (aceito e **ignorado**: este diálogo nunca é nativo; documentar que o `AA_DontUseNativeDialogs` também é irrelevante), `ReadOnly` (sem «Nova pasta», sem renomear/excluir), `HideNameFilterDetails` (mostrar «Texto» em vez de «Texto (*.txt *.md)»), `DontUseCustomDirectoryIcons` (sempre ícone padrão de pasta).
-- `FileMode`: `ExistingFile` (1 arquivo existente), `ExistingFiles` (≥1), `AnyFile` (Salvar, ou Abrir de nome ainda inexistente), `Directory` (+`ShowDirsOnly` mostra só pastas; `getExistingDirectory` usa `ShowDirsOnly` por padrão).
-- Filtros: `"Texto (*.txt *.md)"`: rótulo + padrões entre o **último** par de parênteses; padrões separados por espaço (e por `;`? INCERTO: o Qt aceita só espaço; a VM/Windows usa `;` — aceitar os dois), comparação **sem diferenciar maiúsculas** (como o Qt em arquivos), tolera espaço antes de `)` (item 3 do §1), `*` sozinho = tudo, filtro vazio = «Todos os arquivos (*)». `selectedFilter` (ponteiro) recebe o rótulo **completo original** do filtro escolhido.
-- Retorno em cancelamento: `QString()` / lista vazia / `QUrl()` (igual ao Qt).
-- **URLs não locais via GIO**: `getOpenFileUrl(..., supportedSchemes)` — só aceita esquemas listados; navegação em `sftp://`, `smb://` etc. pela infraestrutura do libfm (`Fm::FilePath`/`Fm::Folder`, já usada pela janela principal); `selectedFiles()` com esquema não local devolve o **caminho FUSE do gvfs** quando existe (`/run/user/<uid>/gvfs/...`, INFERIDO) e vazio caso contrário; o chamador de `QString` nunca recebe URI crua. **Decisão a confirmar pelo usuário**: fase 1 suporta só `file`; remotos entram na fase 2 (a listagem remota na thread da GUI é o risco do §6).
-- **Modal/dono**: `exec()` modal de aplicação ao `parent`; sem `parent` usa `activeWindow()`; transiente ao dono (X11: `WM_TRANSIENT_FOR`); nenhum arquivo é tocado até `accept()`.
+Semantics (reference: the Qt 6 `QFileDialog` docs, read at doc.qt.io/qt-6/qfiledialog.html; VERIFIED what I cite):
+- `Options`: `ShowDirsOnly`, `DontResolveSymlinks` (**Qt's default on Unix: resolve** — "if /usr/tmp is a symlink to /var/tmp, the dialog changes to /var/tmp after entering /usr/tmp"; decision: keep Qt's default for the **current folder** and **never** resolve the last component of the chosen file; resolution in a background thread with a deadline), `DontConfirmOverwrite`, `DontUseNativeDialog` (accepted and **ignored**: this dialog is never native; document that `AA_DontUseNativeDialogs` is also irrelevant), `ReadOnly` (no "Nova pasta", no rename/delete), `HideNameFilterDetails` (show "Texto" (Text) instead of "Texto (*.txt *.md)"), `DontUseCustomDirectoryIcons` (always the default folder icon).
+- `FileMode`: `ExistingFile` (1 existing file), `ExistingFiles` (≥1), `AnyFile` (Save, or Open of a name that does not exist yet), `Directory` (+`ShowDirsOnly` shows only folders; `getExistingDirectory` uses `ShowDirsOnly` by default).
+- Filters: `"Texto (*.txt *.md)"`: label + patterns between the **last** pair of parentheses; patterns separated by space (and by `;`? UNCERTAIN: Qt only accepts space; the VM/Windows uses `;` — accept both), comparison **case-insensitive** (like Qt on files), tolerates a space before `)` (row 3 of §1), a lone `*` = everything, an empty filter = "Todos os arquivos (*)". `selectedFilter` (pointer) receives the **complete original label** of the chosen filter.
+- Return on cancellation: `QString()` / empty list / `QUrl()` (same as Qt).
+- **Non-local URLs via GIO**: `getOpenFileUrl(..., supportedSchemes)` — only accepts the listed schemes; navigation in `sftp://`, `smb://` etc. through libfm's infrastructure (`Fm::FilePath`/`Fm::Folder`, already used by the main window); `selectedFiles()` with a non-local scheme returns the **gvfs FUSE path** when it exists (`/run/user/<uid>/gvfs/...`, INFERRED) and empty otherwise; a `QString` caller never receives a raw URI. **Decision to be confirmed by the user**: phase 1 supports only `file`; remote ones come in phase 2 (remote listing in the GUI thread is the risk of §6).
+- **Modal/owner**: application-modal `exec()` to the `parent`; without a `parent` it uses `activeWindow()`; transient to the owner (X11: `WM_TRANSIENT_FOR`); no file is touched until `accept()`.
 
-### 3.1 Núcleo lógico sem GUI — `ExplorerFd::` (`pcmanfm/explorerfdcore.{h,cpp}`, só QtCore)
+### 3.1 Logic core without GUI — `ExplorerFd::` (`pcmanfm/explorerfdcore.{h,cpp}`, QtCore only)
 
-Tudo que decide fica aqui, testável sem display, com **costura de sistema de arquivos** (`ExplorerFd::Fs` com `stat/lstat/listar`) para simular pasta que trava, link, nome hostil, permissões:
+Everything that decides lives here, testable without a display, with a **file-system seam** (`ExplorerFd::Fs` with `stat/lstat/list`) to simulate a folder that hangs, a link, a hostile name, permissions:
 
 ```cpp
 namespace ExplorerFd {
-struct NameFilter { QString label /*completo*/, display /*sem detalhes*/; QStringList patterns; };
-QList<NameFilter> parseNameFilters(const QStringList& filters /*aceita ";;"*/, bool hideDetails);
-bool matches(const NameFilter&, const QString& fileName);               // case-insensitive, só o nome (nunca o caminho)
-QStringList splitTypedNames(const QString& text, bool* ok);             // "a b.txt" "c.txt" ; uma palavra sem aspas = 1 nome (espaços incluídos); aspas desbalanceadas -> ok=false
+struct NameFilter { QString label /*complete*/, display /*without details*/; QStringList patterns; };
+QList<NameFilter> parseNameFilters(const QStringList& filters /*accepts ";;"*/, bool hideDetails);
+bool matches(const NameFilter&, const QString& fileName);               // case-insensitive, only the name (never the path)
+QStringList splitTypedNames(const QString& text, bool* ok);             // "a b.txt" "c.txt" ; one word without quotes = 1 name (spaces included); unbalanced quotes -> ok=false
 enum class Typed { Empty, File, ExistingFolder, MissingFile, MissingFolder, Wildcard, InvalidName, TooLong, NotAllowedHere, Remote };
-struct Resolved { Typed kind; QString path /*absoluto, sem resolver o último componente*/; QString filterToApply; QString reason; };
-Resolved resolveTyped(const QString& typed, const QString& currentDir, FileMode, AcceptMode, const Fs&, const Policy&);   // ~ e $VARS só se Policy permitir
-QString withDefaultSuffix(const QString& name, const QString& defaultSuffix, const NameFilter* current);   // não duplica "x.txt"+txt; nome terminado em '.' ?
-enum class Overwrite { No, AskUser, Refuse /*pasta/dispositivo/FIFO*/ };
-Overwrite overwritePolicy(const FileFacts& existing, bool confirmEnabled);   // decide por lstat; a decisão final é de ExplorerFd::commit()
-Result commit(...);   // reconfere identidade (dev, ino, mtime ns, tipo) logo antes de devolver; se mudou desde a pergunta, repergunta (§6)
-bool validComponent(const QString& name, QString* why);                 // sem '/', NUL, "." ".." ; ≤255 BYTES UTF-8; sem controle/bidi (explorerSafeText)
-QStringList orderForReturn(...);                                        // ordem estável da seleção
+struct Resolved { Typed kind; QString path /*absolute, without resolving the last component*/; QString filterToApply; QString reason; };
+Resolved resolveTyped(const QString& typed, const QString& currentDir, FileMode, AcceptMode, const Fs&, const Policy&);   // ~ and $VARS only if Policy allows
+QString withDefaultSuffix(const QString& name, const QString& defaultSuffix, const NameFilter* current);   // does not duplicate "x.txt"+txt; name ending in '.' ?
+enum class Overwrite { No, AskUser, Refuse /*folder/device/FIFO*/ };
+Overwrite overwritePolicy(const FileFacts& existing, bool confirmEnabled);   // decides by lstat; the final decision belongs to ExplorerFd::commit()
+Result commit(...);   // rechecks identity (dev, ino, mtime ns, type) right before returning; if it changed since the question, asks again (§6)
+bool validComponent(const QString& name, QString* why);                 // no '/', NUL, "." ".." ; ≤255 UTF-8 BYTES; no control/bidi (explorerSafeText)
+QStringList orderForReturn(...);                                        // stable order of the selection
 }
 ```
-Regras que a VM tem de confirmar (§7) ficam em `Policy` (um struct de decisões nomeadas), para o lote de lógica não esperar a medição: valor padrão = comportamento do `QFileDialog`/Windows medido em M-E; trocar depois é uma linha.
+The rules that the VM has to confirm (§7) live in `Policy` (a struct of named decisions), so that the logic batch does not wait for the measurement: default value = the behavior of `QFileDialog`/Windows measured in M-E; changing it later is one line.
 
-### 3.2 Unidades da UI (arquivos novos, prefixo `explorerfd`)
+### 3.2 UI units (new files, prefix `explorerfd`)
 
-`explorerfiledialog.{h,cpp}` (classe + estáticos + máquina de estados do botão padrão) · `explorerfdparts.{h,cpp}` (barra de endereço + painel + barra de comandos + `ExplorerFdView`) ·
-`explorerfdfooter.{h,cpp}` (Nome + Tipo + botões + autocompletar + caixas) · `explorerfdcli.{h,cpp}` (§4.1). Sem `Application*>(qApp)` em nenhum deles (a fase (b) depende disto): configuração entra por um
-`ExplorerFd::Environment` (ponteiros para o armazenamento, tema, ícones) que o app preenche uma vez.
+`explorerfiledialog.{h,cpp}` (class + static functions + default-button state machine) · `explorerfdparts.{h,cpp}` (address bar + pane + command bar + `ExplorerFdView`) ·
+`explorerfdfooter.{h,cpp}` (Name + Type + buttons + autocompletion + boxes) · `explorerfdcli.{h,cpp}` (§4.1). No `Application*>(qApp)` in any of them (phase (b) depends on this): configuration comes in through an
+`ExplorerFd::Environment` (pointers to storage, theme, icons) that the app fills in once.
 
-### 3.3 L0 (feito): API congelada nos cabeçalhos e diferenças em relação ao texto acima
+### 3.3 L0 (done): API frozen in the headers and differences from the text above
 
-Os cabeçalhos `pcmanfm/explorerfd{core,parts,footer,cli}.h` e `explorerfiledialog.h` (ramo `phase8/w31-fd`, commits `chore(w31-L0)`) são **a** fonte da API; onde divergem do §3/§3.1 vale o cabeçalho:
-- **Tipos que o §3.1 usava sem declarar** foram declarados em `explorerfdcore.h`: `FileMode`/`AcceptMode` (enums próprios do núcleo, `enum class`, valores numéricos = os do `QFileDialog`, porque o núcleo é só QtCore; `AcceptMode::AcceptOpen/AcceptSave`),
-  `Fs` (classe com `lstat`/`stat`/`list` virtuais + `Fs::real()`), `FileFacts` (+ `FileType`, `sameIdentity`), `Listing`, `Policy` (campos nomeados com os valores padrão), `Confirmation`, `Result{Status,paths,toConfirm,reason}`, `Environment` (+ `setEnvironment/environment`).
-- `commit(const QStringList& finalPaths, const QList<Confirmation>& confirmed, FileMode, AcceptMode, bool confirmOverwrite, const Fs&) -> Result` (o `...` do §3.1); `orderForReturn(typedOrder, viewSelection)`; `matches`, `validComponent`, `withDefaultSuffix`, `overwritePolicy`, `splitTypedNames`, `parseNameFilters`, `resolveTyped` como no §3.1.
-- `Environment` (QtCore): `homeDir`, `storageDir`, `darkTheme()`, `safeText()`, `isRemoteMount()`, `rememberLastFolderPerCaller` (padrão **falso**, decisão 3 do §9). Ícones/tema vivo ficam com as unidades de UI (`ExplorerIcons`, `ExplorerDialogTheme`): não entram no núcleo.
-- `ExplorerFileDialog` (§3) **acrescenta** só getters (`fileMode`, `acceptMode`, `options`, `testOption`, `nameFilters`, `defaultSuffix`, `labelText`, `supportedSchemes`, `confirmOverwrite`) e um destrutor/`exec()` explícitos; o estado interno é um `Private` (pimpl): os lotes não mudam o cabeçalho para acrescentar membros. Os estáticos de URL levam `supportedSchemes` como no `QFileDialog`.
-- `ExplorerFdParts`/`ExplorerFdFooter` (§3.2/§5.1) têm a interface listada nos cabeçalhos (sinais `activated`, `currentPathEdited`, `directoryChanged`, `selectionChanged`; `acceptRequested(QStringList)`, `rejectRequested`, `directoryChanged`, `filterChanged`, `typedTextChanged`). O rodapé e as partes usam os enums do núcleo, não os do `QFileDialog`.
-- **Ponto de entrada do CLI (muda o §4.1/§5.3):** o gancho **não** fica em `application.cpp`: fica em `pcmanfm/pcmanfm.cpp` `main()`, antes de `PCManFM::Application app(argc, argv)` (`ExplorerFdCli::wantsFileDialog(argc, argv)` → `runFileDialogCli(argc, argv)`), que é anterior ao registro D-Bus e ao `parseCommandLineArgs()`. `application.cpp` não precisa de hunk; o FD-5 só edita `explorerfdcli.*` (o `runFileDialogCli(argc, argv)` cria o próprio `QApplication` com o visual do app).
-- Testes: `tests/filedialog/CMakeLists.txt` (`fd_add_test`): `fd-core`, `filedialog-api`, `fd-parts`, `fd-footer`, `filedialog-look`, todos `TIMEOUT 600`.
+The headers `pcmanfm/explorerfd{core,parts,footer,cli}.h` and `explorerfiledialog.h` (branch `phase8/w31-fd`, commits `chore(w31-L0)`) are **the** source of the API; where they diverge from §3/§3.1 the header wins:
+- **Types that §3.1 used without declaring** were declared in `explorerfdcore.h`: `FileMode`/`AcceptMode` (the core's own enums, `enum class`, numeric values = those of `QFileDialog`, because the core is QtCore only; `AcceptMode::AcceptOpen/AcceptSave`),
+  `Fs` (class with virtual `lstat`/`stat`/`list` + `Fs::real()`), `FileFacts` (+ `FileType`, `sameIdentity`), `Listing`, `Policy` (named fields with the default values), `Confirmation`, `Result{Status,paths,toConfirm,reason}`, `Environment` (+ `setEnvironment/environment`).
+- `commit(const QStringList& finalPaths, const QList<Confirmation>& confirmed, FileMode, AcceptMode, bool confirmOverwrite, const Fs&) -> Result` (the `...` of §3.1); `orderForReturn(typedOrder, viewSelection)`; `matches`, `validComponent`, `withDefaultSuffix`, `overwritePolicy`, `splitTypedNames`, `parseNameFilters`, `resolveTyped` as in §3.1.
+- `Environment` (QtCore): `homeDir`, `storageDir`, `darkTheme()`, `safeText()`, `isRemoteMount()`, `rememberLastFolderPerCaller` (default **false**, decision 3 of §9). Icons/live theme stay with the UI units (`ExplorerIcons`, `ExplorerDialogTheme`): they do not enter the core.
+- `ExplorerFileDialog` (§3) **adds** only getters (`fileMode`, `acceptMode`, `options`, `testOption`, `nameFilters`, `defaultSuffix`, `labelText`, `supportedSchemes`, `confirmOverwrite`) and an explicit destructor/`exec()`; the internal state is a `Private` (pimpl): the batches do not change the header to add members. The URL static functions take `supportedSchemes` as in `QFileDialog`.
+- `ExplorerFdParts`/`ExplorerFdFooter` (§3.2/§5.1) have the interface listed in the headers (signals `activated`, `currentPathEdited`, `directoryChanged`, `selectionChanged`; `acceptRequested(QStringList)`, `rejectRequested`, `directoryChanged`, `filterChanged`, `typedTextChanged`). The footer and the parts use the core's enums, not `QFileDialog`'s.
+- **CLI entry point (changes §4.1/§5.3):** the hook is **not** in `application.cpp`: it lives in `pcmanfm/pcmanfm.cpp` `main()`, before `PCManFM::Application app(argc, argv)` (`ExplorerFdCli::wantsFileDialog(argc, argv)` → `runFileDialogCli(argc, argv)`), which comes before the D-Bus registration and `parseCommandLineArgs()`. `application.cpp` needs no hunk; FD-5 only edits `explorerfdcli.*` (`runFileDialogCli(argc, argv)` creates its own `QApplication` with the app's look).
+- Tests: `tests/filedialog/CMakeLists.txt` (`fd_add_test`): `fd-core`, `filedialog-api`, `fd-parts`, `fd-footer`, `filedialog-look`, all `TIMEOUT 600`.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 4. Formas de integração
+## 4. Integration forms
 
-### 4.1 Fase 1 (recomendada): (a) só dentro do ExplorerQt + CLI de teste
+### 4.1 Phase 1 (recommended): (a) only inside ExplorerQt + test CLI
 
-- Troca de `QFileDialog` por `ExplorerFileDialog` nos 6 pontos compilados do §1 (itens 1-6) e remoção do `#include` morto; o código morto do item 7 migra junto (só compila-se por sintaxe).
+- Replace `QFileDialog` with `ExplorerFileDialog` in the 6 compiled points of §1 (rows 1-6) and remove the dead `#include`; the dead code of row 7 migrates along (compiled by syntax only).
 - **`explorerqt --file-dialog open|open-multiple|save|folder [--title T] [--dir D] [--name N] [--filter "Texto (*.txt *.md);;Todos (*)"] [--selected-filter F] [--default-suffix txt] [--no-confirm-overwrite] [--hide-filter-details] [--accept-label L] [--parent-xid N] [--print0|--json]`**:
-  imprime um caminho por linha (`--print0`: separado por NUL; `--json`: `{"accepted":true,"files":[...],"filter":"..."}`), **código de saída 0 = aceito, 1 = cancelado, 2 = erro de uso**. Roda **sem encaminhar à instância primária** (hoje `Application` registra o serviço
-  D-Bus `org.grekto.ExplorerQt` e a 2ª instância repassa a linha de comando: o modo tem de sair **antes** desse ponto; `application.cpp` ~linhas 255-420 montam o `QCommandLineParser`;
-  teste de fronteira em `tests/test_cli.py` (`cli-boundary`)). Argumentos sempre por argv (nunca por shell), tamanho limitado, saída sem interpretação.
-  Este CLI é **o contrato único** que as fases (b)/(c) usam: os dois adaptadores só convertem o pedido deles em argv e leem a saída — nenhum precisa carregar a UI dentro de um processo alheio.
-- Muda para o usuário: o app passa a mostrar **sempre** o diálogo Win11 próprio, também em sessões com GTK/Portal (hoje seria o nativo). Anunciar no CHANGELOG.
-- Esforço: o maior (lotes do §5). Risco: baixo para o sistema (nada fora do app).
-- Ponto aberto: manter o caminho `QFileDialog` + skin como **retorno** (`EXPLORER_FILE_DIALOG=qt`) por 1 versão (os testes `dialogskin`/`dialogtheme` atuais continuam válidos) — recomendo manter e só apagar depois.
+  prints one path per line (`--print0`: NUL-separated; `--json`: `{"accepted":true,"files":[...],"filter":"..."}`), **exit code 0 = accepted, 1 = cancelled, 2 = usage error**. It runs **without forwarding to the primary instance** (today `Application` registers the D-Bus
+  service `org.grekto.ExplorerQt` and the 2nd instance forwards the command line: the mode has to exit **before** that point; `application.cpp` ~lines 255-420 build the `QCommandLineParser`;
+  boundary test in `tests/test_cli.py` (`cli-boundary`)). Arguments always through argv (never through a shell), limited size, output without interpretation.
+  This CLI is **the single contract** that phases (b)/(c) use: both adapters only convert their request into argv and read the output — neither needs to load the UI inside a foreign process.
+- What changes for the user: the app now **always** shows its own Win11 dialog, also in GTK/Portal sessions (today it would be the native one). Announce it in the CHANGELOG.
+- Effort: the largest (batches of §5). Risk: low for the system (nothing outside the app).
+- Open point: keep the `QFileDialog` + skin path as a **fallback** (`EXPLORER_FILE_DIALOG=qt`) for 1 version (the current `dialogskin`/`dialogtheme` tests remain valid) — I recommend keeping it and deleting it only later.
 
-### 4.2 (b) Plugin `QPlatformTheme` / `QPlatformFileDialogHelper` — fase OPCIONAL
+### 4.2 (b) `QPlatformTheme` / `QPlatformFileDialogHelper` plugin — OPTIONAL phase
 
-Fontes lidas: Qt Platform Abstraction (https://doc.qt.io/qt-6/qpa.html: «There are no source or binary compatibility guarantees for the QPA classes… API changes will however only be made in minor releases»);
-código do Qt (`src/gui/kernel/qguiapplication.cpp`, `qplatformthemefactory.cpp`, ramo `dev`, baixados de raw.githubusercontent.com/qt/qtbase): o tema vem de
-`QT_QPA_PLATFORMTHEME` / `-platformtheme`, depois de `xdgdesktopportal` (só se for Flatpak/Snap) e dos nomes que a plataforma sugere; o carregador procura a pasta `platformthemes/` nos
-caminhos de plugin (`QFactoryLoader(..., "/platformthemes")`); sem tema → `new QPlatformTheme` nulo. `QFileDialog` só vira nativo se `usePlatformNativeDialog(FileDialog)` do tema for verdadeiro
-(doc `QFileDialog`: «By default, a native file dialog is shown unless you use a subclass … that contains the Q_OBJECT macro, … AA_DontUseNativeDialogs … or the platform does not have a native dialog»).
+Sources read: Qt Platform Abstraction (https://doc.qt.io/qt-6/qpa.html: "There are no source or binary compatibility guarantees for the QPA classes… API changes will however only be made in minor releases");
+Qt code (`src/gui/kernel/qguiapplication.cpp`, `qplatformthemefactory.cpp`, branch `dev`, downloaded from raw.githubusercontent.com/qt/qtbase): the theme comes from
+`QT_QPA_PLATFORMTHEME` / `-platformtheme`, after `xdgdesktopportal` (only if Flatpak/Snap) and the names the platform suggests; the loader looks for the `platformthemes/` folder in the
+plugin paths (`QFactoryLoader(..., "/platformthemes")`); no theme → a null `new QPlatformTheme`. `QFileDialog` only becomes native if the theme's `usePlatformNativeDialog(FileDialog)` is true
+(`QFileDialog` doc: "By default, a native file dialog is shown unless you use a subclass … that contains the Q_OBJECT macro, … AA_DontUseNativeDialogs … or the platform does not have a native dialog").
 
-- **Cobre:** apps **Qt** (QFileDialog estático e instância sem `DontUseNativeDialog`) da **mesma versão menor do Qt** em que o plugin foi compilado. Não cobre GTK/Electron/Flatpak.
-- **Estrutura:** `libqexplorerqt.so` em `platformthemes/` com um `QPlatformThemePlugin` cuja `create("explorerqt")` devolve um tema que **delega tudo** ao tema anterior (GTK3/gnome/…) exceto
-  `usePlatformNativeDialog(FileDialog)=true` e `createPlatformDialogHelper(FileDialog)`. O helper (`QPlatformFileDialogHelper`) **lança `explorerqt --file-dialog ... --json`** e lê a saída (dialog fora de processo: sem ABI do Qt, sem GIO/libfm-qt dentro do app alheio). Referência de padrão: `Fm::FileDialogHelper` + `createFileDialogHelper()` do libfm-qt (que carrega a lib por `dlopen`).
-- **Riscos:** (1) ABI QPA por **versão menor**: este PC tem Qt **6.4.2** do sistema (`libqt6gui6t64 6.4.2`), Qt **5.15.13** (`libqt5gui5t64`, com `qtbase5-dev` instalado) e o SDK privado **6.8.3** do repo (`.deps/Qt/6.8.3`, tem `qplatformdialoghelper.h`); **não há `qt6-base-private-dev`** no sistema, então um plugin para os apps Qt6 do sistema (6.4.2) **não pode ser compilado sem instalar pacotes (root)**; para o Qt5 do sistema pode (headers presentes, INCERTO se os privados `qpa/*` estão). Um plugin 6.8.3 só serve apps que usam esse Qt. (2) Um só `QT_QPA_PLATFORMTHEME`: o usuário perde o tema dele (ex.: o `qgtk3` que existe em `platformthemes/` do sistema) se não houver delegação — por isso o desenho com delegação. (3) Modalidade/foco/pai entre processos (`--parent-xid`, transiente por `XSetTransientForHint`; Wayland sem equivalente simples: INCERTO). (4) `QFileDialog::setOption`s e sinais `currentChanged` em tempo real não existem fora de processo (degradam).
-- **Instalar sem root:** sim, em teoria — `~/.local/lib/explorerqt/plugins/platformthemes/libqexplorerqt.so` + `QT_PLUGIN_PATH=~/.local/lib/explorerqt/plugins` e `QT_QPA_PLATFORMTHEME=explorerqt` **por app** (script de lançamento) ou global em `~/.config/environment.d/90-explorerqt.conf` (efeito só após novo login; INCERTO — `environment.d` do systemd, de memória, não li a doc aqui).
-- **Reverter:** apagar o `.so` e o `.conf` (ou `unset` nas duas variáveis); nenhum dado do usuário muda. **Teste seguro:** `env QT_PLUGIN_PATH=... QT_QPA_PLATFORMTHEME=explorerqt <app Qt> ` num único processo, sem tocar no ambiente da sessão.
-- **Esforço (INCERTO):** 4-7 dias de um agente (plugin + delegação + build por versão + testes com um app Qt de teste `QFileDialog::getOpenFileName`); a parte difícil é a matriz de versões do Qt, não o código.
+- **Covers:** **Qt** apps (static `QFileDialog` and an instance without `DontUseNativeDialog`) of the **same minor Qt version** the plugin was built against. It does not cover GTK/Electron/Flatpak.
+- **Structure:** `libqexplorerqt.so` in `platformthemes/` with a `QPlatformThemePlugin` whose `create("explorerqt")` returns a theme that **delegates everything** to the previous theme (GTK3/gnome/…) except
+  `usePlatformNativeDialog(FileDialog)=true` and `createPlatformDialogHelper(FileDialog)`. The helper (`QPlatformFileDialogHelper`) **launches `explorerqt --file-dialog ... --json`** and reads the output (out-of-process dialog: no Qt ABI, no GIO/libfm-qt inside the foreign app). Pattern reference: libfm-qt's `Fm::FileDialogHelper` + `createFileDialogHelper()` (which loads the lib through `dlopen`).
+- **Risks:** (1) QPA ABI per **minor version**: this PC has the system's Qt **6.4.2** (`libqt6gui6t64 6.4.2`), Qt **5.15.13** (`libqt5gui5t64`, with `qtbase5-dev` installed) and the repo's private SDK **6.8.3** (`.deps/Qt/6.8.3`, has `qplatformdialoghelper.h`); **there is no `qt6-base-private-dev`** on the system, so a plugin for the system's Qt6 apps (6.4.2) **cannot be built without installing packages (root)**; for the system's Qt5 it can (headers present, UNCERTAIN whether the private `qpa/*` ones are). A 6.8.3 plugin only serves apps that use that Qt. (2) A single `QT_QPA_PLATFORMTHEME`: the user loses their own theme (e.g. the `qgtk3` that exists in the system's `platformthemes/`) if there is no delegation — hence the design with delegation. (3) Modality/focus/parent across processes (`--parent-xid`, transient through `XSetTransientForHint`; Wayland has no simple equivalent: UNCERTAIN). (4) `QFileDialog::setOption`s and real-time `currentChanged` signals do not exist out of process (they degrade).
+- **Installing without root:** yes, in theory — `~/.local/lib/explorerqt/plugins/platformthemes/libqexplorerqt.so` + `QT_PLUGIN_PATH=~/.local/lib/explorerqt/plugins` and `QT_QPA_PLATFORMTHEME=explorerqt` **per app** (launch script) or global in `~/.config/environment.d/90-explorerqt.conf` (takes effect only after a new login; UNCERTAIN — systemd's `environment.d`, from memory, I did not read the doc here).
+- **Reverting:** delete the `.so` and the `.conf` (or `unset` the two variables); no user data changes. **Safe test:** `env QT_PLUGIN_PATH=... QT_QPA_PLATFORMTHEME=explorerqt <Qt app> ` in a single process, without touching the session's environment.
+- **Effort (UNCERTAIN):** 4-7 days of one agent (plugin + delegation + per-version build + tests with a `QFileDialog::getOpenFileName` Qt test app); the hard part is the Qt version matrix, not the code.
 
-### 4.3 (c) Backend de portal `org.freedesktop.impl.portal.FileChooser` — fase OPCIONAL
+### 4.3 (c) Portal backend `org.freedesktop.impl.portal.FileChooser` — OPTIONAL phase
 
-Fontes **lidas** (flatpak.github.io/xdg-desktop-portal, baixadas e lidas por inteiro as páginas citadas):
-- `docs/doc-org.freedesktop.impl.portal.FileChooser.html`: métodos `OpenFile(handle o, app_id s, parent_window s, title s, options a{sv}) → (response u, results a{sv})`, `SaveFile(...)`, `SaveFiles(...)`. Opções de `OpenFile`: `accept_label`, `modal`, `multiple`, `directory`, `filters a(sa(us))`, `current_filter`, `choices a(ssa(ss)s)`, `current_folder ay`; `SaveFile`: + `current_name`, `current_file`; `SaveFiles`: `files aay`, `current_folder`. Resultado: `uris as` (**todas `file://`**; «URIs that cannot be normalized should be discarded»), `choices`, `current_filter`, `writable`.
-- `docs/doc-org.freedesktop.portal.FileChooser.html` (interface do app, versão 4 da interface): filtros = nome + lista de `(0, glob)` ou `(1, mime)`, **«Patterns are case-sensitive»** (`*.[iI][cC][oO]`), «filters are purely there to aid the user… applications must be prepared to handle» arquivo fora do filtro; `choices` com combos e caixas de seleção («empty array = boolean choice»); `current_folder` é `ay` terminado em NUL.
-- `docs/writing-a-new-backend.html`: o backend é um executável **ativável por D-Bus**, com um arquivo `foo.portal` (`[portal] DBusName=… Interfaces=…;org.freedesktop.impl.portal.FileChooser;… UseIn=…`) em `{DATADIR}/xdg-desktop-portal/portals` e um arquivo de configuração que o escolha.
-- `docs/portals.conf.html`: `portals.conf` (ini) com `[preferred] default=… ` e `org.freedesktop.impl.portal.<Interface>=<lista separada por ;>`, procurada em ordem: `$XDG_CONFIG_HOME/xdg-desktop-portal/{DESKTOP-}portals.conf` (maior precedência), `$XDG_CONFIG_DIRS`, `/etc`, `$XDG_DATA_HOME`, `$XDG_DATA_DIRS`, `/usr/share`; a lista é percorrida em ordem («the first implementation found»); valores especiais `none` e `*`.
-- **Código** (`desktop-portal/xdp-portal-config.c`, ramo `main`, VERIFICADO linhas 340-362): os `.portal` são lidos de `$XDG_DESKTOP_PORTAL_DIR` (só para testes; ignora o resto), senão de **`$XDG_DATA_HOME/xdg-desktop-portal/portals`**, depois `$XDG_DATA_DIRS/.../portals`, depois `${datadir}/.../portals`. **INCERTO** que o 1.20.0 do Ubuntu instalado aqui (`xdg-desktop-portal 1.20.0+ds-2ubuntu1`) tenha o mesmo comportamento do `main`: confirmar num ambiente privado antes de prometer.
-- Não li a página «Window Identifiers» (como interpretar `parent_window`: `x11:<XID>` / `wayland:<handle>`, de memória): **INCERTO**.
+Sources **read** (flatpak.github.io/xdg-desktop-portal, the cited pages downloaded and read in full):
+- `docs/doc-org.freedesktop.impl.portal.FileChooser.html`: methods `OpenFile(handle o, app_id s, parent_window s, title s, options a{sv}) → (response u, results a{sv})`, `SaveFile(...)`, `SaveFiles(...)`. `OpenFile` options: `accept_label`, `modal`, `multiple`, `directory`, `filters a(sa(us))`, `current_filter`, `choices a(ssa(ss)s)`, `current_folder ay`; `SaveFile`: + `current_name`, `current_file`; `SaveFiles`: `files aay`, `current_folder`. Result: `uris as` (**all `file://`**; "URIs that cannot be normalized should be discarded"), `choices`, `current_filter`, `writable`.
+- `docs/doc-org.freedesktop.portal.FileChooser.html` (the app's interface, version 4 of the interface): filters = name + list of `(0, glob)` or `(1, mime)`, **"Patterns are case-sensitive"** (`*.[iI][cC][oO]`), "filters are purely there to aid the user… applications must be prepared to handle" a file outside the filter; `choices` with combos and check boxes ("empty array = boolean choice"); `current_folder` is a NUL-terminated `ay`.
+- `docs/writing-a-new-backend.html`: the backend is an executable **activatable through D-Bus**, with a `foo.portal` file (`[portal] DBusName=… Interfaces=…;org.freedesktop.impl.portal.FileChooser;… UseIn=…`) in `{DATADIR}/xdg-desktop-portal/portals` and a configuration file that selects it.
+- `docs/portals.conf.html`: `portals.conf` (ini) with `[preferred] default=… ` and `org.freedesktop.impl.portal.<Interface>=<;-separated list>`, searched in order: `$XDG_CONFIG_HOME/xdg-desktop-portal/{DESKTOP-}portals.conf` (highest precedence), `$XDG_CONFIG_DIRS`, `/etc`, `$XDG_DATA_HOME`, `$XDG_DATA_DIRS`, `/usr/share`; the list is walked in order ("the first implementation found"); special values `none` and `*`.
+- **Code** (`desktop-portal/xdp-portal-config.c`, branch `main`, VERIFIED lines 340-362): the `.portal` files are read from `$XDG_DESKTOP_PORTAL_DIR` (for tests only; it ignores the rest), otherwise from **`$XDG_DATA_HOME/xdg-desktop-portal/portals`**, then `$XDG_DATA_DIRS/.../portals`, then `${datadir}/.../portals`. **UNCERTAIN** that the Ubuntu 1.20.0 installed here (`xdg-desktop-portal 1.20.0+ds-2ubuntu1`) behaves the same as `main`: confirm in a private environment before promising.
+- I did not read the "Window Identifiers" page (how to interpret `parent_window`: `x11:<XID>` / `wayland:<handle>`, from memory): **UNCERTAIN**.
 
-**Estado deste PC (somente leitura):** `XDG_CURRENT_DESKTOP=X-Cinnamon`; `/usr/share/xdg-desktop-portal/x-cinnamon-portals.conf` = `[preferred] default=xapp;gtk; org.freedesktop.impl.portal.Secret=gnome-keyring;`; backends: `gtk.portal`
-(declara `FileChooser`, `AppChooser`, `Print`, … `UseIn=gnome`) e `xapp.portal` (sem FileChooser); serviços ativos `xdg-desktop-portal 1.20`, `-gtk`, `-xapp` (`busctl --user list`); **não existe** `~/.config/xdg-desktop-portal` nem `~/.local/share/dbus-1/services`.
-Ou seja, hoje o FileChooser de qualquer app via portal é o do **GTK**.
+**State of this PC (read-only):** `XDG_CURRENT_DESKTOP=X-Cinnamon`; `/usr/share/xdg-desktop-portal/x-cinnamon-portals.conf` = `[preferred] default=xapp;gtk; org.freedesktop.impl.portal.Secret=gnome-keyring;`; backends: `gtk.portal`
+(declares `FileChooser`, `AppChooser`, `Print`, … `UseIn=gnome`) and `xapp.portal` (no FileChooser); active services `xdg-desktop-portal 1.20`, `-gtk`, `-xapp` (`busctl --user list`); `~/.config/xdg-desktop-portal` and `~/.local/share/dbus-1/services` **do not exist**.
+That is, today the FileChooser of any app through the portal is the **GTK** one.
 
-- **Cobre:** apps GTK com portal (`GTK_USE_PORTAL=1`/sandbox: INCERTO, de memória), Flatpak/Snap (sempre portal), Firefox (preferência `widget.use-xdg-desktop-portal.file-picker`: INCERTO, de memória), Electron/Chromium recentes (INCERTO por versão) e Qt com o tema `xdgdesktopportal` (o Qt o adiciona sozinho em Flatpak/Snap — VERIFICADO no `qguiapplication.cpp`; no 6.4.2 do sistema o plugin **não** consta em `platformthemes/`, só `libqgtk3.so`).
-- **Estrutura:** um executável (`explorerqt --portal-backend`, serviço D-Bus de longa vida) que exporta `org.freedesktop.impl.portal.FileChooser` e `org.freedesktop.impl.portal.Request` (para `Close`), converte `filters/choices/current_*` em argv do CLI da fase 1 e devolve `uris` **só `file://`** (nomes hostis: percent-encoding correto; `choices` e `writable`). Um diálogo por vez por `handle`; `modal`/`parent_window` → `--parent-xid`.
-- **Riscos:** (1) é um **serviço residente** — se travar ou der erro, **todos** os apps que dependem do portal ficam sem diálogo de arquivo (mitigação: lista `explorerqt;gtk` no `portals.conf` — **INCERTO** que o xdg-desktop-portal caia para o `gtk` quando o 1º está presente mas falha/trava; testar com o serviço morto e com o serviço pendurado); (2) a partir do portal, o **app não sandboxed e o sandboxed** passam pelo mesmo diálogo, que enxerga o disco inteiro do usuário: nada de histórico/recentes/miniaturas pesadas; (3) `SaveFiles` (pasta + nomes) e `choices` exigem UI extra (fase 3); (4) o diálogo é da sessão do usuário: nada de root.
-- **Instalar sem root (planejado, NÃO feito):** três arquivos, todos do usuário —
-  1. `~/.local/share/xdg-desktop-portal/portals/explorerqt.portal` (`DBusName=org.freedesktop.impl.portal.desktop.explorerqt`, `Interfaces=org.freedesktop.impl.portal.FileChooser;`) — o `main` lê esse diretório (acima);
-  2. `~/.local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service` (`[D-BUS Service] Name=…` `Exec=<caminho absoluto>/explorerqt --portal-backend`; o barramento de sessão procura serviços também em `$XDG_DATA_HOME/dbus-1/services` — **de memória da spec, não li aqui**; o `.service` do gtk neste PC tem `SystemdService=` e `Exec=/usr/libexec/xdg-desktop-portal-gtk`, o nosso pode omitir `SystemdService`);
-  3. `~/.config/xdg-desktop-portal/portals.conf` com `[preferred]` **repetindo as chaves do `x-cinnamon-portals.conf` do sistema** (`default=xapp;gtk;` e `Secret=gnome-keyring;`) **mais** `org.freedesktop.impl.portal.FileChooser=explorerqt;gtk;` (um arquivo no usuário vence o do sistema pela ordem acima; se o arquivo do usuário **substitui** ou **mescla** com o do sistema não está dito na página: **INCERTO**, por isso copiar as chaves).
-  O xdg-desktop-portal lê a configuração ao iniciar: `systemctl --user restart xdg-desktop-portal` (reinício do serviço **do usuário**, sem root) depois de instalar e depois de reverter. **Antes de qualquer instalação real**, validar em sessão **privada**: `dbus-run-session` com `XDG_DATA_HOME/XDG_CONFIG_HOME/XDG_DESKTOP_PORTAL_DIR` em scratch (as `.portal` do sistema não são vistas) e `gdbus call … org.freedesktop.portal.FileChooser.OpenFile`.
-- **Reverter com segurança:** apagar os 3 arquivos (guardar antes cópia de `~/.config/xdg-desktop-portal/` se já existir — hoje não existe), `systemctl --user restart xdg-desktop-portal`; conferir com `busctl --user introspect org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop` e abrindo um diálogo de um app GTK. Um **interruptor sem apagar**: `org.freedesktop.impl.portal.FileChooser=gtk;` no mesmo `portals.conf`.
-- **Esforço (INCERTO):** 3-6 dias de um agente (serviço `QDBus` + conversões + testes com `dbus-run-session` e cliente `gdbus`, sem tocar na sessão real) **depois** que o CLI/diálogo da fase 1 estiver pronto. É a forma com **mais alcance** (cobre apps que não são Qt) e a de **maior responsabilidade** (serviço residente).
+- **Covers:** GTK apps with a portal (`GTK_USE_PORTAL=1`/sandbox: UNCERTAIN, from memory), Flatpak/Snap (always portal), Firefox (preference `widget.use-xdg-desktop-portal.file-picker`: UNCERTAIN, from memory), recent Electron/Chromium (UNCERTAIN per version) and Qt with the `xdgdesktopportal` theme (Qt adds it by itself in Flatpak/Snap — VERIFIED in `qguiapplication.cpp`; in the system's 6.4.2 the plugin is **not** in `platformthemes/`, only `libqgtk3.so`).
+- **Structure:** an executable (`explorerqt --portal-backend`, a long-lived D-Bus service) that exports `org.freedesktop.impl.portal.FileChooser` and `org.freedesktop.impl.portal.Request` (for `Close`), converts `filters/choices/current_*` into phase 1 CLI argv and returns `uris` **only `file://`** (hostile names: correct percent-encoding; `choices` and `writable`). One dialog at a time per `handle`; `modal`/`parent_window` → `--parent-xid`.
+- **Risks:** (1) it is a **resident service** — if it hangs or fails, **all** the apps that depend on the portal are left without a file dialog (mitigation: an `explorerqt;gtk` list in `portals.conf` — **UNCERTAIN** that xdg-desktop-portal falls back to `gtk` when the 1st is present but fails/hangs; test with the service dead and with the service hung); (2) through the portal, the **non-sandboxed and the sandboxed app** go through the same dialog, which sees the user's whole disk: no history/recents/heavy thumbnails; (3) `SaveFiles` (folder + names) and `choices` require extra UI (phase 3); (4) the dialog belongs to the user's session: no root.
+- **Installing without root (planned, NOT done):** three files, all the user's —
+  1. `~/.local/share/xdg-desktop-portal/portals/explorerqt.portal` (`DBusName=org.freedesktop.impl.portal.desktop.explorerqt`, `Interfaces=org.freedesktop.impl.portal.FileChooser;`) — `main` reads that directory (above);
+  2. `~/.local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service` (`[D-BUS Service] Name=…` `Exec=<absolute path>/explorerqt --portal-backend`; the session bus also looks for services in `$XDG_DATA_HOME/dbus-1/services` — **from memory of the spec, I did not read it here**; the gtk `.service` on this PC has `SystemdService=` and `Exec=/usr/libexec/xdg-desktop-portal-gtk`, ours may omit `SystemdService`);
+  3. `~/.config/xdg-desktop-portal/portals.conf` with `[preferred]` **repeating the keys of the system's `x-cinnamon-portals.conf`** (`default=xapp;gtk;` and `Secret=gnome-keyring;`) **plus** `org.freedesktop.impl.portal.FileChooser=explorerqt;gtk;` (a file in the user's directory wins over the system's by the order above; whether the user's file **replaces** or **merges** with the system's is not stated on the page: **UNCERTAIN**, hence copy the keys).
+  xdg-desktop-portal reads the configuration on start: `systemctl --user restart xdg-desktop-portal` (restart of the **user** service, no root) after installing and after reverting. **Before any real installation**, validate in a **private** session: `dbus-run-session` with `XDG_DATA_HOME/XDG_CONFIG_HOME/XDG_DESKTOP_PORTAL_DIR` in scratch (the system's `.portal` files are not seen) and `gdbus call … org.freedesktop.portal.FileChooser.OpenFile`.
+- **Reverting safely:** delete the 3 files (first keep a copy of `~/.config/xdg-desktop-portal/` if it already exists — today it does not), `systemctl --user restart xdg-desktop-portal`; check with `busctl --user introspect org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop` and by opening a dialog from a GTK app. A **switch without deleting**: `org.freedesktop.impl.portal.FileChooser=gtk;` in the same `portals.conf`.
+- **Effort (UNCERTAIN):** 3-6 days of one agent (`QDBus` service + conversions + tests with `dbus-run-session` and a `gdbus` client, without touching the real session) **after** the phase 1 CLI/dialog is ready. It is the form with the **most reach** (it covers non-Qt apps) and the one with the **greatest responsibility** (a resident service).
 
-### 4.4 Recomendação
+### 4.4 Recommendation
 
-**Fase 1 = (a) + CLI** (lotes do §5). **Fases (b) e (c) ficam como decisão do usuário** depois de a fase 1 estar medida e fiel; ambas reaproveitam o CLI e não exigem mudar o diálogo.
-Se só uma: (c) alcança mais apps neste PC (Cinnamon usa o portal GTK hoje), (b) só alcança os Qt da versão exata e este PC não tem os cabeçalhos do Qt6 do sistema.
+**Phase 1 = (a) + CLI** (batches of §5). **Phases (b) and (c) remain the user's decision** after phase 1 is measured and faithful; both reuse the CLI and do not require changing the dialog.
+If only one: (c) reaches more apps on this PC (Cinnamon uses the GTK portal today), (b) only reaches Qt apps of the exact version and this PC does not have the system Qt6 headers.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 5. Arquitetura e lotes paralelos
+## 5. Architecture and parallel batches
 
-### 5.0 Pré-requisito (coordenador, ~30 min): **L0 andaime** — evita os conflitos mais prováveis
-Um commit só, antes de abrir os lotes: stubs vazios (cabeçalho com SPDX + corpo mínimo que compila) de `explorerfdcore.{h,cpp}`, `explorerfiledialog.{h,cpp}`, `explorerfdparts.{h,cpp}`, `explorerfdfooter.{h,cpp}`, `explorerfdcli.{h,cpp}`
-**já listados em `pcmanfm/CMakeLists.txt`** (a lista de fontes do `pcmanfm-core` é a primeira causa de conflito), `tests/filedialog/CMakeLists.txt` + `add_subdirectory(filedialog)` em `tests/CMakeLists.txt`, os cabeçalhos com a **API do §3 congelada** (assinaturas, não corpos) e `ExplorerFd::Environment`. Cada lote preenche os **seus** `.cpp`.
+### 5.0 Prerequisite (coordinator, ~30 min): **L0 scaffold** — avoids the most likely conflicts
+A single commit, before opening the batches: empty stubs (header with SPDX + minimal body that compiles) of `explorerfdcore.{h,cpp}`, `explorerfiledialog.{h,cpp}`, `explorerfdparts.{h,cpp}`, `explorerfdfooter.{h,cpp}`, `explorerfdcli.{h,cpp}`
+**already listed in `pcmanfm/CMakeLists.txt`** (the `pcmanfm-core` source list is the first cause of conflicts), `tests/filedialog/CMakeLists.txt` + `add_subdirectory(filedialog)` in `tests/CMakeLists.txt`, the headers with the **frozen §3 API** (signatures, not bodies) and `ExplorerFd::Environment`. Each batch fills in **its own** `.cpp` files.
 
-### 5.1 Lotes (cada um: arquivos próprios · interface · pronto quando · testes RED→GREEN)
+### 5.1 Batches (each: own files · interface · done when · RED→GREEN tests)
 
-**FD-1 Núcleo lógico** — `explorerfdcore.{h,cpp}`, `tests/filedialog/tst_fdcore.cpp` (QtTest sem GUI, `-fexceptions` não necessário).
-Interface: §3.1 (nada de `QWidget`, nada de `Application`). Pronto: parser de filtros (inclui `;;`, `HideNameFilterDetails`, espaço antes de `)`, padrões com `;`), `splitTypedNames` (aspas, aspa dentro, nomes com espaço, vazio), `resolveTyped` (tabela de ~40 casos: abs/relativo/`~`/`..`/pasta/curinga/inexistente/nome ≥256 bytes/NUL/controle/bidi/link/FIFO/dispositivo), `withDefaultSuffix`, `overwritePolicy`, `commit` com reverificação de identidade.
-RED: o teste existe antes do corpo (stubs devolvem `Empty`/falso) e falha pelo motivo certo; GREEN: tabela inteira; mais **mutação** (desligar a reconferência de identidade → o teste de troca por link falha; técnica do item 34(b)/44(b) da skill). Estimativa: **4-6 h** de um agente (lógica pura, rápido de testar).
+**FD-1 Logic core** — `explorerfdcore.{h,cpp}`, `tests/filedialog/tst_fdcore.cpp` (QtTest without GUI, `-fexceptions` not needed).
+Interface: §3.1 (no `QWidget`, no `Application`). Done: filter parser (includes `;;`, `HideNameFilterDetails`, space before `)`, patterns with `;`), `splitTypedNames` (quotes, quote inside, names with spaces, empty), `resolveTyped` (table of ~40 cases: abs/relative/`~`/`..`/folder/wildcard/nonexistent/name ≥256 bytes/NUL/control/bidi/link/FIFO/device), `withDefaultSuffix`, `overwritePolicy`, `commit` with identity recheck.
+RED: the test exists before the body (stubs return `Empty`/false) and fails for the right reason; GREEN: the whole table; plus **mutation** (turn off the identity recheck → the link-swap test fails; technique of skill item 34(b)/44(b)). Estimate: **4-6 h** of one agent (pure logic, quick to test).
 
-**FD-2a Casca do diálogo** — `explorerfiledialog.{h,cpp}`, `tests/filedialog/tst_filedialog.cpp` (parte API/estados).
-Interface: usa FD-1, aceita `FD-2b` e `FD-2c` como widgets filhos por interface pequena (`ExplorerFdParts::`, `ExplorerFdFooter::` com sinais `acceptRequested(QStringList)`, `directoryChanged`, `filterChanged`). Pronto: a API do §3 (estáticos + sinais + `setScriptForTesting`), modos e botão padrão/desabilitado, foco inicial (Nome em Salvar; lista/Nome em Abrir — **conforme a VM**), Esc/X/Alt+F4, modal e transiente, o `parentWidget()` correto no item 6 do §1, propriedade `explorerFileDialog`. RED: slots que chamam a API antes de existir. Estimativa: **8-12 h**.
+**FD-2a Dialog shell** — `explorerfiledialog.{h,cpp}`, `tests/filedialog/tst_filedialog.cpp` (API/states part).
+Interface: uses FD-1, accepts `FD-2b` and `FD-2c` as child widgets through a small interface (`ExplorerFdParts::`, `ExplorerFdFooter::` with signals `acceptRequested(QStringList)`, `directoryChanged`, `filterChanged`). Done: the §3 API (static functions + signals + `setScriptForTesting`), modes and default/disabled button, initial focus (Name in Save; list/Name in Open — **as per the VM**), Esc/X/Alt+F4, modal and transient, the correct `parentWidget()` in row 6 of §1, property `explorerFileDialog`. RED: slots that call the API before it exists. Estimate: **8-12 h**.
 
-**FD-2b Barra de endereço + painel + vista + barra de comandos** — `explorerfdparts.{h,cpp}`, `tests/filedialog/tst_fdparts.cpp`.
-Interface: `ExplorerFdParts` expõe `setDirectory/directory`, `selection`, `setNameFilter(NameFilter)`, `setShowOnlyDirs`, `activated(path,isDir)` (duplo clique/Enter), `currentPathEdited`. Pronto: `Fm::PathBar` (+ breadcrumb) e `PathEdit`; árvore `setupExplorerNav`; `ExplorerFdView`; Organizar/Nova pasta/modo de exibição; busca por substring; 50 000 itens sem travar (§6); sem DnD; sem menu de contexto do app. **1ª tarefa**: provar que `BreadcrumbBehavior` funciona fora da `MainWindow` (INCERTO); se exigir hunk em `explorerbreadcrumb.*`, esse hunk é deste lote (arquivo próprio do lote para esse caso). Testes: pixels de linha/cabeçalho (28 px), colunas, tema vivo, 50 000 arquivos < N ms de CPU da thread (medir `CLOCK_THREAD_CPUTIME_ID`, item 44(c)), pasta que trava (hook de `g_file_query_info`, item 37(a)). Estimativa: **12-18 h** (o maior; pode dividir em 2b-1 barra/painel e 2b-2 vista/comandos).
+**FD-2b Address bar + pane + view + command bar** — `explorerfdparts.{h,cpp}`, `tests/filedialog/tst_fdparts.cpp`.
+Interface: `ExplorerFdParts` exposes `setDirectory/directory`, `selection`, `setNameFilter(NameFilter)`, `setShowOnlyDirs`, `activated(path,isDir)` (double click/Enter), `currentPathEdited`. Done: `Fm::PathBar` (+ breadcrumb) and `PathEdit`; the `setupExplorerNav` tree; `ExplorerFdView`; Organize/New folder/view mode; substring search; 50 000 items without hanging (§6); no DnD; no app context menu. **1st task**: prove that `BreadcrumbBehavior` works outside the `MainWindow` (UNCERTAIN); if it requires a hunk in `explorerbreadcrumb.*`, that hunk belongs to this batch (the batch's own file for that case). Tests: row/header pixels (28 px), columns, live theme, 50 000 files < N ms of thread CPU (measure `CLOCK_THREAD_CPUTIME_ID`, item 44(c)), a folder that hangs (`g_file_query_info` hook, item 37(a)). Estimate: **12-18 h** (the largest; it can be split into 2b-1 bar/pane and 2b-2 view/commands).
 
-**FD-2c Rodapé, autocompletar, avisos** — `explorerfdfooter.{h,cpp}`, `tests/filedialog/tst_fdfooter.cpp`.
-Interface: recebe `Resolved` do FD-1; mostra `ExplorerMessageBox` (sobrescrever, não existe, nome inválido, sem permissão); `QCompleter` sobre modelo alimentado por `CrumbIO::scan` (assíncrono, limitado). Pronto: combo Nome (texto pré-selecionado conforme VM; vários nomes entre aspas ao selecionar vários), combo Tipo (filtros), botões 86×24, mnemônicos, popup do autocompletar com Tab/Esc coerentes, «Confirmar Salvar como» com **Não** como padrão e Esc que **não** fecha (M-E §2). Estimativa: **8-12 h**.
+**FD-2c Footer, autocompletion, warnings** — `explorerfdfooter.{h,cpp}`, `tests/filedialog/tst_fdfooter.cpp`.
+Interface: receives `Resolved` from FD-1; shows `ExplorerMessageBox` (overwrite, does not exist, invalid name, no permission); `QCompleter` over a model fed by `CrumbIO::scan` (asynchronous, limited). Done: Name combo (pre-selected text as per the VM; several quoted names when selecting several), Type combo (filters), 86×24 buttons, mnemonics, autocompletion popup with consistent Tab/Esc, "Confirmar Salvar como" with **No** as the default and an Esc that does **not** close (M-E §2). Estimate: **8-12 h**.
 
-**FD-3 Integração** — `pcmanfm/desktopentrydialog.cpp`, `explorermenueditor.cpp`, `explorerchooser.cpp`, `desktoppreferencesdialog.cpp` (só sintaxe), `launcher.cpp` (include), `explorerdialogskin.cpp` (hunks: propriedade em vez de `qobject_cast<QFileDialog*>` nos 4 pontos; 706×473; folha escura), `tests/dialogtheme/tst_dialogtheme.cpp` (+linha), `tests/dialogskin/tst_dialogskin.cpp` (+casos), `application.cpp` (nada: o gancho do CLI está em `pcmanfm.cpp`, §3.3), `tests/dialogs` se preciso.
-Interface: só a API do §3. Pronto: 6 chamadas trocadas; `EXPLORER_FILE_DIALOG=qt` mantém o retorno; testes existentes verdes; teste do item 6 (seletor «Abrir com» não fecha). RED: teste que exige `ExplorerFileDialog` em cada chamador (via `setScriptForTesting`) e que o seletor sobrevive. Estimativa: **3-4 h** (depende de FD-2a ter a API).
+**FD-3 Integration** — `pcmanfm/desktopentrydialog.cpp`, `explorermenueditor.cpp`, `explorerchooser.cpp`, `desktoppreferencesdialog.cpp` (syntax only), `launcher.cpp` (include), `explorerdialogskin.cpp` (hunks: property instead of `qobject_cast<QFileDialog*>` in the 4 places; 706×473; dark sheet), `tests/dialogtheme/tst_dialogtheme.cpp` (+row), `tests/dialogskin/tst_dialogskin.cpp` (+cases), `application.cpp` (nothing: the CLI hook is in `pcmanfm.cpp`, §3.3), `tests/dialogs` if needed.
+Interface: only the §3 API. Done: 6 calls replaced; `EXPLORER_FILE_DIALOG=qt` keeps the fallback; existing tests green; test of row 6 (the "Abrir com" chooser does not close). RED: a test that requires `ExplorerFileDialog` in each caller (through `setScriptForTesting`) and that the chooser survives. Estimate: **3-4 h** (depends on FD-2a having the API).
 
-**FD-4 Testes de fidelidade/robustez** — `tests/filedialog/tst_fdlook.cpp` (pixel, foco/Tab, textfit), linhas novas em `tests/textfit`, `tests/dialogtheme`.
-Pronto: DPR 1/1,5/2 × fonte 100/120/150 % (entradas CTest `filedialog-dpr-*` e `filedialog-textfit-dpr*-font*` como `dialogskin`), claro e escuro, foco visível (varredura do w19), ordem de Tab = a medida, texto hostil (`<b>x&amp;`, U+202E, `\n`), nomes de 255 bytes, elisão **declarada**. TIMEOUT 600 nas entradas (item 37(h)). Começa quando FD-2a/b/c têm primeira versão; roda pelos dois sabores do build (`fluent`/`clean`). Estimativa: **6-9 h** (+ ajustes depois da medição da VM).
+**FD-4 Fidelity/robustness tests** — `tests/filedialog/tst_fdlook.cpp` (pixel, focus/Tab, textfit), new rows in `tests/textfit`, `tests/dialogtheme`.
+Done: DPR 1/1.5/2 × font 100/120/150 % (CTest entries `filedialog-dpr-*` and `filedialog-textfit-dpr*-font*` like `dialogskin`), light and dark, visible focus (w19 sweep), Tab order = the measured one, hostile text (`<b>x&amp;`, U+202E, `\n`), 255-byte names, **declared** elision. TIMEOUT 600 on the entries (item 37(h)). Starts when FD-2a/b/c have a first version; runs on both build flavors (`fluent`/`clean`). Estimate: **6-9 h** (+ adjustments after the VM measurement).
 
-**FD-5 CLI** — `explorerfdcli.{h,cpp}` (o hunk de `pcmanfm.cpp` antes do `Application` já existe, §3.3), `tests/test_cli.py` (+casos), `explorerqt.1.in` (man). Pronto: contrato do §4.1, códigos de saída, `--json`/`--print0`, nada de efeitos colaterais (não abre janela principal, não grava histórico, não consulta a instância primária). Testes: Python via `dbus-run-session`, diálogo dirigido por `setScriptForTesting` + variável de ambiente só em build de teste; abuso de argv (aspas, `--`, nomes com `\n`). Estimativa: **3-5 h**.
+**FD-5 CLI** — `explorerfdcli.{h,cpp}` (the `pcmanfm.cpp` hunk before the `Application` already exists, §3.3), `tests/test_cli.py` (+cases), `explorerqt.1.in` (man). Done: the §4.1 contract, exit codes, `--json`/`--print0`, no side effects (does not open the main window, does not write history, does not query the primary instance). Tests: Python through `dbus-run-session`, dialog driven by `setScriptForTesting` + an environment variable only in a test build; argv abuse (quotes, `--`, names with `\n`). Estimate: **3-5 h**.
 
-**FD-6 i18n** — `pcmanfm/translations/*.ts` (57 arquivos), `tools/i18n/en_catalog.py`. **Só depois do congelamento de strings** (fim de FD-2/FD-3). Todas as strings em `QCoreApplication::translate("ExplorerFileDialog", "...")` com literal (lupdate não vê variável de contexto, item 34(e)); um arquivo `explorerfdstrings.h` não ajuda (lupdate); fazer `lupdate` → `ts_merge_new.py` → `fill_en.py` com os dois caminhos `.ts` e varredura em tempo de execução em `en_US` (item 18). Os demais idiomas ficam com a fonte (pt-BR) até tradução real: dizer isso ao usuário. Estimativa: **2-3 h** + 1 h de revisão do en/en_GB.
+**FD-6 i18n** — `pcmanfm/translations/*.ts` (57 files), `tools/i18n/en_catalog.py`. **Only after the strings are frozen** (end of FD-2/FD-3). All strings in `QCoreApplication::translate("ExplorerFileDialog", "...")` with a literal (lupdate does not see a context variable, item 34(e)); an `explorerfdstrings.h` file does not help (lupdate); do `lupdate` → `ts_merge_new.py` → `fill_en.py` with both `.ts` paths and a run-time sweep in `en_US` (item 18). The other languages stay with the source (pt-BR) until real translation: tell the user so. Estimate: **2-3 h** + 1 h of en/en_GB review.
 
-**FD-7 Documentação** — `docs/fidelity/file-dialog.md` (medidas × implementado, no padrão MEDIDO/INFERIDO), `docs/fidelity/dialog-skin.md` (§2/§4 atualizados), `CHANGELOG.md`, `docs/ORIGIN.md` não. Estimativa: **2 h** (no fim; recebe a medição da VM).
+**FD-7 Documentation** — `docs/fidelity/file-dialog.md` (measurements × implemented, in the MEASURED/INFERRED pattern), `docs/fidelity/dialog-skin.md` (§2/§4 updated), `CHANGELOG.md`, `docs/ORIGIN.md` not. Estimate: **2 h** (at the end; receives the VM measurement).
 
-### 5.2 Ordem e caminho crítico
-`L0` → { `FD-1` ‖ `FD-2a` ‖ `FD-2b` ‖ `FD-2c` ‖ `FD-5` (parte CLI sem UI usa o stub)} → `FD-3` → `FD-4` ‖ `FD-6` → `FD-7` → porta final (gate de 2 sabores, ~15 min por sabor com `nice`, itens 32 da skill).
-Com 4-5 agentes em paralelo e a máquina compartilhada: **~2-3 dias corridos** até a fase 1 completa e verde (INCERTO: depende da carga — a skill registra builds de 10+ min e testes de UI que estouram o tempo sob carga 10). Soma do esforço dos lotes: **~50-75 h-agente**.
-Sem a medição da VM, FD-1/FD-2a/FD-5 já podem andar com `Policy` padrão; **FD-2b/FD-2c/FD-4 só fecham a fidelidade depois da medição**.
+### 5.2 Order and critical path
+`L0` → { `FD-1` ‖ `FD-2a` ‖ `FD-2b` ‖ `FD-2c` ‖ `FD-5` (the CLI part without UI uses the stub)} → `FD-3` → `FD-4` ‖ `FD-6` → `FD-7` → final gate (2-flavor gate, ~15 min per flavor with `nice`, skill items 32).
+With 4-5 agents in parallel and the shared machine: **~2-3 calendar days** to a complete, green phase 1 (UNCERTAIN: depends on load — the skill records builds of 10+ min and UI tests that time out under load 10). Sum of the batches' effort: **~50-75 agent-hours**.
+Without the VM measurement, FD-1/FD-2a/FD-5 can already proceed with the default `Policy`; **FD-2b/FD-2c/FD-4 only close fidelity after the measurement**.
 
-### 5.3 Pontos de conflito de arquivo (resolver antes)
-| arquivo | quem toca | como evitar |
+### 5.3 File conflict points (resolve beforehand)
+| file | who touches it | how to avoid |
 |---|---|---|
-| `pcmanfm/CMakeLists.txt`, `tests/CMakeLists.txt` | todos os lotes que criam arquivo | **L0** lista tudo de uma vez |
-| `pcmanfm/pcmanfm.cpp` (`application.cpp` não) | FD-5 (CLI) | o hunk já existe desde o L0 (§3.3); só FD-5 mexe no corpo em `explorerfdcli.*` |
-| `pcmanfm/explorerdialogskin.cpp` | FD-3 (propriedade/tamanho) | só FD-3; FD-2a só define a propriedade |
-| `pcmanfm/explorerbreadcrumb.*`, `explorerstyle_nav.*` | FD-2b, se precisar de hunk | só FD-2b; mudança mínima e com teste do app principal (`bars`, `nav-ui`) |
-| `pcmanfm/translations/*.ts`, `tools/i18n/en_catalog.py` | FD-6 (e qualquer lote que acrescente `tr`) | os outros lotes **não** regeneram `.ts`; FD-6 roda no fim (`--ours` + lupdate, item 35) |
-| `tests/dialogtheme`, `tests/dialogskin`, `tests/textfit/*` | FD-3 e FD-4 | FD-3 = só o necessário para não quebrar; FD-4 acrescenta depois |
-| `tests/test_cli.py` | FD-5 | só FD-5 |
-| `docs/fidelity/dialog-skin.md` | FD-3 (nota) e FD-7 | FD-7 consolida |
+| `pcmanfm/CMakeLists.txt`, `tests/CMakeLists.txt` | all the batches that create files | **L0** lists everything at once |
+| `pcmanfm/pcmanfm.cpp` (not `application.cpp`) | FD-5 (CLI) | the hunk has existed since L0 (§3.3); only FD-5 touches the body, in `explorerfdcli.*` |
+| `pcmanfm/explorerdialogskin.cpp` | FD-3 (property/size) | FD-3 only; FD-2a only defines the property |
+| `pcmanfm/explorerbreadcrumb.*`, `explorerstyle_nav.*` | FD-2b, if it needs a hunk | FD-2b only; minimal change, with a main-app test (`bars`, `nav-ui`) |
+| `pcmanfm/translations/*.ts`, `tools/i18n/en_catalog.py` | FD-6 (and any batch that adds `tr`) | the other batches do **not** regenerate `.ts`; FD-6 runs at the end (`--ours` + lupdate, item 35) |
+| `tests/dialogtheme`, `tests/dialogskin`, `tests/textfit/*` | FD-3 and FD-4 | FD-3 = only what is needed not to break; FD-4 adds afterwards |
+| `tests/test_cli.py` | FD-5 | FD-5 only |
+| `docs/fidelity/dialog-skin.md` | FD-3 (note) and FD-7 | FD-7 consolidates |
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 6. Segurança e privacidade
+## 6. Security and privacy
 
-1. **Nomes hostis**: toda cadeia derivada de nome de arquivo fora da célula da lista passa por `explorerSafeText` e vai a `Qt::PlainText` (título/linha do aviso de sobrescrever, rótulo «Nome», tooltips, popup do autocompletar, resultado do CLI em `--json` com escape correto). O **valor devolvido** ao chamador é o nome **real** (nunca o sanitizado): só a exibição é limpa. Teste: `<b>x&amp;`, U+202E, U+2066, `\n`, nome com `"` (quebra a lista entre aspas), ≥255 bytes, bytes não-UTF-8 (`CrumbIO::Entry::raw`).
-2. **TOCTOU no sobrescrever**: o aviso «já existe» baseado em `exists()` seguido de aceitar (como em `Fm::FileDialog::accept`, `filedialog.cpp:624-684`) tem janela de corrida. Projeto: decidir por `statx(AT_SYMLINK_NOFOLLOW)`, guardar identidade `(dev, ino, mtime ns, tipo)`, e `ExplorerFd::commit()` **reverifica logo antes de devolver**; se mudou desde a pergunta, pergunta de novo; pasta/dispositivo/FIFO/socket = recusa («Refuse»). O diálogo **não abre nem cria** o arquivo (quem grava é o chamador; a corrida entre o diálogo e a gravação não é do diálogo — documentar, e o `getSaveFileName` do app deve criar com `O_EXCL`/rename atômico onde confirmou «não existe»).
-3. **Symlinks**: ver §3 (`DontResolveSymlinks`); não seguir o último componente na decisão de sobrescrever; link para pasta aparece como pasta (como o `View` do app, `isDir()` do libfm segue o link: usar `lstat` quando a decisão importa — item 31 da skill).
-4. **Histórico «recentes»**: **não** gravar em `recently-used.xbel`, nem `Fm::Bookmarks`, nem `QSettings` do Qt (o `QFileDialog` grava `history`/`lastVisited`); só o que o §2.2 item 9 declara (tamanho/modo/larguras e, opcional e desligável, última pasta **por chamador**). Nada de lista de nomes digitados. Teste: `HOME` privado, abrir/aceitar, comparar a árvore de arquivos.
-5. **Rede/gvfs/FUSE travados na GUI**: nada de `QFile::exists`/`stat`/`opendir` na thread da GUI em caminho remoto (o problema do `gvfsd-trash`: skill itens 37 w19, 30-GUI file probes). Usar `CrumbIO::isRemoteMountCached`, `scan` com prazo e `timedOut`, `statx` em `pthread` com espera limitada (item 20/37(a); `-fno-exceptions`: sem `std::thread`). Resolução de caminho digitado remoto devolve `Typed::Remote` («verificando…», assíncrono). Teste com FIFO e com o stub de `g_file_query_info` (3,5 s de vigia).
-6. **Modal e foco**: escudo de entrada de 400 ms ao abrir (como as caixas do app, item 16), Enter só aciona o botão com foco, nada de roubo de foco por autocompletar; transiente do dono; Esc nunca aceita; diálogo não cria atalho global; Alt+F4 espontâneo = rejeitar. **No (c)**: um app malicioso/lento não pode empilhar diálogos — um por `handle`, com limite e `Request.Close`.
-7. **50 000 itens**: sem miniaturas, sem `QFileIconProvider`/MIME por arquivo (usar o que o `FolderModel` do libfm já cacheia; o patch `0006-foldermodel-hash-index` já cobre o índice), `uniformRowHeights` (cuidado do item 45(b): a altura da 1ª linha), proxy de filtro **O(n)** sem reordenar a cada tecla (debounce), autocompletar limitado (`kDefaultScanLimit`, `truncated`). Meta de teste: abrir pasta de 50 000 e digitar no filtro sem bloquear a thread da GUI > 100 ms (medir tempo de CPU da thread; INCERTO o limite até medir).
-8. **Caminho digitado**: sem expansão de `$VAR`/`%VAR%`/`~user` fora de `Policy` explícita (fase 1: só `~/`); sem executar nada; URL `file://` com `localhost`/UNC tratada como o item 38(d); `//host/x` não vira acesso de rede silencioso.
-9. **CLI / portal**: argumentos por argv, saída validada pelo adaptador, `uris` do portal só `file://` (a doc exige), tamanho máximo de lista/nome, nenhum shell, nenhum arquivo temporário previsível.
-10. **Código morto de `Fm::FileDialog`** do libfm: não usar; quando migrar o item 7 do §1, remover a dependência.
-
----------------------------------------------------------------------------------------------------------------------------------------------
-
-## 7. Perguntas objetivas para o agente de medição (além da lista já pedida a ele)
-
-A lista já pedida (não repetir): layout Abrir/Salvar/Pasta; foco/Tab/autocompletar/caminho digitado/curinga/erro de nome inexistente/confirmar sobrescrever/extensão padrão/múltipla seleção/duplo clique/atalhos/menus Organizar e visão/Nova pasta/redimensionar e memória/tema escuro/DPI.
-**Acrescentar** (cada uma com captura + UIA se possível):
-1. **Selecionar pasta**: é o seletor moderno (`IFileOpenDialog` com `PICKFOLDERS`: título «Selecionar Pasta», campo «Pasta:», botão «Selecionar pasta») ou a árvore antiga «Procurar Pasta» 320×320 (M-E §5)? Qual cada aplicativo comum usa? Medir os dois se os dois existirem.
-2. **Painel de navegação do diálogo**: itens e ordem (Início? Galeria? Acesso rápido, OneDrive, Este Computador, Rede, Bibliotecas?), largura em px, ícones (16 px), se mostra pastas fixadas do Acesso rápido, se é redimensionável por divisor.
-3. **Barra de endereço do diálogo**: botões Voltar/Avançar/Histórico/Subir existem? Campo «Pesquisar em <pasta>» (largura, texto, ícone, atalho Ctrl+E/F3); o que acontece ao digitar nele (filtra a pasta atual ou busca recursiva? aparece barra verde de progresso?); clique em área vazia/Alt+D/F4 → edição; Esc na edição.
-4. **Campo «Nome do arquivo»**: o dropdown lista o quê (nomes recentes digitados? arquivos da pasta?); autocompletar mostra arquivos ou só pastas, quando abre (a cada tecla? Tab?), selecionar do popup preenche e aceita ou só preenche; histórico persiste entre aberturas/aplicativos?
-5. **Digitar caminho**: pasta existente + Enter (navega e mantém o campo?), arquivo em outra pasta (`C:\x\y.txt`), caminho relativo, `..`, `%USERPROFILE%`/`~`, UNC `\\srv\x`, URL `https://`, `shell:Downloads`, nome com `<>:"/\|?*` (texto e **título** da mensagem), nome só com espaços/pontos, nome reservado (`CON`), nome > 255, caminho > 260; texto exato de cada aviso (para pt-BR) e o botão/foco padrão.
-6. **Salvar**: sobrescrever (a) arquivo somente-leitura, (b) arquivo em uso por outro processo, (c) pasta sem permissão, (d) nome só difere em maiúsculas, (e) nome igual a uma **pasta** existente; o que muda com «Todos os arquivos» (extensão não é acrescentada?); trocar o filtro «Salvar como tipo» **troca a extensão** já digitada?
-7. **Abrir**: arquivo inexistente digitado (texto/título exatos); pasta digitada em modo `ExistingFile`; vários nomes `"a" "b"`; selecionar vários e o texto que o campo mostra (aspas? só o último? «N arquivos»?); botão «Abrir» com campo vazio (desabilitado? abre a seleção?); menu do botão Abrir (seta ▾: «Abrir como somente leitura»?).
-8. **Filtro / curinga**: digitar `*.txt` + Enter muda o combo «Tipo» (para quê?) ou só filtra; o filtro digitado persiste ao navegar; combo «Tipo» lista rótulos exatos (`Documentos de texto (*.txt)`) e o que mostra sem detalhes.
-9. **Barra de comandos**: itens exatos de **Organizar ▾** neste diálogo (Recortar, Copiar, Colar, Desfazer, Refazer, Selecionar tudo, Layout ▸ (Painel de detalhes/visualização/navegação), Opções de pasta e pesquisa, Excluir, Renomear, Remover propriedades, Fechar); **Exibir/«Modos de exibição»** (ícones/lista/detalhes… quais), painel de visualização/detalhes (o que mostram), `?` de ajuda (abre o quê); estado desabilitado de cada item em Salvar × Abrir × Pasta.
-10. **Lista**: menu de contexto (itens e ordem; Excluir existe? vai para a Lixeira? Renomear inline? «Novo ▸»?), arrastar um arquivo **para fora** do diálogo (permitido?), cabeçalho: clique ordena, menu de colunas, colunas padrão e larguras, agrupamento; mensagem de pasta vazia («Esta pasta está vazia.»), de pasta sem permissão, de pesquisa sem resultado; seleção e foco da primeira linha ao abrir; digitar letra na lista pula para o item ou vai para o campo Nome?
-11. **Teclado**: ordem de Tab completa (Nome → Tipo → Abrir → Cancelar → lista → painel → endereço?), Alt+mnemônicos (`N` Nome, `T` Tipo, `S` Salvar / `A` Abrir), F4 / Alt+D / Ctrl+L / F6 / Ctrl+F / F5 / F2 / Delete / Backspace / Alt+← / Alt+↑ / Ctrl+Shift+N dentro do diálogo; Enter na lista sobre pasta; Enter com campo Nome com texto e item de lista selecionado (qual vence); Esc quando o popup de autocompletar está aberto.
-12. **Estado inicial**: pasta inicial quando o app não passa nenhuma (última pasta usada **por aplicativo**? global?), onde fica o foco, o que vem pré-selecionado no Nome, quando o app passa um nome sugerido; o que a janela mostra enquanto uma pasta grande/rede **carrega** (animação? tempo?).
-13. **Janela**: tamanho mínimo, comportamento de redimensionar (quais colunas crescem), posição lembrada, **memória de tamanho/modo/colunas entre aberturas**, janela dona escurecida/inativa, entrada na barra de tarefas, botões da faixa (só X, medido: confirmar nos três modos), Alt+Espaço.
-14. **Desempenho (opcional, mas útil)**: abrir uma pasta com 50 000 arquivos (tempo até a 1ª linha, se a lista aparece antes de terminar, o que acontece ao digitar no campo Nome/Pesquisa).
-15. **Escuro e DPI** além do M-E: hover/pressed/desabilitado dos botões e dos itens da lista **neste** diálogo, cor de foco/seleção da lista com e sem foco, 125 % / 150 % / 200 % (tamanho do quadro e fonte).
-16. **Rede**: caminho de rede inexistente/lento digitado no campo Nome ou endereço: o que a janela faz (congela? mostra aviso? quanto tempo?) e o texto do erro.
+1. **Hostile names**: every string derived from a file name outside the list cell goes through `explorerSafeText` and to `Qt::PlainText` (title/line of the overwrite warning, the "Nome" label, tooltips, autocompletion popup, the CLI result in `--json` with correct escaping). The **value returned** to the caller is the **real** name (never the sanitized one): only the display is cleaned. Test: `<b>x&amp;`, U+202E, U+2066, `\n`, a name with `"` (breaks the quoted list), ≥255 bytes, non-UTF-8 bytes (`CrumbIO::Entry::raw`).
+2. **TOCTOU in overwrite**: the "already exists" warning based on `exists()` followed by accepting (as in `Fm::FileDialog::accept`, `filedialog.cpp:624-684`) has a race window. Design: decide by `statx(AT_SYMLINK_NOFOLLOW)`, keep the identity `(dev, ino, mtime ns, type)`, and `ExplorerFd::commit()` **rechecks right before returning**; if it changed since the question, it asks again; folder/device/FIFO/socket = refusal ("Refuse"). The dialog **neither opens nor creates** the file (the caller writes; the race between the dialog and the write is not the dialog's — document it, and the app's `getSaveFileName` must create with `O_EXCL`/atomic rename where it confirmed "does not exist").
+3. **Symlinks**: see §3 (`DontResolveSymlinks`); do not follow the last component in the overwrite decision; a link to a folder shows as a folder (like the app's `View`, libfm's `isDir()` follows the link: use `lstat` when the decision matters — skill item 31).
+4. **"Recent" history**: do **not** write to `recently-used.xbel`, nor `Fm::Bookmarks`, nor Qt's `QSettings` (`QFileDialog` writes `history`/`lastVisited`); only what §2.2 item 9 declares (size/mode/widths and, optional and switchable off, the last folder **per caller**). No list of typed names. Test: private `HOME`, open/accept, compare the file tree.
+5. **Hung network/gvfs/FUSE in the GUI**: no `QFile::exists`/`stat`/`opendir` in the GUI thread on a remote path (the `gvfsd-trash` problem: skill items 37 w19, 30-GUI file probes). Use `CrumbIO::isRemoteMountCached`, `scan` with a deadline and `timedOut`, `statx` in a `pthread` with a bounded wait (item 20/37(a); `-fno-exceptions`: no `std::thread`). Resolving a typed remote path returns `Typed::Remote` ("verificando…" (checking…), asynchronous). Test with a FIFO and with the `g_file_query_info` stub (3.5 s watchdog).
+6. **Modal and focus**: 400 ms input shield on opening (like the app's boxes, item 16), Enter only triggers the focused button, no focus stealing by autocompletion; transient to the owner; Esc never accepts; the dialog creates no global shortcut; spontaneous Alt+F4 = reject. **In (c)**: a malicious/slow app must not be able to stack dialogs — one per `handle`, with a limit and `Request.Close`.
+7. **50 000 items**: no thumbnails, no per-file `QFileIconProvider`/MIME (use what libfm's `FolderModel` already caches; patch `0006-foldermodel-hash-index` already covers the index), `uniformRowHeights` (mind item 45(b): the height of the 1st row), an **O(n)** filter proxy without re-sorting on every key (debounce), limited autocompletion (`kDefaultScanLimit`, `truncated`). Test goal: open a 50 000-item folder and type in the filter without blocking the GUI thread for > 100 ms (measure the thread's CPU time; the limit is UNCERTAIN until measured).
+8. **Typed path**: no expansion of `$VAR`/`%VAR%`/`~user` outside an explicit `Policy` (phase 1: only `~/`); nothing is executed; a `file://` URL with `localhost`/UNC is handled like item 38(d); `//host/x` does not become silent network access.
+9. **CLI / portal**: arguments through argv, output validated by the adapter, the portal's `uris` only `file://` (the doc requires it), maximum size of list/name, no shell, no predictable temporary file.
+10. **Dead code of libfm's `Fm::FileDialog`**: do not use it; when migrating row 7 of §1, remove the dependency.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 8. Estimativa honesta (não prometer o que não medi)
+## 7. Objective questions for the measurement agent (beyond the list already requested from them)
 
-| lote | horas-agente | observação |
+The list already requested (do not repeat): Open/Save/Folder layout; focus/Tab/autocompletion/typed path/wildcard/nonexistent-name error/confirm overwrite/default extension/multiple selection/double click/shortcuts/Organize and view menus/New folder/resize and memory/dark theme/DPI.
+**Add** (each with a capture + UIA if possible):
+1. **Select folder**: is it the modern picker (`IFileOpenDialog` with `PICKFOLDERS`: title "Selecionar Pasta" (Select Folder), field "Pasta:" (Folder:), button "Selecionar pasta") or the old "Procurar Pasta" (Browse For Folder) tree 320×320 (M-E §5)? Which one does each common application use? Measure both if both exist.
+2. **Dialog navigation pane**: items and order (Home? Gallery? Quick access, OneDrive, This PC, Network, Libraries?), width in px, icons (16 px), whether it shows pinned Quick access folders, whether it is resizable by a divider.
+3. **Dialog address bar**: do Back/Forward/History/Up buttons exist? The "Pesquisar em <pasta>" (Search <folder>) field (width, text, icon, Ctrl+E/F3 shortcut); what happens when typing in it (filters the current folder or recursive search? does a green progress bar appear?); click on an empty area/Alt+D/F4 → editing; Esc while editing.
+4. **"Nome do arquivo" (File name) field**: what does the dropdown list (recently typed names? files in the folder?); does autocompletion show files or only folders, when does it open (on every key? Tab?), does selecting from the popup fill and accept or only fill; does the history persist between openings/applications?
+5. **Typing a path**: an existing folder + Enter (navigates and keeps the field?), a file in another folder (`C:\x\y.txt`), a relative path, `..`, `%USERPROFILE%`/`~`, UNC `\\srv\x`, URL `https://`, `shell:Downloads`, a name with `<>:"/\|?*` (text and **title** of the message), a name with only spaces/dots, a reserved name (`CON`), name > 255, path > 260; the exact text of each warning (for pt-BR) and the default button/focus.
+6. **Save**: overwriting (a) a read-only file, (b) a file in use by another process, (c) a folder without permission, (d) a name that differs only in case, (e) a name equal to an existing **folder**; what changes with "Todos os arquivos" (All files) (the extension is not added?); does changing the "Salvar como tipo" (Save as type) filter **change the extension** already typed?
+7. **Open**: a typed nonexistent file (exact text/title); a folder typed in `ExistingFile` mode; several names `"a" "b"`; selecting several and the text the field shows (quotes? only the last one? "N arquivos"?); the "Abrir" (Open) button with an empty field (disabled? opens the selection?); Open button menu (arrow ▾: "Abrir como somente leitura" (Open as read-only)?).
+8. **Filter / wildcard**: typing `*.txt` + Enter changes the "Tipo" combo (to what?) or only filters; does the typed filter persist when navigating; the "Tipo" combo lists exact labels (`Documentos de texto (*.txt)`) and what it shows without details.
+9. **Command bar**: exact items of **Organizar ▾** in this dialog (Cut, Copy, Paste, Undo, Redo, Select all, Layout ▸ (Details/Preview/Navigation pane), Folder and search options, Delete, Rename, Remove properties, Close); **View/"Modos de exibição"** (View modes) (icons/list/details… which ones), preview/details pane (what they show), the help `?` (opens what); the disabled state of each item in Save × Open × Folder.
+10. **List**: context menu (items and order; does Delete exist? does it go to the Recycle Bin? inline Rename? "Novo ▸" (New)?), dragging a file **out of** the dialog (allowed?), header: click sorts, column menu, default columns and widths, grouping; empty folder message ("Esta pasta está vazia."), folder without permission, search without results; selection and focus of the first row on opening; does typing a letter in the list jump to the item or go to the Name field?
+11. **Keyboard**: complete Tab order (Name → Type → Open → Cancel → list → pane → address?), Alt+mnemonics (`N` Name, `T` Type, `S` Save / `A` Open), F4 / Alt+D / Ctrl+L / F6 / Ctrl+F / F5 / F2 / Delete / Backspace / Alt+← / Alt+↑ / Ctrl+Shift+N inside the dialog; Enter on the list over a folder; Enter with text in the Name field and a list item selected (which wins); Esc when the autocompletion popup is open.
+12. **Initial state**: initial folder when the app passes none (last folder used **per application**? global?), where the focus is, what comes pre-selected in Name, when the app passes a suggested name; what the window shows while a large/network folder **loads** (animation? time?).
+13. **Window**: minimum size, resize behavior (which columns grow), remembered position, **memory of size/mode/columns between openings**, dimmed/inactive owner window, taskbar entry, strip buttons (X only, measured: confirm in the three modes), Alt+Space.
+14. **Performance (optional, but useful)**: opening a folder with 50 000 files (time to the 1st row, whether the list appears before finishing, what happens when typing in the Name/Search field).
+15. **Dark and DPI** beyond M-E: hover/pressed/disabled of the buttons and the list items in **this** dialog, focus/selection color of the list with and without focus, 125 % / 150 % / 200 % (frame size and font).
+16. **Network**: a nonexistent/slow network path typed in the Name field or address: what the window does (freezes? shows a warning? for how long?) and the error text.
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+## 8. Honest estimate (do not promise what I did not measure)
+
+| batch | agent-hours | note |
 |---|---|---|
-| L0 andaime | 0,5 | coordenador |
-| FD-1 núcleo | 4-6 | previsível |
-| FD-2a casca | 8-12 | depende da medição para foco/estados |
-| FD-2b partes (endereço/painel/vista/comandos) | 12-18 | **INCERTO**: reuso do `BreadcrumbBehavior` fora da `MainWindow` |
-| FD-2c rodapé/autocompletar/avisos | 8-12 | |
-| FD-3 integração | 3-4 | |
-| FD-4 testes de fidelidade | 6-9 | + retrabalho pós-medição |
+| L0 scaffold | 0.5 | coordinator |
+| FD-1 core | 4-6 | predictable |
+| FD-2a shell | 8-12 | depends on the measurement for focus/states |
+| FD-2b parts (address/pane/view/commands) | 12-18 | **UNCERTAIN**: reuse of `BreadcrumbBehavior` outside the `MainWindow` |
+| FD-2c footer/autocompletion/warnings | 8-12 | |
+| FD-3 integration | 3-4 | |
+| FD-4 fidelity tests | 6-9 | + rework after the measurement |
 | FD-5 CLI | 3-5 | |
-| FD-6 i18n | 2-3 | só com strings congeladas |
+| FD-6 i18n | 2-3 | only with frozen strings |
 | FD-7 docs | 2 | |
-| **Total fase 1** | **~50-75 h-agente** | **~2-3 dias corridos** com 4-5 agentes (INCERTO: carga da máquina, builds de 10+ min, gate de 2 sabores) |
-| (b) plugin QPlatformTheme | 4-7 dias | INCERTO; matriz de versões do Qt; sem cabeçalhos do Qt6 do sistema |
-| (c) backend de portal | 3-6 dias | INCERTO; serviço residente; testes em sessão privada |
+| **Total phase 1** | **~50-75 agent-hours** | **~2-3 calendar days** with 4-5 agents (UNCERTAIN: machine load, builds of 10+ min, 2-flavor gate) |
+| (b) QPlatformTheme plugin | 4-7 days | UNCERTAIN; Qt version matrix; no system Qt6 headers |
+| (c) portal backend | 3-6 days | UNCERTAIN; resident service; tests in a private session |
 
-Não medi: tempo de build do diálogo, custo de memória, comportamento real em Wayland, nem o comportamento do xdg-desktop-portal 1.20 instalado (só li a doc/código do ramo `main`).
+I did not measure: the dialog's build time, memory cost, real behavior on Wayland, nor the behavior of the installed xdg-desktop-portal 1.20 (I only read the docs/code of the `main` branch).
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 9. Decisões para o usuário (antes de abrir os lotes)
+## 9. Decisions for the user (before opening the batches)
 
-1. Confirmar **fase 1 = (a) + CLI**; (b)/(c) depois, separados.
-2. O app deve **sempre** mostrar o diálogo Win11 próprio (inclusive sob GTK/Portal)? (recomendo sim; `EXPLORER_FILE_DIALOG=qt` de retorno por uma versão.)
-3. Memória de **última pasta por chamador**: ligada ou desligada por padrão? (recomendo desligada até a VM mostrar o que o Windows faz; sem lista de recentes de qualquer modo.)
-4. Remotos (`sftp://`, `smb://`) já na fase 1 ou na fase 2? (recomendo 2.)
-5. Seletor de pasta: moderno (como `IFileOpenDialog`) ou árvore antiga? (depende da pergunta 1 do §7.)
-6. i18n: aceitar pt-BR + en/en_GB reais e os demais idiomas caindo para a fonte até haver tradução?
+1. Confirm **phase 1 = (a) + CLI**; (b)/(c) afterwards, separately.
+2. Should the app **always** show its own Win11 dialog (including under GTK/Portal)? (I recommend yes; `EXPLORER_FILE_DIALOG=qt` as a fallback for one version.)
+3. Memory of the **last folder per caller**: on or off by default? (I recommend off until the VM shows what Windows does; no recents list in any case.)
+4. Remote (`sftp://`, `smb://`) already in phase 1 or in phase 2? (I recommend 2.)
+5. Folder picker: modern (like `IFileOpenDialog`) or the old tree? (depends on question 1 of §7.)
+6. i18n: accept real pt-BR + en/en_GB and the other languages falling back to the source until there is a translation?
 
-## Fontes lidas nesta tarefa
-- Código do repositório (worktree `p8-w31-fd`, base 769a5fca) e `.deps/src/libfm-qt/src/{filedialog,filedialoghelper,pathedit}.*`.
+## Sources read in this task
+- Repository code (worktree `p8-w31-fd`, base 769a5fca) and `.deps/src/libfm-qt/src/{filedialog,filedialoghelper,pathedit}.*`.
 - `https://flatpak.github.io/xdg-desktop-portal/docs/` : `doc-org.freedesktop.portal.FileChooser.html`, `doc-org.freedesktop.impl.portal.FileChooser.html`, `portals.conf.html`, `writing-a-new-backend.html`.
-- `https://raw.githubusercontent.com/flatpak/xdg-desktop-portal/main/desktop-portal/xdp-portal-config.c` (descoberta de `.portal`, ramo `main`).
-- `https://doc.qt.io/qt-6/qfiledialog.html`, `https://doc.qt.io/qt-6/qpa.html`, e `src/gui/kernel/{qguiapplication,qplatformthemefactory}.cpp` do ramo `dev` do qtbase (via raw.githubusercontent.com).
-- Sistema (somente leitura): `/usr/share/xdg-desktop-portal/{x-cinnamon-portals.conf,portals/*.portal}`, `/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.gtk.service`, `dpkg -l`, `busctl --user list`.
+- `https://raw.githubusercontent.com/flatpak/xdg-desktop-portal/main/desktop-portal/xdp-portal-config.c` (`.portal` discovery, branch `main`).
+- `https://doc.qt.io/qt-6/qfiledialog.html`, `https://doc.qt.io/qt-6/qpa.html`, and `src/gui/kernel/{qguiapplication,qplatformthemefactory}.cpp` from qtbase's `dev` branch (via raw.githubusercontent.com).
+- System (read-only): `/usr/share/xdg-desktop-portal/{x-cinnamon-portals.conf,portals/*.portal}`, `/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.gtk.service`, `dpkg -l`, `busctl --user list`.
