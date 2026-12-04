@@ -16,6 +16,10 @@ PUBLIC_FILES = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', '
 # No local path or other machine detail in what a visitor reads first.
 NO_LOCAL_PATHS = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md',
                   'docs/INSTALL.md', 'docs/ARCHITECTURE.md']
+# Documents that must be written in English (the repository is public and English is the default language of the application).
+ENGLISH_FILES = ['README.md', 'CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/ORIGIN.md', 'docs/PUBLISHING_AUDIT.md', 'docs/perf/release-0.2.0-bench.md']
+PORTUGUESE_WORDS = re.compile(r'\b(para|uma|dos|das|você|não|são|também|arquivo|arquivos|pasta|janela|Lixeira|Início|Origem)\b')
+ALLOWED_ACCENTED = {'Luís'}   # a name in the list of upstream authors
 LINK = re.compile(r'(?<!\!)\[[^\]]*\]\(([^)\s]+)\)|!\[[^\]]*\]\(([^)\s]+)\)')
 
 
@@ -119,6 +123,51 @@ class PublicDocs(unittest.TestCase):
                 self.assertNotIn('/home/pedro', body)
                 self.assertNotRegex(body, r'(?i)\bonda\b')
                 self.assertNotRegex(body, r'\bw\d{2}[a-z]?\b')
+
+    def test_the_public_documents_are_in_english(self):
+        for rel in ENGLISH_FILES:
+            body = text(rel)
+            with self.subTest(rel):
+                accented = set(re.findall(r'\w*[ãõçáéíóúâêôàÃÕÇÁÉÍÓÚ]\w*', body)) - ALLOWED_ACCENTED
+                self.assertEqual(accented, set(), f'{rel} has words with Portuguese accents')
+                self.assertEqual(set(PORTUGUESE_WORDS.findall(body)), set(), f'{rel} has Portuguese words')
+
+    def test_the_0_2_0_changelog_entry_is_dated_and_organised_by_category(self):
+        changelog = text('CHANGELOG.md')
+        entry = changelog[changelog.index('## [0.2.0]'):changelog.index('## [0.1.0]')]
+        self.assertTrue(entry.startswith('## [0.2.0] - 2026-12-04'))
+        for heading in ('### Added', '### Changed', '### Fixed', '### Performance', '### Known limitations'):
+            self.assertIn(heading, entry)
+        notes = text('docs/RELEASE_NOTES_0.2.0.md')
+        for heading in ('## Download', '## What is new', '### Added', '### Changed', '### Fixed', '### Performance', '## Known limitations'):
+            self.assertIn(heading, notes)
+        self.assertIn('Released 2026-12-04', notes)
+
+    def test_the_release_notes_carry_the_package_and_the_checksum_placeholder_or_a_real_checksum(self):
+        notes = text('docs/RELEASE_NOTES_0.2.0.md')
+        self.assertIn('explorerqt_0.2.0_amd64.deb', notes)
+        m = re.search(r'SHA-256: `([^`]+)`', notes)
+        self.assertTrue(m, 'the download section must state the SHA-256 of the package')
+        self.assertTrue(m.group(1) == '@DEB_SHA256@' or re.fullmatch(r'[0-9a-f]{64}', m.group(1)), m.group(1))
+
+    def test_the_counts_quoted_by_the_release_documents_are_the_measured_ones(self):
+        import json
+        s = json.loads(text('docs/origin-stats.json'))
+        for rel in ('CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md'):
+            self.assertTrue(f"{s['ctest_entries']} CTest entries" in text(rel), f'{rel} must quote the measured number of CTest entries')
+        m = re.search(r'([\d.]+) % of the original PCManFM-Qt lines are still present', text('docs/RELEASE_NOTES_0.2.0.md'))
+        self.assertTrue(m)
+        self.assertEqual(m.group(1), f"{s['pct_base_surviving']:.1f}")
+
+    def test_the_publishing_audit_keeps_its_decision_block(self):
+        audit = text('docs/PUBLISHING_AUDIT.md')
+        decision = audit[audit.index('\n## Decision'):]
+        for heading in ('### (a) Screenshots of the real Windows interface', '### (b) Personal e-mail address'):
+            self.assertIn(heading, decision)
+        for part in decision.split('### (')[1:]:
+            self.assertRegex(part, r'(TODO-DECISION|Decided by and date: [^T\n]+)')   # open, or filled in by the coordinator
+        for needle in ('Windows UI screenshots', 'personal mailbox', 'Risks for the owner'):
+            self.assertIn(needle, audit)
 
     def test_the_contributors_file_states_the_licence_and_translation_rules(self):
         contributing = text('CONTRIBUTING.md')
