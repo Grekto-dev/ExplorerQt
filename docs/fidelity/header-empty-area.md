@@ -1,67 +1,67 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-# Barra de colunas: o espaço vazio à direita da última coluna (onda 46)
+# Column bar: the empty space to the right of the last column (wave 46)
 
-Pedido do usuário: «em anexo, estão como está a barra superior de colunas e como eu quero que fique». Duas capturas 1716x36 px, tema escuro, modo Detalhes
-(`header-empty-area/header-hoje.png` = como estava, `header-empty-area/header-quero.png` = como quer; originais em `.state/p8/w46/`).
+User request: "attached are how the top column bar looks now and how I want it to look". Two 1716x36 px captures, dark theme, Details mode
+(`header-empty-area/header-hoje.png` = how it was, `header-empty-area/header-quero.png` = how the user wants it; originals in `.state/p8/w46/`).
 
-## 1. A diferença (medida por PIL, não olhada)
+## 1. The difference (measured with PIL, not eyeballed)
 
-As duas imagens são idênticas EXCETO no retângulo x=651..1700, y=0..29: o espaço do cabeçalho à direita do divisor da última coluna («Tamanho», divisor em x=650)
-até a barra de rolagem. Hoje `#272727` (39,39,39); o usuário quer `#191919` (25,25,25) = a cor das seções do cabeçalho e do fundo da lista (abaixo de y=30 já é
-`#191919` nas duas). Texto, divisores (`#636363`), ordenação, largura e a barra de rolagem não mudam.
+The two images are identical EXCEPT in the rectangle x=651..1700, y=0..29: the header space to the right of the last column's divider ("Tamanho" (Size), divider at x=650)
+up to the scroll bar. Today it is `#272727` (39,39,39); the user wants `#191919` (25,25,25) = the color of the header sections and of the list background (below y=30 it is already
+`#191919` in both). Text, dividers (`#636363`), sorting, width and the scroll bar do not change.
 
-## 2. A causa (provada)
+## 2. The cause (proven)
 
-O `QHeaderView` pinta o espaço depois da última seção com `CE_HeaderEmptyArea` (no RTL, o espaço à ESQUERDA). Quem pinta é o QSS da janela, não o estilo:
+`QHeaderView` paints the space after the last section with `CE_HeaderEmptyArea` (in RTL, the space on the LEFT). What paints it is the window's QSS, not the style:
 
-* a folha da janela (`explorerStyleSheet`, `explorerchrome.cpp`) tem `QAbstractItemView { background:white; ... }`, e o cabeçalho **é** um `QAbstractItemView`;
-  no escuro o `ExplorerAnimation::themed()` troca `white` por `#272727` — a faixa clara da captura;
-* com uma regra de fundo na folha, `QStyleSheetStyle::drawControl(CE_HeaderEmptyArea)` volta SEM desenhar (`rule.hasDrawable()`, qstylesheetstyle.cpp do Qt 6.8) e deixa o fundo
-  da regra aparecer: o estilo local `ExplorerContentStyle` nunca recebe o `CE_HeaderEmptyArea` (provado com um `qInfo` no tratamento: zero chamadas; uma chamada direta
-  de `style()->drawControl(CE_HeaderEmptyArea, ...)` no cabeçalho real não pintava nada). Por isso um `case CE_HeaderEmptyArea` em `ExplorerContentStyle::drawControl`
-  (a cópia de `FdStyle`, do diálogo, que roda sem essa folha) NÃO resolve a janela principal: o conserto é na folha da lista.
+* the window's style sheet (`explorerStyleSheet`, `explorerchrome.cpp`) has `QAbstractItemView { background:white; ... }`, and the header **is** a `QAbstractItemView`;
+  in dark mode `ExplorerAnimation::themed()` swaps `white` for `#272727` — the light strip in the capture;
+* with a background rule in the style sheet, `QStyleSheetStyle::drawControl(CE_HeaderEmptyArea)` returns WITHOUT drawing (`rule.hasDrawable()`, qstylesheetstyle.cpp from Qt 6.8) and lets the rule's background
+  show through: the local style `ExplorerContentStyle` never receives the `CE_HeaderEmptyArea` (proven with a `qInfo` in the handler: zero calls; a direct call
+  of `style()->drawControl(CE_HeaderEmptyArea, ...)` on the real header painted nothing). That is why a `case CE_HeaderEmptyArea` in `ExplorerContentStyle::drawControl`
+  (the copy of the dialog's `FdStyle`, which runs without that style sheet) does NOT fix the main window: the fix is in the list's style sheet.
 
-Claro: o mesmo caminho dá `white` = `#ffffff`, igual às seções (`explorerContentTokens(false).background`) e à lista, então o claro nunca mostrou a faixa (medido antes e depois: 0 px de diferença).
+Light: the same path gives `white` = `#ffffff`, equal to the sections (`explorerContentTokens(false).background`) and to the list, so light mode never showed the strip (measured before and after: 0 px of difference).
 
-## 3. O conserto
+## 3. The fix
 
-`explorerContentStyleSheet()` (`pcmanfm/explorerstyle_content.cpp`) ganhou uma regra mais específica, só para o cabeçalho de uma lista de conteúdo:
+`explorerContentStyleSheet()` (`pcmanfm/explorerstyle_content.cpp`) gained a more specific rule, only for the header of a content list:
 
 ```
 QAbstractItemView[explorerContent="true"] QHeaderView { background:<tokens.background>; border:0; }
 ```
 
-`<tokens.background>` = `explorerContentTokens(dark).background` (`#ffffff` / `#191919`), a mesma cor que `CE_HeaderSection` usa para as seções e que a lista usa: a barra fica
-contínua em qualquer tema, LTR e RTL, com e sem barra de rolagem vertical, em qualquer DPR. Seções, divisores, indicador de ordenação, hover e larguras não mudam.
+`<tokens.background>` = `explorerContentTokens(dark).background` (`#ffffff` / `#191919`), the same color that `CE_HeaderSection` uses for the sections and that the list uses: the bar is
+continuous in any theme, LTR and RTL, with and without a vertical scroll bar, at any DPR. Sections, dividers, sort indicator, hover and widths do not change.
 
-Mesma folha em todo lugar onde o cabeçalho aparece com esse estilo (todos passam por `View::applyRubberBandStyle` → `explorerApplyContentTheme`): janela principal em Detalhes,
-Lixeira (6 colunas), pesquisa, abas e janelas novas. Este Computador, o painel de detalhes e as Preferências não têm esse cabeçalho. O diálogo de arquivos também chama `explorerApplyContentTheme` para a sua lista, então recebe a mesma
-regra; o `CE_HeaderEmptyArea` do seu `FdStyle` (`explorerfdparts.cpp`) fica como está (segunda guarda; `tst_fdparts` mede o resultado) e as duas pintam `tokens.background`.
+The same style sheet everywhere the header appears with this style (all go through `View::applyRubberBandStyle` → `explorerApplyContentTheme`): main window in Details,
+Trash (6 columns), search, tabs and new windows. This PC, the details pane and Preferences do not have this header. The file dialog also calls `explorerApplyContentTheme` for its list, so it gets the same
+rule; the `CE_HeaderEmptyArea` of its `FdStyle` (`explorerfdparts.cpp`) stays as it is (second guard; `tst_fdparts` measures the result) and both paint `tokens.background`.
 
-## 4. Antes → depois (app real, `tst_content headerEmptyAreaIsTheSectionColour`)
+## 4. Before → after (real app, `tst_content headerEmptyAreaIsTheSectionColour`)
 
-Grab de `QHeaderView::viewport()`, janela 1104 px, colunas Nome/Data/Tipo/Tamanho (a última com 80 e com 40 px, o mínimo):
+Grab of `QHeaderView::viewport()`, 1104 px window, columns "Nome"/"Data"/"Tipo"/"Tamanho" (Name/Date/Type/Size) (the last one at 80 and at 40 px, the minimum):
 
-| tema | antes (espaço vazio) | depois | seções / lista |
+| theme | before (empty space) | after | sections / list |
 |---|---|---|---|
-| escuro | `#272727` | `#191919` | `#191919` |
-| claro | `#ffffff` | `#ffffff` | `#ffffff` |
+| dark | `#272727` | `#191919` | `#191919` |
+| light | `#ffffff` | `#ffffff` | `#ffffff` |
 
-Diferença pixel a pixel antes×depois (escuro): exatamente o retângulo vazio (LTR x=602..fim, RTL x=0..fim da faixa; 326×29 px sem barra de rolagem, 310×29 com), 0 px fora dele;
-no claro 0 px.
+Pixel-by-pixel difference before×after (dark): exactly the empty rectangle (LTR x=602..end, RTL x=0..end of the strip; 326×29 px without a scroll bar, 310×29 with), 0 px outside it;
+in light 0 px.
 
-## 5. Windows (referência da VM, já medida)
+## 5. Windows (VM reference, already measured)
 
-* Escuro (`.state/p5/visual-20261118/vm-dark-details.png`, 1104x642): cabeçalho y=136..160 com divisores `#636363` em x=432/576/696/776; à direita do último divisor (x=777..1104)
-  o cabeçalho é `#191919`, igual ao fundo da lista.
-* Claro (`.state/fidelity/reference/phase5/light-20261114T193431Z/crops/A03.png`): à direita do último divisor (`#e5e5e5` em x=776) o cabeçalho é `#ffffff`, igual à lista.
+* Dark (`.state/p5/visual-20261118/vm-dark-details.png`, 1104x642): header y=136..160 with `#636363` dividers at x=432/576/696/776; to the right of the last divider (x=777..1104)
+  the header is `#191919`, equal to the list background.
+* Light (`.state/fidelity/reference/phase5/light-20261114T193431Z/crops/A03.png`): to the right of the last divider (`#e5e5e5` at x=776) the header is `#ffffff`, equal to the list.
 
-O Windows pinta o espaço vazio com a cor das seções; a captura «quero» do usuário é o mesmo resultado.
+Windows paints the empty space with the color of the sections; the user's "want" capture is the same result.
 
-## 6. Teste
+## 6. Test
 
-`tests/content/tst_content.cpp` `headerEmptyAreaIsTheSectionColour` (CTest `explorer-content`, DPR 1; `explorer-header-empty-area-dpr-1.5` / `-2` rodam só esse slot): 8 linhas
-(claro/escuro × LTR/RTL × com/sem barra de rolagem), cada uma com a última coluna em 80 e 40 px; todo pixel de toda coluna não coberta por seção, do topo à base do cabeçalho, tem que ser
-exatamente `explorerContentTokens().background`; o espaço é UMA faixa contínua no lado oposto à primeira seção; o divisor da última coluna (LTR) e o preenchimento da seção ficam como estavam.
-RED (regra removida): as 4 linhas escuras falham com `#272727`; as claras passam antes e depois (a cor já era a mesma).
-`EXPLORER_W46_SHOTS=<pasta>` grava os grabs.
+`tests/content/tst_content.cpp` `headerEmptyAreaIsTheSectionColour` (CTest `explorer-content`, DPR 1; `explorer-header-empty-area-dpr-1.5` / `-2` run only that slot): 8 rows
+(light/dark × LTR/RTL × with/without scroll bar), each with the last column at 80 and 40 px; every pixel of every column not covered by a section, from the top to the bottom of the header, must be
+exactly `explorerContentTokens().background`; the space is ONE continuous strip on the side opposite the first section; the last column's divider (LTR) and the section fill stay as they were.
+RED (rule removed): the 4 dark rows fail with `#272727`; the light ones pass before and after (the color was already the same).
+`EXPLORER_W46_SHOTS=<folder>` writes the grabs.

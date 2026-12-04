@@ -1,26 +1,26 @@
-# Integração da onda 13 (w13-del, w13-ren)
+# Wave 13 integration (w13-del, w13-ren)
 
-Autor: Grekto. Ramo `phase8/w13-int` (base `phase8/w12-int` `9088c58`), mesclas `--no-ff` nesta ordem: `phase8/w13-del` (`e2a356a`), `phase8/w13-ren` (`b4234ea`).
-Documentos de cada lado: [message-boxes.md](message-boxes.md) §M4 (w13-del), [rename-inline.md](rename-inline.md) e [dialogs-l8.md](dialogs-l8.md) (w13-ren).
+Author: Grekto. Branch `phase8/w13-int` (base `phase8/w12-int` `9088c58`), `--no-ff` merges in this order: `phase8/w13-del` (`e2a356a`), `phase8/w13-ren` (`b4234ea`).
+Documents from each side: [message-boxes.md](message-boxes.md) §M4 (w13-del), [rename-inline.md](rename-inline.md) and [dialogs-l8.md](dialogs-l8.md) (w13-ren).
 
-## Conflitos e como foram resolvidos
+## Conflicts and how they were resolved
 
-* `pcmanfm/explorersafetext.h` (adicionar/adicionar): `w13-del` criou `explorersafetext.{h,cpp}` com `PCManFM::explorerSafeText()`; `w13-ren` criou um
-  `explorersafetext.h` só de cabeçalho com `ExplorerSafeText::safeName()` (inline). Resultado: UM `explorersafetext.h` com as duas APIs e UMA implementação
-  (`explorersafetext.cpp`, a de `w13-del`); `ExplorerSafeText::safeName` é um inline que chama `PCManFM::explorerSafeText`. Os chamadores dos dois lados
-  ficaram como estavam (`explorerfileprompts.cpp`, `explorertransferdialog.cpp` usam `explorerSafeText`; `explorerrenameprompts.cpp`, `explorerchooser.cpp`,
-  `explorerneterrors.cpp` usam `safeName`). Regra única: controles, quebras de linha e formatação bidi viram U+FFFD; ZWJ/ZWNJ ficam.
-* `pcmanfm/explorertransferdialog.cpp` (conteúdo): os dois lados trocaram o `safeName` local por um delegado e incluíram o cabeçalho; ficou o de `w13-del`
-  (`return PCManFM::explorerSafeText(name)`) e um único `#include "explorersafetext.h"`.
-* `pcmanfm/CMakeLists.txt`, `tests/CMakeLists.txt`, `docs/fidelity/message-boxes.md`, `pcmanfm-qt_en.ts`, `pcmanfm-qt_en_GB.ts`, `tools/i18n/en_catalog.py`: o git
-  mesclou sem conflito (cada lado mexeu em um trecho: `w13-del` em `explorersafetext.cpp` e `tests/delpaths`; `w13-ren` nos catálogos). Ficaram `explorersafetext.cpp`
-  na lista do CMake e os dois conjuntos de testes (`delpaths`, `fileprompts`, `nav`; `rename`, `dialogs`, `neterrors`, `transient`). Os `.ts` foram conferidos
-  contra `lupdate` + `ts_merge_new.py`: +0 mensagens, 1502 em cada (ver [i18n-l6.md](i18n-l6.md)).
+* `pcmanfm/explorersafetext.h` (add/add): `w13-del` created `explorersafetext.{h,cpp}` with `PCManFM::explorerSafeText()`; `w13-ren` created a
+  header-only `explorersafetext.h` with `ExplorerSafeText::safeName()` (inline). Result: ONE `explorersafetext.h` with both APIs and ONE implementation
+  (`explorersafetext.cpp`, the one from `w13-del`); `ExplorerSafeText::safeName` is an inline that calls `PCManFM::explorerSafeText`. The callers on both sides
+  were left as they were (`explorerfileprompts.cpp`, `explorertransferdialog.cpp` use `explorerSafeText`; `explorerrenameprompts.cpp`, `explorerchooser.cpp`,
+  `explorerneterrors.cpp` use `safeName`). Single rule: controls, line breaks and bidi formatting become U+FFFD; ZWJ/ZWNJ stay.
+* `pcmanfm/explorertransferdialog.cpp` (content): both sides replaced the local `safeName` with a delegate and included the header; the one from `w13-del` was kept
+  (`return PCManFM::explorerSafeText(name)`) together with a single `#include "explorersafetext.h"`.
+* `pcmanfm/CMakeLists.txt`, `tests/CMakeLists.txt`, `docs/fidelity/message-boxes.md`, `pcmanfm-qt_en.ts`, `pcmanfm-qt_en_GB.ts`, `tools/i18n/en_catalog.py`: git
+  merged them without conflict (each side touched a different part: `w13-del` in `explorersafetext.cpp` and `tests/delpaths`; `w13-ren` in the catalogs). `explorersafetext.cpp`
+  stayed in the CMake list, and so did both sets of tests (`delpaths`, `fileprompts`, `nav`; `rename`, `dialogs`, `neterrors`, `transient`). The `.ts` files were checked
+  against `lupdate` + `ts_merge_new.py`: +0 messages, 1502 in each (see [i18n-l6.md](i18n-l6.md)).
 
-## Teste de integração (`tests/w13int`, CTest `w13int-dpr-{1,2}`)
+## Integration test (`tests/w13int`, CTest `w13int-dpr-{1,2}`)
 
-* `bothApisAreTheSameFunction`: `ExplorerSafeText::safeName` e `explorerSafeText` dão o mesmo resultado em nomes hostis; ZWJ fica, RLO vira U+FFFD, `<b>` passa como texto.
-* `theRuleIsDefinedOnce`: só `explorersafetext.cpp` contém o teste de categorias (sem segunda cópia).
-* `aLinkOverAFolderAsksTheTakenNameBoxWithTheUnifiedSafeName`: link para pasta renomeado sobre uma pasta (nome com RLO) NÃO mescla (caixa «Renomear Arquivo»,
-  não «Confirmar substituição de pasta»), a caixa mostra o nome já limpo e nada muda no disco.
-* `theDeleteBoxNamesAnItemThroughTheSameFunction`: as linhas da caixa de excluir/Lixeira não carregam bidi nem controles.
+* `bothApisAreTheSameFunction`: `ExplorerSafeText::safeName` and `explorerSafeText` give the same result on hostile names; ZWJ stays, RLO becomes U+FFFD, `<b>` goes through as text.
+* `theRuleIsDefinedOnce`: only `explorersafetext.cpp` contains the category test (no second copy).
+* `aLinkOverAFolderAsksTheTakenNameBoxWithTheUnifiedSafeName`: a link to a folder renamed over a folder (name with RLO) does NOT merge ("Renomear Arquivo" (Rename File) box,
+  not "Confirmar substituição de pasta" (Confirm folder replace)), the box shows the already-cleaned name and nothing changes on disk.
+* `theDeleteBoxNamesAnItemThroughTheSameFunction`: the lines of the delete/Trash box carry neither bidi nor controls.
