@@ -230,6 +230,7 @@ private Q_SLOTS:
         proxy.setSourceModel(&model);
         QTRY_COMPARE_WITH_TIMEOUT(proxy.rowCount(), 7, 10000);
         QTest::qWait(400);
+        // (the private mimeapps.list names the fake notepad for folders, shell scripts and shortcuts too: it must still not be drawn)
         for(const QString& name : {u"sub"_s, u"run.sh"_s}) {
             const auto info = infoOf(proxy, name);
             QVERIFY(info);
@@ -347,6 +348,30 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(px(decoration(proxy, u"a.txt"_s), 48) == makeIcon(48, qRgb(250, 120, 0), 7), 5000);
         setMimeapps({u"text/plain=fake-notepad.desktop"_s, u"video/mp4=fake-player.desktop"_s, u"audio/mpeg=fake-player.desktop"_s, u"image/png=fake-viewer.desktop"_s});
         QTRY_VERIFY_WITH_TIMEOUT(px(decoration(proxy, u"a.txt"_s), 48) == makeIcon(48, fillOf(48), 3), 5000);
+    }
+
+    // A burst of writes (an installer touches mimeapps.list and a dozen .desktop files) is ONE refresh of the known types, not one per event.
+    void aBurstOfChangesIsOneRefresh() {
+        ExplorerAppIcons::resetForTests();
+        Fm::FolderModel model;
+        const auto folder = load(dir_, model);
+        ExplorerFolderProxy proxy;
+        proxy.setSourceModel(&model);
+        QTRY_COMPARE_WITH_TIMEOUT(proxy.rowCount(), 7, 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(px(decoration(proxy, u"a.txt"_s), 48) == makeIcon(48, fillOf(48), 3), 5000);
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerAppIcons::pendingForTests(), 0, 5000);
+        QTest::qWait(700);
+        const int batches = ExplorerAppIcons::batchCountForTests();
+        for(int i = 0; i < 8; ++i) {
+            setMimeapps({u"text/plain=fake-notepad.desktop"_s, u"video/mp4=fake-player.desktop"_s, u"audio/mpeg=fake-player.desktop"_s, u"image/png=fake-viewer.desktop"_s,
+                         u"# burst %1"_s.arg(i)});
+            QTest::qWait(30);
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(ExplorerAppIcons::batchCountForTests() > batches, 5000);
+        QTest::qWait(1200);
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerAppIcons::pendingForTests(), 0, 5000);
+        qInfo() << "8 writes in 240 ms ->" << ExplorerAppIcons::batchCountForTests() - batches << "refresh batch(es)";
+        QVERIFY(ExplorerAppIcons::batchCountForTests() - batches <= 2);
     }
 
     // Removing the application (its .desktop file) puts the generic icon back; installing it again brings the icon back. No F5, nothing polled.
@@ -524,7 +549,8 @@ int main(int argc, char** argv) {
     for(const int s : kSizes) makeIcon(s, fillOf(s), 3).save(g_root + u"/share/icons/faketheme/apps/%1/fake-notepad.png"_s.arg(s));
     writeFile(g_root + u"/share/icons/parenttheme/index.theme"_s, "[Icon Theme]\nName=parenttheme\nDirectories=apps/48\n\n[apps/48]\nSize=48\nContext=Applications\nType=Fixed\n");
     makeIcon(48, qRgb(250, 120, 0), 7).save(g_root + u"/share/icons/parenttheme/apps/48/fake-player.png"_s);
-    writeFile(g_root + u"/config/mimeapps.list"_s, mimeapps({u"text/plain=fake-notepad.desktop"_s, u"video/mp4=fake-player.desktop"_s, u"audio/mpeg=fake-player.desktop"_s, u"image/png=fake-viewer.desktop"_s}).toUtf8());
+    writeFile(g_root + u"/config/mimeapps.list"_s, mimeapps({u"text/plain=fake-notepad.desktop"_s, u"video/mp4=fake-player.desktop"_s, u"audio/mpeg=fake-player.desktop"_s, u"image/png=fake-viewer.desktop"_s,
+                                                           u"inode/directory=fake-notepad.desktop"_s, u"application/x-shellscript=fake-notepad.desktop"_s, u"application/x-ms-shortcut=fake-notepad.desktop"_s}).toUtf8());
     PCManFM::Application app(argc, argv);
     app.init();
     app.settings().load(u"app-icons-test"_s);
