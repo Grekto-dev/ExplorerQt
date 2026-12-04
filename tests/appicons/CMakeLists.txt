@@ -14,3 +14,13 @@ foreach(_dpr IN ITEMS 1.5 2)
     set_tests_properties(appicons-dpr-${_dpr} PROPERTIES TIMEOUT 300
         ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endforeach()
+
+# The index.theme reader of the feature (w49): same answers as the first reader on tricky files and on the installed themes, and almost no malloc.
+add_executable(tst_appicons_theme tst_appicons_theme.cpp)
+target_compile_options(tst_appicons_theme PRIVATE -fexceptions)
+set_target_properties(tst_appicons_theme PROPERTIES AUTOUIC OFF ENABLE_EXPORTS ON)   # exports: the test's own malloc counter must win over libc's
+target_include_directories(tst_appicons_theme PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_appicons_theme PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME appicons-theme COMMAND tst_appicons_theme)
+set_tests_properties(appicons-theme PROPERTIES TIMEOUT 120
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")

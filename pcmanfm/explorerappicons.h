@@ -19,6 +19,7 @@
 #include <QImage>
 #include <QObject>
 #include <QString>
+#include <QStringList>
 
 namespace Fm { class FileInfo; }
 
@@ -61,6 +62,9 @@ int watchCountForTests();                         // GFileMonitors the singleton
 int knownTypesForTests();
 bool ineligibleForTests(const QString& mimeName); // the types that never get an application icon
 void invalidateForTests();                        // what a watcher event does, without the delay
+// What the index.theme reader makes of a file: one "rel|size|scale|min|max|threshold|type" per application directory (in lookup order), then one
+// "inherits:<name>" per parent theme. Empty list: no file / no keys. (tests/appicons compares it with the first reader, kept there as the reference)
+QStringList parseIndexThemeForTests(const QString& path);
 #endif
 
 }   // namespace ExplorerAppIcons
