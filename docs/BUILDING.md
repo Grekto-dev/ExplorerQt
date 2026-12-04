@@ -1,79 +1,82 @@
-# Compilação e ambiente de desenvolvimento
+# Building and development environment
 
-## Dependências e SDK
+## Dependencies and SDK
 
-O projeto requer Qt **6.6 ou superior**, libfm-qt **2.4** e lxqt-build-tools **2.4**, com CMake e Ninja. O script `scripts/build.sh` cria um **overlay privado** de libfm-qt dentro de `.state/libfm-overlay-prefix`, aplicando patches versionados e validando SHA-256 dos fontes upstream antes de compilar. A instalação ativa do sistema, `.deps/prefix` e overlays de outras worktrees não são alterados.
+The project requires Qt **6.6 or later**, libfm-qt **2.4** and lxqt-build-tools **2.4**, with CMake and Ninja. The `scripts/build.sh` script creates a **private overlay** of libfm-qt inside `.state/libfm-overlay-prefix`, applying versioned patches and validating the SHA-256 of the upstream sources before building. The active system installation, `.deps/prefix` and the overlays of other worktrees are left untouched.
 
-Neste checkout, o SDK de compilação fica em `.deps/`: Qt 6.8.3 (`linux_gcc_64`), libfm-qt 2.4.0, lxqt-build-tools 2.4.0, lxqt-menu-data 2.4.0, CMake 4.4.4 e Ninja 1.13.2, com bibliotecas de desenvolvimento adicionais extraídas sob `.deps/sysroot`. `.deps/env.sh` configura caminhos de ferramentas e runtime. Esses arquivos são locais a este checkout; para provisionar outro ambiente, consulte `.deps/BUILD_NOTES.md` (se disponível) e obtenha exatamente a revisão libfm-qt esperada pelo script.
+In this checkout, the build SDK lives in `.deps/`: Qt 6.8.3 (`linux_gcc_64`), libfm-qt 2.4.0, lxqt-build-tools 2.4.0, lxqt-menu-data 2.4.0, CMake 4.4.4 and Ninja 1.13.2, with additional development libraries extracted under `.deps/sysroot`. `.deps/env.sh` sets up the tool and runtime paths. These files are local to this checkout; to provision another environment, see `.deps/BUILD_NOTES.md` (if available) and obtain exactly the libfm-qt revision the script expects.
 
-## Build, CTest e execução isolada
+## Build, CTest and isolated execution
 
-Na raiz do repositório:
+From the repository root:
 
 ```bash
-./scripts/build.sh                 # RelWithDebInfo; overlay e app em .state
+./scripts/build.sh                 # RelWithDebInfo; overlay and app in .state
 ./scripts/build.sh Debug --overlay-prefix "$PWD/.state/libfm-overlay-prefix"
 uv tool run --from cmake ctest --test-dir .state/build --output-on-failure
-./scripts/run.sh [caminho-de-fixture]
+./scripts/run.sh [fixture-path]
 ```
 
-`build.sh` usa no máximo dois jobs para a dependência privada e dois para o app, testa Pillow/Xlib em `/usr/bin/python3` antes do configure, seleciona esse intérprete explicitamente e inclui os testes reais de transferência. Sem espaço/interpreter/dependências, falha com explicação; a suite não é pulada para produzir um falso verde. CTest é fornecido pelo pacote CMake (via `uv tool run --from cmake`), mesmo quando `ctest` não consta isoladamente no `PATH`.
+`build.sh` uses at most two jobs for the private dependency and two for the app, tests Pillow/Xlib in `/usr/bin/python3` before configuring, selects that interpreter explicitly and includes the real transfer tests. Without disk space, the interpreter or the dependencies, it fails with an explanation; the suite is never skipped to produce a false green. CTest is provided by the CMake package (via `uv tool run --from cmake`), even when `ctest` is not on its own in the `PATH`.
 
-O overlay e o app são instalados apenas em `.state/libfm-overlay-prefix` e `.state/install`. `run.sh` coloca o overlay primeiro no `LD_LIBRARY_PATH` e valida, sem executar o `main`, o artefato físico configurado em `share/explorerqt/private-libfm-runtime.txt`: o arquivo precisa estar nesse prefix, seu SONAME (lido com `readelf`) precisa apontar fisicamente para ele e o `ldd` do binário precisa resolver para o mesmo arquivo; um link de SONAME externo ou outra biblioteca vencendo a busca impede a inicialização. Para usar outro prefix privado, passe `--overlay-prefix PATH` a `build.sh` e exporte `LIBFMQT_OVERLAY_PREFIX=PATH` antes de `run.sh`; **PATH precisa ficar dentro do `.state/` desta worktree**. Os scripts recusam prefixos fora dela e não removem overlays compartilhados, `/usr`, `.deps/prefix` ou overlays de outras worktrees.
+The overlay and the app are installed only into `.state/libfm-overlay-prefix` and `.state/install`. `run.sh` puts the overlay first in `LD_LIBRARY_PATH` and validates, without running `main`, the physical artifact configured in `share/explorerqt/private-libfm-runtime.txt`: the file must be inside that prefix, its SONAME (read with `readelf`) must physically point to it, and the binary's `ldd` must resolve to the same file; an external SONAME link or another library winning the search prevents startup. To use another private prefix, pass `--overlay-prefix PATH` to `build.sh` and export `LIBFMQT_OVERLAY_PREFIX=PATH` before `run.sh`; **PATH must be inside the `.state/` of this worktree**. The scripts refuse prefixes outside it and do not remove shared overlays, `/usr`, `.deps/prefix` or the overlays of other worktrees.
 
-**Um único sabor de build.** A onda 15 removeu o tema de ícones «clean» e a opção `EXPLORER_ICON_THEME`: há só o tema Fluent embutido (diretório de build `.state/build-fluent`, `.state/w5a-configure.sh fluent`, `.state/gate.sh`, `ctest-par.sh <worktree> fluent 3`). O tema «Windows» é baixado em tempo de execução (nenhum ícone dele entra no build); ele exige `Qt6::Network` (já ligado) e, para o servidor de teste local com ícones sintéticos, `-DEXPLORER_TEST_HOOKS=ON` (padrão igual a `BUILD_TESTING`; **desligue** em builds distribuídos: `-DBUILD_TESTING=OFF` já faz isso). Ver `docs/fidelity/icon-themes.md`.
+**A single build flavor.** Wave 15 removed the "clean" icon theme and the `EXPLORER_ICON_THEME` option: there is only the embedded Fluent theme (build directory `.state/build-fluent`, `.state/w5a-configure.sh fluent`, `.state/gate.sh`, `ctest-par.sh <worktree> fluent 3`). The "Windows" theme is downloaded at run time (none of its icons enter the build); it requires `Qt6::Network` (already linked) and, for the local test server with synthetic icons, `-DEXPLORER_TEST_HOOKS=ON` (defaults to the same value as `BUILD_TESTING`; **turn it off** in distributed builds: `-DBUILD_TESTING=OFF` already does that). See `docs/fidelity/icon-themes.md`.
 
-## Guardas de fonte, caminhos e seleção de ABI
+## Source guards, paths and ABI selection
 
-Antes de qualquer `mkdir`, remoção ou extração do overlay,
-`scripts/fidelity/overlay-preflight.py` verifica os quatro destinos (fonte
-extraída, build da biblioteca, prefixo instalado e build dos testes). Rejeita
-`.state` como destino, `..`, symlinks no destino/ancestrais, escapes da `.state`
-física desta worktree, sobreposição entre destinos e sobreposição com a fonte
-do SDK. `build.sh` também valida seus diretórios de build/install antes de
-reconstruir o overlay. Não canonicalize previamente um argumento para esconder
-um symlink. Esta é uma guarda contra configuração estática insegura; não é uma
-sandbox contra outro processo hostil trocando entradas do filesystem durante o
-build.
+Before any `mkdir`, removal or extraction of the overlay,
+`scripts/fidelity/overlay-preflight.py` checks the four destinations (extracted
+source, library build, installed prefix and test build). It rejects `.state`
+itself as a destination, `..`, symlinks in the destination or its ancestors,
+escapes from the physical `.state` of this worktree, overlap between
+destinations and overlap with the SDK source. `build.sh` also validates its
+own build/install directories before rebuilding the overlay. Do not
+canonicalize an argument beforehand to hide a symlink. This is a guard against
+unsafe static configuration; it is not a sandbox against another, hostile
+process swapping filesystem entries during the build.
 
-A extração usa `git archive` da revisão completa
-`4294f29ed314388f1f6d051ae0128320354e417a`, não `cp` do checkout. Os hashes
-pinados são calculados sobre os blobs dessa revisão; arquivos ignorados,
-untracked e alterações locais não entram no overlay. `LICENSE` (LGPL) e
-`AUTHORS` upstream são preservados. Nenhuma operação escreve em `.deps`.
+The extraction uses `git archive` of the full revision
+`4294f29ed314388f1f6d051ae0128320354e417a`, not `cp` of the checkout. The
+pinned hashes are computed over the blobs of that revision; ignored files,
+untracked files and local changes do not enter the overlay. The upstream
+`LICENSE` (LGPL) and `AUTHORS` are preserved. No operation writes to `.deps`.
 
-`cmake/PrivateLibfm.cmake` invalida explicitamente `fm-qt6_DIR` antes da busca
-Config restrita ao prefixo solicitado. Além do arquivo de configuração,
-verifica o target shared importado, os caminhos físicos de todas as localizações
-importadas anunciadas e as localizações efetivamente resolvidas por
-`LOCATION_<CONFIG>` para cada configuração do gerador (ou `LOCATION` sem
-build type). Isso inclui `MAP_IMPORTED_CONFIG_<CONFIG>` e os defaults/cache
-`CMAKE_MAP_IMPORTED_CONFIG_<CONFIG>`, mesmo quando o destino não consta em
-`IMPORTED_CONFIGURATIONS`. A resolução fica com o próprio CMake, preservando
-ordem e entradas vazias dos mapeamentos. Referências primárias:
+`cmake/PrivateLibfm.cmake` explicitly invalidates `fm-qt6_DIR` before the
+Config search restricted to the requested prefix. Besides the configuration
+file, it checks the imported shared target, the physical paths of all the
+advertised imported locations and the locations actually resolved by
+`LOCATION_<CONFIG>` for each generator configuration (or `LOCATION` without a
+build type). This includes `MAP_IMPORTED_CONFIG_<CONFIG>` and the
+`CMAKE_MAP_IMPORTED_CONFIG_<CONFIG>` defaults/cache, even when the destination
+is not listed in `IMPORTED_CONFIGURATIONS`. Resolution is left to CMake
+itself, preserving the order and the empty entries of the mappings. Primary
+references:
 [LOCATION](https://cmake.org/cmake/help/latest/prop_tgt/LOCATION_CONFIG.html),
 [MAP_IMPORTED_CONFIG](https://cmake.org/cmake/help/latest/prop_tgt/MAP_IMPORTED_CONFIG_CONFIG.html)
-e `cmTarget::GetMappedConfig` em `Source/cmTarget.cxx` do CMake v3.18.0.
-Os includes de libfm expostos pelo target (inclusive system includes) e cada
-arquivo/diretório da árvore instalada são validados fisicamente. Cada entrada
-é verificada antes de enumerar seu conteúdo: symlinks de subdiretório que
-escapam são recusados sem percorrer a árvore externa. Isso cobre os headers
-`core/job.h`, `core/fileoperationjob.h`, `core/filetransferjob.h` e suas
-dependências internas, não apenas os sentinels. Dependências como GLib
-continuam podendo vir do SDK. Tanto `LIBFMQT_SOURCE_DIR` (nome legado) quanto
-`LIBFMQT_INCLUDE_DIR` devem agora ser o diretório de headers instalado no
-próprio prefixo: `PREFIX/include/libfm-qt6`. Não misture headers internos do
-checkout com uma biblioteca de outro build. A configuração independente do
-harness é protegida pelo mesmo módulo via `CMAKE_PROJECT_<nome>_INCLUDE`, sem
-alterar o código do harness.
+and `cmTarget::GetMappedConfig` in `Source/cmTarget.cxx` of CMake v3.18.0.
+The libfm includes exposed by the target (including system includes) and each
+file/directory of the installed tree are validated physically. Each entry is
+checked before its contents are enumerated: subdirectory symlinks that escape
+are refused without walking the external tree. This covers the headers
+`core/job.h`, `core/fileoperationjob.h`, `core/filetransferjob.h` and their
+internal dependencies, not just the sentinels. Dependencies such as GLib can
+still come from the SDK. Both `LIBFMQT_SOURCE_DIR` (legacy name) and
+`LIBFMQT_INCLUDE_DIR` must now be the installed headers directory inside the
+prefix itself: `PREFIX/include/libfm-qt6`. Do not mix the internal headers of
+the checkout with a library from another build. The harness's independent
+configuration is protected by the same module through
+`CMAKE_PROJECT_<name>_INCLUDE`, without changing the harness code.
 
-Cada configure aceito grava `private-libfm-selection.txt` no build, com config,
-biblioteca real por configuração e diretórios de headers selecionados. Trocar
-`--overlay-prefix` reconfigura essa seleção mesmo com cache antigo. O guard de
-runtime em `run.sh` é uma defesa adicional, não um substituto dessas validações.
+Each accepted configure writes `private-libfm-selection.txt` into the build,
+with the config, the real library per configuration and the selected header
+directories. Changing `--overlay-prefix` reconfigures this selection even with
+a stale cache. The runtime guard in `run.sh` is an additional defense, not a
+substitute for these validations.
 
-Regressões reproduzíveis (somente sandboxes pertencentes à tarefa em `.state`,
-clones/copias mock e sentinels; nunca apontar um teste destrutivo ao SDK real):
+Reproducible regressions (only sandboxes owned by the task under `.state`,
+mock clones/copies and sentinels; never point a destructive test at the real
+SDK):
 
 ```bash
 /usr/bin/python3 tests/test_overlay_safety.py -v
@@ -84,44 +87,45 @@ clones/copias mock e sentinels; nunca apontar um teste destrutivo ao SDK real):
 uv tool run --from cmake ctest --test-dir .state/build --output-on-failure
 ```
 
-O teste `test_private_libfm_cmake.py` requer um overlay já construído. No CTest,
-`LIBFMQT_OVERLAY_PREFIX` configurado é transmitido explicitamente como
-`L4_TEST_PREFIX`, sem depender dessa variável no shell. Para execução standalone
-com prefixo customizado, use
+The `test_private_libfm_cmake.py` test requires an already built overlay. In
+CTest, the configured `LIBFMQT_OVERLAY_PREFIX` is passed explicitly as
+`L4_TEST_PREFIX`, without depending on that variable in the shell. For a
+standalone run with a custom prefix, use
 `L4_TEST_PREFIX="$PWD/.state/overlay-custom" /usr/bin/python3 tests/test_private_libfm_cmake.py -v`.
-A cópia, as fontes do probe e os builds ficam em um diretório temporário exclusivo
-`private-libfm-*` dentro de `.state`, removido ao terminar, inclusive em falhas.
-Os caminhos físicos da cópia e do cleanup não podem coincidir nem se sobrepor
-(como ancestral, descendente ou alias por symlink) ao input. Nenhum prefixo fixo
-ou overlay de entrada é removido. Os logs do teste de cache persistem em
-`.state/authorized-build/private-libfm-*/`. O teste de segurança separado usa
-somente markers próprios em sandbox, incluindo a colisão com o antigo nome
-`cache-test-prefix`, e executa CTest com apenas um prefixo customizado existente.
-O teste de cache configura com `fm-qt6_DIR` obsoleto no SDK e depois
-com cache no overlay anterior. Um consumer mínimo compilado chama a API nova
-`FileOperation::setDialogFactory`, relinka após a troca e verifica com `dladdr`
-o caminho real da biblioteca carregada, registrando também `ldd`, sem abrir GUI.
-Os cinco testes de overlay, pacote, fixtures, runtime e cache estão registrados no CTest; cada um grava seus logs persistentes em um diretório próprio sob `.state/` (`authorized-build/` para o cache, `build-safety-logs/` para as guardas de pacote, `runtime-safety-logs/` para o runtime), ou em `.state/libfm-logs-*` quando esse nome colide fisicamente com o overlay de entrada.
-Os fixtures negativos de pacote verificam config e biblioteca por symlink,
-localização genérica/per-config externa, mapeamentos target/default/cache em
-single e multi-config, headers individuais e subdiretórios por symlink. Ambos
-os testes de seleção criam seus diretórios de logs, sem depender de execução
-anterior. Mutações opcionais `FM_GUARD_MUTATION=map` e
-`FM_GUARD_MUTATION=headers` retiram só a guarda correspondente na cópia do
-módulo usada pelos fixtures e devem deixar seus testes negativos vermelhos.
-Os testes de fonte verificam que arquivos ocultos/untracked e `AUTHORS` sujo não são copiados,
-preservando o `LICENSE` exato do pin.
+The copy, the probe sources and the builds live in an exclusive temporary
+directory `private-libfm-*` inside `.state`, removed on exit, including on
+failures. The physical paths of the copy and of the cleanup must not coincide
+with or overlap the input (as ancestor, descendant or symlink alias). No fixed
+prefix or input overlay is removed. The logs of the cache test persist in
+`.state/authorized-build/private-libfm-*/`. The separate safety test uses only
+its own markers in a sandbox, including the collision with the old name
+`cache-test-prefix`, and runs CTest with only one existing custom prefix.
+The cache test configures with a stale `fm-qt6_DIR` in the SDK and then
+with a cache pointing at the previous overlay. A minimal compiled consumer
+calls the new API `FileOperation::setDialogFactory`, relinks after the switch
+and checks with `dladdr` the real path of the loaded library, also recording
+`ldd`, without opening a GUI.
+The five tests for overlay, package, fixtures, runtime and cache are registered in CTest; each one writes its persistent logs to its own directory under `.state/` (`authorized-build/` for the cache, `build-safety-logs/` for the package guards, `runtime-safety-logs/` for the runtime), or to `.state/libfm-logs-*` when that name physically collides with the input overlay.
+The negative package fixtures check config and library through symlinks,
+external generic/per-config location, target/default/cache mappings in
+single- and multi-config, individual headers and subdirectories through
+symlinks. Both selection tests create their log directories, without relying
+on a previous run. Optional mutations `FM_GUARD_MUTATION=map` and
+`FM_GUARD_MUTATION=headers` remove only the corresponding guard in the copy of
+the module used by the fixtures and must leave their negative tests red.
+The source tests verify that hidden/untracked files and a dirty `AUTHORS` are not copied,
+preserving the exact `LICENSE` of the pin.
 
-O harness de overlay validado por hashes e os patches aplicados ficam em `patches/libfm-qt/` e `scripts/fidelity/build-libfm-overlay.sh`. A API cooperativa de pausa só é oferecida para uma cópia local de um arquivo regular com o checkpoint GIO; os demais modos mantêm a apresentação de transferência sem botão de pausa. O cancelamento continua sendo o cancelamento real de `Fm::FileOperation`.
+The hash-validated overlay harness and the applied patches live in `patches/libfm-qt/` and `scripts/fidelity/build-libfm-overlay.sh`. The cooperative pause API is only offered for a local copy of a regular file with the GIO checkpoint; the other modes keep the transfer presentation without a pause button. Cancellation remains the real cancellation of `Fm::FileOperation`.
 
-Testes pesados materializam arquivos reais (incluindo 2 GiB e, no teste da pausa visual, 4 GiB), verificam espaço livre antes de escrever e validam destino/progresso/ACK. Não use o suite pesado em disco com menos de 12 GiB livres. `EXPLORER_TRANSFER_UI_SCREENSHOT=/caminho/arquivo.png` grava a captura do diálogo observado pelo QtTest. A aplicação em execução para prova visual deve usar um display isolado Xephyr e uma sessão D-Bus privada; nunca `:0` nem a VM Windows.
+Heavy tests materialize real files (including 2 GiB and, in the visual pause test, 4 GiB), check free space before writing and validate destination/progress/ACK. Do not use the heavy suite on a disk with less than 12 GiB free. `EXPLORER_TRANSFER_UI_SCREENSHOT=/path/file.png` writes the capture of the dialog observed by QtTest. The running application used for visual proof must use an isolated Xephyr display and a private D-Bus session; never `:0` and never the Windows VM.
 
-A configuração do SDK inclui os caminhos locais absolutos definidos por `.deps/env.sh`; esse SDK não é relocável. Nenhuma compilação/execução deste procedimento instala dependências de sistema ou muda o gerenciador padrão de arquivos.
-
-
-## Instalação estável (uso diário)
-
-`scripts/build.sh RelWithDebInfo` (padrão) compila o app **e** o overlay da libfm-qt otimizados (`LIBFMQT_OVERLAY_BUILD_TYPE` acompanha o tipo; `Debug` continua disponível). O prefixo relocável, o atalho de usuário e a prova de relocação estão em [INSTALL.md](INSTALL.md): `scripts/make-portable-prefix.sh`, `scripts/install-user.sh`, `scripts/verify-relocation.py`.
+The SDK configuration includes the absolute local paths defined by `.deps/env.sh`; this SDK is not relocatable. No build/run in this procedure installs system dependencies or changes the default file manager.
 
 
-Empacotamento para uso diário (prefixo relocável, `.deb`, requisitos como `patchelf` fixado por versão/hash e rede): `docs/INSTALL.md`.
+## Stable installation (daily use)
+
+`scripts/build.sh RelWithDebInfo` (the default) builds the app **and** the libfm-qt overlay optimized (`LIBFMQT_OVERLAY_BUILD_TYPE` follows the type; `Debug` remains available). The relocatable prefix, the user shortcut and the relocation proof are described in [INSTALL.md](INSTALL.md): `scripts/make-portable-prefix.sh`, `scripts/install-user.sh`, `scripts/verify-relocation.py`.
+
+
+Packaging for daily use (relocatable prefix, `.deb`, requirements such as `patchelf` pinned by version/hash, and network access): `docs/INSTALL.md`.

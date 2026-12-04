@@ -1,127 +1,127 @@
-# Revisão limitada de ownership UI/X11
+# Limited UI/X11 ownership review
 
-## Escopo
+## Scope
 
-Correções dos achados S1/L1 da revisão de `597b585`, restritas ao harness de
-seleção. Não há alteração de aplicação de produção, pintura, proxy de estilo,
-DND, ícones ou backend.
+Fixes for findings S1/L1 of the review of `597b585`, restricted to the
+selection harness. There is no change to the production application, painting,
+the style proxy, DND, icons or the backend.
 
-## Cadeia de roteamento investigada
+## Routing chain investigated
 
-Fontes primárias do Qt, tag `v6.8.3`:
+Qt primary sources, tag `v6.8.3`:
 
 - `qtbase/src/gui/kernel/qguiapplication.cpp`,
-  `QGuiApplicationPrivate::createPlatformIntegration()`: lê `QT_QPA_PLATFORM`,
-  permite que `-platform`/`--platform` o substituam e processa o caminho do plugin.
+  `QGuiApplicationPrivate::createPlatformIntegration()`: reads `QT_QPA_PLATFORM`,
+  lets `-platform`/`--platform` override it and processes the plugin path.
 - `qtbase/src/plugins/platforms/xcb/qxcbintegration.cpp`,
-  `QXcbIntegration::QXcbIntegration()`: processa `-display`/`--display` e passa o
-  destino explícito a `QXcbConnection`.
+  `QXcbIntegration::QXcbIntegration()`: processes `-display`/`--display` and
+  passes the explicit target to `QXcbConnection`.
 - `qtbase/src/plugins/platforms/xcb/qxcbconnection_basic.cpp`,
-  `QXcbBasicConnection::QXcbBasicConnection()`: abre o destino explícito ou,
-  na ausência dele, `DISPLAY`; com `xcb_xlib`, o XCB compartilha esse `Display`.
-- O SDK instalado expõe `QNativeInterface::QX11Application::display()` em
+  `QXcbBasicConnection::QXcbBasicConnection()`: opens the explicit target or,
+  in its absence, `DISPLAY`; with `xcb_xlib`, XCB shares that `Display`.
+- The installed SDK exposes `QNativeInterface::QX11Application::display()` in
   `QtGui/qguiapplication_platform.h`.
 
-A verificação antiga de uma conexão Xlib separada não vinculava a rota Qt.
-A solução mínima é falhar antes do construtor quando o modo XTEST contém
-qualquer override de display/plataforma/caminho de plugin ou quando
-`QT_QPA_PLATFORM` não é exatamente `xcb`. Não removemos argumentos de `argv`.
-Depois do construtor, antes de `app.init()`, exigimos um `Display` Qt não nulo e
-verificamos seu próprio socket contra a identidade do Xephyr reservado.
-Não há fallback para uma nova conexão quando a interface nativa está ausente.
-Os modos não XTEST continuam aceitando a plataforma offscreen dos testes.
+The old check of a separate Xlib connection did not bind the Qt route.
+The minimal solution is to fail before the constructor when the XTEST mode
+contains any display/platform/plugin-path override or when
+`QT_QPA_PLATFORM` is not exactly `xcb`. We do not remove arguments from `argv`.
+After the constructor, before `app.init()`, we require a non-null Qt `Display`
+and check its own socket against the identity of the reserved Xephyr.
+There is no fallback to a new connection when the native interface is absent.
+The non-XTEST modes keep accepting the offscreen platform of the tests.
 
-O negativo do runner agora escolhe `:2`, ou `:3` se o alvo legítimo for `:2`,
-e verifica a distinção antes de iniciar o subprocesso. Esses números são apenas
-strings para rejeição: o negativo não abre nenhum desses destinos.
+The runner's negative case now picks `:2`, or `:3` if the legitimate target is `:2`,
+and checks the distinction before starting the subprocess. These numbers are
+only strings for rejection: the negative case does not open any of these targets.
 
-## Cobertura e evidências locais
+## Coverage and local evidence
 
-Artefatos ignorados em `.state/authorized-ui/`:
+Ignored artifacts in `.state/authorized-ui/`:
 
-- `routing-red/`: o filho com `-platform offscreen` completou o caso (exit 0),
-  quando deveria ser rejeitado (exit 2).
-- `mismatch-red/`: com Xephyr próprio em `:19`, a asserção de distinção falhou
-  antes de iniciar o subprocesso; não se reproduziu o defeito iniciando outro WM.
-- `routing-green/`, `native-19/`, `native-2/`: rejeição e fluxos nativos.
-- `ctest.log`: suite completa configurada, incluindo regressões anteriores.
-- `ldd.log`: Qt 6.8.3 do SDK e libfm-qt do overlay privado desta worktree.
-- `mutations/`, `mutation-routing/`, `mutation-fixed-target/`: cópias compiladas
-  com retirada da guarda pré-Qt e retorno ao alvo fixo; ambos os testes ficam RED.
+- `routing-red/`: the child with `-platform offscreen` completed the case (exit 0),
+  when it should have been rejected (exit 2).
+- `mismatch-red/`: with its own Xephyr on `:19`, the distinction assertion failed
+  before starting the subprocess; the defect was not reproduced by starting another WM.
+- `routing-green/`, `native-19/`, `native-2/`: rejection and native flows.
+- `ctest.log`: full configured suite, including earlier regressions.
+- `ldd.log`: Qt 6.8.3 from the SDK and libfm-qt from the private overlay of this worktree.
+- `mutations/`, `mutation-routing/`, `mutation-fixed-target/`: compiled copies
+  with the pre-Qt guard removed and with a return to the fixed target; both tests go RED.
 - `qt-peer-fault.c`, `actual-qt-peer-rejected/`, `mutant-separate-accepts/`:
-  interposição local falsifica apenas o PID retornado por SO_PEERCRED para o
-  socket Qt. A versão corrigida rejeita antes de QtTest; o mutante que consulta
-  uma conexão Xlib nova aceita. Todas as conexões reais continuam no Xephyr
-  próprio, sem injetar input nessa contraprova.
+  a local interposition forges only the PID returned by SO_PEERCRED for the Qt
+  socket. The fixed version rejects before QtTest; the mutant that queries
+  a new Xlib connection accepts. All real connections remain on the
+  dedicated Xephyr, with no input injected in this counter-proof.
 
-`qtRoutingGuardDoesNotConsumeQtTestArguments` exercita a política pura sem abrir
-conexões: opções curtas/longas, valores separados/com `=`, argumentos truncados,
-plataforma ausente/vazia/fallback/parametrizada e argumentos QtTest. O caso
-nativo verifica rejeição por subprocesso e executa um caso nomeado com relatório
-JUnit. `test_selection_wrapper.py` verifica ausência de Popen, execução de
-casos, abertura Xlib e XTEST no negativo, inclusive com alvo legítimo `:19`.
-As verificações nativas prévias de seleção, DND e limpeza continuam presentes.
+`qtRoutingGuardDoesNotConsumeQtTestArguments` exercises the pure policy without opening
+connections: short/long options, separated/`=` values, truncated arguments,
+missing/empty/fallback/parameterized platform and QtTest arguments. The native
+case checks rejection by subprocess and runs a named case with a JUnit
+report. `test_selection_wrapper.py` checks the absence of Popen, case
+execution, Xlib opening and XTEST in the negative case, including with the legitimate target `:19`.
+The earlier native checks for selection, DND and cleanup remain in place.
 
-## Limites
+## Limits
 
-A política é deliberadamente conservadora: no modo XTEST, overrides são
-rejeitados mesmo quando repetem o destino aprovado. Não é uma sandbox contra
-código malicioso com o mesmo UID nem contra plugins/SDK adulterados. A integração
-nativa depende da interface X11 do Qt usado; sua ausência resulta em rejeição.
-A contraprova de credenciais e os binários mutantes são evidências locais,
-não novos alvos do CTest. Não houve VM, integração de backend ou novo estudo de
-paridade Windows nesta rodada. Baselines históricas não devem ser normalizadas.
+The policy is deliberately conservative: in XTEST mode, overrides are
+rejected even when they repeat the approved target. It is not a sandbox against
+malicious code with the same UID nor against tampered plugins/SDK. The native
+integration depends on the X11 interface of the Qt in use; its absence results in rejection.
+The credentials counter-proof and the mutant binaries are local evidence,
+not new CTest targets. There was no VM, backend integration or new Windows
+parity study in this round. Historical baselines must not be normalized.
 
-## Contrato C: ambiente e término precoce (2026-11-13)
+## Contract C: environment and early termination (2026-11-13)
 
-A suíte `selection-wrapper-safety` não exige `TMPDIR`: cada teste aloca um
-workspace exclusivo sob `.state/selection-wrapper-tests` da própria worktree,
-com remoção por `TemporaryDirectory`/`addCleanup`. O CTest não precisa herdar
-variáveis do Hermes. Para a reserva comum, o runner usa o `TMPDIR` herdado ou,
-se ausente, `.state/selection-x11-scratch` junto ao fonte; só depois cria o
-`TMPDIR` particular da execução em `<artifacts>/tmp`. `TEMP`/`TMP` não são
-interpretados como a reserva comum. Runners que compartilham um display devem
-compartilhar a mesma base de reserva; isso não é uma reserva global entre
-bases independentes nem uma sandbox contra processos do mesmo UID.
+The `selection-wrapper-safety` suite does not require `TMPDIR`: each test allocates
+an exclusive workspace under `.state/selection-wrapper-tests` of the worktree itself,
+removed through `TemporaryDirectory`/`addCleanup`. CTest does not need to inherit
+Hermes variables. For the common reservation, the runner uses the inherited `TMPDIR` or,
+if absent, `.state/selection-x11-scratch` next to the source; only then does it create the
+run's private `TMPDIR` in `<artifacts>/tmp`. `TEMP`/`TMP` are not
+interpreted as the common reservation. Runners that share a display must
+share the same reservation base; this is not a global reservation across independent
+bases nor a sandbox against processes of the same UID.
 
-A identidade de um Xephyr já morto pode falhar por zumbi (`Dead process`) ou
-por `/proc` ausente. O helper local `server_identity` consulta `Popen.poll()`
-somente ao classificar essa falha: se a morte for confirmada, usa o mesmo
-diagnóstico `Xephyr exited before opening <display>` da fronteira posterior à
-identidade. Se o filho ainda estiver vivo, preserva o erro de identidade.
-Nada nessa classificação autoriza uma conexão ou relaxa PID/starttime, peer
-do socket, ancestralidade, rota Qt ou argumentos QtTest.
+The identity of an already dead Xephyr can fail because of a zombie (`Dead process`) or
+because of a missing `/proc`. The local helper `server_identity` consults `Popen.poll()`
+only when classifying this failure: if the death is confirmed, it uses the same
+diagnostic `Xephyr exited before opening <display>` as the boundary after the
+identity. If the child is still alive, it preserves the identity error.
+Nothing in this classification authorizes a connection or relaxes PID/starttime, socket
+peer, ancestry, Qt route or QtTest arguments.
 
-A regressão determinística usa filhos Python sem X11, controlados no seam de
-`Popen`/identidade: exit 7 observado com `waitid(WNOWAIT)` deixa um zumbi real;
-`wait()` força a variante recolhida; outro filho é encerrado após obter a
-identidade; um erro sentinela com filho vivo é a contraprova. Não há servidor
-falso, corrida repetida até passar ou conexão ao desktop pessoal. As quatro
-fronteiras são cruzadas com `TMPDIR` presente/ausente, sempre com `TEMP`/`TMP`
-em scratch autorizado. Cada linha exige exit 2, diagnóstico específico, zero
-WM/sessão/aberturas Xlib/input, filho recolhido e lock novamente adquirível.
-Os diretórios XDG/tmp e `xephyr.log` são evidências persistentes permitidas;
-`ownership.json`, `wm.log` e resultado de sessão não podem existir nesses
-negativos. Os workspaces temporários de cada linha são removidos; arquivos
-de lock do scratch estável permanecem intencionalmente, sem trocar inode.
+The deterministic regression uses Python children without X11, controlled at the
+`Popen`/identity seam: exit 7 observed with `waitid(WNOWAIT)` leaves a real zombie;
+`wait()` forces the reaped variant; another child is terminated after obtaining the
+identity; a sentinel error with a live child is the counter-proof. There is no fake
+server, no race repeated until it passes and no connection to the personal desktop. The four
+boundaries are crossed with `TMPDIR` present/absent, always with `TEMP`/`TMP`
+in an authorized scratch. Each row requires exit 2, a specific diagnostic, zero
+WM/session/Xlib openings/input, a reaped child and a lock that can be acquired again.
+The XDG/tmp directories and `xephyr.log` are permitted persistent evidence;
+`ownership.json`, `wm.log` and the session result must not exist in these
+negative cases. The temporary workspaces of each row are removed; lock files
+in the stable scratch remain intentionally, without changing inode.
 
-Evidência desta rodada em `.state/infra-contract/ui/` (ignorada pelo Git):
+Evidence from this round in `.state/infra-contract/ui/` (ignored by Git):
 
-- RED sem `TMPDIR`: seis `KeyError` em sete testes; GREEN após base explícita.
-- RED determinístico: quatro falhas exatas de diagnóstico, duas por fronteira
-  anterior à identidade; GREEN na matriz de oito combinações. Contraprova do
-  filho vivo preserva o erro sentinela. Mutante de identidade bruta produz
-  quatro falhas; mutante que ignora o alvo produz três, sem side effects X11.
-- Wrapper repetido duas vezes em cada ambiente e CTest do wrapper em ambos;
-  CTest UI/baseline/wrapper, além de build do alvo com dois jobs e loader
-  físico do overlay privado conferido.
-- Xephyr próprio `:24`: ownership, roteamento, cleanup, seleção, gestos de
-  arquivos, composição alpha, lifetime do proxy e política DND; `:19` e `:2`:
-  ownership, roteamento e cleanup. Provas ao vivo de PID/starttime/parent e
-  `SO_PEERCRED`, seguidas de confirmação de reap/socket livre. Um driver por
-  vez. Nenhum input em `:0`/`:1`; o display herdado apenas hospeda o Xephyr.
+- RED without `TMPDIR`: six `KeyError` in seven tests; GREEN after an explicit base.
+- Deterministic RED: four exact diagnostic failures, two per boundary
+  before the identity; GREEN across the matrix of eight combinations. The
+  live-child counter-proof preserves the sentinel error. The raw-identity mutant produces
+  four failures; the mutant that ignores the target produces three, with no X11 side effects.
+- Wrapper run twice in each environment and wrapper CTest in both;
+  CTest UI/baseline/wrapper, plus a target build with two jobs and the
+  physical loader of the private overlay checked.
+- Dedicated Xephyr `:24`: ownership, routing, cleanup, selection, file
+  gestures, alpha compositing, proxy lifetime and DND policy; `:19` and `:2`:
+  ownership, routing and cleanup. Live proofs of PID/starttime/parent and
+  `SO_PEERCRED`, followed by confirmation of reap/free socket. One driver at a
+  time. No input on `:0`/`:1`; the inherited display only hosts the Xephyr.
 
-O resultado estruturado registra os logs, limites e SHAs. A rodada não executa
-transferências pesadas nem amplia o escopo para backend/buildguardas/VM. O
-snapshot específico antes/depois deve ser comparado separadamente da baseline
-histórica; diferenças já existentes nesta última não são apagadas ou corrigidas.
+The structured result records the logs, limits and SHAs. The round does not run
+heavy transfers nor widen the scope to backend/build guards/VM. The specific
+before/after snapshot must be compared separately from the historical
+baseline; differences already present in the latter are neither erased nor fixed.

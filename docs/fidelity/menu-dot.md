@@ -1,22 +1,22 @@
-# Marca de opção dos menus: o ponto (onda 45)
+# Menu option mark: the dot (wave 45)
 
-Decisão do dono: o menu **Classificar** marca a coluna ativa e a direção (Crescente/Decrescente) com um PONTO, «como na VM» (antes: o visto ✓, commit e23e00c7).
+Owner's decision: the **Classificar** (Sort by) menu marks the active column and the direction ("Crescente"/"Decrescente", Ascending/Descending) with a DOT, "as in the VM" (before: the check mark ✓, commit e23e00c7).
 
-## Medida (VM, menu Classificar da Lixeira, escuro, 100 %)
+## Measurement (VM, Recycle Bin Sort by menu, dark, 100%)
 
-`.state/p8/w32-ref/full/menus-dark/mn-dark-lixeira-none-Classificar.png` (e `mn-dark-comum-none-Visualizar.png`, o mesmo ponto):
+`.state/p8/w32-ref/full/menus-dark/mn-dark-lixeira-none-Classificar.png` (and `mn-dark-comum-none-Visualizar.png`, the same dot):
 
-* caixa de **6 × 6 px** com um círculo de diâmetro 5 centrado (raio 2,5); borda do menu em x = 373 (1 px), interior a partir de 374, ponto em x = 392..397 → **18 px dentro do interior = 19 px da borda externa**; centro na vertical da linha (linhas de 32 px, ponto em y 77..82 na primeira);
-* pixels (valor do canal R sobre o fundo 43): `99 99 | 171 207 207 171 | 99 207 207 207 207 99 | ...` — cobertura de um círculo R 2,5 em cima de pixels inteiros;
-* **cor**: núcleo 207 sobre 44 = branco a 77,2 % (a cor secundária de texto do Windows escuro, `TextFillColorSecondary` #C5FFFFFF). **Claro: preto a 62 %, INFERIDO do token do WinUI — não há captura clara do menu Classificar (só a escura).**
-* o texto da linha começa 44 px dentro do interior (o app já tem o texto em x ≈ 45 da borda externa).
+* a **6 × 6 px** box with a circle of diameter 5 centered (radius 2.5); menu border at x = 373 (1 px), interior from 374, dot at x = 392..397 → **18 px inside the interior = 19 px from the outer border**; centered vertically on the row (32 px rows, dot at y 77..82 in the first);
+* pixels (R channel value over background 43): `99 99 | 171 207 207 171 | 99 207 207 207 207 99 | ...` — coverage of a circle of R 2.5 over whole pixels;
+* **color**: core 207 over 44 = white at 77.2% (the secondary text color of dark Windows, `TextFillColorSecondary` #C5FFFFFF). **Light: black at 62%, INFERRED from the WinUI token — there is no light capture of the Sort by menu (only the dark one).**
+* the row text starts 44 px inside the interior (the app already has the text at x ≈ 45 from the outer border).
 
-## Como o app faz
+## How the app does it
 
-`pcmanfm/explorermenudot.{h,cpp}`: um `QIconEngine` que só pinta no estado `On` (marcado). Um menu com QSS desenha o ÍCONE de uma ação marcável no lugar do visto; as oito colunas e as duas direções do `menuSorting` ganham esse ícone (`MainWindow`, junto dos `QActionGroup`). O estilo, a direção do layout (espelha em RTL: 19 px da borda direita) e o DPR (o ícone é pintado em pixels do dispositivo, `scaledPixmap`) fazem o resto. A cor segue a paleta (`ExplorerAnimation::darkMode()`).
+`pcmanfm/explorermenudot.{h,cpp}`: a `QIconEngine` that only paints in the `On` (checked) state. A menu with QSS draws the ICON of a checkable action in place of the check mark; the eight columns and the two directions of `menuSorting` get that icon (`MainWindow`, next to the `QActionGroup`s). The style, the layout direction (mirrors in RTL: 19 px from the right border) and the DPR (the icon is painted in device pixels, `scaledPixmap`) do the rest. The color follows the palette (`ExplorerAnimation::darkMode()`).
 
-Só o menu Classificar mudou (a barra de comandos, o submenu «Classificar» do `···` e a barra de menus compartilham o mesmo `QMenu`). As três linhas não exclusivas (Pastas primeiro, Ocultos por último, Diferenciar maiúsculas e minúsculas) e todos os outros menus do app mantêm o visto. O menu «Visualizar» do Windows também usa o ponto (`mn-dark-comum-none-Visualizar.png`: Detalhes e Painel de detalhes) — o app ainda não o desenha como o Windows; fica para outro lote.
+Only the Sort by menu changed (the command bar, the "Classificar" submenu of `···` and the menu bar share the same `QMenu`). The three non-exclusive rows ("Pastas primeiro", "Ocultos por último", "Diferenciar maiúsculas e minúsculas": folders first, hidden last, case sensitive) and all the other menus of the app keep the check mark. The Windows "Visualizar" (View) menu also uses the dot (`mn-dark-comum-none-Visualizar.png`: "Detalhes" and "Painel de detalhes", Details and Details pane) — the app does not draw it like Windows yet; left for another batch.
 
-## Teste
+## Test
 
-`explorer-sort-menu` (+ `-dpr-1.5`, `-dpr-2`, tela grande para o menu não quebrar em duas colunas): pixels do popup real, claro/escuro, LTR/RTL: caixa 6 × 6 (10..12 a 200 %), a 19 px da borda (espelhado em RTL), centrado na linha, círculo de diâmetro 5 na cor do texto a 77,2 % / 62 % (tolerância 4 % da amplitude a 100 %), nada nas linhas inativas, o ponto anda com o clique. Mutações: posição −1 px, retângulo no lugar do círculo, cor opaca → todas reprovam. RED antes: o visto (7 × 7).
+`explorer-sort-menu` (+ `-dpr-1.5`, `-dpr-2`, large screen so the menu does not break into two columns): pixels of the real popup, light/dark, LTR/RTL: 6 × 6 box (10..12 at 200%), at 19 px from the border (mirrored in RTL), centered on the row, circle of diameter 5 in the text color at 77.2% / 62% (tolerance 4% of the amplitude at 100%), nothing on the inactive rows, the dot follows the click. Mutations: position −1 px, rectangle in place of the circle, opaque color → all fail. RED before: the check mark (7 × 7).
