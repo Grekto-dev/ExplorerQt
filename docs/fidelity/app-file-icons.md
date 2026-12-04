@@ -1,218 +1,220 @@
-# Ícones de arquivo conforme o aplicativo padrão (onda 47)
+# File icons following the default application (wave 47)
 
-Pedido do usuário: «um sistema que mude os ícones por tipo de arquivo conforme o app padrão definido para abri-lo, assim como é no Explorador do Windows».
-Este documento tem duas partes: **(1) a medição na VM** (o que o Explorador faz, com o mecanismo no registro) e **(2) o desenho no app** (preenchida junto
-com a implementação, no fim do arquivo).
+User request: “a system that changes the icons by file type according to the default app set to open it, just like in Windows Explorer”.
+This document has two parts: **(1) the VM measurement** (what Explorer does, with the registry mechanism) and **(2) the design in the app** (filled in together
+with the implementation, at the end of the file).
 
-Fonte da medição: VM de referência (Windows 11 26H2, build 26300.9711, pt-BR, 1440×900, 96 dpi, escala 100 %), 2026-12-04. Capturas, tabelas e scripts em
-`.state/p8/w47/vm/` (**fora do repositório**: são arte e marcas de terceiros, usadas só como referência de medição; nada disso é copiado para o código, os
-recursos ou os pacotes). Notepad++ 8.9.9.1 (instalador assinado «NOTEPAD++», sha256 `ce3267f5…3152`) e VLC 3.0.24 (assinado «VideoLAN», sha256 `d711e1e1…2ff3`) foram
-instalados só para o teste e **desinstalados no fim** (a associação de arquivos voltou ao estado inicial: ver «Estado final da VM»).
+Measurement source: reference VM (Windows 11 26H2, build 26300.9711, pt-BR, 1440×900, 96 dpi, 100 % scale), 2026-12-04. Captures, tables and scripts in
+`.state/p8/w47/vm/` (**outside the repository**: they are third-party art and trademarks, used only as measurement reference; none of it is copied into the code, the
+resources or the packages). Notepad++ 8.9.9.1 (signed installer “NOTEPAD++”, sha256 `ce3267f5…3152`) and VLC 3.0.24 (signed “VideoLAN”, sha256 `d711e1e1…2ff3`) were
+installed only for the test and **uninstalled at the end** (the file association went back to the initial state: see “Final VM state”).
 
-## O que foi medido e como
+Windows pt-BR strings are quoted as measured; the English meaning follows in parentheses where needed.
 
-* `icondump.ps1`: para cada um dos 32 arquivos da pasta de teste (um por tipo, conteúdo real para imagem/vídeo/áudio/zip) chama `SHGetFileInfo`
-  (`ICONLOCATION`, `TYPENAME`, `SYSICONINDEX`) e `SHGetImageList` (16, 32, 48, 256 px) e grava cada quadro em PNG (`icons/icons-<estado>/`, `table.json`).
-* `scene.ps1`: o Explorador real (janela 1440×852 sem mexer no dpi), nas visões Detalhes, Lista, Ícones pequenos, médios (48), grandes (96), extra grandes (256) e
-  Blocos, nos esquemas **claro e escuro**, antes e depois (`shots/{factory,after}-{light,dark}-<visão>-{top,end}.png`); `extras.ps1`: painel de detalhes,
-  resultados de pesquisa e o diálogo Abrir (`shots/after-dark-x-*.png`).
-* Os apps padrão foram definidos **pela interface** (Configurações > Aplicativos > Aplicativos padrão > tipo de arquivo; para o Notepad++, que não se registra,
-  «Escolha um aplicativo no seu PC»), o que grava o hash do Windows; nada foi forjado no registro.
-* Estados: **de fábrica** → **depois** (VLC padrão de `.mp4 .mkv .mp3 .avi .flac`; Notepad++ padrão de `.txt .log .ini .json .md .csv .py`) → **órfão** (os dois
-  desinstalados, associações mantidas) → **restaurado** (associações desfeitas; os quadros de 128 imagens são idênticos aos de fábrica, diferença máxima de 1 no
-  canal alfa por arredondamento do GDI+).
+## What was measured and how
 
-## O mecanismo (medido no registro e no Explorador)
+* `icondump.ps1`: for each of the 32 files in the test folder (one per type, real content for image/video/audio/zip) calls `SHGetFileInfo`
+  (`ICONLOCATION`, `TYPENAME`, `SYSICONINDEX`) and `SHGetImageList` (16, 32, 48, 256 px) and writes each frame to PNG (`icons/icons-<state>/`, `table.json`).
+* `scene.ps1`: the real Explorer (1440×852 window without touching the dpi), in the Details, List, Small icons, Medium (48), Large (96), Extra large (256) and
+  Tiles views, in the **light and dark** schemes, before and after (`shots/{factory,after}-{light,dark}-<view>-{top,end}.png`); `extras.ps1`: details pane,
+  search results and the Open dialog (`shots/after-dark-x-*.png`).
+* The default apps were set **through the interface** (Settings > Apps > Default apps > file type; for Notepad++, which does not register itself,
+  “Escolha um aplicativo no seu PC” (Choose an app on your PC)), which writes the Windows hash; nothing was forged in the registry.
+* States: **factory** → **after** (VLC default for `.mp4 .mkv .mp3 .avi .flac`; Notepad++ default for `.txt .log .ini .json .md .csv .py`) → **orphan** (both
+  uninstalled, associations kept) → **restored** (associations undone; the frames of 128 images are identical to the factory ones, maximum difference of 1 in the
+  alpha channel from GDI+ rounding).
 
-1. **Qual aplicativo (ProgID).** O padrão por usuário do Windows 11 b26300 fica em
-   `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\<.ext>\UserChoiceLatest\ProgId\ProgId`; o `UserChoice\ProgId` antigo continua lá com o valor
-   antigo e **é ignorado** quando o `Latest` existe (`.mp4`: `UserChoice` = Media Player, `Latest` = `VLC.mp4`, o Explorador e as Configurações mostram o VLC).
-   Sem escolha do usuário vale `HKCR\.<ext>` (padrão = ProgID); sem nada, o tipo **não tem aplicativo**. A escolha do usuário vence o padrão de `HKCR`: o
-   instalador do VLC trocou `HKCR\.mp4` para `VLC.mp4`, e o `.mp4` continuou com o ícone do Media Player até o usuário escolher o VLC.
-2. **Qual ícone.** O do `DefaultIcon` do ProgID efetivo:
-   * ProgID de aplicativo empacotado (Bloco de Notas, Media Player, Fotos): `@{pacote?ms-resource://…/Assets/txtfile.png}`, o logotipo de tipo de arquivo do
-     manifesto (a **arte é do próprio aplicativo**: folha com linhas, folha com engrenagem, folha com o logotipo do player, o ladrilho das Fotos);
-   * ProgID com `DefaultIcon` de executável (`VLC.mp4` → `"…\vlc.exe",0`; `MSEdgeHTM` → `msedge.exe,0`; `MSEdgePDF` → `msedge.exe,11`; `batfile`,
-     `dllfile` → `imageres.dll,-N`): o quadro do ícone naquele arquivo/índice;
-   * ProgID **sem** `DefaultIcon` (o que o Windows cria para «Escolha um aplicativo no seu PC», `Applications\notepad++.exe`; o Notepad++ não registra nada
-     nem tem `Applications\` próprio): o **primeiro ícone do próprio executável**;
-   * **sem aplicativo** ou com o aplicativo removido: a **folha branca genérica**.
-3. **Não existe «selo».** O ícone do aplicativo **substitui** o ícone do tipo na caixa inteira (o cone do VLC e o camaleão do Notepad++ ocupam os 96 px, sem
-   folha por baixo e sem emblema). O Explorador pede o quadro do executável do tamanho da visão (16 / 32 / 48 / 256; em «grandes» (96) usa o de 256 reduzido: erro médio 2,7/255 contra 26,7 do de 48 ampliado):
-   o desenho de 16 px do Notepad++ não é o de 48 reduzido.
-4. **Mesmo ícone em todo lugar**: Detalhes, Lista, Blocos, Pequenos/Médios/Grandes/Extra grandes, painel de detalhes (ícone grande de 256 px no topo e o de 32 ao
-   lado do nome), resultados de pesquisa, diálogo Abrir. **Claro e escuro são idênticos** (o ícone do aplicativo não tem variante por esquema).
-5. **Miniaturas continuam** (imagem e vídeo: o quadro do vídeo, a própria imagem). Nos **vídeos** cuja aplicação padrão é um programa clássico (VLC) o
-   Explorador desenha o **ícone do aplicativo como carimbo no canto inferior direito da miniatura**: é o quadro do ícone de **16 px** em «Médios» (48),
-   de ~24 px em «Grandes» (96) e de **48 px** em «Extra grandes» (256) (casamento pixel a pixel contra o quadro 16/48 do `SHGetImageList`: erro médio 0,05/255),
-   colado à borda inferior direita da miniatura (em «Médios» o carimbo passa 2 px da borda direita). **Não** aparece para o Media Player nem para as Fotos
-   (aplicativos empacotados) nem numa **imagem** (`.png` com o Notepad++ padrão: miniatura limpa). Áudio e documentos não têm miniatura: levam o ícone
-   do aplicativo (item 3).
-6. **Coluna «Tipo»** também muda (`AVI Video File (VLC)`: o `FriendlyTypeName` do ProgID; Notepad++: `Arquivo INI`, texto genérico «Arquivo <EXT>»).
-   Medido por tipo e por estado na Parte 3 (onda 49), que implementa o equivalente.
-7. **Aplicativo removido, associação mantida** (estado «órfão»): volta a folha genérica (`SYSICONINDEX` 0) e o nome do tipo passa a ser o do ProgID antigo; o
-   Explorador não mostra ícone «quebrado». Mesma regra que adotamos: sem aplicativo resolvível = ícone genérico atual.
-8. **Quando atualiza**: ao definir o padrão pela interface, uma janela do Explorador aberta depois já mostra os ícones novos; instalar/desinstalar sem mexer
-   na associação não muda nada (a escolha é do usuário).
+## The mechanism (measured in the registry and in Explorer)
 
-## Tabela tipo × aplicativo × ícone (conteúdo de `shots/` e `icons/`)
+1. **Which application (ProgID).** The per-user default in Windows 11 b26300 lives in
+   `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\<.ext>\UserChoiceLatest\ProgId\ProgId`; the old `UserChoice\ProgId` is still there with the old
+   value and **is ignored** when `Latest` exists (`.mp4`: `UserChoice` = Media Player, `Latest` = `VLC.mp4`, Explorer and Settings show VLC).
+   Without a user choice `HKCR\.<ext>` applies (default = ProgID); with nothing, the type **has no application**. The user's choice beats the `HKCR` default: the
+   VLC installer switched `HKCR\.mp4` to `VLC.mp4`, and `.mp4` kept the Media Player icon until the user chose VLC.
+2. **Which icon.** That of the effective ProgID's `DefaultIcon`:
+   * packaged-app ProgID (Notepad, Media Player, Photos): `@{package?ms-resource://…/Assets/txtfile.png}`, the file-type logo from the
+     manifest (the **art belongs to the application itself**: sheet with lines, sheet with a gear, sheet with the player logo, the Photos tile);
+   * ProgID with an executable `DefaultIcon` (`VLC.mp4` → `"…\vlc.exe",0`; `MSEdgeHTM` → `msedge.exe,0`; `MSEdgePDF` → `msedge.exe,11`; `batfile`,
+     `dllfile` → `imageres.dll,-N`): the icon frame at that file/index;
+   * ProgID **without** `DefaultIcon` (what Windows creates for “Escolha um aplicativo no seu PC”, `Applications\notepad++.exe`; Notepad++ registers nothing
+     nor has its own `Applications\`): the **first icon of the executable itself**;
+   * **no application** or with the application removed: the **generic white sheet**.
+3. **There is no “badge”.** The application's icon **replaces** the type icon in the whole box (the VLC cone and the Notepad++ chameleon fill the 96 px, with no
+   sheet underneath and no emblem). Explorer asks for the executable's frame at the view's size (16 / 32 / 48 / 256; in “Large” (96) it uses the 256 one scaled down: mean error 2.7/255 against 26.7 for the enlarged 48 one):
+   Notepad++'s 16 px drawing is not the 48 scaled down.
+4. **Same icon everywhere**: Details, List, Tiles, Small/Medium/Large/Extra large, details pane (256 px large icon at the top and the 32 one beside the
+   name), search results, Open dialog. **Light and dark are identical** (the application's icon has no per-scheme variant).
+5. **Thumbnails continue** (image and video: the video frame, the image itself). On **videos** whose default application is a classic program (VLC) Explorer
+   draws the **application icon as a stamp in the bottom right corner of the thumbnail**: it is the **16 px** icon frame in “Medium” (48),
+   ~24 px in “Large” (96) and **48 px** in “Extra large” (256) (pixel-by-pixel match against the 16/48 frame of `SHGetImageList`: mean error 0.05/255),
+   glued to the bottom right edge of the thumbnail (in “Medium” the stamp overshoots the right edge by 2 px). It does **not** appear for Media Player or Photos
+   (packaged apps) nor on an **image** (`.png` with Notepad++ as default: clean thumbnail). Audio and documents have no thumbnail: they get the application's
+   icon (item 3).
+6. **The “Tipo” (Type) column** also changes (`AVI Video File (VLC)`: the ProgID's `FriendlyTypeName`; Notepad++: `Arquivo INI` (INI File), generic text “Arquivo <EXT>”).
+   Measured per type and per state in Part 3 (wave 49), which implements the equivalent.
+7. **Application removed, association kept** (“orphan” state): the generic sheet returns (`SYSICONINDEX` 0) and the type name becomes that of the old ProgID;
+   Explorer does not show a “broken” icon. Same rule we adopted: no resolvable application = the current generic icon.
+8. **When it updates**: when setting the default through the interface, an Explorer window opened afterwards already shows the new icons; installing/uninstalling without touching
+   the association changes nothing (the choice is the user's).
 
-`matrix-icons.png` (uma linha por tipo; colunas 16/32/48/256→64, de fábrica | depois) e `icons/sheet-*.png` mostram as imagens. Descrição:
+## Type × application × icon table (contents of `shots/` and `icons/`)
 
-| Tipo | De fábrica: ProgID / origem do ícone | Ícone (16 → 256) | Depois (Notepad++ / VLC) |
+`matrix-icons.png` (one row per type; columns 16/32/48/256→64, factory | after) and `icons/sheet-*.png` show the images. Description:
+
+| Type | Factory: ProgID / icon origin | Icon (16 → 256) | After (Notepad++ / VLC) |
 |---|---|---|---|
-| `.txt`, `.log` | Bloco de Notas (`AppX…`, `txtfile.png`) | folha branca com linhas | **Notepad++**: ícone do `notepad++.exe` (camaleão e lápis; 16 px: bloco verde) |
-| `.ini` | Bloco de Notas (`inifile.png`) | folha com engrenagem | Notepad++ (igual a `.txt`) |
-| `.json .md .csv .py` | **sem aplicativo** | folha branca genérica | Notepad++ |
-| `.cfg .cpp .docx` (sem Office), sem extensão, extensão desconhecida | sem aplicativo | folha branca genérica | (não mudou: sem aplicativo) |
-| `.mp4 .mkv .avi .mp3 .flac` (e `.m4a .mov .webm .wav .ts`) | Media Player (`MediaPlayerFileExtension.png`) | folha com o logotipo de «reproduzir» | **VLC** (`.mp4 .mkv .avi .mp3 .flac`): **cone laranja sozinho** (`vlc.exe,0`); os outros seguem no Media Player |
-| `.png`, `.jpg` | Fotos (`PhotosLogoExtensions.png`) | ladrilho verde-água (16/32: folha pequena) | (não mudou) |
-| `.pdf` | Edge (`msedge.exe,11`) | folha vermelha «PDF» | (não mudou) |
-| `.html`, `.xml` | Edge (`msedge.exe,0`) | logotipo do Edge, sem folha | (não mudou) |
-| `.zip` | Explorador (`CompressedFolder`, `zipfldr.dll`) | pasta com zíper | (não mudou) |
-| `.exe` | `exefile` (`%1`) | o ícone do próprio executável (janela azul genérica quando não tem) | (não mudou) |
-| `.dll`, `.bat`, `.js` | `dllfile`/`batfile`/`JSFile` (`imageres.dll`, `WScript.exe,3`) | folha com engrenagens / janela com engrenagens / rolo | (não mudou) |
+| `.txt`, `.log` | Notepad (`AppX…`, `txtfile.png`) | white sheet with lines | **Notepad++**: `notepad++.exe` icon (chameleon and pencil; 16 px: green notepad) |
+| `.ini` | Notepad (`inifile.png`) | sheet with a gear | Notepad++ (same as `.txt`) |
+| `.json .md .csv .py` | **no application** | generic white sheet | Notepad++ |
+| `.cfg .cpp .docx` (no Office), no extension, unknown extension | no application | generic white sheet | (did not change: no application) |
+| `.mp4 .mkv .avi .mp3 .flac` (and `.m4a .mov .webm .wav .ts`) | Media Player (`MediaPlayerFileExtension.png`) | sheet with the “play” logo | **VLC** (`.mp4 .mkv .avi .mp3 .flac`): **orange cone alone** (`vlc.exe,0`); the others stay on Media Player |
+| `.png`, `.jpg` | Photos (`PhotosLogoExtensions.png`) | teal tile (16/32: small sheet) | (did not change) |
+| `.pdf` | Edge (`msedge.exe,11`) | red “PDF” sheet | (did not change) |
+| `.html`, `.xml` | Edge (`msedge.exe,0`) | Edge logo, no sheet | (did not change) |
+| `.zip` | Explorer (`CompressedFolder`, `zipfldr.dll`) | folder with a zipper | (did not change) |
+| `.exe` | `exefile` (`%1`) | the executable's own icon (generic blue window when it has none) | (did not change) |
+| `.dll`, `.bat`, `.js` | `dllfile`/`batfile`/`JSFile` (`imageres.dll`, `WScript.exe,3`) | sheet with gears / window with gears / scroll | (did not change) |
 
-Visões (todas com os mesmos ícones): Detalhes/Lista/Pequenos 16 px; Blocos e Médios 48; Grandes 96 (caixa; o ícone do Notepad++ ocupa ~88×92); Extra grandes 256.
+Views (all with the same icons): Details/List/Small 16 px; Tiles and Medium 48; Large 96 (box; the Notepad++ icon fills ~88×92); Extra large 256.
 
-## Consequência para o app
+## Consequence for the app
 
-O que o usuário descreveu **é** o comportamento do Explorador, com um esclarecimento: não é «folha + selo». O ícone do **aplicativo** (o do executável/ProgID)
-**toma o lugar** do ícone do tipo; só os tipos sem aplicativo ficam com a folha genérica; a miniatura continua e, nos vídeos de um programa clássico, ganha o
-ícone do aplicativo como carimbo no canto. Pastas, unidades, atalhos e executáveis não recebem nada (a regra do Windows para o `.exe`/`.dll` é o próprio ícone).
+What the user described **is** Explorer's behavior, with one clarification: it is not “sheet + badge”. The **application's** icon (that of the executable/ProgID)
+**takes the place** of the type icon; only types without an application keep the generic sheet; the thumbnail continues and, on videos of a classic program, gains the
+application icon as a corner stamp. Folders, drives, shortcuts and executables get nothing (Windows' rule for `.exe`/`.dll` is the icon itself).
 
-## Estado final da VM (restauração)
+## Final VM state (restoration)
 
-Ver `.state/p8/w47/vm/00-initial-state.txt` × `99-final-state.txt`. Ligada por este agente (estava desligada); lock `/tmp/vm-operator.lock` criado e removido; tema
-inicial escuro mantido (claro só durante as capturas, restaurado); Notepad++ e VLC **desinstalados** (nenhum `VLC.*` em `HKLM\Classes`, `HKCR\.mp4` etc. de volta
-ao Media Player, pasta `Program Files\VideoLAN` removida); associações do usuário desfeitas pela mesma interface (`.mp4 .mkv .mp3 .avi .flac` → Media Player,
-`.txt .log .ini` → Bloco de Notas, `.png` → Fotos; `.json .md .csv .py` e um `.mdc` criado por engano sem escolha); classes/`OpenWithList` criados pelo Windows para
-o Notepad++ removidos; pasta de teste, instaladores e tarefa agendada removidos. Prova: os 128 quadros 16/32/48/256 do estado restaurado são iguais aos de fábrica
-(diferença máxima 1).
+See `.state/p8/w47/vm/00-initial-state.txt` × `99-final-state.txt`. Powered on by this agent (it was off); lock `/tmp/vm-operator.lock` created and removed; initial
+dark theme kept (light only during the captures, restored); Notepad++ and VLC **uninstalled** (no `VLC.*` in `HKLM\Classes`, `HKCR\.mp4` etc. back
+to Media Player, `Program Files\VideoLAN` folder removed); user associations undone through the same interface (`.mp4 .mkv .mp3 .avi .flac` → Media Player,
+`.txt .log .ini` → Notepad, `.png` → Photos; `.json .md .csv .py` and a `.mdc` created by mistake with no choice); classes/`OpenWithList` created by Windows for
+Notepad++ removed; test folder, installers and scheduled task removed. Proof: the 128 frames 16/32/48/256 of the restored state are equal to the factory ones
+(maximum difference 1).
 
 ---
 
-# Parte 2: o desenho no app (Linux)
+# Part 2: the design in the app (Linux)
 
-## Decisão
+## Decision
 
-O ícone de um arquivo passa a ser o do **aplicativo padrão do seu tipo MIME**, no lugar do ícone do tipo, como o Explorador mede (Parte 1, itens 2-3): **não** é «folha + selo».
-Sem aplicativo padrão (ou aplicativo cujo ícone não se encontra), o ícone é o genérico do tema de ícones do app (Fluent, Windows/Hayden), exatamente como antes.
-Não há opção nas Preferências: o Windows não tem (o ícone é consequência da associação do usuário). Textos novos: nenhum (nada em i18n).
+A file's icon becomes that of the **default application of its MIME type**, in place of the type icon, as Explorer measures (Part 1, items 2-3): it is **not** “sheet + badge”.
+With no default application (or an application whose icon cannot be found), the icon is the generic one from the app's icon theme (Fluent, Windows/Hayden), exactly as before.
+There is no option in Preferences: Windows has none (the icon is a consequence of the user's association). New texts: none (nothing in i18n).
 
-| Item | Regra |
+| Item | Rule |
 |---|---|
-| Quem recebe | arquivos regulares cujo tipo tem aplicativo padrão (`g_app_info_get_default_for_type`, que lê `~/.config/mimeapps.list` e os `.desktop`) |
-| Quem **não** recebe | pastas, unidades, atalhos (`.lnk`, links), `.desktop`, programas e scripts (`application/x-executable` e subtipos, como o `.exe`/`.bat` do Windows), tipos sem aplicativo |
-| Origem do ícone | `Icon=` do `.desktop` resolvido no **tema de ícones do sistema** (o do desktop do usuário, lido antes de o app instalar o seu: `QIcon::themeName()` em `Application::init`) e nos temas dos quais ele herda, depois `hicolor` e `/usr/share/pixmaps`; `Icon=/caminho/absoluto` vale como arquivo. **Nada é copiado para o repositório nem para o pacote** |
-| Tamanho | o arquivo do diretório do tema mais próximo do tamanho em **pixels de dispositivo** (regra da especificação: Fixed/Scalable/Threshold; fonte menor que o pedido custa o dobro); SVG vetorial no tamanho exato; cache por (tamanho, DPR, modo) dentro do ícone |
-| Miniaturas | imagem: a miniatura, sem nada (medido: o Notepad++ como padrão do `.png` não muda a miniatura). **Vídeo**: o quadro continua e o ícone do aplicativo vira o **carimbo no canto inferior direito**: 16 px até 64 px de miniatura (Médios), 24 até 128 (Grandes), 48 acima (Extra grandes) — os quadros medidos |
-| Temas do app | Fluent, Windows/Hayden e redesenho: o ícone do aplicativo é o mesmo nos três e nos dois esquemas (o do Windows também é); o **genérico** de quem não tem aplicativo segue o tema e o esquema (teste `theAppIconDoesNotDependOnTheIconTheme`) |
-| Onde aparece | a mesma `ExplorerFolderProxy::data(DecorationRole)`: Detalhes/Lista/Blocos/Ícones, a Lixeira, o diálogo Abrir/Salvar (`FdProxy` herda) e o painel de detalhes (`fileIcon`) |
-| Coluna «Tipo» | onda 49, Parte 3: o texto do tipo passa a ser «<tipo> (<aplicativo>)» |
+| Who gets it | regular files whose type has a default application (`g_app_info_get_default_for_type`, which reads `~/.config/mimeapps.list` and the `.desktop` files) |
+| Who does **not** get it | folders, drives, shortcuts (`.lnk`, links), `.desktop`, programs and scripts (`application/x-executable` and subtypes, like Windows' `.exe`/`.bat`), types without an application |
+| Icon origin | the `.desktop`'s `Icon=` resolved in the **system icon theme** (the user's desktop one, read before the app installs its own: `QIcon::themeName()` in `Application::init`) and in the themes it inherits from, then `hicolor` and `/usr/share/pixmaps`; `Icon=/absolute/path` counts as a file. **Nothing is copied into the repository or the package** |
+| Size | the file in the theme directory closest to the size in **device pixels** (specification rule: Fixed/Scalable/Threshold; a source smaller than requested costs double); vector SVG at the exact size; cache per (size, DPR, mode) inside the icon |
+| Thumbnails | image: the thumbnail, with nothing (measured: Notepad++ as the `.png` default does not change the thumbnail). **Video**: the frame continues and the application icon becomes the **stamp in the bottom right corner**: 16 px up to 64 px of thumbnail (Medium), 24 up to 128 (Large), 48 above (Extra large) — the measured frames |
+| App themes | Fluent, Windows/Hayden and redesign: the application icon is the same in the three and in both schemes (Windows' too); the **generic** one for those without an application follows the theme and the scheme (test `theAppIconDoesNotDependOnTheIconTheme`) |
+| Where it appears | the same `ExplorerFolderProxy::data(DecorationRole)`: Details/List/Tiles/Icons, the Trash, the Open/Save dialog (`FdProxy` inherits) and the details pane (`fileIcon`) |
+| “Tipo” (Type) column | wave 49, Part 3: the type text becomes “<type> (<application>)” |
 
-## Custo (as regras de desempenho)
+## Cost (the performance rules)
 
-* **Uma resolução por tipo MIME, nunca por arquivo**: `explorerappicons.cpp` guarda um `Entry` por `Fm::MimeType*`; `forFile` é um `QHash` por ponteiro (sem alocar, sem contagem atômica: a `shared_ptr` do tipo é lida por referência). Pasta de 50 000 arquivos de 30 extensões: **27 resoluções em 3-5 lotes** (medido pelo gancho `resolutionCountForTests`, que o teste limita a 30); a 2ª e a 3ª varredura resolvem 0.
-* **Nada bloqueia a GUI**: os tipos novos entram numa fila e **um lote** (`pthread` destacado, sem exceções no núcleo) resolve todos e acha os arquivos de ícone (a árvore de cada tema é lida **uma vez**: `index.theme`, diretórios `Applications`). O painter da GUI desenha o genérico até o lote voltar (sinal `Notifier::changed` → `dataChanged(DecorationRole)` só nos modelos abertos; as views repintam só as linhas visíveis). Medido: `g_app_info_get_default_for_type` custa ~65 µs por tipo (25 tipos: 1,4 ms depois do primeiro lote de 3,3 ms).
-* **Atualização sozinha, sem F5, sem polling**: um conjunto único de `GFileMonitor` (o inotify compartilhado do GIO; **0 instância nova**, testado contando `anon_inode:inotify` com 3 janelas) em `mimeapps.list` do usuário, `<XDG_DATA_HOME>/applications`, `<dir>/applications` de cada `XDG_DATA_DIRS` e os `mimeapps.list` do sistema (≈ 7-9 watches); a escrita por *rename* (todo gravador) é seguida pelo nome. Eventos de `*.desktop`, `mimeinfo.cache`, `mimeapps.list`, `defaults.list` armam um temporizador de **400 ms** (rajada de 8 gravações em 240 ms = 1 lote) que re-resolve **só os tipos já vistos** e repinta só se algo mudou. Latência medida: ~430-590 ms do `rename` até o ícone novo. Remover o `.desktop` volta ao genérico; instalar de novo traz o ícone de volta.
-* **Repouso**: nenhum temporizador ativo, fila vazia; teste `restStaysIdle`: 3,3 ms de CPU de processo em 2 s (= o piso do processo sem a função).
+* **One resolution per MIME type, never per file**: `explorerappicons.cpp` keeps one `Entry` per `Fm::MimeType*`; `forFile` is a `QHash` by pointer (no allocation, no atomic count: the type's `shared_ptr` is read by reference). A folder of 50,000 files of 30 extensions: **27 resolutions in 3-5 batches** (measured by the `resolutionCountForTests` hook, which the test limits to 30); the 2nd and 3rd scans resolve 0.
+* **Nothing blocks the GUI**: new types go into a queue and **one batch** (detached `pthread`, no exceptions in the core) resolves them all and finds the icon files (each theme's tree is read **once**: `index.theme`, `Applications` directories). The GUI painter draws the generic one until the batch returns (signal `Notifier::changed` → `dataChanged(DecorationRole)` only on the open models; the views repaint only the visible rows). Measured: `g_app_info_get_default_for_type` costs ~65 µs per type (25 types: 1.4 ms after the first batch of 3.3 ms).
+* **Updates by itself, no F5, no polling**: a single set of `GFileMonitor` (GIO's shared inotify; **0 new instances**, tested counting `anon_inode:inotify` with 3 windows) on the user's `mimeapps.list`, `<XDG_DATA_HOME>/applications`, `<dir>/applications` of each `XDG_DATA_DIRS` and the system `mimeapps.list` files (≈ 7-9 watches); writing by *rename* (every writer) is followed by name. Events from `*.desktop`, `mimeinfo.cache`, `mimeapps.list`, `defaults.list` arm a **400 ms** timer (a burst of 8 writes in 240 ms = 1 batch) that re-resolves **only the types already seen** and repaints only if something changed. Measured latency: ~430-590 ms from the `rename` to the new icon. Removing the `.desktop` goes back to the generic one; installing again brings the icon back.
+* **Idle**: no active timer, empty queue; test `restStaysIdle`: 3.3 ms of process CPU in 2 s (= the process floor without the feature).
 
-## Bench (pasta de 50 000, `bench/` do w38; binário de depuração, o MESMO binário ligando/desligando por `EXPLORER_APPICONS_OFF=1`, 2 execuções × 2 repetições, CPU de processo, núcleo fixo)
+## Bench (50,000 folder, w38's `bench/`; debug binary, the SAME binary turned on/off by `EXPLORER_APPICONS_OFF=1`, 2 runs × 2 repetitions, process CPU, pinned core)
 
-| passo | desligado (CPU s / mallocs k) | ligado (CPU s / mallocs k) |
+| step | off (CPU s / mallocs k) | on (CPU s / mallocs k) |
 |---|---|---|
-| abrir Detalhes 50k | 3,09 / 9015 e 3,08 / 9014 | 3,05 / 9014 e 3,12 / 9014 |
-| ordenar tamanho / data / nome | 0,31 / 0,30 / 0,97 | 0,30 / 0,29 / 1,02 e 0,31 / 0,30 / 0,97 |
-| ícones, rolar, voltar a Detalhes, selecionar tudo | 0,10 / 0,09-0,12 / 0,06 / 0,23-0,25 | 0,09-0,11 / 0,10-0,11 / 0,06 / 0,24 |
-| ocioso (10 s) | **0,00 ms/s** | **0,00 ms/s** (wakeups/s 1,3-2,1 vs 1,3-1,7: ruído do ambiente) |
-| RSS depois de abrir | 276-277 MB | 279 MB (+2-3 MB: os 9 watches, a tabela de tipos e o QtSvg carregado) |
+| open Details 50k | 3.09 / 9015 and 3.08 / 9014 | 3.05 / 9014 and 3.12 / 9014 |
+| sort size / date / name | 0.31 / 0.30 / 0.97 | 0.30 / 0.29 / 1.02 and 0.31 / 0.30 / 0.97 |
+| icons, scroll, back to Details, select all | 0.10 / 0.09-0.12 / 0.06 / 0.23-0.25 | 0.09-0.11 / 0.10-0.11 / 0.06 / 0.24 |
+| idle (10 s) | **0.00 ms/s** | **0.00 ms/s** (wakeups/s 1.3-2.1 vs 1.3-1.7: environment noise) |
+| RSS after opening | 276-277 MB | 279 MB (+2-3 MB: the 9 watches, the type table and the loaded QtSvg) |
 
-Diferença de CPU do «abrir 50k»: dentro do ruído entre execuções (−1,3 % e +1,0 %); mallocs idênticos (±1 k); o custo do ícone por linha pintada é ~110-120 ns (teste `fiftyThousandFilesResolveOncePerType`: `QHash` por tipo; a view pinta ~50 linhas, nunca 50 000). A referência de ~2,6 s/9,0 M do w38 era de binário otimizado; aqui o mesmo cenário em depuração dá 3,1 s e as mesmas 9,0 M alocações.
+CPU difference of “open 50k”: within the run-to-run noise (−1.3 % and +1.0 %); identical mallocs (±1 k); the icon's cost per painted row is ~110-120 ns (test `fiftyThousandFilesResolveOncePerType`: `QHash` per type; the view paints ~50 rows, never 50,000). The w38 reference of ~2.6 s/9.0 M was from an optimized binary; here the same scenario in debug gives 3.1 s and the same 9.0 M allocations.
 
-## Testes (`tests/appicons`, ctest `appicons`, `-dpr-1.5`, `-dpr-2`)
+## Tests (`tests/appicons`, ctest `appicons`, `-dpr-1.5`, `-dpr-2`)
 
-Árvore XDG **privada** (HOME, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_DATA_DIRS` = só a pasta privada com `.desktop` falsos `fake-notepad`/`fake-player`/`fake-viewer`, um tema de ícones falso com herança e `mimeapps.list` privado; nada é lançado). RED→GREEN: com a função desligada (mesmo binário) o ícone de `a.txt` é o genérico; ligada, é o do aplicativo falso **pixel a pixel** em 16/24/32/48/96/256 e em DPR 1,5/2; tipo sem aplicativo = genérico; pastas/scripts/atalhos não recebem (mesmo com `inode/directory` e `x-shellscript` mapeados no `mimeapps.list`); `mimeapps.list` trocado por fora → ícone muda (3 vezes seguidas, prova do re-watch); `.desktop` removido/recriado; cache (50 mil arquivos × 30 extensões ≤ 30 resoluções; CPU do laço ≤ 5 % ou ≤ 250 ns/linha); miniatura de vídeo com carimbo 16/24/48 e imagem sem carimbo; mesmo ícone em Fluent/Windows × claro/escuro; painel de detalhes; 0 instância de inotify nova e ≤ 12 watches; ocioso. Mutações (cada uma derruba os testes citados): sem cache (9 falhas), sem watch do `mimeapps.list` (6), sem watch das aplicações (1), selo em pasta/script (`whichTypes…`, `foldersAndScripts…`), carimbo em imagem, sem coalescência (`aBurstOfChangesIsOneRefresh`).
-O `explorer-large-icons*` mede o conjunto de ícones do tema (tinta a 96/106 px): com o ícone de um aplicativo real do sistema (sombra suave) a tinta mede diferente; o teste desliga a função (`setEnabledForTests(false)`) em vez de depender da máquina.
+**Private** XDG tree (HOME, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_DATA_DIRS` = only the private folder with fake `.desktop` files `fake-notepad`/`fake-player`/`fake-viewer`, a fake icon theme with inheritance and a private `mimeapps.list`; nothing is launched). RED→GREEN: with the feature off (same binary) the icon of `a.txt` is the generic one; on, it is the fake application's **pixel by pixel** at 16/24/32/48/96/256 and at DPR 1.5/2; a type without an application = generic; folders/scripts/shortcuts do not get it (even with `inode/directory` and `x-shellscript` mapped in `mimeapps.list`); `mimeapps.list` swapped from outside → the icon changes (3 times in a row, proof of the re-watch); `.desktop` removed/recreated; cache (50 thousand files × 30 extensions ≤ 30 resolutions; loop CPU ≤ 5 % or ≤ 250 ns/row); video thumbnail with a 16/24/48 stamp and image without a stamp; same icon in Fluent/Windows × light/dark; details pane; 0 new inotify instances and ≤ 12 watches; idle. Mutations (each one breaks the cited tests): no cache (9 failures), no `mimeapps.list` watch (6), no applications watch (1), badge on folder/script (`whichTypes…`, `foldersAndScripts…`), stamp on image, no coalescing (`aBurstOfChangesIsOneRefresh`).
+`explorer-large-icons*` measures the theme's icon set (ink at 96/106 px): with the icon of a real system application (soft shadow) the ink measures differently; the test turns the feature off (`setEnabledForTests(false)`) instead of depending on the machine.
 
-## Limites conhecidos
+## Known limits
 
-* O ícone do aplicativo vem do tema do **sistema** na hora em que o app inicia; trocar o tema do sistema com o app aberto não refaz os ícones até o próximo evento de associação/instalação (não há watcher do tema, de propósito).
-* `Icon=` sem arquivo no tema (só nome): usa `QIcon::fromTheme` (tema do app); se também não houver, o ícone genérico.
-* Sem miniatura de vídeo ainda carregada, o ícone do aplicativo aparece no lugar até o quadro chegar (como o Explorador).
+* The application icon comes from the **system** theme at the moment the app starts; changing the system theme with the app open does not redo the icons until the next association/installation event (there is no theme watcher, on purpose).
+* `Icon=` without a file in the theme (name only): uses `QIcon::fromTheme` (the app's theme); if there is none either, the generic icon.
+* Without a video thumbnail loaded yet, the application icon appears in its place until the frame arrives (like Explorer).
 
 ---
 
-# Parte 3: a coluna «Tipo» segue o aplicativo (onda 49)
+# Part 3: the “Tipo” (Type) column follows the application (wave 49)
 
-Pedido do usuário: «Coluna "Tipo" seguindo o aplicativo». Continuação da Parte 2: o mesmo aplicativo padrão que troca o ícone troca o texto do Tipo.
+User request: “Column "Type" following the application”. Continuation of Part 2: the same default application that changes the icon changes the Type text.
 
-## O que a VM mediu (já registrado em `.state/p8/w47/vm/icons/icons-*/table.json`, campo `type`, e nas capturas `shots/after-dark-x-*.png`; a VM não foi religada nesta onda)
+## What the VM measured (already recorded in `.state/p8/w47/vm/icons/icons-*/table.json`, field `type`, and in the captures `shots/after-dark-x-*.png`; the VM was not powered on again in this wave)
 
-| Arquivo | de fábrica | VLC padrão (`.mp4 .mkv .mp3 .avi .flac`) | Notepad++ padrão (`.txt .log .ini .json .md .csv .py`) | órfão / restaurado |
+| File | factory | VLC default (`.mp4 .mkv .mp3 .avi .flac`) | Notepad++ default (`.txt .log .ini .json .md .csv .py`) | orphan / restored |
 |---|---|---|---|---|
-| `.avi` | `Arquivo AVI` | **`AVI Video File (VLC)`** | — | `Arquivo AVI` |
+| `.avi` | `Arquivo AVI` (AVI File) | **`AVI Video File (VLC)`** | — | `Arquivo AVI` |
 | `.mkv` `.mp3` `.mp4` `.flac` | `Arquivo MKV` … | **`MKV Video File (VLC)`**, `MP3 Audio File (VLC)`, `MP4 Video File (VLC)`, `FLAC Audio File (VLC)` | — | `Arquivo <EXT>` |
-| `.txt` | `Documento de Texto` | — | **`Arquivo TXT`** | `Documento de Texto` |
+| `.txt` | `Documento de Texto` (Text Document) | — | **`Arquivo TXT`** | `Documento de Texto` |
 | `.log` | `Documento de Texto` | — | **`Arquivo LOG`** | `Documento de Texto` |
-| `.ini` | `Parâmetros de configuração` | — | **`Arquivo INI`** | `Parâmetros de configuração` |
-| `.json .md .csv .py` (sem aplicativo) | `Arquivo JSON` … | — | `Arquivo JSON` … (igual) | igual |
-| `.wav .mov .webm .m4a .ts` (VLC não é o padrão) | `Arquivo <EXT>` | igual | — | igual |
-| `.zip` `.pdf` `.html` `.png` `.jpg` `.exe` `.dll` `.bat` `.js`, pasta | próprios | igual | igual | igual |
+| `.ini` | `Parâmetros de configuração` (Configuration settings) | — | **`Arquivo INI`** | `Parâmetros de configuração` |
+| `.json .md .csv .py` (no application) | `Arquivo JSON` … | — | `Arquivo JSON` … (same) | same |
+| `.wav .mov .webm .m4a .ts` (VLC is not the default) | `Arquivo <EXT>` | same | — | same |
+| `.zip` `.pdf` `.html` `.png` `.jpg` `.exe` `.dll` `.bat` `.js`, folder | their own | same | same | same |
 
-Leitura (o mecanismo é o texto `FriendlyTypeName` do ProgID efetivo, o mesmo da Parte 1, item 2):
+Reading (the mechanism is the `FriendlyTypeName` text of the effective ProgID, the same as Part 1, item 2):
 
-1. **Aplicativo que registra uma descrição para o tipo (VLC)**: o texto é a descrição dele seguida do nome curto do aplicativo entre parênteses, «`<descrição> (<aplicativo>)`». O texto vem do instalador do VLC (em inglês; o Windows não traduz).
-2. **Aplicativo escolhido por «Escolha um aplicativo no seu PC» (Notepad++)**: o ProgID criado pelo Windows não tem descrição; o tipo cai no texto genérico «Arquivo <EXT>» e **perde** a descrição específica do app anterior (`Documento de Texto`, `Parâmetros de configuração`).
-3. **Só os tipos cujo padrão mudou** mudam; o resto da pasta fica igual. Voltar à associação anterior (órfão, restaurado) devolve o texto de antes.
-4. **Mesmo texto em todo lugar**: coluna Tipo (Detalhes), painel de detalhes (`Tipo   MP4 Video File (VLC)`), diálogo Abrir (`AVI Video File (VLC)` na coluna Tipo). A coluna corta com reticências quando estreita (`FLAC Audio File (...`).
-5. Ordenar por Tipo compara o texto exibido (o app já faz isso desde a depuração 6).
+1. **An application that registers a description for the type (VLC)**: the text is its description followed by the application's short name in parentheses, “`<description> (<application>)`”. The text comes from the VLC installer (in English; Windows does not translate it).
+2. **An application chosen through “Escolha um aplicativo no seu PC” (Notepad++)**: the ProgID created by Windows has no description; the type falls back to the generic text “Arquivo <EXT>” and **loses** the specific description of the previous app (`Documento de Texto`, `Parâmetros de configuração`).
+3. **Only the types whose default changed** change; the rest of the folder stays the same. Going back to the previous association (orphan, restored) brings back the earlier text.
+4. **Same text everywhere**: Type column (Details), details pane (`Tipo   MP4 Video File (VLC)`), Open dialog (`AVI Video File (VLC)` in the Type column). The column truncates with an ellipsis when narrow (`FLAC Audio File (...`).
+5. Sorting by Type compares the displayed text (the app has done this since debug round 6).
 
-## O que o app faz (Linux)
+## What the app does (Linux)
 
-Formato: **`<texto atual do tipo> (<Name= do .desktop do aplicativo padrão>)`**, ex. `Documento de Texto (Editor de Texto)`, `Arquivo MP4 (VLC media player)`.
+Format: **`<current type text> (<Name= of the default application's .desktop>)`**, e.g. `Documento de Texto (Editor de Texto)`, `Arquivo MP4 (VLC media player)` (pt-BR app strings).
 
-| Decisão | Por quê |
+| Decision | Why |
 |---|---|
-| Segue o caso do VLC (item 1), não o do Notepad++ (item 2) | todo aplicativo com `.desktop` está «registrado»; o caso «sem descrição» do Windows equivale, aqui, a **tipo sem aplicativo**, que já fica como hoje |
-| O texto do tipo continua o atual (`Arquivo AVI`, `Documento de Texto`, `Pasta compactada`, por extensão, traduzido nos 53 idiomas) e o aplicativo vem depois | o Windows usa a descrição que o aplicativo trouxe; o Linux não tem esse texto por tipo (`.desktop` não o traz), então o rótulo existente faz esse papel e nada se perde nem muda de grupo ao ordenar |
-| Nome do aplicativo = `Name=` do `.desktop` (`g_app_info_get_name`: traduzido pelo sistema pelo GLib) | é o nome que o usuário vê no resto do desktop (o VLC mostra «VLC», aqui «VLC media player») |
-| Mesma elegibilidade do ícone (`ExplorerAppIcons`): arquivos regulares com aplicativo padrão; **não** pastas, atalhos, `.desktop`, programas e scripts, nem tipos sem aplicativo | medido: nada disso muda no Windows |
-| Aplicativo sem ícone no tema: o nome aparece mesmo assim (ícone genérico) | o texto vem do `.desktop`, não do ícone |
-| **Nenhum texto novo**: o padrão `%1 (%2)` já existe e está traduzido (contexto `QObject`, o do «nome (n itens)»), `explorerTypeTextWithApp` o reutiliza | em RTL os parênteses se espelham pelo bidi; sem `.ts`/lote novo |
+| Follows the VLC case (item 1), not the Notepad++ one (item 2) | every application with a `.desktop` is “registered”; Windows' “no description” case equals, here, a **type without an application**, which already stays as today |
+| The type text stays the current one (`Arquivo AVI`, `Documento de Texto`, `Pasta compactada` (Compressed folder), per extension, translated in the 53 languages) and the application comes after | Windows uses the description the application brought; Linux has no such text per type (`.desktop` does not carry it), so the existing label plays that role and nothing is lost or changes group when sorting |
+| Application name = `Name=` of the `.desktop` (`g_app_info_get_name`: translated by the system through GLib) | it is the name the user sees in the rest of the desktop (VLC shows “VLC”, here “VLC media player”) |
+| Same eligibility as the icon (`ExplorerAppIcons`): regular files with a default application; **not** folders, shortcuts, `.desktop`, programs and scripts, nor types without an application | measured: none of that changes on Windows |
+| Application without an icon in the theme: the name appears anyway (generic icon) | the text comes from the `.desktop`, not from the icon |
+| **No new text**: the `%1 (%2)` pattern already exists and is translated (context `QObject`, the one of “name (n items)”), `explorerTypeTextWithApp` reuses it | in RTL the parentheses mirror through bidi; no new `.ts`/batch |
 
-Onde: `explorerTypeTextOfInfo` (coluna, `ExplorerFolderProxy::data`), cache de ordenação `typeTextOfInfo`/`lessThan` (chave: tipo MIME + sufixo), dica (`explorerInfoTipText`), painel de detalhes (`describe`), e por herança a pesquisa, a Lixeira («Tipo de item») e o diálogo Abrir/Salvar (`FdProxy`), que usam o mesmo `data()`.
+Where: `explorerTypeTextOfInfo` (column, `ExplorerFolderProxy::data`), sort cache `typeTextOfInfo`/`lessThan` (key: MIME type + suffix), tooltip (`explorerInfoTipText`), details pane (`describe`), and by inheritance the search, the Trash (“Tipo de item” (Item type)) and the Open/Save dialog (`FdProxy`), which use the same `data()`.
 
-### Custo e atualização
+### Cost and updating
 
-* **Nada por arquivo**: o nome vem do mesmo `Entry` por tipo MIME que o ícone (`appNameFor` → `QHash` por ponteiro; uma resolução por tipo, 27 para 30 extensões em 50 000 arquivos, a mesma batida da Parte 2). A ordenação monta o texto **uma vez por (tipo, sufixo)**: 30 textos em 50 000 linhas (`explorerTypeTextBuildsForTests`), nunca por comparação; duas linhas do mesmo (tipo, sufixo) compartilham a mesma `QString` e nem passam pelo `QCollator`.
-* **Sem F5**: quando a resolução de um tipo muda de nome (primeira resposta, `mimeapps.list` trocado, `.desktop` removido/instalado), `Notifier::namesChanged` faz cada proxy emitir `dataChanged` da coluna Tipo, esquecer o cache e, se estiver ordenado por Tipo, `invalidate()`: o texto e a ordem seguem. Uma reescrita que não muda nenhum nome (rajada de gravações do mesmo `mimeapps.list`) **não** emite nada. O painel de detalhes já se atualiza pelo `dataChanged` do modelo.
-* Ao abrir uma pasta ordenada por Tipo, a primeira ordenação usa o texto sem aplicativo (os tipos ainda não foram resolvidos) e uma segunda ordenação acontece quando o lote volta (~poucos ms, uma vez por tipo novo e por mudança de padrão).
+* **Nothing per file**: the name comes from the same per-MIME-type `Entry` as the icon (`appNameFor` → `QHash` by pointer; one resolution per type, 27 for 30 extensions in 50,000 files, the same batch as Part 2). Sorting builds the text **once per (type, suffix)**: 30 texts in 50,000 rows (`explorerTypeTextBuildsForTests`), never per comparison; two rows of the same (type, suffix) share the same `QString` and do not even go through the `QCollator`.
+* **No F5**: when a type's resolution changes name (first answer, `mimeapps.list` swapped, `.desktop` removed/installed), `Notifier::namesChanged` makes each proxy emit `dataChanged` for the Type column, forget the cache and, if sorted by Type, `invalidate()`: the text and the order follow. A rewrite that changes no name (a burst of writes of the same `mimeapps.list`) emits **nothing**. The details pane already updates through the model's `dataChanged`.
+* When opening a folder sorted by Type, the first sort uses the text without the application (the types are not resolved yet) and a second sort happens when the batch returns (~a few ms, once per new type and per default change).
 
-### Medição (50 000 arquivos, 30 extensões; `tst_apptype`, binário de depuração, o MESMO binário com a função ligada/desligada, CPU da thread, melhor de 3)
+### Measurement (50,000 files, 30 extensions; `tst_apptype`, debug binary, the SAME binary with the feature on/off, thread CPU, best of 3)
 
-| | desligado | ligado |
+| | off | on |
 |---|---|---|
-| ordenar por Tipo (ms) | 694-730 | 700-712 (razão 0,98-1,02) |
-| resoluções de aplicativo | 0 | 27 (≤ 30) |
-| textos montados na ordenação | 30 | 30 |
+| sort by Type (ms) | 694-730 | 700-712 (ratio 0.98-1.02) |
+| application resolutions | 0 | 27 (≤ 30) |
+| texts built in the sort | 30 | 30 |
 
-Limite do teste: ligado ≤ 1,05 × desligado + 5 ms. O atalho «mesma `QString` = mesmo texto» faz o ligado e o desligado ficarem **abaixo** do código anterior em pastas com poucos tipos.
+Test limit: on ≤ 1.05 × off + 5 ms. The “same `QString` = same text” shortcut makes on and off both come out **below** the previous code in folders with few types.
 
-### Testes
+### Tests
 
-`tests/appicons/tst_apptype.cpp` (ctest `appicons-type`, só com `EXPLORER_TEST_HOOKS`; XDG privado, aplicativos falsos, nada executado): texto de `a.txt`, `.mp4`, `.mp3`, `.png`, aplicativo sem ícone; tipo sem aplicativo / pasta / script iguais aos de hoje (mesmo com `inode/directory` e `x-shellscript` no `mimeapps.list`); dica e painel de detalhes; troca do `mimeapps.list` por fora muda o texto **e a ordem** (dois arquivos sem extensão, mesmo rótulo «Arquivo», tipos diferentes: o aplicativo decide), três vezes seguidas; `.desktop` removido/recriado; reescrita sem efeito; 50 000 arquivos (resoluções, textos montados, CPU). Mutações (cada uma derruba): texto antigo (RED: 7 testes), sem cache da ordenação (`builds`), texto em pasta (`theTypeColumn…`), sem re-ordenar (`changingTheChoice…`), sem descartar o cache ao mudar nomes, `namesChanged` sempre (`aRewrite…`), sem cache por tipo (4 testes).
+`tests/appicons/tst_apptype.cpp` (ctest `appicons-type`, only with `EXPLORER_TEST_HOOKS`; private XDG, fake applications, nothing executed): text of `a.txt`, `.mp4`, `.mp3`, `.png`, application without an icon; type without an application / folder / script equal to today's (even with `inode/directory` and `x-shellscript` in `mimeapps.list`); tooltip and details pane; swapping `mimeapps.list` from outside changes the text **and the order** (two files without an extension, same “Arquivo” label, different types: the application decides), three times in a row; `.desktop` removed/recreated; rewrite with no effect; 50,000 files (resolutions, built texts, CPU). Mutations (each one breaks): old text (RED: 7 tests), no sort cache (`builds`), text on a folder (`theTypeColumn…`), no re-sort (`changingTheChoice…`), no cache discard when names change, `namesChanged` always (`aRewrite…`), no per-type cache (4 tests).
 
-### O que não pôde ser conferido na VM (desligada nesta onda)
+### What could not be checked on the VM (powered off in this wave)
 
-* A ordem real da coluna Tipo com o texto do VLC (assume-se, como na depuração 6, que o Windows compara o texto exibido).
-* O Tipo do Windows na Lixeira e na dica (`infotip`) com o VLC como padrão (não houve captura: o app usa o mesmo texto da coluna).
-* Nomes de aplicativo longos: a coluna do Windows corta com reticências (visto em `FLAC Audio File (…`); o app já corta o texto da coluna do mesmo jeito.
-* Aplicativos «empacotados» (Bloco de Notas, Media Player, Fotos) **não** acrescentam o nome no Windows (de fábrica: `Documento de Texto`, `Arquivo AVI`); no Linux não há essa distinção (todo padrão é um `.desktop`), então todo aplicativo padrão aparece.
-* Caixa de confirmação de exclusão e «Propriedades» (`Tipo de arquivo: … (.ext)`, que no Windows mostra «Abre com» à parte) ficam como estavam.
+* The real order of the Type column with VLC's text (it is assumed, as in debug round 6, that Windows compares the displayed text).
+* Windows' Type in the Trash and in the tooltip (`infotip`) with VLC as the default (there was no capture: the app uses the same text as the column).
+* Long application names: Windows' column truncates with an ellipsis (seen in `FLAC Audio File (…`); the app already truncates the column text the same way.
+* “Packaged” applications (Notepad, Media Player, Photos) do **not** append the name on Windows (factory: `Documento de Texto`, `Arquivo AVI`); on Linux there is no such distinction (every default is a `.desktop`), so every default application appears.
+* The delete confirmation box and “Propriedades” (Properties) (`Tipo de arquivo: … (.ext)` (File type), which on Windows shows “Abre com” (Opens with) separately) stay as they were.
 
-### Limites conhecidos
+### Known limits
 
-* O nome vem do `Name=` na língua do **sistema** (GLib), não da língua escolhida no app.
-* Mudar só o `Name=` de um `.desktop` instalado passa pelo mesmo watcher (evento de `*.desktop`) e re-resolve o tipo (por construção; o teste cobre remover/recriar o arquivo, não editar o `Name=`).
-* Os testes que comparam o texto do Tipo de um arquivo real (`explorer-hover`, `explorer-details`) aceitam o « (aplicativo)» que a máquina do teste tem como padrão; `filedialog-look` (largura das colunas do diálogo) desliga a função (gancho) porque nenhuma fixture conhece o aplicativo da máquina. Na prática, um texto longo (`Documento de Texto (Editor de Texto)`) corta no meio no diálogo Abrir/Salvar com o texto inteiro na dica, como o Windows corta `FLAC Audio File (…`; a coluna do diálogo não foi alargada por causa do aplicativo.
+* The name comes from `Name=` in the **system** language (GLib), not the language chosen in the app.
+* Changing only the `Name=` of an installed `.desktop` goes through the same watcher (`*.desktop` event) and re-resolves the type (by construction; the test covers removing/recreating the file, not editing the `Name=`).
+* The tests that compare the Type text of a real file (`explorer-hover`, `explorer-details`) accept the “ (application)” that the test machine has as default; `filedialog-look` (width of the dialog's columns) turns the feature off (hook) because no fixture knows the machine's application. In practice, a long text (`Documento de Texto (Editor de Texto)`) is cut in the middle in the Open/Save dialog with the full text in the tooltip, as Windows cuts `FLAC Audio File (…`; the dialog's column was not widened because of the application.
