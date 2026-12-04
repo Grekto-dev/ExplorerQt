@@ -173,8 +173,9 @@ class P8IntTest : public QObject {
         QVERIFY2(tree, qPrintable(what));
         const QModelIndex start = findRow(tree, QStringLiteral("Início")), dl = findRow(tree, QStringLiteral("Downloads"));
         QVERIFY2(start.isValid() && dl.isValid(), qPrintable(what));
-        QVERIFY2(tree->visualRect(start).top() == 0 && tree->visualRect(start).height() == kExplorerNavItemHeight + 6, qPrintable(what + QStringLiteral(": Início rect")));
-        QVERIFY2(tree->visualRect(dl).top() - tree->visualRect(start).top() == kExplorerNavItemHeight + 6, qPrintable(what + QStringLiteral(": row pitch")));
+        // 13 px above Início since wave 47 (the owner's request, .state/p8/w47/inicio-{hoje,quero}.png; it was REPORT §5's 6)
+        QVERIFY2(tree->visualRect(start).top() == 0 && tree->visualRect(start).height() == kExplorerNavItemHeight + 13, qPrintable(what + QStringLiteral(": Início rect")));
+        QVERIFY2(tree->visualRect(dl).top() - tree->visualRect(start).top() == kExplorerNavItemHeight + 13, qPrintable(what + QStringLiteral(": row pitch")));
     }
 
 private Q_SLOTS:
@@ -204,7 +205,7 @@ private Q_SLOTS:
         QTest::qWait(30);
     }
 
-    // (a) details (6/4/12 button) x sidebar (6 px above Início) x Este Computador page
+    // (a) details (6/4/12 button) x sidebar (13 px above Início) x Este Computador page
     void detailsButtonAndSidebarMarginHoldOnFolderAndComputerPages_data() {
         QTest::addColumn<bool>("dark");
         QTest::newRow("claro") << false;
