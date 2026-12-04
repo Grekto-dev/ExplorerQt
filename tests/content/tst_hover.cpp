@@ -11,6 +11,7 @@
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <QtTest>
+#include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QTreeView>
 #include <QListView>
@@ -428,7 +429,9 @@ private Q_SLOTS:
         QVERIFY(row >= 0);
         for(const int col : {0, 1, 2, 3}) {
             const QString tip = w.view->model()->index(row, col).data(Qt::ToolTipRole).toString();
-            QVERIFY2(tip.startsWith(QStringLiteral("Tipo: Documento de Texto\nTamanho: 602 bytes\nData de modificação: ")), qPrintable(tip));
+            // (the type may be followed by the name of the machine's own default application: "Documento de Texto (Editor)", w49)
+            static const QRegularExpression shape(QStringLiteral("^Tipo: Documento de Texto( \\([^\\n]+\\))?\nTamanho: 602 bytes\nData de modificação: "));
+            QVERIFY2(shape.match(tip).hasMatch(), qPrintable(tip));
         }
     }
 
