@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Wave 47: the icon of a file follows the default application of its type (docs/fidelity/app-file-icons.md). Private XDG tree, fake applications, nothing launched.
+add_executable(tst_appicons tst_appicons.cpp)
+target_compile_options(tst_appicons PRIVATE -fexceptions)
+set_target_properties(tst_appicons PROPERTIES AUTOUIC OFF)
+target_include_directories(tst_appicons PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
+target_link_libraries(tst_appicons PRIVATE pcmanfm-core Qt6::Test Qt6::Network)
+add_test(NAME appicons COMMAND tst_appicons)
+set_tests_properties(appicons PROPERTIES TIMEOUT 300
+    ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+# the same test at DPR 1.5 and 2 (the pixmaps of every size are asked at the device pixel ratio too)
+foreach(_dpr IN ITEMS 1.5 2)
+    add_test(NAME appicons-dpr-${_dpr} COMMAND tst_appicons)
+    set_tests_properties(appicons-dpr-${_dpr} PROPERTIES TIMEOUT 300
+        ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+endforeach()

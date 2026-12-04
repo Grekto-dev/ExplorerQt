@@ -72,6 +72,7 @@
 #include "explorermessagebox.h"
 #include "explorertransient.h"
 #include "explorericons.h"
+#include "explorerappicons.h"
 #include "explorericontheme.h"
 #include "explorerwindowsicons.h"
 #include "explorerproperties.h"
@@ -477,6 +478,7 @@ void Application::init() {
     ::qInitResources_fluent_icons();
     // Fluent UI System Icons (MIT) as theme and fallback, set before any view exists and only for this process
     // (nothing is written to the user's Qt/Linux icon configuration).
+    ExplorerAppIcons::rememberSystemTheme(QIcon::themeName());   // the desktop's own theme, before ours replaces it: the icons of other programs come from it
     ExplorerIcons::installTheme();
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [] { ExplorerIcons::installTheme(); });
 

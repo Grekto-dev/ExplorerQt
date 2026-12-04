@@ -8,6 +8,7 @@
 #include "view.h"
 #include "explorercontent.h"
 #include "explorertokens.h"
+#include "explorerappicons.h"
 #include "explorercomputerpage.h"
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/folderitemdelegate.h>
@@ -286,6 +287,9 @@ int main(int argc, char** argv) {
     app.settings().load(u"large-icons-test"_s);
     Fm::FolderConfig::init((config.path() + u"/folders.conf"_s).toUtf8().constData());
     app.setQuitOnLastWindowClosed(false);
+    // This test measures the glyphs of the ICON SET (their ink at 96 and 106 px); the icon of the application that opens a type (w47) comes from the
+    // desktop's own theme (soft shadows, any size) and has its own test (appicons), so it is switched off here instead of depending on the machine.
+    PCManFM::ExplorerAppIcons::setEnabledForTests(false);
     LargeIconsTest test;
     return QTest::qExec(&test, argc, argv);
 }
