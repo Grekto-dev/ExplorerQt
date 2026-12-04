@@ -215,3 +215,4 @@ Limite do teste: ligado ≤ 1,05 × desligado + 5 ms. O atalho «mesma `QString`
 
 * O nome vem do `Name=` na língua do **sistema** (GLib), não da língua escolhida no app.
 * Mudar só o `Name=` de um `.desktop` instalado passa pelo mesmo watcher (evento de `*.desktop`) e re-resolve o tipo (por construção; o teste cobre remover/recriar o arquivo, não editar o `Name=`).
+* Os testes que comparam o texto do Tipo de um arquivo real (`explorer-hover`, `explorer-details`) aceitam o « (aplicativo)» que a máquina do teste tem como padrão; `filedialog-look` (largura das colunas do diálogo) desliga a função (gancho) porque nenhuma fixture conhece o aplicativo da máquina. Na prática, um texto longo (`Documento de Texto (Editor de Texto)`) corta no meio no diálogo Abrir/Salvar com o texto inteiro na dica, como o Windows corta `FLAC Audio File (…`; a coluna do diálogo não foi alargada por causa do aplicativo.
