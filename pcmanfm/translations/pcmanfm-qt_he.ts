@@ -8368,4 +8368,135 @@ Deseja substituí-lo?</source>
         <translation>עותק הגיבוי אינו תואם את הרישום; לא נגעו ב-portals.conf.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>מנהל הקבצים המוגדר כברירת מחדל</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>ברירת המחדל הנוכחית:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>לפני הלחצן הזה:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>הגדר כמנהל הקבצים המוגדר כברירת מחדל</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>לא הוגדרה אפליקציה</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (בחירה אוטומטית של המערכת)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (כבר לא מותקן)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>אין (למערכת לא הייתה ברירת מחדל)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>תוכנה אחרת שינתה את ברירת המחדל לאחר שהשתמשת בלחצן הזה.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>חזרה למנהל הקבצים הקודם</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt כבר מנהל הקבצים המוגדר כברירת מחדל, אך לא דרך הלחצן הזה: אין רישום של המנהל הקודם.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>להגדיר את ExplorerQt כמנהל הקבצים המוגדר כברירת מחדל?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>הגדר כברירת מחדל</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>לחזור למנהל הקבצים הקודם (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt יפסיק להיות ברירת המחדל לפתיחת תיקיות והקובץ %1 יחזור למצבו הקודם. דבר לא יוסר.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>שחזר</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>בוצע: ExplorerQt הוא עכשיו מנהל הקבצים המוגדר כברירת מחדל.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>בוצע: מנהל הקבצים המוגדר כברירת מחדל חזר להיות %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>תוכנה אחרת כבר שינתה את מנהל הקבצים המוגדר כברירת מחדל.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt ביטל רק את מה שעדיין היה שלו ולא שינה דבר אחר. ברירת המחדל לתיקיות היא עכשיו: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>הקובץ %1 הוא לקריאה בלבד. דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>הקובץ %1 הוא קישור סמלי, ו-ExplorerQt לא מחליף אותו בקובץ רגיל. דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>חלון אחר של ExplorerQt משנה כרגע את ברירת המחדל. המתן רגע ונסה שוב.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>קובץ הגדרות אחר קודם ועדיין קובע את האפליקציה לתיקיות (%1). ExplorerQt ביטל את הניסיון ודבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>המערכת דחתה את השינוי: %1. דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>לא ניתן לכתוב את %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>הופך את ExplorerQt לאפליקציה שהמערכת משתמשת בה לפתיחת תיקיות. חל רק על החשבון שלך, אופציונלי וניתן לשחזור כאן. דבר לא נכתב עד שתלחץ על הלחצן.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>עותק זה של ExplorerQt אינו מותקן כאפליקציה: למערכת אין מפעיל %1 (או שהוא מצביע על תוכנה שאינה קיימת). התקן את ExplorerQt ופתח אותו משם.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt יפתח את התיקיות שאפליקציות אחרות מבקשות מהמערכת לפתוח. רק הקובץ %1 בחשבון שלך משתנה; ברירת המחדל של היום (%2) נשמרת כדי שתוכל לשחזר. דבר לא יוסר.
+
+„הצג בתיקייה” בחלק מהאפליקציות משתמש בשירות מערכת אחר (org.freedesktop.FileManager1) ש-ExplorerQt עדיין לא מציע: הוא ממשיך לפעול כמו היום.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>לא ניתן לכתוב אל %1: הקובץ או התיקייה שלו אינם מקבלים שינויים. דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>לא ניתן לקרוא או לכתוב את הרשומה של ברירת המחדל הקודמת (%1). דבר לא שונה.</translation>
+    </message>
+</context>
 </TS>

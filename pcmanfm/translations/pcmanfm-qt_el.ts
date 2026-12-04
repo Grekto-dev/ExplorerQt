@@ -8367,4 +8367,135 @@ Deseja substituí-lo?</source>
         <translation>Το αντίγραφο ασφαλείας δεν ταιριάζει με την εγγραφή· το portals.conf δεν αγγίχθηκε.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Προεπιλεγμένος διαχειριστής αρχείων</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Τρέχουσα προεπιλογή:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Πριν από αυτό το κουμπί:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Ορισμός ως προεπιλεγμένου διαχειριστή αρχείων</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Δεν έχει οριστεί εφαρμογή</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (αυτόματη επιλογή του συστήματος)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (δεν είναι πλέον εγκατεστημένο)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Κανένας (το σύστημα δεν είχε προεπιλογή)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Άλλο πρόγραμμα άλλαξε την προεπιλογή αφού χρησιμοποιήσατε αυτό το κουμπί.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Επιστροφή στον προηγούμενο διαχειριστή αρχείων</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>Το ExplorerQt είναι ήδη ο προεπιλεγμένος διαχειριστής αρχείων, αλλά όχι μέσω αυτού του κουμπιού: δεν υπάρχει εγγραφή για τον προηγούμενο.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Να οριστεί το ExplorerQt ως προεπιλεγμένος διαχειριστής αρχείων;</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Ορισμός ως προεπιλογή</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Επιστροφή στον προηγούμενο διαχειριστή αρχείων (%1);</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>Το ExplorerQt θα πάψει να είναι η προεπιλογή για το άνοιγμα φακέλων και το αρχείο %1 θα επανέλθει όπως ήταν. Τίποτα δεν απεγκαθίσταται.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Επαναφορά</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Έτοιμο: το ExplorerQt είναι τώρα ο προεπιλεγμένος διαχειριστής αρχείων.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Έτοιμο: ο προεπιλεγμένος διαχειριστής αρχείων είναι ξανά το %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Άλλο πρόγραμμα έχει ήδη αλλάξει τον προεπιλεγμένο διαχειριστή αρχείων.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>Το ExplorerQt αναίρεσε μόνο ό,τι ήταν ακόμη δικό του και δεν άλλαξε τίποτε άλλο. Η προεπιλογή για φακέλους είναι τώρα: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Το αρχείο %1 είναι μόνο για ανάγνωση. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Το αρχείο %1 είναι συμβολικός σύνδεσμος και το ExplorerQt δεν τον αντικαθιστά με κανονικό αρχείο. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Άλλο παράθυρο του ExplorerQt αλλάζει την προεπιλογή αυτή τη στιγμή. Περιμένετε λίγο και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Άλλο αρχείο ρυθμίσεων έχει προτεραιότητα και εξακολουθεί να ορίζει την εφαρμογή για φακέλους (%1). Το ExplorerQt αναίρεσε την προσπάθεια και δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Το σύστημα απέρριψε την αλλαγή: %1. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή του %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Κάνει το ExplorerQt την εφαρμογή που χρησιμοποιεί το σύστημα για το άνοιγμα φακέλων. Ισχύει μόνο για τον λογαριασμό σας, είναι προαιρετικό και αναιρείται εδώ. Δεν γράφεται τίποτα μέχρι να πατήσετε το κουμπί.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Αυτό το αντίγραφο του ExplorerQt δεν είναι εγκατεστημένο ως εφαρμογή: το σύστημα δεν έχει εκκινητή %1 (ή δείχνει σε πρόγραμμα που δεν υπάρχει). Εγκαταστήστε το ExplorerQt και ανοίξτε το από εκεί.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>Το ExplorerQt θα ανοίγει τους φακέλους που άλλες εφαρμογές ζητούν από το σύστημα να ανοίξει. Αλλάζει μόνο το αρχείο %1 του λογαριασμού σας· η σημερινή προεπιλογή (%2) αποθηκεύεται για να μπορείτε να την επαναφέρετε. Τίποτα δεν απεγκαθίσταται.
+
+Το «Εμφάνιση στον φάκελο» σε ορισμένες εφαρμογές χρησιμοποιεί άλλη υπηρεσία του συστήματος (org.freedesktop.FileManager1) που το ExplorerQt δεν προσφέρει ακόμη: αυτό συνεχίζει να λειτουργεί όπως σήμερα.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή στο %1: το αρχείο ή ο φάκελός του δεν δέχεται αλλαγές. Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η ανάγνωση ή εγγραφή της εγγραφής για την προηγούμενη προεπιλογή (%1). Δεν άλλαξε τίποτα.</translation>
+    </message>
+</context>
 </TS>

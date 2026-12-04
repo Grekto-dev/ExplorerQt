@@ -3,6 +3,7 @@
 #include "explorerportalpage.h"
 
 #include "application.h"
+#include "explorerdefaultfmbox.h"
 #include "explorerportalelevate.h"
 #include "explorermessagebox.h"
 #include "explorersafetext.h"
@@ -116,6 +117,9 @@ ExplorerPortalPage::ExplorerPortalPage(QWidget* parent) : QScrollArea(parent) {
     body->setObjectName(QStringLiteral("portalBody"));
     body->setAutoFillBackground(false);
     auto* layout = new QVBoxLayout(body);
+
+    // ---- the default file manager of the user's account (the first thing on the page: it is the one most people come for)
+    layout->addWidget(new ExplorerDefaultFmBox(body));
 
     // ---- what it is, in plain words
     auto* group = new QGroupBox(tr("Usar este diálogo em outros aplicativos"), body);

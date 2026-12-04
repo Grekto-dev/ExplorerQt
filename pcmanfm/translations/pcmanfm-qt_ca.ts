@@ -8369,4 +8369,135 @@ Voleu substituir-lo?</translation>
         <translation>La còpia de seguretat no coincideix amb el registre; no s’ha tocat el portals.conf.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Gestor de fitxers predeterminat</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Predeterminat actual:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Abans d’aquest botó:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Defineix com a gestor de fitxers predeterminat</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>No s’ha definit cap aplicació</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (elecció automàtica del sistema)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (ja no està instal·lat)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Cap (el sistema no tenia un valor predeterminat)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Un altre programa ha canviat el valor predeterminat després que usés aquest botó.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Torna al gestor de fitxers anterior</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt ja és el gestor de fitxers predeterminat, però no mitjançant aquest botó: no hi ha cap registre de quin era l’anterior.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Voleu definir ExplorerQt com a gestor de fitxers predeterminat?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Defineix com a predeterminat</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Voleu tornar al gestor de fitxers anterior (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt deixarà de ser el predeterminat per obrir carpetes i el fitxer %1 tornarà a com estava. No es desinstal·la res.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Reverteix</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Fet: ExplorerQt ara és el gestor de fitxers predeterminat.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Fet: el gestor de fitxers predeterminat torna a ser %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Un altre programa ja ha canviat el gestor de fitxers predeterminat.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt només ha desfet el que encara era seu i no ha canviat res més. El predeterminat per a carpetes ara és: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>El fitxer %1 és de només lectura. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>El fitxer %1 és un enllaç simbòlic i ExplorerQt no el substitueix per un fitxer normal. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Una altra finestra d’ExplorerQt està canviant el valor predeterminat ara mateix. Espereu un moment i torneu-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Un altre fitxer de configuració té prioritat i continua definint l’aplicació per a carpetes (%1). ExplorerQt ha desfet l’intent i no s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>El sistema ha rebutjat el canvi: %1. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>No s’ha pogut escriure %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Fa d’ExplorerQt l’aplicació que el sistema usa per obrir carpetes. Només val per al vostre compte, és opcional i es pot revertir aquí. No s’escriu res fins que feu clic al botó.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Aquesta còpia d’ExplorerQt no està instal·lada com a aplicació: el sistema no té el llançador %1 (o apunta a un programa que no existeix). Instal·leu ExplorerQt i obriu-lo des d’allà.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt obrirà les carpetes que altres aplicacions demanin al sistema que obri. Només canvia el fitxer %1 del vostre compte; el valor predeterminat d’avui (%2) es desa perquè el pugueu revertir. No es desinstal·la res.
+
+«Mostra a la carpeta» en algunes aplicacions usa un altre servei del sistema (org.freedesktop.FileManager1), que ExplorerQt encara no ofereix: això continua funcionant com avui.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>No s’ha pogut escriure a %1: el fitxer o la seva carpeta no accepta canvis. No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>No s’ha pogut llegir ni escriure el registre del valor predeterminat anterior (%1). No s’ha canviat res.</translation>
+    </message>
+</context>
 </TS>

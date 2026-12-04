@@ -595,6 +595,7 @@ public:
         invalidateTimer_.stop();
         if(rearm_) { rearm_ = false; clearWatches(); setupWatches(); }   // a directory that did not exist yet has appeared: watch it itself now
         ++epoch_;
+        Q_EMIT notifier_->associationsChanged();
         { QMutexLocker lock(&g_chainMutex); g_chainKey.clear(); }   // a theme directory may have gained the icon of a new application
         requeueAll();
     }

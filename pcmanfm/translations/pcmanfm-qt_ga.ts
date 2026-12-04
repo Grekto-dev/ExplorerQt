@@ -8342,4 +8342,135 @@ An bhfuil fonn ort é a athsholáthar?</translation>
         <translation>Ní hionann an chóip chúltaca agus an taifead; níor baineadh le portals.conf.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Bainisteoir réamhshocraithe comhad</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Réamhshocrú reatha:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Roimh an gcnaipe seo:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Socraigh mar bhainisteoir réamhshocraithe comhad</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Níor socraíodh aon aip</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (rogha uathoibríoch an chórais)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (níl sé suiteáilte a thuilleadh)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Ceann ar bith (ní raibh réamhshocrú ag an gcóras)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>D’athraigh clár eile an réamhshocrú tar éis duit an cnaipe seo a úsáid.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Fill ar an mbainisteoir comhad roimhe seo</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>Is é ExplorerQt an bainisteoir réamhshocraithe comhad cheana féin, ach ní tríd an gcnaipe seo: níl aon taifead ann ar an gceann roimhe seo.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Socraigh ExplorerQt mar bhainisteoir réamhshocraithe comhad?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Socraigh mar réamhshocrú</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Fill ar an mbainisteoir comhad roimhe seo (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>Ní bheidh ExplorerQt mar réamhshocrú le fillteáin a oscailt a thuilleadh agus fillfidh an comhad %1 ar an gcaoi a raibh sé. Ní dhíshuiteálfar aon rud.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Cuir ar ais</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Críochnaithe: is é ExplorerQt an bainisteoir réamhshocraithe comhad anois.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Críochnaithe: is é %1 an bainisteoir réamhshocraithe comhad arís.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>D’athraigh clár eile an bainisteoir réamhshocraithe comhad cheana féin.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>Ní dhearna ExplorerQt ach an méid a bhí fós leis a chealú agus níor athraigh sé aon rud eile. Is é an réamhshocrú d’fhillteáin anois: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Tá an comhad %1 inléite amháin. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Is nasc siombalach é an comhad %1 agus ní chuireann ExplorerQt gnáthchomhad ina áit. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Tá fuinneog eile de chuid ExplorerQt ag athrú an réamhshocraithe faoi láthair. Fan nóiméad agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Tá tosaíocht ag comhad cumraíochta eile agus socraíonn sé an aip d’fhillteáin fós (%1). Chealaigh ExplorerQt an iarracht agus níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Dhiúltaigh an córas don athrú: %1. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Níorbh fhéidir %1 a scríobh.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Déanann sé ExplorerQt den aip a úsáideann an córas le fillteáin a oscailt. Ní bhaineann sé ach le do chuntas, tá sé roghnach agus is féidir é a chealú anseo. Ní scríobhtar aon rud go gcliceálfaidh tú an cnaipe.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Níl an cóip seo de ExplorerQt suiteáilte mar aip: níl an tosaitheoir %1 ag an gcóras (nó tugann sé le fios clár nach bhfuil ann). Suiteáil ExplorerQt agus oscail as sin é.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>Osclóidh ExplorerQt na fillteáin a iarrann aipeanna eile ar an gcóras a oscailt. Ní athraítear ach an comhad %1 i do chuntas; sábháiltear an réamhshocrú inniu (%2) ionas gur féidir leat é a chur ar ais. Ní dhíshuiteálfar aon rud.
+
+Úsáideann “Taispeáin san fhillteán” i roinnt aipeanna seirbhís chórais eile (org.freedesktop.FileManager1) nach gcuireann ExplorerQt ar fáil go fóill: leanann sé de bheith ag obair mar a bhíonn inniu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Níorbh fhéidir scríobh chuig %1: ní ghlacann an comhad ná a fhillteán le hathruithe. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Níorbh fhéidir taifead an réamhshocraithe roimhe seo (%1) a léamh ná a scríobh. Níor athraíodh aon rud.</translation>
+    </message>
+</context>
 </TS>

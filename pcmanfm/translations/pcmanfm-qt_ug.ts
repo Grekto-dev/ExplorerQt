@@ -8324,4 +8324,135 @@ Deseja substituí-lo?</source>
         <translation>زاپاس نۇسخا خاتىرىگە ماس كەلمەيدۇ؛ portals.conf غا تېگىشىلمىدى.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>كۆڭۈلدىكى ھۆججەت باشقۇرغۇچ</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>نۆۋەتتىكى كۆڭۈلدىكى:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>بۇ كۇنۇپكىدىن بۇرۇن:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>كۆڭۈلدىكى ھۆججەت باشقۇرغۇچ قىلىپ تەڭشەش</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>ئەپ تەڭشەلمىگەن</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (سىستېمىنىڭ ئاپتوماتىك تاللىشى)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (ئەمدى قاچىلانمىغان)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>يوق (سىستېمىدا كۆڭۈلدىكى يوق ئىدى)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>بۇ كۇنۇپكىنى ئىشلەتكەندىن كېيىن باشقا پروگرامما كۆڭۈلدىكىنى ئۆزگەرتتى.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>ئالدىنقى ھۆججەت باشقۇرغۇچقا قايتىش</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt ئاللىبۇرۇن كۆڭۈلدىكى ھۆججەت باشقۇرغۇچ، لېكىن بۇ كۇنۇپكا ئارقىلىق ئەمەس: ئالدىنقىسى ھەققىدە خاتىرە يوق.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>ExplorerQt نى كۆڭۈلدىكى ھۆججەت باشقۇرغۇچ قىلىپ تەڭشەمسىز؟</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>كۆڭۈلدىكى قىلىپ تەڭشەش</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>ئالدىنقى ھۆججەت باشقۇرغۇچقا (%1) قايتامسىز؟</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt ھۆججەت قىسقۇچلارنى ئېچىشتا كۆڭۈلدىكى بولۇشتىن توختايدۇ ھەمدە %1 ھۆججىتى ئەسلىدىكى ھالىتىگە قايتىدۇ. ھېچنېمە ئۆچۈرۈلمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>ئەسلىگە كەلتۈرۈش</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>تامام: ExplorerQt ھازىر كۆڭۈلدىكى ھۆججەت باشقۇرغۇچ.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>تامام: كۆڭۈلدىكى ھۆججەت باشقۇرغۇچ يەنە %1 بولدى.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>باشقا پروگرامما كۆڭۈلدىكى ھۆججەت باشقۇرغۇچنى ئاللىبۇرۇن ئۆزگەرتكەن.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt پەقەت ئۆزىگە تەۋە بولغىنىنىلا ئەمەلدىن قالدۇردى، باشقا ھېچنېمىنى ئۆزگەرتمىدى. ھۆججەت قىسقۇچلارنىڭ كۆڭۈلدىكىسى ھازىر: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>%1 ھۆججىتى پەقەت ئوقۇشقىلا بولىدۇ. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>%1 ھۆججىتى بەلگە ئۇلىنىشى، ExplorerQt ئۇنى ئادەتتىكى ھۆججەت بىلەن ئالماشتۇرمايدۇ. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>ExplorerQt نىڭ باشقا كۆزنىكى ھازىر كۆڭۈلدىكىنى ئۆزگەرتىۋاتىدۇ. سەل كۈتۈپ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>باشقا سەپلىمە ھۆججىتىنىڭ ئەۋزەللىكى بار ھەمدە ھۆججەت قىسقۇچلارغا ئىشلىتىدىغان ئەپنى يەنىلا بەلگىلەيدۇ (%1). ExplorerQt سىناقنى ئەمەلدىن قالدۇردى، ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>سىستېما ئۆزگەرتىشنى رەت قىلدى: %1. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>%1 نى يېزىش مۇمكىن بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>ExplorerQt نى سىستېما ھۆججەت قىسقۇچلارنى ئېچىشقا ئىشلىتىدىغان ئەپ قىلىدۇ. پەقەت ھېساباتىڭىزغا ماس كېلىدۇ، ئىختىيارى ھەمدە بۇ يەردە ئەسلىگە كەلتۈرگىلى بولىدۇ. كۇنۇپكىنى چەكمىگۈچە ھېچنېمە يېزىلمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>ExplorerQt نىڭ بۇ نۇسخىسى ئەپ سۈپىتىدە قاچىلانمىغان: سىستېمىدا %1 قوزغاتقۇچ يوق (ياكى ئۇ يوق پروگراممىنى كۆرسىتىدۇ). ExplorerQt نى قاچىلاپ، شۇ يەردىن ئېچىڭ.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt باشقا ئەپلەر سىستېمىدىن ئېچىشنى تەلەپ قىلغان ھۆججەت قىسقۇچلارنى ئاچىدۇ. پەقەت ھېساباتىڭىزدىكى %1 ھۆججىتى ئۆزگىرىدۇ؛ بۈگۈنكى كۆڭۈلدىكى (%2) ئەسلىگە كەلتۈرەلەيدىغان قىلىپ ساقلىنىدۇ. ھېچنېمە ئۆچۈرۈلمەيدۇ.
+
+بەزى ئەپلەردىكى «ھۆججەت قىسقۇچتا كۆرسىتىش» ExplorerQt تېخى تەمىنلىمەيدىغان باشقا سىستېما مۇلازىمىتىنى (org.freedesktop.FileManager1) ئىشلىتىدۇ: ئۇ بۈگۈنكىدەكلا ئىشلەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>%1 غا يېزىش مۇمكىن بولمىدى: ھۆججەت ياكى ئۇنىڭ قىسقۇچى ئۆزگەرتىشنى قوبۇل قىلمايدۇ. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>ئالدىنقى كۆڭۈلدىكىنىڭ خاتىرىسىنى (%1) ئوقۇش ياكى يېزىش مۇمكىن بولمىدى. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+</context>
 </TS>

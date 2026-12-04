@@ -8338,4 +8338,135 @@ Viltu skipta því út?</translation>
         <translation>Öryggisafritið passar ekki við skrána; portals.conf var ekki snert.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Sjálfgefinn skráastjóri</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Núverandi sjálfgefið:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Á undan þessum hnappi:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Velja sem sjálfgefinn skráastjóra</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Ekkert forrit valið</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (sjálfvalið af kerfinu)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (ekki lengur uppsett)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Ekkert (kerfið var ekki með sjálfgefið)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Annað forrit breytti sjálfgefna valinu eftir að þú notaðir þennan hnapp.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Fara aftur í fyrri skráastjóra</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt er þegar sjálfgefinn skráastjóri, en ekki í gegnum þennan hnapp: engin skrá er til um þann fyrri.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Velja ExplorerQt sem sjálfgefinn skráastjóra?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Velja sem sjálfgefið</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Fara aftur í fyrri skráastjóra (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt hættir að vera sjálfgefið til að opna möppur og skráin %1 fer aftur í fyrra horf. Engu er eytt úr uppsetningu.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Afturkalla</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Lokið: ExplorerQt er nú sjálfgefinn skráastjóri.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Lokið: sjálfgefni skráastjórinn er aftur %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Annað forrit hefur þegar breytt sjálfgefna skráastjóranum.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt afturkallaði aðeins það sem var enn þess og breytti engu öðru. Sjálfgefið fyrir möppur er nú: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Skráin %1 er skrifvarin. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Skráin %1 er tákntengill og ExplorerQt skiptir honum ekki út fyrir venjulega skrá. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Annar ExplorerQt-gluggi er að breyta sjálfgefna valinu núna. Bíddu andartak og reyndu aftur.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Önnur stillingaskrá gengur fyrir og ákvarðar enn forritið fyrir möppur (%1). ExplorerQt afturkallaði tilraunina og engu var breytt.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Kerfið hafnaði breytingunni: %1. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Ekki tókst að skrifa %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Gerir ExplorerQt að forritinu sem kerfið notar til að opna möppur. Gildir aðeins fyrir notandann þinn, er valkvætt og hægt að afturkalla hér. Ekkert er skrifað fyrr en þú smellir á hnappinn.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Þetta eintak af ExplorerQt er ekki uppsett sem forrit: kerfið er ekki með ræsinn %1 (eða hann vísar á forrit sem er ekki til). Settu upp ExplorerQt og opnaðu það þaðan.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt opnar möppur sem önnur forrit biðja kerfið að opna. Aðeins skráin %1 á notandanum þínum breytist; núverandi sjálfgefið (%2) er vistað svo þú getir afturkallað. Engu er eytt úr uppsetningu.
+
+„Sýna í möppu“ í sumum forritum notar aðra kerfisþjónustu (org.freedesktop.FileManager1) sem ExplorerQt býður ekki enn: hún virkar áfram eins og í dag.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Ekki tókst að skrifa í %1: skráin eða mappa hennar tekur ekki við breytingum. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Ekki tókst að lesa eða skrifa færslu fyrra sjálfgefna gildisins (%1). Engu var breytt.</translation>
+    </message>
+</context>
 </TS>

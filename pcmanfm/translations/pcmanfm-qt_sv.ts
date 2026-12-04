@@ -8366,4 +8366,135 @@ Vill du ersätta den?</translation>
         <translation>Säkerhetskopian stämmer inte med registret; portals.conf rördes inte.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Standardfilhanterare</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Nuvarande standard:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Före den här knappen:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Ange som standardfilhanterare</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Inget program angivet</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (systemets automatiska val)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (inte längre installerad)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Ingen (systemet hade ingen standard)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Ett annat program ändrade standarden efter att du använde den här knappen.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Gå tillbaka till föregående filhanterare</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt är redan standardfilhanterare, men inte via den här knappen: det finns ingen uppgift om vilken som var föregående.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Ange ExplorerQt som standardfilhanterare?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Ange som standard</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Gå tillbaka till föregående filhanterare (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt slutar vara standard för att öppna mappar och filen %1 återgår till hur den var. Inget avinstalleras.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Återställ</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Klart: ExplorerQt är nu standardfilhanterare.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Klart: standardfilhanteraren är åter %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Ett annat program har redan ändrat standardfilhanteraren.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt ångrade bara det som fortfarande var dess eget och ändrade inget annat. Standard för mappar är nu: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Filen %1 är skrivskyddad. Inget ändrades.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Filen %1 är en symbolisk länk och ExplorerQt ersätter den inte med en vanlig fil. Inget ändrades.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Ett annat ExplorerQt-fönster ändrar standarden just nu. Vänta en stund och försök igen.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>En annan inställningsfil har företräde och anger fortfarande programmet för mappar (%1). ExplorerQt ångrade försöket och inget ändrades.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Systemet avvisade ändringen: %1. Inget ändrades.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Det gick inte att skriva %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Gör ExplorerQt till det program som systemet använder för att öppna mappar. Gäller bara ditt konto, är valfritt och kan ångras här. Inget skrivs förrän du klickar på knappen.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Den här kopian av ExplorerQt är inte installerad som program: systemet har ingen startare %1 (eller så pekar den på ett program som inte finns). Installera ExplorerQt och öppna det därifrån.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt öppnar de mappar som andra program ber systemet öppna. Bara filen %1 på ditt konto ändras; dagens standard (%2) sparas så att du kan återställa. Inget avinstalleras.
+
+”Visa i mapp” i vissa program använder en annan systemtjänst (org.freedesktop.FileManager1) som ExplorerQt ännu inte erbjuder: den fungerar som idag.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Det gick inte att skriva till %1: filen eller dess mapp tillåter inga ändringar. Inget ändrades.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Det gick inte att läsa eller skriva posten för den tidigare standarden (%1). Inget ändrades.</translation>
+    </message>
+</context>
 </TS>

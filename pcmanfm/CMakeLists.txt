@@ -44,6 +44,10 @@ set(pcmanfm_CORE_SRCS
     explorerorigindata.h
     explorerlegacymigration.cpp
     explorerlegacymigration.h
+    explorerdefaultfm.cpp
+    explorerdefaultfm.h
+    explorerdefaultfmbox.cpp
+    explorerdefaultfmbox.h
     explorerportaloptin.cpp
     explorerportaloptin.h
     explorerportalelevate.cpp

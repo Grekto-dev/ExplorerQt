@@ -8366,4 +8366,135 @@ Deseja substituí-lo?</source>
         <translation>სარეზერვო ასლი ჩანაწერს არ ემთხვევა; portals.conf-ს არ შეხებიან.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>ნაგულისხმევი ფაილების მმართველი</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>ამჟამინდელი ნაგულისხმევი:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>ამ ღილაკამდე:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>ნაგულისხმევ ფაილების მმართველად დაყენება</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>აპლიკაცია არ არის დაყენებული</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (სისტემის ავტომატური არჩევანი)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (აღარ არის დაყენებული)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>არცერთი (სისტემას ნაგულისხმევი არ ჰქონდა)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>ამ ღილაკის გამოყენების შემდეგ სხვა პროგრამამ ნაგულისხმევი შეცვალა.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>წინა ფაილების მმართველზე დაბრუნება</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt უკვე ნაგულისხმევი ფაილების მმართველია, მაგრამ არა ამ ღილაკით: წინას შესახებ ჩანაწერი არ არსებობს.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>დავაყენო ExplorerQt ნაგულისხმევ ფაილების მმართველად?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>ნაგულისხმევად დაყენება</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>დავბრუნდე წინა ფაილების მმართველზე (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt აღარ იქნება ნაგულისხმევი საქაღალდეების გასახსნელად და ფაილი %1 ძველ მდგომარეობას დაუბრუნდება. არაფერი წაიშლება.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>დაბრუნება</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>მზადაა: ExplorerQt ახლა ნაგულისხმევი ფაილების მმართველია.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>მზადაა: ნაგულისხმევი ფაილების მმართველი ისევ %1-ია.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>სხვა პროგრამამ ნაგულისხმევი ფაილების მმართველი უკვე შეცვალა.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt-მა გააუქმა მხოლოდ ის, რაც ჯერ კიდევ მისი იყო, და სხვა არაფერი შეუცვლია. საქაღალდეების ნაგულისხმევი ახლა არის: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>ფაილი %1 მხოლოდ წასაკითხია. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>ფაილი %1 სიმბოლური ბმულია და ExplorerQt მას ჩვეულებრივი ფაილით არ ცვლის. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>ExplorerQt-ის სხვა ფანჯარა ახლა ცვლის ნაგულისხმევს. ცოტა ხანი მოიცადეთ და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>სხვა კონფიგურაციის ფაილს პრიორიტეტი აქვს და კვლავ განსაზღვრავს საქაღალდეების აპლიკაციას (%1). ExplorerQt-მა მცდელობა გააუქმა და არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>სისტემამ ცვლილება უარყო: %1. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>%1-ის ჩაწერა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>ExplorerQt-ს ხდის აპლიკაციად, რომელსაც სისტემა საქაღალდეების გასახსნელად იყენებს. ვრცელდება მხოლოდ თქვენს ანგარიშზე, არჩევითია და აქვე შეიძლება დაბრუნდეს. არაფერი იწერება, სანამ ღილაკს არ დააწკაპუნებთ.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>ExplorerQt-ის ეს ასლი აპლიკაციად დაყენებული არ არის: სისტემას არ აქვს გამშვები %1 (ან ის არარსებულ პროგრამაზე მიუთითებს). დააყენეთ ExplorerQt და იქიდან გახსენით.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt გახსნის საქაღალდეებს, რომელთა გახსნასაც სხვა აპლიკაციები სისტემას სთხოვენ. იცვლება მხოლოდ თქვენი ანგარიშის ფაილი %1; დღევანდელი ნაგულისხმევი (%2) ინახება, რომ დააბრუნოთ. არაფერი წაიშლება.
+
+ზოგიერთ აპლიკაციაში „საქაღალდეში ჩვენება“ სხვა სისტემურ სერვისს (org.freedesktop.FileManager1) იყენებს, რომელსაც ExplorerQt ჯერ არ სთავაზობს: ის ისევ ისე მუშაობს, როგორც დღეს.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>%1-ში ჩაწერა ვერ მოხერხდა: ფაილი ან მისი საქაღალდე ცვლილებებს არ იღებს. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>წინა ნაგულისხმევის ჩანაწერის (%1) წაკითხვა ან ჩაწერა ვერ მოხერხდა. არაფერი შეცვლილა.</translation>
+    </message>
+</context>
 </TS>

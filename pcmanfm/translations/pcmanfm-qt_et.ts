@@ -8365,4 +8365,135 @@ Kas soovite selle asendada?</translation>
         <translation>Varukoopia ei ühti kirjega; portals.conf-i ei puudutatud.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Vaikefailihaldur</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Praegune vaikeväärtus:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Enne seda nuppu:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Määra vaikefailihalduriks</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Rakendust pole määratud</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (süsteemi automaatne valik)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (pole enam installitud)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Puudub (süsteemil polnud vaikeväärtust)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Mõni teine programm muutis vaikeväärtust pärast seda, kui seda nuppu kasutasite.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Tagasi eelmise failihalduri juurde</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt on juba vaikefailihaldur, aga mitte selle nupu kaudu: eelmise kohta pole kirjet.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Kas määrata ExplorerQt vaikefailihalduriks?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Määra vaikeväärtuseks</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Kas minna tagasi eelmise failihalduri (%1) juurde?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt lakkab olemast kaustade avamise vaikerakendus ja fail %1 taastatakse endiseks. Midagi ei desinstallita.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Taasta</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Valmis: ExplorerQt on nüüd vaikefailihaldur.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Valmis: vaikefailihaldur on taas %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Mõni teine programm on vaikefailihaldurit juba muutnud.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt tühistas ainult selle, mis oli veel tema oma, ega muutnud muud. Kaustade vaikerakendus on nüüd: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Fail %1 on kirjutuskaitstud. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Fail %1 on sümbolviide ja ExplorerQt ei asenda seda tavalise failiga. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Mõni teine ExplorerQt-i aken muudab vaikeväärtust parajasti. Oodake hetk ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Mõni teine seadistusfail on ülimuslik ja määrab endiselt kaustade rakenduse (%1). ExplorerQt tühistas katse ja midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Süsteem keeldus muudatusest: %1. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Faili %1 ei saanud kirjutada.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Teeb ExplorerQt-ist rakenduse, millega süsteem kaustu avab. Kehtib ainult teie kontole, on valikuline ja selle saab siin tagasi võtta. Midagi ei kirjutata enne, kui nuppu klõpsate.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Seda ExplorerQt-i koopiat pole rakendusena installitud: süsteemis pole käivitit %1 (või see viitab olematule programmile). Installige ExplorerQt ja avage see sealt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt avab kaustad, mida teised rakendused süsteemilt avada paluvad. Muudetakse ainult teie konto faili %1; tänane vaikeväärtus (%2) salvestatakse, et saaksite selle taastada. Midagi ei desinstallita.
+
+Mõnes rakenduses „Kuva kaustas“ kasutab teist süsteemiteenust (org.freedesktop.FileManager1), mida ExplorerQt veel ei paku: see töötab nagu täna.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Faili %1 ei saanud kirjutada: fail või selle kaust ei võta muudatusi vastu. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Eelmise vaikeväärtuse kirjet (%1) ei saanud lugeda ega kirjutada. Midagi ei muudetud.</translation>
+    </message>
+</context>
 </TS>

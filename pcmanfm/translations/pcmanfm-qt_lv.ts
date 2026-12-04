@@ -8351,4 +8351,135 @@ Vai vēlaties to aizstāt?</translation>
         <translation>Rezerves kopija neatbilst ierakstam; portals.conf netika aiztikts.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Noklusējuma failu pārvaldnieks</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Pašreizējais noklusējums:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Pirms šīs pogas:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Iestatīt kā noklusējuma failu pārvaldnieku</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Lietotne nav iestatīta</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (sistēmas automātiskā izvēle)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (vairs nav instalēta)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Nav (sistēmai nebija noklusējuma)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Cita programma mainīja noklusējumu pēc tam, kad izmantojāt šo pogu.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Atgriezties pie iepriekšējā failu pārvaldnieka</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt jau ir noklusējuma failu pārvaldnieks, bet ne ar šīs pogas palīdzību: nav ieraksta par iepriekšējo.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Vai iestatīt ExplorerQt kā noklusējuma failu pārvaldnieku?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Iestatīt kā noklusējumu</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Vai atgriezties pie iepriekšējā failu pārvaldnieka (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt vairs nebūs noklusējums mapju atvēršanai, un fails %1 tiks atjaunots iepriekšējā stāvoklī. Nekas netiek atinstalēts.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Atjaunot</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Gatavs: ExplorerQt tagad ir noklusējuma failu pārvaldnieks.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Gatavs: noklusējuma failu pārvaldnieks atkal ir %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Cita programma jau ir mainījusi noklusējuma failu pārvaldnieku.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt atcēla tikai to, kas vēl bija tā paša, un neko citu nemainīja. Mapju noklusējums tagad ir: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Fails %1 ir tikai lasāms. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Fails %1 ir simboliska saite, un ExplorerQt to neaizstāj ar parastu failu. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Cits ExplorerQt logs šobrīd maina noklusējumu. Uzgaidiet brīdi un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Cits konfigurācijas fails ir prioritārs un joprojām nosaka lietotni mapēm (%1). ExplorerQt atcēla mēģinājumu, un nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Sistēma noraidīja izmaiņu: %1. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Nevarēja ierakstīt %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Padara ExplorerQt par lietotni, ar kuru sistēma atver mapes. Attiecas tikai uz jūsu kontu, ir neobligāta un šeit atceļama. Nekas netiek ierakstīts, kamēr neklikšķināt uz pogas.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Šī ExplorerQt kopija nav instalēta kā lietotne: sistēmai nav palaidēja %1 (vai tas norāda uz neesošu programmu). Instalējiet ExplorerQt un atveriet to no turienes.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt atvērs mapes, ko citas lietotnes lūdz sistēmai atvērt. Tiek mainīts tikai jūsu konta fails %1; šodienas noklusējums (%2) tiek saglabāts, lai to varētu atjaunot. Nekas netiek atinstalēts.
+
+“Rādīt mapē” dažās lietotnēs izmanto citu sistēmas pakalpojumu (org.freedesktop.FileManager1), ko ExplorerQt vēl nepiedāvā: tas darbojas kā šodien.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Nevarēja ierakstīt vietā %1: fails vai tā mape nepieņem izmaiņas. Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Nevarēja nolasīt vai ierakstīt iepriekšējā noklusējuma ierakstu (%1). Nekas netika mainīts.</translation>
+    </message>
+</context>
 </TS>

@@ -8330,4 +8330,135 @@ Volètz lo remplaçar ?</translation>
         <translation>La còpia de salvament correspond pas al registre ; portals.conf es pas estat tocat.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Gestionari de fichièrs per defaut</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Per defaut actualament :</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Abans aqueste boton :</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Definir coma gestionari de fichièrs per defaut</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Cap d’aplicacion pas definida</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (causida automatica del sistèma)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (mai installat)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Cap (lo sistèma aviá pas de valor per defaut)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Un autre programa a cambiat la valor per defaut aprèp qu’avètz utilizat aqueste boton.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Tornar al gestionari de fichièrs precedent</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt es ja lo gestionari de fichièrs per defaut, mas pas per aqueste boton : i a pas cap de traça del precedent.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Definir ExplorerQt coma gestionari de fichièrs per defaut ?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Definir per defaut</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Tornar al gestionari de fichièrs precedent (%1) ?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt serà pas mai lo programa per defaut per dobrir los dossièrs e lo fichièr %1 tornarà a son estat d’abans. Res es pas desinstallat.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Restablir</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Acabat : ExplorerQt es ara lo gestionari de fichièrs per defaut.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Acabat : lo gestionari de fichièrs per defaut es de novèl %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Un autre programa a ja cambiat lo gestionari de fichièrs per defaut.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt a pas anullat que çò qu’èra encara a el e a pas res cambiat mai. Per los dossièrs, la valor per defaut es ara : %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Lo fichièr %1 es en lectura sola. Res es pas estat cambiat.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Lo fichièr %1 es un ligam simbolic e ExplorerQt lo remplaça pas per un fichièr ordinari. Res es pas estat cambiat.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Una autra fenèstra d’ExplorerQt cambia la valor per defaut ara. Esperatz un moment e tornatz ensajar.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Un autre fichièr de configuracion a la prioritat e defineis totjorn l’aplicacion pels dossièrs (%1). ExplorerQt a anullat l’ensag e res es pas estat cambiat.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Lo sistèma a refusat lo cambiament : %1. Res es pas estat cambiat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Impossible d’escriure %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Fa d’ExplorerQt l’aplicacion que lo sistèma utiliza per dobrir los dossièrs. Val sonque per vòstre compte, es facultatiu e se pòt anullar aquí. Res es pas escrich tant que clicatz pas sul boton.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Aquesta còpia d’ExplorerQt es pas installada coma aplicacion : lo sistèma a pas lo lançaire %1 (o assenhala un programa que existís pas). Installatz ExplorerQt e dobrissètz-lo d’aquí.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt dobrirà los dossièrs qu’autras aplicacions demandan al sistèma de dobrir. Sol lo fichièr %1 de vòstre compte es modificat ; la valor per defaut d’uèi (%2) es gardada per que pòscatz la restablir. Res es pas desinstallat.
+
+« Afichar dins lo dossièr » dins unas aplicacions utiliza un autre servici del sistèma (org.freedesktop.FileManager1), qu’ExplorerQt ofrís pas encara : aquò contunha de foncionar coma uèi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Impossible d’escriure dins %1 : lo fichièr o son dossièr accepta pas de modificacions. Res es pas estat cambiat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Impossible de legir o d’escriure l’enregistrament de la valor per defaut precedenta (%1). Res es pas estat cambiat.</translation>
+    </message>
+</context>
 </TS>

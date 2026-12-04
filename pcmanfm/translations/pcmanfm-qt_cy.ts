@@ -8340,4 +8340,135 @@ Hoffech chi ei ddisodli?</translation>
         <translation>Nid yw'r copi wrth gefn yn cyfateb i'r cofnod; ni chyffyrddwyd â portals.conf.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Rheolwr ffeiliau rhagosodedig</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Y rhagosodiad cyfredol:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Cyn y botwm hwn:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Gosod fel y rheolwr ffeiliau rhagosodedig</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Dim cymhwysiad wedi'i osod</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (dewis awtomatig y system)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (heb ei osod mwyach)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Dim (doedd gan y system ddim rhagosodiad)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Newidiodd rhaglen arall y rhagosodiad ar ôl i chi ddefnyddio'r botwm hwn.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Dychwelyd i'r rheolwr ffeiliau blaenorol</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>Mae ExplorerQt eisoes yn rheolwr ffeiliau rhagosodedig, ond nid trwy'r botwm hwn: does dim cofnod o'r un blaenorol.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Gosod ExplorerQt fel y rheolwr ffeiliau rhagosodedig?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Gosod fel rhagosodiad</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Dychwelyd i'r rheolwr ffeiliau blaenorol (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>Ni fydd ExplorerQt yn rhagosodiad ar gyfer agor ffolderi mwyach a bydd y ffeil %1 yn dychwelyd i'r hyn oedd hi. Ni chaiff dim ei ddadosod.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Dychwelyd</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Wedi'i wneud: ExplorerQt yw'r rheolwr ffeiliau rhagosodedig nawr.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Wedi'i wneud: %1 yw'r rheolwr ffeiliau rhagosodedig eto.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Mae rhaglen arall eisoes wedi newid y rheolwr ffeiliau rhagosodedig.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>Dim ond dadwneud yr hyn oedd yn dal yn eiddo iddo wnaeth ExplorerQt, heb newid dim arall. Y rhagosodiad ar gyfer ffolderi nawr yw: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Mae'r ffeil %1 yn ddarllen-yn-unig. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Mae'r ffeil %1 yn ddolen symbolaidd, ac nid yw ExplorerQt yn ei disodli â ffeil gyffredin. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Mae ffenestr ExplorerQt arall yn newid y rhagosodiad ar hyn o bryd. Arhoswch eiliad a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Mae gan ffeil ffurfweddu arall flaenoriaeth ac mae'n dal i osod y cymhwysiad ar gyfer ffolderi (%1). Dadwnaeth ExplorerQt y cynnig ac ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Gwrthododd y system y newid: %1. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Methwyd ysgrifennu %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Yn gwneud ExplorerQt y cymhwysiad y mae'r system yn ei ddefnyddio i agor ffolderi. Mae'n berthnasol i'ch cyfrif chi yn unig, mae'n ddewisol a gellir ei ddychwelyd yma. Ni chaiff dim ei ysgrifennu nes i chi glicio'r botwm.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Nid yw'r copi hwn o ExplorerQt wedi'i osod fel cymhwysiad: does gan y system ddim lansiwr %1 (neu mae'n pwyntio at raglen nad yw'n bodoli). Gosodwch ExplorerQt a'i agor oddi yno.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>Bydd ExplorerQt yn agor y ffolderi y mae cymwysiadau eraill yn gofyn i'r system eu hagor. Dim ond y ffeil %1 yn eich cyfrif sy'n newid; caiff y rhagosodiad heddiw (%2) ei gadw fel y gallwch ei ddychwelyd. Ni chaiff dim ei ddadosod.
+
+Mae “Dangos yn y ffolder” mewn rhai cymwysiadau yn defnyddio gwasanaeth system arall (org.freedesktop.FileManager1) nad yw ExplorerQt yn ei gynnig eto: mae hwnnw'n parhau i weithio fel heddiw.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Methwyd ysgrifennu i %1: nid yw'r ffeil na'i ffolder yn derbyn newidiadau. Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Methwyd darllen nac ysgrifennu cofnod y rhagosodiad blaenorol (%1). Ni newidiwyd dim.</translation>
+    </message>
+</context>
 </TS>

@@ -8346,4 +8346,135 @@ Ali ga želite zamenjati?</translation>
         <translation>Varnostna kopija se ne ujema z zapisom; portals.conf ni bil spremenjen.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Privzeti upravljalnik datotek</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Trenutno privzeto:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Pred tem gumbom:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Nastavi kot privzeti upravljalnik datotek</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Aplikacija ni nastavljena</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (samodejna izbira sistema)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (ni več nameščeno)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Nobeden (sistem ni imel privzetega)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Drug program je spremenil privzeto, potem ko ste uporabili ta gumb.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Vrni prejšnji upravljalnik datotek</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt je že privzeti upravljalnik datotek, vendar ne prek tega gumba: ni zapisa o tem, kateri je bil prejšnji.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Nastaviti ExplorerQt kot privzeti upravljalnik datotek?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Nastavi kot privzeto</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Vrniti prejšnji upravljalnik datotek (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt ne bo več privzet za odpiranje map, datoteka %1 pa se vrne v prejšnje stanje. Nič se ne odstrani.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Vrni</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Končano: ExplorerQt je zdaj privzeti upravljalnik datotek.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Končano: privzeti upravljalnik datotek je spet %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Drug program je privzeti upravljalnik datotek že spremenil.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt je razveljavil samo tisto, kar je bilo še njegovo, in ničesar drugega ni spremenil. Privzeto za mape je zdaj: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Datoteka %1 je samo za branje. Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Datoteka %1 je simbolna povezava in je ExplorerQt ne nadomesti z navadno datoteko. Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Drugo okno ExplorerQt trenutno spreminja privzeto. Počakajte trenutek in poskusite znova.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Druga konfiguracijska datoteka ima prednost in še vedno določa aplikacijo za mape (%1). ExplorerQt je poskus razveljavil in nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Sistem je zavrnil spremembo: %1. Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Zapisovanje v %1 ni uspelo.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Naredi ExplorerQt za aplikacijo, s katero sistem odpira mape. Velja samo za vaš račun, je neobvezno in ga je mogoče tu razveljaviti. Nič se ne zapiše, dokler ne kliknete gumba.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Ta kopija ExplorerQt ni nameščena kot aplikacija: sistem nima zagonskega vnosa %1 (ali pa kaže na program, ki ne obstaja). Namestite ExplorerQt in ga odprite od tam.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt bo odpiral mape, ki jih druge aplikacije prosijo sistem, naj odpre. Spremeni se samo datoteka %1 vašega računa; današnje privzeto (%2) se shrani, da ga lahko vrnete. Nič se ne odstrani.
+
+»Pokaži v mapi« v nekaterih aplikacijah uporablja drugo sistemsko storitev (org.freedesktop.FileManager1), ki je ExplorerQt še ne ponuja: to deluje kot danes.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Pisanje v %1 ni uspelo: datoteka ali njena mapa ne sprejema sprememb. Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Zapisa prejšnjega privzetega (%1) ni bilo mogoče prebrati ali zapisati. Nič ni bilo spremenjeno.</translation>
+    </message>
+</context>
 </TS>

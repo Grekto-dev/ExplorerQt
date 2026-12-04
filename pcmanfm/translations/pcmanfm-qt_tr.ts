@@ -8363,4 +8363,135 @@ Bunu değiştirmek istiyor musunuz?</translation>
         <translation>Yedek kopya kayıtla eşleşmiyor; portals.conf'a dokunulmadı.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Varsayılan dosya yöneticisi</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Şu anki varsayılan:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Bu düğmeden önce:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Varsayılan dosya yöneticisi olarak ayarla</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Ayarlanmış uygulama yok</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (sistemin otomatik seçimi)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (artık yüklü değil)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Yok (sistemin varsayılanı yoktu)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Bu düğmeyi kullandıktan sonra başka bir program varsayılanı değiştirdi.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Önceki dosya yöneticisine dön</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt zaten varsayılan dosya yöneticisi, ancak bu düğmeyle değil: öncekinin kaydı yok.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>ExplorerQt varsayılan dosya yöneticisi olarak ayarlansın mı?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Varsayılan yap</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Önceki dosya yöneticisine (%1) dönülsün mü?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt klasörleri açmak için varsayılan olmaktan çıkacak ve %1 dosyası eski haline dönecek. Hiçbir şey kaldırılmaz.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Geri al</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Bitti: ExplorerQt artık varsayılan dosya yöneticisi.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Bitti: varsayılan dosya yöneticisi yine %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Başka bir program varsayılan dosya yöneticisini zaten değiştirdi.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt yalnızca hâlâ kendisine ait olanı geri aldı, başka bir şeyi değiştirmedi. Klasörler için varsayılan şimdi: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>%1 dosyası salt okunur. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>%1 dosyası bir sembolik bağlantı ve ExplorerQt onu sıradan bir dosyayla değiştirmez. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Başka bir ExplorerQt penceresi şu anda varsayılanı değiştiriyor. Biraz bekleyip yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Başka bir yapılandırma dosyası öncelikli ve klasörler için uygulamayı hâlâ belirliyor (%1). ExplorerQt denemeyi geri aldı ve hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Sistem değişikliği reddetti: %1. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>%1 yazılamadı.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>ExplorerQt'u sistemin klasörleri açmak için kullandığı uygulama yapar. Yalnızca hesabınız için geçerlidir, isteğe bağlıdır ve buradan geri alınabilir. Düğmeye tıklayana kadar hiçbir şey yazılmaz.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Bu ExplorerQt kopyası uygulama olarak yüklenmemiş: sistemde %1 başlatıcısı yok (ya da olmayan bir programı gösteriyor). ExplorerQt'u yükleyin ve oradan açın.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt, diğer uygulamaların sistemden açmasını istediği klasörleri açar. Yalnızca hesabınızdaki %1 dosyası değişir; bugünkü varsayılan (%2) geri alabilmeniz için saklanır. Hiçbir şey kaldırılmaz.
+
+Bazı uygulamalardaki “Klasörde göster”, ExplorerQt'un henüz sunmadığı başka bir sistem hizmetini (org.freedesktop.FileManager1) kullanır: o bugünkü gibi çalışmaya devam eder.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>%1 dosyasına yazılamadı: dosya veya klasörü değişiklik kabul etmiyor. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Önceki varsayılanın kaydı (%1) okunamadı veya yazılamadı. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+</context>
 </TS>

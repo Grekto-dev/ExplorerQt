@@ -8363,4 +8363,135 @@ Voulez-vous le remplacer ?</translation>
         <translation>La copie de sauvegarde ne correspond pas à l’enregistrement ; portals.conf n’a pas été touché.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Gestionnaire de fichiers par défaut</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Par défaut actuellement :</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Avant ce bouton :</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Définir comme gestionnaire de fichiers par défaut</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Aucune application définie</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (choix automatique du système)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (n’est plus installé)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Aucun (le système n’avait pas de valeur par défaut)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Un autre programme a modifié la valeur par défaut après votre utilisation de ce bouton.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Revenir au gestionnaire de fichiers précédent</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt est déjà le gestionnaire de fichiers par défaut, mais pas via ce bouton : il n’y a aucune trace du précédent.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Définir ExplorerQt comme gestionnaire de fichiers par défaut ?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Définir par défaut</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Revenir au gestionnaire de fichiers précédent (%1) ?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt ne sera plus le programme par défaut pour ouvrir les dossiers et le fichier %1 retrouvera son état d’avant. Rien n’est désinstallé.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Rétablir</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Terminé : ExplorerQt est maintenant le gestionnaire de fichiers par défaut.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Terminé : le gestionnaire de fichiers par défaut est de nouveau %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Un autre programme a déjà modifié le gestionnaire de fichiers par défaut.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt n’a annulé que ce qui lui appartenait encore et n’a rien modifié d’autre. Le programme par défaut pour les dossiers est maintenant : %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Le fichier %1 est en lecture seule. Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Le fichier %1 est un lien symbolique et ExplorerQt ne le remplace pas par un fichier ordinaire. Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Une autre fenêtre d’ExplorerQt modifie la valeur par défaut en ce moment. Patientez un instant et réessayez.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Un autre fichier de configuration est prioritaire et définit toujours l’application pour les dossiers (%1). ExplorerQt a annulé la tentative et rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Le système a refusé la modification : %1. Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Impossible d’écrire %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Fait d’ExplorerQt l’application que le système utilise pour ouvrir les dossiers. Ne concerne que votre compte, est facultatif et peut être annulé ici. Rien n’est écrit tant que vous ne cliquez pas sur le bouton.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Cette copie d’ExplorerQt n’est pas installée comme application : le système n’a pas le lanceur %1 (ou il pointe vers un programme inexistant). Installez ExplorerQt et ouvrez-le depuis là.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt ouvrira les dossiers que les autres applications demandent d’ouvrir au système. Seul le fichier %1, de votre compte, est modifié ; la valeur actuelle (%2) est conservée pour pouvoir revenir en arrière. Rien n’est désinstallé.
+
+« Afficher dans le dossier » dans certaines applications utilise un autre service du système (org.freedesktop.FileManager1), qu’ExplorerQt ne propose pas encore : cela continue de fonctionner comme aujourd’hui.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Impossible d’écrire dans %1 : le fichier ou son dossier n’accepte pas de modification. Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Impossible de lire ou d’écrire l’enregistrement de la valeur précédente (%1). Rien n’a été modifié.</translation>
+    </message>
+</context>
 </TS>

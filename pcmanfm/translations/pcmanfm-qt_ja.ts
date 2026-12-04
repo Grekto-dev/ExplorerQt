@@ -8362,4 +8362,135 @@ Deseja substituí-lo?</source>
         <translation>バックアップ コピーが記録と一致しません。portals.conf には触れていません。</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>既定のファイル マネージャー</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>現在の既定:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>このボタンを使う前:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>既定のファイル マネージャーに設定</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>アプリは設定されていません</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (システムの自動選択)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (インストールされていません)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>なし (システムに既定はありませんでした)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>このボタンを使った後に、別のプログラムが既定を変更しました。</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>前のファイル マネージャーに戻す</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt はすでに既定のファイル マネージャーですが、このボタンによるものではありません。前の設定の記録はありません。</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>ExplorerQt を既定のファイル マネージャーに設定しますか?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>既定に設定</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>前のファイル マネージャー (%1) に戻しますか?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt はフォルダーを開く既定ではなくなり、ファイル %1 は元の状態に戻ります。何もアンインストールされません。</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>元に戻す</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>完了: ExplorerQt が既定のファイル マネージャーになりました。</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>完了: 既定のファイル マネージャーが %1 に戻りました。</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>別のプログラムがすでに既定のファイル マネージャーを変更しています。</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt は自分のものだった部分だけを元に戻し、ほかは変更していません。フォルダーの既定は現在 %1 です。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>ファイル %1 は読み取り専用です。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>ファイル %1 はシンボリック リンクです。ExplorerQt は通常のファイルに置き換えません。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>別の ExplorerQt ウィンドウが今、既定を変更しています。しばらくしてからもう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>別の設定ファイルが優先され、フォルダー用のアプリを引き続き指定しています (%1)。ExplorerQt は操作を取り消し、何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>システムが変更を拒否しました: %1。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>%1 に書き込めませんでした。</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>システムがフォルダーを開くときに使うアプリを ExplorerQt にします。お使いのアカウントだけに適用され、任意で、ここで元に戻せます。ボタンをクリックするまで何も書き込まれません。</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>この ExplorerQt のコピーはアプリとしてインストールされていません。システムにランチャー %1 がありません (または存在しないプログラムを指しています)。ExplorerQt をインストールして、そこから開いてください。</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt は、ほかのアプリがシステムに開くよう求めたフォルダーを開きます。変更されるのはアカウントのファイル %1 だけで、現在の既定 (%2) は元に戻せるよう保存されます。何もアンインストールされません。
+
+一部のアプリの「フォルダーで表示」は別のシステム サービス (org.freedesktop.FileManager1) を使います。ExplorerQt はまだ提供していないため、今までどおり動作します。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>%1 に書き込めませんでした: ファイルまたはそのフォルダーが変更を受け付けません。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>前の既定の記録 (%1) を読み取れないか書き込めませんでした。何も変更されていません。</translation>
+    </message>
+</context>
 </TS>

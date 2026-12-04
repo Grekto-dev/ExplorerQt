@@ -8330,4 +8330,135 @@ Deseja substituí-lo?</source>
         <translation>La rezerva kopio ne kongruas kun la registro; portals.conf ne estis tuŝita.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Implicita dosieradministrilo</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Nuna implicito:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>Antaŭ ĉi tiu butono:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Agordi kiel implicitan dosieradministrilon</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Neniu aplikaĵo agordita</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (aŭtomata elekto de la sistemo)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (ne plu instalita)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Neniu (la sistemo ne havis implicitan)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Alia programo ŝanĝis la implicitan post kiam vi uzis ĉi tiun butonon.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Reiri al la antaŭa dosieradministrilo</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt jam estas la implicita dosieradministrilo, sed ne per ĉi tiu butono: ne ekzistas noto pri la antaŭa.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Ĉu agordi ExplorerQt kiel implicitan dosieradministrilon?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Agordi kiel implicitan</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Ĉu reiri al la antaŭa dosieradministrilo (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt ne plu estos la implicita por malfermi dosierujojn, kaj la dosiero %1 revenos al sia antaŭa stato. Nenio estas malinstalata.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Restarigi</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Preta: ExplorerQt nun estas la implicita dosieradministrilo.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Preta: la implicita dosieradministrilo denove estas %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Alia programo jam ŝanĝis la implicitan dosieradministrilon.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt malfaris nur tion, kio ankoraŭ estis ĝia, kaj nenion alian ŝanĝis. La implicito por dosierujoj nun estas: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>La dosiero %1 estas nurlegebla. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>La dosiero %1 estas simbola ligilo, kaj ExplorerQt ne anstataŭigas ĝin per ordinara dosiero. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Alia fenestro de ExplorerQt ŝanĝas la implicitan nun. Atendu momenton kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Alia agorda dosiero havas prioritaton kaj ankoraŭ difinas la aplikaĵon por dosierujoj (%1). ExplorerQt malfaris la provon kaj nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>La sistemo rifuzis la ŝanĝon: %1. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Ne eblis skribi %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Faras ExplorerQt la aplikaĵo, per kiu la sistemo malfermas dosierujojn. Validas nur por via konto, estas nedeviga kaj malfareblas ĉi tie. Nenio estas skribata ĝis vi alklakos la butonon.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Ĉi tiu kopio de ExplorerQt ne estas instalita kiel aplikaĵo: la sistemo ne havas lanĉilon %1 (aŭ ĝi montras al neekzistanta programo). Instalu ExplorerQt kaj malfermu ĝin de tie.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt malfermos la dosierujojn, kiujn aliaj aplikaĵoj petas al la sistemo malfermi. Ŝanĝiĝas nur la dosiero %1 de via konto; la hodiaŭa implicito (%2) estas konservata por ke vi povu restarigi. Nenio estas malinstalata.
+
+„Montri en dosierujo“ en kelkaj aplikaĵoj uzas alian sisteman servon (org.freedesktop.FileManager1), kiun ExplorerQt ankoraŭ ne ofertas: tio funkcias kiel hodiaŭ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Ne eblis skribi en %1: la dosiero aŭ ĝia dosierujo ne akceptas ŝanĝojn. Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Ne eblis legi aŭ skribi la noton pri la antaŭa implicito (%1). Nenio estis ŝanĝita.</translation>
+    </message>
+</context>
 </TS>

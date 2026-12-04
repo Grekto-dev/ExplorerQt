@@ -8363,4 +8363,135 @@ Deseja substituí-lo?</source>
         <translation>備份與記錄不符；未動 portals.conf。</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>預設檔案管理員</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>目前預設：</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>使用此按鈕之前：</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>設為預設檔案管理員</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>未設定應用程式</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1（系統自動選擇）</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1（已不再安裝）</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>無（系統沒有預設值）</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>在您使用此按鈕之後，另一個程式變更了預設值。</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>還原為先前的檔案管理員</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt 已經是預設檔案管理員，但不是透過此按鈕設定的：沒有先前那個的記錄。</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>要將 ExplorerQt 設為預設檔案管理員嗎？</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>設為預設</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>要還原為先前的檔案管理員（%1）嗎？</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt 將不再是開啟資料夾的預設應用程式，檔案 %1 會恢復原狀。不會解除安裝任何項目。</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>還原</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>完成：ExplorerQt 現在是預設檔案管理員。</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>完成：預設檔案管理員已還原為 %1。</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>另一個程式已經變更了預設檔案管理員。</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt 只復原了仍屬於它的部分，沒有變更其他項目。資料夾的預設應用程式現在是：%1。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>檔案 %1 是唯讀的。未變更任何項目。</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>檔案 %1 是符號連結，ExplorerQt 不會用一般檔案取代它。未變更任何項目。</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>另一個 ExplorerQt 視窗正在變更預設值。請稍候再試。</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>另一個設定檔優先，並仍在指定資料夾的應用程式（%1）。ExplorerQt 已復原此次嘗試，未變更任何項目。</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>系統拒絕了此變更：%1。未變更任何項目。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>無法寫入 %1。</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>讓 ExplorerQt 成為系統開啟資料夾所用的應用程式。僅適用於您的帳戶，為選用項目，並可在此還原。在您按一下按鈕之前不會寫入任何內容。</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>此 ExplorerQt 複本未安裝為應用程式：系統中沒有啟動器 %1（或它指向不存在的程式）。請安裝 ExplorerQt 並從那裡開啟。</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt 將開啟其他應用程式要求系統開啟的資料夾。只會變更您帳戶中的檔案 %1；目前的預設值（%2）會被儲存，以便您還原。不會解除安裝任何項目。
+
+某些應用程式中的「在資料夾中顯示」使用另一項系統服務（org.freedesktop.FileManager1），ExplorerQt 尚未提供：它仍會像現在一樣運作。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>無法寫入 %1：該檔案或其所在資料夾不接受變更。未變更任何項目。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>無法讀取或寫入先前預設值的記錄（%1）。未變更任何項目。</translation>
+    </message>
+</context>
 </TS>

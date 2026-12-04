@@ -8378,4 +8378,135 @@ Deseja substituí-lo?</source>
         <translation>النسخة الاحتياطية لا تطابق السجل؛ لم يُلمس portals.conf.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>مدير الملفات الافتراضي</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>الافتراضي الحالي:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>قبل هذا الزر:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>تعيين كمدير الملفات الافتراضي</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>لم يتم تعيين أي تطبيق</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (اختيار النظام التلقائي)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (لم يعد مثبتًا)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>لا شيء (لم يكن للنظام افتراضي)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>غيّر برنامج آخر الإعداد الافتراضي بعد أن استخدمت هذا الزر.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>العودة إلى مدير الملفات السابق</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt هو بالفعل مدير الملفات الافتراضي، لكن ليس عبر هذا الزر: لا يوجد سجل للمدير السابق.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>هل تريد تعيين ExplorerQt كمدير الملفات الافتراضي؟</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>تعيين كافتراضي</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>هل تريد العودة إلى مدير الملفات السابق (%1)؟</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>لن يبقى ExplorerQt الافتراضي لفتح المجلدات، وسيعود الملف %1 إلى ما كان عليه. لن يُزال تثبيت أي شيء.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>استعادة</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>تم: أصبح ExplorerQt الآن مدير الملفات الافتراضي.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>تم: عاد مدير الملفات الافتراضي إلى %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>غيّر برنامج آخر مدير الملفات الافتراضي بالفعل.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>تراجع ExplorerQt عمّا كان لا يزال له فقط ولم يغيّر أي شيء آخر. الافتراضي للمجلدات الآن: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>الملف %1 للقراءة فقط. لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>الملف %1 رابط رمزي، ولا يستبدله ExplorerQt بملف عادي. لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>نافذة أخرى من ExplorerQt تغيّر الافتراضي الآن. انتظر لحظة ثم حاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>ملف إعدادات آخر له الأولوية ولا يزال يحدد التطبيق للمجلدات (%1). تراجع ExplorerQt عن المحاولة ولم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>رفض النظام التغيير: %1. لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>تعذرت كتابة %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>يجعل ExplorerQt التطبيق الذي يستخدمه النظام لفتح المجلدات. ينطبق على حسابك فقط، وهو اختياري ويمكن التراجع عنه هنا. لا يُكتب شيء حتى تنقر على الزر.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>هذه النسخة من ExplorerQt غير مثبتة كتطبيق: ليس لدى النظام المشغّل %1 (أو يشير إلى برنامج غير موجود). ثبّت ExplorerQt وافتحه من هناك.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>سيفتح ExplorerQt المجلدات التي تطلب تطبيقات أخرى من النظام فتحها. يتغير فقط الملف %1 في حسابك؛ ويُحفظ الافتراضي الحالي (%2) لتتمكن من استعادته. لن يُزال تثبيت أي شيء.
+
+«إظهار في المجلد» في بعض التطبيقات يستخدم خدمة نظام أخرى (org.freedesktop.FileManager1) لا يوفرها ExplorerQt بعد: وهذا يستمر كما هو اليوم.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>تعذرت الكتابة في %1: لا يقبل الملف أو مجلده التغييرات. لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>تعذرت قراءة أو كتابة سجل الافتراضي السابق (%1). لم يتغير شيء.</translation>
+    </message>
+</context>
 </TS>

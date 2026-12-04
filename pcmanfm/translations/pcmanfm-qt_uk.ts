@@ -8370,4 +8370,135 @@ Deseja substituí-lo?</source>
         <translation>Резервна копія не збігається із записом; portals.conf не чіпали.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerDefaultFmBox</name>
+    <message>
+        <source>Gerenciador de arquivos padrão</source>
+        <translation>Файловий менеджер за промовчанням</translation>
+    </message>
+    <message>
+        <source>Padrão agora:</source>
+        <translation>Зараз за промовчанням:</translation>
+    </message>
+    <message>
+        <source>Antes deste botão:</source>
+        <translation>До цієї кнопки:</translation>
+    </message>
+    <message>
+        <source>Definir como gerenciador de arquivos padrão</source>
+        <translation>Призначити файловим менеджером за промовчанням</translation>
+    </message>
+    <message>
+        <source>Nenhum aplicativo definido</source>
+        <translation>Програму не призначено</translation>
+    </message>
+    <message>
+        <source>%1 (escolha automática do sistema)</source>
+        <translation>%1 (автоматичний вибір системи)</translation>
+    </message>
+    <message>
+        <source>%1 (não está mais instalado)</source>
+        <translation>%1 (більше не встановлено)</translation>
+    </message>
+    <message>
+        <source>Nenhum (o sistema não tinha um padrão)</source>
+        <translation>Немає (у системі не було значення за промовчанням)</translation>
+    </message>
+    <message>
+        <source>Outro programa mudou o padrão depois que você usou este botão.</source>
+        <translation>Інша програма змінила значення за промовчанням після того, як ви натиснули цю кнопку.</translation>
+    </message>
+    <message>
+        <source>Reverter ao gerenciador anterior</source>
+        <translation>Повернути попередній файловий менеджер</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt já é o gerenciador de arquivos padrão, mas não foi definido por este botão: não há registro de qual era o anterior.</source>
+        <translation>ExplorerQt уже файловий менеджер за промовчанням, але не через цю кнопку: немає запису про те, який був попереднім.</translation>
+    </message>
+    <message>
+        <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
+        <translation>Призначити ExplorerQt файловим менеджером за промовчанням?</translation>
+    </message>
+    <message>
+        <source>Definir como padrão</source>
+        <translation>Призначити за промовчанням</translation>
+    </message>
+    <message>
+        <source>Voltar ao gerenciador de arquivos anterior (%1)?</source>
+        <translation>Повернути попередній файловий менеджер (%1)?</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.</source>
+        <translation>ExplorerQt перестане бути програмою за промовчанням для відкриття тек, а файл %1 повернеться до попереднього вигляду. Нічого не видаляється.</translation>
+    </message>
+    <message>
+        <source>Reverter</source>
+        <translation>Повернути</translation>
+    </message>
+    <message>
+        <source>Pronto: o ExplorerQt agora é o gerenciador de arquivos padrão.</source>
+        <translation>Готово: ExplorerQt тепер файловий менеджер за промовчанням.</translation>
+    </message>
+    <message>
+        <source>Pronto: o gerenciador de arquivos padrão voltou a ser %1.</source>
+        <translation>Готово: файловим менеджером за промовчанням знову є %1.</translation>
+    </message>
+    <message>
+        <source>Outro programa já mudou o gerenciador de arquivos padrão.</source>
+        <translation>Інша програма вже змінила файловий менеджер за промовчанням.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt só desfez o que ainda era dele e não alterou o resto. Agora o padrão das pastas é: %1.</source>
+        <translation>ExplorerQt скасував лише те, що ще належало йому, і більше нічого не змінював. Зараз для тек за промовчанням: %1.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é somente leitura. Nada foi alterado.</source>
+        <translation>Файл %1 лише для читання. Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>O arquivo %1 é um link simbólico e o ExplorerQt não o substitui por um arquivo comum. Nada foi alterado.</source>
+        <translation>Файл %1 — символічне посилання, і ExplorerQt не замінює його звичайним файлом. Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Outra janela do ExplorerQt está mudando o padrão agora. Espere um instante e tente de novo.</source>
+        <translation>Інше вікно ExplorerQt зараз змінює значення за промовчанням. Зачекайте трохи й повторіть спробу.</translation>
+    </message>
+    <message>
+        <source>Outro arquivo de configuração tem prioridade e continua definindo o aplicativo das pastas (%1). O ExplorerQt desfez a tentativa e nada foi alterado.</source>
+        <translation>Інший файл налаштувань має пріоритет і досі задає програму для тек (%1). ExplorerQt скасував спробу, нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>O sistema recusou a mudança: %1. Nada foi alterado.</source>
+        <translation>Система відхилила зміну: %1. Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar %1.</source>
+        <translation>Не вдалося записати %1.</translation>
+    </message>
+    <message>
+        <source>Faz do ExplorerQt o aplicativo que o sistema usa para abrir pastas. Vale só para a sua conta, é opcional e dá para reverter aqui. Nada é gravado até você clicar no botão.</source>
+        <translation>Робить ExplorerQt програмою, якою система відкриває теки. Діє лише для вашого облікового запису, необов’язкове й скасовується тут. Нічого не записується, доки ви не натиснете кнопку.</translation>
+    </message>
+    <message>
+        <source>Esta cópia do ExplorerQt não está instalada como aplicativo: o sistema não tem o atalho %1 (ou ele aponta para um programa que não existe). Instale o ExplorerQt e abra-o de lá.</source>
+        <translation>Ця копія ExplorerQt не встановлена як програма: у системі немає ярлика %1 (або він вказує на неіснуючу програму). Встановіть ExplorerQt і запускайте його звідти.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
+        <translation>ExplorerQt відкриватиме теки, які інші програми просять відкрити в системи. Змінюється лише файл %1 вашого облікового запису; сьогоднішнє значення (%2) зберігається, щоб його можна було повернути. Нічого не видаляється.
+
+«Показати в теці» в деяких програмах використовує іншу службу системи (org.freedesktop.FileManager1), якої ExplorerQt ще не пропонує: це працює як зараз.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
+        <translation>Не вдалося записати в %1: файл або його тека не приймає змін. Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
+        <translation>Не вдалося прочитати або записати дані про попереднє значення (%1). Нічого не змінено.</translation>
+    </message>
+</context>
 </TS>
